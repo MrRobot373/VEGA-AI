@@ -1,0 +1,66 @@
+package com.vega.ivi
+
+import android.Manifest
+import android.app.Application
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import com.vega.ivi.core.VegaController
+import com.vega.ivi.ui.VegaRoot
+import com.vega.ivi.ui.theme.VegaTheme
+
+class VegaApp : Application() {
+    val controller: VegaController by lazy { VegaController(this) }
+}
+
+/** Single activity. Can be set as the head unit's home app (HOME intent filter). */
+class MainActivity : ComponentActivity() {
+    private val vm get() = (application as VegaApp).controller
+
+    private val permissions = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+        if (result[Manifest.permission.RECORD_AUDIO] == true || has(Manifest.permission.RECORD_AUDIO)) { vm.micPermission = true; vm.startWakeLoop() }
+    }
+
+    private fun has(p: String) = checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        setContent {
+            val user by vm.store.user.collectAsState()
+            VegaTheme(user.theme) { VegaRoot(vm) }
+        }
+        vm.micPermission = has(Manifest.permission.RECORD_AUDIO)
+        val wanted = buildList {
+            add(Manifest.permission.RECORD_AUDIO); add(Manifest.permission.READ_CONTACTS); add(Manifest.permission.CALL_PHONE)
+            add(Manifest.permission.ACCESS_FINE_LOCATION); add(Manifest.permission.ACCESS_COARSE_LOCATION)
+            add(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE)
+        }.filter { !has(it) }
+        if (wanted.isNotEmpty()) permissions.launch(wanted.toTypedArray())
+    }
+
+    override fun onResume() {
+        super.onResume()
+        vm.micPermission = has(Manifest.permission.RECORD_AUDIO)
+        vm.startWakeLoop()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        vm.stopVoice()
+    }
+}

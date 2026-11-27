@@ -16,6 +16,8 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.5.0-demo"
+        // Head units are ARM (64- and 32-bit); x86_64 keeps the Android emulator working.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
     }
 
     buildTypes {
@@ -30,7 +32,15 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
-    testOptions { unitTests { isIncludeAndroidResources = true } }
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+                it.maxHeapSize = "3g"
+            }
+        }
+    }
     sourceSets["test"].resources.srcDir("../data/generated")
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
 }

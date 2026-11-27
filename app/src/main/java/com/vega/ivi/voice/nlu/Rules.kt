@@ -112,6 +112,7 @@ object Rules {
         r("(?:please )?(?:send |write )?(?:an? )?$MSGW(?: message)?(?: (?:to|for))? $NAME"),
         r("$NAME (?:ko|को) (?:(?:whatsapp|telegram|व्हाट्सएप|टेलीग्राम) (?:par |pe |पर )?)?(?:$MSGW) ?(?:bhejo|भेजो|karo|करो|kar do|कर दो)?"),
     )
+    private val EMPTY_BODY = Regex("(?:an? |the )?(?:new )?(?:whatsapp |telegram |text )?(?:message|msg|text|sms|whatsapp|telegram)(?: message)?|मैसेज|संदेश", opt)
     private fun sendMessage(s: String): Parse? {
         val app = when {
             Regex("whatsapp|व्हाट्सएप|व्हाट्सऐप", opt).containsMatchIn(s) -> "whatsapp"
@@ -125,7 +126,7 @@ object Rules {
             name = cleanName(name) ?: continue
             body = body.replace(Regex("\\s*(?:on|par|pe|पर) (?:whatsapp|telegram|व्हाट्सएप|टेलीग्राम)\\b", opt), "")
                 .replace(Regex("^(?:on|par|pe) (?:whatsapp|telegram) ", opt), "").trim()
-            if (body.isBlank()) continue
+            if (body.isBlank() || EMPTY_BODY.matches(body)) continue
             return Parse("ivi.send", slots = buildMap { put("contact", name); put("body", body); app?.let { put("app", it) } })
         }
         for (re in SEND_NO_BODY) {
@@ -138,7 +139,7 @@ object Rules {
 
     private val NOT_A_NAME = setOf("the", "a", "uthao", "उठाओ", "cut", "end", "back", "reject", "kaat", "काटो", "my", "me", "him",
         "her", "it", "this", "that", "latest", "last", "message", "messages", "call", "phone", "notification", "notifications",
-        "answer", "karo", "kar", "do", "please", "dikhao", "batao", "history", "log", "logs", "waiting", "hold", "mute")
+        "answer", "karo", "kar", "do", "please", "dikhao", "batao", "history", "log", "logs", "waiting", "hold", "mute", "to", "for", "on")
     private val CALL_CONTROL = Regex("\\b(?:reject|kaat|uthao|answer|hang ?up|end|cut|decline|mute|hold)\\b|उठाओ|काटो|काट", opt)
     private fun cleanName(raw: String): String? {
         val n = raw.trim().removePrefix("please ").removePrefix("to ").removeSuffix(" please").trim()

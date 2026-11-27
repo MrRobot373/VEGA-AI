@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Vega" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/vega_bg</item>
+        <item name="android:statusBarColor">@color/vega_bg</item>
+        <item name="android:navigationBarColor">@color/vega_bg</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+    <color name="vega_bg">#101216</color>
+    <color name="vega_accent">#64B6D9</color>
+</resources>

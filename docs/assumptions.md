@@ -12,7 +12,12 @@ Each entry is labelled as one of: **Confirmed** (the product owner said so), **A
 - C7. Two kinds of settings: customer Settings, and a protected Master Studio for vehicle and client configuration.
 - C8. Assistant privacy mode reads only the sender's name ("message from Yash"); normal mode reads the content.
 - C9. Voice languages: English, Hindi, Hinglish (from the workbook and the brief).
-- C10. The master prompt's phase gates apply: P00 first, then stop for approval.
+- C10. The master prompt's phase gates apply: P00 first, then stop for approval. (Superseded on 27 Nov by C15: the owner asked for the demo to be built.)
+- C11. YouTube, Spotify, YouTube Music, Google Maps, WhatsApp and Telegram are the apps installed on the IVI. VEGA launches them and hands off to them; no SDK code for these services.
+- C12. A music downloader feeds the local player. Implemented sources: the user's own links, Wi-Fi transfer and USB/storage import.
+- C13. The demo runs on an IVI or a tablet, not a phone.
+- C14. The voice bot is the priority: Hindi, English and Hinglish. STT/TTS models and an on-device LLM up to about Qwen 0.8B are allowed.
+- C15. Build the client demo now (owner, 27 Nov).
 
 ## Assumptions
 - A1. Greenfield stack: Kotlin + Jetpack Compose, with a bundled Three.js renderer in a WebView for the 3D panel only (ADR-0001, proposed).
