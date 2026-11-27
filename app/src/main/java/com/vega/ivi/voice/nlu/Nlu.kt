@@ -1,0 +1,310 @@
+package com.vega.ivi.voice.nlu
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlin.math.ln
+import kotlin.math.sqrt
+
+@Serializable
+data class CatEntry(
+    val id: String,
+    val domain: String,
+    val key: String,
+    val intent: String,
+    val zone: String? = null,
+    val clarify: Boolean = false,
+    val type: String,
+    val pt: List<String> = emptyList(),
+    val prio: String? = null,
+    val ex: Map<String, List<String>> = emptyMap(),
+    val src: String = "workbook",
+)
+
+@Serializable
+data class CatFile(val schemaVersion: Int, val registrySha256: String? = null, val entries: List<CatEntry>)
+
+enum class SteeringSide { LHD, RHD }
+
+/** One understood command. Free-text slots keep the user's own words. */
+data class Parse(
+    val intent: String,
+    val zone: String? = null,
+    val needsZone: Boolean = false,
+    val slots: Map<String, String> = emptyMap(),
+    val quantities: List<Quantity> = emptyList(),
+    val color: String? = null,
+    val confidence: Double = 1.0,
+    val source: String = "rule",
+    val catalogueId: String? = null,
+    val lang: Lang = Lang.EN,
+    val parts: List<Parse> = emptyList(),
+    val text: String = "",
+) {
+    val isUnknown get() = intent == UNKNOWN
+    val isCompound get() = parts.isNotEmpty()
+
+    companion object { const val UNKNOWN = "unknown" }
+}
+
+/** Mentioned zone in semantic terms; resolved per intent and steering side. */
+enum class ZoneMention { DRIVER, MY, PASSENGER, FRONT_LEFT, FRONT_RIGHT, REAR_LEFT, REAR_RIGHT, LEFT, RIGHT, REAR, REAR_ALL, ALL }
+
+class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var myMeansDriver: Boolean = true) {
+
+    val entries = catalogue.entries
+    private val byId = entries.associateBy { it.id }
+    val zonesByIntent: Map<String, Set<String>> =
+        entries.filter { it.zone != null }.groupBy { it.intent }.mapValues { (_, v) -> v.mapNotNull { it.zone }.toSet() }
+
+    // ------------------------------------------------------------------ retrieval index
+    private class Doc(val entryId: String, val intent: String, val zoned: Boolean, val vec: Map<String, Double>)
+    private val docs = ArrayList<Doc>()
+    private val postings = HashMap<String, MutableList<Pair<Int, Double>>>()
+    private val idf = HashMap<String, Double>()
+
+    /** Intents produced by dialogue rather than retrieval (they are "intent without zone"). */
+    private val dialogFromZone = setOf("dialog.ask_door", "dialog.ask_window", "dialog.ask_seat",
+        // multi-command routines are executed by compound splitting, so they never compete with single intents
+        "routine.all_windows_ac", "routine.blue_cool")
+    /** Optional: exclude specific phrases from the index (used for leave-one-out evaluation). */
+    private var excludedPhrase: Pair<String, String>? = null
+    private val phraseIndex = ArrayList<Pair<String, Int>>()
+
+    init {
+        val raw = ArrayList<Triple<CatEntry, List<String>, String>>()
+        for (e in entries) {
+            if (e.intent in dialogFromZone) continue
+            for ((_, list) in e.ex) for (p in list) {
+                val n = Normalizer.normalize(stripPlaceholders(p))
+                var toks = n.tokens
+                if (e.zone != null) toks = stripZoneTokens(toks, zoneTokensFor(e.zone))
+                raw += Triple(e, toks, p)
+            }
+        }
+        val df = HashMap<String, Int>()
+        val feats = raw.map { features(it.second).also { f -> f.forEach { k -> df[k] = (df[k] ?: 0) + 1 } } }
+        val n = raw.size.toDouble()
+        df.forEach { (k, v) -> idf[k] = ln(1.0 + n / v) }
+        raw.forEachIndexed { i, (e, _, phrase) ->
+            val vec = weigh(feats[i])
+            docs += Doc(e.id, e.intent, zonesByIntent.containsKey(e.intent), vec)
+            phraseIndex += phrase to i
+            vec.forEach { (k, w) -> postings.getOrPut(k) { mutableListOf() }.add(i to w) }
+        }
+    }
+
+    private fun features(tokens: List<String>): Set<String> {
+        val t = tokens.filter { it != "and" }
+        val f = LinkedHashSet<String>(t)
+        for (i in 0 until t.size - 1) f += t[i] + "_" + t[i + 1]
+        return f
+    }
+    private fun weigh(f: Set<String>): Map<String, Double> {
+        val m = f.associateWith { (idf[it] ?: 0.0) * (BOOST[it] ?: if (it in COMPONENTS) 1.4 else 1.0) }.filterValues { it > 0 }
+        val norm = sqrt(m.values.sumOf { it * it })
+        return if (norm == 0.0) emptyMap() else m.mapValues { it.value / norm }
+    }
+    private fun scores(tokens: List<String>, out: DoubleArray) {
+        val q = weigh(features(tokens))
+        for ((k, w) in q) postings[k]?.forEach { (d, dw) -> out[d] += w * dw }
+    }
+
+    // ------------------------------------------------------------------ zones
+    fun zoneTokensFor(zone: String): List<String> = when (zone) {
+        "driver" -> listOf("driver")
+        "front_passenger", "passenger" -> listOf("front", "passenger")
+        "rear_left", "rl" -> listOf("rear", "left")
+        "rear_right", "rr" -> listOf("rear", "right")
+        "fl" -> listOf("front", "left")
+        "fr" -> listOf("front", "right")
+        "rear_all" -> listOf("rear", "all")
+        "all", "both" -> listOf("all")
+        "left" -> listOf("left")
+        "right" -> listOf("right")
+        else -> emptyList()
+    }
+
+    private fun stripZoneTokens(tokens: List<String>, z: List<String>): List<String> {
+        if (z.isEmpty()) return tokens
+        val t = tokens.toMutableList()
+        if (z.size == 2) {
+            for (i in 0 until t.size - 1) {
+                if ((t[i] == z[0] && t[i + 1] == z[1]) || (t[i] == z[1] && t[i + 1] == z[0])) {
+                    t.removeAt(i); t.removeAt(i); return t
+                }
+            }
+            // non-adjacent: remove the more specific word only ("passenger", "left", "right", "all")
+            t.remove(z[1]); return t
+        }
+        t.remove(z[0]); return t
+    }
+
+    fun mentionOf(tokens: List<String>): ZoneMention? {
+        val s = tokens.toSet()
+        val front = "front" in s; val rear = "rear" in s; val left = "left" in s; val right = "right" in s
+        return when {
+            "driver" in s -> ZoneMention.DRIVER
+            "passenger" in s && rear && left -> ZoneMention.REAR_LEFT
+            "passenger" in s && rear && right -> ZoneMention.REAR_RIGHT
+            "passenger" in s -> ZoneMention.PASSENGER
+            rear && left -> ZoneMention.REAR_LEFT
+            rear && right -> ZoneMention.REAR_RIGHT
+            front && left -> ZoneMention.FRONT_LEFT
+            front && right -> ZoneMention.FRONT_RIGHT
+            rear && "all" in s -> ZoneMention.REAR_ALL
+            "all" in s -> ZoneMention.ALL
+            "my" in s && myMeansDriver -> ZoneMention.MY
+            left -> ZoneMention.LEFT
+            right -> ZoneMention.RIGHT
+            rear -> ZoneMention.REAR
+            else -> null
+        }
+    }
+
+    private fun mentionTokens(m: ZoneMention): List<String> = when (m) {
+        ZoneMention.DRIVER -> listOf("driver")
+        ZoneMention.MY -> listOf("my")
+        ZoneMention.PASSENGER -> listOf("front", "passenger")
+        ZoneMention.FRONT_LEFT -> listOf("front", "left")
+        ZoneMention.FRONT_RIGHT -> listOf("front", "right")
+        ZoneMention.REAR_LEFT -> listOf("rear", "left")
+        ZoneMention.REAR_RIGHT -> listOf("rear", "right")
+        ZoneMention.LEFT -> listOf("left")
+        ZoneMention.RIGHT -> listOf("right")
+        ZoneMention.REAR -> listOf("rear")
+        ZoneMention.REAR_ALL -> listOf("rear", "all")
+        ZoneMention.ALL -> listOf("all")
+    }
+
+    /** Map a semantic mention onto the zone vocabulary an intent accepts. */
+    fun resolveZone(intent: String, m: ZoneMention?): String? {
+        val allowed = zonesByIntent[intent] ?: return null
+        val driverFront = if (steering == SteeringSide.RHD) "fr" else "fl"
+        val cands: List<String> = when (m) {
+            null -> return defaultZone(intent, allowed)
+            ZoneMention.DRIVER, ZoneMention.MY -> listOf("driver", driverFront)
+            ZoneMention.PASSENGER -> listOf("front_passenger", "passenger", if (steering == SteeringSide.RHD) "fl" else "fr")
+            ZoneMention.FRONT_LEFT -> if (steering == SteeringSide.LHD) listOf("driver", "fl", "left") else listOf("front_passenger", "passenger", "fl", "left")
+            ZoneMention.FRONT_RIGHT -> if (steering == SteeringSide.RHD) listOf("driver", "fr", "right") else listOf("front_passenger", "passenger", "fr", "right")
+            ZoneMention.REAR_LEFT -> listOf("rear_left", "rl", "left")
+            ZoneMention.REAR_RIGHT -> listOf("rear_right", "rr", "right")
+            ZoneMention.LEFT -> listOf("left")
+            ZoneMention.RIGHT -> listOf("right")
+            ZoneMention.REAR, ZoneMention.REAR_ALL -> listOf("rear_all", "rear", "all")
+            ZoneMention.ALL -> listOf("all", "both", "rear_all")
+        }
+        return cands.firstOrNull { it in allowed } ?: defaultZone(intent, allowed)
+    }
+
+    private fun defaultZone(intent: String, allowed: Set<String>): String? = when {
+        intent.startsWith("body.lock.") && "all" in allowed -> "all"
+        intent.startsWith("mirror.") && "both" in allowed -> "both"
+        (intent.startsWith("hvac.temp.") || intent.startsWith("hvac.fan.")) && "all" in allowed -> "all"
+        intent.startsWith("status.tpms") && "all" in allowed -> "all"
+        else -> null
+    }
+
+    // ------------------------------------------------------------------ public API
+    fun parse(text: String): Parse {
+        val n = Normalizer.normalize(text)
+        if (n.light.isBlank()) return Parse("assistant.greet", lang = n.lang, text = text, slots = mapOf("wakeOnly" to "true"))
+        Rules.match(n)?.let { rule ->
+            // A bare "chalao/start <thing>" without a provider may be a vehicle command ("washer chalao").
+            if (rule.intent.startsWith("media.content.") && !rule.slots.containsKey("provider")) {
+                val alt = retrieve(n, text)
+                if (!alt.isUnknown && !alt.intent.startsWith("media.") && alt.confidence >= 0.55) return alt
+            }
+            return withOriginalText(rule, text).copy(lang = n.lang, text = text, quantities = n.quantities, color = n.color)
+        }
+
+        // compound: "close the windows and turn on the AC" (only when each piece names its own component)
+        if ("and" in n.tokens) {
+            val pieces = n.light.split(Regex("\\s+(?:and|aur|और|then|also)\\s+")).filter { it.isNotBlank() }
+            val comps = pieces.map { p -> Normalizer.normalize(p).tokens.filter { it in COMPONENTS }.toSet() }
+            if (pieces.size >= 2 && comps.all { it.isNotEmpty() } && comps.zipWithNext().all { (a, b) -> a != b }) {
+                val parsed = pieces.map { parseSingle(Normalizer.normalize(it), it) }
+                if (parsed.all { !it.isUnknown && it.confidence >= THRESHOLD }) {
+                    return Parse("compound", parts = parsed, confidence = parsed.minOf { it.confidence }, source = "compound", lang = n.lang, text = text)
+                }
+            }
+        }
+        return parseSingle(n, text)
+    }
+
+    private fun parseSingle(n: Normalized, text: String): Parse {
+        Rules.match(n)?.let { return it.copy(lang = n.lang, text = text, quantities = n.quantities, color = n.color) }
+        return retrieve(n, text)
+    }
+
+    private fun retrieve(n: Normalized, text: String): Parse {
+        val mention = mentionOf(n.tokens)
+        // "adjust my seat" / "driver seat theek karo": target known or defaulted, adjustment unknown -> ask
+        if ("seat" in n.tokens && "change" in n.tokens && n.tokens.none { it in SEAT_AXES }) {
+            val zone = when (mention) { ZoneMention.PASSENGER -> "passenger"; null, ZoneMention.DRIVER, ZoneMention.MY -> "driver"; else -> null }
+            return Parse("dialog.ask_seat", zone = zone, lang = n.lang, text = text, source = "rule",
+                slots = mention?.let { mapOf("mention" to it.name) } ?: emptyMap())
+        }
+        val full = DoubleArray(docs.size)
+        scores(n.tokens, full)
+        val stripped = DoubleArray(docs.size)
+        if (mention != null) scores(stripZoneTokens(n.tokens, mentionTokens(mention)), stripped)
+        var best = -1; var bestScore = 0.0
+        val ex = excludedPhrase
+        for (i in docs.indices) {
+            if (ex != null && phraseIndex[i].first == ex.second && docs[i].entryId == ex.first) continue
+            val d = docs[i]
+            var s = if (d.zoned && mention != null) maxOf(full[i], stripped[i]) else full[i]
+            // a mentioned zone favours zone-aware intents, an absent zone favours zone-free ones
+            if (d.zoned && mention == null) s *= 0.97
+            if (s > bestScore + 1e-9) { bestScore = s; best = i }
+        }
+        if (best < 0 || bestScore < THRESHOLD) {
+            return Parse(Parse.UNKNOWN, confidence = bestScore, source = "retrieval", lang = n.lang, text = text,
+                quantities = n.quantities, color = n.color,
+                catalogueId = if (best >= 0) docs[best].entryId else null)
+        }
+        val d = docs[best]
+        val zone = resolveZone(d.intent, mention)
+        val needsZone = d.zoned && zone == null
+        return Parse(
+            intent = d.intent, zone = zone, needsZone = needsZone, confidence = bestScore, source = "retrieval",
+            catalogueId = d.entryId, lang = n.lang, text = text, quantities = n.quantities, color = n.color,
+            slots = if (mention != null) mapOf("mention" to mention.name) else emptyMap(),
+        )
+    }
+
+    private fun withOriginalText(p: Parse, raw: String): Parse {
+        val keep = setOf("body", "contact", "place", "query")
+        if (p.slots.keys.none { it in keep }) return p
+        return p.copy(slots = p.slots.mapValues { (k, v) -> if (k in keep) Text.recover(v, raw) else v })
+    }
+
+    /** Evaluation hook: parse while hiding one phrase of one entry from the index. */
+    fun parseExcluding(entryId: String, phrase: String, text: String): Parse {
+        excludedPhrase = entryId to phrase
+        return try { parse(text) } finally { excludedPhrase = null }
+    }
+
+    fun entry(id: String?) = id?.let { byId[it] }
+
+    companion object {
+        const val THRESHOLD = 0.36
+        /** Action and zone words decide between near-identical templates; template verbs carry little meaning. */
+        val BOOST = mapOf(
+            "on" to 1.8, "off" to 1.8, "lock" to 1.8, "unlock" to 1.8, "increase" to 1.6, "decrease" to 1.6,
+            "up" to 1.6, "down" to 1.6, "front" to 2.0, "rear" to 2.0, "left" to 1.6, "right" to 1.6,
+            "next" to 2.0, "previous" to 2.0, "again" to 1.6, "assistant" to 2.0, "tripa" to 2.0, "tripb" to 2.0,
+            "set" to 0.5, "change" to 0.5, "show" to 0.9, "tell" to 0.9, "status" to 0.8,
+            "reset" to 1.8, "demo" to 1.8, "source" to 1.8, "fill" to 1.4, "cng" to 1.8, "petrol" to 1.8, "diesel" to 1.6,
+        )
+        val COMPONENTS = setOf("door", "window", "ac", "fan", "seat", "light", "ambient", "temperature", "music", "mirror",
+            "trunk", "frunk", "hood", "sunroof", "wiper", "heat", "headlight", "hazard", "steering", "glovebox", "flap",
+            "volume", "defrost", "navigate", "call", "message", "massage", "ventilation", "charge", "lock", "unlock")
+        val SEAT_AXES = setOf("front", "rear", "up", "down", "backrest", "lumbar", "headrest", "heat", "ventilation",
+            "massage", "fold", "unfold", "tilt", "height", "#num", "memory", "cushion", "slide", "upright", "cool", "warm", "easy")
+        private val PLACEHOLDER = Regex("\\{[^}]*\\}")
+        fun stripPlaceholders(s: String) = PLACEHOLDER.replace(s, " ")
+        val JSON = Json { ignoreUnknownKeys = true }
+        fun load(json: String, steering: SteeringSide = SteeringSide.RHD) = Nlu(JSON.decodeFromString(CatFile.serializer(), json), steering)
+    }
+}

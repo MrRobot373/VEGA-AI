@@ -48,6 +48,8 @@ ZONE_TOKENS = {
     "driver", "passenger", "front_passenger", "rear_left", "rear_right",
     "rear_all", "all", "left", "right", "both", "fl", "fr", "rl", "rr",
 }
+# Keys whose left/right/rear segments name a view or channel, not a vehicle zone.
+NO_ZONE_PREFIXES = {"camera", "ui", "media", "light"}
 # 'generic' marks an utterance whose target must be clarified in dialogue.
 UNRESOLVED_TOKEN = "generic"
 
@@ -75,6 +77,8 @@ def normalise_phrase(p: str) -> str:
 def canonicalise(intent_key: str) -> tuple[str, str | None, bool]:
     """Return (canonical_intent, zone, needs_target_clarification)."""
     parts = intent_key.split(".")
+    if parts[0] in NO_ZONE_PREFIXES:
+        return intent_key, None, False
     zone = None
     unresolved = False
     kept = [parts[0]]

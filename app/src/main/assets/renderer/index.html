@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:">
+<title>VEGA vehicle</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+  #badge { position: absolute; left: 12px; bottom: 10px; font: 500 11px system-ui, sans-serif;
+           color: rgba(173,181,189,.9); letter-spacing: .02em; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="badge"></div>
+<script type="module" src="./vega-scene.js"></script>
+</body>
+</html>

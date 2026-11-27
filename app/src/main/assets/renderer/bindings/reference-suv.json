@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "reference-suv",
+  "note": "Bindings for the owner-supplied reference SUV GLB (node names verified by scripts/inspect_glb.py). Axes are in each pivot's local frame (Z-up source). Windows, mirrors, seats, wipers, sunroof and flaps have no movable nodes in this asset.",
+  "motions": {
+    "door.fl": { "node": "door_lf_dummy", "axis": [0, 0, 1], "openDeg": -68, "durationMs": 1100 },
+    "door.fr": { "node": "door_rf_dummy", "axis": [0, 0, 1], "openDeg": 68, "durationMs": 1100 },
+    "door.rl": { "node": "door_lr_dummy", "axis": [0, 0, 1], "openDeg": -68, "durationMs": 1100 },
+    "door.rr": { "node": "door_rr_dummy", "axis": [0, 0, 1], "openDeg": 68, "durationMs": 1100 },
+    "hood":    { "node": "bonnet_dummy",  "axis": [1, 0, 0], "openDeg": 55, "durationMs": 1400 },
+    "trunk":   { "node": "boot_dummy",    "axis": [1, 0, 0], "openDeg": -75, "durationMs": 2200 }
+  },
+  "lamps": {
+    "head": ["headlight_l", "headlight_r", "light_bar_front"],
+    "left": ["signal_front_l", "signal_rear_l"],
+    "right": ["signal_front_r", "signal_rear_r"],
+    "tail": ["tail_led_l", "tail_led_r", "light_bar_rear"],
+    "reverse": ["reverse_l", "reverse_r"]
+  },
+  "wheels": ["wheels", "wheels.001"],
+  "paintMaterials": ["paint"]
+}

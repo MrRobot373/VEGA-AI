@@ -7,14 +7,14 @@
    "sheet": "Command Catalogue",
    "headerRow": 4
   },
-  "generatedAt": "2026-11-27T19:05:56+00:00",
+  "generatedAt": "2026-11-27T19:54:02+00:00",
   "generator": "scripts/import_command_catalogue.py",
   "counts": {
    "entries": 587,
    "uniqueIds": 587,
    "examplePhrases": 3522,
    "uniqueNormalisedPhrases": 3518,
-   "canonicalIntentsProposed": 504,
+   "canonicalIntentsProposed": 505,
    "domains": 17
   },
   "notes": [
@@ -23756,8 +23756,8 @@
     "VEGA"
    ],
    "mapping": {
-    "canonicalIntent": "camera.view",
-    "zone": "left",
+    "canonicalIntent": "camera.view.left",
+    "zone": null,
     "requiresTargetClarification": false,
     "status": "proposed",
     "handler": null
@@ -23801,8 +23801,8 @@
     "VEGA"
    ],
    "mapping": {
-    "canonicalIntent": "camera.view",
-    "zone": "right",
+    "canonicalIntent": "camera.view.right",
+    "zone": null,
     "requiresTargetClarification": false,
     "status": "proposed",
     "handler": null

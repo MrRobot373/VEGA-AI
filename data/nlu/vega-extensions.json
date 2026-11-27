@@ -1,0 +1,690 @@
+{
+ "schemaVersion": 1,
+ "note": "VEGA additions not present in the owner workbook. IDs VG-0601+ (CNG) and VG-1001+ (infotainment / assistant). Same shape as command-registry entries; examples are seed utterances. Free-text slots use {placeholders}.",
+ "entries": [
+  {
+   "id": "VG-0601",
+   "domain": "18 CNG",
+   "intentKey": "cng.quantity.get",
+   "commandType": "Query",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "How much CNG is left?",
+     "What is the gas level?",
+     "How much gas is remaining?",
+     "Show the CNG level"
+    ],
+    "hi": [
+     "कितनी सीएनजी बची है?",
+     "गैस का स्तर बताओ",
+     "सीएनजी कितनी है?",
+     "गैस कितनी बची है?"
+    ],
+    "hinglish": [
+     "CNG kitni bachi hai?",
+     "gas level batao",
+     "kitni gas bachi hai?",
+     "CNG level dikhao"
+    ]
+   }
+  },
+  {
+   "id": "VG-0602",
+   "domain": "18 CNG",
+   "intentKey": "cng.pressure.get",
+   "commandType": "Query",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "What is the CNG cylinder pressure?",
+     "Show the gas pressure",
+     "Tell me the gas cylinder pressure",
+     "What is the CNG pressure in bar?"
+    ],
+    "hi": [
+     "सीएनजी सिलेंडर का दबाव बताओ",
+     "गैस का प्रेशर दिखाओ",
+     "गैस सिलेंडर का प्रेशर बताओ",
+     "सीएनजी का दबाव कितना है?"
+    ],
+    "hinglish": [
+     "CNG cylinder pressure batao",
+     "gas pressure dikhao",
+     "CNG ka pressure kitna hai?",
+     "gas cylinder ka dabav batao"
+    ]
+   }
+  },
+  {
+   "id": "VG-0603",
+   "domain": "18 CNG",
+   "intentKey": "cng.range.get",
+   "commandType": "Query",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "What is my CNG range?",
+     "How far can I go on gas?",
+     "How many kilometres can I drive on CNG?",
+     "Show the gas range"
+    ],
+    "hi": [
+     "सीएनजी पर कितनी दूर जा सकते हैं?",
+     "सीएनजी रेंज बताओ",
+     "गैस पर कितनी रेंज बची है?",
+     "सीएनजी पर कितने किलोमीटर चलेगी?"
+    ],
+    "hinglish": [
+     "CNG range batao",
+     "gas pe kitna door ja sakte hain?",
+     "CNG pe kitne kilometre chalegi?",
+     "gas range dikhao"
+    ]
+   }
+  },
+  {
+   "id": "VG-0604",
+   "domain": "18 CNG",
+   "intentKey": "cng.source.get",
+   "commandType": "Query",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "Which fuel am I running on?",
+     "Am I on CNG or petrol?",
+     "Is the car running on CNG?",
+     "Which fuel source is active?"
+    ],
+    "hi": [
+     "गाड़ी अभी किस ईंधन पर चल रही है?",
+     "सीएनजी पर हैं या पेट्रोल पर?",
+     "क्या गाड़ी सीएनजी पर चल रही है?",
+     "अभी कौन सा ईंधन चालू है?"
+    ],
+    "hinglish": [
+     "abhi kaunse fuel pe chal rahi hai?",
+     "CNG pe hai ya petrol pe?",
+     "gaadi CNG pe chal rahi hai kya?",
+     "kaunsa fuel source active hai?"
+    ]
+   }
+  },
+  {
+   "id": "VG-0605",
+   "domain": "18 CNG",
+   "intentKey": "cng.source.cng",
+   "commandType": "Control",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "Switch to CNG",
+     "Run on gas",
+     "Change fuel to CNG",
+     "Use CNG now"
+    ],
+    "hi": [
+     "सीएनजी पर बदलो",
+     "गैस पर चलाओ",
+     "गाड़ी को सीएनजी पर चलाओ",
+     "ईंधन सीएनजी कर दो"
+    ],
+    "hinglish": [
+     "CNG pe switch karo",
+     "gas pe chalao",
+     "fuel CNG kar do",
+     "CNG mode on karo"
+    ]
+   }
+  },
+  {
+   "id": "VG-0606",
+   "domain": "18 CNG",
+   "intentKey": "cng.source.petrol",
+   "commandType": "Control",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "Switch to petrol",
+     "Run on petrol",
+     "Change fuel to petrol",
+     "Use petrol now"
+    ],
+    "hi": [
+     "पेट्रोल पर बदलो",
+     "पेट्रोल पर चलाओ",
+     "गाड़ी को पेट्रोल पर चलाओ",
+     "ईंधन पेट्रोल कर दो"
+    ],
+    "hinglish": [
+     "petrol pe switch karo",
+     "petrol pe chalao",
+     "fuel petrol kar do",
+     "petrol mode on karo"
+    ]
+   }
+  },
+  {
+   "id": "VG-0607",
+   "domain": "18 CNG",
+   "intentKey": "cng.fill_flap.open",
+   "commandType": "Control",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "Open the CNG fill flap",
+     "Open the gas filler",
+     "Open the CNG filler cap",
+     "Open the gas fill flap"
+    ],
+    "hi": [
+     "सीएनजी का ढक्कन खोलो",
+     "गैस भरने का ढक्कन खोलो",
+     "सीएनजी भरने का ढक्कन खोलो",
+     "सीएनजी फ्लैप खोलो"
+    ],
+    "hinglish": [
+     "CNG flap kholo",
+     "gas filler open karo",
+     "CNG filler cap kholo",
+     "gas flap open kar do"
+    ]
+   }
+  },
+  {
+   "id": "VG-0608",
+   "domain": "18 CNG",
+   "intentKey": "cng.fill_flap.close",
+   "commandType": "Control",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "Close the CNG fill flap",
+     "Shut the gas filler",
+     "Close the CNG filler cap",
+     "Close the gas fill flap"
+    ],
+    "hi": [
+     "सीएनजी का ढक्कन बंद करो",
+     "गैस भरने का ढक्कन बंद करो",
+     "सीएनजी भरने का ढक्कन बंद करो",
+     "सीएनजी फ्लैप बंद करो"
+    ],
+    "hinglish": [
+     "CNG flap band karo",
+     "gas filler close karo",
+     "CNG filler cap band karo",
+     "gas flap close kar do"
+    ]
+   }
+  },
+  {
+   "id": "VG-0609",
+   "domain": "18 CNG",
+   "intentKey": "ivi.cng_station",
+   "commandType": "Control",
+   "powertrains": [
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "Find a CNG station nearby",
+     "Where is the nearest CNG pump?",
+     "Navigate to the nearest CNG station",
+     "Show CNG pumps near me"
+    ],
+    "hi": [
+     "पास का सीएनजी पंप ढूँढो",
+     "नज़दीकी सीएनजी स्टेशन दिखाओ",
+     "सबसे पास का सीएनजी पंप दिखाओ",
+     "सीएनजी स्टेशन कहाँ है?"
+    ],
+    "hinglish": [
+     "nearby CNG pump dhundo",
+     "sabse paas CNG station dikhao",
+     "CNG station kahan hai?",
+     "paas ka CNG pump dikhao"
+    ]
+   }
+  },
+  {
+   "id": "VG-1001",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.greet",
+   "commandType": "Dialogue",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Hi Vega",
+     "Hello, good morning"
+    ],
+    "hi": [
+     "नमस्ते वेगा",
+     "हेलो"
+    ],
+    "hinglish": [
+     "hello vega kaise ho",
+     "namaste"
+    ]
+   }
+  },
+  {
+   "id": "VG-1002",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.howareyou",
+   "commandType": "Dialogue",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "How are you?",
+     "How is it going?"
+    ],
+    "hi": [
+     "तुम कैसी हो?",
+     "क्या हाल है?"
+    ],
+    "hinglish": [
+     "kaise ho?",
+     "kya haal hai?"
+    ]
+   }
+  },
+  {
+   "id": "VG-1003",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.identity",
+   "commandType": "Dialogue",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Who are you?",
+     "What is your name?"
+    ],
+    "hi": [
+     "तुम कौन हो?",
+     "तुम्हारा नाम क्या है?"
+    ],
+    "hinglish": [
+     "tum kaun ho?",
+     "tumhara naam kya hai?"
+    ]
+   }
+  },
+  {
+   "id": "VG-1004",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.thanks",
+   "commandType": "Dialogue",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Thank you",
+     "Thanks a lot"
+    ],
+    "hi": [
+     "धन्यवाद",
+     "शुक्रिया"
+    ],
+    "hinglish": [
+     "thank you vega",
+     "shukriya"
+    ]
+   }
+  },
+  {
+   "id": "VG-1005",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.time",
+   "commandType": "Query",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "What time is it?",
+     "Tell me the time"
+    ],
+    "hi": [
+     "कितने बजे हैं?",
+     "समय क्या हुआ है?"
+    ],
+    "hinglish": [
+     "kitne baje hain?",
+     "time kya hua hai?"
+    ]
+   }
+  },
+  {
+   "id": "VG-1006",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.date",
+   "commandType": "Query",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "What is today's date?",
+     "Which day is it today?"
+    ],
+    "hi": [
+     "आज कौन सी तारीख है?",
+     "आज कौन सा दिन है?"
+    ],
+    "hinglish": [
+     "aaj kya date hai?",
+     "aaj kaunsa din hai?"
+    ]
+   }
+  },
+  {
+   "id": "VG-1007",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.joke",
+   "commandType": "Dialogue",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Tell me a joke",
+     "Say something funny"
+    ],
+    "hi": [
+     "एक चुटकुला सुनाओ",
+     "कुछ मज़ेदार सुनाओ"
+    ],
+    "hinglish": [
+     "ek joke sunao",
+     "kuch funny bolo"
+    ]
+   }
+  },
+  {
+   "id": "VG-1008",
+   "domain": "19 Assistant & small talk",
+   "intentKey": "assistant.bye",
+   "commandType": "Dialogue",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Goodbye",
+     "Bye Vega"
+    ],
+    "hi": [
+     "अलविदा",
+     "बाय वेगा"
+    ],
+    "hinglish": [
+     "bye vega",
+     "chalo bye"
+    ]
+   }
+  },
+  {
+   "id": "VG-1020",
+   "domain": "20 Apps & media providers",
+   "intentKey": "media.provider.play",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Play {song} on YouTube",
+     "Play {artist} songs on Spotify"
+    ],
+    "hi": [
+     "यूट्यूब पर {song} चलाओ",
+     "स्पॉटिफाई पर {artist} के गाने बजाओ"
+    ],
+    "hinglish": [
+     "youtube par {song} chalao",
+     "spotify pe {artist} ke gaane bajao"
+    ]
+   }
+  },
+  {
+   "id": "VG-1021",
+   "domain": "20 Apps & media providers",
+   "intentKey": "media.local.play",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Play {artist} songs locally",
+     "Play my downloaded music"
+    ],
+    "hi": [
+     "मेरे डाउनलोड किए गाने चलाओ",
+     "{artist} के गाने ऑफलाइन चलाओ"
+    ],
+    "hinglish": [
+     "local {artist} ke gaane bajao",
+     "downloaded songs chalao"
+    ]
+   }
+  },
+  {
+   "id": "VG-1022",
+   "domain": "20 Apps & media providers",
+   "intentKey": "app.open",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Open YouTube",
+     "Launch Spotify"
+    ],
+    "hi": [
+     "यूट्यूब खोलो",
+     "कैलेंडर खोलो"
+    ],
+    "hinglish": [
+     "youtube kholo",
+     "settings open karo"
+    ]
+   }
+  },
+  {
+   "id": "VG-1023",
+   "domain": "20 Apps & media providers",
+   "intentKey": "ivi.read",
+   "commandType": "Query",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "What is the notification? Read it",
+     "Read my notifications"
+    ],
+    "hi": [
+     "नोटिफिकेशन पढ़ कर सुनाओ",
+     "क्या मैसेज आया है?"
+    ],
+    "hinglish": [
+     "notification kya hai padho",
+     "kya message aaya hai?"
+    ]
+   }
+  },
+  {
+   "id": "VG-1024",
+   "domain": "20 Apps & media providers",
+   "intentKey": "ivi.send",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Message {contact} that I am on my way",
+     "Send a WhatsApp to {contact} saying I will be late"
+    ],
+    "hi": [
+     "{contact} को मैसेज भेजो कि मैं रास्ते में हूँ",
+     "{contact} को टेलीग्राम पर लिखो कि मैं पहुँच गया"
+    ],
+    "hinglish": [
+     "{contact} ko message bhejo ki main raste mein hoon",
+     "{contact} ko whatsapp karo ki late ho jaunga"
+    ]
+   }
+  },
+  {
+   "id": "VG-1025",
+   "domain": "20 Apps & media providers",
+   "intentKey": "ivi.destination",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Open the maps from my location to {place}",
+     "Take me to {place}"
+    ],
+    "hi": [
+     "{place} का रास्ता दिखाओ",
+     "{place} ले चलो"
+    ],
+    "hinglish": [
+     "{place} ka rasta dikhao",
+     "mujhe {place} jana hai"
+    ]
+   }
+  },
+  {
+   "id": "VG-1026",
+   "domain": "20 Apps & media providers",
+   "intentKey": "ivi.call",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Hey Vega, call {contact}",
+     "Phone {contact}"
+    ],
+    "hi": [
+     "{contact} को फ़ोन लगाओ",
+     "{contact} को कॉल करो"
+    ],
+    "hinglish": [
+     "{contact} ko phone lagao",
+     "{contact} ko call kar do"
+    ]
+   }
+  },
+  {
+   "id": "VG-1030",
+   "domain": "05 HVAC & air quality",
+   "intentKey": "hvac.temp.set",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Set the AC to 22 degrees",
+     "Make the AC 24 degrees",
+     "Set climate to 21 degrees"
+    ],
+    "hi": [
+     "एसी 22 डिग्री पर कर दो",
+     "एसी का तापमान 24 करो",
+     "एसी को 23 डिग्री पर सेट करो"
+    ],
+    "hinglish": [
+     "AC 22 degree pe set karo",
+     "AC ko 24 degree kar do",
+     "AC 23 pe rakho"
+    ]
+   }
+  },
+  {
+   "id": "VG-1031",
+   "domain": "04 Cabin lighting",
+   "intentKey": "cabin.color.ambient.set",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Make the ambient light blue",
+     "Change mood lighting to red",
+     "Set the ambient lights to purple"
+    ],
+    "hi": [
+     "एम्बिएंट लाइट नीली करो",
+     "मूड लाइट लाल कर दो",
+     "अंदर की लाइट हरी करो"
+    ],
+    "hinglish": [
+     "ambient light blue karo",
+     "mood light ko green kar do",
+     "ambient lights red kar do"
+    ]
+   }
+  },
+  {
+   "id": "VG-1032",
+   "domain": "02 Windows & mirrors",
+   "intentKey": "window.set",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Open the window halfway",
+     "Open window half way",
+     "Put the window at 30 percent"
+    ],
+    "hi": [
+     "खिड़की आधी खोलो",
+     "खिड़की आधा खोल दो",
+     "खिड़की 30 प्रतिशत पर करो"
+    ],
+    "hinglish": [
+     "window aadha kholo",
+     "window half open karo",
+     "window 30 percent pe karo"
+    ]
+   }
+  }
+ ]
+}
