@@ -16,13 +16,15 @@ Nothing listed here is installed yet. Versions will be pinned and every licence 
 | whisper.cpp + Whisper weights | Offline STT | MIT (code and weights) | Check the hash of each model file |
 | sherpa-onnx | Keyword spotting / TTS options | Apache-2.0 | Each model file has its own licence; check per model |
 | Silero VAD | Voice activity detection | MIT | |
-| Inter, Noto Sans, Noto Sans Devanagari | Typography | SIL OFL 1.1 | |
+| Inter (bundled, `res/font`) | UI typeface | SIL OFL 1.1 (`LICENSES/Inter-OFL.txt`) | Devanagari falls back to the system Noto font |
 
 ## Assets
 
 | Asset | Status | Licence finding | Action |
 |---|---|---|---|
 | `tesla-model-y-2026.glb` (owner supplied) | Inspected, **not committed** | Embedded metadata: CC-BY-NC-4.0, author BloxBloger (Sketchfab), re-rigged by a third party; depicts a Tesla Model Y | Non-commercial licence and Tesla design conflict with client demos (master prompt §1.1). Internal binding development only, until decision D1. |
+| `2022_volkswagen_tiguan_l_430_phev.zip` (owner supplied, 27 Nov) | Inspected, **not used** | CC-BY-NC-SA-4.0 (Ddiaz Design, Sketchfab). Depicts a Volkswagen. 730k triangles, about 5× the IVI budget. No separate doors or seats. | Not usable for client demos without a commercial licence. VEGA's seat and cabin views use original procedural 3D instead. |
+| VEGA seat and cabin scenes (`seat-scene.js`, `cabin-scene.js`) | In use | Original, generated in code | No third-party assets |
 | Sample music, radio and video | None yet | — | The owner must supply files with redistribution rights, or the app uses user-imported files only |
 | VEGA logo and icons | None yet | — | Original icon set (P01) |
 

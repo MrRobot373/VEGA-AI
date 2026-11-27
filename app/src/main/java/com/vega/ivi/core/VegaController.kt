@@ -171,6 +171,8 @@ class VegaController(val context: Context) : AssistantEnv {
         }
     }
 
+    fun hideCard() { countdownJob?.cancel(); _card.value = null }
+
     fun dismissCard() { countdownJob?.cancel(); _card.value = null; assistant.cancelPending() }
 
     fun placeCall(c: Contact) {

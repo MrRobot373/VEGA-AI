@@ -41,6 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.TextStyle
@@ -179,14 +180,14 @@ fun MapStage(vm: VegaController, modifier: Modifier = Modifier) {
         }
 
         // search
-        Column(Modifier.padding(start = 20.dp, top = 64.dp).width(440.dp)) {
-            Row(Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(14.dp)).background(V.c.surface).padding(horizontal = 16.dp),
+        Column(Modifier.padding(start = 22.dp, top = 18.dp).width(460.dp)) {
+            Row(Modifier.fillMaxWidth().height(56.dp).shadow(10.dp, RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(V.c.surface).padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Search, null, tint = V.c.text2)
                 Spacer(Modifier.width(12.dp))
                 Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text("Navigate", color = V.c.text3, fontSize = 17.sp)
-                    BasicTextField(query, { query = it }, singleLine = true, textStyle = TextStyle(color = V.c.text, fontSize = 17.sp),
+                    if (query.isEmpty()) Text("Where to?", color = V.c.text3, fontSize = 17.sp)
+                    BasicTextField(query, { query = it }, singleLine = true, textStyle = TextStyle(color = V.c.text, fontSize = 17.sp, fontFamily = com.vega.ivi.ui.theme.Inter),
                         cursorBrush = SolidColor(V.c.accent), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = { scope.launch { search(query) } }), modifier = Modifier.fillMaxWidth())
                 }
@@ -203,9 +204,9 @@ fun MapStage(vm: VegaController, modifier: Modifier = Modifier) {
                     }
                 }
             }
-            status?.let { Text(it, color = V.c.text2, fontSize = 14.sp, modifier = Modifier.padding(top = 10.dp).clip(RoundedCornerShape(10.dp)).background(V.c.surface).padding(12.dp)) }
+            status?.let { Text(it, color = V.c.text2, fontSize = 14.sp, modifier = Modifier.padding(top = 10.dp).clip(RoundedCornerShape(14.dp)).background(V.c.surface).padding(14.dp)) }
             if (results.isNotEmpty()) {
-                LazyColumn(Modifier.padding(top = 8.dp).heightIn(max = 380.dp).clip(RoundedCornerShape(14.dp)).background(V.c.surface)) {
+                LazyColumn(Modifier.padding(top = 8.dp).heightIn(max = 380.dp).clip(RoundedCornerShape(16.dp)).background(V.c.surface)) {
                     items(results) { p ->
                         Row(Modifier.fillMaxWidth().clickable { scope.launch { preview(p) } }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Place, null, tint = V.c.accent)
@@ -216,7 +217,7 @@ fun MapStage(vm: VegaController, modifier: Modifier = Modifier) {
                 }
             }
             route?.let { r ->
-                Panel(Modifier.padding(top = 10.dp).fillMaxWidth()) {
+                Card(Modifier.padding(top = 10.dp).fillMaxWidth()) {
                     Text(r.to.name, color = V.c.text, fontSize = 19.sp, fontWeight = FontWeight.Medium)
                     Text(r.to.detail, color = V.c.text2, fontSize = 13.sp, maxLines = 1)
                     Spacer(Modifier.height(10.dp))
@@ -225,15 +226,11 @@ fun MapStage(vm: VegaController, modifier: Modifier = Modifier) {
                         Spacer(Modifier.width(12.dp))
                         Text("${"%.1f".format(r.distanceKm)} km", color = V.c.text2, fontSize = 16.sp, modifier = Modifier.padding(bottom = 4.dp))
                     }
-                    Text("Route: ${r.source}. Typical drive time, no live traffic.", color = V.c.text3, fontSize = 12.sp)
+                    Text("Typical drive time, without live traffic · ${r.source}", color = V.c.text3, fontSize = 12.sp)
                     Spacer(Modifier.height(12.dp))
                     val gm = vm.providers.firstInstalled(Providers.Pkg.MAPS) != null
-                    Row(Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(12.dp)).background(V.c.accent)
-                        .clickable { if (gm) vm.providers.navigate(r.to.name, r.to.lat, r.to.lon) else vm.toast("Google Maps isn't installed; showing the route preview only.") },
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-                        Icon(Icons.Default.Navigation, null, tint = V.c.onAccent)
-                        Spacer(Modifier.width(8.dp))
-                        Text(if (gm) "Start in Google Maps" else "Route preview", color = V.c.onAccent, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    Button(if (gm) "Start in Google Maps" else "Route preview only", Modifier.fillMaxWidth(), primary = gm, icon = Icons.Default.Navigation) {
+                        if (gm) vm.providers.navigate(r.to.name, r.to.lat, r.to.lon) else vm.toast("Google Maps isn't installed. Showing the route preview only.")
                     }
                     if (user.navApp == NavApp.IN_APP) Text("Turn-by-turn guidance runs in Google Maps; VEGA shows the preview.", color = V.c.text3, fontSize = 12.sp, modifier = Modifier.padding(top = 6.dp))
                 }
@@ -241,8 +238,8 @@ fun MapStage(vm: VegaController, modifier: Modifier = Modifier) {
         }
         RoundIcon(Icons.Default.MyLocation, "Recenter", {
             map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(lat, lon), 15.0))
-        }, size = 56.dp, bg = V.c.surface, modifier = Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 120.dp))
+        }, size = 52.dp, bg = V.c.surface, modifier = Modifier.align(Alignment.BottomEnd).padding(end = 22.dp, bottom = 40.dp))
         Text("© OpenStreetMap contributors · OpenFreeMap", color = V.c.text3, fontSize = 10.sp,
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 100.dp))
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, bottom = 8.dp))
     }
 }

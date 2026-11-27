@@ -11,8 +11,10 @@ import { GLTFLoader } from './lib/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from './lib/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from './lib/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from './lib/addons/libs/meshopt_decoder.module.js';
+import { hotspots, HOTSPOT_CSS } from './scene-common.js';
 
 const PROTOCOL = 1;
+const css = document.createElement('style'); css.textContent = HOTSPOT_CSS; document.head.appendChild(css);
 const post = (msg) => {
   msg.v = PROTOCOL;
   try { window.VegaBridge && window.VegaBridge.post(JSON.stringify(msg)); } catch (e) { /* bridge absent in browser tests */ }
@@ -35,7 +37,7 @@ const camera = new THREE.PerspectiveCamera(32, window.innerWidth / window.innerH
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.enablePan = false;
-controls.minDistance = 4.5;
+controls.minDistance = 4.0;
 controls.maxDistance = 14;
 controls.maxPolarAngle = Math.PI * 0.49;
 controls.target.set(0, 0.7, 0);
@@ -61,7 +63,7 @@ scene.add(shadow);
 
 // ---------------------------------------------------------------- camera rig
 const VIEWS = {
-  home:   { pos: [-6.2, 2.7, -6.4], target: [0, 0.65, 0] },
+  home:   { pos: [-4.9, 2.15, -5.15], target: [0, 0.62, 0.15] },
   'door.fl': { pos: [-6.8, 2.2, -1.6], target: [-0.4, 0.8, -0.6] },
   'door.rl': { pos: [-6.8, 2.2, 1.6], target: [-0.4, 0.8, 0.5] },
   'door.fr': { pos: [6.8, 2.2, -1.6], target: [0.4, 0.8, -0.6] },
@@ -96,6 +98,21 @@ let lamps = {};        // group -> [materials]
 let wheels = [];
 let paintMats = [];
 let state = {};
+let anchors = null;
+const lockSvg = (locked) => locked
+  ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+  : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></svg>';
+const hs = hotspots(camera, (id) => post({ type: 'hotspot', id }));
+function refreshHotspots() {
+  if (!anchors) return;
+  const L = state.labels || {};
+  const list = [];
+  if (L.front) list.push({ id: 'front', at: anchors.front, active: !!L.frontOpen, html: `${L.frontOpen ? 'Close' : 'Open'}<br>${L.front}` });
+  if (L.rear) list.push({ id: 'rear', at: anchors.rear, active: !!L.rearOpen, html: `${L.rearOpen ? 'Close' : 'Open'}<br>${L.rear}` });
+  if (L.port) list.push({ id: 'port', at: anchors.port, active: !!L.portOpen, html: L.port });
+  list.push({ id: 'lock', at: anchors.lock, active: L.locked === false, html: lockSvg(L.locked !== false) });
+  hs.set(list);
+}
 const badge = document.getElementById('badge');
 
 function disposeCar() {
@@ -123,6 +140,14 @@ function normalise(root) {
   root.position.x -= c.x; root.position.z -= c.z; root.position.y -= b2.min.y;
   const fin = b2.getSize(new THREE.Vector3());
   shadow.scale.set(fin.x * 1.7, fin.z * 1.25, 1);
+  const hz = fin.z / 2, hy = fin.y;
+  anchors = {
+    front: new THREE.Vector3(0, hy * 0.62, -hz + fin.z * 0.13),
+    rear: new THREE.Vector3(0, hy * 0.78, hz + 0.05),
+    port: new THREE.Vector3(-fin.x / 2 - 0.05, hy * 0.62, hz - fin.z * 0.2),
+    lock: new THREE.Vector3(0, hy + 0.22, fin.z * 0.02),
+  };
+  refreshHotspots();
   return holder;
 }
 
@@ -214,7 +239,7 @@ function install(root, bindings, label) {
   car = normalise(root);
   const missing = applyBindings(root, bindings);
   scene.add(car);
-  badge.textContent = label || '';
+  badge.textContent = '';
   applyState(state, true);
   post({ type: 'modelLoaded', bound: Object.keys(bound), lamps: Object.keys(lamps), missing });
 }
@@ -250,6 +275,10 @@ function applyState(s, instant = false) {
     if (instant) b.current = b.target;
   }
   if (state.paint) for (const m of paintMats) m.color.set(state.paint);
+  if (state.accent) document.body.style.setProperty('--accent', state.accent);
+  document.body.style.setProperty('--fg', state.theme === 'light' ? '#16181b' : '#eceded');
+  document.body.style.setProperty('--shadow', state.theme === 'light' ? '0 0 8px rgba(255,255,255,.9)' : '0 1px 6px rgba(0,0,0,.5)');
+  refreshHotspots();
 }
 function updateLamps() {
   const L = state.lights || {};
@@ -289,6 +318,7 @@ function frame(now) {
     if (t >= 1) camAnim = null;
   }
   controls.update();
+  hs.update();
   renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
