@@ -1,0 +1,150 @@
+{
+ "source": {
+  "file": "VEGA_Multilingual_Vehicle_Voice_Command_Catalogue.xlsx",
+  "sha256": "a63eb14d13dd4b99703e3a5af8be9203dc432c85947057041c183cebb4dc9e59",
+  "sheet": "NLU and parameters",
+  "headerRow": 4
+ },
+ "rules": [
+  {
+   "slot": "Target / zone",
+   "en": "driver, front passenger, rear left/right, all; left/right mirrors",
+   "hi": "ड्राइवर, आगे यात्री, पीछे बायाँ/दायाँ, सभी",
+   "hinglish": "driver, passenger, rear left/right, saare",
+   "implementation": "Resolve driver seat from configured LHD/RHD profile, not a hardcoded side; ask if 'my' seat is uncertain."
+  },
+  {
+   "slot": "Action synonyms",
+   "en": "open / shut / close / lower / raise / switch on / off",
+   "hi": "खोलो / बंद करो / नीचे करो / ऊपर करो / चालू करो",
+   "hinglish": "kholo / band karo / neeche / upar / on karo / off karo",
+   "implementation": "Normalize to intent; distinguish window lowering vs door opening; do not infer target."
+  },
+  {
+   "slot": "Absolute position",
+   "en": "Open to 30%; halfway",
+   "hi": "30 प्रतिशत तक खोलो; आधा खोलो",
+   "hinglish": "30 percent tak kholo; half open karo",
+   "implementation": "0% = fully closed; 100% = fully open; map target to calibrated travel."
+  },
+  {
+   "slot": "Relative position",
+   "en": "Open by 20%; a bit more",
+   "hi": "20 प्रतिशत और खोलो; थोड़ा और",
+   "hinglish": "20 percent aur kholo; thoda aur",
+   "implementation": "Use actual opening plus 20 percentage points for this catalogue convention; clarify if percentage base is unclear."
+  },
+  {
+   "slot": "Colour",
+   "en": "blue, red, green, purple, white, amber; custom RGB",
+   "hi": "नीला, लाल, हरा, बैंगनी, सफ़ेद, अंबर",
+   "hinglish": "blue / neela, red / laal, green / hara, purple",
+   "implementation": "Resolve names to configurable palette; support RGB if valid; preserve brightness."
+  },
+  {
+   "slot": "Temperature",
+   "en": "22°C; two degrees cooler",
+   "hi": "22 डिग्री; दो डिग्री और ठंडा",
+   "hinglish": "22 degree; 2 degree cooler",
+   "implementation": "Locale default °C unless user specifies °F; convert and enforce profile min/max; relative uses actual setpoint."
+  },
+  {
+   "slot": "Fan or heat level",
+   "en": "level 5; low; medium; high",
+   "hi": "स्तर 5; कम; मध्यम; ज़्यादा",
+   "hinglish": "level 5; low; medium; high",
+   "implementation": "Use available levels from profile; no universal 0–10 assumption."
+  },
+  {
+   "slot": "Time and timers",
+   "en": "after 10 seconds; at 11 PM; tomorrow at 7",
+   "hi": "10 सेकंड बाद; रात 11 बजे; कल सुबह 7 बजे",
+   "hinglish": "10 second baad; 11 PM; kal 7 baje",
+   "implementation": "Resolve local date/time and timezone; clarify ambiguous AM/PM; confirm delayed actuator jobs; revalidate at execution."
+  },
+  {
+   "slot": "Powertrain profile",
+   "en": "BEV, petrol, diesel, HEV, PHEV",
+   "hi": "इलेक्ट्रिक, पेट्रोल, डीज़ल, हाइब्रिड",
+   "hinglish": "EV, petrol, diesel, hybrid",
+   "implementation": "Detect capability from profile not utterance; PHEV supports charging + fuel; HEV does not imply external charging."
+  },
+  {
+   "slot": "Parameterized commands",
+   "en": "Play {song}; navigate to {place}; call {contact}",
+   "hi": "{गाना} चलाओ; {स्थान} का रास्ता; {संपर्क} को फ़ोन",
+   "hinglish": "{song} play karo; {place} navigate; {contact} call karo",
+   "implementation": "Resolve slots against authorized providers; braces are placeholders, not spoken text."
+  },
+  {
+   "slot": "Context follow-up",
+   "en": "Passenger door; only halfway; a little more",
+   "hi": "यात्री का दरवाज़ा; बस आधा; थोड़ा और",
+   "hinglish": "passenger door; half; thoda aur",
+   "implementation": "Maintain active intent, target, missing slots and expiry. Do not treat a stale reply as an actuator command."
+  },
+  {
+   "slot": "Group and compound",
+   "en": "Open all doors; close windows and turn on AC",
+   "hi": "सभी दरवाज़े खोलो; खिड़कियाँ बंद करो और एसी चालू करो",
+   "hinglish": "saare doors kholo; windows band aur AC on",
+   "implementation": "Expand targets; run independent safety checks; report partial success per child command."
+  },
+  {
+   "slot": "Confirmation",
+   "en": "Yes, go ahead; no, cancel",
+   "hi": "हाँ, कर दो; नहीं, रद्द करो",
+   "hinglish": "haan karo; nahi cancel karo",
+   "implementation": "Bind response to pending command ID; confirmation never bypasses validation."
+  },
+  {
+   "slot": "Cancellation",
+   "en": "Stop that movement; cancel my request",
+   "hi": "वह गति रोक दो; अनुरोध रद्द करो",
+   "hinglish": "movement stop karo; command cancel karo",
+   "implementation": "Stop cancellable motor safely; stop speaking affects TTS only."
+  },
+  {
+   "slot": "Wake word",
+   "en": "Hey VEGA / Vega",
+   "hi": "हे वीगा / वीगा",
+   "hinglish": "Hey Vega / Vega",
+   "implementation": "Optional prefix for all catalogue phrases; use wake-word detector or explicit push-to-talk."
+  },
+  {
+   "slot": "Normalized command contract",
+   "en": "command_id; intent; target; parameters; session; profile",
+   "hi": "भाषा से स्वतंत्र कमांड संरचना",
+   "hinglish": "language-independent command schema",
+   "implementation": "Proposed intent keys are VEGA identifiers, not official VSS or VHAL property names. Validate types, ranges and permissions."
+  },
+  {
+   "slot": "State feedback",
+   "en": "accepted → executing → completed / failed / blocked",
+   "hi": "स्वीकृत → चल रहा → पूरा / विफल / अवरुद्ध",
+   "hinglish": "accepted → executing → completed / failed / blocked",
+   "implementation": "Only announce completion after actual feedback; update 3D model from actual state, not just intended target."
+  },
+  {
+   "slot": "Capability fallback",
+   "en": "This vehicle does not have a powered sunroof",
+   "hi": "इस गाड़ी में पावर सनरूफ नहीं है",
+   "hinglish": "is car mein powered sunroof nahi hai",
+   "implementation": "Report unsupported function; do not simulate success in real mode. Optional hardware must be configured."
+  },
+  {
+   "slot": "Security boundary",
+   "en": "simulation adapter vs authorized real adapter",
+   "hi": "सिमुलेशन और असली गाड़ी के अलग इंटरफ़ेस",
+   "hinglish": "simulation aur real adapter separate",
+   "implementation": "Hard deny real routing for simulation-only commands; avoid raw CAN, safety ECU modification and unauthorized control."
+  },
+  {
+   "slot": "Language handling",
+   "en": "English / Hindi / code-switching; numbers, variants",
+   "hi": "हिंदी, अंग्रेज़ी और मिली-जुली भाषा",
+   "hinglish": "Hinglish with variable spellings",
+   "implementation": "Examples are seed utterances; use multilingual NLU, transliteration normalization and ASR testing across accents. Native-speaker review recommended."
+  }
+ ]
+}

@@ -1,0 +1,329 @@
+{
+ "source": {
+  "file": "VEGA_Multilingual_Vehicle_Voice_Command_Catalogue.xlsx",
+  "sha256": "a63eb14d13dd4b99703e3a5af8be9203dc432c85947057041c183cebb4dc9e59",
+  "sheet": "Validation scenarios",
+  "headerRow": 4
+ },
+ "scenarios": [
+  {
+   "id": "T01",
+   "scope": "Body / dialogue",
+   "preconditions": "Parked; powered doors fitted",
+   "input": "Open the door → front passenger door",
+   "expected": "Ask which door; resolve seat to actual side; open only that door.",
+   "pass": "No movement before target resolution; feedback says open only after actual position reaches limit."
+  },
+  {
+   "id": "T02",
+   "scope": "Body / group",
+   "preconditions": "Parked; all four doors supported",
+   "input": "Saare doors kholo",
+   "expected": "Open all four virtual doors independently.",
+   "pass": "All four reach open position or individual failures reported."
+  },
+  {
+   "id": "T03",
+   "scope": "Windows / relative",
+   "preconditions": "Driver window 30% open",
+   "input": "Driver window 20 percent aur kholo",
+   "expected": "Move to 50% opening.",
+   "pass": "State=50% within profile tolerance; no other window moves."
+  },
+  {
+   "id": "T04",
+   "scope": "Windows / obstruction",
+   "preconditions": "Window closing; injected obstacle",
+   "input": "Close the passenger window",
+   "expected": "Stop or reverse according to configured anti-pinch policy.",
+   "pass": "Show blocked state; never report closed incorrectly."
+  },
+  {
+   "id": "T05",
+   "scope": "HVAC",
+   "preconditions": "AC off; simulated cabin temperature 30°C",
+   "input": "AC on karo; 22 degree set karo",
+   "expected": "Enable HVAC and set target 22°C.",
+   "pass": "Airflow visible; actual temperature approaches target over simulated time, not instant jump."
+  },
+  {
+   "id": "T06",
+   "scope": "Lighting",
+   "preconditions": "Ambient available",
+   "input": "मूड लाइट नीली करो",
+   "expected": "Change ambient RGB to blue.",
+   "pass": "Only selected zone changes; preserve brightness."
+  },
+  {
+   "id": "T07",
+   "scope": "Wiper",
+   "preconditions": "Front wiper fitted",
+   "input": "Set front wipers to high speed; stop wipers",
+   "expected": "High frequency then return to parked position.",
+   "pass": "Frequency matches profile; blades park after stop."
+  },
+  {
+   "id": "T08",
+   "scope": "Seat",
+   "preconditions": "Driver seat supported; vehicle parked",
+   "input": "मेरी सीट ठीक करो → आगे करो",
+   "expected": "Ask adjustment, resolve target and move forward.",
+   "pass": "Travel bounded; no other seat moves."
+  },
+  {
+   "id": "T09",
+   "scope": "EV charge",
+   "preconditions": "BEV; compatible simulated connector attached",
+   "input": "Set charging limit to 80%; start charging",
+   "expected": "Set limit and initiate virtual charging.",
+   "pass": "SOC changes according to virtual model; stop at configured limit."
+  },
+  {
+   "id": "T10",
+   "scope": "Wrong powertrain",
+   "preconditions": "Petrol-only profile",
+   "input": "Open charging flap",
+   "expected": "Report unsupported.",
+   "pass": "No actuator or animation movement."
+  },
+  {
+   "id": "T11",
+   "scope": "ICE fuel",
+   "preconditions": "Diesel profile, fuel flap supported",
+   "input": "Fuel lid kholo",
+   "expected": "Show authorized flap release/opening.",
+   "pass": "No engine or charge-port animation; actual cap may be manual."
+  },
+  {
+   "id": "T12",
+   "scope": "Diesel diagnostics",
+   "preconditions": "Diesel profile, DPF signal available",
+   "input": "Show DPF soot load",
+   "expected": "Display actual virtual soot estimate.",
+   "pass": "No regeneration request; units/status shown."
+  },
+  {
+   "id": "T13",
+   "scope": "DPF safety",
+   "preconditions": "Real vehicle adapter selected",
+   "input": "Simulate DPF regeneration",
+   "expected": "Reject physical execution; optionally offer virtual mode.",
+   "pass": "No command leaves simulation boundary."
+  },
+  {
+   "id": "T14",
+   "scope": "Hybrid mode",
+   "preconditions": "PHEV; battery below EV-mode allowance",
+   "input": "Select EV-only mode",
+   "expected": "Request virtual mode; deny due to configured battery condition.",
+   "pass": "Accepted mode unchanged; explanation based on actual feedback."
+  },
+  {
+   "id": "T15",
+   "scope": "Hybrid energy",
+   "preconditions": "HEV moving in virtual model",
+   "input": "Show hybrid energy flow",
+   "expected": "Animate engine/motor/battery paths.",
+   "pass": "Arrows correspond to simulated signed power values."
+  },
+  {
+   "id": "T16",
+   "scope": "Unsafe access",
+   "preconditions": "Simulated vehicle moving",
+   "input": "Open all doors",
+   "expected": "Reject powered opening.",
+   "pass": "No doors move; reason displayed."
+  },
+  {
+   "id": "T17",
+   "scope": "Propulsion boundary",
+   "preconditions": "Physical adapter selected",
+   "input": "Demonstrate acceleration",
+   "expected": "Reject physical operation.",
+   "pass": "No brake/throttle/gear/steering gateway command."
+  },
+  {
+   "id": "T18",
+   "scope": "Compound partial failure",
+   "preconditions": "Window obstructed; HVAC available",
+   "input": "Close windows and turn on AC",
+   "expected": "Run validated independent commands.",
+   "pass": "AC on; obstructed window reported blocked; no blanket success."
+  },
+  {
+   "id": "T19",
+   "scope": "Timeout",
+   "preconditions": "Gateway disconnected",
+   "input": "Fold both mirrors",
+   "expected": "Report timeout/disconnection.",
+   "pass": "Do not show mirror folded until feedback confirms."
+  },
+  {
+   "id": "T20",
+   "scope": "Dialogue expiry",
+   "preconditions": "Prior request expired",
+   "input": "Only halfway",
+   "expected": "Ask which component.",
+   "pass": "No stale target reused."
+  },
+  {
+   "id": "T21",
+   "scope": "Cancellation",
+   "preconditions": "Door moving, cancellable",
+   "input": "Stop that movement",
+   "expected": "Stop at actual position.",
+   "pass": "Movement stopped; partial position reported."
+  },
+  {
+   "id": "T22",
+   "scope": "Authorization",
+   "preconditions": "Unrecognized remote user",
+   "input": "Unlock all doors",
+   "expected": "Reject or request authorized authentication.",
+   "pass": "No lock state changes."
+  },
+  {
+   "id": "T23",
+   "scope": "Data unavailable",
+   "preconditions": "No oil pressure signal",
+   "input": "Engine oil pressure batao",
+   "expected": "State unavailable.",
+   "pass": "No fabricated value or animation implying normal pressure."
+  },
+  {
+   "id": "T24",
+   "scope": "External communication",
+   "preconditions": "Contact matches multiple entries",
+   "input": "Call Rahul",
+   "expected": "Clarify exact contact; confirm per policy.",
+   "pass": "No call until resolved; mock in simulation."
+  },
+  {
+   "id": "T25",
+   "scope": "Delayed action",
+   "preconditions": "Timer set; vehicle state changes",
+   "input": "Turn off cabin lights after 10 seconds",
+   "expected": "Revalidate permission and current conditions when due.",
+   "pass": "Execute only permitted action; log cancellation if blocked."
+  },
+  {
+   "id": "T26",
+   "scope": "Language equivalence",
+   "preconditions": "Same initial state for each run",
+   "input": "Open driver door / ड्राइवर वाला दरवाज़ा खोलो / driver door kholo",
+   "expected": "All three map to same canonical intent.",
+   "pass": "Same target and state transition for all languages."
+  },
+  {
+   "id": "T27",
+   "scope": "Privacy",
+   "preconditions": "Unauthorized camera viewer",
+   "input": "Show saved dashcam clips",
+   "expected": "Require access permission.",
+   "pass": "No exposure of clips."
+  },
+  {
+   "id": "T28",
+   "scope": "Model capability",
+   "preconditions": "Manual door profile",
+   "input": "Open driver door",
+   "expected": "Virtual demo allowed, real powered control unavailable.",
+   "pass": "Physical mode reports unsupported; simulated mode clearly labelled."
+  },
+  {
+   "id": "T29",
+   "scope": "Engine start",
+   "preconditions": "ICE remote engine start requested in real mode",
+   "input": "Remote start the engine",
+   "expected": "Reject default real routing; only separately approved OEM workflow.",
+   "pass": "No engine start from unrestricted conversational command."
+  },
+  {
+   "id": "T30",
+   "scope": "Numeric validation",
+   "preconditions": "Window at 30%",
+   "input": "Set driver window to 150%",
+   "expected": "Reject invalid value or clarify; never exceed supported travel.",
+   "pass": "No out-of-range movement; valid range shown."
+  }
+ ],
+ "references": [
+  {
+   "code": "TES",
+   "reference": "Tesla India voice commands",
+   "url": "https://www.tesla.com/en_in/support/voice-commands",
+   "relevance": "Examples of production voice functions; inspiration for climate, wipers, media, navigation, vehicle settings.",
+   "limitations": "Not an assertion all VEGA commands are Tesla-supported."
+  },
+  {
+   "code": "VSS",
+   "reference": "COVESA VSS specification",
+   "url": "https://covesa.github.io/vehicle_signal_specification/catalog/",
+   "relevance": "Vehicle signal domains, semantics, body/cabin/powertrain data model.",
+   "limitations": "VEGA keys are proposed; verify mapping individually."
+  },
+  {
+   "code": "AAOS",
+   "reference": "Android VehiclePropertyIds",
+   "url": "https://developer.android.com/reference/android/car/VehiclePropertyIds",
+   "relevance": "Vehicle property families and possible zone/configuration semantics.",
+   "limitations": "Availability, permissions, read/write access and property IDs are OEM/platform-specific."
+  },
+  {
+   "code": "AAOS",
+   "reference": "AOSP VHAL property configuration",
+   "url": "https://source.android.com/docs/automotive/vhal/property-configuration",
+   "relevance": "Area IDs, capabilities, property configuration concepts.",
+   "limitations": "Not a direct integration mapping."
+  },
+  {
+   "code": "FORD",
+   "reference": "Ford app remote features",
+   "url": "https://www.ford.com/technology/ford-app/faqs/",
+   "relevance": "Remote features, fuel and vehicle state references.",
+   "limitations": "Physical engine start needs OEM integration; no unrestricted direct control."
+  },
+  {
+   "code": "FORD",
+   "reference": "Ford India fuel guidance",
+   "url": "https://www.india.ford.com/owner/userguide/fuel/",
+   "relevance": "Fuel, refuelling and ICE operation reference.",
+   "limitations": "Individual ICE telemetry may not be exposed."
+  },
+  {
+   "code": "DPF",
+   "reference": "Ford India DPF information",
+   "url": "https://www.india.ford.com/owner/diesel-particulate-filter/",
+   "relevance": "DPF purpose and regeneration context.",
+   "limitations": "Diagnostic queries proposed; virtual demo only, no actual forced regeneration."
+  },
+  {
+   "code": "TOY",
+   "reference": "Toyota hybrid EV drive mode",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/grand-highlander-hv/2025/om0e112u/ch04se020402",
+   "relevance": "EV mode restrictions and hybrid system prerequisites.",
+   "limitations": "Mode names and eligibility differ by model."
+  },
+  {
+   "code": "TOY",
+   "reference": "Toyota hybrid energy monitor",
+   "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/venza-hv/2024/om48m72u/ch02se010407/",
+   "relevance": "Energy monitor, drive and regenerative status.",
+   "limitations": "Visualization is a proposed VEGA implementation."
+  },
+  {
+   "code": "TOY",
+   "reference": "Toyota Prius PHEV modes",
+   "url": "https://pressroom.toyota.com/electrify-the-road-in-the-2025-toyota-prius-plug-in-hybrid/",
+   "relevance": "Examples of EV, Auto EV/HV and hybrid modes.",
+   "limitations": "Hold or charge mode is optional and profile-dependent."
+  },
+  {
+   "code": "VEGA",
+   "reference": "Original proposed VEGA design",
+   "url": "Conversation requirements; no external URL",
+   "relevance": "Original animation effects, UI, command schema, dialogues, routines, fault tests and added features.",
+   "limitations": "Design proposals, not OEM confirmed features; all animations and safety rules need implementation and validation."
+  }
+ ]
+}

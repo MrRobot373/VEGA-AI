@@ -1,0 +1,31 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Node (renderer)
+node_modules/
+dist/
+
+# Secrets and local config
+.env
+*.keystore
+*.jks
+
+# Large or unlicensed assets: supply through the offline bundle, not git
+*.glb
+*.gltf
+models/weights/
+
+# Python
+__pycache__/
+*.pyc
+
+.DS_Store
