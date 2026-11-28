@@ -3,7 +3,9 @@
 ## How it was tested
 
 - **Device:** Android 14 emulator (`vega_tab`, 1920×720 at 160 dpi, Google APIs x86_64).
-  - This container has no KVM, so the emulator ran under pure software CPU emulation (TCG) with a software GPU. That is roughly 50–100× slower than a real head unit.
+  - This container has no KVM, so the emulator ran under pure software CPU emulation (TCG) with a software GPU.
+  - The emulated CPU lacks SSSE3/SSE4, so ART could not use the image's precompiled code (its log: "Mismatch between dex2oat instruction set features"). Android's own framework therefore ran in the interpreter.
+  - Net effect: the NLU index that builds in 40 ms on a desktop JVM took 24 minutes here, and Android's own System UI, Bluetooth and network stack repeatedly stopped responding. **Treat every timing from this emulator as meaningless; only behaviour counts.**
   - The Android Automotive (API 33) image was tried first. It crash-looped under TCG (audio HAL watchdog, system_server restarts), so it could not be used.
 - **Driving the app:** `scripts/device_smoke_test.sh` sends each command through the debug-only intent hook. This is the same path as the keyboard; there is no microphone in the emulator. The script:
   - reads the assistant's reply from a debug-only logcat line (tag `VegaAssistant`)
@@ -19,7 +21,11 @@
 | 2 | App killed: `Render process … crash wasn't handled by all associated webviews, triggering application crash` | The WebView's GPU process died (software GPU) and VEGA did not handle `onRenderProcessGone`, so Chromium aborts the whole app by design | Each 3D scene recreates its WebView after a renderer crash; after 3 crashes it shows a static "3D view unavailable" panel. Confirmed on the device: renderer died, log `renderer for index.html gone … recreating`, app kept running. |
 | 3 | Cockpit never idle: frames every few seconds, assistant reply stuck behind them, ANR | Cabin temperature approached its set point by a fraction each 50 ms tick and never landed exactly, so a new vehicle state went out 20×/s forever. Each one recomposed the cockpit and re-sent JSON to the 3D scenes. | Slow physics (cabin temperature, charging, driving) now steps at 1 Hz and settles exactly on its target, so an idle car publishes nothing. The clock now changes once per minute. New unit test `idleCarStopsPublishingStates`. |
 
-Bug 3 would also have cost battery, heat and smoothness on a real head unit. The emulator only made it obvious.
+| 4 | Still no idle: the app kept drawing frames with the car parked | All three WebGL scenes ran `requestAnimationFrame` forever and drew every vsync. In a WebView that also forces the host app to redraw the whole cockpit 60×/s. | Scenes render on demand: only while a part moves, the camera animates, the car drives, a blinker flashes, airflow or seat particles are live, or the user touches the view. In headless Chromium: 0 draws in 3 s idle; new state wakes the scene and the door animation completes. |
+| 5 | Voice not ready many minutes after launch (thread dump inside `Lexicon.tokenize → Regex.findAll → Matcher.<init>`) | Building the index tokenizes thousands of catalogue phrases. Kotlin's `findAll` creates a new `Matcher` per match, which on Android is a native ICU object. `normalize()` also compiled four patterns per call. | Hand-written tokenizer and cleanup pass, no regex on the startup path. Tests show identical output to the old regex on all 21,760 catalogue strings (`TokenizerTest`, `CleanTest`). Also fixed: "22° pe" used to become "22 degreepe". |
+| 6 | Main thread busy while idle (thread dump inside `VehicleSimulator.tick`), plus a binder call on the main thread | The 50 ms simulator tick rebuilt all door/window maps and compared the full state even when nothing moved. The top bar's online check called `ConnectivityManager` on the main thread every 5 s. | The tick returns at once unless something moves or the 1 Hz step is due. The online check runs on `Dispatchers.IO`. |
+
+Bugs 3, 4 and 6 would also have cost battery, heat and smoothness on a real head unit, and bug 5 would have delayed "Hey Vega" readiness after each start. The emulator only made them obvious. Debug builds now log `NLU ready: N commands in X ms`, so the real startup cost can be read on the head unit.
 
 ## Results
 
