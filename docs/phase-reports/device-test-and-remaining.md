@@ -1,0 +1,87 @@
+# Device test (28 Nov) and what remains
+
+## How it was tested
+
+- **Device:** Android 14 emulator (`vega_tab`, 1920×720 at 160 dpi, Google APIs x86_64).
+  - This container has no KVM, so the emulator ran under pure software CPU emulation (TCG) with a software GPU. That is roughly 50–100× slower than a real head unit.
+  - The Android Automotive (API 33) image was tried first. It crash-looped under TCG (audio HAL watchdog, system_server restarts), so it could not be used.
+- **Driving the app:** `scripts/device_smoke_test.sh` sends each command through the debug-only intent hook. This is the same path as the keyboard; there is no microphone in the emulator. The script:
+  - reads the assistant's reply from a debug-only logcat line (tag `VegaAssistant`)
+  - screenshots each step
+  - fails on any crash, ANR or unhandled WebView renderer crash
+  - `uiautomator` could not be used to read the screen: it returns nothing while the 3D scenes animate.
+
+## Bugs the device found (all fixed)
+
+| # | Symptom on device | Cause | Fix |
+|---|---|---|---|
+| 1 | Black screen, then "VEGA isn't responding" at launch | The NLU index (614 commands) was built inside `MainActivity.onCreate` on the main thread | NLU and assistant are now built on a background thread; voice turns ready when they finish. Commands typed earlier wait for it. |
+| 2 | App killed: `Render process … crash wasn't handled by all associated webviews, triggering application crash` | The WebView's GPU process died (software GPU) and VEGA did not handle `onRenderProcessGone`, so Chromium aborts the whole app by design | Each 3D scene recreates its WebView after a renderer crash; after 3 crashes it shows a static "3D view unavailable" panel. Confirmed on the device: renderer died, log `renderer for index.html gone … recreating`, app kept running. |
+| 3 | Cockpit never idle: frames every few seconds, assistant reply stuck behind them, ANR | Cabin temperature approached its set point by a fraction each 50 ms tick and never landed exactly, so a new vehicle state went out 20×/s forever. Each one recomposed the cockpit and re-sent JSON to the 3D scenes. | Slow physics (cabin temperature, charging, driving) now steps at 1 Hz and settles exactly on its target, so an idle car publishes nothing. The clock now changes once per minute. New unit test `idleCarStopsPublishingStates`. |
+
+Bug 3 would also have cost battery, heat and smoothness on a real head unit. The emulator only made it obvious.
+
+## Results
+
+RESULTS_PLACEHOLDER
+
+## What remains
+
+### Must have before a client demo
+1. **Run on the real head unit or tablet.** This emulator cannot judge speed or the 3D frame rate. `scripts/device_smoke_test.sh <apk> <out>` runs the same checks on any adb device. Check:
+   - all three WebGL views at once
+   - wake-word latency
+   - Hindi recognition on the unit's Google speech service
+2. **A licensed 3D car.** The Model Y and Tiguan files are non-commercial and depict real brands, so the demo uses the original placeholder car. A commercial or commissioned GLB with separate doors, boot, bonnet and flaps is needed. Bindings come from `renderer/bindings/reference-suv.json`, and the Master Studio import already works.
+3. **Release build.**
+   - signing key
+   - R8 shrinking
+   - baseline profile, which fixes the slow first launch seen on the emulator
+   - smaller APK: the 99 MB debug APK is mostly unshrunk code (about 55 MB of dex) plus MapLibre for three CPU types; R8 and one ABI per device (an app bundle) cut most of it
+4. **Speech that doesn't depend on Google.** Today the app uses Android's `SpeechRecognizer` and `TextToSpeech`.
+   - On AAOS head units without Google Automotive Services there may be no recogniser at all. The app shows "Microphone unavailable" and typing still works.
+   - Offline plan, following the reference repos below:
+     - wake word: sherpa-onnx keyword spotter, "Hey Vega" with a Hindi variant
+     - ASR: sherpa-onnx with a Hindi/English model (Whisper-small int8 or an IndicConformer). Hindi accuracy must be measured on our own recordings before choosing.
+     - TTS: Piper or sherpa-onnx VITS, with Hindi and English voices
+     - Silero VAD for endpointing
+
+### Should have
+5. **On-device LLM as fallback only** (Qwen ≤0.8B via llama.cpp or LiteRT-LM, int4/int8).
+   - Use it for small talk and free questions the rules and retrieval do not cover.
+   - Car commands stay on the deterministic NLU, which is 98.7% on the workbook catalogue, instant, and can't hallucinate a door opening.
+   - Use tool calling with the same intent schema, and only when NLU confidence is low.
+6. **Audio focus.** Duck music while VEGA speaks (`AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK`). Add a short silent lead-in so Bluetooth speakers don't clip the first word.
+7. **Notification reply.** Reading WhatsApp/Telegram notifications aloud works (privacy mode reads sender only). Replying by voice through the notification's `RemoteInput` action is not built yet.
+8. **Default assistant.** Register VEGA as the system voice assistant (`VoiceInteractionService`) so the steering-wheel voice button opens it. Needs system or privileged install on the head unit, or `WRITE_SECURE_SETTINGS` granted once over adb.
+
+### Later phases from the master prompt (P06–P09)
+9. Maintenance and service reminders beyond the current static service page.
+10. Driver profiles and roles (valet and guest modes with limits).
+11. Scenario Studio (scripted drive or charge scenarios for demos).
+12. Portrait layout.
+13. Room database for history and contacts.
+14. Performance budget measured on the target head unit.
+
+### Limits of a normal app on AAOS (not fixable in app code)
+- **Real vehicle signals** (doors, HVAC, seats) need the OEM's Vehicle HAL and the `android.car` permissions granted to a system or privileged app. Today every car control runs on the simulator, labelled as a demo.
+- **Being the launcher.** VEGA has a HOME intent filter, but AAOS units usually lock the launcher to the OEM's own.
+- **Phone calls** need a phone paired over Bluetooth HFP. `ACTION_CALL` on a head unit goes through the car's telecom stack.
+
+## What the five reference repos suggest
+- **Ricesuu/COS40005 (MIT):** the closest match. Design to copy:
+  - offline wake word (sherpa-onnx KWS) feeding ASR
+  - a cheap regex/intent layer first, then an embedding classifier
+  - a small LLM with tool calling only as the last tier
+  - per-request routing logs
+  
+  VEGA already has the first two tiers. Its Hindi ASR is unverified, so test before adopting.
+- **kangrio/Assistant (MIT):** how to become the system assistant and keep the mic alive:
+  - `voice_interaction_service` via `WRITE_SECURE_SETTINGS`
+  - a foreground service with `FOREGROUND_SERVICE_MICROPHONE`
+  - start on boot
+
+  Useful for item 8.
+- **Kolia56/ha-car-spoken-alerts (MIT):** audio ducking and a silent lead-in for Bluetooth (item 6).
+- **nguyenhuugiatri/ai-car-voice-assistant (MIT):** a web app (React, WebLLM). Only the endpointing idea transfers.
+- **Sunilstar-V/VoxAI:** no code or licence to reuse.

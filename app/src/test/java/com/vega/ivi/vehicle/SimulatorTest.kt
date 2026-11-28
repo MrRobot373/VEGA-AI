@@ -58,11 +58,23 @@ class SimulatorTest {
         s.dispatch(VehicleCommand("hvac.ac.on"))
         s.dispatch(VehicleCommand("hvac.temp.set", "all", listOf(Quantity(22.0, "degree"))))
         val start = s.state.value.hvac.cabinTemp
-        advanceTimeBy(1000)
+        advanceTimeBy(1100) // slow physics steps at 1 Hz
         val after1s = s.state.value.hvac.cabinTemp
         assertTrue(after1s < start && after1s > 22.5)
         advanceTimeBy(120_000)
         assertEquals(22.0, s.state.value.hvac.cabinTemp, 0.6)
+    }
+
+    @Test fun idleCarStopsPublishingStates() = runTest { // perf: an idle car must not redraw the cockpit
+        val s = sim(bev)
+        s.dispatch(VehicleCommand("hvac.ac.on"))
+        s.dispatch(VehicleCommand("hvac.temp.set", "all", listOf(Quantity(22.0, "degree"))))
+        advanceTimeBy(600_000) // cabin settles on the set point
+        assertEquals(22.0, s.state.value.hvac.cabinTemp, 0.0)
+        val updates = mutableListOf<VehicleState>()
+        backgroundScope.launch { s.state.toList(updates) }
+        advanceTimeBy(10_000)
+        assertEquals(1, updates.size) // only the current value; no new states while nothing moves
     }
 
     @Test fun ambientColourPreservesBrightness() = runTest { // T06

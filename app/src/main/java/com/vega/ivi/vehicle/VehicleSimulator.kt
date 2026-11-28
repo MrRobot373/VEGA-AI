@@ -111,29 +111,19 @@ class VehicleSimulator(private val scope: CoroutineScope, initial: VehicleProfil
         return p.copy(pos = np)
     }
 
-    private fun tick(dt: Long) {
-        val before = _state.value
-        var s = before
-        s = s.copy(
-            doors = s.doors.mapValues { step(it.value, dt, durations.getValue("door")) },
-            windows = s.windows.mapValues { step(it.value, dt, durations.getValue("window")) },
-            hood = step(s.hood, dt, durations.getValue("hood")), trunk = step(s.trunk, dt, durations.getValue("trunk")),
-            glovebox = step(s.glovebox, dt, durations.getValue("glovebox")),
-            fuelFlap = step(s.fuelFlap, dt, durations.getValue("flap")), chargeFlap = step(s.chargeFlap, dt, durations.getValue("flap")),
-            cngFlap = step(s.cngFlap, dt, durations.getValue("flap")),
-            sunroof = step(s.sunroof, dt, durations.getValue("sunroof")), sunshade = step(s.sunshade, dt, durations.getValue("sunshade")),
-            mirrorsFolded = step(s.mirrorsFolded, dt, durations.getValue("mirrors")),
-        )
+    private fun slowTick(start: VehicleState, dt: Long): VehicleState {
+        var s = start
         // climate: cabin temperature approaches the set point at a fan-dependent rate (not an instant jump)
         val h = s.hvac
         val target = if (h.power) (h.tempDriver + h.tempPassenger) / 2 else h.outsideTemp
         val rate = if (h.power) 0.004 * (1 + h.fan) else 0.002
-        val cabin = h.cabinTemp + (target - h.cabinTemp) * rate * (dt / 50.0)
-        s = s.copy(hvac = h.copy(cabinTemp = cabin))
+        val step = h.cabinTemp + (target - h.cabinTemp) * (1 - Math.pow(1 - rate, dt / 50.0))
+        val cabin = if (kotlin.math.abs(target - step) < 0.05) target else step
+        if (cabin != h.cabinTemp) s = s.copy(hvac = h.copy(cabinTemp = cabin))
         // charging
         val e = s.energy
         if (e.charging) {
-            val soc = (e.socPct + 0.01 * e.chargeAmps / 16.0).coerceAtMost(e.chargeLimitPct.toDouble())
+            val soc = (e.socPct + 0.01 * e.chargeAmps / 16.0 * (dt / 50.0)).coerceAtMost(e.chargeLimitPct.toDouble())
             s = s.copy(energy = e.copy(socPct = soc, charging = soc < e.chargeLimitPct))
         }
         // driving consumption + odometer (scenario only)
@@ -148,6 +138,28 @@ class VehicleSimulator(private val scope: CoroutineScope, initial: VehicleProfil
                 cngPct = if (profile.powertrain == Powertrain.CNG) (en.cngPct - km * 0.25).coerceAtLeast(0.0) else en.cngPct,
             ))
         }
+        return s
+    }
+
+    private var slowMs = 0L
+
+    private fun tick(dt: Long) {
+        val before = _state.value
+        var s = before
+        s = s.copy(
+            doors = s.doors.mapValues { step(it.value, dt, durations.getValue("door")) },
+            windows = s.windows.mapValues { step(it.value, dt, durations.getValue("window")) },
+            hood = step(s.hood, dt, durations.getValue("hood")), trunk = step(s.trunk, dt, durations.getValue("trunk")),
+            glovebox = step(s.glovebox, dt, durations.getValue("glovebox")),
+            fuelFlap = step(s.fuelFlap, dt, durations.getValue("flap")), chargeFlap = step(s.chargeFlap, dt, durations.getValue("flap")),
+            cngFlap = step(s.cngFlap, dt, durations.getValue("flap")),
+            sunroof = step(s.sunroof, dt, durations.getValue("sunroof")), sunshade = step(s.sunshade, dt, durations.getValue("sunshade")),
+            mirrorsFolded = step(s.mirrorsFolded, dt, durations.getValue("mirrors")),
+        )
+        // Slow physics (cabin temperature, charging, driving) runs at 1 Hz and settles exactly, so an idle car stops
+        // publishing new states: a value that only crept towards its target kept the whole cockpit redrawing 20×/s.
+        slowMs += dt
+        if (slowMs >= SLOW_TICK_MS) { s = slowTick(s, slowMs); slowMs = 0 }
         if (s != before) _state.value = s
         // completion events
         if (pendingDone.isNotEmpty()) {
@@ -835,6 +847,7 @@ class VehicleSimulator(private val scope: CoroutineScope, initial: VehicleProfil
 
     companion object {
         const val TICK_MS = 50L
+        const val SLOW_TICK_MS = 1000L
         private fun String.cap() = replaceFirstChar { it.uppercase() }
         fun approx(a: Double, b: Double) = abs(a - b) < 1e-6
     }
