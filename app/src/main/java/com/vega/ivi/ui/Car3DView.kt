@@ -3,7 +3,10 @@ package com.vega.ivi.ui
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Color
+import android.util.Log
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -14,6 +17,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -64,9 +69,26 @@ fun WebScene(page: String, state: String, modifier: Modifier = Modifier, focus: 
         Box(modifier.testTag("scene:$page"))
         return
     }
+    // A WebView renderer can die (GPU driver fault, low memory). Unhandled, Chromium aborts the whole app, so each
+    // crash recreates the view; after MAX_RENDER_CRASHES the scene gives way to a static placeholder.
+    var crashes by remember { mutableIntStateOf(0) }
+    if (crashes >= MAX_RENDER_CRASHES) {
+        Box(modifier, contentAlignment = Alignment.Center) { Text("3D view unavailable", color = V.c.text3, fontSize = 14.sp) }
+        return
+    }
+    key(crashes) { SceneView(page, state, modifier, focus, model, onMessage) { crashes++ } }
+}
+
+private const val MAX_RENDER_CRASHES = 3
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+private fun SceneView(page: String, state: String, modifier: Modifier, focus: String?, model: String?,
+                      onMessage: (String) -> Unit, onRendererGone: () -> Unit) {
     var web by remember { mutableStateOf<WebView?>(null) }
     var ready by remember { mutableStateOf(false) }
     val handler by rememberUpdatedState(onMessage)
+    val gone by rememberUpdatedState(onRendererGone)
     AndroidView(modifier = modifier, factory = { ctx ->
         val loader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(ctx))
@@ -85,6 +107,15 @@ fun WebScene(page: String, state: String, modifier: Modifier = Modifier, focus: 
             webViewClient = object : WebViewClient() {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? = loader.shouldInterceptRequest(request.url)
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = !request.url.toString().startsWith(ModelSource.ORIGIN)
+                override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                    Log.w("VegaScene", "renderer for $page gone (crash=${detail.didCrash()}); recreating")
+                    ready = false
+                    if (web === view) web = null
+                    (view.parent as? ViewGroup)?.removeView(view)
+                    view.destroy()
+                    gone()
+                    return true
+                }
             }
             loadUrl("${ModelSource.ORIGIN}/assets/renderer/$page")
             web = this
@@ -93,7 +124,7 @@ fun WebScene(page: String, state: String, modifier: Modifier = Modifier, focus: 
     LaunchedEffect(ready, model) { if (ready && model != null) web?.evaluateJavascript("window.vega && window.vega.loadModel($model)", null) }
     LaunchedEffect(ready, state) { if (ready) web?.evaluateJavascript("window.vega && window.vega.apply($state)", null) }
     LaunchedEffect(ready, focus) { if (ready && focus != null) web?.evaluateJavascript("window.vega && window.vega.focus(${JsonPrimitive(focus)})", null) }
-    DisposableEffect(Unit) { onDispose { web?.destroy() } }
+    DisposableEffect(Unit) { onDispose { web?.destroy(); web = null } }
 }
 
 /** Last state handed to each scene in static (test) mode, so previews can render the same pages. */

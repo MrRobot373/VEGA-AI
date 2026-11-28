@@ -33,7 +33,10 @@ class ScreenshotTest {
         val vm = VegaController(ApplicationProvider.getApplicationContext())
         vm.store.updateUser { it.copy(theme = theme, wakeWord = false, speakReplies = false) }
         rule.setContent { VegaTheme(theme) { CompositionLocalProvider(LocalStaticRender provides true) { VegaRoot(vm) } } }
+        val looper = org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+        rule.waitUntil(30_000) { looper.idle(); vm.voiceReady.value }
         rule.runOnIdle { setup(vm) }
+        rule.waitUntil(30_000) { looper.idle(); vm.chat.value.count { it.fromUser } == vm.chat.value.count { !it.fromUser } || vm.chat.value.isEmpty() }
         rule.mainClock.advanceTimeBy(2500)
         rule.waitForIdle()
         rule.onRoot().captureRoboImage("build/screens/$name.png")

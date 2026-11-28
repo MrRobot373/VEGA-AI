@@ -32,6 +32,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -45,6 +48,7 @@ data class ChatLine(val fromUser: Boolean, val text: String, val status: Status 
 /** Small one-shot UI requests from the assistant (open a screen, frame a component). */
 data class UiRequest(val route: String? = null, val focus: String? = null, val id: Long = System.nanoTime())
 
+@OptIn(ExperimentalCoroutinesApi::class)
 /** Owns every long-lived component. One instance per process (see [VegaApp]). */
 class VegaController(val context: Context) : AssistantEnv {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -58,8 +62,16 @@ class VegaController(val context: Context) : AssistantEnv {
     val places = PlaceService(context)
     val calendarStore = CalendarStore(context)
     val sim = VehicleSimulator(scope, store.studio.value.active)
-    val nlu: Nlu = Nlu.load(context.assets.open("nlu/catalogue.json").bufferedReader().use { it.readText() }, store.studio.value.active.steering)
-    val assistant = Assistant(nlu, this)
+    /** The voice index (~3.7k phrases) is built off the main thread so start-up never blocks on it. */
+    private val nluJob = scope.async(Dispatchers.Default) {
+        Nlu.load(context.assets.open("nlu/catalogue.json").bufferedReader().use { it.readText() }, store.studio.value.active.steering)
+    }
+    private val _voiceReady = MutableStateFlow(false)
+    private val assistantJob = scope.async(Dispatchers.Default) { Assistant(nluJob.await(), this@VegaController).also { _voiceReady.value = true } }
+    val voiceReady: StateFlow<Boolean> = _voiceReady.asStateFlow()
+    /** Blocks only if used before the index is ready (screens opened in the first moments after launch). */
+    val nlu: Nlu get() = if (nluJob.isCompleted) nluJob.getCompleted() else runBlocking { nluJob.await() }
+    private val assistant: Assistant get() = if (assistantJob.isCompleted) assistantJob.getCompleted() else runBlocking { assistantJob.await() }
     val speechIn = SpeechInput(context)
     val speechOut = SpeechOutput(context)
 
@@ -86,7 +98,7 @@ class VegaController(val context: Context) : AssistantEnv {
         speechIn.onFinal = { text -> onUserText(text, viaVoice = true) }
         speechIn.onWake = { rest ->
             _sheetOpen.value = true
-            if (rest.isBlank()) { respond(assistant.handle("hey vega")) } else onUserText(rest, viaVoice = true)
+            if (rest.isBlank()) scope.launch { respond(assistantJob.await().handle("hey vega")) } else onUserText(rest, viaVoice = true)
         }
         speechIn.onError = { code ->
             when (code) {
@@ -136,13 +148,17 @@ class VegaController(val context: Context) : AssistantEnv {
         _sheetOpen.value = true
         addLine(true, text)
         speechIn.markProcessing()
-        val r = runCatching { assistant.handle(text) }.getOrElse { Reply("Something went wrong handling that.", "कुछ गड़बड़ हो गई।", Status.REJECTED) }
-        respond(r, speak = viaVoice || store.user.value.speakReplies)
+        scope.launch {
+            val a = assistantJob.await()
+            val r = runCatching { a.handle(text) }.getOrElse { Reply("Something went wrong handling that.", "कुछ गड़बड़ हो गई।", Status.REJECTED) }
+            respond(r, speak = viaVoice || store.user.value.speakReplies)
+        }
     }
 
     private fun respond(r: Reply, speak: Boolean = true) {
         lastLang = r.lang
         val text = r.text(r.lang)
+        if (com.vega.ivi.BuildConfig.DEBUG) android.util.Log.i("VegaAssistant", "reply intent=${r.intent} status=${r.status} text=${text.replace('\n', ' ')}")
         if (text.isNotBlank()) addLine(false, text, r.status)
         r.card?.let { showCard(it) }
         if (r.intent == "ivi.send.confirmed") (r.card as? Card.MessagePreview)?.let { m -> scope.launch { delay(1800); sendMessage(m.contact, m.body, m.app) } }
@@ -211,7 +227,7 @@ class VegaController(val context: Context) : AssistantEnv {
         assistant.cancelPending()
         store.updateStudio { it.copy(activeId = p.id) }
         sim.activate(p)
-        nlu.steering = p.steering
+        scope.launch { nluJob.await().steering = p.steering }
         toast("Activated ${p.name} (${p.powertrain.label}).")
     }
 
