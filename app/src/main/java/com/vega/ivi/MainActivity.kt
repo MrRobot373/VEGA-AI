@@ -51,6 +51,20 @@ class MainActivity : ComponentActivity() {
             add(if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE)
         }.filter { !has(it) }
         if (wanted.isNotEmpty()) permissions.launch(wanted.toTypedArray())
+        handleTestIntent(intent)
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        handleTestIntent(intent)
+    }
+
+    /** Debug builds only: drive VEGA from adb (`--es vega_text "..."`, `--es vega_route climate`) for on-device tests. */
+    private fun handleTestIntent(i: android.content.Intent?) {
+        if (!BuildConfig.DEBUG || i == null) return
+        i.getStringExtra("vega_text")?.let { vm.onUserText(it, viaVoice = false) }
+        i.getStringExtra("vega_route")?.let { vm.request(route = it) }
+        i.getStringExtra("vega_theme")?.let { t -> vm.store.updateUser { it.copy(theme = if (t == "light") com.vega.ivi.core.ThemeMode.LIGHT else com.vega.ivi.core.ThemeMode.DARK) } }
     }
 
     override fun onResume() {
