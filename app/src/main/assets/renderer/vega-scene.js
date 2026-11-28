@@ -238,6 +238,7 @@ function install(root, bindings, label) {
   disposeCar();
   car = normalise(root);
   const missing = applyBindings(root, bindings);
+  wake(800); // a model that loads asynchronously must draw once it arrives
   scene.add(car);
   badge.textContent = '';
   applyState(state, true);
@@ -291,15 +292,28 @@ function updateLamps() {
   setLamp('left', blinkL && blinkOn); setLamp('right', blinkR && blinkOn);
 }
 
+// Render on demand (see scene-common.js): draw only while a part moves, the camera animates, the car drives or a
+// blinker flashes, plus a short tail after any new state or touch.
 const clock = new THREE.Clock();
+let scheduled = false, activeUntil = 0, visible = !document.hidden;
+function wake(ms = 400) {
+  activeUntil = Math.max(activeUntil, performance.now() + ms);
+  if (!scheduled && visible) { scheduled = true; clock.getDelta(); requestAnimationFrame(frame); }
+}
+document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) wake(); });
+for (const ev of ['pointerdown', 'pointermove', 'wheel']) window.addEventListener(ev, () => wake(1200), { passive: true });
+controls.addEventListener('change', () => wake());
 let lastBlink = 0;
 const tmpQ = new THREE.Quaternion();
 function frame(now) {
-  requestAnimationFrame(frame);
+  scheduled = false;
+  if (!visible) return;
+  let busy = userInteracting || !!camAnim;
   const dt = Math.min(clock.getDelta(), 0.05);
   if (now - lastBlink > 380) { blinkOn = !blinkOn; lastBlink = now; }
   for (const [id, b] of Object.entries(bound)) {
     if (b.current !== b.target) {
+      busy = true;
       const step = dt * 1000 / b.durationMs;
       b.current = b.current < b.target ? Math.min(b.target, b.current + step) : Math.max(b.target, b.current - step);
       if (b.current === b.target) post({ type: 'reached', target: id, value: b.target });
@@ -309,6 +323,8 @@ function frame(now) {
     b.node.quaternion.copy(b.base).multiply(tmpQ);
   }
   const speed = (state.speedKmh || 0) / 3.6;
+  const L = state.lights || {};
+  if (speed > 0.01 || L.hazard || L.left || L.right) busy = true;
   for (const w of wheels) w.rotateX(-speed * dt / 0.36);
   updateLamps();
   if (camAnim) {
@@ -317,22 +333,24 @@ function frame(now) {
     controls.target.lerpVectors(camAnim.fromTgt, camAnim.toTgt, e);
     if (t >= 1) camAnim = null;
   }
-  controls.update();
+  if (controls.update()) busy = true; // damping still settling
   hs.update();
   renderer.render(scene, camera);
+  if (busy || now < activeUntil) { scheduled = true; requestAnimationFrame(frame); }
 }
-requestAnimationFrame(frame);
+wake(1500);
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  wake();
 });
 
 window.vega = {
-  loadModel,
-  apply: (s) => applyState(s, false),
-  focus: (id) => { if (!userInteracting) goView(id || 'home'); },
+  loadModel: (spec) => { loadModel(spec); wake(); },
+  apply: (s) => { applyState(s, false); wake(); },
+  focus: (id) => { if (!userInteracting) goView(id || 'home'); wake(); },
   _debug: () => ({ bound: Object.fromEntries(Object.entries(bound).map(([k, b]) => [k, b.current])), lamps: Object.keys(lamps) }),
 };
 post({ type: 'ready' });

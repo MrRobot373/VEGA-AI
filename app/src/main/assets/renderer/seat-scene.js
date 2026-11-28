@@ -3,7 +3,7 @@
 import { createStage, buildSeat, contactShadow, post } from './scene-common.js';
 import { OrbitControls } from './lib/addons/controls/OrbitControls.js';
 
-const { THREE, scene, camera, renderer, onFrame } = createStage({ fov: 28 });
+const { THREE, scene, camera, renderer, onFrame, wake } = createStage({ fov: 28 });
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enablePan = false; controls.enableZoom = false; controls.enableDamping = true;
 controls.minPolarAngle = 0.9; controls.maxPolarAngle = 1.45;
@@ -76,20 +76,23 @@ onFrame((dt, now) => {
   const rate = target.heat * 22 + target.vent * 26;
   spawnAcc += rate * dt;
   while (spawnAcc > 1) { spawnAcc -= 1; spawn(target.vent > 0 && (target.heat === 0 || Math.random() < 0.5)); }
+  let alive = false;
   for (let i = 0; i < N; i++) {
     if (life[i] <= 0) continue;
+    alive = true;
     life[i] -= dt * (kind[i] > 0.5 ? 1.1 : 0.8);
     pos[i * 3] += vel[i * 3] * dt; pos[i * 3 + 1] += vel[i * 3 + 1] * dt; pos[i * 3 + 2] += vel[i * 3 + 2] * dt;
     if (kind[i] < 0.5) pos[i * 3] += Math.sin(now / 300 + i) * 0.0006;
     if (life[i] < 0) life[i] = 0;
   }
   geo.attributes.position.needsUpdate = true; geo.attributes.life.needsUpdate = true; geo.attributes.kind.needsUpdate = true;
-  controls.update();
+  const moved = controls.update();
   t0 += dt;
+  return alive || moved || !!(target.massage || target.heat || target.vent);
 });
 
 window.vega = {
-  apply(s) { if (s && s.seat) target = { ...target, ...s.seat }; },
+  apply(s) { if (s && s.seat) target = { ...target, ...s.seat }; wake(2500); }, // easing settles in ~2 s
   focus() {},
   loadModel() {},
 };

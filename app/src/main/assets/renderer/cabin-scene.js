@@ -10,7 +10,7 @@ const style = document.createElement('style'); style.textContent = HOTSPOT_CSS +
 .seatbtn .lv i.on{opacity:1}`;
 document.head.appendChild(style);
 
-const { THREE, scene, camera, renderer, onFrame } = createStage({ fov: 30 });
+const { THREE, scene, camera, renderer, onFrame, wake } = createStage({ fov: 30 });
 function frameCamera() {
   const a = window.innerWidth / Math.max(1, window.innerHeight);
   const h = a >= 1.2 ? 5.3 : 5.3 * (1.2 / a);
@@ -136,8 +136,10 @@ onFrame((dt, now) => {
     spawnAcc += dt * fan * 22 * streams.length;
     while (spawnAcc > 1 && streams.length) { spawnAcc -= 1; const s = streams[(Math.random() * streams.length) | 0]; emit(s[0], s[1], s[2], speed); }
   }
+  let alive = false;
   for (let i = 0; i < N; i++) {
     if (life[i] <= 0) continue;
+    alive = true;
     life[i] -= dt / maxLife[i];
     vel[i * 3] *= 0.995; vel[i * 3 + 2] *= 0.995; vel[i * 3 + 1] -= 0.04 * dt;
     pos[i * 3] += vel[i * 3] * dt; pos[i * 3 + 1] += vel[i * 3 + 1] * dt; pos[i * 3 + 2] += vel[i * 3 + 2] * dt;
@@ -155,6 +157,7 @@ onFrame((dt, now) => {
   for (const l of defrostLines.children) l.material.opacity += ((h.defrostRear ? 0.85 : 0) - l.material.opacity) * (1 - Math.pow(0.02, dt));
   glassMat.opacity += (((h.defrostFront || h.airflow === 'WINDSHIELD') && h.power ? 0.22 : 0.12) - glassMat.opacity) * 0.05;
   hs.update();
+  return on || alive;
 });
 
 // --- seat heater hotspots ---------------------------------------------------------------------
@@ -196,6 +199,7 @@ window.vega = {
   apply(s) {
     if (!s) return;
     st = { ...st, ...s };
+    wake(3000); // colour and glow transitions settle in ~3 s
     if (s.accent) { document.body.style.setProperty('--accent', s.accent); screenMat.color.set(s.accent); }
     applyTheme(st.theme);
     refreshHotspots();

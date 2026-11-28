@@ -26,19 +26,30 @@ export function createStage({ fov = 32, exposure = 1.0 } = {}) {
     camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
+  // Render on demand. A WebView whose canvas redraws every vsync makes the host app redraw the whole cockpit 60×/s
+  // (battery, heat, jank on head units), so a scene draws only while something moves: a frame callback returning
+  // true (live particles, easing), or a wake() after new state, input or resize.
   const frames = [];
   const clock = new THREE.Clock();
-  let visible = true;
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+  let visible = !document.hidden, scheduled = false, activeUntil = 0;
+  function wake(ms = 400) {
+    activeUntil = Math.max(activeUntil, performance.now() + ms);
+    if (!scheduled && visible) { scheduled = true; clock.getDelta(); requestAnimationFrame(loop); }
+  }
   function loop(now) {
-    requestAnimationFrame(loop);
+    scheduled = false;
     if (!visible) return;
     const dt = Math.min(clock.getDelta(), 0.05);
-    for (const f of frames) f(dt, now);
+    let busy = false;
+    for (const f of frames) busy = f(dt, now) === true || busy;
     renderer.render(scene, camera);
+    if (busy || now < activeUntil) { scheduled = true; requestAnimationFrame(loop); }
   }
-  requestAnimationFrame(loop);
-  return { THREE, renderer, scene, camera, onFrame: (f) => frames.push(f) };
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) wake(); });
+  for (const ev of ['pointerdown', 'pointermove', 'wheel']) window.addEventListener(ev, () => wake(1200), { passive: true });
+  window.addEventListener('resize', () => wake());
+  wake(1500);
+  return { THREE, renderer, scene, camera, wake, onFrame: (f) => { frames.push(f); wake(); } };
 }
 
 /** Soft contact shadow as a static texture (no shadow maps: cheap on IVI GPUs). */
