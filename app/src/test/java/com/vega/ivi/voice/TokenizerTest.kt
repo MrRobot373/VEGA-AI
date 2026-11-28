@@ -33,3 +33,35 @@ class TokenizerTest {
         println("TOKENIZER checked $n strings")
     }
 }
+
+/** Normalizer.clean must match the regex chain it replaced, except the old degree bug ("22° pe" -> "22 degreepe"). */
+class CleanTest {
+    private fun old(light: String) = light.replace(Regex("(\\d)\\s*%"), "$1 percent")
+        .replace(Regex("(\\d)\\s*°\\s*c?"), "$1 degree")
+        .replace(Regex("[?!,;:\"()।|]+"), " ")
+        .replace(Regex("\\s+"), " ").trim()
+
+    @Test fun matchesOldPipelineOnCatalogue() {
+        val json = kotlinx.serialization.json.Json.parseToJsonElement(java.io.File("src/main/assets/nlu/catalogue.json").readText())
+        val all = mutableListOf<String>()
+        fun walk(e: kotlinx.serialization.json.JsonElement) { when (e) {
+            is kotlinx.serialization.json.JsonPrimitive -> if (e.isString) all += e.content
+            is kotlinx.serialization.json.JsonArray -> e.forEach { walk(it) }
+            is kotlinx.serialization.json.JsonObject -> e.values.forEach { walk(it) }
+        } }
+        walk(json)
+        val diffs = all.map { com.vega.ivi.voice.nlu.Text.fold(it) }.filter { old(it) != com.vega.ivi.voice.nlu.Normalizer.clean(it) }
+        println("CLEAN diffs=${diffs.size} ${diffs.take(5)}")
+        org.junit.Assert.assertTrue(diffs.toString(), diffs.isEmpty())
+    }
+
+    @Test fun degreeAndPercentCases() {
+        val c = com.vega.ivi.voice.nlu.Normalizer::clean
+        org.junit.Assert.assertEquals("set 22 degree", c("set 22°c"))
+        org.junit.Assert.assertEquals("set 22 degree", c("set 22 ° C"))
+        org.junit.Assert.assertEquals("22 degree pe karo", c("22° pe karo"))     // old regex gave "22 degreepe karo"
+        org.junit.Assert.assertEquals("22 degree cool", c("22° cool"))
+        org.junit.Assert.assertEquals("fan 50 percent", c("fan 50 %"))
+        org.junit.Assert.assertEquals("hello vega how are you", c("  hello, vega! (how are you?)  "))
+    }
+}

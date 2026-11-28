@@ -105,7 +105,9 @@ import com.vega.ivi.vehicle.Status
 import com.vega.ivi.vehicle.VehicleCommand
 import com.vega.ivi.voice.MicState
 import com.vega.ivi.voice.nlu.Quantity
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -233,7 +235,8 @@ fun TopStatus(vm: VegaController, modifier: Modifier) {
     val s by vm.sim.state.collectAsState()
     val mic by vm.speechIn.state.collectAsState()
     val time by produceState(LocalTime.now().withSecond(0).withNano(0)) { while (true) { value = LocalTime.now().withSecond(0).withNano(0); delay(5_000) } }
-    val online by produceState(true, vm) { while (true) { value = isOnline(vm.context); delay(5_000) } }
+    // Binder call to the connectivity service: off the main thread, a busy system_server must not freeze the UI.
+    val online by produceState(true, vm) { while (true) { value = withContext(Dispatchers.IO) { isOnline(vm.context) }; delay(5_000) } }
     Row(modifier.padding(top = 18.dp, end = 22.dp).clip(RoundedCornerShape(14.dp)).background(V.c.surface.copy(alpha = 0.92f)).padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         if (user.privacyMode) Icon(Icons.Default.VisibilityOff, "Privacy mode on", tint = V.c.text2, modifier = Modifier.size(18.dp))

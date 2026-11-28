@@ -64,7 +64,9 @@ class VegaController(val context: Context) : AssistantEnv {
     val sim = VehicleSimulator(scope, store.studio.value.active)
     /** The voice index (~3.7k phrases) is built off the main thread so start-up never blocks on it. */
     private val nluJob = scope.async(Dispatchers.Default) {
+        val t0 = SystemClock.elapsedRealtime()
         Nlu.load(context.assets.open("nlu/catalogue.json").bufferedReader().use { it.readText() }, store.studio.value.active.steering)
+            .also { android.util.Log.i("VegaAssistant", "NLU ready: ${it.entries.size} commands in ${SystemClock.elapsedRealtime() - t0} ms") }
     }
     private val _voiceReady = MutableStateFlow(false)
     private val assistantJob = scope.async(Dispatchers.Default) { Assistant(nluJob.await(), this@VegaController).also { _voiceReady.value = true } }

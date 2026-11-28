@@ -303,7 +303,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         val SEAT_AXES = setOf("front", "rear", "up", "down", "backrest", "lumbar", "headrest", "heat", "ventilation",
             "massage", "fold", "unfold", "tilt", "height", "#num", "memory", "cushion", "slide", "upright", "cool", "warm", "easy")
         private val PLACEHOLDER = Regex("\\{[^}]*\\}")
-        fun stripPlaceholders(s: String) = PLACEHOLDER.replace(s, " ")
+        fun stripPlaceholders(s: String) = if ('{' in s) PLACEHOLDER.replace(s, " ") else s // regex only when needed
         val JSON = Json { ignoreUnknownKeys = true }
         fun load(json: String, steering: SteeringSide = SteeringSide.RHD) = Nlu(JSON.decodeFromString(CatFile.serializer(), json), steering)
     }

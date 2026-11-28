@@ -18,12 +18,6 @@ data class Normalized(
 enum class Lang { EN, HI }
 
 object Normalizer {
-    // Compiled once: normalize() runs for every catalogue phrase when the index is built.
-    private val PERCENT = Regex("(\\d)\\s*%")
-    private val DEGREE = Regex("(\\d)\\s*°\\s*c?")
-    private val PUNCT = Regex("[?!,;:\"()।|]+")
-    private val SPACES = Regex("\\s+")
-
     private val WAKE = Regex("^(?:(?:hey|hi|ok|okay|हे|हाय|ओके)\\s+)?(?:vega|veega|wega|vegaa|वेगा|वीगा|वेगा)\\b[\\s,]*", RegexOption.IGNORE_CASE)
 
     private val EN_NUM = mapOf(
@@ -62,14 +56,49 @@ object Normalizer {
         return if (words.any { it in Lexicon.HINGLISH_MARKERS }) Lang.HI else Lang.EN
     }
 
-    fun stripWake(s: String): String = WAKE.replace(s.trim(), "").trim()
+    private val WAKE_NAMES = listOf("vega", "veega", "wega", "वेगा", "वीगा")
+
+    /** Removes a leading "hey Vega". The regex only runs when the text could contain the name (index build is hot). */
+    fun stripWake(s: String): String {
+        val t = s.trim()
+        val lower = t.lowercase()
+        return if (WAKE_NAMES.none { it in lower }) t else WAKE.replace(t, "").trim()
+    }
+
+    private const val PUNCT = "?!,;:\"()।|"
+
+    /**
+     * "22%" -> "22 percent", "22°c" / "22 °" -> "22 degree", punctuation to spaces, whitespace collapsed.
+     * Hand-written (no regex) because normalize() runs for every catalogue phrase at startup, and regex on Android is
+     * slow enough there to delay voice readiness by minutes on a weak head unit.
+     */
+    internal fun clean(s: String): String {
+        val sb = StringBuilder(s.length + 16)
+        fun lastNonSpaceIsDigit(): Boolean { var k = sb.length - 1; while (k >= 0 && sb[k] == ' ') k--; return k >= 0 && sb[k].isDigit() }
+        fun trimEnd() { while (sb.isNotEmpty() && sb[sb.length - 1] == ' ') sb.setLength(sb.length - 1) }
+        var i = 0
+        while (i < s.length) {
+            val c = s[i]
+            when {
+                c == '%' && lastNonSpaceIsDigit() -> { trimEnd(); sb.append(" percent") }
+                c == '°' && lastNonSpaceIsDigit() -> {
+                    trimEnd(); sb.append(" degree")
+                    // swallow an optional unit letter: "22°c", "22° C" (but not the c of a following word like "cool")
+                    var j = i + 1
+                    while (j < s.length && s[j].isWhitespace()) j++
+                    if (j < s.length && (s[j] == 'c' || s[j] == 'C') && (j + 1 == s.length || !s[j + 1].isLetter())) i = j
+                }
+                c in PUNCT || c.isWhitespace() -> if (sb.isNotEmpty() && sb[sb.length - 1] != ' ') sb.append(' ')
+                else -> sb.append(c)
+            }
+            i++
+        }
+        trimEnd()
+        return sb.toString()
+    }
 
     fun normalize(raw: String): Normalized {
-        var light = Text.fold(stripWake(raw))
-        light = light.replace(PERCENT, "$1 percent")
-            .replace(DEGREE, "$1 degree")
-            .replace(PUNCT, " ")
-            .replace(SPACES, " ").trim()
+        val light = clean(Text.fold(stripWake(raw)))
         val words = Lexicon.tokenize(light)
 
         // 1) numbers (Hindi number words only next to a unit, so "kar do" stays a verb)
