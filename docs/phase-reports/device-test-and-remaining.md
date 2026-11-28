@@ -29,7 +29,34 @@ Bugs 3, 4 and 6 would also have cost battery, heat and smoothness on a real head
 
 ## Results
 
-RESULTS_PLACEHOLDER
+Final run: the build with all six fixes, one app process for the whole run, NLU already loaded. Commands were sent as text; there is no microphone in the emulator.
+
+| Command | VEGA's reply on the device | Verdict |
+|---|---|---|
+| hello | Good evening! How can I help? | ✅ |
+| open the driver door | Opening the driver door (simulated). | ✅ |
+| dikki kholo | डिक्की खोल रही हूँ। | ✅ Hinglish → Hindi reply |
+| AC 22 degree pe set karo | तापमान 22 डिग्री कर दिया। | ✅ |
+| ambient light blue karo | एम्बिएंट लाइट नीली कर दी। | ✅ |
+| adjust my seat | How should I adjust the driver seat? Forward, back, up, down, or recline? | ✅ follow-up question |
+| aage karo | कौन सी सीट: ड्राइवर या पैसेंजर? | ⚠️ Arrived 88 s later because the emulator is slow. The follow-up window is 25 s, so VEGA correctly asked which seat. The script counted it as a pass from the intent name. |
+| message Yash that I am on my way | Message to Yash on WhatsApp: "I am on my way". Shall I send it? | ✅ |
+| no | There's nothing waiting for confirmation. | ❌ Same timing artefact: the confirmation had expired, so nothing was sent (safe). Covered at normal speed by `AssistantDialogueTest`. |
+| call Yash | Calling Yash (demo contact). | ✅ |
+| what is the notification, read it | You have no new messages. To read WhatsApp or Telegram messages, allow notification access… | ✅ Honest: no access on the emulator |
+| play Hanuman Chalisa on YouTube | YouTube isn't installed on this head unit. | ✅ Honest: the emulator has no YouTube |
+| play music locally on Mohammed Rafi | I couldn't find Mohammed Rafi in your downloaded music. | ✅ Honest: no songs on the emulator |
+| open the maps from my location to railway station | Starting navigation to railway station. | ✅ |
+| close all windows and turn on the AC | Closing all windows. AC on. | ✅ Two-part command split |
+| तापमान बाईस डिग्री कर दो | तापमान 22 डिग्री कर दिया। | ✅ Hindi number word |
+| turn on privacy mode | Privacy mode on. I'll only tell you who messaged, not what they wrote. | ✅ |
+
+- **Score:** 16 of 17 by the script. 15 are clean passes; the other two (`aage karo` and `no`) both hit the 25 s follow-up window. Most replies arrived within 1–2 s once the NLU was loaded.
+- **Stability:** 0 VEGA crashes, 0 VEGA ANRs, same process from start to end.
+- **3D renderer:** the WebView renderer crashed under the software GPU. VEGA recovered each time and, after the third crash, showed the "3D view unavailable" panel instead of crashing. The 3D views themselves could not be judged on this emulator; they are verified in headless Chromium and need a real GPU.
+- **Screens:** Vehicle (Controls, Climate, Seats), Music, Settings and Energy all open and render correctly (`docs/screenshots/device-emulator-run.jpg`). The "Quickstep isn't responding" dialogs in those captures are the emulator's own launcher, not VEGA.
+- **Microphone:** the emulator has no speech recogniser, and VEGA says so ("Speech recognition isn't available here. Type instead.").
+- **Not testable here:** wake word and real speech, YouTube/Spotify/WhatsApp handoffs (apps not installed), map tiles (no DNS in the emulator), real performance.
 
 ## What remains
 

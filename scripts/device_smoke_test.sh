@@ -30,7 +30,7 @@ run() {
   $ADB logcat -d >> "$OUT/logcat.txt"
   log "      -> ${txt:-(no reply)} [${i}s]"
   shot "$n"
-  if echo "$txt" | grep -qiE "$expect"; then pass=$((pass+1)); log "PASS  $cmd"; else fail=$((fail+1)); log "FAIL  $cmd  (expected /$expect/)"; echo "$txt" | tail -8 | sed 's/^/        /' | tee -a "$OUT/report.txt"; fi
+  if echo "$txt" | sed "s/.*text=//" | grep -qiE "$expect"; then pass=$((pass+1)); log "PASS  $cmd"; else fail=$((fail+1)); log "FAIL  $cmd  (expected /$expect/)"; echo "$txt" | tail -8 | sed 's/^/        /' | tee -a "$OUT/report.txt"; fi
 }
 
 run 01 "hello" "Good (morning|afternoon|evening)"
