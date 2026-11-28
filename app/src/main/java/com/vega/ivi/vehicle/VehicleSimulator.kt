@@ -143,10 +143,18 @@ class VehicleSimulator(private val scope: CoroutineScope, initial: VehicleProfil
 
     private var slowMs = 0L
 
+    private fun anyMoving(s: VehicleState) =
+        s.doors.values.any { it.moving } || s.windows.values.any { it.moving } || s.hood.moving || s.trunk.moving ||
+            s.glovebox.moving || s.fuelFlap.moving || s.chargeFlap.moving || s.cngFlap.moving || s.sunroof.moving ||
+            s.sunshade.moving || s.mirrorsFolded.moving
+
     private fun tick(dt: Long) {
         val before = _state.value
+        slowMs += dt
+        // Idle fast path: nothing in motion and no slow step due -> no allocation, no state comparison.
+        if (slowMs < SLOW_TICK_MS && pendingDone.isEmpty() && !anyMoving(before)) return
         var s = before
-        s = s.copy(
+        if (anyMoving(before)) s = s.copy(
             doors = s.doors.mapValues { step(it.value, dt, durations.getValue("door")) },
             windows = s.windows.mapValues { step(it.value, dt, durations.getValue("window")) },
             hood = step(s.hood, dt, durations.getValue("hood")), trunk = step(s.trunk, dt, durations.getValue("trunk")),
@@ -158,7 +166,6 @@ class VehicleSimulator(private val scope: CoroutineScope, initial: VehicleProfil
         )
         // Slow physics (cabin temperature, charging, driving) runs at 1 Hz and settles exactly, so an idle car stops
         // publishing new states: a value that only crept towards its target kept the whole cockpit redrawing 20×/s.
-        slowMs += dt
         if (slowMs >= SLOW_TICK_MS) { s = slowTick(s, slowMs); slowMs = 0 }
         if (s != before) _state.value = s
         // completion events
