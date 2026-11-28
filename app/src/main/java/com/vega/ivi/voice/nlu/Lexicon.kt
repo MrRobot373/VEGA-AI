@@ -7,7 +7,6 @@ package com.vega.ivi.voice.nlu
  * words expands to two tokens. Variants are folded with [Text.fold] before use.
  */
 object Lexicon {
-    private val TOKEN = Regex("[\\p{L}\\p{M}\\p{N}°%/'.]+")
     private val RAW = """
         on = open | opened | opening | opens | kholo | khol | kholdo | khole | kholna | kholiye | khulvao | ughado | खोलो | खोल | खोलें | खोलना | खोलिए | on | chalu | chaalu | चालू | start | shuru | शुरू | enable | activate | activated | jalao | jala | जलाओ | lagao | लगाओ | chalao | chalaao | चलाओ | turn on | switch on | power on | turn it on | on karo | on kar do | chalu karo | chalu kar do | start karo | शुरू करो | चालू करो
         off = close | closed | closing | shut | off | band | bandh | बंद | बन्द | disable | deactivate | bujhao | बुझाओ | turn off | switch off | turn it off | power off | band karo | band kar do | off karo | off kar do | बंद करो | बंद कर दो
@@ -164,6 +163,33 @@ object Lexicon {
         phrases.values.forEach { l -> l.sortByDescending { it.first.size } }
     }
 
-    fun tokenize(s: String): List<String> =
-        TOKEN.findAll(s).map { it.value.trim('.', '\'') }.filter { it.isNotEmpty() }.toList()
+    /**
+     * Splits into runs of letters, combining marks, digits and ° % / ' . (same result as the regex
+     * `[\p{L}\p{M}\p{N}°%/'.]+`, trimmed of '.' and '\''). Hand-written because the catalogue index tokenizes thousands
+     * of phrases at startup, and on Android each regex match allocates a native ICU matcher: that took minutes.
+     */
+    fun tokenize(s: String): List<String> {
+        val out = ArrayList<String>()
+        var start = -1
+        var i = 0
+        while (i <= s.length) {
+            val cp = if (i < s.length) s.codePointAt(i) else -1
+            val inToken = cp >= 0 && isTokenChar(cp)
+            if (inToken && start < 0) start = i
+            if (!inToken && start >= 0) {
+                val t = s.substring(start, i).trim('.', '\'')
+                if (t.isNotEmpty()) out += t
+                start = -1
+            }
+            i += if (cp >= 0) Character.charCount(cp) else 1
+        }
+        return out
+    }
+
+    private fun isTokenChar(cp: Int): Boolean = when (Character.getType(cp).toByte()) {
+        Character.UPPERCASE_LETTER, Character.LOWERCASE_LETTER, Character.TITLECASE_LETTER, Character.MODIFIER_LETTER,
+        Character.OTHER_LETTER, Character.NON_SPACING_MARK, Character.ENCLOSING_MARK, Character.COMBINING_SPACING_MARK,
+        Character.DECIMAL_DIGIT_NUMBER, Character.LETTER_NUMBER, Character.OTHER_NUMBER -> true
+        else -> cp == '°'.code || cp == '%'.code || cp == '/'.code || cp == '\''.code || cp == '.'.code
+    }
 }

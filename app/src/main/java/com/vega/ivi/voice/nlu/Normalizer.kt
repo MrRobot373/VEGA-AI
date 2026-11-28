@@ -18,6 +18,12 @@ data class Normalized(
 enum class Lang { EN, HI }
 
 object Normalizer {
+    // Compiled once: normalize() runs for every catalogue phrase when the index is built.
+    private val PERCENT = Regex("(\\d)\\s*%")
+    private val DEGREE = Regex("(\\d)\\s*°\\s*c?")
+    private val PUNCT = Regex("[?!,;:\"()।|]+")
+    private val SPACES = Regex("\\s+")
+
     private val WAKE = Regex("^(?:(?:hey|hi|ok|okay|हे|हाय|ओके)\\s+)?(?:vega|veega|wega|vegaa|वेगा|वीगा|वेगा)\\b[\\s,]*", RegexOption.IGNORE_CASE)
 
     private val EN_NUM = mapOf(
@@ -60,10 +66,10 @@ object Normalizer {
 
     fun normalize(raw: String): Normalized {
         var light = Text.fold(stripWake(raw))
-        light = light.replace(Regex("(\\d)\\s*%"), "$1 percent")
-            .replace(Regex("(\\d)\\s*°\\s*c?"), "$1 degree")
-            .replace(Regex("[?!,;:\"()।|]+"), " ")
-            .replace(Regex("\\s+"), " ").trim()
+        light = light.replace(PERCENT, "$1 percent")
+            .replace(DEGREE, "$1 degree")
+            .replace(PUNCT, " ")
+            .replace(SPACES, " ").trim()
         val words = Lexicon.tokenize(light)
 
         // 1) numbers (Hindi number words only next to a unit, so "kar do" stays a verb)
