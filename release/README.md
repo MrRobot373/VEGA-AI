@@ -2,9 +2,18 @@
 
 **File:** `VEGA-demo-arm64.apk` (87 MB, 64-bit ARM, so almost any phone from the last ~6 years).
 
-- Built 29 Nov from branch `claude/shared-conversation-link-de7rnb`. All 73 unit tests pass.
+- Built 29 Nov (second build) from branch `claude/shared-conversation-link-de7rnb`. All 76 unit tests pass.
 - Signed with the Android debug key: fine for testing, not for the Play Store.
-- SHA-256: `98996a1226ac4100d35647305932808b39964c4e026dadf97bcd0a1c2984fd0b`
+- SHA-256: `38214730fb3ee8f76c5d8c6f5ab77ebd135e72a290029bbed92ddabf96772575`
+
+## Fixed after the first phone test
+
+| Problem on the phone | Cause | Fix |
+|---|---|---|
+| Google kept beeping | "Hey VEGA" was on by default. It works by restarting Google's recogniser in a loop: every few seconds, with a beep each time, and it held the microphone when you pressed the mic button. | Off by default (also switched off once on phones that had the first build). Settings → VEGA assistant still offers it, marked experimental. Use the **mic button**. |
+| Plain English understood badly | "Auto" language actually sent Hindi (`hi-IN`) to Google, so English came back as Hindi words or in Devanagari ("ओपन द डोर"), which VEGA mostly didn't understand. | "Auto" now listens in Indian English (which also writes Hinglish in Roman letters), plus Android's official Hindi switch on Android 13+. English written in Devanagari is also understood now. |
+
+Install the new APK over the old one (same signature, settings kept). For mostly pure Hindi, set Settings → VEGA assistant → Language → **Hindi**.
 
 ## Install on the phone
 
@@ -35,7 +44,8 @@ The app runs in landscape. On a phone the whole car UI is drawn smaller so it fi
 ## Known on a phone
 
 - **Car controls are a simulation.** Doors, AC and seats move in VEGA's 3D view, not a real car.
-- **"Hey VEGA" uses the phone's Google speech recogniser.** Push-to-talk (mic button) is the reliable way.
+- **"Hey VEGA" is off.** Turning it on makes Google's recogniser beep every few seconds; a proper wake word needs a custom-trained model (`tools/kws-eval/README.md`).
+- **If an answer is wrong, look at the grey line above it:** that is what Google heard. Wrong words there are a recognition problem, not VEGA's understanding. Settings → Troubleshooting → "Last voice turn" shows where the time went.
 - **The on-device AI (Qwen) is not included.** The model is 614 MB and is installed separately on a debug build (`scripts/install_llm_model.sh`). Without it, English chat VEGA doesn't understand gets the normal "I didn't catch that".
 - **The 3D car is the original placeholder model.** The licensed GLB is not bundled.
 - **The map needs internet** for its tiles.

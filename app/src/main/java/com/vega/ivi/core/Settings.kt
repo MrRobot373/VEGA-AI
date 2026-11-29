@@ -12,7 +12,11 @@ import java.io.File
 import java.security.MessageDigest
 
 @Serializable enum class ThemeMode { DARK, LIGHT, AUTO }
-@Serializable enum class VoiceLang(val label: String, val tag: String) { AUTO("Hindi + English (auto)", "hi-IN"), HI("Hindi", "hi-IN"), EN("English (India)", "en-IN") }
+/**
+ * Recogniser language. AUTO listens in Indian English (which also writes Hinglish in Roman letters, the form VEGA
+ * understands best) and, on Android 13+, lets the recogniser switch to Hindi. Pure Hindi speakers choose HI.
+ */
+@Serializable enum class VoiceLang(val label: String, val tag: String) { AUTO("Hindi + English (auto)", "en-IN"), HI("Hindi", "hi-IN"), EN("English (India)", "en-IN") }
 @Serializable enum class MusicApp(val label: String) { SPOTIFY("Spotify"), YT_MUSIC("YouTube Music"), YOUTUBE("YouTube"), LOCAL("VEGA Music (local)") }
 @Serializable enum class MessagingApp(val label: String) { WHATSAPP("WhatsApp"), TELEGRAM("Telegram"), SMS("SMS") }
 @Serializable enum class NavApp(val label: String) { GOOGLE_MAPS("Google Maps (installed app)"), IN_APP("VEGA map") }
@@ -22,7 +26,8 @@ import java.security.MessageDigest
 data class UserSettings(
     val theme: ThemeMode = ThemeMode.DARK,
     val voiceLang: VoiceLang = VoiceLang.AUTO,
-    val wakeWord: Boolean = true,
+    /** Continuous "Hey VEGA" through Google's recogniser: it restarts every few seconds and most phones beep each time. */
+    val wakeWord: Boolean = false,
     val speakReplies: Boolean = true,
     val speechRate: Float = 1.0f,
     val privacyMode: Boolean = false,
@@ -44,7 +49,11 @@ data class UserSettings(
     val reducedMotion: Boolean = false,
     /** Learned steering-wheel voice key code (0 = the standard voice-assist keys). */
     val voiceKeyCode: Int = 0,
+    /** Bumped when a default changes in a way that must reach existing installs (see SettingsStore.migrate). */
+    val version: Int = SETTINGS_VERSION,
 )
+
+const val SETTINGS_VERSION = 2
 
 /** Protected Master Studio configuration: client profiles and the active one. */
 @Serializable
@@ -62,7 +71,13 @@ class SettingsStore(private val context: Context) {
     private val userFile = File(context.filesDir, "settings.json")
     private val studioFile = File(context.filesDir, "studio.json")
 
-    private val _user = MutableStateFlow(load(userFile) { json.decodeFromString(UserSettings.serializer(), it) } ?: UserSettings())
+    private val _user = MutableStateFlow((load(userFile) { json.decodeFromString(UserSettings.serializer(), it) } ?: UserSettings()).let(::migrate))
+
+    /**
+     * v2 (29 Nov): "Hey VEGA" off by default. Field test: Google's recogniser restarted in a loop and beeped every few
+     * seconds, and it held the microphone when the driver pressed the mic button.
+     */
+    private fun migrate(u: UserSettings): UserSettings = if (u.version >= SETTINGS_VERSION) u else u.copy(wakeWord = false, version = SETTINGS_VERSION)
     val user: StateFlow<UserSettings> = _user.asStateFlow()
     private val _studio = MutableStateFlow(load(studioFile) { json.decodeFromString(StudioConfig.serializer(), it) } ?: StudioConfig())
     val studio: StateFlow<StudioConfig> = _studio.asStateFlow()

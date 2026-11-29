@@ -152,7 +152,7 @@ class VegaController(val context: Context) : AssistantEnv {
         }
         scope.launch { sim.events.collect { e -> if (e is SimEvent.MotionDone) addLine(false, if (lastLang == Lang.HI) e.hi else e.en, Status.DONE) } }
         scope.launch { NotificationHub.incoming.collect { n -> if (n != null) announce(n) } }
-        scope.launch { store.user.collect { u -> speechIn.languageTag = u.voiceLang.tag; speechOut.rate = u.speechRate } }
+        scope.launch { store.user.collect { u -> speechIn.languageTag = u.voiceLang.tag; speechIn.allowLanguageSwitch = u.voiceLang == VoiceLang.AUTO; speechOut.rate = u.speechRate } }
         scope.launch { library.scan() }
     }
 

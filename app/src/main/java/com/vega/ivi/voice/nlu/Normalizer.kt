@@ -98,8 +98,12 @@ object Normalizer {
     }
 
     fun normalize(raw: String): Normalized {
-        val light = clean(Text.fold(stripWake(raw)))
-        val words = Lexicon.tokenize(light)
+        // English spoken to a Hindi recogniser arrives in Devanagari ("ओपन द डोर"): turn the loanwords back into English
+        // (a Hindi sentence keeps its own words for places, names and messages; the loanwords only help understanding)
+        val base = clean(Text.fold(stripWake(raw)))
+        val (latin, englishInDevanagari) = Loanwords.toLatin(base)
+        val light = if (englishInDevanagari) latin else base
+        val words = Lexicon.tokenize(latin)
 
         // 1) numbers (Hindi number words only next to a unit, so "kar do" stays a verb)
         val quantities = mutableListOf<Quantity>()
@@ -147,6 +151,6 @@ object Normalizer {
             }
             i++
         }
-        return Normalized(raw, light, out, quantities, color, langOf(raw, out))
+        return Normalized(raw, light, out, quantities, color, if (englishInDevanagari) Lang.EN else langOf(raw, out))
     }
 }

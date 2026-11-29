@@ -61,7 +61,9 @@ class SpeechInput(private val context: Context) {
     var onWake: (String) -> Unit = {}
     var onError: (String) -> Unit = {}
     private var wakeMode = false
-    var languageTag = "hi-IN"
+    var languageTag = "en-IN"
+    /** AUTO mode: also allow Hindi through Android's official language-switch extras (Android 13+). */
+    var allowLanguageSwitch = true
     val available get() = SpeechRecognizer.isRecognitionAvailable(context)
 
     private fun ensure(): SpeechRecognizer? {
@@ -78,7 +80,14 @@ class SpeechInput(private val context: Context) {
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
-        putExtra("android.speech.extra.EXTRA_ADDITIONAL_LANGUAGES", arrayOf("en-IN", "hi-IN"))
+        if (allowLanguageSwitch && android.os.Build.VERSION.SDK_INT >= 33) {
+            // Official API (replaces an unofficial extra Google ignored): detect / switch between Indian English and Hindi
+            val langs = arrayListOf("en-IN", "hi-IN")
+            putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true)
+            putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_DETECTION_ALLOWED_LANGUAGES, langs)
+            putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_SWITCH, RecognizerIntent.LANGUAGE_SWITCH_BALANCED)
+            putStringArrayListExtra(RecognizerIntent.EXTRA_LANGUAGE_SWITCH_ALLOWED_LANGUAGES, langs)
+        }
         putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1200L)
     }
 

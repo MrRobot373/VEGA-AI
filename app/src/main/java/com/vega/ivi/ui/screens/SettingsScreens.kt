@@ -163,9 +163,9 @@ fun SettingsScreen(vm: VegaController, open: (String) -> Unit) {
                         ScreenTitle("VEGA assistant")
                         Section("Language")
                         Segmented(listOf(VoiceLang.AUTO to "Hindi + English", VoiceLang.HI to "Hindi", VoiceLang.EN to "English"), u.voiceLang, Modifier.width(480.dp)) { l -> upd { it.copy(voiceLang = l) } }
-                        Text("VEGA replies in the language you speak.", color = V.c.text3, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
+                        Text("Auto listens in Indian English, which also catches Hinglish; choose Hindi if you mostly speak pure Hindi. VEGA replies in the language you speak.", color = V.c.text3, fontSize = 13.sp, modifier = Modifier.padding(top = 8.dp))
                         Section("Listening")
-                        ToggleRow("\"Hey VEGA\"", u.wakeWord, "Listen for the wake phrase while VEGA is open") { v -> upd { it.copy(wakeWord = v) }; if (v) vm.startWakeLoop() else vm.stopVoice() }
+                        ToggleRow("\"Hey VEGA\" (experimental)", u.wakeWord, "Keeps Google speech listening in a loop: most phones beep every few seconds. The mic button or steering-wheel button is more reliable.") { v -> upd { it.copy(wakeWord = v) }; if (v) vm.startWakeLoop() else vm.stopVoice() }
                         Divider()
                         ToggleRow("Spoken replies", u.speakReplies) { v -> upd { it.copy(speakReplies = v) } }
                         SliderRow("Speaking rate", u.speechRate, 0.6f..1.6f, "%.1f×".format(u.speechRate)) { v -> upd { it.copy(speechRate = v) } }
