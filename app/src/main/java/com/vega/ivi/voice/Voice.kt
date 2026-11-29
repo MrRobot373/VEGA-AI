@@ -1,6 +1,11 @@
 package com.vega.ivi.voice
 
 import android.content.Context
+import android.os.Build
+import android.media.AudioManager
+import android.media.AudioFocusRequest
+import android.media.AudioDeviceInfo
+import android.media.AudioAttributes
 import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognitionListener
@@ -137,6 +142,42 @@ class SpeechInput(private val context: Context) {
 }
 
 /** Offline-capable platform TTS (engine voices must be installed on the head unit for hi-IN / en-IN). */
+/**
+ * Audio etiquette for VEGA's voice (from the ha-car-spoken-alerts reference): ask for *transient, may duck* focus so the
+ * radio or music is lowered and comes back by itself, like a navigation prompt, instead of being replaced; and when the
+ * sound goes out over Bluetooth, lead with a short silence because the first ~0.5 s is lost while the link wakes up.
+ */
+class AssistantAudio(context: Context) {
+    private val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    val attributes: AudioAttributes = AudioAttributes.Builder()
+        .setUsage(AudioAttributes.USAGE_ASSISTANT)
+        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+        .build()
+    private val request = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+        .setAudioAttributes(attributes)
+        .setWillPauseWhenDucked(false)
+        .setOnAudioFocusChangeListener { }
+        .build()
+    var holding = false; private set
+
+    /** Call before speaking. */
+    fun begin() { if (!holding) holding = am.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED }
+
+    /** Call when the reply has finished (or was stopped): the ducked audio returns to full volume. */
+    fun end() { if (holding) { am.abandonAudioFocusRequest(request); holding = false } }
+
+    /** True when a Bluetooth output (phone-to-car, headset) is connected: speech then needs a lead-in. */
+    fun bluetoothOut(): Boolean = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).any { it.type in BT_OUTPUTS }
+
+    companion object {
+        const val LEAD_IN_MS = 700L
+        private val BT_OUTPUTS = buildSet {
+            add(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP); add(AudioDeviceInfo.TYPE_BLUETOOTH_SCO)
+            if (Build.VERSION.SDK_INT >= 31) { add(AudioDeviceInfo.TYPE_BLE_HEADSET); add(AudioDeviceInfo.TYPE_BLE_SPEAKER) }
+        }
+    }
+}
+
 class SpeechOutput(context: Context) {
     private var ready = false
     private val _speaking = MutableStateFlow(false)
@@ -144,9 +185,12 @@ class SpeechOutput(context: Context) {
     var rate = 1.0f
     var onDone: () -> Unit = {}
     var hindiAvailable = false; private set
+    val audio = AssistantAudio(context)
+    /** The utterance whose end means "VEGA finished talking" (a Bluetooth lead-in is a separate, earlier utterance). */
+    @Volatile private var current: String? = null
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
         ready = status == TextToSpeech.SUCCESS
-        if (ready) hindiAvailable = probe(Locale("hi", "IN"))
+        if (ready) { hindiAvailable = probe(Locale("hi", "IN")); runCatching { tts.setAudioAttributes(audio.attributes) } }
     }
 
     private fun probe(l: Locale) = runCatching { tts.isLanguageAvailable(l) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false)
@@ -154,18 +198,26 @@ class SpeechOutput(context: Context) {
     init {
         tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) { _speaking.value = true }
-            override fun onDone(utteranceId: String?) { _speaking.value = false; onDone() }
-            @Deprecated("Deprecated in Java") override fun onError(utteranceId: String?) { _speaking.value = false; onDone() }
+            override fun onDone(utteranceId: String?) { if (utteranceId == current) finished() }
+            @Deprecated("Deprecated in Java") override fun onError(utteranceId: String?) { if (utteranceId == current) finished() }
         })
     }
+
+    private fun finished() { current = null; _speaking.value = false; audio.end(); onDone() }
 
     fun speak(text: String, lang: Lang) {
         if (!ready || text.isBlank()) { onDone(); return }
         tts.language = if (lang == Lang.HI && hindiAvailable) Locale("hi", "IN") else Locale("en", "IN")
         tts.setSpeechRate(rate)
-        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "vega-" + System.nanoTime())
+        audio.begin()
+        val id = "vega-" + System.nanoTime()
+        current = id
+        if (audio.bluetoothOut()) {
+            tts.playSilentUtterance(AssistantAudio.LEAD_IN_MS, TextToSpeech.QUEUE_FLUSH, "$id-lead")
+            tts.speak(text, TextToSpeech.QUEUE_ADD, null, id)
+        } else tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
     }
 
-    fun stop() { runCatching { tts.stop() }; _speaking.value = false }
-    fun shutdown() = runCatching { tts.shutdown() }
+    fun stop() { runCatching { tts.stop() }; current = null; _speaking.value = false; audio.end() }
+    fun shutdown() = runCatching { tts.shutdown(); audio.end() }
 }
