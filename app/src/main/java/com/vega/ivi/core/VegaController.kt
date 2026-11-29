@@ -112,14 +112,25 @@ class VegaController(val context: Context) : AssistantEnv {
     private val _navQuery = MutableStateFlow<String?>(null)
     val navQuery: StateFlow<String?> = _navQuery.asStateFlow()
 
+    /** Per-turn timing (mic/wake → heard → understood → replied → spoken). */
+    val trace = VoiceTrace(SystemClock::elapsedRealtime) { if (BuildConfig.DEBUG) android.util.Log.i("VegaTurn", it) }
     private var expectFollowUp = false
     private var lastLang = Lang.EN
     private var countdownJob: Job? = null
     var micPermission = false
 
     init {
-        speechIn.onFinal = { text -> onUserText(text, viaVoice = true) }
+        speechIn.onFinal = { text ->
+            trace.mark("heard"); if (speechIn.lastWasEarly) trace.note("ended early by words")
+            onUserText(text, viaVoice = true)
+        }
+        // early end of speech only for commands the engine fully understands with no free-text part (a name, a
+        // message, a song or a place could still be growing)
+        speechIn.understood = { t ->
+            nluJob.isCompleted && nlu.parse(t).let { p -> !p.isUnknown && !p.confirm && !p.needsZone && p.slots.keys.none { it in FREE_TEXT_SLOTS } && !p.intent.startsWith("dialog.") }
+        }
         speechIn.onWake = { rest ->
+            trace.start("wake"); trace.mark("heard")
             _sheetOpen.value = true
             if (rest.isBlank()) scope.launch { respond(assistantJob.await().handle("hey vega")) } else onUserText(rest, viaVoice = true)
         }
@@ -132,6 +143,7 @@ class VegaController(val context: Context) : AssistantEnv {
             }
         }
         speechOut.onDone = {
+            trace.mark("spoken"); trace.finish()
             scope.launch {
                 speechIn.markSpeaking(false)
                 if (expectFollowUp) { expectFollowUp = false; delay(250); listen() } else scheduleWake(600)
@@ -159,6 +171,7 @@ class VegaController(val context: Context) : AssistantEnv {
         if (!micPermission) { speechIn.markNoPermission(); _sheetOpen.value = true; return }
         speechOut.stop()
         _sheetOpen.value = true
+        trace.start("mic")
         speechIn.listen()
     }
 
@@ -171,14 +184,17 @@ class VegaController(val context: Context) : AssistantEnv {
         _sheetOpen.value = true
         addLine(true, text)
         speechIn.markProcessing()
+        if (!viaVoice) trace.start("typed")
         scope.launch {
             val a = assistantJob.await()
             var r = runCatching { a.handle(text) }.getOrElse { Reply("Something went wrong handling that.", "कुछ गड़बड़ हो गई।", Status.REJECTED) }
+            trace.mark("understood"); trace.note(r.intent.ifBlank { "reply" })
             if (a.wantsModel(r)) {
                 // nothing matched an English sentence: let the on-device model reply (chat / simple questions)
                 val t0 = SystemClock.elapsedRealtime()
                 r = withContext(Dispatchers.Default) { runCatching { a.askModel(text, r) }.getOrDefault(r) }
                 if (BuildConfig.DEBUG) android.util.Log.i("VegaAssistant", "local model replied in ${SystemClock.elapsedRealtime() - t0} ms")
+                trace.mark("model")
             }
             respond(r, speak = viaVoice || store.user.value.speakReplies)
         }
@@ -192,11 +208,13 @@ class VegaController(val context: Context) : AssistantEnv {
         r.card?.let { showCard(it) }
         if (r.intent == "ivi.send.confirmed") (r.card as? Card.MessagePreview)?.let { m -> scope.launch { delay(1800); sendMessage(m.contact, m.body, m.app) } }
         expectFollowUp = r.expectReply
-        if (r.intent == "assistant.stop_speaking") { speechOut.stop(); return }
+        trace.mark("replied")
+        if (r.intent == "assistant.stop_speaking") { speechOut.stop(); trace.finish(); return }
         if (speak && store.user.value.speakReplies && text.isNotBlank()) {
             speechIn.markSpeaking(true)
             speechOut.speak(text, r.lang)
         } else {
+            trace.finish()
             speechIn.stop()
             if (expectFollowUp) scope.launch { delay(300); expectFollowUp = false; listen() } else scheduleWake(500)
         }
@@ -324,4 +342,9 @@ class VegaController(val context: Context) : AssistantEnv {
     override fun now(): LocalDateTime = LocalDateTime.now()
     override fun calendar() = calendarStore.events.value
     override fun addEvent(title: String, at: LocalDateTime) = calendarStore.add(CalEvent(System.currentTimeMillis(), title, at.toString()))
+
+    private companion object {
+        /** Slots that hold the driver's own words; a partial transcript may still be growing there. */
+        val FREE_TEXT_SLOTS = setOf("contact", "body", "place", "query")
+    }
 }

@@ -36,6 +36,28 @@ class SpeechInput(private val context: Context) {
     val level: StateFlow<Float> = _level.asStateFlow()
 
     var onFinal: (String) -> Unit = {}
+    /** Set by the controller: does the command engine already understand this partial transcript confidently? */
+    var understood: (String) -> Boolean = { false }
+    /** True when the last final transcript was committed early by [Endpoint] (for the turn timing log). */
+    var lastWasEarly = false; private set
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    private var partialChangedAt = 0L
+    private var committed = false
+    private val endpointCheck = Runnable { checkEndpoint() }
+
+    /** Ends listening as soon as the words say the command is complete, instead of waiting out 1.2 s of silence. */
+    private fun checkEndpoint() {
+        if (wakeMode || committed || _state.value != MicState.LISTENING) return
+        val text = _partial.value
+        val stable = android.os.SystemClock.elapsedRealtime() - partialChangedAt
+        if (Endpoint.evaluate(text, stable, understood) == Endpoint.Decision.COMMIT) {
+            committed = true; lastWasEarly = true
+            runCatching { recognizer?.cancel() }
+            _level.value = 0f
+            _state.value = MicState.PROCESSING
+            onFinal(text)
+        } else if (stable < Endpoint.STABLE_MS) main.postDelayed(endpointCheck, Endpoint.STABLE_MS - stable + 20)
+    }
     var onWake: (String) -> Unit = {}
     var onError: (String) -> Unit = {}
     private var wakeMode = false
@@ -64,6 +86,8 @@ class SpeechInput(private val context: Context) {
     fun listen() {
         val r = ensure() ?: return
         wakeMode = false
+        committed = false; lastWasEarly = false
+        main.removeCallbacks(endpointCheck)
         runCatching { r.cancel() }
         _partial.value = ""
         _state.value = MicState.LISTENING
@@ -80,6 +104,7 @@ class SpeechInput(private val context: Context) {
     }
 
     fun stop() {
+        main.removeCallbacks(endpointCheck)
         runCatching { recognizer?.cancel() }
         if (_state.value != MicState.UNAVAILABLE) _state.value = MicState.IDLE
         _level.value = 0f
@@ -122,13 +147,22 @@ class SpeechInput(private val context: Context) {
                 } else onError("wake-restart")
                 return
             }
+            if (committed) return // already handed over by the early end-of-speech check
+            main.removeCallbacks(endpointCheck)
             _state.value = MicState.PROCESSING
             _partial.value = text
             onFinal(text)
         }
         override fun onPartialResults(partialResults: Bundle?) {
             partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let {
-                if (!wakeMode) _partial.value = it
+                if (!wakeMode) {
+                    if (it != _partial.value) {
+                        _partial.value = it
+                        partialChangedAt = android.os.SystemClock.elapsedRealtime()
+                        main.removeCallbacks(endpointCheck)
+                        main.postDelayed(endpointCheck, Endpoint.STABLE_MS + 20)
+                    }
+                }
                 else if (WAKE.containsMatchIn(it.lowercase())) { _partial.value = it; _state.value = MicState.LISTENING }
             }
         }

@@ -238,7 +238,9 @@ fun SettingsScreen(vm: VegaController, open: (String) -> Unit) {
                             is com.vega.ivi.core.LlmStatus.Loading -> "Loading ${l.name}…"
                             is com.vega.ivi.core.LlmStatus.Ready -> "${l.name} · ready"
                             is com.vega.ivi.core.LlmStatus.Failed -> "${l.name} · failed: ${l.reason.take(60)}"
-                        })
+                        }); Divider()
+                        val turn by vm.trace.last.collectAsState()
+                        KeyValue("Last voice turn", turn)
                         Section("Tests")
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Button("English voice") { vm.speechOut.speak("Hello, I am VEGA. Voice output is working.", com.vega.ivi.voice.nlu.Lang.EN) }
