@@ -113,4 +113,10 @@ class Providers(private val context: Context) {
     }
 
     fun openUrl(url: String) = start(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+
+    /** Opens a WhatsApp / Telegram contact row: for their call row this starts a voice call in that app. */
+    fun openContactRow(rowId: Long, app: com.vega.ivi.core.MessagingApp): Boolean {
+        val mime = com.vega.ivi.comms.ContactBook.CALL_MIME[app] ?: return false
+        return start(Intent(Intent.ACTION_VIEW).setDataAndType(Uri.parse("content://com.android.contacts/data/$rowId"), mime))
+    }
 }

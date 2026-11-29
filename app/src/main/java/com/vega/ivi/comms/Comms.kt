@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Notification
 import android.content.ComponentName
 import android.content.Context
+import com.vega.ivi.core.MessagingApp
 import android.content.pm.PackageManager
 import android.provider.ContactsContract
 import android.provider.Settings
@@ -19,6 +20,13 @@ data class Contact(val name: String, val number: String, val demo: Boolean = fal
 
 /** Device contacts (with permission) plus clearly labelled fictional demo contacts. */
 class ContactBook(private val context: Context) {
+    companion object {
+        /** Contact-data types the apps register for voice calls (ContactsContract.Data.MIMETYPE). */
+        val CALL_MIME = mapOf(
+            MessagingApp.WHATSAPP to "vnd.android.cursor.item/vnd.com.whatsapp.voip.call",
+            MessagingApp.TELEGRAM to "vnd.android.cursor.item/vnd.org.telegram.messenger.android.call",
+        )
+    }
     private val demoContacts = listOf(
         Contact("Yash", "+91 90000 00001", true), Contact("Rahul", "+91 90000 00002", true),
         Contact("Rahul Sharma", "+91 90000 00003", true), Contact("Priya", "+91 90000 00004", true),
@@ -41,6 +49,28 @@ class ContactBook(private val context: Context) {
         )?.use { c -> while (c.moveToNext()) out += Contact(c.getString(0) ?: "", c.getString(1) ?: "") }
         out.filter { it.name.isNotBlank() && it.number.isNotBlank() }
     }.getOrDefault(emptyList())
+
+    /**
+     * The contact-data row WhatsApp / Telegram add for voice calls (opening it starts the call in that app). Matched by
+     * name, then by the last 10 digits of the number. Null when that app isn't set up for this contact on the device.
+     */
+    fun callRow(c: Contact, app: MessagingApp): Long? = runCatching {
+        if (!hasPermission()) return null
+        val mime = CALL_MIME[app] ?: return null
+        val digits = c.number.filter(Char::isDigit).takeLast(10)
+        var byNumber: Long? = null
+        context.contentResolver.query(
+            ContactsContract.Data.CONTENT_URI,
+            arrayOf(ContactsContract.Data._ID, ContactsContract.Data.DISPLAY_NAME, ContactsContract.Data.DATA1),
+            "${ContactsContract.Data.MIMETYPE}=?", arrayOf(mime), null,
+        )?.use { cur ->
+            while (cur.moveToNext()) {
+                if (cur.getString(1).equals(c.name, ignoreCase = true)) return cur.getLong(0)
+                if (byNumber == null && digits.length >= 7 && cur.getString(2).orEmpty().filter(Char::isDigit).endsWith(digits)) byNumber = cur.getLong(0)
+            }
+        }
+        byNumber
+    }.getOrNull()
 
     /** Contacts whose name (or first name) sounds like [spoken], best first. Works across scripts (यश ≈ Yash). */
     fun match(spoken: String, includeDemo: Boolean): List<Contact> {

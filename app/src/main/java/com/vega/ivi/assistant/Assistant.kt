@@ -51,7 +51,8 @@ interface AssistantEnv {
 
 /** Something the UI shows and may act on (countdown call, message preview). */
 sealed interface Card {
-    data class CallCountdown(val contact: Contact, val seconds: Int = 4) : Card
+    /** [via] = WhatsApp / Telegram voice call; null = a normal phone call. */
+    data class CallCountdown(val contact: Contact, val seconds: Int = 4, val via: MessagingApp? = null) : Card
     data class MessagePreview(val contact: Contact, val body: String, val app: MessagingApp) : Card
     data class ContactChoice(val candidates: List<Contact>) : Card
 }
@@ -214,7 +215,7 @@ class Assistant(private val nlu: Nlu, private val env: AssistantEnv, private val
                 ?: p.candidates.maxByOrNull { Text.nameSimilarity(text, it.name) }?.takeIf { Text.nameSimilarity(text, it.name) > 0.6 }
             when {
                 chosen == null -> if (isNo(tokens)) say("Okay, cancelled.", "ठीक है, रद्द किया।") else null
-                p.action == "call" -> callContact(chosen)
+                p.action == "call" -> callContact(chosen, p.app)
                 p.body != null -> previewMessage(chosen, p.body, p.app ?: env.settings.messagingApp)
                 else -> { pending = Pending.Body(chosen, p.app ?: env.settings.messagingApp, ttl()); say("What should I say to ${chosen.name}?", "${chosen.name} को क्या लिखूँ?", expect = true) }
             }
@@ -384,13 +385,16 @@ class Assistant(private val nlu: Nlu, private val env: AssistantEnv, private val
     }
 
     private fun call(p: Parse): Reply {
-        val (c, r) = resolveContact(p.slots["contact"], "call", null, null)
-        return r ?: callContact(c!!)
+        val via = when (p.slots["app"]) { "whatsapp" -> MessagingApp.WHATSAPP; "telegram" -> MessagingApp.TELEGRAM; else -> null }
+        val (c, r) = resolveContact(p.slots["contact"], "call", null, via)
+        return r ?: callContact(c!!, via)
     }
 
-    private fun callContact(c: Contact): Reply {
+    private fun callContact(c: Contact, via: MessagingApp? = null): Reply {
         val demo = if (c.demo) " (demo contact)" else ""
-        return say("Calling ${c.name}$demo.", "${c.name} को कॉल कर रही हूँ।", card = Card.CallCountdown(c, if (env.settings.confirmBeforeCall) 4 else 0), intent = "ivi.call")
+        val en = via?.let { " on ${it.label}" } ?: ""; val hi = via?.let { " को ${it.label} पर" } ?: " को"
+        return say("Calling ${c.name}$en$demo.", "${c.name}$hi कॉल कर रही हूँ।",
+            card = Card.CallCountdown(c, if (env.settings.confirmBeforeCall) 4 else 0, via), intent = "ivi.call")
     }
 
     private fun appFor(slot: String?): MessagingApp = when (slot) {

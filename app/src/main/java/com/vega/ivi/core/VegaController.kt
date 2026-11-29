@@ -250,7 +250,7 @@ class VegaController(val context: Context) : AssistantEnv {
         _card.value = c
         countdownJob?.cancel()
         when (c) {
-            is Card.CallCountdown -> countdownJob = scope.launch { delay(c.seconds * 1000L); if (_card.value == c) { placeCall(c.contact); _card.value = null } }
+            is Card.CallCountdown -> countdownJob = scope.launch { delay(c.seconds * 1000L); if (_card.value == c) { placeCall(c.contact, c.via); _card.value = null } }
             is Card.MessagePreview -> Unit // waits for "yes" or a tap
             is Card.ContactChoice -> Unit
         }
@@ -260,9 +260,16 @@ class VegaController(val context: Context) : AssistantEnv {
 
     fun dismissCard() { countdownJob?.cancel(); _card.value = null; assistant.cancelPending() }
 
-    fun placeCall(c: Contact) {
+    fun placeCall(c: Contact, via: MessagingApp? = null) {
         if (c.demo) { toast("Demo contact: no real call is placed. Add real contacts to call."); return }
-        if (!providers.call(c.number, direct = true)) toast("No dialer is available on this device.")
+        when (via) {
+            null, MessagingApp.SMS -> if (!providers.call(c.number, direct = true)) toast("No dialer is available on this device.")
+            else -> {
+                // WhatsApp / Telegram voice call through the contact row the app adds to Android contacts
+                val row = contactsBook.callRow(c, via)
+                if (row == null || !providers.openContactRow(row, via)) toast("${c.name} has no ${via.label} calling on this head unit. Open ${via.label} once with this account, or call by phone.")
+            }
+        }
     }
 
     fun sendMessage(c: Contact, body: String, app: MessagingApp) {

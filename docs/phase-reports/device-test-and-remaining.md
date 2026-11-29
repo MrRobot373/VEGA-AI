@@ -64,7 +64,9 @@ Final run: the build with all six fixes, one app process for the whole run, NLU 
 1. **Run on the real head unit or tablet.** This emulator cannot judge speed or the 3D frame rate. `scripts/device_smoke_test.sh <apk> <out>` runs the same checks on any adb device. Check:
    - all three WebGL views at once
    - wake-word latency
-   - Hindi recognition on the unit's Google speech service
+   - Hindi recognition on the unit's Google speech service: Settings → Troubleshooting → "Hindi recognition" now reports it
+   - speech recognition **with the AC and fan on full** and at highway speed: another head-unit project found the unit's built-in noise filter broke recognition (`docs/reference-repos.md`, second batch)
+   - WhatsApp calls by name: needs WhatsApp registered on the head unit, not only as a companion device
 2. **A licensed 3D car.** The Model Y and Tiguan files are non-commercial and depict real brands, so the demo uses the original placeholder car. A commercial or commissioned GLB with separate doors, boot, bonnet and flaps is needed. Bindings come from `renderer/bindings/reference-suv.json`, and the Master Studio import already works.
 3. **Release build.**
    - signing key

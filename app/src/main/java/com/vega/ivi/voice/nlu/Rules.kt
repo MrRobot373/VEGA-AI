@@ -153,15 +153,15 @@ object Rules {
 
     // ---------------------------------------------------------------- calls
     private val CALL = listOf(
-        r("(?:please )?(?:call|dial|phone|ring|make a call to|place a call to|कॉल करो|कॉल)(?: up)? $NAME(?: (?:on|par|pe|पर) (whatsapp|telegram|mobile|phone|व्हाट्सएप))?(?: please| now)?"),
-        r("$NAME (?:ko|को) (?:(?:whatsapp|telegram|व्हाट्सएप) (?:par |pe |पर )?)?(?:call|कॉल|phone|फोन)(?: (?:karo|करो|lagao|लगाओ|kar do|कर दो|milao|मिलाओ|लगाइए|lagaiye|kijiye|कीजिए))?"),
+        r("(?:please )?(?:call|dial|phone|ring|make a call to|place a call to|कॉल करो|कॉल)(?: up)? $NAME(?: (?:on|par|pe|पर) (whatsapp|telegram|mobile|phone|व्हाट्सएप|टेलीग्राम))?(?: please| now)?"),
+        r("$NAME (?:ko|को) (?:(whatsapp|telegram|व्हाट्सएप|टेलीग्राम) (?:par |pe |पर )?)?(?:call|कॉल|phone|फोन)(?: (?:karo|करो|lagao|लगाओ|kar do|कर दो|milao|मिलाओ|लगाइए|lagaiye|kijiye|कीजिए))?"),
     )
     private fun call(s: String): Parse? {
         if (CALL_CONTROL.containsMatchIn(s)) return null
         for (re in CALL) {
             val m = re.matchEntire(s) ?: continue
             val name = cleanName(m.groupValues[1]) ?: continue
-            val app = m.groupValues.getOrNull(2)?.takeIf { it.isNotBlank() }?.let { if (it.contains("whats") || it.contains("व्हाट्स")) "whatsapp" else if (it == "telegram") "telegram" else null }
+            val app = m.groupValues.getOrNull(2)?.takeIf { it.isNotBlank() }?.let { if (it.contains("whats") || it.contains("व्हाट्स")) "whatsapp" else if (it == "telegram" || it == "टेलीग्राम") "telegram" else null }
             return Parse("ivi.call", slots = buildMap { put("contact", name); app?.let { put("app", it) } })
         }
         return null

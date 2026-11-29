@@ -220,6 +220,18 @@ class AssistantDialogueTest {
         assertFalse(a.wantsModel(a.handle("explain quantum physics")))
     }
 
+    @Test fun whatsappAndTelegramCallsKeepTheApp() {
+        val r = a.handle("call Yash on WhatsApp")
+        assertEquals(com.vega.ivi.core.MessagingApp.WHATSAPP, (r.card as Card.CallCountdown).via)
+        assertTrue(r.en, r.en.contains("WhatsApp"))
+        val h = a.handle("Yash ko telegram par call karo")
+        assertEquals(com.vega.ivi.core.MessagingApp.TELEGRAM, (h.card as Card.CallCountdown).via)
+        assertEquals(null, (a.handle("call Yash").card as Card.CallCountdown).via)
+        a.handle("call Rahul on whatsapp") // two Rahuls: the choice keeps WhatsApp
+        val pick = a.handle("Rahul Sharma")
+        assertEquals(com.vega.ivi.core.MessagingApp.WHATSAPP, (pick.card as Card.CallCountdown).via)
+    }
+
     @Test fun languageEquivalence() { // T26
         listOf("Open driver door", "ड्राइवर वाला दरवाज़ा खोलो", "driver door kholo").forEach { a.handle(it) }
         assertEquals(3, env.commands.size)

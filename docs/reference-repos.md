@@ -152,3 +152,47 @@ Piper is the slowest stage. Their bundled voice is English (GB) only.
 | 8 | Offline TTS (Piper) | Ricesuu | **Not started.** Hindi Piper voices exist (`hi_IN-rohan`, `hi_IN-priyamvada`, `hi_IN-pratham`), but their dataset licences must be checked (some are non-commercial). |
 
 Before anything ships, add each new library and model to `docs/licence-inventory.md`, with its model-file licence checked separately from the code licence.
+
+
+---
+
+# Second batch (29 Nov): three more references
+
+Cloned or downloaded into `/home/user/vega-refs/` and read.
+
+| Repo | Licence | What it really is | Verdict |
+|---|---|---|---|
+| [leerikss/voice-commands](https://github.com/leerikss/voice-commands) | **none** (ideas only, no code copied) | Kotlin app for an aftermarket Android head unit (Ainavi H6): Android speech recogniser, then calls, WhatsApp/Telegram, Maps, Spotify | **Two useful ideas, both now in VEGA**, plus one real-world warning |
+| [buggandhi/Orqanta-AI](https://huggingface.co/buggandhi/Orqanta-AI) (Hugging Face) | Apache-2.0 template, copyright line left blank | "121M automotive model, sub-50 ms, 100% valid JSON". The Python code is Cactus Compute's *Needle* tool with names changed (`prog="needle"`, downloads `needle3` weights from cactuscompute.com, its speech-to-text is Cactus's *Whistle*), with no credit to Cactus. Prebuilt binaries and a `.cact` model. Created Oct 2026, 0 downloads. | **Do not use** |
+| [001kenji/Phone-Assistant](https://github.com/001kenji/Phone-Assistant) | none | README and 4 screenshots; the README says the source is proprietary | **Nothing to use** |
+
+## leerikss/voice-commands: taken into VEGA
+
+1. **WhatsApp and Telegram voice calls to a named contact.**
+   - WhatsApp and Telegram add their own rows to Android's contacts (`vnd.com.whatsapp.voip.call`, `vnd.org.telegram.messenger.android.call`). Opening such a row starts a voice call in that app.
+   - VEGA understood "Yash ko WhatsApp par call karo" but always used the phone dialer. Now:
+     - the call card shows "WhatsApp call" and the call goes through WhatsApp or Telegram
+     - if that contact has no WhatsApp/Telegram row on the head unit, VEGA says so instead of falling back silently
+   - Code: `ContactBook.callRow`, `Providers.openContactRow`.
+2. **Does the head unit's recogniser support Hindi?** Their app lists the recogniser's languages because the stock head-unit assistant lacked Finnish. VEGA depends on Hindi, so Settings → Troubleshooting now shows "Hindi recognition":
+   - "Supported · works offline"
+   - "Supported · may need internet"
+   - "Not offered"
+
+   It uses `checkRecognitionSupport` on Android 13+, and the recogniser's language-details broadcast on older versions.
+
+## leerikss/voice-commands: warnings from their known-issues file
+
+- **AC and fan noise.** On their head unit, turning on the fan or AC, or driving fast, triggered the built-in microphone noise filter, and speech recognition then failed. They found no way to control that filter from an app. **Test VEGA on the real unit with the AC on full**; if it fails the same way, the options are an external microphone or offline ASR tuned on cabin noise (item 6).
+- **WhatsApp contacts are missing when WhatsApp runs as a "companion device".** Then the contact rows are not created, and WhatsApp calls by name cannot work. The fix on their unit: register WhatsApp on the head unit itself, then switch back to companion mode if wanted.
+
+## Orqanta-AI: why not
+
+- **Provenance:** the code is someone else's tool (Cactus Compute *Needle*) renamed without credit, and the licence's copyright line is the blank template. Using it carries licence and supply-chain risk; it also ships closed binaries.
+- **Claims are unbacked:** the latency, "100% valid JSON" and RAM figures have no benchmark data behind them, and the repo's own dataset cards say no latency or reliability claim is made.
+- **Little fit for VEGA:**
+  - 8 car tools, English only
+  - its 740 dataset rows are synthetic Q&A over telemetry records, not voice commands
+
+  VEGA's command engine already covers 620 commands in English, Hindi and Hinglish.
+- **If a tiny function-calling model is ever wanted:** evaluate the original (Cactus Compute) from its own source, with `tools/llm-eval`, on our Hindi/Hinglish phrases.

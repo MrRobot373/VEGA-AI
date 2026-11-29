@@ -103,6 +103,38 @@ class SpeechInput(private val context: Context) {
         runCatching { r.startListening(intent()) }
     }
 
+    /** What the head unit's recogniser says about Hindi / English (idea from the leerikss voice-commands reference). */
+    data class LangSupport(val supported: Set<String>, val onDevice: Set<String>)
+    private val _languages = MutableStateFlow<LangSupport?>(null)
+    val languages: StateFlow<LangSupport?> = _languages.asStateFlow()
+
+    /** Asks the recogniser which languages it supports (Android 13+: also which are installed for offline use). */
+    fun checkLanguages() {
+        if (!available) return
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            val r = ensure() ?: return
+            runCatching {
+                r.checkRecognitionSupport(intent(), context.mainExecutor, object : android.speech.RecognitionSupportCallback {
+                    override fun onSupportResult(s: android.speech.RecognitionSupport) {
+                        _languages.value = LangSupport((s.supportedOnDeviceLanguages + s.installedOnDeviceLanguages + s.onlineLanguages).toSet(),
+                            (s.installedOnDeviceLanguages).toSet())
+                    }
+                    override fun onError(error: Int) { legacyLanguageCheck() }
+                })
+            }.onFailure { legacyLanguageCheck() }
+        } else legacyLanguageCheck()
+    }
+
+    private fun legacyLanguageCheck() {
+        val details = RecognizerIntent.getVoiceDetailsIntent(context) ?: return
+        context.sendOrderedBroadcast(details, null, object : android.content.BroadcastReceiver() {
+            override fun onReceive(c: Context?, i: Intent?) {
+                val langs = getResultExtras(true).getStringArrayList(RecognizerIntent.EXTRA_SUPPORTED_LANGUAGES) ?: return
+                _languages.value = LangSupport(langs.toSet(), emptySet())
+            }
+        }, null, android.app.Activity.RESULT_OK, null, null)
+    }
+
     fun stop() {
         main.removeCallbacks(endpointCheck)
         runCatching { recognizer?.cancel() }

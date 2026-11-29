@@ -440,13 +440,13 @@ fun CardOverlay(vm: VegaController, modifier: Modifier) {
                 is Card.CallCountdown -> {
                     var left by remember(c) { mutableStateOf(c.seconds) }
                     LaunchedEffect(c) { while (left > 0) { delay(1000); left-- } }
-                    Text("Calling", color = V.c.text2, fontSize = 14.sp)
+                    Text(c.via?.let { "${it.label} call" } ?: "Calling", color = V.c.text2, fontSize = 14.sp)
                     Text(c.contact.name, color = V.c.text, fontSize = 28.sp, fontWeight = FontWeight.Medium)
                     Text(c.contact.number + if (c.contact.demo) "  ·  demo contact" else "", color = V.c.text2, fontSize = 15.sp)
                     Spacer(Modifier.height(18.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Button("Cancel", Modifier.weight(1f)) { vm.dismissCard() }
-                        Button(if (left > 0) "Call now · $left" else "Calling…", Modifier.weight(1f), primary = true, icon = Icons.Default.Call) { vm.placeCall(c.contact); vm.dismissCard() }
+                        Button(if (left > 0) "Call now · $left" else "Calling…", Modifier.weight(1f), primary = true, icon = Icons.Default.Call) { vm.placeCall(c.contact, c.via); vm.dismissCard() }
                     }
                 }
                 is Card.MessagePreview -> {

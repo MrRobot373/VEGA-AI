@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -238,6 +239,15 @@ fun SettingsScreen(vm: VegaController, open: (String) -> Unit) {
                         Section("Status")
                         KeyValue("Speech recognition", if (vm.speechIn.available) "Available · ${u.voiceLang.tag}" else "Not available on this device"); Divider()
                         KeyValue("Hindi voice", if (vm.speechOut.hindiAvailable) "Installed" else "Not installed, using English"); Divider()
+                        val langs by vm.speechIn.languages.collectAsState()
+                        LaunchedEffect(Unit) { vm.speechIn.checkLanguages() }
+                        KeyValue("Hindi recognition", when {
+                            !vm.speechIn.available -> "No recogniser"
+                            langs == null -> "Not reported by this recogniser"
+                            langs!!.onDevice.any { it.startsWith("hi") } -> "Supported · works offline"
+                            langs!!.supported.any { it.startsWith("hi") } -> "Supported · may need internet"
+                            else -> "Not offered: Hindi commands won't be heard"
+                        }); Divider()
                         KeyValue("Internet", if (isOnline(ctx)) "Connected" else "Offline"); Divider()
                         KeyValue("Songs on this car", "${vm.library.tracks.value.size}"); Divider()
                         KeyValue("Voice commands", "${vm.nlu.entries.size}"); Divider()
