@@ -164,6 +164,34 @@ class AssistantDialogueTest {
         assertEquals(Status.REJECTED, r.status)
     }
 
+    @Test fun offTopicQuestionsNeverTouchTheCar() {
+        for (q in listOf("who won the cricket match yesterday", "what is the capital of France", "my phone battery is low", "aaj ka match kaun jeeta")) {
+            val r = a.handle(q)
+            assertTrue("$q -> ${r.intent}", r.status == Status.REJECTED || r.status == Status.NEEDS_INFO)
+        }
+        assertTrue(env.commands.isEmpty())
+    }
+
+    @Test fun weakGuessAsksBeforeActing() {
+        val r = a.handle("mera mood kharab hai")
+        assertEquals(Status.NEEDS_INFO, r.status)
+        assertTrue(r.en, r.en.startsWith("Did you mean"))
+        assertTrue("nothing done before confirmation", env.commands.isEmpty())
+        a.handle("nahi")
+        assertTrue("'no' cancels", env.commands.isEmpty())
+        a.handle("mera mood kharab hai")
+        a.handle("haan")
+        assertEquals(1, env.commands.size)
+        assertTrue(env.commands.last().intent.startsWith("cabin.light.ambient"))
+    }
+
+    @Test fun tiedGuessCanPickTheOtherOption() {
+        val r = a.handle("mera mood kharab hai") // ambient light on vs off are tied
+        assertTrue(r.en, r.en.contains(", or "))
+        a.handle("doosra")
+        assertEquals("cabin.light.ambient.off", env.commands.single().intent)
+    }
+
     @Test fun languageEquivalence() { // T26
         listOf("Open driver door", "ड्राइवर वाला दरवाज़ा खोलो", "driver door kholo").forEach { a.handle(it) }
         assertEquals(3, env.commands.size)

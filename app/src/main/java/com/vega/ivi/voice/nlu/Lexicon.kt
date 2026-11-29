@@ -25,7 +25,7 @@ object Lexicon {
         passenger = passenger | passengers | यात्री | yatri | co driver | codriver | co-driver
         my = my | mine | mera | meri | mere | मेरा | मेरी | मेरे
         door = door | doors | darwaza | darwaaza | darwaze | darwaje | दरवाजा | दरवाजे | दरवाजों
-        window = window | windows | khidki | khidkiyan | khidkiyaan | खिडकी | खिडकियां | खिडकियाँ | खिडकियों
+        window = window | windows | khidki | khidkiyan | khidkiyaan | खिडकी | खिडकियां | खिडकियाँ | खिडकियों | sheesha | shisha | शीशा
         glass = glass | shisha | sheesha | शीशा | शीशे
         mirror = mirror | mirrors | मिरर | orvm | side mirror | side mirrors
         trunk = trunk | boot | dicky | dikki | diggi | dickey | डिक्की | डिग्गी | rear trunk

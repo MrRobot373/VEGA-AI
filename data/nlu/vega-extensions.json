@@ -685,6 +685,166 @@
      "window 30 percent pe karo"
     ]
    }
+  },
+  {
+   "id": "VG-1033",
+   "domain": "12 Energy & fuel",
+   "intentKey": "ice.fuel_level.get",
+   "commandType": "Query",
+   "powertrains": [
+    "Petrol",
+    "Diesel",
+    "HEV",
+    "PHEV",
+    "CNG"
+   ],
+   "examples": {
+    "en": [
+     "How much petrol is left?",
+     "How much fuel do I have?",
+     "How much diesel is left?"
+    ],
+    "hi": [
+     "कितना पेट्रोल बचा है?",
+     "टंकी में कितना तेल है?",
+     "कितना डीज़ल बचा है?"
+    ],
+    "hinglish": [
+     "kitna petrol bacha hai",
+     "petrol kitna hai",
+     "tank mein kitna fuel hai"
+    ]
+   }
+  },
+  {
+   "id": "VG-1034",
+   "domain": "09 Media",
+   "intentKey": "media.volume_down",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Turn the music down",
+     "Make the music quieter",
+     "Lower the volume a bit"
+    ],
+    "hi": [
+     "आवाज़ थोड़ी कम करो",
+     "गाना धीरे करो",
+     "म्यूज़िक धीमा करो"
+    ],
+    "hinglish": [
+     "music thoda dheere karo",
+     "gaana dheema karo",
+     "awaaz thodi kam karo"
+    ]
+   }
+  },
+  {
+   "id": "VG-1035",
+   "domain": "09 Media",
+   "intentKey": "media.volume_up",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Turn the music up",
+     "Make the music louder",
+     "Volume a bit louder please"
+    ],
+    "hi": [
+     "आवाज़ थोड़ी बढ़ाओ",
+     "गाने की आवाज़ बढ़ाओ",
+     "म्यूज़िक की आवाज़ बढ़ाओ"
+    ],
+    "hinglish": [
+     "music ki awaaz badhao",
+     "gaana loud karo",
+     "awaaz thodi badhao"
+    ]
+   }
+  },
+  {
+   "id": "VG-1036",
+   "domain": "02 Windows & mirrors",
+   "intentKey": "window.lower",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Roll down the window",
+     "Put the window down",
+     "Bring the window down a little"
+    ],
+    "hi": [
+     "शीशा नीचे करो",
+     "खिड़की थोड़ी नीचे कर दो",
+     "पीछे वाली खिड़की नीचे करो"
+    ],
+    "hinglish": [
+     "khidki neeche karo",
+     "window neeche kar do",
+     "sheesha neeche karo"
+    ]
+   }
+  },
+  {
+   "id": "VG-1037",
+   "domain": "02 Windows & mirrors",
+   "intentKey": "window.raise",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Roll up the window",
+     "Put the window up",
+     "Bring the window up"
+    ],
+    "hi": [
+     "शीशा ऊपर करो",
+     "शीशा चढ़ा दो",
+     "खिड़की ऊपर कर दो"
+    ],
+    "hinglish": [
+     "khidki upar karo",
+     "window upar kar do",
+     "sheesha chadha do"
+    ]
+   }
+  },
+  {
+   "id": "VG-1038",
+   "domain": "01 Doors & access",
+   "intentKey": "body.lock.lock",
+   "commandType": "Control",
+   "powertrains": [
+    "ALL"
+   ],
+   "examples": {
+    "en": [
+     "Lock the car",
+     "Lock my car",
+     "Lock the vehicle"
+    ],
+    "hi": [
+     "गाड़ी लॉक करो",
+     "गाड़ी लॉक कर दो",
+     "कार लॉक करो"
+    ],
+    "hinglish": [
+     "gaadi lock kar do",
+     "car lock karo",
+     "gaadi lock karo"
+    ]
+   }
   }
  ]
 }

@@ -168,7 +168,7 @@ object Rules {
     private const val PLACE = "(.+?)"
     private val NAV = listOf(
         r("(?:please )?(?:open |show )?(?:the )?(?:google )?(?:maps?|navigation)(?: and)?(?: navigate| directions| route)?(?: from (?:my |the )?(?:current )?location)? (?:to|for|till|towards) $PLACE"),
-        r("(?:please )?(?:navigate|navigation|directions|route|drive|take me|go|get me|guide me|show me the way|show the way|show me directions|show directions)(?: me)? (?:to|towards|till|for) $PLACE"),
+        r("(?:(?:i (?:want|wanna|would like|need|have) to|i'd like to|let's|lets|can we|can you|we need to|we have to) )?(?:please )?(?:navigate|navigation|directions|route|drive|take me|take us|go|get me|get us|guide me|show me the way|show the way|show me directions|show directions)(?: me| us)? (?:to|towards|till|for) $PLACE"),
         r("(?:please )?navigate $PLACE"),
         r("(?:please )?(?:from )?(?:my |the )?(?:current )?location (?:to|se|से) $PLACE(?: (?:tak|तक))?(?: (?:ka|का) (?:rasta|raasta|रास्ता|route))?(?: (?:dikhao|दिखाओ|batao|बताओ))?"),
         r("(?:mujhe |मुझे )?$PLACE (?:jana hai|जाना है|le chalo|ले चलो|chalo|चलो|navigate karo|navigate|नेविगेट करो|tak le chalo|तक ले चलो|pahuncha do|पहुंचा दो)"),

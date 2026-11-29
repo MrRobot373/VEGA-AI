@@ -39,6 +39,10 @@ data class Parse(
     val lang: Lang = Lang.EN,
     val parts: List<Parse> = emptyList(),
     val text: String = "",
+    /** Best guess is a car action but the match is weak or close to another command: ask before acting. */
+    val confirm: Boolean = false,
+    /** Catalogue id of the runner-up when two different commands scored almost the same. */
+    val altId: String? = null,
 ) {
     val isUnknown get() = intent == UNKNOWN
     val isCompound get() = parts.isNotEmpty()
@@ -55,10 +59,13 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     private val byId = entries.associateBy { it.id }
     val zonesByIntent: Map<String, Set<String>> =
         entries.filter { it.zone != null }.groupBy { it.intent }.mapValues { (_, v) -> v.mapNotNull { it.zone }.toSet() }
+            .let { m -> m + ZONE_LIKE.mapNotNull { (alias, of) -> m[of]?.let { alias to it } } }
 
     // ------------------------------------------------------------------ retrieval index
-    private class Doc(val entryId: String, val intent: String, val zoned: Boolean, val vec: Map<String, Double>)
+    private class Doc(val entryId: String, val intent: String, val zoned: Boolean, val vec: Map<String, Double>, val slotted: Boolean = false)
     private val docs = ArrayList<Doc>()
+    /** Commands whose slot is a contact name (call, message): only a name may fill it, not other car words. */
+    private val contactIntents = entries.filter { e -> e.ex["en"].orEmpty().any { "{contact}" in it } }.map { it.intent }.toSet()
     private val postings = HashMap<String, MutableList<Pair<Int, Double>>>()
     private val idf = HashMap<String, Double>()
 
@@ -87,7 +94,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         df.forEach { (k, v) -> idf[k] = ln(1.0 + n / v) }
         raw.forEachIndexed { i, (e, _, phrase) ->
             val vec = weigh(feats[i])
-            docs += Doc(e.id, e.intent, zonesByIntent.containsKey(e.intent), vec)
+            docs += Doc(e.id, e.intent, zonesByIntent.containsKey(e.intent), vec, slotted = '{' in phrase)
             phraseIndex += phrase to i
             vec.forEach { (k, w) -> postings.getOrPut(k) { mutableListOf() }.add(i to w) }
         }
@@ -104,10 +111,25 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         val norm = sqrt(m.values.sumOf { it * it })
         return if (norm == 0.0) emptyMap() else m.mapValues { it.value / norm }
     }
-    private fun scores(tokens: List<String>, out: DoubleArray) {
-        val q = weigh(features(tokens))
-        for ((k, w) in q) postings[k]?.forEach { (d, dw) -> out[d] += w * dw }
+    /**
+     * Cosine score of the query against every phrase. Words VEGA has never seen still count in the query's length:
+     * dropping them made "who won the cricket match yesterday" look exactly like "who are you" (score 1.0).
+     * Returns the share of the query that is known (1.0 = no unknown words), so slot templates ("search for {song}"),
+     * where unknown words are the expected song/place/task, can undo the penalty.
+     */
+    private fun scores(tokens: List<String>, out: DoubleArray): Double {
+        val f = features(tokens)
+        val known = f.associateWith { (idf[it] ?: 0.0) * (BOOST[it] ?: if (it in COMPONENTS) 1.4 else 1.0) }.filterValues { it > 0 }
+        val unknown = tokens.filter { it != "and" && !it.startsWith("#") && idf[it] == null }.distinct().size
+        val knownNorm = sqrt(known.values.sumOf { it * it })
+        val norm = sqrt(knownNorm * knownNorm + unknown * oovWeight * oovWeight)
+        if (norm == 0.0) return 1.0
+        for ((k, w) in known) postings[k]?.forEach { (d, dw) -> out[d] += w / norm * dw }
+        return if (knownNorm == 0.0) 1.0 else knownNorm / norm
     }
+
+    /** Weight of an unknown word: as informative as a word seen in only a few catalogue phrases. */
+    private val oovWeight by lazy { ln(1.0 + docs.size / OOV_DF) }
 
     // ------------------------------------------------------------------ zones
     fun zoneTokensFor(zone: String): List<String> = when (zone) {
@@ -223,7 +245,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
             val comps = pieces.map { p -> Normalizer.normalize(p).tokens.filter { it in COMPONENTS }.toSet() }
             if (pieces.size >= 2 && comps.all { it.isNotEmpty() } && comps.zipWithNext().all { (a, b) -> a != b }) {
                 val parsed = pieces.map { parseSingle(Normalizer.normalize(it), it) }
-                if (parsed.all { !it.isUnknown && it.confidence >= THRESHOLD }) {
+                if (parsed.all { !it.isUnknown && !it.confirm && it.confidence >= THRESHOLD }) {
                     return Parse("compound", parts = parsed, confidence = parsed.minOf { it.confidence }, source = "compound", lang = n.lang, text = text)
                 }
             }
@@ -245,9 +267,11 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
                 slots = mention?.let { mapOf("mention" to it.name) } ?: emptyMap())
         }
         val full = DoubleArray(docs.size)
-        scores(n.tokens, full)
+        val knownShare = scores(n.tokens, full)
         val stripped = DoubleArray(docs.size)
-        if (mention != null) scores(stripZoneTokens(n.tokens, mentionTokens(mention)), stripped)
+        val knownShareStripped = if (mention != null) scores(stripZoneTokens(n.tokens, mentionTokens(mention)), stripped) else 1.0
+        // slot templates: unknown words are the slot value, not a reason to doubt the match
+        for (i in docs.indices) if (docs[i].slotted) { full[i] /= knownShare; stripped[i] /= knownShareStripped }
         var best = -1; var bestScore = 0.0
         val ex = excludedPhrase
         for (i in docs.indices) {
@@ -258,19 +282,58 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
             if (d.zoned && mention == null) s *= 0.97
             if (s > bestScore + 1e-9) { bestScore = s; best = i }
         }
-        if (best < 0 || bestScore < THRESHOLD) {
+        // Several words VEGA has never seen and only a middling match: it is not one of our commands.
+        val unknownWords = n.tokens.count { it != "and" && !it.startsWith("#") && idf[it] == null }
+        if (best < 0 || bestScore < THRESHOLD || (unknownWords >= 2 && !docs[best].slotted && bestScore < UNKNOWN_WORDS_MAX)) {
             return Parse(Parse.UNKNOWN, confidence = bestScore, source = "retrieval", lang = n.lang, text = text,
                 quantities = n.quantities, color = n.color,
                 catalogueId = if (best >= 0) docs[best].entryId else null)
         }
         val d = docs[best]
+        // runner-up among *different* commands
+        var second = -1; var secondScore = 0.0
+        for (i in docs.indices) {
+            if (docs[i].intent == d.intent) continue
+            val s = if (docs[i].zoned && mention != null) maxOf(full[i], stripped[i]) else full[i]
+            if (s > secondScore) { secondScore = s; second = i }
+        }
+        val isAction = byId[d.entryId]?.type == "Control" && !d.intent.startsWith("assistant.")
+        // "Call {contact}" matched by words alone (no contact found) while the sentence says other things:
+        // "my phone battery is low" is not a call.
+        if (d.slotted && d.intent in contactIntents) {
+            // known words that the template doesn't use (unknown words are the slot value)
+            val extra = n.tokens.filter { idf[it] != null && it !in d.vec && it !in mentionTokens(mention ?: ZoneMention.ALL) && it != "and" }
+            if (extra.size >= 2) return Parse(Parse.UNKNOWN, confidence = bestScore, source = "retrieval", lang = n.lang, text = text,
+                quantities = n.quantities, color = n.color, catalogueId = d.entryId)
+        }
+        val close = second >= 0 && bestScore - secondScore < MARGIN && bestScore < SURE
         val zone = resolveZone(d.intent, mention)
         val needsZone = d.zoned && zone == null
         return Parse(
             intent = d.intent, zone = zone, needsZone = needsZone, confidence = bestScore, source = "retrieval",
             catalogueId = d.entryId, lang = n.lang, text = text, quantities = n.quantities, color = n.color,
             slots = if (mention != null) mapOf("mention" to mention.name) else emptyMap(),
+            confirm = isAction && (bestScore < ACT || close),
+            altId = if (isAction && close) docs[second].entryId else null,
         )
+    }
+
+    /** Short human description of a command, for "Did you mean …?" (the catalogue's first example, placeholders dropped). */
+    fun describe(p: Parse, lang: Lang): String {
+        val e = entries.firstOrNull { it.intent == p.intent && it.zone == p.zone } ?: entry(p.catalogueId) ?: return p.intent
+        val key = if (lang == Lang.HI) "hi" else "en"
+        val ex = e.ex[key]?.firstOrNull() ?: e.ex["en"]?.firstOrNull() ?: return p.intent
+        val filled = PLACEHOLDER.replace(ex) { m -> p.slots[m.value.trim('{', '}')] ?: "" }.replace(Regex("\\s+"), " ").trim().trimEnd('?', '.', '!')
+        return if (lang == Lang.HI) filled else filled.replaceFirstChar { it.lowercase() }
+    }
+
+    /** A parse for a catalogue entry (used when the user picks the runner-up). */
+    fun parseFor(entryId: String, like: Parse): Parse? {
+        val e = entry(entryId) ?: return null
+        val mention = like.slots["mention"]?.let { m -> ZoneMention.entries.firstOrNull { it.name == m } }
+        val zone = e.zone ?: resolveZone(e.intent, mention)
+        return like.copy(intent = e.intent, zone = zone, needsZone = zonesByIntent.containsKey(e.intent) && zone == null,
+            catalogueId = e.id, confirm = false, altId = null)
     }
 
     private fun withOriginalText(p: Parse, raw: String): Parse {
@@ -289,6 +352,17 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
 
     companion object {
         const val THRESHOLD = 0.36
+        const val OOV_DF = 3.0
+        /** Commands catalogued without per-window variants that still act on one window ("which window?"). */
+        val ZONE_LIKE = mapOf("window.lower" to "window.open", "window.raise" to "window.close")
+        /** Below this, a car action is confirmed first ("Did you mean …?"). */
+        const val ACT = 0.55
+        /** Two different commands within this score of each other count as a tie … */
+        const val MARGIN = 0.05
+        /** … unless the winner is this sure. */
+        const val SURE = 0.8
+        /** With two or more unknown words, a match must be at least this good to count. */
+        const val UNKNOWN_WORDS_MAX = 0.65
         /** Action and zone words decide between near-identical templates; template verbs carry little meaning. */
         val BOOST = mapOf(
             "on" to 1.8, "off" to 1.8, "lock" to 1.8, "unlock" to 1.8, "increase" to 1.6, "decrease" to 1.6,

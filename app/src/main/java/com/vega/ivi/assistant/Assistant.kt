@@ -69,6 +69,8 @@ private sealed interface Pending {
     data class ChooseContact(val candidates: List<Contact>, val action: String, val body: String?, val app: MessagingApp?, override val expires: Long) : Pending
     data class Value(val p: Parse, val kind: String, override val expires: Long) : Pending
     data class Comfort(val cold: Boolean, override val expires: Long) : Pending
+    /** A weak or tied guess at a car action, waiting for "yes" / the other option / "no". */
+    data class ConfirmIntent(val p: Parse, val alt: Parse?, override val expires: Long) : Pending
 }
 
 /**
@@ -97,8 +99,18 @@ class Assistant(private val nlu: Nlu, private val env: AssistantEnv, private val
         val reply = if (parse.isCompound) {
             val parts = parse.parts.map { execute(it) }
             Reply(parts.joinToString(" ") { it.en }, parts.joinToString(" ") { it.hi }, if (parts.all { it.status == Status.DONE || it.status == Status.STARTED }) Status.DONE else Status.REJECTED, intent = "compound")
-        } else execute(parse)
+        } else if (parse.confirm) askToConfirm(parse) else execute(parse)
         return finish(reply, parse.lang)
+    }
+
+    /** Never act on a weak guess: "Did you mean open the rear window?" or "… X or Y?". */
+    private fun askToConfirm(p: Parse): Reply {
+        val alt = p.altId?.let { nlu.parseFor(it, p) }?.takeIf { it.intent != p.intent }
+        pending = Pending.ConfirmIntent(p, alt, ttl())
+        val en = nlu.describe(p, Lang.EN); val hi = nlu.describe(p, Lang.HI)
+        return if (alt == null) say("Did you mean: $en?", "क्या आपका मतलब है: $hi?", Status.NEEDS_INFO, expect = true, intent = "dialog.confirm_intent")
+        else say("Did you mean $en, or ${nlu.describe(alt, Lang.EN)}?", "आपका मतलब $hi है, या ${nlu.describe(alt, Lang.HI)}?",
+            Status.NEEDS_INFO, expect = true, intent = "dialog.confirm_intent")
     }
 
     private fun finish(r: Reply, l: Lang): Reply {
@@ -119,7 +131,21 @@ class Assistant(private val nlu: Nlu, private val env: AssistantEnv, private val
     private fun isYes(t: List<String>) = "yes" in t || t.any { it in setOf("send", "bhejo", "call", "karo", "go") } && "no" !in t && "cancel" !in t
     private fun isNo(t: List<String>) = "no" in t || "cancel" in t || "stop" in t
 
+    private val FIRST = setOf("first", "pehla", "pahla", "pehle", "पहला", "पहले", "1st", "one")
+    private val SECOND = setOf("second", "doosra", "dusra", "doosre", "dusre", "दूसरा", "दूसरे", "2nd", "two", "other")
+
     private fun resolvePending(p: Pending, text: String, tokens: List<String>, q: List<Quantity>, color: String?): Reply? = when (p) {
+        is Pending.ConfirmIntent -> {
+            val again = nlu.parse(text)
+            val raw = Text.fold(text).split(' ', ',', '.', '?', '!').filter { it.isNotBlank() }
+            when {
+                p.alt != null && (raw.any { it in SECOND } || (again.intent == p.alt.intent && again.intent != p.p.intent)) -> execute(p.alt)
+                raw.any { it in FIRST } || again.intent == p.p.intent -> execute(p.p.copy(confirm = false))
+                isNo(tokens) -> say("Okay, I won't do that.", "ठीक है, नहीं करूँगी।", intent = "dialog.confirm_no")
+                isYes(tokens) -> execute(p.p.copy(confirm = false))
+                else -> null // something else entirely: treat it as a new request
+            }
+        }
         is Pending.Zone -> {
             val m = nlu.mentionOf(tokens)
             val zone = m?.let { nlu.resolveZone(p.p.intent, it) }
