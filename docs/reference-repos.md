@@ -138,17 +138,17 @@ Piper is the slowest stage. Their bundled voice is English (GB) only.
 
 ---
 
-## Suggested order for VEGA
+## Status (29 Nov)
 
-| # | Work | From | Size |
+| # | Work | From | Status |
 |---|---|---|---|
-| 1 | Audio ducking + Bluetooth lead-in in `SpeechOutput` | Kolia56 | Small; do now |
-| 2 | Hindi/Hinglish end-of-speech rule | nguyenhuugiatri | Small |
-| 3 | Per-turn timing log with correlation ID | Ricesuu | Small |
-| 4 | sherpa-onnx KWS "Hey Vega" wake word: **tested 29 Nov, not adopted.** Pre-trained models caught 6–17% of synthetic "Hey Vega" clips (see `tools/kws-eval/README.md`). Next: real recordings, then a custom-trained model | Ricesuu | Done (evaluation) |
-| 5 | Steering-wheel button via accessibility key filter; optional default-assistant registration | kangrio | Medium |
-| 6 | Offline ASR via sherpa-onnx, after benchmarking Hindi models on our recordings | Ricesuu | Large |
-| 7 | Qwen ≤0.8B via LiteRT-LM as low-confidence fallback, one `@Tool` into the simulator, gated by an eval | Ricesuu + nguyenhuugiatri | Large |
-| 8 | Offline TTS (Piper/sherpa VITS) with Hindi + English voices; must beat their 1.5 s synthesis | Ricesuu | Medium |
+| 1 | Audio ducking + Bluetooth lead-in | Kolia56 | **Done.** `AssistantAudio`: transient-may-duck focus with assistant usage; 700 ms lead-in when a Bluetooth output is connected. |
+| 2 | Hindi/Hinglish end-of-speech rule | nguyenhuugiatri | **Done.** `Endpoint`: commits after 0.4 s when the words say the command is complete, instead of waiting out 1.2 s of silence. |
+| 3 | Per-turn timing log | Ricesuu | **Done.** `VoiceTrace`: mic/wake → heard → understood → (model) → replied → spoken. Logged in debug builds and shown in Settings. |
+| 4 | sherpa-onnx KWS "Hey Vega" wake word | Ricesuu | **Tested, not adopted.** Pre-trained models caught 6–17% of synthetic "Hey Vega" clips. Next: real recordings with `tools/kws-eval`, then a custom-trained model. |
+| 5 | Steering-wheel button | kangrio | **Done.** Learn any head-unit key; optional accessibility service for when other apps are open. Default-assistant registration not done (needs `WRITE_SECURE_SETTINGS`). |
+| 6 | Offline ASR via sherpa-onnx | Ricesuu | **Not started.** Needs Hindi/Hinglish recordings to benchmark models first. |
+| 7 | Qwen 0.6B via LiteRT-LM | Ricesuu + nguyenhuugiatri | **Done, for English chat only.** Measured with `tools/llm-eval`: its Hindi was unusable and its command picks unreliable (`docs/llm/README.md`). |
+| 8 | Offline TTS (Piper) | Ricesuu | **Not started.** Hindi Piper voices exist (`hi_IN-rohan`, `hi_IN-priyamvada`, `hi_IN-pratham`), but their dataset licences must be checked (some are non-commercial). |
 
 Before anything ships, add each new library and model to `docs/licence-inventory.md`, with its model-file licence checked separately from the code licence.

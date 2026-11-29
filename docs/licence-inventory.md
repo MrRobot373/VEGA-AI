@@ -1,4 +1,4 @@
-# Dependency and asset licence inventory (P00, planned)
+# Dependency and asset licence inventory
 
 Nothing listed here is installed yet. Versions will be pinned and every licence checked again when each item is added (P01 onward).
 
@@ -17,6 +17,10 @@ Nothing listed here is installed yet. Versions will be pinned and every licence 
 | sherpa-onnx | Keyword spotting / TTS options | Apache-2.0 | Each model file has its own licence; check per model |
 | Silero VAD | Voice activity detection | MIT | |
 | Inter (bundled, `res/font`) | UI typeface | SIL OFL 1.1 (`LICENSES/Inter-OFL.txt`) | Devanagari falls back to the system Noto font |
+| Google LiteRT-LM `litertlm-android` 0.16.1 (in use) | On-device LLM runtime | Apache-2.0 | About 21 MB native code per 64-bit ABI; no 32-bit ARM build |
+| Qwen3-0.6B, `litert-community/Qwen3-0.6B` (owner installs it; not in the APK) | English chat fallback | Apache-2.0 | 614 MB int8 file, installed with `scripts/install_llm_model.sh` |
+| sherpa-onnx + KWS models (evaluation tool only) | Wake-word evaluation | Apache-2.0 | Not in the app |
+| Piper test voices (evaluation only) | Synthetic test speech | Varies; L2-ARCTIC and VCTK voices include CC-BY-NC data | Never shipped |
 
 ## Assets
 
