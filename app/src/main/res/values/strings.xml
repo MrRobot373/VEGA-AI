@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_key_service_description">Lets the steering-wheel voice button open VEGA while another app is on screen. VEGA only receives button presses; it cannot see or read anything on the screen.</string>
+</resources>

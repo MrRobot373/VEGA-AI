@@ -42,6 +42,8 @@ data class UserSettings(
     val use24h: Boolean = false,
     val showDemoContacts: Boolean = true,
     val reducedMotion: Boolean = false,
+    /** Learned steering-wheel voice key code (0 = the standard voice-assist keys). */
+    val voiceKeyCode: Int = 0,
 )
 
 /** Protected Master Studio configuration: client profiles and the active one. */

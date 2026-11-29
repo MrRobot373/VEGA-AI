@@ -168,6 +168,15 @@ fun SettingsScreen(vm: VegaController, open: (String) -> Unit) {
                         Divider()
                         ToggleRow("Spoken replies", u.speakReplies) { v -> upd { it.copy(speakReplies = v) } }
                         SliderRow("Speaking rate", u.speechRate, 0.6f..1.6f, "%.1f×".format(u.speechRate)) { v -> upd { it.copy(speechRate = v) } }
+                        Section("Steering-wheel button")
+                        val learning by vm.learningVoiceKey.collectAsState()
+                        KeyValue("Voice button", if (learning) "Press the steering-wheel voice button now…" else com.vega.ivi.voice.VoiceKey.name(u.voiceKeyCode)); Divider()
+                        KeyValue("Works while other apps are open", if (com.vega.ivi.voice.VoiceKey.serviceEnabled(ctx)) "On" else "Off (needs Android accessibility setting)")
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 10.dp)) {
+                            Button(if (learning) "Cancel" else "Learn button", primary = !learning) { vm.learnVoiceKey(!learning) }
+                            if (u.voiceKeyCode != 0) Button("Use standard key") { vm.resetVoiceKey() }
+                            Button("Accessibility settings") { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                        }
                         Section("Messages")
                         ToggleRow("Privacy mode", u.privacyMode, "Say who sent a message, not what it says") { v -> upd { it.copy(privacyMode = v) } }
                         Divider()

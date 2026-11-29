@@ -70,8 +70,13 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         vm.micPermission = has(Manifest.permission.RECORD_AUDIO)
-        vm.startWakeLoop()
+        if (vm.takeListenWhenVisible()) vm.listen() else vm.startWakeLoop()
     }
+
+    /** Steering-wheel voice button (and learning it) while VEGA is on screen. */
+    override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean =
+        if (vm.onVoiceKey(event.keyCode, event.action, event.repeatCount) != com.vega.ivi.voice.VoiceKey.Action.PASS) true
+        else super.dispatchKeyEvent(event)
 
     override fun onPause() {
         super.onPause()

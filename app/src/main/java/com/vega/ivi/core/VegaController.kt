@@ -25,6 +25,7 @@ import com.vega.ivi.vehicle.VehicleProfile
 import com.vega.ivi.vehicle.VehicleSimulator
 import com.vega.ivi.voice.MicState
 import com.vega.ivi.voice.SpeechInput
+import com.vega.ivi.voice.VoiceKey
 import com.vega.ivi.voice.SpeechOutput
 import com.vega.ivi.voice.nlu.Lang
 import com.vega.ivi.voice.nlu.Nlu
@@ -176,6 +177,27 @@ class VegaController(val context: Context) : AssistantEnv {
     }
 
     fun stopVoice() { speechIn.stop(); speechOut.stop(); expectFollowUp = false }
+
+    // ------------------------------------------------------------------ steering-wheel voice button
+    private val _learningVoiceKey = MutableStateFlow(false)
+    val learningVoiceKey: StateFlow<Boolean> = _learningVoiceKey.asStateFlow()
+    @Volatile private var listenWhenVisible = false
+    fun learnVoiceKey(on: Boolean) { _learningVoiceKey.value = on }
+    fun resetVoiceKey() = store.updateUser { it.copy(voiceKeyCode = 0) }
+
+    /** Called with every key event (from the activity, or the accessibility service when VEGA is not in front). */
+    fun onVoiceKey(keyCode: Int, action: Int, repeat: Int, fromBackground: Boolean = false): VoiceKey.Action {
+        val a = VoiceKey.decide(keyCode, action, repeat, store.user.value.voiceKeyCode, _learningVoiceKey.value)
+        when (a) {
+            VoiceKey.Action.LEARNED -> { store.updateUser { it.copy(voiceKeyCode = keyCode) }; _learningVoiceKey.value = false; toast("Voice button set: ${VoiceKey.name(keyCode)}") }
+            VoiceKey.Action.TRIGGER -> if (fromBackground) listenWhenVisible = true else listen()
+            else -> Unit
+        }
+        return a
+    }
+
+    /** MainActivity.onResume: start listening if the steering-wheel button brought VEGA forward. */
+    fun takeListenWhenVisible(): Boolean = listenWhenVisible.also { listenWhenVisible = false }
 
     fun openSheet(open: Boolean) { _sheetOpen.value = open; if (!open) { stopVoice(); scheduleWake(500) } }
 
