@@ -30,7 +30,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
+    kotlinOptions {
+        jvmTarget = "17"
+        // LiteRT-LM 0.16.1 carries newer Kotlin metadata than this project's compiler reads by default; the API used is plain.
+        freeCompilerArgs += "-Xskip-metadata-version-check"
+    }
     buildFeatures { compose = true; buildConfig = true }
     testOptions {
         unitTests {
@@ -62,6 +66,7 @@ dependencies {
     implementation(libs.androidx.webkit)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.litertlm.android) // on-device LLM (Qwen3 0.6B fallback); the model file is installed separately
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

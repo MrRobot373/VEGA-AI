@@ -231,7 +231,14 @@ fun SettingsScreen(vm: VegaController, open: (String) -> Unit) {
                         KeyValue("Hindi voice", if (vm.speechOut.hindiAvailable) "Installed" else "Not installed, using English"); Divider()
                         KeyValue("Internet", if (isOnline(ctx)) "Connected" else "Offline"); Divider()
                         KeyValue("Songs on this car", "${vm.library.tracks.value.size}"); Divider()
-                        KeyValue("Voice commands", "${vm.nlu.entries.size}")
+                        KeyValue("Voice commands", "${vm.nlu.entries.size}"); Divider()
+                        val llm by vm.llmStatus.collectAsState()
+                        KeyValue("On-device AI (English chat)", when (val l = llm) {
+                            com.vega.ivi.core.LlmStatus.NotInstalled -> "Not installed"
+                            is com.vega.ivi.core.LlmStatus.Loading -> "Loading ${l.name}…"
+                            is com.vega.ivi.core.LlmStatus.Ready -> "${l.name} · ready"
+                            is com.vega.ivi.core.LlmStatus.Failed -> "${l.name} · failed: ${l.reason.take(60)}"
+                        })
                         Section("Tests")
                         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Button("English voice") { vm.speechOut.speak("Hello, I am VEGA. Voice output is working.", com.vega.ivi.voice.nlu.Lang.EN) }

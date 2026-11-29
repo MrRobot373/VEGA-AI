@@ -43,6 +43,20 @@ All timings below are on a 4-core desktop CPU, not a head unit.
 
 The "pick a command" prompt (`LlmRouter.choosePrompt`) stays in the code and in the eval tool for future models, but is switched off in the app.
 
+## Installing it
+
+The model is about 614 MB, so it is not inside the APK. To install it on a connected device running a debug build:
+
+```
+scripts/install_llm_model.sh
+```
+
+Without an argument the script downloads the int8 file; you can also pass a local file. It needs a **64-bit device**: LiteRT-LM ships arm64-v8a and x86_64 only. On a 32-bit head unit Settings shows "failed", and voice commands keep working.
+
+Settings → Troubleshooting → "On-device AI (English chat)" shows whether the model is not installed, loading, ready or failed. Debug builds log `local model replied in X ms` for every answer, so the real head-unit latency can be read there.
+
+The LiteRT-LM runtime adds about 21 MB of native code per 64-bit ABI to the APK.
+
 ## If Hindi chat matters
 
 A 0.6B model will not do it. Candidates to evaluate with the same tool:

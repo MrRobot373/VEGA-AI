@@ -41,6 +41,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.vega.ivi.BuildConfig
+import kotlinx.coroutines.withContext
 import java.time.LocalDateTime
 
 data class ChatLine(val fromUser: Boolean, val text: String, val status: Status = Status.DONE, val time: Long = System.currentTimeMillis())
@@ -69,8 +71,27 @@ class VegaController(val context: Context) : AssistantEnv {
             .also { android.util.Log.i("VegaAssistant", "NLU ready: ${it.entries.size} commands in ${SystemClock.elapsedRealtime() - t0} ms") }
     }
     private val _voiceReady = MutableStateFlow(false)
-    private val assistantJob = scope.async(Dispatchers.Default) { Assistant(nluJob.await(), this@VegaController).also { _voiceReady.value = true } }
+    private val assistantJob = scope.async(Dispatchers.Default) {
+        Assistant(nluJob.await(), this@VegaController).also { _voiceReady.value = true; loadLocalModel(it) }
+    }
     val voiceReady: StateFlow<Boolean> = _voiceReady.asStateFlow()
+
+    private val _llmStatus = MutableStateFlow<LlmStatus>(LlmStatus.NotInstalled)
+    /** On-device AI model (Qwen3 0.6B) state, for Settings → Troubleshooting. */
+    val llmStatus: StateFlow<LlmStatus> = _llmStatus.asStateFlow()
+
+    /** Loads the installed model (if any) in the background; voice commands work without it. */
+    fun loadLocalModel(a: Assistant) {
+        val file = LiteRtLlm.find(context) ?: run { _llmStatus.value = LlmStatus.NotInstalled; return }
+        scope.launch(Dispatchers.IO) {
+            _llmStatus.value = LlmStatus.Loading(file.nameWithoutExtension)
+            val t0 = SystemClock.elapsedRealtime()
+            runCatching { LiteRtLlm(file, context.cacheDir) }
+                .onSuccess { a.llm = it; _llmStatus.value = LlmStatus.Ready(it.name, SystemClock.elapsedRealtime() - t0) }
+                .onFailure { _llmStatus.value = LlmStatus.Failed(file.nameWithoutExtension, it.message ?: it.javaClass.simpleName) }
+            android.util.Log.i("VegaAssistant", "local model: ${_llmStatus.value}")
+        }
+    }
     /** Blocks only if used before the index is ready (screens opened in the first moments after launch). */
     val nlu: Nlu get() = if (nluJob.isCompleted) nluJob.getCompleted() else runBlocking { nluJob.await() }
     private val assistant: Assistant get() = if (assistantJob.isCompleted) assistantJob.getCompleted() else runBlocking { assistantJob.await() }
@@ -152,7 +173,13 @@ class VegaController(val context: Context) : AssistantEnv {
         speechIn.markProcessing()
         scope.launch {
             val a = assistantJob.await()
-            val r = runCatching { a.handle(text) }.getOrElse { Reply("Something went wrong handling that.", "कुछ गड़बड़ हो गई।", Status.REJECTED) }
+            var r = runCatching { a.handle(text) }.getOrElse { Reply("Something went wrong handling that.", "कुछ गड़बड़ हो गई।", Status.REJECTED) }
+            if (a.wantsModel(r)) {
+                // nothing matched an English sentence: let the on-device model reply (chat / simple questions)
+                val t0 = SystemClock.elapsedRealtime()
+                r = withContext(Dispatchers.Default) { runCatching { a.askModel(text, r) }.getOrDefault(r) }
+                if (BuildConfig.DEBUG) android.util.Log.i("VegaAssistant", "local model replied in ${SystemClock.elapsedRealtime() - t0} ms")
+            }
             respond(r, speak = viaVoice || store.user.value.speakReplies)
         }
     }

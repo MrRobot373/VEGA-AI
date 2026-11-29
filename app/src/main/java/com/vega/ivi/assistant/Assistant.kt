@@ -10,6 +10,9 @@ import com.vega.ivi.vehicle.Powertrain
 import com.vega.ivi.vehicle.Status
 import com.vega.ivi.vehicle.VehicleCommand
 import com.vega.ivi.vehicle.VehicleProfile
+import com.vega.ivi.assistant.llm.LlmDecision
+import com.vega.ivi.assistant.llm.LlmRouter
+import com.vega.ivi.assistant.llm.LocalLlm
 import com.vega.ivi.voice.nlu.Lang
 import com.vega.ivi.voice.nlu.Normalizer
 import com.vega.ivi.voice.nlu.Nlu
@@ -83,6 +86,25 @@ class Assistant(private val nlu: Nlu, private val env: AssistantEnv, private val
     var lastReply: Reply? = null; private set
 
     private fun ttl() = clock() + 25_000
+
+    /** On-device model for sentences the command engine can't place (null = not installed / not loaded yet). */
+    @Volatile var llm: LocalLlm? = null
+    private val llmRouter = LlmRouter(nlu)
+
+    /**
+     * True when [r] is the "didn't catch that" reply to an English sentence and a model is loaded: then ask it with
+     * [askModel]. Hindi/Hinglish never goes to the model: Qwen3 0.6B's Hindi output was unusable (docs/llm/README.md).
+     */
+    fun wantsModel(r: Reply) = llm != null && r.intent == Parse.UNKNOWN && r.lang == Lang.EN
+
+    /** Slow (about 1–3 s): call off the main thread. The model only talks; it cannot change anything in the car. */
+    fun askModel(text: String, fallback: Reply): Reply {
+        val m = llm ?: return fallback
+        return when (val d = llmRouter.ask(m, text, Lang.EN, weakGuess = false)) {
+            is LlmDecision.Answer -> finish(Reply(d.text, d.text, Status.DONE, intent = "assistant.llm"), Lang.EN)
+            else -> fallback
+        }
+    }
 
     fun cancelPending() { pending = null }
 

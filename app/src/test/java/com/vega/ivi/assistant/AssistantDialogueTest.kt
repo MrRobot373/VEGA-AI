@@ -13,6 +13,7 @@ import com.vega.ivi.voice.nlu.Lang
 import com.vega.ivi.voice.nlu.Nlu
 import com.vega.ivi.voice.nlu.Text
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -190,6 +191,33 @@ class AssistantDialogueTest {
         assertTrue(r.en, r.en.contains(", or "))
         a.handle("doosra")
         assertEquals("cabin.light.ambient.off", env.commands.single().intent)
+    }
+
+    private class FakeLlm(val reply: String) : com.vega.ivi.assistant.llm.LocalLlm {
+        override val name = "fake"
+        val asked = mutableListOf<String>()
+        override fun complete(system: String, user: String, examples: List<Pair<String, String>>): String { asked += user; return reply }
+    }
+
+    @Test fun localModelAnswersOnlyEnglishChatNothingElseMatched() {
+        val llm = FakeLlm("The capital of France is Paris.")
+        a.llm = llm
+        val r = a.handle("what is the capital of France")
+        assertTrue(a.wantsModel(r))
+        val m = a.askModel("what is the capital of France", r)
+        assertEquals("The capital of France is Paris.", m.en)
+        assertEquals("assistant.llm", m.intent)
+        assertFalse("Hindi never goes to the model", a.wantsModel(a.handle("aaj ka match kaun jeeta")))
+        assertFalse("known commands never go to the model", a.wantsModel(a.handle("open the driver door")))
+        assertTrue(env.commands.none { it.intent.startsWith("cabin") || it.intent.startsWith("seat") })
+    }
+
+    @Test fun unusableModelReplyFallsBack() {
+        a.llm = FakeLlm("CMD B")
+        val r = a.handle("explain quantum physics")
+        assertEquals(r, a.askModel("explain quantum physics", r))
+        a.llm = null
+        assertFalse(a.wantsModel(a.handle("explain quantum physics")))
     }
 
     @Test fun languageEquivalence() { // T26
