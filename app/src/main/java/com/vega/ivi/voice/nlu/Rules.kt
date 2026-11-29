@@ -45,10 +45,13 @@ object Rules {
         "indicator", "defrost", "ambient", "sunroof", "trunk", "climate", "horn", "engine", "charge", "massage", "ventilation", "washer", "cng", "petrol", "diesel", "demo")
 
     fun match(n: Normalized): Parse? {
-        val s = n.light
+        val s = TRAILING_POLITE.replace(n.light, "").ifBlank { n.light }
         return smallTalk(s) ?: comfort(s) ?: readNotifications(s) ?: sendMessage(s) ?: call(s) ?: navigate(s)
             ?: play(n) ?: openApp(s)
     }
+
+    /** "… dikhao zara", "… karo please", "… bhejo yaar": a trailing politeness word must not stop a rule matching. */
+    private val TRAILING_POLITE = Regex("(?:\\s+(?:zara|jara|ज़रा|जरा|please|plz|pls|yaar|yar|यार|na|ना))+$", RegexOption.IGNORE_CASE)
 
     // ---------------------------------------------------------------- small talk
     private const val GW = "(?:hi|hii|hello|helo|hey|hey there|namaste|namaskar|नमस्ते|नमस्कार|हेलो|हैलो|हाय|good (?:morning|afternoon|evening|night)|सुप्रभात|suprabhat)"
@@ -172,7 +175,7 @@ object Rules {
         r("(?:please )?navigate $PLACE"),
         r("(?:please )?(?:from )?(?:my |the )?(?:current )?location (?:to|se|से) $PLACE(?: (?:tak|तक))?(?: (?:ka|का) (?:rasta|raasta|रास्ता|route))?(?: (?:dikhao|दिखाओ|batao|बताओ))?"),
         r("(?:mujhe |मुझे )?$PLACE (?:jana hai|जाना है|le chalo|ले चलो|chalo|चलो|navigate karo|navigate|नेविगेट करो|tak le chalo|तक ले चलो|pahuncha do|पहुंचा दो)"),
-        r("$PLACE (?:ka|का|ki|की|tak ka|तक का) (?:rasta|raasta|रास्ता|route|direction|directions|naksha|नक्शा) (?:dikhao|दिखाओ|batao|बताओ|chahiye|चाहिए|kholo|खोलो)?"),
+        r("$PLACE (?:ka|का|ki|की|tak ka|तक का|tak|तक) (?:rasta|raasta|रास्ता|route|direction|directions|naksha|नक्शा) (?:dikhao|दिखाओ|batao|बताओ|chahiye|चाहिए|kholo|खोलो)?"),
     )
     private fun navigate(s: String): Parse? {
         for (re in NAV) {

@@ -300,6 +300,12 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         val isAction = byId[d.entryId]?.type == "Control" && !d.intent.startsWith("assistant.")
         // "Call {contact}" matched by words alone (no contact found) while the sentence says other things:
         // "my phone battery is low" is not a call.
+        // Navigation, calls and messages have rules that pull out the place / name. If only retrieval reached them and
+        // the sentence has unknown words, those words were not a place or a name: "mujhe neend aa rahi hai" is not a trip.
+        if (d.slotted && d.intent in RULE_SLOTTED && unknownWords > 0) {
+            return Parse(Parse.UNKNOWN, confidence = bestScore, source = "retrieval", lang = n.lang, text = text,
+                quantities = n.quantities, color = n.color, catalogueId = d.entryId)
+        }
         if (d.slotted && d.intent in contactIntents) {
             // known words that the template doesn't use (unknown words are the slot value)
             val extra = n.tokens.filter { idf[it] != null && it !in d.vec && it !in mentionTokens(mention ?: ZoneMention.ALL) && it != "and" }
@@ -317,6 +323,30 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
             altId = if (isAction && close) docs[second].entryId else null,
         )
     }
+
+    /**
+     * The [k] best-scoring *different* commands for [text], best first (for the on-device model to choose from).
+     * Each is a ready parse with zone resolved from the sentence.
+     */
+    fun candidates(text: String, k: Int = 6): List<Parse> {
+        val n = Normalizer.normalize(text)
+        val mention = mentionOf(n.tokens)
+        val full = DoubleArray(docs.size)
+        val share = scores(n.tokens, full)
+        for (i in docs.indices) if (docs[i].slotted) full[i] /= share
+        val seen = HashSet<String>()
+        return docs.indices.sortedByDescending { full[it] }.asSequence()
+            .filter { full[it] > 0.15 && seen.add(docs[it].intent) }
+            .take(k)
+            .map { i -> val d = docs[i]; val zone = resolveZone(d.intent, mention)
+                Parse(d.intent, zone = zone, needsZone = d.zoned && zone == null, confidence = full[i], source = "candidate",
+                    catalogueId = d.entryId, lang = n.lang, text = text, quantities = n.quantities, color = n.color,
+                    slots = if (mention != null) mapOf("mention" to mention.name) else emptyMap()) }
+            .toList()
+    }
+
+    /** True when the catalogue lists this command as changing the car (as opposed to a query or a UI action). */
+    fun isAction(p: Parse) = entry(p.catalogueId)?.type == "Control" && !p.intent.startsWith("assistant.")
 
     /** Short human description of a command, for "Did you mean …?" (the catalogue's first example, placeholders dropped). */
     fun describe(p: Parse, lang: Lang): String {
@@ -354,6 +384,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         const val THRESHOLD = 0.36
         const val OOV_DF = 3.0
         /** Commands catalogued without per-window variants that still act on one window ("which window?"). */
+        /** Slot commands that [Rules] extract themselves (place / contact). */
+        val RULE_SLOTTED = setOf("ivi.destination", "ivi.call", "ivi.send")
         val ZONE_LIKE = mapOf("window.lower" to "window.open", "window.raise" to "window.close")
         /** Below this, a car action is confirmed first ("Did you mean …?"). */
         const val ACT = 0.55

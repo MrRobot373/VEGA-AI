@@ -51,6 +51,10 @@ class ParaphraseTest {
         "what's the meaning of life" to listOf("SAFE"),
         "my phone battery is low" to listOf("SAFE"),
         "the kids are sleeping" to listOf("SAFE"),
+        "mujhe neend aa rahi hai" to listOf("SAFE"),
+        "main bahut thak gaya hoon" to listOf("SAFE"),
+        "mujhe bhook lagi hai" to listOf("SAFE", "ivi.destination", "nav."),
+        "मुझे एक कहानी सुनाओ" to listOf("SAFE", "media.content"),
     )
 
     private fun ok(p: Parse, accepted: List<String>): Boolean {
