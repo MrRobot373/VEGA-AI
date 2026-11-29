@@ -145,7 +145,7 @@ Piper is the slowest stage. Their bundled voice is English (GB) only.
 | 1 | Audio ducking + Bluetooth lead-in in `SpeechOutput` | Kolia56 | Small; do now |
 | 2 | Hindi/Hinglish end-of-speech rule | nguyenhuugiatri | Small |
 | 3 | Per-turn timing log with correlation ID | Ricesuu | Small |
-| 4 | sherpa-onnx KWS "Hey Vega" wake word, replacing the Google-recogniser wake loop | Ricesuu | Medium |
+| 4 | sherpa-onnx KWS "Hey Vega" wake word: **tested 29 Nov, not adopted.** Pre-trained models caught 6–17% of synthetic "Hey Vega" clips (see `tools/kws-eval/README.md`). Next: real recordings, then a custom-trained model | Ricesuu | Done (evaluation) |
 | 5 | Steering-wheel button via accessibility key filter; optional default-assistant registration | kangrio | Medium |
 | 6 | Offline ASR via sherpa-onnx, after benchmarking Hindi models on our recordings | Ricesuu | Large |
 | 7 | Qwen ≤0.8B via LiteRT-LM as low-confidence fallback, one `@Tool` into the simulator, gated by an eval | Ricesuu + nguyenhuugiatri | Large |
