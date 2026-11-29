@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -115,6 +116,22 @@ import kotlin.math.roundToInt
 
 @Composable
 fun VegaRoot(vm: VegaController) {
+    // The cockpit is designed for a wide head unit (1920×720). On a smaller screen, such as a phone in landscape, draw
+    // everything smaller so the layout still has at least MIN_CANVAS to work with, instead of clipping panels.
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+        val scale = minOf(1f, maxWidth / MIN_CANVAS_W, maxHeight / MIN_CANVAS_H)
+        val d = androidx.compose.ui.platform.LocalDensity.current
+        CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density * scale, d.fontScale)) {
+            Cockpit(vm)
+        }
+    }
+}
+
+private val MIN_CANVAS_W = 1280.dp
+private val MIN_CANVAS_H = 560.dp
+
+@Composable
+private fun Cockpit(vm: VegaController) {
     var route by remember { mutableStateOf<String?>(null) }
     var focus by remember { mutableStateOf<String?>(null) }
     val ui by vm.ui.collectAsState()

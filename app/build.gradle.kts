@@ -17,7 +17,8 @@ android {
         versionCode = 1
         versionName = "0.5.0-demo"
         // Head units are ARM (64- and 32-bit); x86_64 keeps the Android emulator working.
-        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+        // `-Pvega.abi=arm64-v8a` builds a single-ABI APK (phones, sideloading); default covers head units and the emulator.
+        ndk { abiFilters += ((project.findProperty("vega.abi") as String?)?.split(",") ?: listOf("arm64-v8a", "armeabi-v7a", "x86_64")) }
     }
 
     buildTypes {
