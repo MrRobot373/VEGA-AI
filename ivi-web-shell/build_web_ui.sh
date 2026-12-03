@@ -29,7 +29,17 @@ patch_line src/App.tsx "const FRAME_PADDING = 32" "const FRAME_PADDING = 0"
 patch_line src/App.tsx "const FRAME_HEADER_H = 100" "const FRAME_HEADER_H = 0"
 patch_line src/App.tsx "const gap = 40" "const gap = 0"
 patch_line src/App.tsx 'className="p-4"' 'className=""'
+# Older head-unit WebViews: lower JS syntax and CSS for Chrome 70-era engines (the original targets Chrome 111+)
+patch_line vite.config.ts "plugins: [react(), tailwindcss()]," "plugins: [react(), tailwindcss()],
+  build: { target: ['es2017', 'chrome70'], cssTarget: ['chrome70'] },"
 grep -qF "ivi-kiosk" "$SRC/src/index.css" || printf '\n/* ivi-kiosk */\n.github-link { display: none !important; }\nbody { background: #000; }\n' >> "$SRC/src/index.css"
 
 (cd "$SRC" && npm ci --no-audit --no-fund && npx vite build --base ./ --outDir "$OUT" --emptyOutDir)
+python3 -I "$HERE/compat/unwrap_layers.py" "$OUT"/assets/*.css
+cp "$HERE/compat/polyfills.js" "$OUT/polyfills.js"
+python3 - "$OUT/index.html" <<'PY'
+import sys; p = sys.argv[1]; s = open(p, encoding="utf-8").read()
+if "polyfills.js" not in s: s = s.replace("<head>", '<head>\n    <script src="./polyfills.js"></script>', 1)
+open(p, "w", encoding="utf-8").write(s)
+PY
 echo "Web UI built into $OUT ($(du -sh "$OUT" | cut -f1))"

@@ -17,6 +17,18 @@ ivi-web-shell/build_web_ui.sh                        # needs git, Node.js 22, np
 # -> ivi-web-shell/app/build/outputs/apk/release/app-release.apk (about 18 MB, any CPU)
 ```
 
+## Older head units (compatibility build)
+
+The original prototype targets Chrome 111+: its JavaScript uses ES2022 and its styles use CSS cascade layers. On a head unit with an older **Android System WebView** it showed only a black screen. The build therefore:
+- lowers the JavaScript to ES2017
+- lowers the CSS for Chrome 70-era engines
+- unwraps the `@layer` blocks (`compat/unwrap_layers.py`)
+- loads small polyfills first (`compat/polyfills.js`)
+
+Expect it to work on WebView 85+ and mostly work from about 80. Below 84, flexbox gaps collapse.
+
+If the UI still doesn't start within 8 seconds, the app shows the WebView version, the Android version and model, whether WebGL 2 works, and the script errors. The quickest fix is usually Play Store → update **Android System WebView**.
+
 ## On the head unit
 
 - Landscape, full-screen, screen kept on, works offline.
