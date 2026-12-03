@@ -1,0 +1,7 @@
+# Third-party web UI: fetched and built by build_web_ui.sh, never committed (no licence for redistribution)
+.web-src/
+app/src/main/assets/web/
+build/
+app/build/
+.gradle/
+local.properties
