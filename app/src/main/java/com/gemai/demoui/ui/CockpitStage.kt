@@ -2,7 +2,6 @@ package com.gemai.demoui.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -22,10 +21,6 @@ const val VIZ_NORMAL = 580f
 const val VIZ_FULL = 1920f
 const val STAGE_H = 1080f
 const val DOCK_H = 120f
-
-/** Places a child in design pixels on the 1920×1200 cockpit. */
-fun Modifier.at(x: Float, y: Float, w: Float, h: Float): Modifier =
-    this.offset(x.dp, y.dp).size(w.dp, h.dp)
 
 /**
  * Draws children in a 1920×1200 pixel space (1dp = 1 design pixel), then scales
