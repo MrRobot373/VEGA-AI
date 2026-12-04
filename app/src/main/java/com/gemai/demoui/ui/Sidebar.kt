@@ -1,5 +1,6 @@
 package com.gemai.demoui.ui
 
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -157,11 +158,20 @@ fun NavigateCard(onNavigate: () -> Unit, onHome: () -> Unit, onWork: () -> Unit)
     }
 }
 
+private val carTop = intArrayOf(R.drawable.car_top_0, R.drawable.car_top_1, R.drawable.car_top_2, R.drawable.car_top_3, R.drawable.car_top_4, R.drawable.car_top_5, R.drawable.car_top_6, R.drawable.car_top_7)
+private val carSide = intArrayOf(R.drawable.car_side_0, R.drawable.car_side_1, R.drawable.car_side_2, R.drawable.car_side_3, R.drawable.car_side_4, R.drawable.car_side_5, R.drawable.car_side_6, R.drawable.car_side_7)
+
 /** The 3D vehicle (B zone). Fixed views use the prototype's own renders. */
 @Composable
 fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
-    if (progress < 1f) Img(R.drawable.car_top, (viz - 580) / 2, 0, 580, 1080, alpha = 1f - progress)
-    if (progress > 0f) Img(R.drawable.car_side, (viz - 1920) / 2, 0, 1920, 1080, alpha = progress)
+    // One render of the prototype's own 3D scene per frunk/trunk/charge-port combination, cross-faded.
+    val mask = (if (m.frunkOpen) 1 else 0) or (if (m.trunkOpen) 2 else 0) or (if (m.chargeOpen) 4 else 0)
+    androidx.compose.animation.Crossfade(mask, animationSpec = androidx.compose.animation.core.tween(450), label = "cargo") { k ->
+        Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+            if (progress < 1f) Img(carTop[k], (viz - 580) / 2, 0, 580, 1080, alpha = 1f - progress)
+            if (progress > 0f) Img(carSide[k], (viz - 1920) / 2, 0, 1920, 1080, alpha = progress)
+        }
+    }
 
     val interactive = progress >= 0.9999f
     data class Callout(val label: String, val open: Boolean, val cx: Float, val cy: Float, val ex: Float, val ey: Float, val side: Float, val right: Boolean, val toggle: () -> Unit)

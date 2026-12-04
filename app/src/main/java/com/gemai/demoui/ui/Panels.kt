@@ -1,5 +1,6 @@
 package com.gemai.demoui.ui
 
+import kotlin.math.roundToInt
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -291,6 +292,9 @@ private class SeatUi {
     var flashJob: Job? = null
 }
 
+private val seatLeft = arrayOf(intArrayOf(R.drawable.seat_l_0_0, R.drawable.seat_l_0_1, R.drawable.seat_l_0_2, R.drawable.seat_l_0_3, R.drawable.seat_l_0_4), intArrayOf(R.drawable.seat_l_1_0, R.drawable.seat_l_1_1, R.drawable.seat_l_1_2, R.drawable.seat_l_1_3, R.drawable.seat_l_1_4), intArrayOf(R.drawable.seat_l_2_0, R.drawable.seat_l_2_1, R.drawable.seat_l_2_2, R.drawable.seat_l_2_3, R.drawable.seat_l_2_4), intArrayOf(R.drawable.seat_l_3_0, R.drawable.seat_l_3_1, R.drawable.seat_l_3_2, R.drawable.seat_l_3_3, R.drawable.seat_l_3_4), intArrayOf(R.drawable.seat_l_4_0, R.drawable.seat_l_4_1, R.drawable.seat_l_4_2, R.drawable.seat_l_4_3, R.drawable.seat_l_4_4), intArrayOf(R.drawable.seat_l_5_0, R.drawable.seat_l_5_1, R.drawable.seat_l_5_2, R.drawable.seat_l_5_3, R.drawable.seat_l_5_4), intArrayOf(R.drawable.seat_l_6_0, R.drawable.seat_l_6_1, R.drawable.seat_l_6_2, R.drawable.seat_l_6_3, R.drawable.seat_l_6_4))
+private val seatRight = arrayOf(intArrayOf(R.drawable.seat_r_0_0, R.drawable.seat_r_0_1, R.drawable.seat_r_0_2, R.drawable.seat_r_0_3, R.drawable.seat_r_0_4), intArrayOf(R.drawable.seat_r_1_0, R.drawable.seat_r_1_1, R.drawable.seat_r_1_2, R.drawable.seat_r_1_3, R.drawable.seat_r_1_4), intArrayOf(R.drawable.seat_r_2_0, R.drawable.seat_r_2_1, R.drawable.seat_r_2_2, R.drawable.seat_r_2_3, R.drawable.seat_r_2_4), intArrayOf(R.drawable.seat_r_3_0, R.drawable.seat_r_3_1, R.drawable.seat_r_3_2, R.drawable.seat_r_3_3, R.drawable.seat_r_3_4), intArrayOf(R.drawable.seat_r_4_0, R.drawable.seat_r_4_1, R.drawable.seat_r_4_2, R.drawable.seat_r_4_3, R.drawable.seat_r_4_4), intArrayOf(R.drawable.seat_r_5_0, R.drawable.seat_r_5_1, R.drawable.seat_r_5_2, R.drawable.seat_r_5_3, R.drawable.seat_r_5_4), intArrayOf(R.drawable.seat_r_6_0, R.drawable.seat_r_6_1, R.drawable.seat_r_6_2, R.drawable.seat_r_6_3, R.drawable.seat_r_6_4))
+
 @Composable
 fun SeatPanel(m: Cockpit) {
     val t = drawerProgress(m.seatOpen)
@@ -311,7 +315,14 @@ fun SeatPanel(m: Cockpit) {
             Box(Modifier.at(0, 210, 1920, 870).clip(panelShape).background(
                 cssRadial(.5f, .65f, 0f to css("#161b21"), .44f to css("#0b0e12"), .76f to css("#08090b")),
             ).drawBehind { topBorder(css("#ffffff13")) }) {
-                Img(R.drawable.seats_render, 0, 0, 1920, 870)
+                // The prototype's seat scene, rendered per pose: 7 fore/aft x 5 recline steps for each seat.
+                for (side in 0..1) {
+                    val i = (((m.seatPosition[side] + 1f) / 2f) * 6f).roundToInt().coerceIn(0, 6)
+                    val j = (((m.seatRecline[side] + .16f) / .64f) * 4f).roundToInt().coerceIn(0, 4)
+                    androidx.compose.animation.Crossfade(i * 5 + j, animationSpec = androidx.compose.animation.core.tween(140), label = "seat$side") { k ->
+                        Img((if (side == 0) seatLeft else seatRight)[k / 5][k % 5], if (side == 0) 0 else 960, 0, 960, 870)
+                    }
+                }
             }
             Abs(928, 237, 64, 4, Modifier.clip(RoundedCornerShape(8f.dpx)).background(css("#41464e")))
             SeatAction(1727) { m.seatPosition[0] = 0f; m.seatPosition[1] = 0f; m.seatRecline[0] = 0f; m.seatRecline[1] = 0f; adjust(m.selectedSeat, "recline", 0f) }
