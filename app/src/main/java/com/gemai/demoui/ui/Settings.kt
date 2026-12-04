@@ -1,5 +1,13 @@
 package com.gemai.demoui.ui
 
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.ParentDataModifier
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.Placeable
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -90,22 +98,96 @@ private val navIcons = listOf(
     R.drawable.ic_display, R.drawable.ic_model3_icon_small, R.drawable.ic_safety_and_security, R.drawable.ic_service,
 )
 
+/**
+ * Exact CSS layout for the settings page. Chrome stacks blocks at fractional offsets (43.2, 28.5,
+ * 27.6 … px) and snaps each box once; Compose rounds every child, so a page drifts by a pixel or two.
+ * [VFlow] and [HRow] carry the exact heights and hand each child the sub-pixel part of its position.
+ */
+private class Exact { var h = Float.NaN; var fy by androidx.compose.runtime.mutableFloatStateOf(0f) }
+
+private class ExactParent(val e: Exact) : ParentDataModifier {
+    override fun Density.modifyParentData(parentData: Any?): Any = e
+}
+
+private fun exactHeight(m: Measurable, p: Placeable) = (m.parentData as? Exact)?.h?.takeIf { !it.isNaN() } ?: p.height.toFloat()
+
+/** Blink stores lengths in 1/64 px LayoutUnits. */
+private fun layoutUnit(v: Float) = kotlin.math.floor(v * 64f) / 64f
+
+private fun snapY(y: Float) = kotlin.math.floor(y + .5f)
+
+/** A block-flow column: children stack at exact offsets after [top] padding. */
+@Composable
+private fun VFlow(modifier: Modifier = Modifier, top: Float = 0f, bottom: Float = 0f, fill: Boolean = true, content: @Composable () -> Unit) {
+    val exact = remember { Exact() }
+    Layout(content, modifier.then(ExactParent(exact))) { ms, c ->
+        val cc = c.copy(minWidth = if (fill && c.hasBoundedWidth) c.maxWidth else 0, minHeight = 0, maxHeight = Constraints.Infinity)
+        val ps = ms.map { it.measure(cc) }
+        val hs = ms.mapIndexed { i, m -> exactHeight(m, ps[i]) }
+        val total = top + hs.sum() + bottom
+        exact.h = total
+        val w = if (fill && c.hasBoundedWidth) c.maxWidth else ps.maxOfOrNull { it.width } ?: 0
+        layout(maxOf(w, c.minWidth), maxOf(c.minHeight, total.roundToInt())) {
+            var y = exact.fy + top
+            ps.forEachIndexed { i, p ->
+                val ry = snapY(y)
+                (ms[i].parentData as? Exact)?.fy = y - ry
+                p.place(0, ry.toInt())
+                y += hs[i]
+            }
+        }
+    }
+}
+
+/** A flex row: the first child takes the remaining width; [center] aligns children vertically. */
+@Composable
+private fun HRow(modifier: Modifier = Modifier, gap: Float = 0f, center: Boolean = true, top: Float = 0f, bottom: Float = 0f, flex: Boolean = true, equal: Boolean = false, height: Float = Float.NaN, minHeight: Float = 0f, flexIndex: Int = 0, content: @Composable () -> Unit) {
+    val exact = remember { Exact() }
+    Layout(content, modifier.then(ExactParent(exact))) { ms, c ->
+        val g = gap.roundToInt()
+        // equal: flex:1 columns at fractional offsets, edges snapped like Chrome.
+        val cw = (c.maxWidth - gap * (ms.size - 1)) / ms.size.coerceAtLeast(1)
+        val xs = ms.indices.map { snapY(it * (cw + gap)).toInt() }
+        val ps = if (equal) ms.indices.map { ms[it].measure(Constraints.fixedWidth(snapY(it * (cw + gap) + cw).toInt() - xs[it])) } else {
+            val fi = flexIndex.coerceIn(0, maxOf(0, ms.lastIndex))
+            val rest = ms.mapIndexed { i, mm -> if (i == fi) null else mm.measure(Constraints(maxWidth = c.maxWidth)) }
+            val flexW = maxOf(0, c.maxWidth - rest.sumOf { it?.width ?: 0 } - g * (ms.size - 1))
+            rest.mapIndexed { i, p -> p ?: ms[i].measure(if (flex) Constraints.fixedWidth(flexW) else Constraints(maxWidth = flexW)) }
+        }
+        val w = if (flex || equal) c.maxWidth else ps.sumOf { it.width } + g * (ms.size - 1)
+        val hs = ms.mapIndexed { i, m -> exactHeight(m, ps[i]) }
+        val inner = if (height.isNaN()) maxOf(hs.maxOrNull() ?: 0f, minHeight - top - bottom) else height - top - bottom
+        exact.h = top + inner + bottom
+        layout(maxOf(w, c.minWidth), exact.h.roundToInt()) {
+            var x = 0
+            ps.forEachIndexed { i, p ->
+                val y = exact.fy + top + if (center) (inner - hs[i]) / 2f else 0f
+                val ry = snapY(y)
+                (ms[i].parentData as? Exact)?.fy = y - ry
+                p.place(if (equal) xs[i] else x, ry.toInt()); x += p.width + g
+            }
+        }
+    }
+}
+
 /** Text in normal flow (CSS line box = [style] line height). */
 @Composable
 private fun T(text: String, style: TextStyle, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
-    BasicText(text, modifier.cssLines(style).cssShift(style), style = style, maxLines = maxLines)
+    val e = remember { Exact() }
+    CssText(AnnotatedString(text), Modifier.then(ExactParent(e)).then(modifier).cssLines(style, e), style, maxLines, dyAt = { e.fy })
 }
 
-/** Report the CSS line-box height rounded to the nearest pixel (Compose rounds text heights up, which drifts). */
-private fun Modifier.cssLines(style: TextStyle): Modifier = this.layout { measurable, constraints ->
+/** Report the CSS line-box height (exactly to a flow, rounded to Compose). */
+private fun Modifier.cssLines(style: TextStyle, e: Exact? = null): Modifier = this.layout { measurable, constraints ->
     val p = measurable.measure(constraints)
     val lh = style.lineHeight.value
     val lines = maxOf(1, (p.height / lh).roundToInt())
+    e?.h = layoutUnit(lines * lh)
     layout(p.width, (lines * lh).roundToInt()) { p.place(0, 0) }
 }
 
 private fun st(size: Float, color: Color = Fg, weight: Int = 400, lineHeight: Float = size * 1.2f, spacing: Float = 0f, align: TextAlign = TextAlign.Start) =
-    ts(size, color, weight, lineHeight, spacing, align, tabular = false)
+    ts(size, color, weight, lineHeight, spacing, align, tabular = true)
 
 private fun Modifier.cssPadding(top: Float, right: Float, bottom: Float, left: Float) =
     this.padding(start = left.dp, top = top.dp, end = right.dp, bottom = bottom.dp)
@@ -137,9 +219,9 @@ fun SettingsPanel(m: Cockpit, viz: Float, width: Float) {
             Box(Modifier.at(0, 0, 1340, 1010)) {
                 if (m.settingsMessage.isNotEmpty() && m.settingsOpen) {
                     Box(Modifier.align(Alignment.BottomEnd).padding(end = 90.dp, bottom = 28.dp).widthIn(max = 700.dp)
-                        .drawBehind { for (k in 1..6) drawRoundRect(Color(0f, 0f, 0f, .05f), Offset(-k * 2f, 8f - k * 2f + k), Size(size.width + k * 4f, size.height + k * 4f), CornerRadius(14f + k * 2)) }
+                        .boxShadow(RoundedCornerShape(14f.dpx), css("#0005"), dy = 8f, blur = 25f)
                         .clip(RoundedCornerShape(14f.dpx)).background(css("#292f37")).border(1.dp, css("#ffffff1a"), RoundedCornerShape(14f.dpx))
-                        .padding(horizontal = 28.dp, vertical = 19.dp)) {
+                        .padding(horizontal = 29.dp, vertical = 20.dp)) {
                         T(m.settingsMessage, st(21f))
                     }
                 }
@@ -173,10 +255,10 @@ private fun Workspace(m: Cockpit) {
     val page = pageNames[m.settingsPage]
     Box(Modifier.fillMaxSize().background(css("#08090b"))) {
         key(page) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).cssPadding(53f, 78f, 43f, 78f)) {
+            VFlow(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 78.dp), top = 54f, bottom = 42f) {
                 // header.vehicle-settings-heading
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-                    Column(Modifier.weight(1f)) {
+                HRow(center = false) {
+                    VFlow {
                         T(page, st(36f, weight = 500, lineHeight = 43.2f, spacing = 1f))
                         Spacer(Modifier.height(12.dp))
                         T(pageDescriptions[page] ?: "", st(19f, css("#7c838d"), lineHeight = 28.5f))
@@ -232,26 +314,27 @@ private fun Field(m: Cockpit, field: SettingField, last: Boolean) {
             "cameraCalibration" -> if (m.flag("cameraCalibration")) "Waiting for a drive" else "Calibrated"
             else -> ""
         }
-        Row(Modifier.fillMaxWidth().then(bottom).button { m.settingAction(id, field.label) }.padding(top = 25.dp, bottom = if (last) 25.dp else 26.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-            Labels(field.label, extra, Modifier.weight(1f))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+        HRow(Modifier.fillMaxWidth().then(bottom).button { m.settingAction(id, field.label) }, gap = 22f, top = 25f, bottom = if (last) 25f else 26f) {
+            Labels(field.label, extra)
+            HRow(gap = 22f, flex = false) {
                 if (status.isNotEmpty()) T(status, st(18f, css("#8d98a5"), lineHeight = 21.6f, align = TextAlign.End))
                 T("›", st(32f, css("#6d7782"), 300, 38.4f))
             }
         }
         return
     }
-    Column(Modifier.fillMaxWidth().then(bottom).padding(top = 22.dp, bottom = if (last) 22.dp else 23.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            Labels(field.label, extra, Modifier.weight(1f).alpha(if (disabled) .45f else 1f))
+    VFlow(Modifier.fillMaxWidth().then(bottom), top = 22f, bottom = if (last) 22f else 23f) {
+        HRow(Modifier.fillMaxWidth(), gap = 24f) {
+            Labels(field.label, extra, if (disabled) Modifier.alpha(.45f) else Modifier)
             when (field.kind) {
                 FieldKind.Toggle -> Toggle(value == true, !disabled) { m.changeSetting(id, value != true) }
-                FieldKind.Range -> Row(Modifier.offset(y = (-2).dp), verticalAlignment = Alignment.Bottom) {
+                // <output>: a baseline-aligned flex row. The number's baseline is 25 px into its 32.4 px
+                // line and the unit's 19 px into its 27.2 px line, so the unit box starts 6 px lower.
+                FieldKind.Range -> Row(verticalAlignment = Alignment.Top) {
                     val v = (value as? Number)?.toFloat() ?: field.min
-                    T(v.roundToInt().toString(), ts(27f, css("#dde3e9"), lineHeight = 32.4f, tabular = false), Modifier.alignByBaseline())
+                    T(v.roundToInt().toString(), ts(27f, css("#dde3e9"), lineHeight = 32.4f, tabular = true))
                     Spacer(Modifier.width(8.dp))
-                    T(field.unit, st(17f, css("#7d8590"), lineHeight = 27.2f), Modifier.alignByBaseline())
+                    T(field.unit, st(17f, css("#7d8590"), lineHeight = 27.2f), Modifier.padding(top = 6.dp))
                 }
                 else -> {}
             }
@@ -272,8 +355,8 @@ private fun Field(m: Cockpit, field: SettingField, last: Boolean) {
 }
 
 @Composable
-private fun Labels(label: String, extra: String?, modifier: Modifier) {
-    Column(modifier) {
+private fun Labels(label: String, extra: String?, modifier: Modifier = Modifier) {
+    VFlow(modifier) {
         T(label, st(25f, lineHeight = 35f))
         if (!extra.isNullOrEmpty()) {
             Spacer(Modifier.height(7.dp))
@@ -289,7 +372,7 @@ private fun Toggle(on: Boolean, enabled: Boolean, onClick: () -> Unit) {
         .background(if (on) css("#aebbc8") else css("#30343b")).button(enabled, onClick)) {
         Canvas(Modifier.size(88.dp, 44.dp)) {
             val c = Offset(22f + x, 22f)
-            if (on) for (k in 1..3) drawCircle(Color(0f, 0f, 0f, .06f), 17f + k, c + Offset(0f, 1f))
+            if (on) shadowCircle(c, 17f, css("#0004"), dy = 1f, blur = 4f)
             drawCircle(if (on) css("#f4f6f8") else css("#8c929a"), 17f, c)
         }
     }
@@ -297,17 +380,15 @@ private fun Toggle(on: Boolean, enabled: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun Segments(options: List<String>, value: String?, enabled: Boolean, onSelect: (String) -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14f.dpx)).background(css("#1b1d22")).padding(5.dp).height(IntrinsicSize.Min),
-        horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+    HRow(Modifier.fillMaxWidth().clip(RoundedCornerShape(14f.dpx)).background(css("#1b1d22")).padding(horizontal = 5.dp), gap = 5f, top = 5f, bottom = 5f, equal = true) {
         options.forEach { option ->
             val on = value == option
-            Box(Modifier.weight(1f).fillMaxHeightCompat().heightIn(min = 56.dp)
-                .alpha(if (enabled) 1f else .3f)
-                .then(if (on) Modifier.drawBehind { for (k in 1..3) drawRoundRect(Color(0f, 0f, 0f, .05f), Offset(-k * .7f, 1f - k * .3f), Size(size.width + k * 1.4f, size.height + k * 1.4f), CornerRadius(10f + k)) } else Modifier)
+            HRow(Modifier.alpha(if (enabled) 1f else .3f)
+                .then(if (on) Modifier.boxShadow(RoundedCornerShape(10f.dpx), css("#0003"), dy = 1f, blur = 4f) else Modifier)
                 .clip(RoundedCornerShape(10f.dpx))
                 .then(if (on) Modifier.background(css("#62676f")) else Modifier)
                 .button(enabled) { onSelect(option) }
-                .padding(horizontal = 6.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+                .padding(horizontal = 6.dp), top = 10f, bottom = 10f, minHeight = 56f) {
                 T(option, st(21f, if (on) Color.White else css("#9098a3"), lineHeight = 27.3f, align = TextAlign.Center))
             }
         }
@@ -375,7 +456,7 @@ private fun Preview(m: Cockpit, page: String) {
             for (y in listOf(40f, 60f, 80f, 100f, 120f)) drawLine(if (hl == "Off") css("#303740") else css("#d1e8f7"), Offset(155f, y), Offset(30f, y + 15f), 3f, alpha = if (hl == "Parking") .3f else 1f)
         }
         "Display" -> DisplayPreview(m)
-        "Safety" -> Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18f.dpx)).background(css("#14181e")).padding(28.dp)) {
+        "Safety" -> HRow(Modifier.fillMaxWidth().clip(RoundedCornerShape(18f.dpx)).background(css("#14181e")).padding(horizontal = 28.dp), top = 28f, bottom = 28f, equal = true) {
             StatusItem("Sentry Mode", if (m.flag("sentry")) "On" else "Off", m.flag("sentry"))
             StatusItem("Dashcam", m.pref("dashcam").toString(), m.pref("dashcam") != "Off")
         }
@@ -388,19 +469,18 @@ private fun num(v: Any?) = when (v) { is Float -> if (v % 1f == 0f) v.toInt().to
 @Composable
 private fun Hero(eyebrow: String, title: String, text: String, vw: Float, vh: Float, art: DrawScope.() -> Unit) {
     val shape = RoundedCornerShape(20f.dpx)
-    Row(Modifier.fillMaxWidth().height(208.dp).clip(shape)
-        .background(Brush.linearGradient(listOf(css("#181d24"), css("#0d1015")), Offset(0f, 30f), Offset(724f, 238f)))
-        .border(1.dp, css("#ffffff09"), shape).padding(horizontal = 31.dp, vertical = 29.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            // Inline in a 24 px line box (the block's 20 px / 1.2 strut), baseline-aligned.
-            Box(Modifier.height(24.dp)) { T(eyebrow, st(13f, css("#667684"), spacing = 3f, lineHeight = 15.6f), Modifier.offset(y = 6.dp)) }
+    HRow(Modifier.fillMaxWidth().clip(shape)
+        .background(cssLinear(110f, 0f to css("#181d24"), 1f to css("#0d1015"), inset = 1f))
+        .border(1.dp, css("#ffffff09"), shape).padding(horizontal = 31.dp), top = 29f, bottom = 29f, height = 208f) {
+        VFlow {
+            // Inline in a 24 px line box: the block's 20 px / 1.2 strut puts the baseline 19 px down.
+            VFlow(top = 7f, bottom = 1.4f) { T(eyebrow, st(13f, css("#667684"), spacing = 3f, lineHeight = 15.6f)) }
             Spacer(Modifier.height(16.dp))
             T(title, st(28f, lineHeight = 33.6f), maxLines = 2)
             Spacer(Modifier.height(10.dp))
             T(text, st(17f, css("#929daa"), lineHeight = 23.8f))
         }
-        Canvas(Modifier.size(300.dp, 190.dp)) {
+        Canvas(Modifier.requiredSize(300.dp, 190.dp)) {
             val k = minOf(300f / vw, 190f / vh)
             translate((300f - vw * k) / 2f, (190f - vh * k) / 2f) { scale(k, k, Offset.Zero) { art() } }
         }
@@ -408,13 +488,13 @@ private fun Hero(eyebrow: String, title: String, text: String, vw: Float, vh: Fl
 }
 
 @Composable
-private fun RowScope.StatusItem(label: String, value: String, active: Boolean) {
-    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(15.dp)) {
+private fun StatusItem(label: String, value: String, active: Boolean) {
+    HRow(gap = 15f, flex = false) {
         Canvas(Modifier.size(8.dp)) {
             if (active) drawCircle(css("#9ebed322"), 9f)
             drawCircle(if (active) css("#96b6ca") else css("#46505a"), 4f)
         }
-        Column {
+        VFlow {
             T(label, st(18f, css("#828d99"), lineHeight = 21.6f))
             Spacer(Modifier.height(8.dp))
             T(value, st(23f, css("#d9e0e7"), lineHeight = 27.6f))
@@ -429,25 +509,36 @@ private fun DisplayPreview(m: Cockpit) {
     val bright = .5f + ((m.pref("brightness") as? Number)?.toFloat() ?: 80f) / 200f
     val shape = RoundedCornerShape(20f.dpx)
     val bg: Brush = when {
-        warm -> Brush.linearGradient(listOf(css("#28231e"), css("#46372c")), Offset(0f, 0f), Offset(724f, 500f))
-        light -> Brush.linearGradient(listOf(css("#e8edf2"), css("#a9b9c9")), Offset(0f, 0f), Offset(724f, 500f))
-        else -> Brush.radialGradient(0f to css("#273f56"), .8f to css("#0d141e"), center = Offset(579f, 195f), radius = 600f)
+        warm -> cssLinear(125f, 0f to css("#28231e"), 1f to css("#46372c"), inset = 1f)
+        light -> cssLinear(125f, 0f to css("#e8edf2"), 1f to css("#a9b9c9"), inset = 1f)
+        else -> cssRadial(.8f, 1f, 0f to css("#273f56"), .8f to css("#0d141e"), inset = 1f)
     }
     val fg = when { warm -> css("#e2cdb6"); light -> css("#28313b"); else -> css("#cad3de") }
-    Column(Modifier.fillMaxWidth().clip(shape).background(bg).border(1.dp, css("#ffffff12"), shape)
+    VFlow(Modifier.fillMaxWidth().clip(shape).background(bg).border(1.dp, css("#ffffff12"), shape)
         .drawWithContent { drawContent(); if (bright < 1f) drawRect(Color.Black.copy(alpha = 1f - bright)) }
-        .padding(horizontal = 35.dp, vertical = 25.dp)) {
-        Box(Modifier.height(24.dp)) { T("Display preview", st(15f, css("#8295a8"), lineHeight = 18f), Modifier.offset(y = 4.dp)) }
+        .padding(horizontal = 35.dp), top = 25f, bottom = 25f) {
+        // The span sits in a 24 px anonymous line box (body font 20 px / 1.2), 4 px below its top.
+        VFlow(top = 5f, bottom = 1f) { T("Display preview", st(15f, css("#8295a8"), lineHeight = 18f)) }
         Spacer(Modifier.height(16.dp))
         val large = m.pref("textSize") == "Large"
         val clockSize = if (large) 63f else 52f
-        Row(verticalAlignment = Alignment.Bottom) {
-            val h24 = m.pref("timeFormat") == "24-hour"
-            T(if (h24) "22:21" else "10:21", st(clockSize, fg, 300, clockSize * 1.2f, -1f), Modifier.alignByBaseline())
-            if (!h24) { Spacer(Modifier.width(15.dp)); T("PM", st(17f, fg, 300, 20.4f, -1f), Modifier.alignByBaseline()) }
+        val h24 = m.pref("timeFormat") == "24-hour"
+        val clock = if (h24) "22:21" else "10:21"
+        val clockStyle = st(clockSize, fg, 300, clockSize * 1.2f, -1f)
+        val pmStyle = st(17f, fg, 300, 20.4f, -1f)
+        // The row advances by the clock's whole-pixel width; CSS places <small> at its exact width.
+        val tm = rememberTextMeasurer()
+        val exact = remember(clock, clockSize) { tm.measure(clock, clockStyle).let { it.getLineRight(0) - it.getLineLeft(0) } }
+        val gap = 15f + exact - kotlin.math.ceil(exact)
+        HRow(center = false, flex = false) {
+            T(clock, clockStyle)
+            // Baseline-aligned: the <small> line box starts at the difference of the two baselines.
+            if (!h24) VFlow(top = cssBaseline(clockStyle) - cssBaseline(pmStyle), fill = false) {
+                T("PM", pmStyle, Modifier.padding(start = 15.dp).drawWithContent { translate(gap - 15f, 0f) { this@drawWithContent.drawContent() } })
+            }
         }
         Spacer(Modifier.height(16.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+        HRow(gap = 22f, flex = false) {
             T(if (m.pref("temperatureUnit") == "°F") "63 °F" else "17 °C", st(17f, fg, lineHeight = 20.4f))
             Box(Modifier.size(1.dp, 16.dp).background(fg.copy(alpha = .3f)))
             T(if (m.pref("energyDisplay") == "Percentage") "100%" else if (m.pref("distanceUnit") == "Miles") "272 mi" else "438 km", st(17f, fg, lineHeight = 20.4f))
@@ -458,8 +549,8 @@ private fun DisplayPreview(m: Cockpit) {
 @Composable
 private fun Tires(m: Cockpit) {
     val psi = m.pref("pressureUnit") == "PSI"
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20f.dpx)).background(css("#12161c")).padding(horizontal = 30.dp, vertical = 26.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+    VFlow(Modifier.fillMaxWidth().clip(RoundedCornerShape(20f.dpx)).background(css("#12161c")).padding(horizontal = 30.dp), top = 26f, bottom = 26f) {
+        HRow(center = false) {
             T("Tire pressure", st(22f, lineHeight = 26.4f))
             T("Demo readings · ${if (psi) "PSI" else "BAR"}", st(15f, css("#74818f"), lineHeight = 18f))
         }
@@ -480,24 +571,24 @@ private fun Tires(m: Cockpit) {
 }
 
 @Composable
-private fun ColumnScope.Keys(m: Cockpit) {
-    Spacer(Modifier.height(36.dp))
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-        T("Keys", st(23f, css("#a3abb5"), 500, 27.6f), Modifier.padding(bottom = 12.dp))
-        Box(Modifier.button { m.settingAction("addKey", "Add key") }.padding(top = 10.dp, bottom = 16.dp)) { T("＋ Add", st(19f, css("#b5c5d4"), lineHeight = 22.8f)) }
+private fun Keys(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
+    HRow {
+        VFlow(bottom = 12f) { T("Keys", st(23f, css("#a3abb5"), 500, 27.6f)) }
+        VFlow(Modifier.button { m.settingAction("addKey", "Add key") }, top = 10f, bottom = 16f, fill = false) { T("＋ Add", st(19f, css("#b5c5d4"), lineHeight = 22.8f)) }
     }
-    Column(Modifier.fillMaxWidth().border(1.dp, css("#ffffff0d"), RoundedCornerShape(18f.dpx)).padding(horizontal = 22.dp)) {
+    VFlow(Modifier.fillMaxWidth().border(1.dp, css("#ffffff0d"), RoundedCornerShape(18f.dpx)).padding(horizontal = 23.dp), top = 1f, bottom = 1f) {
         m.keys.forEachIndexed { i, k ->
-            Row(Modifier.fillMaxWidth().then(if (i < m.keys.lastIndex) Modifier.drawBehind { drawRect(css("#ffffff0b"), Offset(0f, size.height - 1f), Size(size.width, 1f)) } else Modifier)
-                .button { m.settingsDialog = com.gemai.demoui.model.SettingsDialogState("editKey", "Manage key", k) }
-                .padding(vertical = 22.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+            val divider = i < m.keys.lastIndex
+            HRow(Modifier.fillMaxWidth().then(if (divider) Modifier.drawBehind { drawRect(css("#ffffff0b"), Offset(0f, size.height - 1f), Size(size.width, 1f)) } else Modifier)
+                .button { m.settingsDialog = com.gemai.demoui.model.SettingsDialogState("editKey", "Manage key", k) },
+                gap = 22f, top = 22f, bottom = if (divider) 23f else 22f, flexIndex = 1) {
                 Canvas(Modifier.size(36.dp)) {
                     val s = Stroke(1.7f)
                     val c = css("#82909f")
                     if (k.type == "Phone Key") { drawRoundRect(c, Offset(9f, 3f), Size(18f, 30f), CornerRadius(4f), style = s); drawPath(svg("M15 28h6"), c, style = s) }
                     else { drawRoundRect(c, Offset(3f, 7f), Size(30f, 22f), CornerRadius(3f), style = s); drawPath(svg("M23 12h5m-5 4h5"), c, style = s) }
                 }
-                Column(Modifier.weight(1f)) {
+                VFlow {
                     T(k.name, st(23f, lineHeight = 27.6f))
                     Spacer(Modifier.height(6.dp))
                     T(k.type, st(16f, css("#707d8c"), lineHeight = 19.2f))
@@ -565,8 +656,8 @@ private fun SettingsDialog(m: Cockpit) {
     Box(Modifier.fillMaxSize().background(css("#00000099")).button { close() }.padding(40.dp), contentAlignment = Alignment.Center) {
         val shape = RoundedCornerShape(22f.dpx)
         Column(Modifier.width(740.dp).heightIn(max = 930.dp)
-            .drawBehind { for (k in 1..8) drawRoundRect(Color(0f, 0f, 0f, .06f), Offset(-k * 4f, 25f - k * 4f + k * 2f), Size(size.width + k * 8f, size.height + k * 8f), CornerRadius(22f + k * 4)) }
-            .clip(shape).background(css("#171a20")).border(1.dp, css("#ffffff13"), shape).button { }) {
+            .boxShadow(shape, css("#0008"), dy = 25f, blur = 90f)
+            .clip(shape).background(css("#171a20")).border(1.dp, css("#ffffff13"), shape).button { }.padding(1.dp)) {
             Row(Modifier.fillMaxWidth().cssPadding(30f, 36f, 14f, 36f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                 T(if (poweredOff) "Power off · Demo" else title, st(30f, weight = 500, lineHeight = 36f))
                 Box(Modifier.size(48.dp).clip(CircleShape).button { close() }, contentAlignment = Alignment.Center) { T("×", st(32f, css("#8b96a3"), lineHeight = 38.4f)) }

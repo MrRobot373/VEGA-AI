@@ -143,11 +143,11 @@ fun ClimatePanel(m: Cockpit) {
 
 @Composable
 private fun ClimateHeader(m: Cockpit) {
-    Txt("Climate", 70, 246.2, ts(28f, weight = 500, lineHeight = 33.6f, tabular = false))
-    Txt("Front", 209.1, 250.6, ts(19f, css("#dddfe4"), 500, 22.8f, tabular = false))
+    Txt("Climate", 70, 246.2, ts(28f, weight = 500, lineHeight = 33.6f, tabular = true))
+    Txt("Front", 209.1, 250.6, ts(19f, css("#dddfe4"), 500, 22.8f, tabular = true))
     Abs(209.1, 281.4, 47.1, 2, Modifier.background(css("#d7dce2")))
-    val small = ts(17f, css("#7e8590"), lineHeight = 20.4f, tabular = false)
-    val b = ts(20f, css("#b3b9c1"), lineHeight = 24f, tabular = false)
+    val small = ts(17f, css("#7e8590"), lineHeight = 20.4f, tabular = true)
+    val b = ts(20f, css("#b3b9c1"), lineHeight = 24f, tabular = true)
     Txt("Inside", 1481, 252.8, small)
     Txt("24°", 1541, 251, b)
     Abs(1598.1, 255, 1, 16, Modifier.background(css("#ffffff20")))
@@ -195,7 +195,7 @@ private fun ClimateZone(m: Cockpit, side: Int) {
     val x = if (side == 0) 245f else 1325f
     val value = if (side == 0) m.driverTemp else m.passengerTemp
     val set: (Float) -> Unit = { if (side == 0) m.driverTemp = it else m.passengerTemp = it }
-    val sign = ts(28f, css("#abb5c1"), 300, 33.6f, align = TextAlign.Center, tabular = false)
+    val sign = ts(28f, css("#abb5c1"), 300, 33.6f, align = TextAlign.Center, tabular = true)
     Abs(x, 871, 60, 60, Modifier.press(value > 15f, .94f, .25f) { set((value - .5f).coerceAtLeast(15f)) }.clip(CircleShape).background(css("#14171c"))) {
         Txt("−", 0, 13.2, sign, w = 60)
     }
@@ -219,13 +219,8 @@ private fun ClimateLevels(m: Cockpit) {
         val fg = if (on) css("#202830") else css("#85909e")
         val shape = RoundedCornerShape(13f.dpx)
         Abs(736 + i * 151.333f, 872.5, 145.333, 57, Modifier.press(pressed = .94f) { m.fanLevel = i + 1; m.climatePowered = true }
-            .then(if (on) Modifier.drawBehind {
-                // box-shadow: 0 2px 7px #0003 (outside) and inset 0 1px #fff4.
-                for (k in 1..4) drawRoundRect(Color(0f, 0f, 0f, .05f), Offset(-k * .8f, 2f - k * .4f), Size(size.width + k * 1.6f, size.height + k * .8f), CornerRadius(13f + k))
-            } else Modifier)
-            .clip(shape).then(if (on) Modifier.background(css("#c2cbd5")).drawBehind {
-                drawRect(css("#ffffff44"), size = Size(size.width, 1f))
-            } else Modifier)) {
+            .then(if (on) Modifier.boxShadow(shape, css("#0003"), dy = 2f, blur = 7f) else Modifier)
+            .clip(shape).then(if (on) Modifier.background(css("#c2cbd5")).boxShadow(shape, css("#fff4"), dy = 1f, inset = true) else Modifier)) {
             Row(Modifier.at(0, 0, 145.333, 57), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                 Canvas(Modifier.at(0, 0, 15, 18)) {
                     for (bar in 0..2) {
@@ -234,7 +229,7 @@ private fun ClimateLevels(m: Cockpit) {
                     }
                 }
                 Spacer(Modifier.width(13.dp))
-                BasicText(label, style = ts(20f, fg, lineHeight = 24f, tabular = false), softWrap = false)
+                BasicText(label, style = ts(20f, fg, lineHeight = 24f, tabular = true), softWrap = false)
             }
         }
     }
@@ -250,7 +245,7 @@ private fun ClimateOptions(m: Cockpit) {
     options.forEachIndexed { i, (label, on, click) ->
         val bar by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "opt")
         Abs(736 + i * 151.333f, 987, 145.333, 56, Modifier.press(pressed = .94f, onClick = click)) {
-            Txt(label, 0, 8, ts(20f, if (on) css("#cad5df") else css("#687482"), lineHeight = 24f, align = TextAlign.Center, tabular = false), w = 145.333)
+            Txt(label, 0, 8, ts(20f, if (on) css("#cad5df") else css("#687482"), lineHeight = 24f, align = TextAlign.Center, tabular = true), w = 145.333)
             Abs(61.667, 49, 22, 2, Modifier.graphicsLayer { alpha = bar }.clip(RoundedCornerShape(2f.dpx)).background(css("#a6bdcf")))
         }
     }
@@ -314,10 +309,7 @@ fun SeatPanel(m: Cockpit) {
     Box(Modifier.at(0, 0, 1920, 1080).clip(RoundedCornerShape(0))) {
         Box(Modifier.at(0, 0, 1920, 1080).graphicsLayer { translationY = 870f * (1f - t) }) {
             Box(Modifier.at(0, 210, 1920, 870).clip(panelShape).background(
-                Brush.radialGradient(
-                    0f to css("#161b21"), .44f to css("#0b0e12"), .76f to css("#08090b"),
-                    center = Offset(960f, 565.5f), radius = 1150f,
-                ),
+                cssRadial(.5f, .65f, 0f to css("#161b21"), .44f to css("#0b0e12"), .76f to css("#08090b")),
             ).drawBehind { topBorder(css("#ffffff13")) }) {
                 Img(R.drawable.seats_render, 0, 0, 1920, 870)
             }
@@ -494,8 +486,8 @@ private fun Handle(
     Abs(center.x - 24f, center.y - 24f, 48, 48, Modifier.seatDrag(ui, side, axis, adjust, pose)) {
         Canvas(Modifier.at(0, 0, 48, 48)) {
             val c = Offset(24f, 24f)
-            // 0 1.5px 7px #0007
-            for (k in 1..5) drawCircle(Color(0f, 0f, 0f, .07f), 12f + k * 1.2f, c + Offset(0f, 1.5f))
+            // box-shadow: 0 0 0 2.5px #0a10177a, 0 1.5px 7px #0007 (outside the 24 px knob)
+            shadowCircle(c, 12f, css("#0007"), dy = 1.5f, blur = 7f)
             if (on) {
                 drawCircle(css("#9dcced28"), 20f, c)
                 drawCircle(css("#a3d8ff18"), 15f, c)

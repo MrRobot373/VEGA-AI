@@ -1,5 +1,9 @@
 package com.gemai.demoui.ui
 
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.animation.core.RepeatMode
@@ -48,9 +52,13 @@ private fun EnterUp(distance: Float, millis: Int, content: @Composable () -> Uni
 
 @Composable
 private fun Header(title: String, onClose: () -> Unit) {
-    Row(Modifier.pos(24, 29.6)) {
-        BasicText(title, Modifier.alignByBaseline(), style = ts(24f), softWrap = false)
-        Spacer(Modifier.requiredWidth(14f.dpx))
+    // The subtitle is baseline-aligned to the title, so both move by the title's baseline fix.
+    var fix by remember { mutableFloatStateOf(0f) }
+    val titleStyle = ts(24f)
+    Row(Modifier.pos(24, 29.6).drawWithContent { translate(0f, fix) { this@drawWithContent.drawContent() } }) {
+        BasicText(title, Modifier.alignByBaseline(), style = titleStyle, softWrap = false, onTextLayout = { fix = cssBaseline(titleStyle) - it.firstBaseline })
+        // The JSX has a space before <small>: a tabular 24 px space (550/2048 em) plus its 14 px margin.
+        Spacer(Modifier.requiredWidth((14f + 24f * 550f / 2048f).dpx))
         BasicText("Demo playback · No audio", Modifier.alignByBaseline(), style = ts(14f, css("#959ba5")), softWrap = false)
     }
     Abs(476, 24, 40, 40, Modifier.clip(CircleShape).press(.95f, onClick = onClose)) {
@@ -68,12 +76,12 @@ fun MusicOverlay(m: Cockpit, left: Float) {
     val shape = RoundedCornerShape(20f.dpx)
     if (panel == "search") {
         EnterUp(18f, 220) {
-            Abs(left + 20, 862, 540, 178, Modifier.shadow(70f.dpx, shape, ambientColor = Color(0x88000000), spotColor = Color(0x88000000)).background(css("#22252b"), shape).tap { }) {
+            Abs(left + 20, 862, 540, 178, Modifier.boxShadow(shape, css("#0008"), dy = 20f, blur = 70f).background(css("#22252b"), shape).tap { }) {
                 Header("Search music") { m.musicPanel = null }
                 val focus = remember { FocusRequester() }
                 LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
                 Abs(24, 90, 492, 64, Modifier.background(css("#ffffff09"), RoundedCornerShape(10f.dpx))) {
-                    Txt("⌕", 14, 14, ts(30f, lineHeight = 36f, tabular = false))
+                    Txt("⌕", 14, 14, ts(30f, lineHeight = 36f, tabular = true))
                     BasicTextField(m.musicQuery, { m.musicQuery = it }, Modifier.at(42.8, 21.2, if (m.musicQuery.isEmpty()) 435.2 else 383.2, 21.6).focusRequester(focus),
                         textStyle = ts(18f), singleLine = true, cursorBrush = SolidColor(Color.White),
                         decorationBox = { inner -> Box { if (m.musicQuery.isEmpty()) BasicText("Search songs or artists", style = ts(18f, css("#ffffff8c"))); inner() } })
@@ -86,31 +94,31 @@ fun MusicOverlay(m: Cockpit, left: Float) {
         return
     }
     EnterUp(18f, 220) {
-        Abs(left + 20, 231.6, 540, 808.4, Modifier.shadow(70f.dpx, shape, ambientColor = Color(0x88000000), spotColor = Color(0x88000000)).background(css("#22252b"), shape).tap { }) {
+        Abs(left + 20, 231.6, 540, 808.4, Modifier.boxShadow(shape, css("#0008"), dy = 20f, blur = 70f).background(css("#22252b"), shape).tap { }) {
             Header("Now playing") { m.musicPanel = null }
             Abs(24, 82, 492, 334.8, Modifier.clip(RoundedCornerShape(14f.dpx))
-                .background(Brush.radialGradient(listOf(Color(song.color).copy(alpha = .4f), Color.Transparent), center = androidx.compose.ui.geometry.Offset(492f, 0f), radius = 492f * 1.0f))) {
-                Img(songCovers[m.songIndex], 151, 22, 190, 190, Modifier.shadow(30f.dpx, RoundedCornerShape(8f.dpx), ambientColor = Color(0x44000000), spotColor = Color(0x44000000)).clip(RoundedCornerShape(8f.dpx)), scale = ContentScale.Crop)
+                .background(cssRadial(1f, 0f, 0f to Color(song.color).copy(alpha = .4f), .8f to Color.Transparent))) {
+                Img(songCovers[m.songIndex], 151, 22, 190, 190, Modifier.boxShadow(RoundedCornerShape(8f.dpx), css("#0004"), dy = 12f, blur = 30f).clip(RoundedCornerShape(8f.dpx)), scale = ContentScale.Crop)
                 Equalizer(m.playing, 234, 226)
                 Txt(song.title, 0, 252, ts(26f, weight = 500, align = TextAlign.Center), w = 492)
                 Txt(song.artist, 0, 291.2, ts(18f, css("#bcc1c9"), align = TextAlign.Center), w = 492)
                 val fav = m.songIndex in m.favorites
                 Abs(429.2, 256, 50.8, 56.8, Modifier.press(.95f) { m.toggleFavorite() }) {
-                    Txt(if (fav) "♥" else "♡", 0, 8, ts(34f, if (fav) css("#f19aab") else Color.White, lineHeight = 40.8f, align = TextAlign.Center, tabular = false), w = 50.8)
+                    Txt(if (fav) "♥" else "♡", 0, 8, ts(34f, if (fav) css("#f19aab") else Color.White, lineHeight = 40.8f, align = TextAlign.Center, tabular = true), w = 50.8)
                 }
             }
             Abs(24, 440.8, 492, 100) { NowPlayingBar(m) }
             Txt(clock(m.elapsed), 24, 450.8, ts(14f, css("#a3aab6")))
             Txt(clock(song.duration.toFloat()), 0, 450.8, ts(14f, css("#a3aab6"), align = TextAlign.End), w = 516)
             Txt("Up next", 24, 564.8, ts(18f))
-            Txt("${songs.size} songs", 0, 566.6, ts(15f, css("#969da8"), lineHeight = 18f, align = TextAlign.End), w = 516)
+            Txt("${songs.size} songs", 0, 564.8, ts(15f, css("#969da8"), lineHeight = 18f, align = TextAlign.End), w = 516)
             Abs(24, 598.4, 492, 186, Modifier.clip(RoundedCornerShape(0)).verticalScroll(rememberScrollState())) {
                 Box(Modifier.requiredHeight((songs.size * 62f).dpx).requiredWidth(492f.dpx)) {
                     songs.forEachIndexed { i, s ->
                         val cur = i == m.songIndex
                         val dim = if (cur) css("#e5edf7") else css("#a4aab5")
                         Abs(0, i * 62, 492, 62, Modifier.clip(RoundedCornerShape(9f.dpx)).background(if (cur) css("#ffffff10") else Color.Transparent).press(.95f) { m.selectSong(i) }) {
-                            Txt(if (cur && m.playing) "♫" else (i + 1).toString().padStart(2, '0'), 12, 22, ts(15f, dim, lineHeight = 18f, align = TextAlign.Center, tabular = false), w = 24)
+                            Txt(if (cur && m.playing) "♫" else (i + 1).toString().padStart(2, '0'), 12, 22, ts(15f, dim, lineHeight = 18f, align = TextAlign.Center, tabular = true), w = 24)
                             Txt(s.title, 54, 9.8, ts(18f, css("#edf0f4")), w = 374.8, maxLines = 1)
                             Txt(s.artist, 54, 35.4, ts(14f, css("#a4aab5")), w = 374.8, maxLines = 1)
                             Txt((if (i in m.favorites) "♥ " else "") + clock(s.duration.toFloat()), 0, 22, ts(15f, dim, lineHeight = 18f, align = TextAlign.End), w = 480)
@@ -159,21 +167,21 @@ fun DockMusic(m: Cockpit) {
         EnterUp(44f, 220) {
             val shape = RoundedCornerShape(24f.dpx)
             val song = songs[m.songIndex]
-            Abs(32, 254.4, 1276, 731.6, Modifier.shadow(65f.dpx, shape, ambientColor = Color(0x88000000), spotColor = Color(0x88000000)).background(css("#1d2128"), shape).tap { }) {
+            Abs(32, 254.4, 1276, 731.6, Modifier.boxShadow(shape, css("#0008"), dy = 22f, blur = 65f).background(css("#1d2128"), shape).tap { }) {
                 Row(Modifier.pos(36, 36)) {
                     BasicText("Music", Modifier.alignByBaseline(), style = ts(30f), softWrap = false)
                     Spacer(Modifier.requiredWidth(18f.dpx))
                     BasicText("Your library", Modifier.alignByBaseline(), style = ts(18f, css("#8993a1")), softWrap = false)
                 }
                 Abs(1196, 32, 44, 44, Modifier.clip(CircleShape).background(css("#ffffff0a")).press(.95f) { m.musicOpen = false }) {
-                    Txt("×", 0, 2.8, ts(32f, align = TextAlign.Center, tabular = false), w = 44)
+                    Txt("×", 0, 2.8, ts(32f, align = TextAlign.Center, tabular = true), w = 44)
                 }
                 Img(songCovers[m.songIndex], 71, 104, 330, 330, Modifier.clip(RoundedCornerShape(14f.dpx)), scale = ContentScale.Crop)
                 Txt(song.title, 36, 465.8, ts(26f, weight = 500, lineHeight = 32.5f), w = 355.3, maxLines = 1)
                 Txt(song.artist, 36, 506.3, ts(20f, css("#9fa9b7")), w = 355.3)
                 val fav = m.songIndex in m.favorites
                 Abs(403.3, 478.8, 32.7, 38.4, Modifier.press(.95f) { m.toggleFavorite() }) {
-                    Txt(if (fav) "♥" else "♡", 0, 0, ts(32f, if (fav) css("#f0a1ac") else Color.White, align = TextAlign.Center, tabular = false), w = 32.7)
+                    Txt(if (fav) "♥" else "♡", 0, 0, ts(32f, if (fav) css("#f0a1ac") else Color.White, align = TextAlign.Center, tabular = true), w = 32.7)
                 }
                 // native range input (accent #d6e0ed)
                 val p = (m.elapsed / song.duration).coerceIn(0f, 1f)
@@ -195,7 +203,7 @@ fun DockMusic(m: Cockpit) {
                         Img(songCovers[i], 17, 17, 68, 68, Modifier.clip(RoundedCornerShape(8f.dpx)), scale = ContentScale.Crop)
                         Txt(s.title, 103, 23.5, ts(22f, lineHeight = 28.6f), w = 570, maxLines = 1)
                         Txt(s.artist, 103, 58.1, ts(17f, css("#96a1b1"), lineHeight = 20.4f), w = 570)
-                        Txt(if (sel && m.playing) "♫" else clock(s.duration.toFloat()), 691, 40.8, ts(17f, css("#a9b5c4"), lineHeight = 20.4f, align = TextAlign.End, tabular = false), w = 44)
+                        Txt(if (sel && m.playing) "♫" else clock(s.duration.toFloat()), 691, 40.8, ts(17f, css("#a9b5c4"), lineHeight = 20.4f, align = TextAlign.End, tabular = true), w = 44)
                     }
                 }
             }

@@ -124,7 +124,7 @@ private fun roundedPath(points: List<MapPoint>): Path {
 
 private fun DrawScope.labelText(tm: TextMeasurer, text: String, style: TextStyle, x: Float, y: Float, stroke: Color?, strokeWidth: Float, center: Boolean, baseline: Boolean = false, alpha: Float = 1f) {
     val r = tm.measure(text, style, softWrap = false)
-    val left = if (center) x - r.size.width / 2f else x
+    val left = (if (center) x - r.size.width / 2f else x) - cssSpacingShift(style)
     val top = if (baseline) y - r.firstBaseline else y - r.size.height / 2f
     // The layout is cached without its colour, so give colour and style on every draw.
     if (stroke != null) drawText(r, color = stroke, topLeft = Offset(left, top), alpha = alpha, drawStyle = Stroke(strokeWidth, join = StrokeJoin.Round))
@@ -181,10 +181,10 @@ fun Navigate(m: Cockpit) {
             }) {
                 drawImage(if (m.mapBuildings) base else flat, dstSize = IntSize(3000, 3000))
                 if (labelsOn) {
-                    val district = ts(17f, css("#a0a4ab"), spacing = 1.5f, tabular = false)
+                    val district = ts(17f, css("#a0a4ab"), spacing = 1.5f, tabular = true)
                     for ((x, y, t) in districts) labelText(tm, t, district, x, y, css("#171c26"), 4f, true, alpha = .65f)
-                    val street = ts(15f, css("#a0a7b0"), spacing = .3f, tabular = false)
-                    val center = ts(30f, css("#c2c8d1"), weight = 450, tabular = false)
+                    val street = ts(15f, css("#a0a7b0"), spacing = .3f, tabular = true)
+                    val center = ts(30f, css("#c2c8d1"), weight = 450, tabular = true)
                     for (s in streets) rotate(s.angle, Offset(s.x, s.y)) {
                         if (s.text == "Atlanta") labelText(tm, s.text, center, s.x, s.y, null, 0f, true)
                         else labelText(tm, s.text, street, s.x, s.y, css("#1c2430"), 4f, true)
@@ -211,7 +211,7 @@ fun Navigate(m: Cockpit) {
                 drawCircle(if (charging) css("#502f36") else css("#202a33"), 21f, s)
                 drawCircle(if (charging) css("#b0676a") else css("#74839580"), 21f, s, style = Stroke(1.5f))
                 navGlyph(kindName(p.kind), 24f, poiColor(p.kind), Offset(s.x - 12, s.y - 12))
-                if (labelsOn) labelText(tm, if (charging) "Supercharger" else p.name, ts(19f, poiColor(p.kind), spacing = 1f, tabular = false), s.x + 31, s.y + 7, css("#1c2329"), 5f, false, baseline = true)
+                if (labelsOn) labelText(tm, if (charging) "Supercharger" else p.name, ts(19f, poiColor(p.kind), spacing = 1f, tabular = true), s.x + 31, s.y + 7, css("#1c2329"), 5f, false, baseline = true)
             }
             val dest = m.destination
             if (m.routeVisible && dest != null) {
@@ -248,7 +248,7 @@ fun Navigate(m: Cockpit) {
         MapToolbar(m, z)
         if (m.mapSettingsOpen) Entering { MapSettings(m) }
         if (m.offCenter) Box(Modifier.at(0, 0, 1340 - 133, 1080 - 50), contentAlignment = Alignment.BottomEnd) {
-            Row(Modifier.shadow(22f.dpx, RoundedCornerShape(29f.dpx), ambientColor = Color(0x44000000), spotColor = Color(0x44000000))
+            Row(Modifier.boxShadow(RoundedCornerShape(29f.dpx), css("#0004"), dy = 8f, blur = 22f)
                 .background(css("#19212af5"), RoundedCornerShape(29f.dpx)).border(1f.dpx, css("#ffffff0c"), RoundedCornerShape(29f.dpx))
                 .press { m.recenter() }.padding(horizontal = 25f.dpx, vertical = 17f.dpx),
                 horizontalArrangement = Arrangement.spacedBy(12f.dpx), verticalAlignment = Alignment.CenterVertically) {
@@ -285,13 +285,13 @@ private fun Entering(content: @Composable () -> Unit) {
 private val panelShape = RoundedCornerShape(24f.dpx)
 
 @Composable
-private fun Panel(x: Number, y: Number, w: Number, h: Number, shape: RoundedCornerShape, bg: Color, border: Color, shadow: Float, shadowColor: Color, content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) {
-    Abs(x, y, w, h, Modifier.shadow(shadow.dpx, shape, ambientColor = shadowColor, spotColor = shadowColor).clip(shape).background(bg).border(1f.dpx, border, shape).tap { }, content)
+private fun Panel(x: Number, y: Number, w: Number, h: Number, shape: RoundedCornerShape, bg: Color, border: Color, shadowDy: Float, shadow: Float, shadowColor: Color, content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) {
+    Abs(x, y, w, h, Modifier.boxShadow(shape, shadowColor, dy = shadowDy, blur = shadow).clip(shape).background(bg).border(1f.dpx, border, shape).tap { }, content)
 }
 
 @Composable
 private fun NavigationEntry(onClick: () -> Unit) {
-    Abs(28, 88, 380, 80, Modifier.shadow(32f.dpx, RoundedCornerShape(40f.dpx), ambientColor = Color(0x44000000), spotColor = Color(0x44000000))
+    Abs(28, 88, 380, 80, Modifier.boxShadow(RoundedCornerShape(40f.dpx), css("#0004"), dy = 10f, blur = 32f)
         .background(css("#15191eef"), RoundedCornerShape(40f.dpx)).border(1f.dpx, css("#ffffff0d"), RoundedCornerShape(40f.dpx)).press(onClick = onClick)) {
         Img(R.drawable.ctl_navigation, 27, 28, 24, 24, alpha = .8f)
         Txt("Navigate", 81, 28, ts(20f, css("#d5d9df"), lineHeight = 24f))
@@ -303,14 +303,14 @@ private fun NavigationEntry(onClick: () -> Unit) {
 private fun MapToolbar(m: Cockpit, zoom: Float) {
     val round = RoundedCornerShape(50)
     @Composable fun RoundButton(y: Int, bg: Color, onClick: () -> Unit, content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) {
-        Abs(1243, y, 80, 80, Modifier.shadow(22f.dpx, round, ambientColor = Color(0x44000000), spotColor = Color(0x44000000)).background(bg, round)
+        Abs(1243, y, 80, 80, Modifier.boxShadow(round, css("#0004"), dy = 5f, blur = 22f).background(bg, round)
             .border(1f.dpx, css("#ffffff09"), round).press(onClick = onClick), content)
     }
     RoundButton(88, css("#15191eef"), { m.recenter() }) {
         Txt("N", 15, 36, ts(20f, css("#d7dde5"), lineHeight = 24f, align = TextAlign.Center), w = 50)
         Canvas(Modifier.at(34.5, 15, 11, 12)) { drawPath(Path().apply { moveTo(5.5f, 0f); lineTo(11f, 12f); lineTo(0f, 12f); close() }, css("#e17c79")) }
     }
-    Abs(1243, 190, 80, 164, Modifier.shadow(22f.dpx, RoundedCornerShape(42f.dpx), ambientColor = Color(0x44000000), spotColor = Color(0x44000000))
+    Abs(1243, 190, 80, 164, Modifier.boxShadow(RoundedCornerShape(42f.dpx), css("#0004"), dy = 5f, blur = 22f)
         .background(css("#15191eef"), RoundedCornerShape(42f.dpx)).border(1f.dpx, css("#ffffff09"), RoundedCornerShape(42f.dpx))) {
         Box(Modifier.at(1, 1, 80, 80).press(zoom < MAX_ZOOM - 1e-3f) { m.changeZoom(min(MAX_ZOOM, m.camera.zoom + .25f)) }) {
             Abs(30, 38.5, 20, 3, Modifier.background(Tok.Toolbar, RoundedCornerShape(1f.dpx)))
@@ -349,7 +349,7 @@ private fun SearchPanel(m: Cockpit) {
     val h = footTop + 57f + 1f
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    Panel(28, 88, 440, h, panelShape, css("#181c22f7"), css("#ffffff0d"), 70f, Color(0x66000000)) {
+    Panel(28, 88, 440, h, panelShape, css("#181c22f7"), css("#ffffff0d"), 18f, 70f, css("#0006")) {
         Abs(1, 1, 438, 86, Modifier.background(css("#ffffff03")))
         Abs(1, 86, 438, 1, Modifier.background(css("#ffffff0c")))
         NavIcon("search", 27, 33.1, 20.8f, css("#b5c0ce"))
@@ -376,7 +376,7 @@ private fun SearchPanel(m: Cockpit) {
                     Abs(13, i * 91, 414, 91, Modifier.clip(RoundedCornerShape(13f.dpx)).press(.98f) { m.choosePlace(p) }) {
                         val (bg, fg) = placeIconColors(p.kind)
                         Abs(14, 23, 45, 45, Modifier.background(bg, CircleShape)) { NavIcon(kindName(p.kind), 9, 9, 27, fg) }
-                        Txt(p.name, 75, 16.5, ts(23f, css("#e3e8f0"), weight = 450, lineHeight = 27.6f), w = 260.1, maxLines = 1)
+                        Txt(p.name, 75, 16.5, ts(23f, css("#e3e8f0"), weight = 450, lineHeight = 27.6f), w = 260.1)
                         Txt(p.detail, 75, 52.1, ts(16f, css("#8d98a7"), lineHeight = 22.4f), w = 260.1)
                         Txt("${routesTo(p)[0].distance} km", 0, 22, ts(15f, css("#8f9aa8"), lineHeight = 18f, align = TextAlign.End), w = 400)
                     }
@@ -398,7 +398,7 @@ private fun SearchPanel(m: Cockpit) {
 @Composable
 private fun RoutePanel(m: Cockpit) {
     val dest = m.destination!!; val route = m.route!!
-    Panel(28, 88, 440, 594.8, panelShape, css("#181c22f7"), css("#ffffff0d"), 70f, Color(0x66000000)) {
+    Panel(28, 88, 440, 594.8, panelShape, css("#181c22f7"), css("#ffffff0d"), 18f, 70f, css("#0006")) {
         IconBtn("back", 18, 16, 28f) { m.openSearch() }
         Txt("Routes", 0, 28.2, ts(18f, css("#aab5c3"), align = TextAlign.Center), w = 440)
         IconBtn("close", 376, 16, 28f) { m.resetNavigation() }
@@ -449,14 +449,14 @@ private fun RoutePanel(m: Cockpit) {
 private fun NavigatingCards(m: Cockpit) {
     val dest = m.destination!!; val route = m.route!!
     val g = guidance(route)
-    Panel(28, 88, 416, 195.4, RoundedCornerShape(23f.dpx), css("#19242ff5"), css("#ffffff0e"), 45f, Color(0x44000000)) {
+    Panel(28, 88, 416, 195.4, RoundedCornerShape(23f.dpx), css("#19242ff5"), css("#ffffff0e"), 12f, 45f, css("#0004")) {
         NavIcon(g.turn, 41.5, 43.5, 58, css("#deedff"))
         Txt(if (g.meters >= 1000) String.format(java.util.Locale.US, "%.1f km", g.meters / 1000f) else "${g.meters} m", 127, 29, ts(43f, css("#eef1f5"), weight = 450, spacing = -1f))
         Txt(g.instruction, 127, 89.6, ts(22f, css("#d3dfe9")))
         Abs(29, 128, 358, 1, Modifier.background(css("#ffffff0c")))
         Txt(g.street, 29, 145, ts(17f, css("#98aabc")))
     }
-    Panel(28, 744.4, 440, 249.6, RoundedCornerShape(22f.dpx), css("#191f27f5"), css("#ffffff0d"), 55f, Color(0x55000000)) {
+    Panel(28, 744.4, 440, 249.6, RoundedCornerShape(22f.dpx), css("#191f27f5"), css("#ffffff0d"), 14f, 55f, css("#0005")) {
         Txt(dest.name, 28, 27, ts(23f, css("#eef1f5")))
         Txt("Ready to depart", 0, 32.4, ts(14f, css("#92a1b3"), align = TextAlign.End), w = 412)
         Row(Modifier.pos(28, 79.6)) {
@@ -484,15 +484,15 @@ private fun NavigatingCards(m: Cockpit) {
 
 @Composable
 private fun MapSettings(m: Cockpit) {
-    Panel(886, 817, 328, 222, RoundedCornerShape(21f.dpx), css("#1a2027fa"), css("#ffffff0e"), 55f, Color(0x66000000)) {
-        Txt("Map display", 23, 26, ts(22f, css("#edf2f8"), weight = 450, lineHeight = 26.4f))
-        IconBtn("close", 259, 16, 22f) { m.mapSettingsOpen = false }
+    Panel(886, 817, 328, 222, RoundedCornerShape(21f.dpx), css("#1a2027fa"), css("#ffffff0e"), 14f, 55f, css("#0006")) {
+        Txt("Map display", 24, 26.8, ts(22f, css("#edf2f8"), weight = 450, lineHeight = 26.4f))
+        IconBtn("close", 258, 17, 22f) { m.mapSettingsOpen = false }
         listOf(Triple("Places & street names", m.mapLabels) { m.mapLabels = !m.mapLabels }, Triple("Neighborhood detail", m.mapBuildings) { m.mapBuildings = !m.mapBuildings })
             .forEachIndexed { i, (name, on, toggle) ->
-                Abs(23, 86 + i * 67, 282, 67, Modifier.tap(toggle)) {
+                Abs(24, 70 + i * 67, 280, 67, Modifier.tap(toggle)) {
                     Txt(name, 0, 21.5, ts(20f, css("#bfcad8")))
                     val k by animateFloatAsState(if (on) 1f else 0f, tween(160), label = "sw")
-                    Abs(236, 20, 46, 27, Modifier.background(androidx.compose.ui.graphics.lerp(css("#39424e"), css("#427eb5"), k), RoundedCornerShape(15f.dpx))) {
+                    Abs(234, 20, 46, 27, Modifier.background(androidx.compose.ui.graphics.lerp(css("#39424e"), css("#427eb5"), k), RoundedCornerShape(15f.dpx))) {
                         Abs(4 + 19 * k, 4, 19, 19, Modifier.background(androidx.compose.ui.graphics.lerp(css("#bcc9d9"), css("#f0f5fb"), k), CircleShape))
                     }
                 }

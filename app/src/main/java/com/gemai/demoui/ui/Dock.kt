@@ -152,7 +152,7 @@ fun ControlBar(m: Cockpit) {
 fun DockOverlays(m: Cockpit) {
     m.feedback?.let { text ->
         Box(Modifier.at(0, 1006, 1920, 56.4), contentAlignment = Alignment.Center) {
-            BasicText(text, Modifier.shadow(24f.dpx, RoundedCornerShape(14f.dpx), ambientColor = Color(0x55000000), spotColor = Color(0x55000000))
+            BasicText(text, Modifier.boxShadow(RoundedCornerShape(14f.dpx), css("#0005"), dy = 8f, blur = 24f)
                 .background(css("#252a30f2"), RoundedCornerShape(14f.dpx))
                 .padding2(25f, 15f), style = ts(22f, css("#e6e9ed"), tabular = true), softWrap = false)
         }
@@ -161,7 +161,7 @@ fun DockOverlays(m: Cockpit) {
         Abs(0, 0, 1920, 1200, Modifier.tap { m.volumeOpen = false })
         val v = m.volume
         val speaker = when { v == 0 -> R.drawable.ctl_speaker_muted; v <= 33 -> R.drawable.ctl_speaker_low; v <= 70 -> R.drawable.ctl_speaker_medium; else -> R.drawable.ctl_speaker_high }
-        Abs(1500, 933.6, 360, 132.4, Modifier.shadow(40f.dpx, RoundedCornerShape(20f.dpx), ambientColor = Color(0x66000000), spotColor = Color(0x66000000)).background(css("#252930"), RoundedCornerShape(20f.dpx)).tap { }) {
+        Abs(1500, 933.6, 360, 132.4, Modifier.boxShadow(RoundedCornerShape(20f.dpx), css("#0006"), dy = 16f, blur = 40f).background(css("#252930"), RoundedCornerShape(20f.dpx)).tap { }) {
             Txt("Volume", 24, 24, ts(22f, css("#e4e8ee")))
             Txt("$v%", 0, 25, ts(20f, css("#a9b5c4"), align = TextAlign.End), w = 336)
             Box(Modifier.at(24, 72.4, 36, 36).press { m.toggleMute() }) { Img(speaker, 3, 3.6, 30, 28.8) }
@@ -169,7 +169,7 @@ fun DockOverlays(m: Cockpit) {
             Abs(80, 87.4, track, 6, Modifier.clip(RoundedCornerShape(6f.dpx)).background(css("#464c55"))) {
                 Abs(0, 0, track * v / 100f, 6, Modifier.background(css("#d1d9e4")))
             }
-            Abs(80 + (track - 22) * v / 100f, 79.4, 22, 22, Modifier.shadow(4f.dpx, CircleShape).background(css("#edf1f6"), CircleShape))
+            Abs(80 + (track - 22) * v / 100f, 79.4, 22, 22, Modifier.boxShadow(CircleShape, css("#0005"), dy = 2f, blur = 8f).background(css("#edf1f6"), CircleShape))
             Abs(80, 72.4, track, 36, Modifier.seekBar(track) { m.setVol(kotlin.math.round(it * 100).toInt()) })
         }
     }
