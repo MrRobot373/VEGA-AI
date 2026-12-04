@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -17,6 +19,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
@@ -158,47 +162,121 @@ fun NavigateCard(onNavigate: () -> Unit, onHome: () -> Unit, onWork: () -> Unit)
     }
 }
 
-private val carTop = intArrayOf(R.drawable.car_top_0, R.drawable.car_top_1, R.drawable.car_top_2, R.drawable.car_top_3, R.drawable.car_top_4, R.drawable.car_top_5, R.drawable.car_top_6, R.drawable.car_top_7)
-private val carSide = intArrayOf(R.drawable.car_side_0, R.drawable.car_side_1, R.drawable.car_side_2, R.drawable.car_side_3, R.drawable.car_side_4, R.drawable.car_side_5, R.drawable.car_side_6, R.drawable.car_side_7)
+private val carTop = intArrayOf(R.drawable.car_top_0, R.drawable.car_top_1, R.drawable.car_top_2, R.drawable.car_top_3, R.drawable.car_top_4, R.drawable.car_top_5, R.drawable.car_top_6, R.drawable.car_top_7, R.drawable.car_top_8, R.drawable.car_top_9, R.drawable.car_top_10, R.drawable.car_top_11, R.drawable.car_top_12, R.drawable.car_top_13, R.drawable.car_top_14, R.drawable.car_top_15, R.drawable.car_top_16, R.drawable.car_top_17, R.drawable.car_top_18, R.drawable.car_top_19, R.drawable.car_top_20, R.drawable.car_top_21, R.drawable.car_top_22, R.drawable.car_top_23, R.drawable.car_top_24, R.drawable.car_top_25, R.drawable.car_top_26, R.drawable.car_top_27, R.drawable.car_top_28, R.drawable.car_top_29, R.drawable.car_top_30, R.drawable.car_top_31)
+private val carSide = intArrayOf(R.drawable.car_side_0, R.drawable.car_side_1, R.drawable.car_side_2, R.drawable.car_side_3, R.drawable.car_side_4, R.drawable.car_side_5, R.drawable.car_side_6, R.drawable.car_side_7, R.drawable.car_side_8, R.drawable.car_side_9, R.drawable.car_side_10, R.drawable.car_side_11, R.drawable.car_side_12, R.drawable.car_side_13, R.drawable.car_side_14, R.drawable.car_side_15, R.drawable.car_side_16, R.drawable.car_side_17, R.drawable.car_side_18, R.drawable.car_side_19, R.drawable.car_side_20, R.drawable.car_side_21, R.drawable.car_side_22, R.drawable.car_side_23, R.drawable.car_side_24, R.drawable.car_side_25, R.drawable.car_side_26, R.drawable.car_side_27, R.drawable.car_side_28, R.drawable.car_side_29, R.drawable.car_side_30, R.drawable.car_side_31)
 
-/** The 3D vehicle (B zone). Fixed views use the prototype's own renders. */
+/** [mask][callout*6 + (compact left, top, side leader, expanded left, top, leader)] measured from the prototype scene. */
+private val calloutTable = arrayOf(
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+    floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 10.6f, 1086.3f, 468.6f, 120.0f, 110.0f, 505.0f, 32.9f, 960.0f, 489.1f, 120.0f, 470.0f, 651.3f, 114.0f, 1108.7f, 394.0f, 102.0f),
+)
+
+private val calloutLabels = arrayOf("Close" to "Open", "Close" to "Open", "Close" to "Open", "Close" to "Open", "Lock" to "Unlock", "Close" to "Open")
+
+/** The 3D vehicle (B zone): one render of the prototype's own scene per frunk / trunk / charge port / doors / sunroof state. */
 @Composable
 fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
-    // One render of the prototype's own 3D scene per frunk/trunk/charge-port combination, cross-faded.
-    val mask = (if (m.frunkOpen) 1 else 0) or (if (m.trunkOpen) 2 else 0) or (if (m.chargeOpen) 4 else 0)
-    androidx.compose.animation.Crossfade(mask, animationSpec = androidx.compose.animation.core.tween(450), label = "cargo") { k ->
-        Box(androidx.compose.ui.Modifier.fillMaxSize()) {
+    val mask = (if (m.frunkOpen) 1 else 0) or (if (m.trunkOpen) 2 else 0) or (if (m.chargeOpen) 4 else 0) or
+        (if (m.doorsOpen) 8 else 0) or (if (m.sunroofOpen) 16 else 0)
+    androidx.compose.animation.Crossfade(mask, animationSpec = tween(450), label = "cargo") { k ->
+        Box(Modifier.fillMaxSize()) {
             if (progress < 1f) Img(carTop[k], (viz - 580) / 2, 0, 580, 1080, alpha = 1f - progress)
             if (progress > 0f) Img(carSide[k], (viz - 1920) / 2, 0, 1920, 1080, alpha = progress)
         }
     }
+    LockFlash(m, viz, progress)
 
     val interactive = progress >= 0.9999f
-    data class Callout(val label: String, val open: Boolean, val cx: Float, val cy: Float, val ex: Float, val ey: Float, val side: Float, val right: Boolean, val toggle: () -> Unit)
-    val list = listOf(
-        Callout(" frunk", m.frunkOpen, 470f, 441.4f, 561.8f, 529.5f, 114f, false) { m.frunkOpen = !m.frunkOpen },
-        Callout(" trunk", m.trunkOpen, 470f, 745.9f, 1217.3f, 480.3f, 114f, false) { m.trunkOpen = !m.trunkOpen },
-        Callout(" charge port", m.chargeOpen, 110f, 722.6f, 1311.8f, 490.3f, 48.7f, true) { m.chargeOpen = !m.chargeOpen },
+    val open = booleanArrayOf(m.frunkOpen, m.trunkOpen, m.chargeOpen, m.doorsOpen, !m.locked, m.sunroofOpen)
+    val toggles: List<() -> Unit> = listOf(
+        { m.frunkOpen = !m.frunkOpen }, { m.trunkOpen = !m.trunkOpen }, { m.chargeOpen = !m.chargeOpen },
+        { m.toggleDoors() }, { m.toggleLock() }, { m.sunroofOpen = !m.sunroofOpen },
     )
-    val shift = (viz - 580) / 2 * 0 // callouts are in canvas space, which starts at x = 0
-    for (c in list) {
-        val ax = c.cx * (1 - progress) + c.ex * progress + shift
-        val ay = c.cy * (1 - progress) + c.ey * progress
-        val leader = 120f * progress
-        val top = ay - 62 - leader
-        // vertical leader with its end dot
-        if (leader > 0.5f) {
-            Abs(ax - 0.5f, top + 62, 1, leader, Modifier.alpha(progress).background(Brush.verticalGradient(listOf(Color(0x94E8EEF6), Color(0x2EE8EEF6)))))
-            Abs(ax - 2.5f, top + 62 + leader - 3, 5, 5, Modifier.alpha(progress).background(Color(0xB3EBF0F8), CircleShape))
-        }
-        if (progress < 1f) {
-            val sx = if (c.right) ax + 66 else ax - 66 - c.side
-            val grad = if (c.right) listOf(Color(0x94E8EEF6), Color(0x40E8EEF6)) else listOf(Color(0x40E8EEF6), Color(0x94E8EEF6))
-            Abs(sx, top + 31, c.side, 1, Modifier.alpha(1 - progress).background(Brush.horizontalGradient(grad)))
-            Abs(if (c.right) sx + c.side - 3 else sx - 2, top + 29, 5, 5, Modifier.alpha(1 - progress).background(Color(0xB3EBF0F8), CircleShape))
-        }
-        Abs(ax - 66, top, 132, 62, Modifier.tap { if (progress <= 0f || interactive) c.toggle() }) {
-            Txt(if (c.open) "Close" else "Open", 0, 16, ts(20f, Color(0xFFF1F2F4), lineHeight = 30f, align = TextAlign.Center).copy(shadow = Shadow(Color(0x8C000000), Offset(0f, 1f), 5f)), w = 132)
+    for (i in 0..5) {
+        val pos = calloutTable[mask]
+        CargoCallout(
+            if (open[i]) calloutLabels[i].first else calloutLabels[i].second,
+            pos.copyOfRange(i * 6, i * 6 + 6), progress, right = i == 2 || i == 3 || i == 4,
+        ) { if (progress <= 0f || interactive) toggles[i]() }
+    }
+}
+
+@Composable
+private fun CargoCallout(label: String, p: FloatArray, progress: Float, right: Boolean, toggle: () -> Unit) {
+    val spec = tween<Float>(500)
+    val cl by animateFloatAsState(p[0], spec, label = "cl"); val ct by animateFloatAsState(p[1], spec, label = "ct")
+    val cs by animateFloatAsState(p[2], spec, label = "cs"); val el by animateFloatAsState(p[3], spec, label = "el")
+    val et by animateFloatAsState(p[4], spec, label = "et"); val eld by animateFloatAsState(p[5], spec, label = "eld")
+    val ax = cl * (1 - progress) + el * progress
+    val ay = ct * (1 - progress) + et * progress
+    val leader = eld * progress
+    val top = ay - 62 - leader
+    // vertical leader with its end dot
+    if (leader > 0.5f) {
+        Abs(ax - 0.5f, top + 62, 1, leader, Modifier.alpha(progress).background(Brush.verticalGradient(listOf(Color(0x94E8EEF6), Color(0x2EE8EEF6)))))
+        Abs(ax - 2.5f, top + 62 + leader - 3, 5, 5, Modifier.alpha(progress).background(Color(0xB3EBF0F8), CircleShape))
+    }
+    if (progress < 1f) {
+        val sx = if (right) ax + 66 else ax - 66 - cs
+        val grad = if (right) listOf(Color(0x94E8EEF6), Color(0x40E8EEF6)) else listOf(Color(0x40E8EEF6), Color(0x94E8EEF6))
+        Abs(sx, top + 31, cs, 1, Modifier.alpha(1 - progress).background(Brush.horizontalGradient(grad)))
+        Abs(if (right) sx + cs - 3 else sx - 2, top + 29, 5, 5, Modifier.alpha(1 - progress).background(Color(0xB3EBF0F8), CircleShape))
+    }
+    Abs(ax - 66, top, 132, 62, Modifier.tap(toggle)) {
+        Txt(label, 0, 16, ts(20f, Color(0xFFF1F2F4), lineHeight = 30f, align = TextAlign.Center).copy(shadow = Shadow(Color(0x8C000000), Offset(0f, 1f), 5f)), w = 132)
+    }
+}
+
+/** Lock / unlock cue: the head and tail lights blink twice (additive overlay of the prototype's lit lamps). */
+@Composable
+private fun LockFlash(m: Cockpit, viz: Float, progress: Float) {
+    val amount = remember { androidx.compose.animation.core.Animatable(0f) }
+    val first = remember { m.lockPulse }
+    LaunchedEffect(m.lockPulse) {
+        if (m.lockPulse == first) return@LaunchedEffect
+        repeat(2) { amount.animateTo(1f, tween(120)); amount.animateTo(0f, tween(180)) }
+    }
+    val a = amount.value
+    if (a <= 0f) return
+    val top = ImageBitmap.imageResource(R.drawable.car_top_flash)
+    val side = ImageBitmap.imageResource(R.drawable.car_side_flash)
+    @Composable fun overlay(img: ImageBitmap, x: Float, w: Int, alpha: Float) {
+        Abs(x, 0, w, 1080) {
+            Canvas(Modifier.fillMaxSize()) {
+                drawImage(img, dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), alpha = alpha, blendMode = androidx.compose.ui.graphics.BlendMode.Plus)
+            }
         }
     }
+    if (progress < 1f) overlay(top, (viz - 580) / 2, 580, a * (1f - progress))
+    if (progress > 0f) overlay(side, (viz - 1920) / 2, 1920, a * progress)
 }

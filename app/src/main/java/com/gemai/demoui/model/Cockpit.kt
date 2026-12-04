@@ -95,6 +95,13 @@ class Cockpit : ViewModel() {
     var frunkOpen by mutableStateOf(false)
     var trunkOpen by mutableStateOf(false)
     var chargeOpen by mutableStateOf(false)
+    var doorsOpen by mutableStateOf(false)
+    var sunroofOpen by mutableStateOf(false)
+    /** Bumped on every lock/unlock so the car can flash its lights. */
+    var lockPulse by mutableIntStateOf(0)
+    /** The car starts locked (the status bar's padlock) although the "Lock doors" setting reads off until it is first touched. */
+    var lockTouched by mutableStateOf(false)
+    val locked: Boolean get() = if (lockTouched) flag("doorsLocked") else true
 
     // Navigate
     var camera by mutableStateOf(initialCamera)
@@ -120,6 +127,10 @@ class Cockpit : ViewModel() {
     var cleaning by mutableStateOf(false)
     private var noticeJob: Job? = null
 
+    fun toggleLock() = changeSetting("doorsLocked", !locked)
+    /** Tapping Open on locked doors unlocks them first, like the car does. */
+    fun toggleDoors() { if (!doorsOpen && locked) changeSetting("doorsLocked", false); doorsOpen = !doorsOpen }
+    fun toggleMood() { moodOn = !moodOn; if (moodOn) prefs["ambientLights"] = true }
     fun pref(id: String): Any? = prefs[id]
     fun flag(id: String): Boolean = prefs[id] == true
 
@@ -130,6 +141,8 @@ class Cockpit : ViewModel() {
     }
     fun changeSetting(id: String, value: Any) {
         prefs[id] = value
+        if (id == "doorsLocked") { lockTouched = true; if (value == true) doorsOpen = false; lockPulse++ }
+        if (id == "ambientLights" && value == false) moodOn = false
         if (id == "headlights" && value in listOf("Off", "Parking")) { prefs["frontFog"] = false; prefs["rearFog"] = false }
         if (id == "speedLimit" && value == true) prefs["acceleration"] = "Chill"
     }
@@ -162,6 +175,11 @@ class Cockpit : ViewModel() {
     // SeatPanel
     val seatPosition = mutableStateListOf(0f, 0f)
     val seatRecline = mutableStateListOf(0f, 0f)
+    val seatHeight = mutableStateListOf(0f, 0f)
+
+    // Mood light (ambient trim glow in the climate cabin)
+    var moodOn by mutableStateOf(false)
+    var moodColor by mutableIntStateOf(0)
 
     init {
         viewModelScope.launch {

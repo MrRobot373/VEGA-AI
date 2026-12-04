@@ -26,7 +26,7 @@ fun CockpitScreen(m: Cockpit) {
                 Sidebar(m, viz)
                 SettingsPanel(m, viz, navWidth)
                 DockMusic(m)
-                StatusBar(m.expanded)
+                StatusBar(m.expanded, m.locked)
                 Handle(viz) { m.toggleExpanded() }
                 ClimatePanel(m)
                 SeatPanel(m)

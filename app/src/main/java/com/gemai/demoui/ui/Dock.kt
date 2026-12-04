@@ -7,6 +7,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -23,7 +24,10 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.SpanStyle
@@ -35,12 +39,19 @@ import com.gemai.demoui.model.Cockpit
 
 /** StatusBar.tsx (A zone), drawn at x = 580. */
 @Composable
-fun StatusBar(expanded: Boolean) {
+fun StatusBar(expanded: Boolean, locked: Boolean = true) {
     val fade by animateFloatAsState(if (expanded) 0f else 1f, tween(500, easing = EaseOut), label = "sb")
     val left by animateFloatAsState(if (expanded) 800f else 20f, tween(500, easing = EaseOut), label = "sbl")
     Abs(580, 0, 1340, 70) {
         Abs(0, 0, 1340, 70, Modifier.alpha(fade).background(Brush.verticalGradient(listOf(Color(0xCC000000), Color(0x00000000)))))
-        Img(R.drawable.ic_lock, left, 10, 48, 48)
+        if (locked) Img(R.drawable.ic_lock, left, 10, 48, 48)
+        else Canvas(Modifier.at(left, 10, 48, 48)) {
+            // The same 52-unit padlock with its shackle lifted off the body.
+            scale(48f / 52f, 48f / 52f, Offset.Zero) {
+                drawPath(svg("M17.0156 23.3967H34.0312C35.2059 23.3967 36.1582 24.3491 36.1582 25.5237V38.2854C36.1582 39.4601 35.206 40.4124 34.0312 40.4124H17.0156C15.8409 40.4123 14.8887 39.4601 14.8887 38.2854V25.5237C14.8888 24.3491 15.841 23.3967 17.0156 23.3967Z"), Color.White)
+                drawPath(svg("M18.61 21.8V17.6a6.9 6.9 0 0 1 13.8 0V14"), Color.White, style = Stroke(3.19f))
+            }
+        }
         Img(R.drawable.ic_bluetooth, left + 60, 10, 48, 48)
         Img(R.drawable.ic_cell_signal, left + 120, 10, 48, 48)
         Box(Modifier.at(0, 22, 1290, 25), contentAlignment = Alignment.CenterEnd) {
