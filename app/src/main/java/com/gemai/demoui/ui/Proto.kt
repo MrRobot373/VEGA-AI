@@ -166,13 +166,14 @@ fun Img(
 fun Modifier.press(
     enabled: Boolean = true,
     pressed: Float = 0.9f,
+    disabledAlpha: Float = 0.3f,
     onClick: () -> Unit,
 ): Modifier {
     val source = remember { MutableInteractionSource() }
     val isPressed by source.collectIsPressedAsState()
     val s by animateFloatAsState(if (isPressed && enabled) pressed else 1f, tween(150), label = "press")
     return this
-        .graphicsLayer { scaleX = s; scaleY = s; alpha = if (enabled) 1f else 0.3f }
+        .graphicsLayer { scaleX = s; scaleY = s; alpha = if (enabled) 1f else disabledAlpha }
         .clickable(source, indication = null, enabled = enabled, onClick = onClick)
 }
 

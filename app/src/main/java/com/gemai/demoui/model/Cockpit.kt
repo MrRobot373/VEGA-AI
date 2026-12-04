@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -108,6 +109,49 @@ class Cockpit : ViewModel() {
     var mapLabels by mutableStateOf(true)
     var mapBuildings by mutableStateOf(true)
     private var searchReturnMode = NavigationMode.Idle
+
+
+    // Settings.tsx / SettingsWorkspace.tsx
+    var settingsPage by mutableIntStateOf(0)
+    val prefs = mutableStateMapOf<String, Any>().apply { putAll(defaultPreferences) }
+    val keys = mutableStateListOf(KeyEntry(1, "My Phone", "Phone Key"), KeyEntry(2, "Key Card", "Key Card"))
+    var settingsDialog by mutableStateOf<SettingsDialogState?>(null)
+    var settingsMessage by mutableStateOf("")
+    var cleaning by mutableStateOf(false)
+    private var noticeJob: Job? = null
+
+    fun pref(id: String): Any? = prefs[id]
+    fun flag(id: String): Boolean = prefs[id] == true
+
+    fun notify(text: String) {
+        settingsMessage = text
+        noticeJob?.cancel()
+        noticeJob = viewModelScope.launch { delay(2600); settingsMessage = "" }
+    }
+    fun changeSetting(id: String, value: Any) {
+        prefs[id] = value
+        if (id == "headlights" && value in listOf("Off", "Parking")) { prefs["frontFog"] = false; prefs["rearFog"] = false }
+        if (id == "speedLimit" && value == true) prefs["acceleration"] = "Chill"
+    }
+    fun settingAction(id: String, title: String) {
+        when (id) {
+            "glovebox" -> { val open = flag("glovebox"); changeSetting("glovebox", !open); notify(if (open) "Glovebox closed · Demo" else "Glovebox open · Demo") }
+            "saveClip" -> notify(if (pref("dashcam") == "Off") "Turn on Dashcam first" else "Clip-saving flow complete")
+            else -> settingsDialog = SettingsDialogState(id, title)
+        }
+    }
+    fun saveSettings(updates: Map<String, Any>, message: String?) {
+        prefs.putAll(updates); settingsDialog = null
+        if (!message.isNullOrEmpty()) notify(message)
+    }
+    fun saveKey(name: String, type: String) {
+        val editing = settingsDialog?.key
+        if (editing != null) { val i = keys.indexOfFirst { it.id == editing.id }; if (i >= 0) keys[i] = editing.copy(name = name, type = type) }
+        else keys.add(KeyEntry(System.currentTimeMillis(), name, type))
+        settingsDialog = null; notify("Key list updated")
+    }
+    fun removeKey() { val k = settingsDialog?.key; keys.removeAll { it.id == k?.id }; settingsDialog = null; notify("Key removed") }
+    fun resetSettings() { prefs.clear(); prefs.putAll(defaultPreferences); settingsDialog = null; notify("Vehicle settings reset") }
 
     // ClimatePanel
     var ventX = mutableStateListOf(0f, 0f)

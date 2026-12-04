@@ -1,8 +1,513 @@
 package com.gemai.demoui.ui
 
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.gemai.demoui.R
 import com.gemai.demoui.model.Cockpit
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.math.cos
+import kotlin.math.sin
 
-@Composable fun ClimatePanel(m: Cockpit) {}
-@Composable fun SeatPanel(m: Cockpit) {}
-@Composable fun SettingsPanel(m: Cockpit, viz: Float, width: Float) {}
+// ---------------------------------------------------------------- shared
+
+private val panelShape = RoundedCornerShape(topStart = 24f.dpx, topEnd = 24f.dpx)
+
+/** `transform:translate3d(0,100%,0)` ↔ 0 over --duration-normal (200 ms ease-out). */
+@Composable
+internal fun drawerProgress(open: Boolean): Float {
+    val t by animateFloatAsState(if (open) 1f else 0f, tween(200, easing = EaseOut), label = "drawer")
+    return t
+}
+
+/** The CSS `border-top:1px` of a drawer with 24 px top radii (tapers to nothing round the corners). */
+private fun DrawScope.topBorder(color: Color) {
+    val w = size.width
+    val r = 24f
+    val p = Path().apply {
+        moveTo(0f, r); arcTo(androidx.compose.ui.geometry.Rect(0f, 0f, 2 * r, 2 * r), 180f, 90f, false)
+        lineTo(w - r, 0f); arcTo(androidx.compose.ui.geometry.Rect(w - 2 * r, 0f, w, 2 * r), 270f, 90f, false)
+    }
+    translate(0f, .5f) { drawPath(p, color, style = Stroke(1f)) }
+}
+
+private val pathCache = HashMap<String, Path>()
+internal fun svg(d: String) = pathCache.getOrPut(d) { PathParser().parsePathString(d).toPath() }
+
+/** A 24-unit SVG path stroked into a [size] px box (round caps and joins). */
+private fun DrawScope.glyph(d: String, size: Float, color: Color, width: Float, at: Offset = Offset.Zero, rotation: Float = 0f) {
+    translate(at.x, at.y) {
+        rotate(rotation, Offset(size / 2, size / 2)) {
+            scale(size / 24f, size / 24f, Offset.Zero) {
+                drawPath(svg(d), color, style = Stroke(width, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            }
+        }
+    }
+}
+
+/** Outside clicks close the drawer without reaching what is behind, except for the dock shortcuts listed in [holes]. */
+@Composable
+fun PanelDismiss(m: Cockpit) {
+    val climate = m.climateOpen
+    val seat = m.seatOpen
+    if (!climate && !seat) return
+    val close = { if (climate) m.climateOpen = false else m.seatOpen = false }
+    // data-dock-control: vehicle, driverSeat, driverTemperature, passengerTemperature, passengerSeat (+ fan for seats).
+    val holes = buildList {
+        add(84f to 132f); add(528f to 576f); add(656f to 884f); add(1034f to 1262f); add(1342f to 1390f)
+        if (seat) add(909f to 1009f)
+    }.sortedBy { it.first }
+    Abs(0, 0, 1920, 210, Modifier.tap(close))
+    var from = 0f
+    for ((a, b) in holes) {
+        if (a > from) Abs(from, 1080, a - from, 120, Modifier.tap(close))
+        from = b
+    }
+    Abs(from, 1080, 1920 - from, 120, Modifier.tap(close))
+}
+
+// ---------------------------------------------------------------- ClimatePanel.tsx
+
+private fun tempLabel(v: Float) = if (v % 1f == 0f) v.toInt().toString() else String.format(java.util.Locale.US, "%.1f", v)
+
+@Composable
+fun ClimatePanel(m: Cockpit) {
+    val t = drawerProgress(m.climateOpen)
+    if (t <= 0f) return
+    Box(Modifier.at(0, 0, 1920, 1080).clip(RoundedCornerShape(0))) {
+        Box(Modifier.at(0, 0, 1920, 1080).graphicsLayer { translationY = 870f * (1f - t) }) {
+            Box(Modifier.at(0, 210, 1920, 870).clip(panelShape).background(css("#08090b")).drawBehind { topBorder(css("#ffffff12")) })
+            // .climate-cabin: radial wash + the cabin render (fan level, A/C tint, power).
+            val variant = when {
+                !m.climatePowered -> R.drawable.cabin_off
+                m.acOn -> listOf(R.drawable.cabin_c1, R.drawable.cabin_c2, R.drawable.cabin_c3)[(m.fanLevel - 1).coerceIn(0, 2)]
+                else -> listOf(R.drawable.cabin_h1, R.drawable.cabin_h2, R.drawable.cabin_h3)[(m.fanLevel - 1).coerceIn(0, 2)]
+            }
+            Crossfade(variant, Modifier.at(0, 305, 1920, 520), animationSpec = tween(300), label = "cabin") { res ->
+                Img(res, 0, 0, 1920, 520)
+            }
+            ClimateHeader(m)
+            for (side in 0..1) Vent(m, side)
+            for (side in 0..1) ClimateZone(m, side)
+            ClimateLevels(m)
+            ClimateOptions(m)
+        }
+    }
+}
+
+@Composable
+private fun ClimateHeader(m: Cockpit) {
+    Txt("Climate", 70, 246.2, ts(28f, weight = 500, lineHeight = 33.6f, tabular = false))
+    Txt("Front", 209.1, 250.6, ts(19f, css("#dddfe4"), 500, 22.8f, tabular = false))
+    Abs(209.1, 281.4, 47.1, 2, Modifier.background(css("#d7dce2")))
+    val small = ts(17f, css("#7e8590"), lineHeight = 20.4f, tabular = false)
+    val b = ts(20f, css("#b3b9c1"), lineHeight = 24f, tabular = false)
+    Txt("Inside", 1481, 252.8, small)
+    Txt("24°", 1541, 251, b)
+    Abs(1598.1, 255, 1, 16, Modifier.background(css("#ffffff20")))
+    Txt("Outside", 1621.1, 252.8, small)
+    Txt("17°", 1694.9, 251, b)
+    Abs(1782, 237, 68, 52, Modifier.clip(RoundedCornerShape(10f.dpx)).press(pressed = .94f) { m.climateOpen = false }) {
+        Canvas(Modifier.at(20, 12, 28, 28)) { glyph("m5 8 7 7 7-7", 28f, css("#a4aab4"), 1.6f) }
+    }
+}
+
+/** .climate-vent: drag to aim the airflow; the focus ring shows while held. */
+@Composable
+private fun Vent(m: Cockpit, side: Int) {
+    var held by remember { mutableStateOf(false) }
+    val x = if (side == 0) 288f else 1152f
+    val ring by animateFloatAsState(if (held) .85f else 0f, tween(200), label = "vent")
+    Abs(x, 487, 480, 249.6, Modifier.pointerInput(m.climatePowered) {
+        if (!m.climatePowered) return@pointerInput
+        fun aim(o: Offset) {
+            m.ventX[side] = (o.x / size.width * 2 - 1).coerceIn(-1f, 1f)
+            m.ventY[side] = (1 - o.y / size.height * 2).coerceIn(-1f, 1f)
+        }
+        awaitEachGesture {
+            val down = awaitFirstDown(); held = true; aim(down.position); down.consume()
+            while (true) {
+                val e = awaitPointerEvent()
+                val c = e.changes.firstOrNull { it.id == down.id } ?: break
+                if (!c.pressed) break
+                aim(c.position); c.consume()
+            }
+            held = false
+        }
+    }) {
+        if (ring > 0f) Canvas(Modifier.at(0, 0, 480, 249.6).graphicsLayer { alpha = ring }) {
+            val c = Offset(size.width * (.5f + m.ventX[side] * .25f), size.height * (.5f - m.ventY[side] * .25f))
+            drawCircle(css("#cedbe71a"), 33f, c)
+            drawCircle(css("#d3e4f188"), 23.5f, c, style = Stroke(1f))
+            drawCircle(css("#d6e3ed"), 2f, c)
+        }
+    }
+}
+
+@Composable
+private fun ClimateZone(m: Cockpit, side: Int) {
+    val x = if (side == 0) 245f else 1325f
+    val value = if (side == 0) m.driverTemp else m.passengerTemp
+    val set: (Float) -> Unit = { if (side == 0) m.driverTemp = it else m.passengerTemp = it }
+    val sign = ts(28f, css("#abb5c1"), 300, 33.6f, align = TextAlign.Center, tabular = false)
+    Abs(x, 871, 60, 60, Modifier.press(value > 15f, .94f, .25f) { set((value - .5f).coerceAtLeast(15f)) }.clip(CircleShape).background(css("#14171c"))) {
+        Txt("−", 0, 13.2, sign, w = 60)
+    }
+    Abs(x + 290, 871, 60, 60, Modifier.press(value < 28f, .94f, .25f) { set((value + .5f).coerceAtMost(28f)) }.clip(CircleShape).background(css("#14171c"))) {
+        Txt("＋", 0, 13.2, sign, w = 60)
+    }
+    // <output>20<sup>°</sup></output>: 62/300, line-height 1.1, centred in 162 px.
+    Row(Modifier.at(x + 94, 866.9, 162, 68.2), horizontalArrangement = Arrangement.Center) {
+        val big = ts(62f, css("#edf0f3"), 300, 68.2f, spacing = -2f)
+        BasicText(tempLabel(value), Modifier.cssShift(big), style = big, softWrap = false)
+        Spacer(Modifier.width(4.dp))
+        BasicText("°", Modifier.graphicsLayer { translationY = 19.3f }, style = ts(29f, css("#a1acb9"), 300, 29f * INTER_CONTENT, spacing = -2f), softWrap = false)
+    }
+}
+
+@Composable
+private fun ClimateLevels(m: Cockpit) {
+    Abs(730, 866.5, 460, 69, Modifier.clip(RoundedCornerShape(18f.dpx)).background(css("#11151a")).border(1.dp, css("#ffffff09"), RoundedCornerShape(18f.dpx)))
+    listOf("LOW", "MED", "HIGH").forEachIndexed { i, label ->
+        val on = m.climatePowered && m.fanLevel == i + 1
+        val fg = if (on) css("#202830") else css("#85909e")
+        val shape = RoundedCornerShape(13f.dpx)
+        Abs(736 + i * 151.333f, 872.5, 145.333, 57, Modifier.press(pressed = .94f) { m.fanLevel = i + 1; m.climatePowered = true }
+            .then(if (on) Modifier.drawBehind {
+                // box-shadow: 0 2px 7px #0003 (outside) and inset 0 1px #fff4.
+                for (k in 1..4) drawRoundRect(Color(0f, 0f, 0f, .05f), Offset(-k * .8f, 2f - k * .4f), Size(size.width + k * 1.6f, size.height + k * .8f), CornerRadius(13f + k))
+            } else Modifier)
+            .clip(shape).then(if (on) Modifier.background(css("#c2cbd5")).drawBehind {
+                drawRect(css("#ffffff44"), size = Size(size.width, 1f))
+            } else Modifier)) {
+            Row(Modifier.at(0, 0, 145.333, 57), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+                Canvas(Modifier.at(0, 0, 15, 18)) {
+                    for (bar in 0..2) {
+                        val h = listOf(8f, 13f, 18f)[bar]
+                        drawRoundRect(fg, Offset(bar * 6f, 18f - h), Size(3f, h), CornerRadius(2f), alpha = if (bar <= i) .85f else .2f)
+                    }
+                }
+                Spacer(Modifier.width(13.dp))
+                BasicText(label, style = ts(20f, fg, lineHeight = 24f, tabular = false), softWrap = false)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ClimateOptions(m: Cockpit) {
+    val options = listOf(
+        Triple("Climate", m.climatePowered) { m.climatePowered = !m.climatePowered },
+        Triple("A/C", m.acOn) { m.acOn = !m.acOn },
+        Triple("Recirculate", m.recirculate) { m.recirculate = !m.recirculate },
+    )
+    options.forEachIndexed { i, (label, on, click) ->
+        val bar by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "opt")
+        Abs(736 + i * 151.333f, 987, 145.333, 56, Modifier.press(pressed = .94f, onClick = click)) {
+            Txt(label, 0, 8, ts(20f, if (on) css("#cad5df") else css("#687482"), lineHeight = 24f, align = TextAlign.Center, tabular = false), w = 145.333)
+            Abs(61.667, 49, 22, 2, Modifier.graphicsLayer { alpha = bar }.clip(RoundedCornerShape(2f.dpx)).background(css("#a6bdcf")))
+        }
+    }
+}
+
+// ---------------------------------------------------------------- SeatPanel.tsx
+
+private val POSITION_LIMIT = -1f..1f
+private val RECLINE_LIMIT = -.16f..0.48f
+
+/** Screen anchors the seat scene projects for the default poses (from the prototype at 1920×1200). */
+private class SeatAnchors(
+    val hinge: Offset, val radius: Float, val angle: Float,
+    val railX: Float, val guideTop: Float, val frontX: Float, val frontY: Float,
+    val positionHit: FloatArray, val reclineHit: FloatArray,
+)
+
+private val seatAnchors = listOf(
+    SeatAnchors(Offset(276.45f, 749.35f), 318.43f, -18.31f, 933.9f, 677.6f, 744.6f, 791.6f,
+        floatArrayOf(629.4f, 409.5f, 295.8f, 477.4f), floatArrayOf(142.2f, 474.9f, 261f, 281.2f)),
+    SeatAnchors(Offset(1643.55f, 749.35f), 318.43f, 18.31f, 1003.5f, 687.5f, 1165f, 801.5f,
+        floatArrayOf(994.8f, 409.5f, 295.8f, 477.4f), floatArrayOf(1516.8f, 474.9f, 261f, 281.2f)),
+)
+
+/** A point of the 200-unit orbit SVG, rotated about the hinge like `.seat-back-orbit`. */
+private fun SeatAnchors.orbit(u: Float, v: Float): Offset {
+    val k = radius / 100f
+    val x = (u - 100f) * k
+    val y = (v - 100f) * k
+    val a = Math.toRadians(angle.toDouble())
+    return hinge + Offset((x * cos(a) - y * sin(a)).toFloat(), (x * sin(a) + y * cos(a)).toFloat())
+}
+
+private const val ARROW = "m7 14 5-5 5 5"
+private const val UP = 0f
+private const val DOWN = 180f
+private const val LEFT = -90f
+private const val RIGHT = 90f
+
+private class SeatUi {
+    var active by mutableStateOf<Pair<Int, String>?>(null)
+    var motion by mutableStateOf<Pair<Int, String>?>(null)
+    var flashJob: Job? = null
+}
+
+@Composable
+fun SeatPanel(m: Cockpit) {
+    val t = drawerProgress(m.seatOpen)
+    if (t <= 0f) return
+    val ui = remember { SeatUi() }
+    val scope = rememberCoroutineScope()
+    fun adjust(side: Int, axis: String, value: Float) {
+        m.selectedSeat = side
+        if (axis == "position") m.seatPosition[side] = value.coerceIn(POSITION_LIMIT) else m.seatRecline[side] = value.coerceIn(RECLINE_LIMIT)
+        ui.motion = side to axis
+        ui.flashJob?.cancel()
+        ui.flashJob = scope.launch { delay(650); ui.motion = null }
+    }
+    fun pose(side: Int, axis: String) = if (axis == "position") m.seatPosition[side] else m.seatRecline[side]
+
+    Box(Modifier.at(0, 0, 1920, 1080).clip(RoundedCornerShape(0))) {
+        Box(Modifier.at(0, 0, 1920, 1080).graphicsLayer { translationY = 870f * (1f - t) }) {
+            Box(Modifier.at(0, 210, 1920, 870).clip(panelShape).background(
+                Brush.radialGradient(
+                    0f to css("#161b21"), .44f to css("#0b0e12"), .76f to css("#08090b"),
+                    center = Offset(960f, 565.5f), radius = 1150f,
+                ),
+            ).drawBehind { topBorder(css("#ffffff13")) }) {
+                Img(R.drawable.seats_render, 0, 0, 1920, 870)
+            }
+            Abs(928, 237, 64, 4, Modifier.clip(RoundedCornerShape(8f.dpx)).background(css("#41464e")))
+            SeatAction(1727) { m.seatPosition[0] = 0f; m.seatPosition[1] = 0f; m.seatRecline[0] = 0f; m.seatRecline[1] = 0f; adjust(m.selectedSeat, "recline", 0f) }
+            SeatAction(1805, close = true) { m.seatOpen = false }
+            for (side in 0..1) SeatControls(m, ui, side, m.seatOpen, ::adjust, ::pose)
+        }
+    }
+}
+
+@Composable
+private fun SeatAction(x: Int, close: Boolean = false, onClick: () -> Unit) {
+    var down by remember { mutableStateOf(false) }
+    Abs(x, 237, 60, 60, Modifier.clip(CircleShape)
+        .background(if (down) css("#beddf425") else css("#ffffff05"))
+        .border(1.dp, css("#ffffff0a"), CircleShape)
+        .pointerInput(Unit) {
+            awaitEachGesture {
+                val d = awaitFirstDown(); down = true; d.consume()
+                var up = false
+                while (true) {
+                    val e = awaitPointerEvent()
+                    val c = e.changes.firstOrNull { it.id == d.id } ?: break
+                    if (!c.pressed) { up = c.position.x in 0f..size.width.toFloat() && c.position.y in 0f..size.height.toFloat(); break }
+                }
+                down = false
+                if (up) onClick()
+            }
+        }) {
+        val color = if (down) css("#e5f3ff") else css("#a7b1bc")
+        if (close) Canvas(Modifier.at(14, 14, 32, 32)) { glyph(ARROW, 32f, color, 1.8f, rotation = DOWN) }
+        else Canvas(Modifier.at(15, 15, 30, 30)) { glyph("M4 10a8 8 0 1 1 2 8M4 4v6h6", 30f, color, 1.5f) }
+    }
+}
+
+@Composable
+private fun SeatControls(
+    m: Cockpit, ui: SeatUi, side: Int, open: Boolean,
+    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float,
+) {
+    val a = seatAnchors[side]
+    val selected = m.selectedSeat == side
+    fun guided(axis: String) = ui.active == (side to axis) || ui.motion == (side to axis)
+    fun guideColor(axis: String) = when { guided(axis) -> css("#bcdcf6"); selected -> css("#8da8bf"); else -> css("#8293a3") }
+    fun guideStrong(axis: String) = when { guided(axis) -> css("#eff8ff"); selected -> css("#d3e6f7"); else -> css("#c7d3de") }
+
+    // Invitation pulse on the selected seat's handles: 1.4 s ease-out, twice, when the drawer opens.
+    val pulse = remember { Animatable(1f) }
+    LaunchedEffect(open, selected) {
+        if (open && selected) repeat(2) { pulse.snapTo(0f); pulse.animateTo(1f, tween(1400, easing = EaseOut)) }
+    }
+
+    val position = m.seatPosition[side]
+    val positionHandle = Offset(a.railX, a.guideTop + 228f * (.5f + position * .26f))
+    val reclineHandle = a.orbit(100f, 0f)
+
+    // Drawn guides: orbit arc, tether, pivot, leader, rail.
+    Canvas(Modifier.at(0, 0, 1920, 1080)) {
+        val rc = guideColor("recline")
+        val topLeft = a.hinge - Offset(a.radius, a.radius)
+        val arc = Size(a.radius * 2, a.radius * 2)
+        drawArc(css("#afcfe7"), -108f + a.angle, 36f, false, topLeft, arc, alpha = .06f, style = Stroke(7f))
+        drawArc(rc, -108f + a.angle, 36f, false, topLeft, arc, alpha = .7f, style = Stroke(1.5f))
+        drawLine(rc, a.orbit(100f, 17f), a.orbit(100f, 88f), 1f, alpha = if (guided("recline")) .55f else .24f,
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f, 6f)))
+        drawCircle(guideStrong("recline"), 1.6f * a.radius / 100f, a.hinge, alpha = .55f)
+
+        // .seat-position-leader: dashed 1px from the seat front to the rail, with a dot at the seat end.
+        val (l, r) = if (side == 0) a.frontX to a.railX else a.railX to a.frontX
+        drawLine(css("#98b1c24d"), Offset(l, a.frontY + .5f), Offset(r, a.frontY + .5f), 1f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3f, 3f)))
+        val dot = Offset(if (side == 0) a.frontX - .5f else a.frontX + .5f, a.frontY - .5f)
+        drawCircle(css("#abcce50a"), 6.5f, dot)
+        drawCircle(css("#b8c9d7aa"), 2.5f, dot)
+
+        // .seat-rail: 1 × 174 px, faded ends, opacity .6, five ticks.
+        val pc = guideColor("position")
+        val top = a.guideTop + 27f
+        drawRect(Brush.verticalGradient(0f to Color.Transparent, .12f to pc, .88f to pc, 1f to Color.Transparent, startY = top, endY = top + 174f),
+            Offset(a.railX, top), Size(1f, 174f), alpha = .6f)
+        for (i in 0..4) drawRect(pc, Offset(a.railX - 3f, top + 16.9f + i * 34.8f), Size(7f, 1f), alpha = .6f)
+    }
+
+    // Hit areas on the model (drag the seat body fore/aft, the backrest to recline).
+    DragArea(a.positionHit, ui, side, "position", adjust, pose)
+    DragArea(a.reclineHit, ui, side, "recline", adjust, pose)
+
+    // Orbit steps and handle.
+    val sign = if (side == 0) 1f else -1f
+    val reclineStart = a.orbit(69.1f, 4.9f)
+    val reclineEnd = a.orbit(130.9f, 4.9f)
+    StepButton(reclineStart, LEFT, side, "recline", .06f * sign, ui, adjust, pose, guideStrong("recline"))
+    StepButton(reclineEnd, RIGHT, side, "recline", -.06f * sign, ui, adjust, pose, guideStrong("recline"))
+    Handle(reclineHandle, side, "recline", ui, adjust, pose, if (selected) pulse.value else 1f)
+
+    StepButton(Offset(a.railX + .5f, a.guideTop), UP, side, "position", -.16f, ui, adjust, pose, guideStrong("position"))
+    StepButton(Offset(a.railX + .5f, a.guideTop + 228f), DOWN, side, "position", .16f, ui, adjust, pose, guideStrong("position"))
+    Handle(Offset(positionHandle.x + .5f, positionHandle.y), side, "position", ui, adjust, pose, if (selected) pulse.value else 1f)
+}
+
+private fun Modifier.seatDrag(
+    ui: SeatUi, side: Int, axis: String,
+    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float,
+): Modifier = pointerInput(side, axis) {
+    awaitEachGesture {
+        val down = awaitFirstDown(); down.consume()
+        val initial = pose(side, axis)
+        ui.active = side to axis
+        adjust(side, axis, initial)
+        while (true) {
+            val e = awaitPointerEvent()
+            val c = e.changes.firstOrNull { it.id == down.id } ?: break
+            if (!c.pressed) break
+            val d = c.position - down.position
+            // Relative to .seat-stage (1740 × 654).
+            val delta = if (axis == "recline") d.x / 1740f * (if (side == 0) -5.4f else 5.4f) else d.y / 654f * 7.2f
+            adjust(side, axis, initial + delta); c.consume()
+        }
+        ui.active = null
+    }
+}
+
+@Composable
+private fun DragArea(r: FloatArray, ui: SeatUi, side: Int, axis: String, adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float) {
+    Abs(r[0], r[1], r[2], r[3], Modifier.seatDrag(ui, side, axis, adjust, pose))
+}
+
+@Composable
+private fun StepButton(
+    center: Offset, rotation: Float, side: Int, axis: String, amount: Float, ui: SeatUi,
+    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float, color: Color,
+) {
+    val limit = if (axis == "position") POSITION_LIMIT else RECLINE_LIMIT
+    val value = pose(side, axis)
+    val enabled = if (amount > 0) value < limit.endInclusive else value > limit.start
+    var down by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    Abs(center.x - 26f, center.y - 26f, 52, 52, Modifier
+        .graphicsLayer { alpha = if (enabled) 1f else .25f }
+        .clip(CircleShape)
+        .then(if (down) Modifier.background(css("#45637e")).border(1.dp, css("#d7ebff"), CircleShape) else Modifier)
+        .pointerInput(enabled, amount) {
+            if (!enabled) return@pointerInput
+            awaitEachGesture {
+                val d = awaitFirstDown(); d.consume()
+                down = true; ui.active = side to axis
+                var held = false
+                val repeat = scope.launch {
+                    delay(300); held = true
+                    adjust(side, axis, pose(side, axis) + amount)
+                    while (true) { delay(55); adjust(side, axis, pose(side, axis) + amount * .4f) }
+                }
+                while (true) {
+                    val e = awaitPointerEvent()
+                    val c = e.changes.firstOrNull { it.id == d.id } ?: break
+                    if (!c.pressed) break
+                }
+                repeat.cancel()
+                down = false; ui.active = null
+                if (!held) adjust(side, axis, pose(side, axis) + amount)
+            }
+        }) {
+        Canvas(Modifier.at(10, 10, 32, 32)) { glyph(ARROW, 32f, if (down) Color.White else color, 1.8f, rotation = rotation) }
+    }
+}
+
+@Composable
+private fun Handle(
+    center: Offset, side: Int, axis: String, ui: SeatUi,
+    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float, pulse: Float,
+) {
+    val on = ui.active == (side to axis)
+    // 24 px knob plus the 12 px ::before touch margin.
+    Abs(center.x - 24f, center.y - 24f, 48, 48, Modifier.seatDrag(ui, side, axis, adjust, pose)) {
+        Canvas(Modifier.at(0, 0, 48, 48)) {
+            val c = Offset(24f, 24f)
+            // 0 1.5px 7px #0007
+            for (k in 1..5) drawCircle(Color(0f, 0f, 0f, .07f), 12f + k * 1.2f, c + Offset(0f, 1.5f))
+            if (on) {
+                drawCircle(css("#9dcced28"), 20f, c)
+                drawCircle(css("#a3d8ff18"), 15f, c)
+            } else drawCircle(css("#0a10177a"), 14.5f, c)
+            val (g0, g1) = if (on) css("#59758c") to css("#293d50") else css("#323d48") to css("#17212b")
+            drawCircle(Brush.linearGradient(listOf(g0, g1), Offset(24f - 7f, 24f - 10f), Offset(24f + 7f, 24f + 10f)), 12f, c)
+            drawCircle(if (on) css("#d9ecff") else css("#a4b8ca80"), 11.6f, c, style = Stroke(.75f))
+            if (pulse < 1f) {
+                val s = .85f + (1.6f - .85f) * pulse
+                drawCircle(css("#afdcff66"), 16f * s, c, alpha = .65f * (1f - pulse), style = Stroke(.5f))
+            }
+        }
+    }
+}
+

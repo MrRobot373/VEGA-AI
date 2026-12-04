@@ -1,0 +1,749 @@
+package com.gemai.demoui.ui
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Fill
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.gemai.demoui.R
+import com.gemai.demoui.model.Cockpit
+import com.gemai.demoui.model.FieldKind
+import com.gemai.demoui.model.MANUAL_BASE
+import com.gemai.demoui.model.SettingField
+import com.gemai.demoui.model.pageDescriptions
+import com.gemai.demoui.model.pageNames
+import com.gemai.demoui.model.settingsSections
+import kotlin.math.roundToInt
+
+private val Fg = css("#e7e9ed")
+private val navIcons = listOf(
+    R.drawable.ic_quick_controls, R.drawable.ic_steering_wheel_small, R.drawable.ic_lights, R.drawable.ic_lock,
+    R.drawable.ic_display, R.drawable.ic_model3_icon_small, R.drawable.ic_safety_and_security, R.drawable.ic_service,
+)
+
+/** Text in normal flow (CSS line box = [style] line height). */
+@Composable
+private fun T(text: String, style: TextStyle, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE) {
+    BasicText(text, modifier.cssLines(style).cssShift(style), style = style, maxLines = maxLines)
+}
+
+/** Report the CSS line-box height rounded to the nearest pixel (Compose rounds text heights up, which drifts). */
+private fun Modifier.cssLines(style: TextStyle): Modifier = this.layout { measurable, constraints ->
+    val p = measurable.measure(constraints)
+    val lh = style.lineHeight.value
+    val lines = maxOf(1, (p.height / lh).roundToInt())
+    layout(p.width, (lines * lh).roundToInt()) { p.place(0, 0) }
+}
+
+private fun st(size: Float, color: Color = Fg, weight: Int = 400, lineHeight: Float = size * 1.2f, spacing: Float = 0f, align: TextAlign = TextAlign.Start) =
+    ts(size, color, weight, lineHeight, spacing, align, tabular = false)
+
+private fun Modifier.cssPadding(top: Float, right: Float, bottom: Float, left: Float) =
+    this.padding(start = left.dp, top = top.dp, end = right.dp, bottom = bottom.dp)
+
+@Composable
+private fun Modifier.button(enabled: Boolean = true, onClick: () -> Unit): Modifier {
+    val source = remember { MutableInteractionSource() }
+    return this.clickable(source, indication = null, enabled = enabled, onClick = onClick)
+}
+
+// ---------------------------------------------------------------- Settings.tsx
+
+/** C zone, top 70: the 1340-wide settings sheet slides up from the bottom of a [width]-wide window. */
+@Composable
+fun SettingsPanel(m: Cockpit, viz: Float, width: Float) {
+    if (width <= .5f) return
+    val t = drawerProgress(m.settingsOpen)
+    if (t <= 0f) return
+    Abs(viz, 70, width, 1010, Modifier.clip(RoundedCornerShape(0))) {
+        Box(Modifier.at(0, 0, 1340, 1010).graphicsLayer { translationY = 1010f * (1f - t) }) {
+            NavTree(m)
+            Box(Modifier.at(460, 0, 880, 1010).background(Tok.SettingsPanel)) { Workspace(m) }
+            // .vehicle-settings-close
+            Abs(1276, 16, 48, 48, Modifier.press(pressed = .92f) { m.settingsOpen = false }.clip(CircleShape).background(css("#ffffff0c"))) {
+                Canvas(Modifier.at(12, 12, 24, 24)) {
+                    scale(1f, 1f, Offset.Zero) { drawPath(svg("m6 6 12 12M18 6 6 18"), css("#aeb4bc"), style = Stroke(1.8f, cap = StrokeCap.Round)) }
+                }
+            }
+            Box(Modifier.at(0, 0, 1340, 1010)) {
+                if (m.settingsMessage.isNotEmpty() && m.settingsOpen) {
+                    Box(Modifier.align(Alignment.BottomEnd).padding(end = 90.dp, bottom = 28.dp).widthIn(max = 700.dp)
+                        .drawBehind { for (k in 1..6) drawRoundRect(Color(0f, 0f, 0f, .05f), Offset(-k * 2f, 8f - k * 2f + k), Size(size.width + k * 4f, size.height + k * 4f), CornerRadius(14f + k * 2)) }
+                        .clip(RoundedCornerShape(14f.dpx)).background(css("#292f37")).border(1.dp, css("#ffffff1a"), RoundedCornerShape(14f.dpx))
+                        .padding(horizontal = 28.dp, vertical = 19.dp)) {
+                        T(m.settingsMessage, st(21f))
+                    }
+                }
+                val dialog = m.settingsDialog
+                if (dialog != null && m.settingsOpen) key(dialog.id, dialog.key?.id) { SettingsDialog(m) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun NavTree(m: Cockpit) {
+    Box(Modifier.at(0, 0, 460, 1010).background(Tok.NavTree)) {
+        pageNames.forEachIndexed { i, label ->
+            val selected = i == m.settingsPage
+            val a by animateFloatAsState(if (selected) 1f else .4f, tween(150), label = "tab")
+            Abs(50, 60 + i * 88, 360, 68, Modifier.alpha(a).clip(RoundedCornerShape(10f.dpx))
+                .then(if (selected) Modifier.background(Tok.NavItemSelected) else Modifier)
+                .button { m.settingsPage = i }) {
+                Img(navIcons[i], 30, 9, 50, 50)
+                Txt(label, 100, 20.5, ts(18f, lineHeight = 27f, tabular = false))
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- SettingsWorkspace.tsx
+
+@Composable
+private fun Workspace(m: Cockpit) {
+    val page = pageNames[m.settingsPage]
+    Box(Modifier.fillMaxSize().background(css("#08090b"))) {
+        key(page) {
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).cssPadding(53f, 78f, 43f, 78f)) {
+                // header.vehicle-settings-heading
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                    Column(Modifier.weight(1f)) {
+                        T(page, st(36f, weight = 500, lineHeight = 43.2f, spacing = 1f))
+                        Spacer(Modifier.height(12.dp))
+                        T(pageDescriptions[page] ?: "", st(19f, css("#7c838d"), lineHeight = 28.5f))
+                    }
+                    Box(Modifier.border(1.dp, css("#383c43"), RoundedCornerShape(9f.dpx)).padding(horizontal = 13.dp, vertical = 8.dp)) {
+                        T("P", st(20f, css("#a8afb9"), lineHeight = 24f))
+                    }
+                }
+                val preview = hasPreview(page)
+                Spacer(Modifier.height(if (preview) 34.dp else 0.dp))
+                if (preview) Preview(m, page)
+                if (page == "Locks") Keys(m)
+                settingsSections[page]!!.forEach { section ->
+                    Spacer(Modifier.height(36.dp))
+                    T(section.title, st(23f, css("#a3abb5"), 500, 27.6f))
+                    Spacer(Modifier.height(12.dp))
+                    section.fields.forEachIndexed { i, f -> Field(m, f, last = i == section.fields.lastIndex) }
+                }
+                // footer.settings-page-footer
+                Spacer(Modifier.height(35.dp))
+                Box(Modifier.fillMaxWidth().height(1.dp).background(css("#ffffff0a")))
+                Spacer(Modifier.height(25.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    T("MODEL 3", st(14f, css("#4e5966"), lineHeight = 16.8f, spacing = 2f))
+                    T("Settings saved automatically", st(14f, css("#4e5966"), lineHeight = 16.8f))
+                }
+            }
+        }
+    }
+}
+
+private fun hasPreview(page: String) = page in listOf("Autopilot", "Display", "Dynamics", "Safety", "Lights", "Service")
+
+@Composable
+private fun Field(m: Cockpit, field: SettingField, last: Boolean) {
+    val id = field.id
+    val wash = m.flag("washMode")
+    val value: Any? = if (wash && id == "wipers") "Off" else if (wash && id == "walkAway") false else m.pref(id)
+    val disabled = (id == "acceleration" && m.flag("speedLimit")) ||
+        (id in listOf("wipers", "walkAway") && wash) ||
+        (field.requires != null && !m.flag(field.requires)) ||
+        (id in listOf("frontFog", "rearFog") && m.pref("headlights") in listOf("Off", "Parking")) ||
+        (id == "securityAlarm" && m.flag("sentry"))
+    val extra = if (id == "securityAlarm" && m.flag("sentry")) "Sentry Mode is managing the parking alarm." else field.description
+    val bottom = if (last) Modifier else Modifier.drawBehind { drawRect(css("#ffffff0b"), Offset(0f, size.height - 1f), Size(size.width, 1f)) }
+
+    if (field.kind == FieldKind.Action) {
+        val status = when (id) {
+            "glovebox" -> if (m.flag("glovebox")) "Open" else "Closed"
+            "drivePin", "glovePin" -> if (m.flag(id)) "Set" else "Not set"
+            "wheels" -> (m.pref("wheels") as? String) ?: "18-inch Aero"
+            "washMode", "towing" -> if (m.flag(id)) "On" else "Off"
+            "cameraCalibration" -> if (m.flag("cameraCalibration")) "Waiting for a drive" else "Calibrated"
+            else -> ""
+        }
+        Row(Modifier.fillMaxWidth().then(bottom).button { m.settingAction(id, field.label) }.padding(top = 25.dp, bottom = if (last) 25.dp else 26.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+            Labels(field.label, extra, Modifier.weight(1f))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+                if (status.isNotEmpty()) T(status, st(18f, css("#8d98a5"), lineHeight = 21.6f, align = TextAlign.End))
+                T("›", st(32f, css("#6d7782"), 300, 38.4f))
+            }
+        }
+        return
+    }
+    Column(Modifier.fillMaxWidth().then(bottom).padding(top = 22.dp, bottom = if (last) 22.dp else 23.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            Labels(field.label, extra, Modifier.weight(1f).alpha(if (disabled) .45f else 1f))
+            when (field.kind) {
+                FieldKind.Toggle -> Toggle(value == true, !disabled) { m.changeSetting(id, value != true) }
+                FieldKind.Range -> Row(Modifier.offset(y = (-2).dp), verticalAlignment = Alignment.Bottom) {
+                    val v = (value as? Number)?.toFloat() ?: field.min
+                    T(v.roundToInt().toString(), ts(27f, css("#dde3e9"), lineHeight = 32.4f, tabular = false), Modifier.alignByBaseline())
+                    Spacer(Modifier.width(8.dp))
+                    T(field.unit, st(17f, css("#7d8590"), lineHeight = 27.2f), Modifier.alignByBaseline())
+                }
+                else -> {}
+            }
+        }
+        when (field.kind) {
+            FieldKind.Select -> {
+                Spacer(Modifier.height(18.dp))
+                Segments(field.options, value as? String, !disabled) { m.changeSetting(id, it) }
+            }
+            FieldKind.Range -> {
+                Spacer(Modifier.height(28.dp))
+                RangeInput(((value as? Number)?.toFloat() ?: field.min), field.min, field.max, !disabled) { m.changeSetting(id, it) }
+                Spacer(Modifier.height(12.dp))
+            }
+            else -> {}
+        }
+    }
+}
+
+@Composable
+private fun Labels(label: String, extra: String?, modifier: Modifier) {
+    Column(modifier) {
+        T(label, st(25f, lineHeight = 35f))
+        if (!extra.isNullOrEmpty()) {
+            Spacer(Modifier.height(7.dp))
+            T(extra, st(18f, css("#7d8590"), lineHeight = 28.8f))
+        }
+    }
+}
+
+@Composable
+private fun Toggle(on: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    val x by animateFloatAsState(if (on) 44f else 0f, tween(150), label = "knob")
+    Box(Modifier.requiredSize(88.dp, 44.dp).alpha(if (enabled) 1f else .3f).clip(RoundedCornerShape(24f.dpx))
+        .background(if (on) css("#aebbc8") else css("#30343b")).button(enabled, onClick)) {
+        Canvas(Modifier.size(88.dp, 44.dp)) {
+            val c = Offset(22f + x, 22f)
+            if (on) for (k in 1..3) drawCircle(Color(0f, 0f, 0f, .06f), 17f + k, c + Offset(0f, 1f))
+            drawCircle(if (on) css("#f4f6f8") else css("#8c929a"), 17f, c)
+        }
+    }
+}
+
+@Composable
+private fun Segments(options: List<String>, value: String?, enabled: Boolean, onSelect: (String) -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14f.dpx)).background(css("#1b1d22")).padding(5.dp).height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        options.forEach { option ->
+            val on = value == option
+            Box(Modifier.weight(1f).fillMaxHeightCompat().heightIn(min = 56.dp)
+                .alpha(if (enabled) 1f else .3f)
+                .then(if (on) Modifier.drawBehind { for (k in 1..3) drawRoundRect(Color(0f, 0f, 0f, .05f), Offset(-k * .7f, 1f - k * .3f), Size(size.width + k * 1.4f, size.height + k * 1.4f), CornerRadius(10f + k)) } else Modifier)
+                .clip(RoundedCornerShape(10f.dpx))
+                .then(if (on) Modifier.background(css("#62676f")) else Modifier)
+                .button(enabled) { onSelect(option) }
+                .padding(horizontal = 6.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+                T(option, st(21f, if (on) Color.White else css("#9098a3"), lineHeight = 27.3f, align = TextAlign.Center))
+            }
+        }
+    }
+}
+
+private fun Modifier.fillMaxHeightCompat() = this.then(Modifier.fillMaxHeight())
+
+/** input[type=range]: 12 px track, 26 px thumb travelling 13…w−13. */
+@Composable
+private fun RangeInput(value: Float, min: Float, max: Float, enabled: Boolean, onChange: (Float) -> Unit) {
+    val frac = ((value - min) / (max - min)).coerceIn(0f, 1f)
+    BoxWithConstraints(Modifier.fillMaxWidth().height(12.dp).alpha(if (enabled) 1f else .3f)) {
+        val w = constraints.maxWidth.toFloat()
+        Canvas(Modifier.fillMaxSize().pointerInput(enabled, min, max) {
+            if (!enabled) return@pointerInput
+            fun set(x: Float) {
+                val f = ((x - 13f) / (w - 26f)).coerceIn(0f, 1f)
+                onChange((min + f * (max - min)).roundToInt().toFloat())
+            }
+            awaitEachGesture {
+                val d = awaitFirstDown(); set(d.position.x); d.consume()
+                while (true) {
+                    val e = awaitPointerEvent()
+                    val c = e.changes.firstOrNull { it.id == d.id } ?: break
+                    if (!c.pressed) break
+                    set(c.position.x); c.consume()
+                }
+            }
+        }) {
+            drawRoundRect(css("#2a2e35"), cornerRadius = CornerRadius(7f))
+            drawRoundRect(css("#adb9c7"), size = Size(w * frac, 12f), cornerRadius = CornerRadius(7f))
+            // The track's gradient is hard-edged at the fill; square off the fill end.
+            if (frac in .01f..0.99f) drawRect(css("#adb9c7"), Offset(w * frac - 7f, 0f), Size(7f, 12f))
+            val c = Offset(13f + frac * (w - 26f), 6f)
+            drawCircle(css("#ffffff08"), 18f, c)
+            drawCircle(css("#d3dce5"), 13f, c)
+            drawCircle(css("#e4e9ef"), 10f, c)
+        }
+    }
+}
+
+// ---------------------------------------------------------------- SettingsPreview
+
+@Composable
+private fun Preview(m: Cockpit, page: String) {
+    when (page) {
+        "Autopilot" -> Hero("AUTOPILOT", m.pref("autopilot").toString(), "Following distance: ${num(m.pref("followDistance"))}", 330f, 200f) {
+            drawPath(svg("m120 0-110 200h310L210 0"), Brush.verticalGradient(listOf(css("#24364700"), css("#354d62a6")), 0f, 200f))
+            drawPath(svg("m120 0-80 200M210 0l80 200"), if (m.pref("autopilot") == "Autosteer") css("#a3d5ff") else css("#768594"), style = Stroke(3f))
+            drawLine(css("#8b9ca9"), Offset(165f, 0f), Offset(165f, 200f), 1f, alpha = .35f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 18f)))
+            drawRoundRect(css("#c0c5cd"), Offset(143f, 106f), Size(44f, 76f), CornerRadius(15f))
+            drawPath(svg("m150 123 30 0 3 24h-36z"), css("#27323b"))
+            drawRoundRect(css("#555f69"), Offset(153f, 40f), Size(24f, 38f), CornerRadius(8f))
+        }
+        "Dynamics" -> Hero("DRIVING", "${m.pref("acceleration")} acceleration", "${m.pref("steeringWeight")} steering · ${m.pref("stoppingMode")} stopping", 320f, 170f) {
+            drawPath(svg("M10 140h300M10 140V15"), css("#48515b"), style = Stroke(1f))
+            drawPath(svg(if (m.pref("acceleration") == "Chill") "M10 138C120 138 140 65 305 20" else "M10 138C65 125 100 32 305 20"), css("#bccddb"), style = Stroke(3f))
+            drawPath(svg("M10 85h300M10 35h300"), css("#ffffff09"), style = Stroke(1f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 8f))))
+        }
+        "Lights" -> Hero("LIGHTING", "${m.pref("headlights")} lighting", "Exterior lighting settings", 320f, 160f) {
+            val p = svg("M230 30c-35 0-55 25-55 50s20 50 55 50V30Z")
+            drawPath(p, css("#ffffff08")); drawPath(p, css("#c0c6cd"), style = Stroke(3f))
+            val hl = m.pref("headlights")
+            for (y in listOf(40f, 60f, 80f, 100f, 120f)) drawLine(if (hl == "Off") css("#303740") else css("#d1e8f7"), Offset(155f, y), Offset(30f, y + 15f), 3f, alpha = if (hl == "Parking") .3f else 1f)
+        }
+        "Display" -> DisplayPreview(m)
+        "Safety" -> Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18f.dpx)).background(css("#14181e")).padding(28.dp)) {
+            StatusItem("Sentry Mode", if (m.flag("sentry")) "On" else "Off", m.flag("sentry"))
+            StatusItem("Dashcam", m.pref("dashcam").toString(), m.pref("dashcam") != "Off")
+        }
+        "Service" -> Tires(m)
+    }
+}
+
+private fun num(v: Any?) = when (v) { is Float -> if (v % 1f == 0f) v.toInt().toString() else v.toString(); null -> ""; else -> v.toString() }
+
+@Composable
+private fun Hero(eyebrow: String, title: String, text: String, vw: Float, vh: Float, art: DrawScope.() -> Unit) {
+    val shape = RoundedCornerShape(20f.dpx)
+    Row(Modifier.fillMaxWidth().height(208.dp).clip(shape)
+        .background(Brush.linearGradient(listOf(css("#181d24"), css("#0d1015")), Offset(0f, 30f), Offset(724f, 238f)))
+        .border(1.dp, css("#ffffff09"), shape).padding(horizontal = 31.dp, vertical = 29.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            // Inline in a 24 px line box (the block's 20 px / 1.2 strut), baseline-aligned.
+            Box(Modifier.height(24.dp)) { T(eyebrow, st(13f, css("#667684"), spacing = 3f, lineHeight = 15.6f), Modifier.offset(y = 6.dp)) }
+            Spacer(Modifier.height(16.dp))
+            T(title, st(28f, lineHeight = 33.6f), maxLines = 2)
+            Spacer(Modifier.height(10.dp))
+            T(text, st(17f, css("#929daa"), lineHeight = 23.8f))
+        }
+        Canvas(Modifier.size(300.dp, 190.dp)) {
+            val k = minOf(300f / vw, 190f / vh)
+            translate((300f - vw * k) / 2f, (190f - vh * k) / 2f) { scale(k, k, Offset.Zero) { art() } }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.StatusItem(label: String, value: String, active: Boolean) {
+    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(15.dp)) {
+        Canvas(Modifier.size(8.dp)) {
+            if (active) drawCircle(css("#9ebed322"), 9f)
+            drawCircle(if (active) css("#96b6ca") else css("#46505a"), 4f)
+        }
+        Column {
+            T(label, st(18f, css("#828d99"), lineHeight = 21.6f))
+            Spacer(Modifier.height(8.dp))
+            T(value, st(23f, css("#d9e0e7"), lineHeight = 27.6f))
+        }
+    }
+}
+
+@Composable
+private fun DisplayPreview(m: Cockpit) {
+    val light = m.pref("appearance") == "Light"
+    val warm = m.flag("reduceBlue")
+    val bright = .5f + ((m.pref("brightness") as? Number)?.toFloat() ?: 80f) / 200f
+    val shape = RoundedCornerShape(20f.dpx)
+    val bg: Brush = when {
+        warm -> Brush.linearGradient(listOf(css("#28231e"), css("#46372c")), Offset(0f, 0f), Offset(724f, 500f))
+        light -> Brush.linearGradient(listOf(css("#e8edf2"), css("#a9b9c9")), Offset(0f, 0f), Offset(724f, 500f))
+        else -> Brush.radialGradient(0f to css("#273f56"), .8f to css("#0d141e"), center = Offset(579f, 195f), radius = 600f)
+    }
+    val fg = when { warm -> css("#e2cdb6"); light -> css("#28313b"); else -> css("#cad3de") }
+    Column(Modifier.fillMaxWidth().clip(shape).background(bg).border(1.dp, css("#ffffff12"), shape)
+        .drawWithContent { drawContent(); if (bright < 1f) drawRect(Color.Black.copy(alpha = 1f - bright)) }
+        .padding(horizontal = 35.dp, vertical = 25.dp)) {
+        Box(Modifier.height(24.dp)) { T("Display preview", st(15f, css("#8295a8"), lineHeight = 18f), Modifier.offset(y = 4.dp)) }
+        Spacer(Modifier.height(16.dp))
+        val large = m.pref("textSize") == "Large"
+        val clockSize = if (large) 63f else 52f
+        Row(verticalAlignment = Alignment.Bottom) {
+            val h24 = m.pref("timeFormat") == "24-hour"
+            T(if (h24) "22:21" else "10:21", st(clockSize, fg, 300, clockSize * 1.2f, -1f), Modifier.alignByBaseline())
+            if (!h24) { Spacer(Modifier.width(15.dp)); T("PM", st(17f, fg, 300, 20.4f, -1f), Modifier.alignByBaseline()) }
+        }
+        Spacer(Modifier.height(16.dp))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+            T(if (m.pref("temperatureUnit") == "°F") "63 °F" else "17 °C", st(17f, fg, lineHeight = 20.4f))
+            Box(Modifier.size(1.dp, 16.dp).background(fg.copy(alpha = .3f)))
+            T(if (m.pref("energyDisplay") == "Percentage") "100%" else if (m.pref("distanceUnit") == "Miles") "272 mi" else "438 km", st(17f, fg, lineHeight = 20.4f))
+        }
+    }
+}
+
+@Composable
+private fun Tires(m: Cockpit) {
+    val psi = m.pref("pressureUnit") == "PSI"
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20f.dpx)).background(css("#12161c")).padding(horizontal = 30.dp, vertical = 26.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            T("Tire pressure", st(22f, lineHeight = 26.4f))
+            T("Demo readings · ${if (psi) "PSI" else "BAR"}", st(15f, css("#74818f"), lineHeight = 18f))
+        }
+        Spacer(Modifier.height(20.dp))
+        Box(Modifier.fillMaxWidth().height(190.dp)) {
+            Image(painterResource(R.drawable.veh_tire_car), null, Modifier.align(Alignment.Center).size((190f * 58f / 124f).dp, 190.dp), contentScale = ContentScale.FillBounds)
+            listOf(43, 44, 44, 44).forEachIndexed { i, p ->
+                val align = listOf(Alignment.TopStart, Alignment.TopEnd, Alignment.BottomStart, Alignment.BottomEnd)[i]
+                Column(Modifier.align(align).padding(start = if (i % 2 == 0) 65.dp else 0.dp, end = if (i % 2 == 1) 65.dp else 0.dp, top = if (i < 2) 12.dp else 0.dp, bottom = if (i >= 2) 12.dp else 0.dp).width(110.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally) {
+                    T(listOf("Front left", "Front right", "Rear left", "Rear right")[i], st(16f, css("#758391"), lineHeight = 19.2f, align = TextAlign.Center))
+                    Spacer(Modifier.height(6.dp))
+                    T(if (psi) "$p" else String.format(java.util.Locale.US, "%.1f", p / 14.5038f), st(30f, lineHeight = 36f, align = TextAlign.Center))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColumnScope.Keys(m: Cockpit) {
+    Spacer(Modifier.height(36.dp))
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+        T("Keys", st(23f, css("#a3abb5"), 500, 27.6f), Modifier.padding(bottom = 12.dp))
+        Box(Modifier.button { m.settingAction("addKey", "Add key") }.padding(top = 10.dp, bottom = 16.dp)) { T("＋ Add", st(19f, css("#b5c5d4"), lineHeight = 22.8f)) }
+    }
+    Column(Modifier.fillMaxWidth().border(1.dp, css("#ffffff0d"), RoundedCornerShape(18f.dpx)).padding(horizontal = 22.dp)) {
+        m.keys.forEachIndexed { i, k ->
+            Row(Modifier.fillMaxWidth().then(if (i < m.keys.lastIndex) Modifier.drawBehind { drawRect(css("#ffffff0b"), Offset(0f, size.height - 1f), Size(size.width, 1f)) } else Modifier)
+                .button { m.settingsDialog = com.gemai.demoui.model.SettingsDialogState("editKey", "Manage key", k) }
+                .padding(vertical = 22.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+                Canvas(Modifier.size(36.dp)) {
+                    val s = Stroke(1.7f)
+                    val c = css("#82909f")
+                    if (k.type == "Phone Key") { drawRoundRect(c, Offset(9f, 3f), Size(18f, 30f), CornerRadius(4f), style = s); drawPath(svg("M15 28h6"), c, style = s) }
+                    else { drawRoundRect(c, Offset(3f, 7f), Size(30f, 22f), CornerRadius(3f), style = s); drawPath(svg("M23 12h5m-5 4h5"), c, style = s) }
+                }
+                Column(Modifier.weight(1f)) {
+                    T(k.name, st(23f, lineHeight = 27.6f))
+                    Spacer(Modifier.height(6.dp))
+                    T(k.type, st(16f, css("#707d8c"), lineHeight = 19.2f))
+                }
+                T("›", st(30f, css("#777f89"), 300, 36f))
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- SettingsDialog.tsx
+
+private val explanations = mapOf(
+    "cameraCalibration" to "Camera calibration is completed while driving. This demo clears the previous calibration and shows the waiting-for-drive state.",
+    "washMode" to "Car Wash Mode closes windows, locks the charge port, and pauses automatic wipers and walk-away locking. This is a demonstration of the flow.",
+    "towing" to "Tow Mode prepares the vehicle for loading onto a flatbed truck. This prototype only demonstrates the mode; it does not operate a vehicle.",
+    "browserData" to "Preview the confirmation for clearing the in-car browser cache. Your current browser data will remain unchanged.",
+    "powerOff" to "Power can be turned off while parked. This demo shows the power-off flow; select Wake to return.",
+    "resetSettings" to "Restore vehicle settings to their defaults. Added demo keys will be kept.",
+    "cleanScreen" to "The display dims and other controls are temporarily disabled. Exit to return to the previous screen.",
+)
+
+@Composable
+private fun SettingsDialog(m: Cockpit) {
+    val action = m.settingsDialog ?: return
+    val id = action.id
+    val title = action.title
+    var name by remember { mutableStateOf(action.key?.name ?: "") }
+    var keyType by remember { mutableStateOf(action.key?.type ?: "Key Card") }
+    var pin by remember { mutableStateOf("") }
+    var remove by remember { mutableStateOf(false) }
+    var side by remember { mutableStateOf("Left") }
+    val draft = remember { androidx.compose.runtime.mutableStateMapOf<String, Any>().apply { putAll(m.prefs) } }
+    var wheel by remember { mutableStateOf((m.pref("wheels") as? String) ?: "18-inch Aero") }
+    var tire by remember { mutableStateOf((m.pref("tires") as? String) ?: "All-season") }
+    var poweredOff by remember { mutableStateOf(false) }
+    val uri = LocalUriHandler.current
+
+    val adjustment = id in listOf("mirrors", "steering", "headlightAim")
+    val prefix = if (id == "mirrors") "mirror${if (side == "Left") "Left" else "Right"}" else id
+    val x = (draft["${prefix}X"] as? Number)?.toInt() ?: 0
+    val y = (draft["${prefix}Y"] as? Number)?.toInt() ?: 0
+    fun nudge(dx: Int, dy: Int) { draft["${prefix}X"] = (x + dx).coerceIn(-5, 5); draft["${prefix}Y"] = (y + dy).coerceIn(-5, 5) }
+    val pinDialog = id == "drivePin" || id == "glovePin"
+    val canSave = when { id == "addKey" || id == "editKey" -> name.isNotBlank(); pinDialog -> Regex("^[0-9]{4}$").matches(pin); else -> true }
+    val informationOnly = id in listOf("manual", "maintenance")
+    fun confirm() {
+        when {
+            adjustment -> m.saveSettings(draft.filterKeys { it.startsWith(if (id == "mirrors") "mirror" else id) }, "$title position saved")
+            id == "addKey" || id == "editKey" -> m.saveKey(name.trim(), keyType)
+            pinDialog -> m.saveSettings(mapOf(id to !m.flag(id)), if (m.flag(id)) "PIN protection off · Demo" else "PIN setup complete · Demo")
+            id == "wheels" -> m.saveSettings(mapOf("wheels" to wheel, "tires" to tire), "Wheel and tire settings updated")
+            id == "resetSettings" -> m.resetSettings()
+            id == "cleanScreen" -> { m.settingsDialog = null; m.cleaning = true }
+            id == "powerOff" -> poweredOff = true
+            id == "cameraCalibration" -> m.saveSettings(mapOf("cameraCalibration" to true), "Calibration: waiting for a drive · Demo")
+            id == "washMode" || id == "towing" -> m.saveSettings(mapOf(id to !m.flag(id)), "$title${if (m.flag(id)) " exited" else " on"} · Demo")
+            else -> m.saveSettings(emptyMap(), "Clear-data flow complete · Demo")
+        }
+    }
+    val close = { m.settingsDialog = null }
+    val p = st(21f, css("#98a4b1"), lineHeight = 35.7f)
+    @Composable fun Para(text: String, style: TextStyle = p) { T(text, style, Modifier.padding(bottom = 24.dp)) }
+
+    Box(Modifier.fillMaxSize().background(css("#00000099")).button { close() }.padding(40.dp), contentAlignment = Alignment.Center) {
+        val shape = RoundedCornerShape(22f.dpx)
+        Column(Modifier.width(740.dp).heightIn(max = 930.dp)
+            .drawBehind { for (k in 1..8) drawRoundRect(Color(0f, 0f, 0f, .06f), Offset(-k * 4f, 25f - k * 4f + k * 2f), Size(size.width + k * 8f, size.height + k * 8f), CornerRadius(22f + k * 4)) }
+            .clip(shape).background(css("#171a20")).border(1.dp, css("#ffffff13"), shape).button { }) {
+            Row(Modifier.fillMaxWidth().cssPadding(30f, 36f, 14f, 36f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                T(if (poweredOff) "Power off · Demo" else title, st(30f, weight = 500, lineHeight = 36f))
+                Box(Modifier.size(48.dp).clip(CircleShape).button { close() }, contentAlignment = Alignment.Center) { T("×", st(32f, css("#8b96a3"), lineHeight = 38.4f)) }
+            }
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).cssPadding(8f, 36f, 28f, 36f)) {
+                if (adjustment) {
+                    Para(when (id) { "mirrors" -> "Select a mirror, then use the arrows to adjust it."; "steering" -> "Use up/down to adjust height and left/right to adjust reach."; else -> "Use the arrows to adjust the headlight aim." })
+                    if (id == "mirrors") Segments(listOf("Left", "Right"), side, true) { side = it }
+                    Spacer(Modifier.height(15.dp))
+                    Canvas(Modifier.fillMaxWidth().height(170.dp)) {
+                        val k = 170f / 160f
+                        translate((size.width - 300f * k) / 2f, 0f) { scale(k, k, Offset.Zero) { translate(x * 4f, -y * 4f) { adjustArt(id) } } }
+                    }
+                    Spacer(Modifier.height(15.dp))
+                    Box(Modifier.width(260.dp).align(Alignment.CenterHorizontally)) {
+                        val cell = (260f - 16f) / 3f
+                        @Composable fun Pad(label: String, col: Int, row: Int, size: Float = 25f, onClick: () -> Unit) {
+                            Box(Modifier.at(col * (cell + 8f), row * 66f, cell, 58).clip(RoundedCornerShape(10f.dpx)).background(css("#282f38")).button(onClick = onClick), contentAlignment = Alignment.Center) {
+                                T(label, st(size, lineHeight = size * 1.2f))
+                            }
+                        }
+                        Box(Modifier.requiredSize(260.dp, 190.dp)) {
+                            Pad("↑", 1, 0) { nudge(0, 1) }
+                            Pad("←", 0, 1) { nudge(-1, 0) }
+                            Pad("Reset", 1, 1, 17f) { draft["${prefix}X"] = 0; draft["${prefix}Y"] = 0 }
+                            Pad("→", 2, 1) { nudge(1, 0) }
+                            Pad("↓", 1, 2) { nudge(0, -1) }
+                        }
+                    }
+                    Spacer(Modifier.height(14.dp))
+                    T("Horizontal ${if (x > 0) "+" else ""}$x · Vertical ${if (y > 0) "+" else ""}$y", st(16f, css("#788795"), lineHeight = 19.2f, align = TextAlign.Center), Modifier.fillMaxWidth())
+                }
+                if (id == "addKey" || id == "editKey") {
+                    Para("Set a name and type for this demo key.")
+                    TextInput("Key name", name, "e.g. Spare card", 24) { name = it }
+                    Segments(listOf("Phone Key", "Key Card"), keyType, true) { keyType = it }
+                    val k = action.key
+                    if (k != null) {
+                        Spacer(Modifier.height(26.dp))
+                        if (remove) {
+                            Para("Remove “${k.name}”?")
+                            Box(Modifier.button { m.removeKey() }.padding(vertical = 10.dp)) { T("Confirm removal", st(21f, css("#d39792"))) }
+                        } else Box(Modifier.alpha(if (m.keys.size < 2) .3f else 1f).button(m.keys.size >= 2) { remove = true }.padding(vertical = 10.dp)) { T("Remove this key", st(21f, css("#d39792"))) }
+                        if (m.keys.size < 2) T("Keep at least one key.", st(16f, css("#778492"), lineHeight = 19.2f))
+                    }
+                }
+                if (pinDialog) {
+                    Para("${if (m.flag(id)) "Enter four digits to demonstrate turning off PIN protection." else "Enter four digits to try PIN setup."} Only the enabled state is saved, not the digits you enter.")
+                    TextInput("Four-digit demo PIN", pin, "", 4, password = true) { pin = it.filter(Char::isDigit) }
+                }
+                if (id == "wheels") {
+                    Para("Select the wheels and tires currently fitted to the vehicle.")
+                    T("Wheels", st(22f, lineHeight = 26.4f), Modifier.padding(top = 6.dp, bottom = 12.dp))
+                    Segments(listOf("18-inch Aero", "19-inch Sport", "20-inch"), wheel, true) { wheel = it }
+                    T("Tires", st(22f, lineHeight = 26.4f), Modifier.padding(top = 30.dp, bottom = 12.dp))
+                    Segments(listOf("Summer", "All-season", "Winter"), tire, true) { tire = it }
+                }
+                if (id == "maintenance") {
+                    Para("Based on the China-market Model 3 manual. Adjust intervals to suit actual use.")
+                    Column(Modifier.padding(bottom = 24.dp)) {
+                        listOf("Cabin air filter" to "Replace annually", "Wiper blades" to "Replace annually", "Brake fluid condition" to "Check every 4 years", "Tire rotation" to "Every 10,000 km, or at a 1.5 mm difference in tread depth").forEach { (dt, dd) ->
+                            Row(Modifier.fillMaxWidth().drawBehind { drawRect(css("#ffffff0c"), Offset(0f, size.height - 1f), Size(size.width, 1f)) }.padding(top = 22.dp, bottom = 23.dp), horizontalArrangement = Arrangement.spacedBy(30.dp)) {
+                                T(dt, st(20f, css("#e0e6ec"), lineHeight = 24f))
+                                T(dd, st(20f, css("#93a1af"), lineHeight = 24f, align = TextAlign.End), Modifier.weight(1f))
+                            }
+                        }
+                    }
+                    T("View official maintenance guidance ↗", st(21f, css("#b7cede")), Modifier.button { runCatching { uri.openUri(MANUAL_BASE + "GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html") } })
+                }
+                if (id == "manual") {
+                    Para("MODEL 3 · 2017–2023")
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        listOf("Owner’s Manual" to "", "Lights & lighting" to "GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html", "Driver assistance" to "GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html", "Maintenance" to "GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html").forEach { (label, path) ->
+                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12f.dpx)).background(css("#232932")).button { runCatching { uri.openUri(MANUAL_BASE + path) } }.padding(22.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                                T(label, st(21f, css("#b7cede"))); T("↗", st(21f, css("#b7cede")))
+                            }
+                        }
+                    }
+                }
+                explanations[id]?.let { Para(it) }
+                if (id == "washMode") {
+                    val checks = listOf("Windows closed", "Charge port locked", "Wipers off", "Walk-away locking paused")
+                    Column(Modifier.padding(top = 15.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        checks.chunked(2).forEach { row ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                row.forEach { c -> Box(Modifier.weight(1f).clip(RoundedCornerShape(10f.dpx)).background(css("#232a32")).padding(18.dp)) { T(c, st(18f, css("#9fb1c1"))) } }
+                            }
+                        }
+                    }
+                }
+                if (id == "towing") Para("Follow the transportation instructions in the Owner’s Manual for actual use.", st(17f, css("#717e8c"), lineHeight = 28.9f))
+                if (poweredOff) Box(Modifier.fillMaxWidth().padding(30.dp), contentAlignment = Alignment.Center) { T("⏻", st(70f, css("#aab6c1"), align = TextAlign.Center)) }
+            }
+            // footer
+            Box(Modifier.fillMaxWidth().height(1.dp).background(css("#ffffff09")))
+            Row(Modifier.fillMaxWidth().cssPadding(20f, 36f, 30f, 36f), horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.End)) {
+                DialogButton(if (informationOnly || poweredOff) "Done" else "Cancel", primary = false, enabled = true) { close() }
+                if (!informationOnly) {
+                    val label = when {
+                        poweredOff -> "Wake"
+                        id == "cleanScreen" -> "Enter cleaning mode"
+                        id == "washMode" || id == "towing" -> if (m.flag(id)) "Exit mode" else "Enable mode"
+                        pinDialog && m.flag(id) -> "Disable protection"
+                        adjustment || id == "wheels" || id == "editKey" -> "Save"
+                        id == "addKey" -> "Add key"
+                        else -> "Confirm"
+                    }
+                    DialogButton(label, primary = true, enabled = canSave) { if (poweredOff) close() else confirm() }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DialogButton(label: String, primary: Boolean, enabled: Boolean, onClick: () -> Unit) {
+    Box(Modifier.widthIn(min = 170.dp).alpha(if (enabled) 1f else .3f).clip(RoundedCornerShape(12f.dpx))
+        .background(if (primary) css("#c0cedc") else css("#30353e")).button(enabled, onClick).padding(horizontal = 24.dp, vertical = 16.dp),
+        contentAlignment = Alignment.Center) {
+        T(label, st(22f, if (primary) css("#192029") else Fg, lineHeight = 26.4f, align = TextAlign.Center))
+    }
+}
+
+@Composable
+private fun TextInput(label: String, value: String, placeholder: String, maxLength: Int, password: Boolean = false, onChange: (String) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 26.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        T(label, st(20f, css("#929eac")))
+        val shape = RoundedCornerShape(12f.dpx)
+        BasicTextField(
+            value, { onChange(it.take(maxLength)) },
+            Modifier.fillMaxWidth().clip(shape).background(css("#0c0f14")).border(1.dp, css("#3a434e"), shape).padding(horizontal = 21.dp, vertical = 19.dp),
+            textStyle = st(26f, css("#e2e8ee"), lineHeight = 31.2f), singleLine = true,
+            cursorBrush = SolidColor(css("#e2e8ee")),
+            visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
+            keyboardOptions = if (password) KeyboardOptions(keyboardType = KeyboardType.NumberPassword) else KeyboardOptions.Default,
+            decorationBox = { inner ->
+                Box { if (value.isEmpty() && placeholder.isNotEmpty()) T(placeholder, st(26f, css("#757575"), lineHeight = 31.2f)); inner() }
+            },
+        )
+    }
+}
+
+private fun DrawScope.adjustArt(id: String) {
+    when (id) {
+        "steering" -> {
+            drawCircle(css("#171c22"), 62f, Offset(150f, 80f))
+            drawCircle(css("#7c8791"), 62f, Offset(150f, 80f), style = Stroke(12f))
+            drawPath(svg("m88 70 36 25 16 41h20l16-41 36-25"), css("#434d58"))
+            drawOval(css("#555f6b"), Offset(110f, 60f), Size(80f, 44f))
+        }
+        "mirrors" -> {
+            val p = svg("M62 45Q80 21 205 33l39 82q-80 40-159 4Z")
+            drawPath(p, css("#202b35")); drawPath(p, css("#8794a1"), style = Stroke(3f))
+            drawPath(svg("m90 112 130-50M81 92l109-49"), css("#526371"), style = Stroke(3f))
+        }
+        else -> {
+            drawPath(svg("M235 38q-55 0-55 43t55 43Z"), css("#465463"))
+            for (row in listOf(45f, 65f, 85f, 105f)) drawLine(css("#b2d6ed"), Offset(165f, row), Offset(35f, row + 12f), 3f)
+        }
+    }
+}
+
+/** ScreenCleaning: covers the whole canvas, Dock included. */
+@Composable
+fun ScreenCleaning(m: Cockpit) {
+    if (!m.cleaning || !m.settingsOpen) return
+    Box(Modifier.at(0, 0, 1920, 1200).background(css("#050505")).button { }, contentAlignment = Alignment.Center) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            T("Screen cleaning mode", st(36f, css("#666666")))
+            Spacer(Modifier.height(22.dp))
+            T("Select the button below when you have finished cleaning", st(22f, css("#444444")))
+            Spacer(Modifier.height(62.dp))
+            val shape = RoundedCornerShape(14f.dpx)
+            Box(Modifier.clip(shape).background(css("#151515")).border(1.dp, css("#4a4a4a"), shape).button { m.cleaning = false }.padding(horizontal = 60.dp, vertical = 22.dp)) {
+                T("Exit cleaning mode", st(24f, css("#a0a0a0")))
+            }
+        }
+    }
+}
+

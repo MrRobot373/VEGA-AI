@@ -31,8 +31,10 @@ fun CockpitScreen(m: Cockpit) {
                 ClimatePanel(m)
                 SeatPanel(m)
                 ControlBar(m)
+                PanelDismiss(m)
                 DockOverlays(m)
                 AppToast(m)
+                ScreenCleaning(m)
             }
         }
     }
