@@ -1,0 +1,24 @@
+<!doctype html><html><head><style>html,body{margin:0;background:#0b0c0e;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const clear = q.get('bg') === 'none';
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: clear }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = clear ? null : new THREE.Color(q.get('bg') || '#0b0c0e');
+if (clear) { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; }
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(3, 6, 4); scene.add(sun);
+const cam = new THREE.PerspectiveCamera(+q.get('fov') || 30, innerWidth / innerHeight, 0.05, 100);
+const [px, py, pz] = q.get('pos').split(',').map(Number), [tx, ty, tz] = (q.get('target') || '0,0.6,0').split(',').map(Number);
+cam.position.set(px, py, pz); cam.lookAt(tx, ty, tz);
+new GLTFLoader().load('/models/' + q.get('model'), (g) => {
+  scene.add(g.scene);
+  const open = +(q.get('open') || 0);
+  for (const [n, a] of [['frunk_pivot', 0.62], ['trunk_pivot', -0.95]]) { const o = g.scene.getObjectByName(n); if (o) o.rotation.z = a * open; }
+  const cp = g.scene.getObjectByName('chargeport_pivot'); if (cp) cp.rotation.y = -1.6 * open;
+  r.render(scene, cam); window.done = true;
+});
+</script></body></html>

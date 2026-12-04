@@ -1,0 +1,8 @@
+{
+  "name": "drive-models",
+  "private": true,
+  "type": "module",
+  "description": "Generates the app's original 3D models (car, seat, cabin) as GLB files.",
+  "scripts": { "build": "node make_models.mjs ../../app/src/main/assets/models" },
+  "dependencies": { "three": "0.170.0" }
+}
