@@ -1,5 +1,6 @@
 package com.gemai.demoui.ui
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -242,5 +243,4 @@ private fun PageDot(selected: Boolean, onClick: () -> Unit) {
     )
 }
 
-private fun Modifier.size(w: androidx.compose.ui.unit.Dp, h: androidx.compose.ui.unit.Dp) =
-    this.then(androidx.compose.foundation.layout.size(w, h))
+

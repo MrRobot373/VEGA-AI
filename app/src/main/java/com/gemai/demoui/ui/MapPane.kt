@@ -70,11 +70,11 @@ fun MapPane(model: CabinViewModel, modifier: Modifier = Modifier) {
             if (dest != null && state.navMode == NavMode.Preview) {
                 routes.forEachIndexed { index, route ->
                     if (index == state.routeIndex) return@forEachIndexed
-                    drawRoute(route.points, world, Color(0xFF708499), 7f)
+                    drawRoute(route.points, ::world, Color(0xFF708499), 7f)
                 }
             }
             if (dest != null && (state.navMode == NavMode.Preview || state.navMode == NavMode.Navigating)) {
-                routes.getOrNull(state.routeIndex)?.let { drawRoute(it.points, world, Color(0xFF4DA3FF), 12f) }
+                routes.getOrNull(state.routeIndex)?.let { drawRoute(it.points, ::world, Color(0xFF4DA3FF), 12f) }
             }
             places.forEach { place ->
                 val hiddenHome = place.kind == "home" || place.kind == "work"
