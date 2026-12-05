@@ -134,6 +134,8 @@ private fun DrawScope.labelText(tm: TextMeasurer, text: String, style: TextStyle
 /** Navigate.tsx — the C zone map scene (1340×1080). */
 @Composable
 fun Navigate(m: Cockpit) {
+    val st = LocalStage.current
+    val mapW = st.mapW; val mapH = st.stageH
     val base = ImageBitmap.imageResource(R.drawable.map_base)
     val flat = ImageBitmap.imageResource(R.drawable.map_base_flat)
     val tm = rememberTextMeasurer(64)
@@ -147,11 +149,11 @@ fun Navigate(m: Cockpit) {
     val routePaths = remember(m.destination?.id) { m.routes.map { roundedPath(it.points) } }
     val labelsOn = m.mapLabels
 
-    fun screen(x: Float, y: Float) = Offset(MAP_WIDTH / 2 + (x - cx) * z, MAP_HEIGHT / 2 + (y - cy) * z)
+    fun screen(x: Float, y: Float) = Offset(mapW / 2 + (x - cx) * z, mapH / 2 + (y - cy) * z)
     val visiblePlaces = mapPlaces.filter { if (it.kind == PlaceKind.Charging) m.showCharging else it.kind != PlaceKind.Home && it.kind != PlaceKind.Work }
 
-    Abs(0, 0, 1340, 1080, Modifier.clip(RoundedCornerShape(0)).background(css("#11151e"))) {
-        Canvas(Modifier.at(0, 0, 1340, 1080).pointerInput(Unit) {
+    Abs(0, 0, mapW, mapH, Modifier.clip(RoundedCornerShape(0)).background(css("#11151e"))) {
+        Canvas(Modifier.at(0, 0, mapW, mapH).pointerInput(Unit) {
             awaitEachGesture {
                 val down = awaitFirstDown()
                 val start = m.camera
@@ -159,7 +161,7 @@ fun Navigate(m: Cockpit) {
                 // markers take the tap
                 val hit = visiblePlacesFor(m).firstOrNull { p ->
                     if (m.routeVisible && m.destination?.id == p.id) false
-                    else { val s = Offset(MAP_WIDTH / 2 + (p.node.x - m.camera.x) * m.camera.zoom, MAP_HEIGHT / 2 + (p.node.y - m.camera.y) * m.camera.zoom); (down.position - s).getDistance() <= 38f }
+                    else { val s = Offset(mapW / 2 + (p.node.x - m.camera.x) * m.camera.zoom, mapH / 2 + (p.node.y - m.camera.y) * m.camera.zoom); (down.position - s).getDistance() <= 38f }
                 }
                 if (hit == null) { m.mapSettingsOpen = false; if (m.navMode == NavigationMode.Search) m.closeSearch() }
                 while (true) {
@@ -176,7 +178,7 @@ fun Navigate(m: Cockpit) {
             }
         }) {
             withTransform({
-                translate(MAP_WIDTH / 2 - cx * z, MAP_HEIGHT / 2 - cy * z)
+                translate(mapW / 2 - cx * z, mapH / 2 - cy * z)
                 scale(z, z, Offset.Zero)
             }) {
                 drawImage(if (m.mapBuildings) base else flat, dstSize = IntSize(3000, 3000))
@@ -236,7 +238,7 @@ fun Navigate(m: Cockpit) {
             }
             // .navigation-vignette
             drawRect(Brush.verticalGradient(0f to css("#0a0e122b"), .24f to Color.Transparent, .78f to Color.Transparent, 1f to css("#080d1645")))
-            drawRect(Brush.horizontalGradient(0f to css("#0c111226"), .13f to Color.Transparent, endX = MAP_WIDTH))
+            drawRect(Brush.horizontalGradient(0f to css("#0c111226"), .13f to Color.Transparent, endX = mapW))
         }
 
         when (m.navMode) {
@@ -245,9 +247,9 @@ fun Navigate(m: Cockpit) {
             NavigationMode.Preview -> if (m.destination != null && route != null) Entering { RoutePanel(m) }
             NavigationMode.Navigating -> if (m.destination != null && route != null) Entering { NavigatingCards(m) }
         }
-        MapToolbar(m, z)
+        MapToolbar(m, z, mapW, mapH)
         if (m.mapSettingsOpen) Entering { MapSettings(m) }
-        if (m.offCenter) Box(Modifier.at(0, 0, 1340 - 133, 1080 - 50), contentAlignment = Alignment.BottomEnd) {
+        if (m.offCenter) Box(Modifier.at(0, 0, mapW - 133, mapH - 50), contentAlignment = Alignment.BottomEnd) {
             Row(Modifier.boxShadow(RoundedCornerShape(29f.dpx), css("#0004"), dy = 8f, blur = 22f)
                 .background(css("#19212af5"), RoundedCornerShape(29f.dpx)).border(1f.dpx, css("#ffffff0c"), RoundedCornerShape(29f.dpx))
                 .press { m.recenter() }.padding(horizontal = 25f.dpx, vertical = 17f.dpx),
@@ -258,11 +260,11 @@ fun Navigate(m: Cockpit) {
         }
         // caption
         val shadowed = { c: Color, size: Float, sp: Float -> ts(size, c, spacing = sp).copy(shadow = androidx.compose.ui.graphics.Shadow(Color.Black, Offset(0f, 1f), 6f)) }
-        Txt("Atlanta", 30, 1027.8, shadowed(css("#bdc6cf"), 19f, 3f))
-        Abs(126.4, 1033.2, 1, 12, Modifier.background(css("#ffffff27")))
-        Txt("Demo map", 140.4, 1030.2, shadowed(css("#9ba7b3"), 15f, 0f))
-        Txt("${(600 / z / 50).roundToInt() * 50} m", 249.9, 1026.4, shadowed(css("#9ba7b3"), 13f, 0f).copy(textAlign = TextAlign.Center), w = 100)
-        Canvas(Modifier.at(249.9, 1047, 100, 5)) {
+        Txt("Atlanta", 30, mapH - 52.2, shadowed(css("#bdc6cf"), 19f, 3f))
+        Abs(126.4, mapH - 46.8, 1, 12, Modifier.background(css("#ffffff27")))
+        Txt("Demo map", 140.4, mapH - 49.8, shadowed(css("#9ba7b3"), 15f, 0f))
+        Txt("${(600 / z / 50).roundToInt() * 50} m", 249.9, mapH - 53.6, shadowed(css("#9ba7b3"), 13f, 0f).copy(textAlign = TextAlign.Center), w = 100)
+        Canvas(Modifier.at(249.9, mapH - 33, 100, 5)) {
             val c = css("#a0acb5")
             drawLine(c, Offset(.5f, 0f), Offset(.5f, 5f), 1f); drawLine(c, Offset(99.5f, 0f), Offset(99.5f, 5f), 1f); drawLine(c, Offset(0f, 4.5f), Offset(100f, 4.5f), 1f)
         }
@@ -300,17 +302,19 @@ private fun NavigationEntry(onClick: () -> Unit) {
 }
 
 @Composable
-private fun MapToolbar(m: Cockpit, zoom: Float) {
+private fun MapToolbar(m: Cockpit, zoom: Float, mapW: Float, mapH: Float) {
+    val tx = mapW - 97f
+    val by = mapH - 1080f
     val round = RoundedCornerShape(50)
     @Composable fun RoundButton(y: Int, bg: Color, onClick: () -> Unit, content: @Composable androidx.compose.foundation.layout.BoxScope.() -> Unit) {
-        Abs(1243, y, 80, 80, Modifier.boxShadow(round, css("#0004"), dy = 5f, blur = 22f).background(bg, round)
+        Abs(tx, y, 80, 80, Modifier.boxShadow(round, css("#0004"), dy = 5f, blur = 22f).background(bg, round)
             .border(1f.dpx, css("#ffffff09"), round).press(onClick = onClick), content)
     }
     RoundButton(88, css("#15191eef"), { m.recenter() }) {
         Txt("N", 15, 36, ts(20f, css("#d7dde5"), lineHeight = 24f, align = TextAlign.Center), w = 50)
         Canvas(Modifier.at(34.5, 15, 11, 12)) { drawPath(Path().apply { moveTo(5.5f, 0f); lineTo(11f, 12f); lineTo(0f, 12f); close() }, css("#e17c79")) }
     }
-    Abs(1243, 190, 80, 164, Modifier.boxShadow(RoundedCornerShape(42f.dpx), css("#0004"), dy = 5f, blur = 22f)
+    Abs(tx, 190, 80, 164, Modifier.boxShadow(RoundedCornerShape(42f.dpx), css("#0004"), dy = 5f, blur = 22f)
         .background(css("#15191eef"), RoundedCornerShape(42f.dpx)).border(1f.dpx, css("#ffffff09"), RoundedCornerShape(42f.dpx))) {
         Box(Modifier.at(1, 1, 80, 80).press(zoom < MAX_ZOOM - 1e-3f) { m.changeZoom(min(MAX_ZOOM, m.camera.zoom + .25f)) }) {
             Abs(30, 38.5, 20, 3, Modifier.background(Tok.Toolbar, RoundedCornerShape(1f.dpx)))
@@ -321,10 +325,10 @@ private fun MapToolbar(m: Cockpit, zoom: Float) {
             Abs(30, 38.5, 20, 3, Modifier.background(Tok.Toolbar, RoundedCornerShape(1f.dpx)))
         }
     }
-    RoundButton(859, if (m.showCharging) css("#68363a") else css("#15191eef"), { m.showCharging = !m.showCharging; m.mapSettingsOpen = false }) {
+    RoundButton((859 + by).toInt(), if (m.showCharging) css("#68363a") else css("#15191eef"), { m.showCharging = !m.showCharging; m.mapSettingsOpen = false }) {
         Img(R.drawable.ctl_charging, 20, 20, 40, 40)
     }
-    RoundButton(959, if (m.mapSettingsOpen) css("#34485e") else css("#15191eef"), { m.mapSettingsOpen = !m.mapSettingsOpen }) {
+    RoundButton((959 + by).toInt(), if (m.mapSettingsOpen) css("#34485e") else css("#15191eef"), { m.mapSettingsOpen = !m.mapSettingsOpen }) {
         Img(R.drawable.ctl_map_settings, 16, 16, 48, 48)
     }
 }
@@ -456,7 +460,7 @@ private fun NavigatingCards(m: Cockpit) {
         Abs(29, 128, 358, 1, Modifier.background(css("#ffffff0c")))
         Txt(g.street, 29, 145, ts(17f, css("#98aabc")))
     }
-    Panel(28, 744.4, 440, 249.6, RoundedCornerShape(22f.dpx), css("#191f27f5"), css("#ffffff0d"), 14f, 55f, css("#0005")) {
+    Panel(28, LocalStage.current.stageH - 335.6, 440, 249.6, RoundedCornerShape(22f.dpx), css("#191f27f5"), css("#ffffff0d"), 14f, 55f, css("#0005")) {
         Txt(dest.name, 28, 27, ts(23f, css("#eef1f5")))
         Txt("Ready to depart", 0, 32.4, ts(14f, css("#92a1b3"), align = TextAlign.End), w = 412)
         Row(Modifier.pos(28, 79.6)) {
@@ -484,7 +488,7 @@ private fun NavigatingCards(m: Cockpit) {
 
 @Composable
 private fun MapSettings(m: Cockpit) {
-    Panel(886, 817, 328, 222, RoundedCornerShape(21f.dpx), css("#1a2027fa"), css("#ffffff0e"), 14f, 55f, css("#0006")) {
+    Panel(LocalStage.current.mapW - 454, LocalStage.current.stageH - 263, 328, 222, RoundedCornerShape(21f.dpx), css("#1a2027fa"), css("#ffffff0e"), 14f, 55f, css("#0006")) {
         Txt("Map display", 24, 26.8, ts(22f, css("#edf2f8"), weight = 450, lineHeight = 26.4f))
         IconBtn("close", 258, 17, 22f) { m.mapSettingsOpen = false }
         listOf(Triple("Places & street names", m.mapLabels) { m.mapLabels = !m.mapLabels }, Triple("Neighborhood detail", m.mapBuildings) { m.mapBuildings = !m.mapBuildings })

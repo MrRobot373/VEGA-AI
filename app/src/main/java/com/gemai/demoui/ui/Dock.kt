@@ -40,10 +40,11 @@ import com.gemai.demoui.model.Cockpit
 /** StatusBar.tsx (A zone), drawn at x = 580. */
 @Composable
 fun StatusBar(expanded: Boolean, locked: Boolean = true) {
+    val zoneW = LocalStage.current.mapW
     val fade by animateFloatAsState(if (expanded) 0f else 1f, tween(500, easing = EaseOut), label = "sb")
     val left by animateFloatAsState(if (expanded) 800f else 20f, tween(500, easing = EaseOut), label = "sbl")
-    Abs(580, 0, 1340, 70) {
-        Abs(0, 0, 1340, 70, Modifier.alpha(fade).background(Brush.verticalGradient(listOf(Color(0xCC000000), Color(0x00000000)))))
+    Abs(580, 0, zoneW, 70) {
+        Abs(0, 0, zoneW, 70, Modifier.alpha(fade).background(Brush.verticalGradient(listOf(Color(0xCC000000), Color(0x00000000)))))
         if (locked) Img(R.drawable.ic_lock, left, 10, 48, 48)
         else Canvas(Modifier.at(left, 10, 48, 48)) {
             // The same 52-unit padlock with its shackle lifted off the body.
@@ -54,7 +55,7 @@ fun StatusBar(expanded: Boolean, locked: Boolean = true) {
         }
         Img(R.drawable.ic_bluetooth, left + 60, 10, 48, 48)
         Img(R.drawable.ic_cell_signal, left + 120, 10, 48, 48)
-        Box(Modifier.at(0, 22, 1290, 25), contentAlignment = Alignment.CenterEnd) {
+        Box(Modifier.at(0, 22, zoneW - 50, 25), contentAlignment = Alignment.CenterEnd) {
             Row(horizontalArrangement = Arrangement.spacedBy(50f.dpx), verticalAlignment = Alignment.CenterVertically) {
                 BasicText("17 °C", style = ts(20f, lineHeight = 24f), softWrap = false)
                 BasicText("10:21 PM", style = ts(20f, lineHeight = 24f), softWrap = false)
@@ -66,8 +67,9 @@ fun StatusBar(expanded: Boolean, locked: Boolean = true) {
 /** The vehicle-view drag handle between B and C. */
 @Composable
 fun Handle(viz: Float, onClick: () -> Unit) {
-    Abs(viz - 24, 0, 24, 1080, Modifier.tap(onClick)) {
-        Abs(8, 480, 8, 120, Modifier.background(Tok.HandleIdle, RoundedCornerShape(50)))
+    val s = LocalStage.current.stageH
+    Abs(viz - 24, 0, 24, s, Modifier.tap(onClick)) {
+        Abs(8, (s - 120) / 2, 8, 120, Modifier.background(Tok.HandleIdle, RoundedCornerShape(50)))
     }
 }
 
@@ -131,7 +133,9 @@ private fun TemperatureControl(x: Int, value: Float, active: Boolean, onChange: 
 /** ControlBar.tsx (D zone), 1920×120 at y = 1080. */
 @Composable
 fun ControlBar(m: Cockpit) {
-    Abs(0, 1080, 1920, 120, Modifier.background(Tok.ControlBar)) {
+    val st = LocalStage.current
+    Abs(0, st.stageH, st.w, 120, Modifier.background(Tok.ControlBar)) {
+      Box(Modifier.pos(st.dx, 0)) {
         DockIcon(R.drawable.ic_model3_icon, 84, m.settingsOpen) { m.toggleSettings() }
         DockIcon(R.drawable.ic_defrost, 232, m.frontDefrost, warm = true) { m.toggleFrontDefrost() }
         DockIcon(R.drawable.ic_heater, 380, m.rearDefrost, warm = true) { m.toggleRearDefrost() }
@@ -155,24 +159,26 @@ fun ControlBar(m: Cockpit) {
             Box(Modifier.at(0, 30, 50, 52).dockPress { m.volumeOpen = !m.volumeOpen }) { Img(speaker, 1, 3, 48, 46.08) }
             Box(Modifier.at(0, 82, 50, 30).dockPress(v > 0) { m.setVol(v - 5) }) { Img(R.drawable.ctl_chevron_down, 13, 3, 24, 24) }
         }
+      }
     }
 }
 
 /** Overlays that belong to the dock: the feedback toast and the volume popover. */
 @Composable
 fun DockOverlays(m: Cockpit) {
+    val st = LocalStage.current
     m.feedback?.let { text ->
-        Box(Modifier.at(0, 1006, 1920, 56.4), contentAlignment = Alignment.Center) {
+        Box(Modifier.at(0, st.stageH - 74, st.w, 56.4), contentAlignment = Alignment.Center) {
             BasicText(text, Modifier.boxShadow(RoundedCornerShape(14f.dpx), css("#0005"), dy = 8f, blur = 24f)
                 .background(css("#252a30f2"), RoundedCornerShape(14f.dpx))
                 .padding2(25f, 15f), style = ts(22f, css("#e6e9ed"), tabular = true), softWrap = false)
         }
     }
     if (m.volumeOpen) {
-        Abs(0, 0, 1920, 1200, Modifier.tap { m.volumeOpen = false })
+        Abs(0, 0, st.w, st.h, Modifier.tap { m.volumeOpen = false })
         val v = m.volume
         val speaker = when { v == 0 -> R.drawable.ctl_speaker_muted; v <= 33 -> R.drawable.ctl_speaker_low; v <= 70 -> R.drawable.ctl_speaker_medium; else -> R.drawable.ctl_speaker_high }
-        Abs(1500, 933.6, 360, 132.4, Modifier.boxShadow(RoundedCornerShape(20f.dpx), css("#0006"), dy = 16f, blur = 40f).background(css("#252930"), RoundedCornerShape(20f.dpx)).tap { }) {
+        Abs(1500 + st.dx, 933.6 + st.dy, 360, 132.4, Modifier.boxShadow(RoundedCornerShape(20f.dpx), css("#0006"), dy = 16f, blur = 40f).background(css("#252930"), RoundedCornerShape(20f.dpx)).tap { }) {
             Txt("Volume", 24, 24, ts(22f, css("#e4e8ee")))
             Txt("$v%", 0, 25, ts(20f, css("#a9b5c4"), align = TextAlign.End), w = 336)
             Box(Modifier.at(24, 72.4, 36, 36).press { m.toggleMute() }) { Img(speaker, 3, 3.6, 30, 28.8) }
@@ -191,10 +197,11 @@ fun Modifier.padding2(h: Float, v: Float) = this.padding(horizontal = h.dpx, ver
 /** AppToast.tsx and its backdrop. */
 @Composable
 fun AppToast(m: Cockpit) {
-    if (m.appToastOpen) Abs(0, 0, 1920, 1200, Modifier.tap { m.toggleAppToast() })
+    val st = LocalStage.current
+    if (m.appToastOpen) Abs(0, 0, st.w, st.h, Modifier.tap { m.toggleAppToast() })
     val a by animateFloatAsState(if (m.appToastOpen) 1f else 0f, tween(150, easing = EaseOut), label = "toast")
     if (a > 0f) {
-        Abs(460, 660, 1000, 400, Modifier.graphicsLayer { alpha = a; translationY = 20f * (1 - a) }.background(Tok.ToastBg, RoundedCornerShape(24f.dpx)).tap { }) {
+        Abs(460 + st.dx, 660 + st.dy, 1000, 400, Modifier.graphicsLayer { alpha = a; translationY = 20f * (1 - a) }.background(Tok.ToastBg, RoundedCornerShape(24f.dpx)).tap { }) {
             // Driver profile (the prototype showed its author's own name and photo here).
             Box(Modifier.at(30, 30, 80, 80).press { }.clip(RoundedCornerShape(16f.dpx)).background(css("#3a4552")), contentAlignment = Alignment.Center) {
                 BasicText(m.profileName.take(1).uppercase(), style = ts(36f, css("#dfe7f0"), weight = 500, lineHeight = 44f), softWrap = false)

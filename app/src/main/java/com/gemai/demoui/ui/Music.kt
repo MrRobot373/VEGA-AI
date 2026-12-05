@@ -71,12 +71,13 @@ private fun Header(title: String, onClose: () -> Unit) {
 fun MusicOverlay(m: Cockpit, left: Float) {
     val panel = m.musicPanel ?: return
     if (m.musicOpen) return
-    Abs(0, 0, 1920, 1080, Modifier.background(css("#080b1066")).tap { m.musicPanel = null })
+    val st = LocalStage.current
+    Abs(0, 0, st.w, st.stageH, Modifier.background(css("#080b1066")).tap { m.musicPanel = null })
     val song = songs[m.songIndex]
     val shape = RoundedCornerShape(20f.dpx)
     if (panel == "search") {
         EnterUp(18f, 220) {
-            Abs(left + 20, 862, 540, 178, Modifier.boxShadow(shape, css("#0008"), dy = 20f, blur = 70f).background(css("#22252b"), shape).tap { }) {
+            Abs(left + 20, 862 + st.dy, 540, 178, Modifier.boxShadow(shape, css("#0008"), dy = 20f, blur = 70f).background(css("#22252b"), shape).tap { }) {
                 Header("Search music") { m.musicPanel = null }
                 val focus = remember { FocusRequester() }
                 LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
@@ -94,7 +95,7 @@ fun MusicOverlay(m: Cockpit, left: Float) {
         return
     }
     EnterUp(18f, 220) {
-        Abs(left + 20, 231.6, 540, 808.4, Modifier.boxShadow(shape, css("#0008"), dy = 20f, blur = 70f).background(css("#22252b"), shape).tap { }) {
+        Abs(left + 20, 231.6 + st.dy, 540, 808.4, Modifier.boxShadow(shape, css("#0008"), dy = 20f, blur = 70f).background(css("#22252b"), shape).tap { }) {
             Header("Now playing") { m.musicPanel = null }
             Abs(24, 82, 492, 334.8, Modifier.clip(RoundedCornerShape(14f.dpx))
                 .background(cssRadial(1f, 0f, 0f to Color(song.color).copy(alpha = .4f), .8f to Color.Transparent))) {
@@ -163,8 +164,10 @@ private fun Equalizer(playing: Boolean, x: Number, y: Number) {
 @Composable
 fun DockMusic(m: Cockpit) {
     if (!m.musicOpen) return
-    Abs(580, 70, 1340, 1010, Modifier.clip(RoundedCornerShape(0)).background(css("#090c1144")).tap { m.musicOpen = false }) {
-        EnterUp(44f, 220) {
+    val st = LocalStage.current
+    Abs(580, 70, st.mapW, st.stageH - 70, Modifier.clip(RoundedCornerShape(0)).background(css("#090c1144")).tap { m.musicOpen = false }) {
+        // The 1340-wide sheet stays centred in the map zone and on the bottom edge.
+        Box(Modifier.pos((st.mapW - 1340f) / 2f, st.dy)) { EnterUp(44f, 220) {
             val shape = RoundedCornerShape(24f.dpx)
             val song = songs[m.songIndex]
             Abs(32, 254.4, 1276, 731.6, Modifier.boxShadow(shape, css("#0008"), dy = 22f, blur = 65f).background(css("#1d2128"), shape).tap { }) {
@@ -207,6 +210,6 @@ fun DockMusic(m: Cockpit) {
                     }
                 }
             }
-        }
+        } }
     }
 }

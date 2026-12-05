@@ -206,8 +206,10 @@ fun SettingsPanel(m: Cockpit, viz: Float, width: Float) {
     if (width <= .5f) return
     val t = drawerProgress(m.settingsOpen)
     if (t <= 0f) return
-    Abs(viz, 70, width, 1010, Modifier.clip(RoundedCornerShape(0))) {
-        Box(Modifier.at(0, 0, 1340, 1010).graphicsLayer { translationY = 1010f * (1f - t) }) {
+    val st = LocalStage.current
+    Abs(viz, 70, width, st.stageH - 70, Modifier.clip(RoundedCornerShape(0))) {
+        // On a wider or taller screen the 1340 × 1010 sheet stays centred in the map zone and on the bottom edge.
+        Box(Modifier.at((st.mapW - 1340f) / 2f, st.dy, 1340, 1010).graphicsLayer { translationY = 1010f * (1f - t) }) {
             NavTree(m)
             Box(Modifier.at(460, 0, 880, 1010).background(Tok.SettingsPanel)) { Workspace(m) }
             // .vehicle-settings-close
@@ -824,7 +826,8 @@ private fun DrawScope.adjustArt(id: String) {
 @Composable
 fun ScreenCleaning(m: Cockpit) {
     if (!m.cleaning || !m.settingsOpen) return
-    Box(Modifier.at(0, 0, 1920, 1200).background(css("#050505")).button { }, contentAlignment = Alignment.Center) {
+    val st = LocalStage.current
+    Box(Modifier.at(0, 0, st.w, st.h).background(css("#050505")).button { }, contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             T("Screen cleaning mode", st(36f, css("#666666")))
             Spacer(Modifier.height(22.dp))

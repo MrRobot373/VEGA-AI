@@ -46,20 +46,20 @@ data class Camera(val x: Float, val y: Float, val zoom: Float)
 
 val initialCamera = Camera(ORIGIN.x - 50, ORIGIN.y - 80, 1f)
 
-fun boundedCamera(c: Camera): Camera {
+fun boundedCamera(c: Camera, viewW: Float = MAP_WIDTH, viewH: Float = MAP_HEIGHT): Camera {
     val zoom = c.zoom.coerceIn(MIN_ZOOM, MAX_ZOOM)
     return Camera(
-        x = c.x.coerceIn(MAP_WIDTH / zoom / 2, 3000 - MAP_WIDTH / zoom / 2),
-        y = c.y.coerceIn(MAP_HEIGHT / zoom / 2, 3000 - MAP_HEIGHT / zoom / 2),
+        x = c.x.coerceIn(viewW / zoom / 2, 3000 - viewW / zoom / 2),
+        y = c.y.coerceIn(viewH / zoom / 2, 3000 - viewH / zoom / 2),
         zoom = zoom,
     )
 }
 
-fun fitRoute(route: MapRoute): Camera {
+fun fitRoute(route: MapRoute, viewW: Float = MAP_WIDTH, viewH: Float = MAP_HEIGHT): Camera {
     val xs = route.points.map { it.x }; val ys = route.points.map { it.y }
     val left = xs.min(); val right = xs.max(); val top = ys.min(); val bottom = ys.max()
     val zoom = min(640 / (right - left + 160), 650 / (bottom - top + 160)).coerceIn(MIN_ZOOM, 1.5f)
-    return boundedCamera(Camera((left + right) / 2 - 185 / zoom, (top + bottom) / 2 - 65 / zoom, zoom))
+    return boundedCamera(Camera((left + right) / 2 - 185 / zoom, (top + bottom) / 2 - 65 / zoom, zoom), viewW, viewH)
 }
 
 fun arrivalTime(minutes: Int): String {
@@ -137,6 +137,9 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     val favorites = mutableStateListOf<Int>()
 
     // Navigate
+    /** Size of the map view in design pixels; set by the screen so the camera limits follow the screen shape. */
+    var mapViewW = MAP_WIDTH
+    var mapViewH = MAP_HEIGHT
     var camera by mutableStateOf(initialCamera)
     var animateCamera by mutableStateOf(true)
     var offCenter by mutableStateOf(false)
@@ -312,7 +315,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun choosePlace(place: MapPlace) {
         val next = routesTo(place)
         destination = place; routeIndex = 0; navMode = NavigationMode.Preview
-        mapSettingsOpen = false; offCenter = false; animateCamera = true; camera = fitRoute(next[0])
+        mapSettingsOpen = false; offCenter = false; animateCamera = true; camera = fitRoute(next[0], mapViewW, mapViewH)
     }
     fun resetNavigation() {
         destination = null; navMode = NavigationMode.Idle; offCenter = false
@@ -320,12 +323,12 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     }
     fun recenter() {
         animateCamera = true; offCenter = false
-        camera = if (routeVisible) fitRoute(route!!) else initialCamera
+        camera = if (routeVisible) fitRoute(route!!, mapViewW, mapViewH) else initialCamera
     }
-    fun changeZoom(zoom: Float) { animateCamera = true; camera = boundedCamera(camera.copy(zoom = zoom)) }
-    fun selectRoute(i: Int) { routeIndex = i; animateCamera = true; camera = fitRoute(routes[i]); offCenter = false }
-    fun startNavigation() { navMode = NavigationMode.Navigating; camera = fitRoute(route!!); animateCamera = true; offCenter = false }
-    fun dragTo(c: Camera) { animateCamera = false; offCenter = true; camera = boundedCamera(c) }
+    fun changeZoom(zoom: Float) { animateCamera = true; camera = boundedCamera(camera.copy(zoom = zoom), mapViewW, mapViewH) }
+    fun selectRoute(i: Int) { routeIndex = i; animateCamera = true; camera = fitRoute(routes[i], mapViewW, mapViewH); offCenter = false }
+    fun startNavigation() { navMode = NavigationMode.Navigating; camera = fitRoute(route!!, mapViewW, mapViewH); animateCamera = true; offCenter = false }
+    fun dragTo(c: Camera) { animateCamera = false; offCenter = true; camera = boundedCamera(c, mapViewW, mapViewH) }
 
     // ---- Seats
     fun setSeat(side: Int, position: Float? = null, recline: Float? = null) {

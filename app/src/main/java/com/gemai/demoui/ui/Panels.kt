@@ -100,19 +100,20 @@ fun PanelDismiss(m: Cockpit) {
     val climate = m.climateOpen
     val seat = m.seatOpen
     if (!climate && !seat) return
+    val st = LocalStage.current
     val close = { if (climate) m.climateOpen = false else m.seatOpen = false }
     // data-dock-control: vehicle, driverSeat, driverTemperature, passengerTemperature, passengerSeat (+ fan for seats).
     val holes = buildList {
         add(84f to 132f); add(528f to 576f); add(656f to 884f); add(1034f to 1262f); add(1342f to 1390f)
         if (seat) add(909f to 1009f)
-    }.sortedBy { it.first }
-    Abs(0, 0, 1920, 210, Modifier.tap(close))
+    }.map { (a, b) -> a + st.dx to b + st.dx }.sortedBy { it.first }
+    Abs(0, 0, st.w, 210 + st.dy, Modifier.tap(close))
     var from = 0f
     for ((a, b) in holes) {
-        if (a > from) Abs(from, 1080, a - from, 120, Modifier.tap(close))
+        if (a > from) Abs(from, st.stageH, a - from, 120, Modifier.tap(close))
         from = b
     }
-    Abs(from, 1080, 1920 - from, 120, Modifier.tap(close))
+    Abs(from, st.stageH, st.w - from, 120, Modifier.tap(close))
 }
 
 // ---------------------------------------------------------------- ClimatePanel.tsx
@@ -123,9 +124,12 @@ private fun tempLabel(v: Float) = if (v % 1f == 0f) v.toInt().toString() else St
 fun ClimatePanel(m: Cockpit) {
     val t = drawerProgress(m.climateOpen)
     if (t <= 0f) return
-    Box(Modifier.at(0, 0, 1920, 1080).clip(RoundedCornerShape(0))) {
-        Box(Modifier.at(0, 0, 1920, 1080).graphicsLayer { translationY = 870f * (1f - t) }) {
-            Box(Modifier.at(0, 210, 1920, 870).clip(panelShape).background(css("#08090b")).drawBehind { topBorder(css("#ffffff12")) })
+    val st = LocalStage.current
+    Box(Modifier.at(0, 0, st.w, st.stageH).clip(RoundedCornerShape(0))) {
+        Box(Modifier.at(0, 0, st.w, st.stageH).graphicsLayer { translationY = 870f * (1f - t) }) {
+            Box(Modifier.at(0, st.stageH - 870, st.w, 870).clip(panelShape).background(css("#08090b")).drawBehind { topBorder(css("#ffffff12")) })
+            // The prototype's 1920 × 1080 content stays centred and on the bottom edge.
+            Box(Modifier.pos(st.dx, st.dy)) {
             // .climate-cabin: radial wash + the cabin render (fan level, A/C tint, power).
             val variant = when {
                 !m.climatePowered -> R.drawable.cabin_off
@@ -142,6 +146,7 @@ fun ClimatePanel(m: Cockpit) {
             ClimateLevels(m)
             ClimateOptions(m)
             MoodLight(m)
+            }
         }
     }
 }
@@ -314,11 +319,13 @@ fun SeatPanel(m: Cockpit) {
     }
     fun pose(side: Int, axis: String) = when (axis) { "position" -> m.seatPosition[side]; else -> m.seatRecline[side] }
 
-    Box(Modifier.at(0, 0, 1920, 1080).clip(RoundedCornerShape(0))) {
-        Box(Modifier.at(0, 0, 1920, 1080).graphicsLayer { translationY = 870f * (1f - t) }) {
-            Box(Modifier.at(0, 210, 1920, 870).clip(panelShape).background(
+    val st = LocalStage.current
+    Box(Modifier.at(0, 0, st.w, st.stageH).clip(RoundedCornerShape(0))) {
+        Box(Modifier.at(0, 0, st.w, st.stageH).graphicsLayer { translationY = 870f * (1f - t) }) {
+            Box(Modifier.at(0, st.stageH - 870, st.w, 870).clip(panelShape).background(
                 cssRadial(.5f, .65f, 0f to css("#161b21"), .44f to css("#0b0e12"), .76f to css("#08090b")),
             ).drawBehind { topBorder(css("#ffffff13")) }) {
+                Box(Modifier.pos(st.dx, 0)) {
                 // The prototype's seat scene, rendered per pose: 7 fore/aft x 5 recline steps for each seat.
                 for (side in 0..1) {
                     val i = (((m.seatPosition[side] + 1f) / 2f) * 6f).roundToInt().coerceIn(0, 6)
@@ -327,11 +334,14 @@ fun SeatPanel(m: Cockpit) {
                         Img((if (side == 0) seatLeft else seatRight)[k / 5][k % 5], if (side == 0) 0 else 960, 0, 960, 870)
                     }
                 }
+                }
             }
+            Box(Modifier.pos(st.dx, st.dy)) {
             Abs(928, 237, 64, 4, Modifier.clip(RoundedCornerShape(8f.dpx)).background(css("#41464e")))
             SeatAction(1727) { m.resetSeats(); adjust(m.selectedSeat, "recline", 0f) }
             SeatAction(1805, close = true) { m.seatOpen = false }
             for (side in 0..1) SeatControls(m, ui, side, m.seatOpen, ::adjust, ::pose)
+            }
         }
     }
 }

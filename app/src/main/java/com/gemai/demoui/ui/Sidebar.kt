@@ -39,12 +39,14 @@ val songCovers = listOf(R.drawable.art_album_cover, R.drawable.art_sunny_day, R.
 /** Sidebar.tsx — the B zone. [viz] is the animated width (580…1920). */
 @Composable
 fun Sidebar(m: Cockpit, viz: Float) {
+    val st = LocalStage.current
     val moveLeft = if (viz > 580) (viz - 580) / 2 else 0f
-    val progress = (viz - 580) / (1920 - 580)
-    val bottomCenter = progress * ((1920 - 940) / 2f)
-    val top = 60 + 149 + 26 + 630 + 15
+    val progress = (viz - 580) / (st.w - 580)
+    val bottomCenter = progress * ((st.w - 940) / 2f)
+    // The cards at the bottom stay on the bottom edge when the screen is taller.
+    val top = 60 + 149 + 26 + 630 + 15 + st.dy
 
-    Abs(0, 0, viz, 1080, Modifier.clip(RoundedCornerShape(0)).background(Tok.Sidebar)) {
+    Abs(0, 0, viz, st.stageH, Modifier.clip(RoundedCornerShape(0)).background(Tok.Sidebar)) {
         VehicleModel(m, viz, progress)
         // TopInfoIcons (tireWarning = false, headlights on)
         Img(R.drawable.ctl_headlights, 512, 12, 48, 48)
@@ -64,7 +66,7 @@ fun Sidebar(m: Cockpit, viz: Float) {
             }
         }
         for (i in 0..1) {
-            Abs(276 + i * 20 + bottomCenter, 1044, 8, 24, Modifier.tap { m.cardIndex = i }) {
+            Abs(276 + i * 20 + bottomCenter, 1044 + st.dy, 8, 24, Modifier.tap { m.cardIndex = i }) {
                 val c by androidx.compose.animation.animateColorAsState(if (m.cardIndex == i) Tok.White else Tok.DotInactive, tween(300, easing = EaseOut), label = "dot")
                 Abs(0, 8, 8, 8, Modifier.background(c, CircleShape))
             }
@@ -208,10 +210,12 @@ private val calloutLabels = arrayOf("Close" to "Open", "Close" to "Open", "Close
 fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
     val mask = (if (m.frunkOpen) 1 else 0) or (if (m.trunkOpen) 2 else 0) or (if (m.chargeOpen) 4 else 0) or
         (if (m.doorsOpen) 8 else 0) or (if (m.sunroofOpen) 16 else 0)
+    // The car renders are 1080 high; on a taller screen they stay centred in the extra height.
+    val lift = LocalStage.current.dy / 2f
     androidx.compose.animation.Crossfade(mask, animationSpec = tween(450), label = "cargo") { k ->
         Box(Modifier.fillMaxSize()) {
-            if (progress < 1f) Img(carTop[k], (viz - 580) / 2, 0, 580, 1080, alpha = 1f - progress)
-            if (progress > 0f) Img(carSide[k], (viz - 1920) / 2, 0, 1920, 1080, alpha = progress)
+            if (progress < 1f) Img(carTop[k], (viz - 580) / 2, lift, 580, 1080, alpha = 1f - progress)
+            if (progress > 0f) Img(carSide[k], (viz - 1920) / 2, lift, 1920, 1080, alpha = progress)
         }
     }
     LockFlash(m, viz, progress)
@@ -240,7 +244,7 @@ private fun CargoCallout(label: String, p: FloatArray, progress: Float, right: B
     val ax = cl * (1 - progress) + el * progress
     val ay = ct * (1 - progress) + et * progress
     val leader = eld * progress
-    val top = ay - 62 - leader
+    val top = ay - 62 - leader + LocalStage.current.dy / 2f
     // vertical leader with its end dot
     if (leader > 0.5f) {
         Abs(ax - 0.5f, top + 62, 1, leader, Modifier.alpha(progress).background(Brush.verticalGradient(listOf(Color(0x94E8EEF6), Color(0x2EE8EEF6)))))
@@ -271,7 +275,7 @@ private fun LockFlash(m: Cockpit, viz: Float, progress: Float) {
     val top = ImageBitmap.imageResource(R.drawable.car_top_flash)
     val side = ImageBitmap.imageResource(R.drawable.car_side_flash)
     @Composable fun overlay(img: ImageBitmap, x: Float, w: Int, alpha: Float) {
-        Abs(x, 0, w, 1080) {
+        Abs(x, LocalStage.current.dy / 2f, w, 1080) {
             Canvas(Modifier.fillMaxSize()) {
                 drawImage(img, dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()), alpha = alpha, blendMode = androidx.compose.ui.graphics.BlendMode.Plus)
             }
