@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "GEM AI DEMO UI"
-include(":app")
+include(":app", ":gemcar")

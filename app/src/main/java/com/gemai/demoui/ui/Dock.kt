@@ -195,11 +195,12 @@ fun AppToast(m: Cockpit) {
     val a by animateFloatAsState(if (m.appToastOpen) 1f else 0f, tween(150, easing = EaseOut), label = "toast")
     if (a > 0f) {
         Abs(460, 660, 1000, 400, Modifier.graphicsLayer { alpha = a; translationY = 20f * (1 - a) }.background(Tok.ToastBg, RoundedCornerShape(24f.dpx)).tap { }) {
-            Box(Modifier.at(30, 30, 80, 80).press { }) {
-                Img(R.drawable.chijiao, 0, 0, 80, 80, Modifier.clip(RoundedCornerShape(16f.dpx)), scale = ContentScale.Crop)
+            // Driver profile (the prototype showed its author's own name and photo here).
+            Box(Modifier.at(30, 30, 80, 80).press { }.clip(RoundedCornerShape(16f.dpx)).background(css("#3a4552")), contentAlignment = Alignment.Center) {
+                BasicText(m.profileName.take(1).uppercase(), style = ts(36f, css("#dfe7f0"), weight = 500, lineHeight = 44f), softWrap = false)
             }
-            Txt("Chi Jiao", 30, 130, ts(24f, Color(0xB8FFFFFF), weight = 500, lineHeight = 36f))
-            Txt("yanrunze0209@qq.com", 30, 172, ts(20f, Color(0x73FFFFFF), lineHeight = 30f))
+            Txt(m.profileName, 30, 130, ts(24f, Color(0xB8FFFFFF), weight = 500, lineHeight = 36f))
+            Txt("Gem profile", 30, 172, ts(20f, Color(0x73FFFFFF), lineHeight = 30f))
         }
     }
 }

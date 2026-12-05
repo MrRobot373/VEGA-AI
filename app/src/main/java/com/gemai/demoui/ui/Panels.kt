@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.gemai.demoui.R
 import com.gemai.demoui.model.Cockpit
+import com.gemai.gemcar.Seats
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -257,24 +258,21 @@ private fun ClimateOptions(m: Cockpit) {
 
 // ---------------------------------------------------------------- SeatPanel.tsx
 
-private val POSITION_LIMIT = -1f..1f
-private val RECLINE_LIMIT = -.16f..0.48f
-private val HEIGHT_LIMIT = -1f..1f
+private val POSITION_LIMIT = Seats.POSITION_MIN..Seats.POSITION_MAX
+private val RECLINE_LIMIT = Seats.RECLINE_MIN..Seats.RECLINE_MAX
 
 /** Screen anchors the seat scene projects for the default poses (from the prototype at 1920×1200). */
 private class SeatAnchors(
     val hinge: Offset, val radius: Float, val angle: Float,
     val railX: Float, val guideTop: Float, val frontX: Float, val frontY: Float,
     val positionHit: FloatArray, val reclineHit: FloatArray,
-    /** Rail for the seat's up/down travel, at the outer edge beside the side view. */
-    val heightX: Float = 0f, val heightTop: Float = 520f,
 )
 
 private val seatAnchors = listOf(
     SeatAnchors(Offset(276.45f, 749.35f), 318.43f, -18.31f, 933.9f, 677.6f, 744.6f, 791.6f,
-        floatArrayOf(629.4f, 409.5f, 295.8f, 477.4f), floatArrayOf(142.2f, 474.9f, 261f, 281.2f), heightX = 58f),
+        floatArrayOf(629.4f, 409.5f, 295.8f, 477.4f), floatArrayOf(142.2f, 474.9f, 261f, 281.2f)),
     SeatAnchors(Offset(1643.55f, 749.35f), 318.43f, 18.31f, 1003.5f, 687.5f, 1165f, 801.5f,
-        floatArrayOf(994.8f, 409.5f, 295.8f, 477.4f), floatArrayOf(1516.8f, 474.9f, 261f, 281.2f), heightX = 1862f),
+        floatArrayOf(994.8f, 409.5f, 295.8f, 477.4f), floatArrayOf(1516.8f, 474.9f, 261f, 281.2f)),
 )
 
 /** A point of the 200-unit orbit SVG, rotated about the hinge like `.seat-back-orbit`. */
@@ -298,8 +296,8 @@ private class SeatUi {
     var flashJob: Job? = null
 }
 
-private val seatLeft = arrayOf(arrayOf(intArrayOf(R.drawable.seat_l_0_0_0, R.drawable.seat_l_0_0_1, R.drawable.seat_l_0_0_2, R.drawable.seat_l_0_0_3, R.drawable.seat_l_0_0_4), intArrayOf(R.drawable.seat_l_0_1_0, R.drawable.seat_l_0_1_1, R.drawable.seat_l_0_1_2, R.drawable.seat_l_0_1_3, R.drawable.seat_l_0_1_4), intArrayOf(R.drawable.seat_l_0_2_0, R.drawable.seat_l_0_2_1, R.drawable.seat_l_0_2_2, R.drawable.seat_l_0_2_3, R.drawable.seat_l_0_2_4), intArrayOf(R.drawable.seat_l_0_3_0, R.drawable.seat_l_0_3_1, R.drawable.seat_l_0_3_2, R.drawable.seat_l_0_3_3, R.drawable.seat_l_0_3_4), intArrayOf(R.drawable.seat_l_0_4_0, R.drawable.seat_l_0_4_1, R.drawable.seat_l_0_4_2, R.drawable.seat_l_0_4_3, R.drawable.seat_l_0_4_4), intArrayOf(R.drawable.seat_l_0_5_0, R.drawable.seat_l_0_5_1, R.drawable.seat_l_0_5_2, R.drawable.seat_l_0_5_3, R.drawable.seat_l_0_5_4), intArrayOf(R.drawable.seat_l_0_6_0, R.drawable.seat_l_0_6_1, R.drawable.seat_l_0_6_2, R.drawable.seat_l_0_6_3, R.drawable.seat_l_0_6_4)), arrayOf(intArrayOf(R.drawable.seat_l_1_0_0, R.drawable.seat_l_1_0_1, R.drawable.seat_l_1_0_2, R.drawable.seat_l_1_0_3, R.drawable.seat_l_1_0_4), intArrayOf(R.drawable.seat_l_1_1_0, R.drawable.seat_l_1_1_1, R.drawable.seat_l_1_1_2, R.drawable.seat_l_1_1_3, R.drawable.seat_l_1_1_4), intArrayOf(R.drawable.seat_l_1_2_0, R.drawable.seat_l_1_2_1, R.drawable.seat_l_1_2_2, R.drawable.seat_l_1_2_3, R.drawable.seat_l_1_2_4), intArrayOf(R.drawable.seat_l_1_3_0, R.drawable.seat_l_1_3_1, R.drawable.seat_l_1_3_2, R.drawable.seat_l_1_3_3, R.drawable.seat_l_1_3_4), intArrayOf(R.drawable.seat_l_1_4_0, R.drawable.seat_l_1_4_1, R.drawable.seat_l_1_4_2, R.drawable.seat_l_1_4_3, R.drawable.seat_l_1_4_4), intArrayOf(R.drawable.seat_l_1_5_0, R.drawable.seat_l_1_5_1, R.drawable.seat_l_1_5_2, R.drawable.seat_l_1_5_3, R.drawable.seat_l_1_5_4), intArrayOf(R.drawable.seat_l_1_6_0, R.drawable.seat_l_1_6_1, R.drawable.seat_l_1_6_2, R.drawable.seat_l_1_6_3, R.drawable.seat_l_1_6_4)), arrayOf(intArrayOf(R.drawable.seat_l_2_0_0, R.drawable.seat_l_2_0_1, R.drawable.seat_l_2_0_2, R.drawable.seat_l_2_0_3, R.drawable.seat_l_2_0_4), intArrayOf(R.drawable.seat_l_2_1_0, R.drawable.seat_l_2_1_1, R.drawable.seat_l_2_1_2, R.drawable.seat_l_2_1_3, R.drawable.seat_l_2_1_4), intArrayOf(R.drawable.seat_l_2_2_0, R.drawable.seat_l_2_2_1, R.drawable.seat_l_2_2_2, R.drawable.seat_l_2_2_3, R.drawable.seat_l_2_2_4), intArrayOf(R.drawable.seat_l_2_3_0, R.drawable.seat_l_2_3_1, R.drawable.seat_l_2_3_2, R.drawable.seat_l_2_3_3, R.drawable.seat_l_2_3_4), intArrayOf(R.drawable.seat_l_2_4_0, R.drawable.seat_l_2_4_1, R.drawable.seat_l_2_4_2, R.drawable.seat_l_2_4_3, R.drawable.seat_l_2_4_4), intArrayOf(R.drawable.seat_l_2_5_0, R.drawable.seat_l_2_5_1, R.drawable.seat_l_2_5_2, R.drawable.seat_l_2_5_3, R.drawable.seat_l_2_5_4), intArrayOf(R.drawable.seat_l_2_6_0, R.drawable.seat_l_2_6_1, R.drawable.seat_l_2_6_2, R.drawable.seat_l_2_6_3, R.drawable.seat_l_2_6_4)), arrayOf(intArrayOf(R.drawable.seat_l_3_0_0, R.drawable.seat_l_3_0_1, R.drawable.seat_l_3_0_2, R.drawable.seat_l_3_0_3, R.drawable.seat_l_3_0_4), intArrayOf(R.drawable.seat_l_3_1_0, R.drawable.seat_l_3_1_1, R.drawable.seat_l_3_1_2, R.drawable.seat_l_3_1_3, R.drawable.seat_l_3_1_4), intArrayOf(R.drawable.seat_l_3_2_0, R.drawable.seat_l_3_2_1, R.drawable.seat_l_3_2_2, R.drawable.seat_l_3_2_3, R.drawable.seat_l_3_2_4), intArrayOf(R.drawable.seat_l_3_3_0, R.drawable.seat_l_3_3_1, R.drawable.seat_l_3_3_2, R.drawable.seat_l_3_3_3, R.drawable.seat_l_3_3_4), intArrayOf(R.drawable.seat_l_3_4_0, R.drawable.seat_l_3_4_1, R.drawable.seat_l_3_4_2, R.drawable.seat_l_3_4_3, R.drawable.seat_l_3_4_4), intArrayOf(R.drawable.seat_l_3_5_0, R.drawable.seat_l_3_5_1, R.drawable.seat_l_3_5_2, R.drawable.seat_l_3_5_3, R.drawable.seat_l_3_5_4), intArrayOf(R.drawable.seat_l_3_6_0, R.drawable.seat_l_3_6_1, R.drawable.seat_l_3_6_2, R.drawable.seat_l_3_6_3, R.drawable.seat_l_3_6_4)), arrayOf(intArrayOf(R.drawable.seat_l_4_0_0, R.drawable.seat_l_4_0_1, R.drawable.seat_l_4_0_2, R.drawable.seat_l_4_0_3, R.drawable.seat_l_4_0_4), intArrayOf(R.drawable.seat_l_4_1_0, R.drawable.seat_l_4_1_1, R.drawable.seat_l_4_1_2, R.drawable.seat_l_4_1_3, R.drawable.seat_l_4_1_4), intArrayOf(R.drawable.seat_l_4_2_0, R.drawable.seat_l_4_2_1, R.drawable.seat_l_4_2_2, R.drawable.seat_l_4_2_3, R.drawable.seat_l_4_2_4), intArrayOf(R.drawable.seat_l_4_3_0, R.drawable.seat_l_4_3_1, R.drawable.seat_l_4_3_2, R.drawable.seat_l_4_3_3, R.drawable.seat_l_4_3_4), intArrayOf(R.drawable.seat_l_4_4_0, R.drawable.seat_l_4_4_1, R.drawable.seat_l_4_4_2, R.drawable.seat_l_4_4_3, R.drawable.seat_l_4_4_4), intArrayOf(R.drawable.seat_l_4_5_0, R.drawable.seat_l_4_5_1, R.drawable.seat_l_4_5_2, R.drawable.seat_l_4_5_3, R.drawable.seat_l_4_5_4), intArrayOf(R.drawable.seat_l_4_6_0, R.drawable.seat_l_4_6_1, R.drawable.seat_l_4_6_2, R.drawable.seat_l_4_6_3, R.drawable.seat_l_4_6_4)))
-private val seatRight = arrayOf(arrayOf(intArrayOf(R.drawable.seat_r_0_0_0, R.drawable.seat_r_0_0_1, R.drawable.seat_r_0_0_2, R.drawable.seat_r_0_0_3, R.drawable.seat_r_0_0_4), intArrayOf(R.drawable.seat_r_0_1_0, R.drawable.seat_r_0_1_1, R.drawable.seat_r_0_1_2, R.drawable.seat_r_0_1_3, R.drawable.seat_r_0_1_4), intArrayOf(R.drawable.seat_r_0_2_0, R.drawable.seat_r_0_2_1, R.drawable.seat_r_0_2_2, R.drawable.seat_r_0_2_3, R.drawable.seat_r_0_2_4), intArrayOf(R.drawable.seat_r_0_3_0, R.drawable.seat_r_0_3_1, R.drawable.seat_r_0_3_2, R.drawable.seat_r_0_3_3, R.drawable.seat_r_0_3_4), intArrayOf(R.drawable.seat_r_0_4_0, R.drawable.seat_r_0_4_1, R.drawable.seat_r_0_4_2, R.drawable.seat_r_0_4_3, R.drawable.seat_r_0_4_4), intArrayOf(R.drawable.seat_r_0_5_0, R.drawable.seat_r_0_5_1, R.drawable.seat_r_0_5_2, R.drawable.seat_r_0_5_3, R.drawable.seat_r_0_5_4), intArrayOf(R.drawable.seat_r_0_6_0, R.drawable.seat_r_0_6_1, R.drawable.seat_r_0_6_2, R.drawable.seat_r_0_6_3, R.drawable.seat_r_0_6_4)), arrayOf(intArrayOf(R.drawable.seat_r_1_0_0, R.drawable.seat_r_1_0_1, R.drawable.seat_r_1_0_2, R.drawable.seat_r_1_0_3, R.drawable.seat_r_1_0_4), intArrayOf(R.drawable.seat_r_1_1_0, R.drawable.seat_r_1_1_1, R.drawable.seat_r_1_1_2, R.drawable.seat_r_1_1_3, R.drawable.seat_r_1_1_4), intArrayOf(R.drawable.seat_r_1_2_0, R.drawable.seat_r_1_2_1, R.drawable.seat_r_1_2_2, R.drawable.seat_r_1_2_3, R.drawable.seat_r_1_2_4), intArrayOf(R.drawable.seat_r_1_3_0, R.drawable.seat_r_1_3_1, R.drawable.seat_r_1_3_2, R.drawable.seat_r_1_3_3, R.drawable.seat_r_1_3_4), intArrayOf(R.drawable.seat_r_1_4_0, R.drawable.seat_r_1_4_1, R.drawable.seat_r_1_4_2, R.drawable.seat_r_1_4_3, R.drawable.seat_r_1_4_4), intArrayOf(R.drawable.seat_r_1_5_0, R.drawable.seat_r_1_5_1, R.drawable.seat_r_1_5_2, R.drawable.seat_r_1_5_3, R.drawable.seat_r_1_5_4), intArrayOf(R.drawable.seat_r_1_6_0, R.drawable.seat_r_1_6_1, R.drawable.seat_r_1_6_2, R.drawable.seat_r_1_6_3, R.drawable.seat_r_1_6_4)), arrayOf(intArrayOf(R.drawable.seat_r_2_0_0, R.drawable.seat_r_2_0_1, R.drawable.seat_r_2_0_2, R.drawable.seat_r_2_0_3, R.drawable.seat_r_2_0_4), intArrayOf(R.drawable.seat_r_2_1_0, R.drawable.seat_r_2_1_1, R.drawable.seat_r_2_1_2, R.drawable.seat_r_2_1_3, R.drawable.seat_r_2_1_4), intArrayOf(R.drawable.seat_r_2_2_0, R.drawable.seat_r_2_2_1, R.drawable.seat_r_2_2_2, R.drawable.seat_r_2_2_3, R.drawable.seat_r_2_2_4), intArrayOf(R.drawable.seat_r_2_3_0, R.drawable.seat_r_2_3_1, R.drawable.seat_r_2_3_2, R.drawable.seat_r_2_3_3, R.drawable.seat_r_2_3_4), intArrayOf(R.drawable.seat_r_2_4_0, R.drawable.seat_r_2_4_1, R.drawable.seat_r_2_4_2, R.drawable.seat_r_2_4_3, R.drawable.seat_r_2_4_4), intArrayOf(R.drawable.seat_r_2_5_0, R.drawable.seat_r_2_5_1, R.drawable.seat_r_2_5_2, R.drawable.seat_r_2_5_3, R.drawable.seat_r_2_5_4), intArrayOf(R.drawable.seat_r_2_6_0, R.drawable.seat_r_2_6_1, R.drawable.seat_r_2_6_2, R.drawable.seat_r_2_6_3, R.drawable.seat_r_2_6_4)), arrayOf(intArrayOf(R.drawable.seat_r_3_0_0, R.drawable.seat_r_3_0_1, R.drawable.seat_r_3_0_2, R.drawable.seat_r_3_0_3, R.drawable.seat_r_3_0_4), intArrayOf(R.drawable.seat_r_3_1_0, R.drawable.seat_r_3_1_1, R.drawable.seat_r_3_1_2, R.drawable.seat_r_3_1_3, R.drawable.seat_r_3_1_4), intArrayOf(R.drawable.seat_r_3_2_0, R.drawable.seat_r_3_2_1, R.drawable.seat_r_3_2_2, R.drawable.seat_r_3_2_3, R.drawable.seat_r_3_2_4), intArrayOf(R.drawable.seat_r_3_3_0, R.drawable.seat_r_3_3_1, R.drawable.seat_r_3_3_2, R.drawable.seat_r_3_3_3, R.drawable.seat_r_3_3_4), intArrayOf(R.drawable.seat_r_3_4_0, R.drawable.seat_r_3_4_1, R.drawable.seat_r_3_4_2, R.drawable.seat_r_3_4_3, R.drawable.seat_r_3_4_4), intArrayOf(R.drawable.seat_r_3_5_0, R.drawable.seat_r_3_5_1, R.drawable.seat_r_3_5_2, R.drawable.seat_r_3_5_3, R.drawable.seat_r_3_5_4), intArrayOf(R.drawable.seat_r_3_6_0, R.drawable.seat_r_3_6_1, R.drawable.seat_r_3_6_2, R.drawable.seat_r_3_6_3, R.drawable.seat_r_3_6_4)), arrayOf(intArrayOf(R.drawable.seat_r_4_0_0, R.drawable.seat_r_4_0_1, R.drawable.seat_r_4_0_2, R.drawable.seat_r_4_0_3, R.drawable.seat_r_4_0_4), intArrayOf(R.drawable.seat_r_4_1_0, R.drawable.seat_r_4_1_1, R.drawable.seat_r_4_1_2, R.drawable.seat_r_4_1_3, R.drawable.seat_r_4_1_4), intArrayOf(R.drawable.seat_r_4_2_0, R.drawable.seat_r_4_2_1, R.drawable.seat_r_4_2_2, R.drawable.seat_r_4_2_3, R.drawable.seat_r_4_2_4), intArrayOf(R.drawable.seat_r_4_3_0, R.drawable.seat_r_4_3_1, R.drawable.seat_r_4_3_2, R.drawable.seat_r_4_3_3, R.drawable.seat_r_4_3_4), intArrayOf(R.drawable.seat_r_4_4_0, R.drawable.seat_r_4_4_1, R.drawable.seat_r_4_4_2, R.drawable.seat_r_4_4_3, R.drawable.seat_r_4_4_4), intArrayOf(R.drawable.seat_r_4_5_0, R.drawable.seat_r_4_5_1, R.drawable.seat_r_4_5_2, R.drawable.seat_r_4_5_3, R.drawable.seat_r_4_5_4), intArrayOf(R.drawable.seat_r_4_6_0, R.drawable.seat_r_4_6_1, R.drawable.seat_r_4_6_2, R.drawable.seat_r_4_6_3, R.drawable.seat_r_4_6_4)))
+private val seatLeft = arrayOf(intArrayOf(R.drawable.seat_l_0_0, R.drawable.seat_l_0_1, R.drawable.seat_l_0_2, R.drawable.seat_l_0_3, R.drawable.seat_l_0_4), intArrayOf(R.drawable.seat_l_1_0, R.drawable.seat_l_1_1, R.drawable.seat_l_1_2, R.drawable.seat_l_1_3, R.drawable.seat_l_1_4), intArrayOf(R.drawable.seat_l_2_0, R.drawable.seat_l_2_1, R.drawable.seat_l_2_2, R.drawable.seat_l_2_3, R.drawable.seat_l_2_4), intArrayOf(R.drawable.seat_l_3_0, R.drawable.seat_l_3_1, R.drawable.seat_l_3_2, R.drawable.seat_l_3_3, R.drawable.seat_l_3_4), intArrayOf(R.drawable.seat_l_4_0, R.drawable.seat_l_4_1, R.drawable.seat_l_4_2, R.drawable.seat_l_4_3, R.drawable.seat_l_4_4), intArrayOf(R.drawable.seat_l_5_0, R.drawable.seat_l_5_1, R.drawable.seat_l_5_2, R.drawable.seat_l_5_3, R.drawable.seat_l_5_4), intArrayOf(R.drawable.seat_l_6_0, R.drawable.seat_l_6_1, R.drawable.seat_l_6_2, R.drawable.seat_l_6_3, R.drawable.seat_l_6_4))
+private val seatRight = arrayOf(intArrayOf(R.drawable.seat_r_0_0, R.drawable.seat_r_0_1, R.drawable.seat_r_0_2, R.drawable.seat_r_0_3, R.drawable.seat_r_0_4), intArrayOf(R.drawable.seat_r_1_0, R.drawable.seat_r_1_1, R.drawable.seat_r_1_2, R.drawable.seat_r_1_3, R.drawable.seat_r_1_4), intArrayOf(R.drawable.seat_r_2_0, R.drawable.seat_r_2_1, R.drawable.seat_r_2_2, R.drawable.seat_r_2_3, R.drawable.seat_r_2_4), intArrayOf(R.drawable.seat_r_3_0, R.drawable.seat_r_3_1, R.drawable.seat_r_3_2, R.drawable.seat_r_3_3, R.drawable.seat_r_3_4), intArrayOf(R.drawable.seat_r_4_0, R.drawable.seat_r_4_1, R.drawable.seat_r_4_2, R.drawable.seat_r_4_3, R.drawable.seat_r_4_4), intArrayOf(R.drawable.seat_r_5_0, R.drawable.seat_r_5_1, R.drawable.seat_r_5_2, R.drawable.seat_r_5_3, R.drawable.seat_r_5_4), intArrayOf(R.drawable.seat_r_6_0, R.drawable.seat_r_6_1, R.drawable.seat_r_6_2, R.drawable.seat_r_6_3, R.drawable.seat_r_6_4))
 
 @Composable
 fun SeatPanel(m: Cockpit) {
@@ -309,30 +307,29 @@ fun SeatPanel(m: Cockpit) {
     val scope = rememberCoroutineScope()
     fun adjust(side: Int, axis: String, value: Float) {
         m.selectedSeat = side
-        when (axis) { "position" -> m.seatPosition[side] = value.coerceIn(POSITION_LIMIT); "recline" -> m.seatRecline[side] = value.coerceIn(RECLINE_LIMIT); else -> m.seatHeight[side] = value.coerceIn(HEIGHT_LIMIT) }
+        if (axis == "position") m.setSeat(side, position = value) else m.setSeat(side, recline = value)
         ui.motion = side to axis
         ui.flashJob?.cancel()
         ui.flashJob = scope.launch { delay(650); ui.motion = null }
     }
-    fun pose(side: Int, axis: String) = when (axis) { "position" -> m.seatPosition[side]; "recline" -> m.seatRecline[side]; else -> m.seatHeight[side] }
+    fun pose(side: Int, axis: String) = when (axis) { "position" -> m.seatPosition[side]; else -> m.seatRecline[side] }
 
     Box(Modifier.at(0, 0, 1920, 1080).clip(RoundedCornerShape(0))) {
         Box(Modifier.at(0, 0, 1920, 1080).graphicsLayer { translationY = 870f * (1f - t) }) {
             Box(Modifier.at(0, 210, 1920, 870).clip(panelShape).background(
                 cssRadial(.5f, .65f, 0f to css("#161b21"), .44f to css("#0b0e12"), .76f to css("#08090b")),
             ).drawBehind { topBorder(css("#ffffff13")) }) {
-                // The prototype's seat scene, rendered per pose: 5 heights x 7 fore/aft x 5 recline steps for each seat.
+                // The prototype's seat scene, rendered per pose: 7 fore/aft x 5 recline steps for each seat.
                 for (side in 0..1) {
                     val i = (((m.seatPosition[side] + 1f) / 2f) * 6f).roundToInt().coerceIn(0, 6)
                     val j = (((m.seatRecline[side] + .16f) / .64f) * 4f).roundToInt().coerceIn(0, 4)
-                    val h = (((m.seatHeight[side] + 1f) / 2f) * 4f).roundToInt().coerceIn(0, 4)
-                    androidx.compose.animation.Crossfade((h * 7 + i) * 5 + j, animationSpec = androidx.compose.animation.core.tween(140), label = "seat$side") { k ->
-                        Img((if (side == 0) seatLeft else seatRight)[k / 35][k / 5 % 7][k % 5], if (side == 0) 0 else 960, 0, 960, 870)
+                    androidx.compose.animation.Crossfade(i * 5 + j, animationSpec = androidx.compose.animation.core.tween(140), label = "seat$side") { k ->
+                        Img((if (side == 0) seatLeft else seatRight)[k / 5][k % 5], if (side == 0) 0 else 960, 0, 960, 870)
                     }
                 }
             }
             Abs(928, 237, 64, 4, Modifier.clip(RoundedCornerShape(8f.dpx)).background(css("#41464e")))
-            SeatAction(1727) { m.seatPosition[0] = 0f; m.seatPosition[1] = 0f; m.seatRecline[0] = 0f; m.seatRecline[1] = 0f; m.seatHeight[0] = 0f; m.seatHeight[1] = 0f; adjust(m.selectedSeat, "recline", 0f) }
+            SeatAction(1727) { m.resetSeats(); adjust(m.selectedSeat, "recline", 0f) }
             SeatAction(1805, close = true) { m.seatOpen = false }
             for (side in 0..1) SeatControls(m, ui, side, m.seatOpen, ::adjust, ::pose)
         }
@@ -383,7 +380,6 @@ private fun SeatControls(
 
     val position = m.seatPosition[side]
     val positionHandle = Offset(a.railX, a.guideTop + 228f * (.5f + position * .26f))
-    val heightHandle = Offset(a.heightX, a.heightTop + 228f * (.5f - m.seatHeight[side] * .26f))
     val reclineHandle = a.orbit(100f, 0f)
 
     // Drawn guides: orbit arc, tether, pivot, leader, rail.
@@ -410,13 +406,6 @@ private fun SeatControls(
         drawRect(Brush.verticalGradient(0f to Color.Transparent, .12f to pc, .88f to pc, 1f to Color.Transparent, startY = top, endY = top + 174f),
             Offset(a.railX, top), Size(1f, 174f), alpha = .6f)
         for (i in 0..4) drawRect(pc, Offset(a.railX - 3f, top + 16.9f + i * 34.8f), Size(7f, 1f), alpha = .6f)
-
-        // Height rail: the same 1 x 174 px guide, at the outer edge beside the side view.
-        val hc = guideColor("height")
-        val ht = a.heightTop + 27f
-        drawRect(Brush.verticalGradient(0f to Color.Transparent, .12f to hc, .88f to hc, 1f to Color.Transparent, startY = ht, endY = ht + 174f),
-            Offset(a.heightX, ht), Size(1f, 174f), alpha = .6f)
-        for (i in 0..4) drawRect(hc, Offset(a.heightX - 3f, ht + 16.9f + i * 34.8f), Size(7f, 1f), alpha = .6f)
     }
 
     // Hit areas on the model (drag the seat body fore/aft, the backrest to recline).
@@ -434,10 +423,6 @@ private fun SeatControls(
     StepButton(Offset(a.railX + .5f, a.guideTop), UP, side, "position", -.16f, ui, adjust, pose, guideStrong("position"))
     StepButton(Offset(a.railX + .5f, a.guideTop + 228f), DOWN, side, "position", .16f, ui, adjust, pose, guideStrong("position"))
     Handle(Offset(positionHandle.x + .5f, positionHandle.y), side, "position", ui, adjust, pose, if (selected) pulse.value else 1f)
-
-    StepButton(Offset(a.heightX + .5f, a.heightTop), UP, side, "height", .25f, ui, adjust, pose, guideStrong("height"))
-    StepButton(Offset(a.heightX + .5f, a.heightTop + 228f), DOWN, side, "height", -.25f, ui, adjust, pose, guideStrong("height"))
-    Handle(Offset(heightHandle.x + .5f, heightHandle.y), side, "height", ui, adjust, pose, if (selected) pulse.value else 1f)
 }
 
 private fun Modifier.seatDrag(
@@ -455,7 +440,7 @@ private fun Modifier.seatDrag(
             if (!c.pressed) break
             val d = c.position - down.position
             // Relative to .seat-stage (1740 × 654).
-            val delta = when (axis) { "recline" -> d.x / 1740f * (if (side == 0) -5.4f else 5.4f); "height" -> -d.y / 654f * 7.2f; else -> d.y / 654f * 7.2f }
+            val delta = when (axis) { "recline" -> d.x / 1740f * (if (side == 0) -5.4f else 5.4f); else -> d.y / 654f * 7.2f }
             adjust(side, axis, initial + delta); c.consume()
         }
         ui.active = null
@@ -472,7 +457,7 @@ private fun StepButton(
     center: Offset, rotation: Float, side: Int, axis: String, amount: Float, ui: SeatUi,
     adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float, color: Color,
 ) {
-    val limit = when (axis) { "position" -> POSITION_LIMIT; "recline" -> RECLINE_LIMIT; else -> HEIGHT_LIMIT }
+    val limit = if (axis == "position") POSITION_LIMIT else RECLINE_LIMIT
     val value = pose(side, axis)
     val enabled = if (amount > 0) value < limit.endInclusive else value > limit.start
     var down by remember { mutableStateOf(false) }

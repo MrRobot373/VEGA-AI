@@ -7,12 +7,24 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import android.util.Log
+import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.AndroidViewModel
+import com.gemai.demoui.platform.DeviceCaps
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.drop
+import org.json.JSONArray
+import org.json.JSONObject
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import com.gemai.gemcar.Outcome
+import com.gemai.gemcar.VehicleSim
+import com.gemai.gemcar.Zone
 import kotlin.math.max
 import kotlin.math.min
 
@@ -56,15 +68,50 @@ fun arrivalTime(minutes: Int): String {
 }
 
 /** All of the prototype's UI state (App.tsx plus each component's local state). */
-class Cockpit : ViewModel() {
+@OptIn(FlowPreview::class)
+class Cockpit(app: Application) : AndroidViewModel(app) {
     // App.tsx
     var expanded by mutableStateOf(false)
     var appToastOpen by mutableStateOf(false)
+    var profileName by mutableStateOf("Driver")
     var climateOpen by mutableStateOf(false)
-    var driverTemp by mutableFloatStateOf(20f)
-    var passengerTemp by mutableFloatStateOf(20f)
-    var fanLevel by mutableIntStateOf(2)
-    var climatePowered by mutableStateOf(true)
+
+    // ---- The car. Screens read [car] state through these properties and change it only through VehicleSim's
+    // actions, so taps (and later Gem's voice commands) follow the same rules.
+    val vehicle = VehicleSim()
+    /** Compose-visible copy of the car's state, refreshed after every action. */
+    var car by mutableStateOf(vehicle.state.value)
+        private set
+    private fun act(o: Outcome): Outcome {
+        car = vehicle.state.value
+        if (o is Outcome.Refused) flash(o.reason)
+        return o
+    }
+
+    var driverTemp: Float get() = car.climate.driverTemp; set(v) { act(vehicle.setTemperature(Zone.DRIVER, v)) }
+    var passengerTemp: Float get() = car.climate.passengerTemp; set(v) { act(vehicle.setTemperature(Zone.PASSENGER, v)) }
+    var fanLevel: Int get() = car.climate.fan; set(v) { act(vehicle.setFan(v)) }
+    var climatePowered: Boolean get() = car.climate.on; set(v) { act(vehicle.setClimateOn(v)) }
+    var acOn: Boolean get() = car.climate.ac; set(v) { act(vehicle.setAc(v)) }
+    var recirculate: Boolean get() = car.climate.recirculate; set(v) { act(vehicle.setRecirculate(v)) }
+    var frontDefrost: Boolean get() = car.climate.frontDefrost; set(v) { act(vehicle.setFrontDefrost(v)) }
+    var rearDefrost: Boolean get() = car.climate.rearDefrost; set(v) { act(vehicle.setRearDefrost(v)) }
+
+    var frunkOpen: Boolean get() = car.body.frunkOpen; set(v) { act(vehicle.setFrunkOpen(v)) }
+    var trunkOpen: Boolean get() = car.body.trunkOpen; set(v) { act(vehicle.setTrunkOpen(v)) }
+    var chargeOpen: Boolean get() = car.body.chargePortOpen; set(v) { act(vehicle.setChargePortOpen(v)) }
+    var doorsOpen: Boolean get() = car.body.doorsOpen; set(v) { act(vehicle.setDoorsOpen(v)) }
+    var sunroofOpen: Boolean get() = car.body.sunroofOpen; set(v) { act(vehicle.setSunroofOpen(v)) }
+    /** Bumped on every lock/unlock so the car can flash its lights. */
+    val lockPulse: Int get() = car.body.lockEvents
+    val locked: Boolean get() = car.body.locked
+
+    var moodOn: Boolean get() = car.mood.on; set(v) { act(vehicle.setMoodLight(v)) }
+    var moodColor: Int get() = car.mood.colorIndex; set(v) { act(vehicle.setMoodLight(car.mood.on, v)) }
+
+    /** Front seats: index 0 driver, 1 passenger. */
+    val seatPosition: List<Float> get() = listOf(car.seats.driverPosition, car.seats.passengerPosition)
+    val seatRecline: List<Float> get() = listOf(car.seats.driverRecline, car.seats.passengerRecline)
     var seatOpen by mutableStateOf(false)
     var selectedSeat by mutableIntStateOf(0)
     var settingsOpen by mutableStateOf(false)
@@ -74,8 +121,6 @@ class Cockpit : ViewModel() {
     var volume by mutableIntStateOf(65)
     var previousVolume = 65
     var volumeOpen by mutableStateOf(false)
-    var frontDefrost by mutableStateOf(false)
-    var rearDefrost by mutableStateOf(false)
     var feedback by mutableStateOf<String?>(null)
     var feedbackKey by mutableIntStateOf(0)
     private var feedbackJob: Job? = null
@@ -90,18 +135,6 @@ class Cockpit : ViewModel() {
     var musicPanel by mutableStateOf<String?>(null) // "player" | "search"
     var musicQuery by mutableStateOf("")
     val favorites = mutableStateListOf<Int>()
-
-    // VehicleModel cargo
-    var frunkOpen by mutableStateOf(false)
-    var trunkOpen by mutableStateOf(false)
-    var chargeOpen by mutableStateOf(false)
-    var doorsOpen by mutableStateOf(false)
-    var sunroofOpen by mutableStateOf(false)
-    /** Bumped on every lock/unlock so the car can flash its lights. */
-    var lockPulse by mutableIntStateOf(0)
-    /** The car starts locked (the status bar's padlock) although the "Lock doors" setting reads off until it is first touched. */
-    var lockTouched by mutableStateOf(false)
-    val locked: Boolean get() = if (lockTouched) flag("doorsLocked") else true
 
     // Navigate
     var camera by mutableStateOf(initialCamera)
@@ -129,10 +162,11 @@ class Cockpit : ViewModel() {
 
     fun toggleLock() = changeSetting("doorsLocked", !locked)
     /** Tapping Open on locked doors unlocks them first, like the car does. */
-    fun toggleDoors() { if (!doorsOpen && locked) changeSetting("doorsLocked", false); doorsOpen = !doorsOpen }
+    fun toggleDoors() { doorsOpen = !doorsOpen }
     fun toggleMood() { moodOn = !moodOn; if (moodOn) prefs["ambientLights"] = true }
-    fun pref(id: String): Any? = prefs[id]
-    fun flag(id: String): Boolean = prefs[id] == true
+    /** "Lock doors" shows the car's real lock state; everything else is a stored preference. */
+    fun pref(id: String): Any? = if (id == "doorsLocked") locked else prefs[id]
+    fun flag(id: String): Boolean = pref(id) == true
 
     fun notify(text: String) {
         settingsMessage = text
@@ -140,8 +174,8 @@ class Cockpit : ViewModel() {
         noticeJob = viewModelScope.launch { delay(2600); settingsMessage = "" }
     }
     fun changeSetting(id: String, value: Any) {
+        if (id == "doorsLocked") { act(vehicle.setLocked(value == true)); return }
         prefs[id] = value
-        if (id == "doorsLocked") { lockTouched = true; if (value == true) doorsOpen = false; lockPulse++ }
         if (id == "ambientLights" && value == false) moodOn = false
         if (id == "headlights" && value in listOf("Off", "Parking")) { prefs["frontFog"] = false; prefs["rearFog"] = false }
         if (id == "speedLimit" && value == true) prefs["acceleration"] = "Chill"
@@ -169,19 +203,42 @@ class Cockpit : ViewModel() {
     // ClimatePanel
     var ventX = mutableStateListOf(0f, 0f)
     var ventY = mutableStateListOf(0f, 0f)
-    var acOn by mutableStateOf(true)
-    var recirculate by mutableStateOf(false)
 
-    // SeatPanel
-    val seatPosition = mutableStateListOf(0f, 0f)
-    val seatRecline = mutableStateListOf(0f, 0f)
-    val seatHeight = mutableStateListOf(0f, 0f)
 
-    // Mood light (ambient trim glow in the climate cabin)
-    var moodOn by mutableStateOf(false)
-    var moodColor by mutableIntStateOf(0)
+    /** What this device can do (SIM, camera, overlay permission, RAM tier, …). */
+    val caps: DeviceCaps = DeviceCaps.detect(app)
+    private val store = CockpitStore(app)
+
+    private fun restore() {
+        val doc = store.read() ?: return
+        vehicle.restore(CockpitStore.carFromJson(doc.optJSONObject("car")))
+        car = vehicle.state.value
+        prefs.putAll(CockpitStore.prefsFromJson(doc.optJSONObject("prefs")))
+        doc.optJSONArray("keys")?.let { a ->
+            keys.clear()
+            for (i in 0 until a.length()) a.optJSONObject(i)?.let { keys.add(KeyEntry(it.optLong("id"), it.optString("name"), it.optString("type"))) }
+        }
+        volume = doc.optInt("volume", volume).coerceIn(0, 100)
+        doc.optJSONArray("favorites")?.let { a -> favorites.clear(); for (i in 0 until a.length()) a.optInt(i, -1).takeIf { it in songs.indices }?.let(favorites::add) }
+        mapLabels = doc.optBoolean("mapLabels", mapLabels); mapBuildings = doc.optBoolean("mapBuildings", mapBuildings)
+        profileName = doc.optString("profile", profileName).ifBlank { "Driver" }
+    }
+
+    private fun snapshot() = JSONObject().apply {
+        put("car", CockpitStore.carToJson(car))
+        put("prefs", CockpitStore.prefsToJson(prefs.toMap()))
+        put("keys", JSONArray(keys.map { JSONObject().put("id", it.id).put("name", it.name).put("type", it.type) }))
+        put("volume", volume); put("favorites", JSONArray(favorites.toList()))
+        put("mapLabels", mapLabels); put("mapBuildings", mapBuildings); put("profile", profileName)
+    }
 
     init {
+        restore()
+        Log.i("Cockpit", "Device: ${caps.summary()}")
+        // Save half a second after anything a real car would remember changes.
+        viewModelScope.launch { snapshotFlow { snapshot().toString() }.drop(1).debounce(500).collect { store.write(JSONObject(it)) } }
+        // Changes that do not come from these screens (Gem, the presenter panel) still reach them.
+        viewModelScope.launch { vehicle.state.collect { car = it } }
         viewModelScope.launch {
             var last = System.nanoTime()
             while (isActive) {
@@ -272,10 +329,9 @@ class Cockpit : ViewModel() {
 
     // ---- Seats
     fun setSeat(side: Int, position: Float? = null, recline: Float? = null) {
-        position?.let { seatPosition[side] = it.coerceIn(-1f, 1f) }
-        recline?.let { seatRecline[side] = it.coerceIn(-.16f, .48f) }
+        act(vehicle.setSeat(if (side == 0) Zone.DRIVER else Zone.PASSENGER, position, recline))
     }
-    fun resetSeats() { seatPosition[0] = 0f; seatPosition[1] = 0f; seatRecline[0] = 0f; seatRecline[1] = 0f }
+    fun resetSeats() { act(vehicle.resetSeats()) }
 
     fun clampVent(v: Float) = max(-1f, min(1f, v))
 }
