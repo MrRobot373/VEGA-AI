@@ -1,0 +1,98 @@
+package com.gemai.gemcar
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class VehicleSim2Test {
+    private val car = VehicleSim()
+    private val s get() = car.state.value
+    private fun refused(o: Outcome) = o is Outcome.Refused
+
+    @Test fun windowsNeedAnUnlockedCarAndCloseOnLock() {
+        assertTrue(refused(car.setWindow(WindowPos.FRONT_LEFT, 1f)))
+        car.setLocked(false)
+        assertEquals(Outcome.Done, car.setWindow(null, .5f))
+        assertEquals(.5f, s.windows.rr, 0f)
+        car.setLocked(true)
+        assertFalse(s.windows.anyOpen)
+    }
+
+    @Test fun chargingNeedsPortAndCableAndStopsAtTheLimit() {
+        assertTrue(refused(car.setCharging(true)))
+        car.setChargePortOpen(true)
+        assertEquals(Outcome.Done, car.plug(true))
+        assertTrue(refused(car.setChargePortOpen(false)))
+        car.setBattery(89.9f); car.setChargeLimit(90)
+        assertEquals(Outcome.Done, car.setCharging(true))
+        car.tick(600f)
+        assertEquals(90f, s.energy.batteryPct, 0f)
+        assertFalse(s.energy.charging)
+    }
+
+    @Test fun chargeLimitRoundsToFive() {
+        car.setChargeLimit(83); assertEquals(85, s.energy.chargeLimit)
+        car.setChargeLimit(10); assertEquals(50, s.energy.chargeLimit)
+    }
+
+    @Test fun cannotDriveOffWithDoorsOpenOrPluggedIn() {
+        car.setDoorsOpen(true)
+        assertTrue(refused(car.drive(Gear.D, 10)))
+        car.setDoorsOpen(false)
+        car.setChargePortOpen(true); car.plug(true)
+        assertTrue(refused(car.drive(Gear.D, 10)))
+        car.plug(false)
+        assertEquals(Outcome.Done, car.drive(Gear.D, 30))
+        assertEquals(Gear.D, s.gear)
+    }
+
+    @Test fun drivingUsesBatteryAndWarnsWhenLow() {
+        car.setBattery(21f)
+        car.drive(Gear.D, 100)
+        car.tick(3600f)
+        assertTrue(s.energy.batteryPct < 21f - 20f)
+        assertTrue("Battery low" in s.warnings || "Battery very low" in s.warnings)
+    }
+
+    @Test fun warningsForBeltAndTyres() {
+        car.drive(Gear.D, 20); car.setBelt(false, true)
+        assertTrue("Fasten seat belt" in s.warnings)
+        car.setTyres(Tyres(2.9f, 2.9f, 2.0f, 2.9f))
+        assertTrue("Low tyre pressure" in s.warnings)
+    }
+
+    @Test fun seatMemorySaveAndRecall() {
+        assertTrue(refused(car.recallSeatMemory(1)))
+        car.setSeat(Zone.DRIVER, .6f, .3f); car.saveSeatMemory(1)
+        car.setSeat(Zone.DRIVER, -.5f, 0f)
+        car.recallSeatMemory(1)
+        assertEquals(.6f, s.seats.driverPosition, 0f)
+        car.drive(Gear.D, 30)
+        assertTrue(refused(car.recallSeatMemory(1)))
+    }
+
+    @Test fun maxAcAndSyncAndAuto() {
+        car.setMaxAc(true)
+        assertEquals(Climate.TEMP_MIN, s.climate.driverTemp, 0f); assertEquals(3, s.climate.fan)
+        car.setFan(2); assertFalse(s.comfort.maxAc.and(s.comfort.auto))
+        car.setTempSync(true); car.setTemperature(Zone.DRIVER, 24f)
+        assertEquals(24f, s.climate.passengerTemp, 0f)
+        assertTrue(refused(car.setAirflow(false, false, false)))
+    }
+
+    @Test fun washerAndHighBeam() {
+        car.setWasherFluid(0)
+        assertTrue(refused(car.washWindshield()))
+        car.setHeadlights(HeadlightMode.OFF); car.setHighBeam(true)
+        assertEquals(HeadlightMode.ON, s.lights.headlights); assertTrue(s.lights.highBeam)
+        car.setHeadlights(HeadlightMode.PARKING); assertFalse(s.lights.highBeam)
+    }
+
+    @Test fun cabinDriftsTowardTheSetting() {
+        car.setTemperature(Zone.DRIVER, 24f); car.setTemperature(Zone.PASSENGER, 24f)
+        val before = s.cabinTemp
+        car.tick(120f)
+        assertTrue(s.cabinTemp > before && s.cabinTemp < 24f)
+    }
+}

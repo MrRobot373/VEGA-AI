@@ -1,5 +1,6 @@
 package com.gemai.gemcar
 
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
@@ -15,6 +16,8 @@ import kotlinx.coroutines.flow.StateFlow
  */
 interface GemCar {
     val state: StateFlow<CarState>
+    /** One-off things worth a chime or a spoken note (lock, charge started, a warning, a refusal). */
+    val events: SharedFlow<CarEvent>
 
     // Body
     fun setLocked(locked: Boolean): Outcome
@@ -43,6 +46,89 @@ interface GemCar {
     // Lighting
     /** [rgb] is any colour as 0xRRGGBB (the alpha byte is ignored); null keeps the current colour. */
     fun setMoodLight(on: Boolean, rgb: Int? = null): Outcome
+    fun setHazard(on: Boolean): Outcome
+    fun setHeadlights(mode: HeadlightMode): Outcome
+    fun setHighBeam(on: Boolean): Outcome
+
+    // Windows and wipers
+    /** [open] is 0 (closed) .. 1 (fully open). [which] null moves all four. */
+    fun setWindow(which: WindowPos?, open: Float): Outcome
+    fun setWipers(mode: WiperMode): Outcome
+    /** One squirt of washer fluid with a wipe. */
+    fun washWindshield(): Outcome
+    /** Rear doors can only be opened from outside and rear windows are locked from the rear. */
+    fun setChildLock(on: Boolean): Outcome
+
+    // Charging
+    fun setChargeLimit(percent: Int): Outcome
+    /** Starts or stops charging; needs the port open and a cable plugged in. */
+    fun setCharging(on: Boolean): Outcome
+
+    // Comfort
+    fun setSeatHeat(seat: Zone, level: Int): Outcome
+    fun setSeatVentilation(seat: Zone, level: Int): Outcome
+    fun setSteeringHeat(on: Boolean): Outcome
+    /** Stores the driver's seat pose in slot 0..2. */
+    fun saveSeatMemory(slot: Int): Outcome
+    fun recallSeatMemory(slot: Int): Outcome
+    fun setEasyEntry(on: Boolean): Outcome
+    fun setClimateAuto(on: Boolean): Outcome
+    fun setMaxAc(on: Boolean): Outcome
+    fun setAirflow(face: Boolean, feet: Boolean, windshield: Boolean): Outcome
+    fun setTempSync(on: Boolean): Outcome
+}
+
+enum class HeadlightMode { OFF, PARKING, AUTO, ON }
+enum class WiperMode { OFF, AUTO, LOW, HIGH }
+enum class WindowPos { FRONT_LEFT, FRONT_RIGHT, REAR_LEFT, REAR_RIGHT }
+
+enum class CarEvent { LOCKED, UNLOCKED, CHARGE_STARTED, CHARGE_DONE, WARNING, REFUSED, PLUGGED, UNPLUGGED }
+
+data class Windows(val fl: Float = 0f, val fr: Float = 0f, val rl: Float = 0f, val rr: Float = 0f) {
+    fun of(p: WindowPos) = when (p) { WindowPos.FRONT_LEFT -> fl; WindowPos.FRONT_RIGHT -> fr; WindowPos.REAR_LEFT -> rl; WindowPos.REAR_RIGHT -> rr }
+    fun with(p: WindowPos, v: Float) = when (p) { WindowPos.FRONT_LEFT -> copy(fl = v); WindowPos.FRONT_RIGHT -> copy(fr = v); WindowPos.REAR_LEFT -> copy(rl = v); WindowPos.REAR_RIGHT -> copy(rr = v) }
+    val anyOpen get() = fl > 0f || fr > 0f || rl > 0f || rr > 0f
+}
+
+data class Lights(val hazard: Boolean = false, val headlights: HeadlightMode = HeadlightMode.AUTO, val highBeam: Boolean = false)
+
+data class Wipers(val mode: WiperMode = WiperMode.OFF, val washEvents: Int = 0, val fluidPct: Int = 80)
+
+data class Energy(
+    val batteryPct: Float = 100f,
+    val plugged: Boolean = false,
+    val charging: Boolean = false,
+    val chargeLimit: Int = 90,
+    /** kW going into the battery while charging. */
+    val chargeKw: Float = 0f,
+) {
+    /** Estimated range; a typical mixed-driving figure of 4.4 km per percent. */
+    val rangeKm: Int get() = (batteryPct * 4.4f).toInt()
+    companion object { const val AC_KW = 11f; const val KM_PER_PCT = 4.4f }
+}
+
+/** Tyre pressures in bar. */
+data class Tyres(val fl: Float = 2.97f, val fr: Float = 3.03f, val rl: Float = 3.03f, val rr: Float = 3.03f) {
+    val lowest get() = minOf(fl, fr, rl, rr)
+    val low get() = lowest < LOW_BAR
+    companion object { const val LOW_BAR = 2.4f }
+}
+
+data class Comfort(
+    val heatDriver: Int = 0, val heatPassenger: Int = 0,
+    val ventDriver: Int = 0, val ventPassenger: Int = 0,
+    val steeringHeat: Boolean = false,
+    val easyEntry: Boolean = true,
+    /** Three driver-seat memories as (position, recline); null when empty. */
+    val memory: List<Pair<Float, Float>?> = listOf(null, null, null),
+    val auto: Boolean = false,
+    val maxAc: Boolean = false,
+    val airFace: Boolean = true, val airFeet: Boolean = false, val airWindshield: Boolean = false,
+    val tempSync: Boolean = false,
+    val driverBelted: Boolean = true, val passengerBelted: Boolean = true,
+) {
+    fun heat(z: Zone) = if (z == Zone.DRIVER) heatDriver else heatPassenger
+    fun vent(z: Zone) = if (z == Zone.DRIVER) ventDriver else ventPassenger
 }
 
 enum class Zone { DRIVER, PASSENGER }
@@ -61,8 +147,27 @@ data class CarState(
     val climate: Climate = Climate(),
     val seats: Seats = Seats(),
     val mood: MoodLight = MoodLight(),
+    val windows: Windows = Windows(),
+    val wipers: Wipers = Wipers(),
+    val lights: Lights = Lights(),
+    val childLock: Boolean = false,
+    val energy: Energy = Energy(),
+    val tyres: Tyres = Tyres(),
+    val comfort: Comfort = Comfort(),
+    val outsideTemp: Float = 17f,
+    val cabinTemp: Float = 20f,
 ) {
     val parked: Boolean get() = gear == Gear.P && speedKmh == 0
+
+    /** Things the driver should know about, most urgent first. */
+    val warnings: List<String> get() = buildList {
+        if (!parked && (body.doorsOpen)) add("Door open")
+        if (!parked && (body.frunkOpen || body.trunkOpen)) add("Trunk open")
+        if (!parked && !comfort.driverBelted) add("Fasten seat belt")
+        if (energy.batteryPct <= 10f) add("Battery very low") else if (energy.batteryPct <= 20f) add("Battery low")
+        if (tyres.low) add("Low tyre pressure")
+        if (wipers.fluidPct <= 10) add("Washer fluid low")
+    }
 }
 
 data class Body(

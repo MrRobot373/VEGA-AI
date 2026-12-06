@@ -25,7 +25,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import com.gemai.gemcar.HeadlightMode
 import com.gemai.gemcar.Outcome
+import com.gemai.gemcar.WiperMode
+import com.gemai.gemcar.WindowPos
 import com.gemai.gemcar.VehicleSim
 import com.gemai.gemcar.Zone
 import kotlin.math.max
@@ -85,6 +88,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     /** Compose-visible copy of the car's state, refreshed after every action. */
     var car by mutableStateOf(vehicle.state.value)
         private set
+    fun act2(o: Outcome) { act(o) }
     private fun act(o: Outcome): Outcome {
         car = vehicle.state.value
         if (o is Outcome.Refused) flash(o.reason)
@@ -108,6 +112,31 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     /** Bumped on every lock/unlock so the car can flash its lights. */
     val lockPulse: Int get() = car.body.lockEvents
     val locked: Boolean get() = car.body.locked
+
+    // Lights, windows, wipers, energy, comfort (see GemCar). Reads come from [car]; changes go through the simulator.
+    val hazard get() = car.lights.hazard
+    fun toggleHazard() { act(vehicle.setHazard(!car.lights.hazard)) }
+    fun setHeadlights(m: HeadlightMode) { act(vehicle.setHeadlights(m)) }
+    fun setWindow(p: WindowPos?, open: Float) { act(vehicle.setWindow(p, open)) }
+    fun setWipers(m: WiperMode) { act(vehicle.setWipers(m)) }
+    fun wash() { act(vehicle.washWindshield()) }
+    fun setChildLock(on: Boolean) { act(vehicle.setChildLock(on)) }
+    fun setChargeLimit(p: Int) { act(vehicle.setChargeLimit(p)) }
+    fun setCharging(on: Boolean) { act(vehicle.setCharging(on)) }
+    fun setSeatHeat(z: Zone, l: Int) { act(vehicle.setSeatHeat(z, l)) }
+    fun setSeatVent(z: Zone, l: Int) { act(vehicle.setSeatVentilation(z, l)) }
+    fun setSteeringHeat(on: Boolean) { act(vehicle.setSteeringHeat(on)) }
+    fun saveMemory(i: Int) { act(vehicle.saveSeatMemory(i)); flash("Seat saved to memory ${i + 1}") }
+    fun recallMemory(i: Int) { act(vehicle.recallSeatMemory(i)) }
+    fun setEasyEntry(on: Boolean) { act(vehicle.setEasyEntry(on)) }
+    fun setClimateAuto(on: Boolean) { act(vehicle.setClimateAuto(on)) }
+    fun setMaxAc(on: Boolean) { act(vehicle.setMaxAc(on)) }
+    fun setAirflow(face: Boolean, feet: Boolean, ws: Boolean) { act(vehicle.setAirflow(face, feet, ws)) }
+    fun setTempSync(on: Boolean) { act(vehicle.setTempSync(on)) }
+    /** Hidden presenter panel (long-press the gear letter). */
+    var presenterOpen by mutableStateOf(false)
+    /** A page of the car-status screen: "controls", "energy", "monitor". null = closed. */
+    var carScreen by mutableStateOf<String?>(null)
 
     /** The mood light's colour wheel is showing in the climate drawer. */
     var moodPickerOpen by mutableStateOf(false)
@@ -174,7 +203,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun toggleDoors() { doorsOpen = !doorsOpen }
     fun toggleMood() { moodOn = !moodOn; if (moodOn) prefs["ambientLights"] = true }
     /** "Lock doors" shows the car's real lock state; everything else is a stored preference. */
-    fun pref(id: String): Any? = if (id == "doorsLocked") locked else prefs[id]
+    fun pref(id: String): Any? = if (id == "doorsLocked") locked else simPref(id) ?: prefs[id]
     fun flag(id: String): Boolean = pref(id) == true
 
     fun notify(text: String) {
@@ -182,7 +211,92 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         noticeJob?.cancel()
         noticeJob = viewModelScope.launch { delay(2600); settingsMessage = "" }
     }
+    private val winIds = mapOf("winFL" to WindowPos.FRONT_LEFT, "winFR" to WindowPos.FRONT_RIGHT, "winRL" to WindowPos.REAR_LEFT, "winRR" to WindowPos.REAR_RIGHT)
+    private fun level(v: Any?) = if (v == "Off") 0 else (v as? String)?.toIntOrNull() ?: 0
+    private fun lvl(i: Int) = if (i == 0) "Off" else "$i"
+    private val psiUnit get() = prefs["pressureUnit"] == "PSI"
+    private fun tyre(b: Float) = if (psiUnit) "${Math.round(b * 14.5038f)} psi" else String.format(java.util.Locale.US, "%.1f bar", b)
+
+    /** Settings that are really the car's state; null for ordinary stored preferences. */
+    private fun simPref(id: String): Any? {
+        val c = car
+        winIds[id]?.let { return (c.windows.of(it) * 100f) }
+        return when (id) {
+            "heatD" -> lvl(c.comfort.heatDriver); "heatP" -> lvl(c.comfort.heatPassenger)
+            "ventD" -> lvl(c.comfort.ventDriver); "ventP" -> lvl(c.comfort.ventPassenger)
+            "steeringHeat" -> c.comfort.steeringHeat; "easyEntry" -> c.comfort.easyEntry
+            "climateAuto" -> c.comfort.auto; "maxAc" -> c.comfort.maxAc; "tempSync" -> c.comfort.tempSync
+            "airFace" -> c.comfort.airFace; "airFeet" -> c.comfort.airFeet; "airWindshield" -> c.comfort.airWindshield
+            "wiperMode" -> c.wipers.mode.name.lowercase().replaceFirstChar { it.uppercase() }
+            "hazard" -> c.lights.hazard
+            "headlights" -> c.lights.headlights.name.lowercase().replaceFirstChar { it.uppercase() }
+            "childLock" -> if (c.childLock) "Both" else "Off"
+            "chargeLimit" -> c.energy.chargeLimit.toFloat()
+            else -> null
+        }
+    }
+
+    /** Read-only values for the Energy and Monitor pages. */
+    fun info(id: String): String {
+        val c = car
+        return when (id) {
+            "iBattery" -> "${c.energy.batteryPct.toInt()}%"
+            "iRange" -> "${c.energy.rangeKm} km"
+            "iCharge" -> if (c.energy.charging) "Charging · ${c.energy.chargeKw.toInt()} kW" else if (c.energy.plugged) "Plugged in" else "Not connected"
+            "iPort" -> if (c.body.chargePortOpen) "Open" else "Closed"
+            "iWarn" -> c.warnings.ifEmpty { listOf("None") }.joinToString(" · ")
+            "tFL" -> tyre(c.tyres.fl); "tFR" -> tyre(c.tyres.fr); "tRL" -> tyre(c.tyres.rl); "tRR" -> tyre(c.tyres.rr)
+            "iOutside" -> "${c.outsideTemp.toInt()} °C"
+            "iCabin" -> String.format(java.util.Locale.US, "%.1f °C", c.cabinTemp)
+            "iBelt" -> if (c.comfort.driverBelted && c.comfort.passengerBelted) "Fastened" else "Not fastened"
+            "iFluid" -> "${c.wipers.fluidPct}%"
+            else -> ""
+        }
+    }
+
+    /** Status text on a Comfort/Windows/Energy action row. */
+    fun actionStatus(id: String): String? = when {
+        id.startsWith("mem") -> if (car.comfort.memory[id.last() - '0'] != null) "Saved" else "Empty"
+        id == "chargeToggle" -> if (car.energy.charging) "Charging" else "Stopped"
+        id == "washer" -> "${car.wipers.fluidPct}%"
+        else -> null
+    }
+
+    /** Handles tap actions on the car pages; false when [id] is not one of them. */
+    fun carAction(id: String): Boolean {
+        when {
+            id.startsWith("mem") -> recallMemory(id.last() - '0')
+            id.startsWith("save") -> saveMemory(id.last() - '0')
+            id == "winAll" -> setWindow(null, 0f)
+            id == "washer" -> wash()
+            id == "chargeToggle" -> setCharging(!car.energy.charging)
+            else -> return false
+        }
+        return true
+    }
+
+    private fun simSet(id: String, v: Any): Boolean {
+        winIds[id]?.let { setWindow(it, ((v as? Number)?.toFloat() ?: 0f) / 100f); return true }
+        when (id) {
+            "heatD" -> setSeatHeat(Zone.DRIVER, level(v)); "heatP" -> setSeatHeat(Zone.PASSENGER, level(v))
+            "ventD" -> setSeatVent(Zone.DRIVER, level(v)); "ventP" -> setSeatVent(Zone.PASSENGER, level(v))
+            "steeringHeat" -> setSteeringHeat(v == true); "easyEntry" -> setEasyEntry(v == true)
+            "climateAuto" -> setClimateAuto(v == true); "maxAc" -> setMaxAc(v == true); "tempSync" -> setTempSync(v == true)
+            "airFace" -> setAirflow(v == true, car.comfort.airFeet, car.comfort.airWindshield)
+            "airFeet" -> setAirflow(car.comfort.airFace, v == true, car.comfort.airWindshield)
+            "airWindshield" -> setAirflow(car.comfort.airFace, car.comfort.airFeet, v == true)
+            "wiperMode" -> setWipers(WiperMode.valueOf((v as String).uppercase()))
+            "hazard" -> act(vehicle.setHazard(v == true))
+            "headlights" -> setHeadlights(HeadlightMode.valueOf((v as String).uppercase()))
+            "childLock" -> setChildLock(v != "Off")
+            "chargeLimit" -> setChargeLimit((v as Number).toInt())
+            else -> return false
+        }
+        return true
+    }
+
     fun changeSetting(id: String, value: Any) {
+        if (simSet(id, value)) { if (id == "headlights" && value in listOf("Off", "Parking")) { prefs["frontFog"] = false; prefs["rearFog"] = false }; return }
         if (id == "doorsLocked") { act(vehicle.setLocked(value == true)); return }
         prefs[id] = value
         if (id == "ambientLights" && value == false) moodOn = false
@@ -190,6 +304,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         if (id == "speedLimit" && value == true) prefs["acceleration"] = "Chill"
     }
     fun settingAction(id: String, title: String) {
+        if (carAction(id)) return
         when (id) {
             "glovebox" -> { val open = flag("glovebox"); changeSetting("glovebox", !open); notify(if (open) "Glovebox closed · Demo" else "Glovebox open · Demo") }
             "saveClip" -> notify(if (pref("dashcam") == "Off") "Turn on Dashcam first" else "Clip-saving flow complete")
@@ -315,6 +430,20 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch { snapshotFlow { snapshot().toString() }.drop(1).debounce(500).collect { store.write(JSONObject(it)) } }
         // Changes that do not come from these screens (Gem, the presenter panel) still reach them.
         viewModelScope.launch { vehicle.state.collect { car = it } }
+        // The simulated car lives on: charging, battery use and the cabin temperature move with time.
+        viewModelScope.launch { while (isActive) { delay(1000); vehicle.tick(if (system.fixed) 0f else 1f) } }
+        viewModelScope.launch {
+            vehicle.events.collect { e ->
+                when (e) {
+                    com.gemai.gemcar.CarEvent.CHARGE_DONE -> flash("Charging complete")
+                    com.gemai.gemcar.CarEvent.CHARGE_STARTED -> flash("Charging started")
+                    com.gemai.gemcar.CarEvent.PLUGGED -> flash("Charger connected")
+                    com.gemai.gemcar.CarEvent.UNPLUGGED -> flash("Charger disconnected")
+                    com.gemai.gemcar.CarEvent.WARNING -> car.warnings.firstOrNull()?.let { flash(it) }
+                    else -> {}
+                }
+            }
+        }
         viewModelScope.launch {
             var last = System.nanoTime()
             while (isActive) {

@@ -1,6 +1,8 @@
 package com.gemai.gemcar
 
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlin.math.roundToInt
@@ -13,6 +15,9 @@ import kotlin.math.roundToInt
 class VehicleSim(initial: CarState = CarState()) : GemCar {
     private val flow = MutableStateFlow(initial)
     override val state: StateFlow<CarState> = flow
+    private val bus = MutableSharedFlow<CarEvent>(extraBufferCapacity = 32)
+    override val events: SharedFlow<CarEvent> = bus
+    private fun refuse(reason: String): Outcome { bus.tryEmit(CarEvent.REFUSED); return Outcome.Refused(reason) }
 
     private val now get() = flow.value
 
@@ -20,11 +25,14 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     private inline fun climate(change: (Climate) -> Climate): Outcome { flow.update { it.copy(climate = change(it.climate)) }; return Outcome.Done }
 
     private fun needsPark(opening: Boolean, what: String): Outcome? =
-        if (opening && !now.parked) Outcome.Refused("Shift to Park to open the $what") else null
+        if (opening && !now.parked) Outcome.Refused("Shift to Park to open the $what").also { bus.tryEmit(CarEvent.REFUSED) } else null
 
     // ---- Body
-    override fun setLocked(locked: Boolean) = body {
-        it.copy(locked = locked, doorsOpen = if (locked) false else it.doorsOpen, lockEvents = it.lockEvents + 1)
+    override fun setLocked(locked: Boolean): Outcome {
+        // Locking from the screen or by voice also closes windows and sunroof, like comfort-close.
+        if (locked) flow.update { it.copy(windows = Windows(), body = it.body.copy(sunroofOpen = false)) }
+        bus.tryEmit(if (locked) CarEvent.LOCKED else CarEvent.UNLOCKED)
+        return body { it.copy(locked = locked, doorsOpen = if (locked) false else it.doorsOpen, lockEvents = it.lockEvents + 1) }
     }
 
     override fun setDoorsOpen(open: Boolean): Outcome {
@@ -35,7 +43,11 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
 
     override fun setFrunkOpen(open: Boolean) = needsPark(open, "front trunk") ?: body { it.copy(frunkOpen = open) }
     override fun setTrunkOpen(open: Boolean) = needsPark(open, "trunk") ?: body { it.copy(trunkOpen = open) }
-    override fun setChargePortOpen(open: Boolean) = needsPark(open, "charge port") ?: body { it.copy(chargePortOpen = open) }
+    override fun setChargePortOpen(open: Boolean): Outcome {
+        needsPark(open, "charge port")?.let { return it }
+        if (!open && now.energy.plugged) return refuse("Unplug the charger first")
+        return body { it.copy(chargePortOpen = open) }
+    }
     override fun setSunroofOpen(open: Boolean) = body { it.copy(sunroofOpen = open) }
 
     // ---- Climate
@@ -43,10 +55,14 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
 
     override fun setTemperature(zone: Zone, celsius: Float): Outcome {
         val t = ((celsius * 2).roundToInt() / 2f).coerceIn(Climate.TEMP_MIN, Climate.TEMP_MAX)
-        return climate { if (zone == Zone.DRIVER) it.copy(driverTemp = t) else it.copy(passengerTemp = t) }
+        val sync = now.comfort.tempSync
+        return climate { if (sync) it.copy(driverTemp = t, passengerTemp = t) else if (zone == Zone.DRIVER) it.copy(driverTemp = t) else it.copy(passengerTemp = t) }
     }
 
-    override fun setFan(level: Int) = climate { it.copy(fan = level.coerceIn(1, Climate.FAN_MAX), on = true) }
+    override fun setFan(level: Int): Outcome {
+        flow.update { it.copy(comfort = it.comfort.copy(auto = false, maxAc = false), climate = it.climate.copy(fan = level.coerceIn(1, Climate.FAN_MAX), on = true)) }
+        return Outcome.Done
+    }
     override fun setAc(on: Boolean) = climate { it.copy(ac = on) }
     override fun setRecirculate(on: Boolean) = climate { it.copy(recirculate = on) }
     override fun setFrontDefrost(on: Boolean) = climate { it.copy(frontDefrost = on) }
@@ -71,14 +87,149 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         return Outcome.Done
     }
 
+    override fun setHazard(on: Boolean) = lights { it.copy(hazard = on) }
+    override fun setHeadlights(mode: HeadlightMode) = lights { it.copy(headlights = mode, highBeam = it.highBeam && (mode == HeadlightMode.AUTO || mode == HeadlightMode.ON)) }
+    override fun setHighBeam(on: Boolean) = lights { it.copy(highBeam = on, headlights = if (on && it.headlights != HeadlightMode.AUTO) HeadlightMode.ON else it.headlights) }
+    private inline fun lights(change: (Lights) -> Lights): Outcome { flow.update { it.copy(lights = change(it.lights)) }; return Outcome.Done }
+
+    // ---- Windows and wipers
+    override fun setWindow(which: WindowPos?, open: Float): Outcome {
+        val v = open.coerceIn(0f, 1f)
+        if (v > 0f && now.body.locked) return refuse("Unlock the car to open the windows")
+        flow.update { s -> s.copy(windows = if (which == null) Windows(v, v, v, v) else s.windows.with(which, v)) }
+        return Outcome.Done
+    }
+
+    override fun setWipers(mode: WiperMode): Outcome { flow.update { it.copy(wipers = it.wipers.copy(mode = mode)) }; return Outcome.Done }
+
+    override fun washWindshield(): Outcome {
+        if (now.wipers.fluidPct <= 0) return refuse("Washer fluid is empty")
+        flow.update { it.copy(wipers = it.wipers.copy(washEvents = it.wipers.washEvents + 1, fluidPct = (it.wipers.fluidPct - 1).coerceAtLeast(0))) }
+        return Outcome.Done
+    }
+
+    override fun setChildLock(on: Boolean): Outcome { flow.update { it.copy(childLock = on) }; return Outcome.Done }
+
+    // ---- Charging
+    override fun setChargeLimit(percent: Int): Outcome {
+        val p = ((percent + 2) / 5 * 5).coerceIn(50, 100)
+        flow.update { it.copy(energy = it.energy.copy(chargeLimit = p)) }
+        return Outcome.Done
+    }
+
+    override fun setCharging(on: Boolean): Outcome {
+        val e = now.energy
+        if (on) {
+            if (!now.body.chargePortOpen) return refuse("Open the charge port first")
+            if (!e.plugged) return refuse("Plug in the charger first")
+            if (e.batteryPct >= e.chargeLimit) return refuse("Battery is already at the ${e.chargeLimit}% limit")
+        }
+        flow.update { it.copy(energy = e.copy(charging = on, chargeKw = if (on) Energy.AC_KW else 0f)) }
+        if (on) bus.tryEmit(CarEvent.CHARGE_STARTED)
+        return Outcome.Done
+    }
+
+    // ---- Comfort
+    private inline fun comfort(change: (Comfort) -> Comfort): Outcome { flow.update { it.copy(comfort = change(it.comfort)) }; return Outcome.Done }
+
+    override fun setSeatHeat(seat: Zone, level: Int): Outcome {
+        val l = level.coerceIn(0, 3)
+        return comfort { if (seat == Zone.DRIVER) it.copy(heatDriver = l) else it.copy(heatPassenger = l) }
+    }
+    override fun setSeatVentilation(seat: Zone, level: Int): Outcome {
+        val l = level.coerceIn(0, 3)
+        return comfort { if (seat == Zone.DRIVER) it.copy(ventDriver = l) else it.copy(ventPassenger = l) }
+    }
+    override fun setSteeringHeat(on: Boolean) = comfort { it.copy(steeringHeat = on) }
+
+    override fun saveSeatMemory(slot: Int): Outcome {
+        if (slot !in 0..2) return refuse("Memory slots are 1 to 3")
+        val pose = now.seats.driverPosition to now.seats.driverRecline
+        return comfort { it.copy(memory = it.memory.toMutableList().also { m -> m[slot] = pose }) }
+    }
+
+    override fun recallSeatMemory(slot: Int): Outcome {
+        val pose = now.comfort.memory.getOrNull(slot) ?: return refuse("Memory ${slot + 1} is empty")
+        if (!now.parked) return refuse("Park to move the seat")
+        return setSeat(Zone.DRIVER, pose.first, pose.second)
+    }
+
+    override fun setEasyEntry(on: Boolean) = comfort { it.copy(easyEntry = on) }
+
+    override fun setClimateAuto(on: Boolean): Outcome {
+        flow.update { it.copy(comfort = it.comfort.copy(auto = on, maxAc = it.comfort.maxAc && !on), climate = if (on) it.climate.copy(on = true, ac = true) else it.climate) }
+        return Outcome.Done
+    }
+
+    override fun setMaxAc(on: Boolean): Outcome {
+        flow.update { s ->
+            if (on) s.copy(comfort = s.comfort.copy(maxAc = true, auto = false), climate = s.climate.copy(on = true, ac = true, fan = Climate.FAN_MAX, driverTemp = Climate.TEMP_MIN, passengerTemp = Climate.TEMP_MIN))
+            else s.copy(comfort = s.comfort.copy(maxAc = false))
+        }
+        return Outcome.Done
+    }
+
+    override fun setAirflow(face: Boolean, feet: Boolean, windshield: Boolean) =
+        if (!face && !feet && !windshield) refuse("Choose at least one air direction")
+        else comfort { it.copy(airFace = face, airFeet = feet, airWindshield = windshield) }
+
+    override fun setTempSync(on: Boolean): Outcome {
+        flow.update { s -> s.copy(comfort = s.comfort.copy(tempSync = on), climate = if (on) s.climate.copy(passengerTemp = s.climate.driverTemp) else s.climate) }
+        return Outcome.Done
+    }
+
     // ---- Simulation only (the presenter panel and tests drive these)
-    fun drive(gear: Gear, speedKmh: Int) {
+    fun drive(gear: Gear, speedKmh: Int): Outcome {
+        val b = now.body
+        if (now.parked && gear != Gear.P) {
+            if (b.doorsOpen) return refuse("Close the doors before driving")
+            if (b.frunkOpen || b.trunkOpen) return refuse("Close the trunk before driving")
+            if (now.energy.plugged) return refuse("Unplug the charger before driving")
+        }
         flow.update { s ->
             val moving = gear != Gear.P || speedKmh > 0
             // Shifting out of Park locks the car, as most cars do by default.
-            val b = if (moving && s.parked) s.body.copy(locked = true, lockEvents = s.body.lockEvents + if (s.body.locked) 0 else 1) else s.body
-            s.copy(gear = gear, speedKmh = if (gear == Gear.P) 0 else speedKmh.coerceAtLeast(0), body = b)
+            val body = if (moving && s.parked) s.body.copy(locked = true, lockEvents = s.body.lockEvents + if (s.body.locked) 0 else 1) else s.body
+            s.copy(gear = gear, speedKmh = if (gear == Gear.P) 0 else speedKmh.coerceAtLeast(0), body = body)
         }
+        if (now.warnings.isNotEmpty() && !now.parked) bus.tryEmit(CarEvent.WARNING)
+        return Outcome.Done
+    }
+
+    /** Presenter and test controls: things a real car measures rather than being told. */
+    fun setBattery(pct: Float) { flow.update { it.copy(energy = it.energy.copy(batteryPct = pct.coerceIn(0f, 100f))) } }
+    fun setTyres(t: Tyres) { flow.update { it.copy(tyres = t) } }
+    fun setOutsideTemp(c: Float) { flow.update { it.copy(outsideTemp = c) } }
+    fun setBelt(driver: Boolean, passenger: Boolean) { flow.update { it.copy(comfort = it.comfort.copy(driverBelted = driver, passengerBelted = passenger)) } }
+    fun setWasherFluid(pct: Int) { flow.update { it.copy(wipers = it.wipers.copy(fluidPct = pct.coerceIn(0, 100))) } }
+
+    /** Plugs or unplugs a charging cable; the port must be open to plug in. */
+    fun plug(plugged: Boolean): Outcome {
+        if (plugged && !now.body.chargePortOpen) return refuse("Open the charge port first")
+        flow.update { it.copy(energy = it.energy.copy(plugged = plugged, charging = it.energy.charging && plugged, chargeKw = if (plugged) it.energy.chargeKw else 0f)) }
+        bus.tryEmit(if (plugged) CarEvent.PLUGGED else CarEvent.UNPLUGGED)
+        return Outcome.Done
+    }
+
+    /** Advances the simulation by [seconds]: battery use or charging, and the cabin drifting toward its setting. */
+    fun tick(seconds: Float) {
+        val s = now
+        var pct = s.energy.batteryPct
+        var charging = s.energy.charging
+        var kw = s.energy.chargeKw
+        if (s.climate.on) pct -= 0.0004f * seconds
+        if (charging) {
+            // ~11 kW into a ~75 kWh pack.
+            pct += s.energy.chargeKw / 75f * seconds / 36f
+            if (pct >= s.energy.chargeLimit) { pct = s.energy.chargeLimit.toFloat(); charging = false; kw = 0f; bus.tryEmit(CarEvent.CHARGE_DONE) }
+        } else if (s.speedKmh > 0) {
+            pct -= s.speedKmh * seconds / 3600f / Energy.KM_PER_PCT
+        }
+        val target = if (s.climate.on) (s.climate.driverTemp + s.climate.passengerTemp) / 2f else s.outsideTemp
+        val cabin = s.cabinTemp + (target - s.cabinTemp) * (1f - kotlin.math.exp(-seconds / 90f))
+        val wasLow = s.energy.batteryPct > 20f
+        flow.update { it.copy(energy = it.energy.copy(batteryPct = pct.coerceIn(0f, 100f), charging = charging, chargeKw = kw), cabinTemp = cabin) }
+        if (wasLow && pct <= 20f) bus.tryEmit(CarEvent.WARNING)
     }
 
     /** Restores a saved state (for example after an app restart). */

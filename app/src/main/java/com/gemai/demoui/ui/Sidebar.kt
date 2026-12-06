@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
@@ -50,14 +52,18 @@ fun Sidebar(m: Cockpit, viz: Float) {
         VehicleModel(m, viz, progress)
         // TopInfoIcons (tireWarning = false, headlights on)
         Img(R.drawable.ctl_headlights, 512, 12, 48, 48)
-        Box(Modifier.pos(moveLeft, 60)) { SpeedCard() }
+        Box(Modifier.pos(moveLeft, 60)) {
+            val c = m.car
+            Box(Modifier.at(0, 0, 580, 149).pointerInput(Unit) { detectTapGestures(onLongPress = { m.presenterOpen = true }) })
+            SpeedCard(c.gear.name[0], c.speedKmh, c.energy.batteryPct.toInt(), if (c.speedKmh > 0) c.speedKmh / 200f else 0f)
+        }
 
         // NowPlaying / TirePressure carousel
         val slide by animateFloatAsState(-m.cardIndex * 580f, tween(600, easing = EaseOut), label = "card")
         Abs(bottomCenter, top, 580, 160, Modifier.clip(RoundedCornerShape(0))) {
             Box(Modifier.graphicsLayer { translationX = slide }) {
                 Abs(20, 0, 540, 160) { NowPlaying(m) }
-                Abs(600, 0, 540, 160) { TirePressure() }
+                Abs(600, 0, 540, 160) { TirePressure(m) }
             }
         }
         if (progress > 0f) {
@@ -129,12 +135,14 @@ fun PlaySymbol(x: Float, y: Float, color: Color = Tok.White) {
 }
 
 @Composable
-fun TirePressure() {
+fun TirePressure(m: Cockpit) {
     Box(Modifier.at(0, 0, 540, 160).clip(RoundedCornerShape(10f.dpx)).background(Tok.NavTree)) {
         Txt("Tire pressure", 14, 11, ts(16f, lineHeight = 22f))
         Txt("Recommended\nFront : 42 psi\nRear : 42 psi", 14, 89, ts(13f, Tok.Secondary, lineHeight = 19f))
         Img(R.drawable.veh_tire_car, 305, 18, 58, 124)
-        listOf(Triple(250, 36, 43), Triple(372, 36, 44), Triple(250, 105, 44), Triple(372, 105, 44)).forEach { (x, y, v) ->
+        val t = m.car.tyres
+        fun psi(bar: Float) = kotlin.math.round(bar * 14.5038f).toInt()
+        listOf(Triple(250, 36, psi(t.fl)), Triple(372, 36, psi(t.fr)), Triple(250, 105, psi(t.rl)), Triple(372, 105, psi(t.rr))).forEach { (x, y, v) ->
             BasicText(buildAnnotatedString {
                 append("$v ")
                 withStyle(SpanStyle(color = Tok.Secondary)) { append("psi") }

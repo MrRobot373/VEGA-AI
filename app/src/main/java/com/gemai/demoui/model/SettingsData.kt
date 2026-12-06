@@ -1,9 +1,9 @@
 package com.gemai.demoui.model
 
 /** settingsData.ts */
-val pageNames = listOf("Controls", "Autopilot", "Lights", "Locks", "Display", "Dynamics", "Safety", "Service")
+val pageNames = listOf("Controls", "Autopilot", "Lights", "Locks", "Display", "Dynamics", "Safety", "Service", "Comfort", "Windows", "Energy", "Monitor")
 
-enum class FieldKind { Toggle, Select, Range, Action }
+enum class FieldKind { Toggle, Select, Range, Action, Info }
 
 data class SettingField(
     val id: String,
@@ -27,6 +27,8 @@ private fun select(id: String, label: String, options: List<String>, initial: St
 private fun range(id: String, label: String, initial: Int, min: Int, max: Int, unit: String, description: String? = null, requires: String? = null) =
     SettingField(id, label, FieldKind.Range, initial.toFloat(), description, min = min.toFloat(), max = max.toFloat(), unit = unit, requires = requires)
 private fun action(id: String, label: String, description: String? = null) = SettingField(id, label, FieldKind.Action, null, description)
+
+private fun info(id: String, label: String, description: String? = null) = SettingField(id, label, FieldKind.Info, null, description)
 
 private val exteriorLights = select("headlights", "Exterior lights", listOf("Off", "Parking", "On", "Auto"), "Auto")
 private val brightness = range("brightness", "Screen brightness", 80, 20, 100, "%")
@@ -129,6 +131,46 @@ val settingsSections: Map<String, List<SettingSection>> = mapOf(
             action("powerOff", "Power off"),
         )),
     ),
+    "Comfort" to listOf(
+        SettingSection("Seats", listOf(
+            select("heatD", "Driver seat heater", listOf("Off", "1", "2", "3"), "Off"), select("heatP", "Passenger seat heater", listOf("Off", "1", "2", "3"), "Off"),
+            select("ventD", "Driver seat ventilation", listOf("Off", "1", "2", "3"), "Off"), select("ventP", "Passenger seat ventilation", listOf("Off", "1", "2", "3"), "Off"),
+            toggle("steeringHeat", "Heated steering wheel", false), toggle("easyEntry", "Easy entry", true, "Move the driver seat back when you park and open the door."),
+        )),
+        SettingSection("Driver seat memory", listOf(
+            action("mem0", "Recall memory 1"), action("mem1", "Recall memory 2"), action("mem2", "Recall memory 3"),
+            action("save0", "Save to memory 1"), action("save1", "Save to memory 2"), action("save2", "Save to memory 3"),
+        )),
+        SettingSection("Climate", listOf(
+            toggle("climateAuto", "Auto climate", false, "Let the car choose the fan speed."), toggle("maxAc", "Max A/C", false, "Coldest setting, highest fan."),
+            toggle("tempSync", "Sync temperatures", false, "Passenger follows the driver's setting."),
+            toggle("airFace", "Air to face", true), toggle("airFeet", "Air to feet", false), toggle("airWindshield", "Air to windshield", false),
+        )),
+    ),
+    "Windows" to listOf(
+        SettingSection("Windows", listOf(
+            range("winFL", "Front left", 0, 0, 100, "% open"), range("winFR", "Front right", 0, 0, 100, "% open"),
+            range("winRL", "Rear left", 0, 0, 100, "% open"), range("winRR", "Rear right", 0, 0, 100, "% open"),
+            action("winAll", "Close all windows"),
+        )),
+        SettingSection("Wipers & washer", listOf(
+            select("wiperMode", "Wiper mode", listOf("Off", "Auto", "Low", "High"), "Off"), action("washer", "Spray washer fluid"),
+        )),
+        SettingSection("Signals", listOf(toggle("hazard", "Hazard lights", false))),
+    ),
+    "Energy" to listOf(
+        SettingSection("Battery", listOf(info("iBattery", "Battery"), info("iRange", "Estimated range"), info("iCharge", "Charging"), info("iPort", "Charge port"))),
+        SettingSection("Charging", listOf(
+            range("chargeLimit", "Charge limit", 90, 50, 100, "%", "Charging stops at this level."), action("chargeToggle", "Start or stop charging"),
+        )),
+    ),
+    "Monitor" to listOf(
+        SettingSection("Warnings", listOf(info("iWarn", "Vehicle alerts"))),
+        SettingSection("Tires", listOf(info("tFL", "Front left"), info("tFR", "Front right"), info("tRL", "Rear left"), info("tRR", "Rear right"))),
+        SettingSection("Conditions", listOf(
+            info("iOutside", "Outside temperature"), info("iCabin", "Cabin temperature"), info("iBelt", "Seat belts"), info("iFluid", "Washer fluid"),
+        )),
+    ),
     "Service" to listOf(
         SettingSection("Tires & maintenance", listOf(action("wheels", "Wheels & tires"), action("maintenance", "Maintenance guidance"))),
         SettingSection("Service tools", listOf(
@@ -142,6 +184,7 @@ val settingsSections: Map<String, List<SettingSection>> = mapOf(
 val pageDescriptions = mapOf(
     "Controls" to "Everyday controls within reach", "Autopilot" to "Set up assistance for the way you drive", "Lights" to "Exterior and cabin lighting", "Locks" to "Keys, doors and passenger protection",
     "Display" to "Adjust the display and information formats", "Dynamics" to "Customize the driving feel", "Safety" to "Parked protection and vehicle access", "Service" to "Vehicle status, maintenance and help",
+    "Comfort" to "Seat heating, memory and climate options", "Windows" to "Windows, wipers and hazard lights", "Energy" to "Battery, range and charging", "Monitor" to "Alerts, tire pressure and conditions",
 )
 
 val dialogDefaults: Map<String, Any> = mapOf(

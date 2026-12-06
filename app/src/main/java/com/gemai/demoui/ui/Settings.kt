@@ -96,6 +96,7 @@ private val Fg = css("#e7e9ed")
 private val navIcons = listOf(
     R.drawable.ic_quick_controls, R.drawable.ic_steering_wheel_small, R.drawable.ic_lights, R.drawable.ic_lock,
     R.drawable.ic_display, R.drawable.ic_model3_icon_small, R.drawable.ic_safety_and_security, R.drawable.ic_service,
+    R.drawable.ic_seat1, R.drawable.ic_defrost, R.drawable.ic_power, R.drawable.ic_adjustments,
 )
 
 /**
@@ -236,7 +237,8 @@ fun SettingsPanel(m: Cockpit, viz: Float, width: Float) {
 
 @Composable
 private fun NavTree(m: Cockpit) {
-    Box(Modifier.at(0, 0, 460, 1010).background(Tok.NavTree)) {
+    Box(Modifier.at(0, 0, 460, 1010).background(Tok.NavTree).verticalScroll(rememberScrollState())) {
+      Box(Modifier.requiredSize(460.dp, (60 + pageNames.size * 88 + 20).dp)) {
         pageNames.forEachIndexed { i, label ->
             val selected = i == m.settingsPage
             val a by animateFloatAsState(if (selected) 1f else .4f, tween(150), label = "tab")
@@ -247,6 +249,7 @@ private fun NavTree(m: Cockpit) {
                 Txt(label, 100, 20.5, ts(18f, lineHeight = 27f, tabular = false))
             }
         }
+      }
     }
 }
 
@@ -308,7 +311,7 @@ private fun Field(m: Cockpit, field: SettingField, last: Boolean) {
     val bottom = if (last) Modifier else Modifier.drawBehind { drawRect(css("#ffffff0b"), Offset(0f, size.height - 1f), Size(size.width, 1f)) }
 
     if (field.kind == FieldKind.Action) {
-        val status = when (id) {
+        val status = m.actionStatus(id) ?: when (id) {
             "glovebox" -> if (m.flag("glovebox")) "Open" else "Closed"
             "drivePin", "glovePin" -> if (m.flag(id)) "Set" else "Not set"
             "wheels" -> (m.pref("wheels") as? String) ?: "18-inch Aero"
@@ -322,6 +325,13 @@ private fun Field(m: Cockpit, field: SettingField, last: Boolean) {
                 if (status.isNotEmpty()) T(status, st(18f, css("#8d98a5"), lineHeight = 21.6f, align = TextAlign.End))
                 T("›", st(32f, css("#6d7782"), 300, 38.4f))
             }
+        }
+        return
+    }
+    if (field.kind == FieldKind.Info) {
+        HRow(Modifier.fillMaxWidth().then(bottom), gap = 22f, top = 25f, bottom = if (last) 25f else 26f) {
+            Labels(field.label, extra)
+            T(m.info(id), st(21f, css("#d9e0e7"), lineHeight = 26f, align = TextAlign.End))
         }
         return
     }

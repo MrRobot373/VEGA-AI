@@ -42,6 +42,7 @@ private fun CockpitContent(m: Cockpit, onGrant: (String) -> Unit) {
             DockOverlays(m)
             AppTray(m)
             ScreenCleaning(m)
+            PresenterPanel(m)
             SetupWizard(m, onGrant)
             BootScreen(m)
         }

@@ -4,6 +4,12 @@ import android.content.Context
 import com.gemai.gemcar.Body
 import com.gemai.gemcar.CarState
 import com.gemai.gemcar.Climate
+import com.gemai.gemcar.Comfort
+import com.gemai.gemcar.Energy
+import com.gemai.gemcar.HeadlightMode
+import com.gemai.gemcar.Lights
+import com.gemai.gemcar.Tyres
+import com.gemai.gemcar.Wipers
 import com.gemai.gemcar.MoodLight
 import com.gemai.gemcar.Seats
 import org.json.JSONArray
@@ -35,6 +41,18 @@ class CockpitStore(context: Context) {
             })
             put("seats", JSONArray(listOf(c.seats.driverPosition, c.seats.driverRecline, c.seats.passengerPosition, c.seats.passengerRecline).map { it.toDouble() }))
             put("mood", JSONObject().apply { put("on", c.mood.on); put("rgb", c.mood.rgb) })
+            put("ext", JSONObject().apply {
+                val k = c.comfort
+                put("heat", JSONArray(listOf(k.heatDriver, k.heatPassenger))); put("vent", JSONArray(listOf(k.ventDriver, k.ventPassenger)))
+                put("steeringHeat", k.steeringHeat); put("easyEntry", k.easyEntry)
+                put("memory", JSONArray(k.memory.map { m -> if (m == null) JSONArray() else JSONArray(listOf(m.first.toDouble(), m.second.toDouble())) }))
+                put("auto", k.auto); put("maxAc", k.maxAc); put("sync", k.tempSync)
+                put("air", JSONArray(listOf(k.airFace, k.airFeet, k.airWindshield)))
+                put("hazard", c.lights.hazard); put("headlights", c.lights.headlights.name); put("highBeam", c.lights.highBeam)
+                put("childLock", c.childLock); put("fluid", c.wipers.fluidPct)
+                put("battery", c.energy.batteryPct.toDouble()); put("plugged", c.energy.plugged); put("limit", c.energy.chargeLimit)
+                put("tyres", JSONArray(listOf(c.tyres.fl, c.tyres.fr, c.tyres.rl, c.tyres.rr).map { it.toDouble() }))
+            })
         }
 
         /** Missing or damaged fields fall back to the car's defaults. Gear and speed are not restored: the car wakes in Park. */
@@ -60,6 +78,26 @@ class CockpitStore(context: Context) {
                     f(s, 2, 0f).coerceIn(Seats.POSITION_MIN, Seats.POSITION_MAX), f(s, 3, 0f).coerceIn(Seats.RECLINE_MIN, Seats.RECLINE_MAX),
                 ),
                 mood = if (m == null) d.mood else MoodLight(m.optBoolean("on"), m.optInt("rgb", d.mood.rgb) and 0xFFFFFF),
+            ).let { base -> o.optJSONObject("ext")?.let { applyExt(base, it) } ?: base }
+        }
+
+        private fun applyExt(d: CarState, e: JSONObject): CarState {
+            fun ints(k: String, n: Int) = e.optJSONArray(k)?.let { a -> List(n) { a.optInt(it, 0).coerceIn(0, 3) } } ?: List(n) { 0 }
+            val heat = ints("heat", 2); val vent = ints("vent", 2)
+            val air = e.optJSONArray("air")?.let { a -> listOf(a.optBoolean(0, true), a.optBoolean(1), a.optBoolean(2)) } ?: listOf(true, false, false)
+            val mem = e.optJSONArray("memory")?.let { a -> List(3) { i -> a.optJSONArray(i)?.takeIf { it.length() == 2 }?.let { p -> p.optDouble(0).toFloat().coerceIn(Seats.POSITION_MIN, Seats.POSITION_MAX) to p.optDouble(1).toFloat().coerceIn(Seats.RECLINE_MIN, Seats.RECLINE_MAX) } } } ?: List(3) { null }
+            val ty = e.optJSONArray("tyres")?.let { a -> Tyres(a.optDouble(0, 2.9).toFloat(), a.optDouble(1, 2.9).toFloat(), a.optDouble(2, 2.9).toFloat(), a.optDouble(3, 2.9).toFloat()) } ?: d.tyres
+            return d.copy(
+                comfort = Comfort(
+                    heatDriver = heat[0], heatPassenger = heat[1], ventDriver = vent[0], ventPassenger = vent[1],
+                    steeringHeat = e.optBoolean("steeringHeat"), easyEntry = e.optBoolean("easyEntry", true), memory = mem,
+                    auto = e.optBoolean("auto"), maxAc = e.optBoolean("maxAc"), airFace = air[0], airFeet = air[1], airWindshield = air[2], tempSync = e.optBoolean("sync"),
+                ),
+                lights = Lights(e.optBoolean("hazard"), runCatching { HeadlightMode.valueOf(e.optString("headlights")) }.getOrDefault(HeadlightMode.AUTO), e.optBoolean("highBeam")),
+                childLock = e.optBoolean("childLock"),
+                wipers = Wipers(fluidPct = e.optInt("fluid", 80).coerceIn(0, 100)),
+                energy = Energy(batteryPct = e.optDouble("battery", 80.0).toFloat().coerceIn(0f, 100f), plugged = e.optBoolean("plugged") && d.body.chargePortOpen, chargeLimit = e.optInt("limit", 90).coerceIn(50, 100)),
+                tyres = ty,
             )
         }
 
