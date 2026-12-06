@@ -4,6 +4,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -14,6 +15,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,7 +42,6 @@ import kotlin.math.sin
 
 private val Warm = Color(0xFFFF5A3C)
 private val Cool = Color(0xFF6CC8FF)
-private val Ok = Color(0xFF5AD67D)
 private val Bad = Color(0xFFFF4D4D)
 
 /** A repeating 0..1 clock; frozen under screenshot tests (infinite animations never go idle). */
@@ -54,114 +58,90 @@ private val cabFrames = intArrayOf(
     com.gemai.demoui.R.drawable.cab_top_100, com.gemai.demoui.R.drawable.cab_top_101, com.gemai.demoui.R.drawable.cab_top_110, com.gemai.demoui.R.drawable.cab_top_111,
 )
 
-// Points on the rendered cabin (470 × 756 box): seat centres, windows, charge port.
-private val seatX = floatArrayOf(172f, 296f, 172f, 236f, 298f)
-private val seatY = floatArrayOf(338f, 338f, 462f, 462f, 462f)
-private const val WIN_L = 120f
-private const val WIN_R = 338f
-private val winTop = floatArrayOf(252f, 252f, 415f, 415f)
-private val winLen = floatArrayOf(150f, 150f, 120f, 120f)
-private val PORT = Offset(113f, 642f)
+// Points on the rendered cabin (470 × 756 box): seat cushions, door edges, charge port.
+private val seatX = floatArrayOf(182f, 290f, 180f, 236f, 292f)
+private val seatY = floatArrayOf(344f, 344f, 452f, 452f, 452f)
+private const val DOOR_L = 114f
+private const val DOOR_R = 356f
+private const val REAR_DOOR_Y = 462f
+private val PORT = Offset(106f, 592f)
+private val Line = Color(0xE6FFFFFF)
 
 /**
- * The cabin from above, rendered from the car's 3D model with the roof removed, like the car's own
- * seat screen. Over it: heat on every seat, ventilation on the front two, belts on whoever is seated,
- * the windows with how far they are open, the glass roof, child locks and the charging cable. The
- * frunk, trunk and charge-port cover are part of the render (one frame per combination).
+ * The cabin from above, rendered from the car's 3D model with the roof removed and soft studio light,
+ * like the car's own seat screen. Over it only thin controls: heat on every seat, ventilation on the
+ * front two, a belt warning on a seated passenger who is not buckled, and the child locks. Tapping
+ * the frunk, trunk, a window or the charge port moves it; the lids and the port cover are part of
+ * the render (one frame per combination) and crossfade.
  */
 @Composable
 fun CabinView(m: Cockpit) {
     val ph = phase(m)
     val c = m.car
-    val roof by animateFloatAsState(if (c.body.sunroofOpen) 1f else 0f, tween(700, easing = EaseOut), label = "roof")
-    val win = listOf(c.windows.fl, c.windows.fr, c.windows.rl, c.windows.rr).mapIndexed { i, v -> animateFloatAsState(v, tween(450, easing = EaseOut), label = "w$i").value }
     val heat = listOf(c.comfort.heatDriver, c.comfort.heatPassenger) + c.comfort.heatRear
     val frame = (if (c.body.frunkOpen) 4 else 0) or (if (c.body.trunkOpen) 2 else 0) or (if (c.body.chargePortOpen) 1 else 0)
+    // Fade and settle in when the view opens.
+    val enter = remember { androidx.compose.animation.core.Animatable(if (m.system.fixed) 1f else 0f) }
+    LaunchedEffect(Unit) { enter.animateTo(1f, tween(520, easing = EaseOut)) }
 
-    Abs(725, 300, 470, 756) {
-        // Warm and cool glows under the seats, then the car, then glass and cable on top.
-        Canvas(Modifier.at(0, 0, 470, 756)) {
-            if (c.mood.on) {
-                val mc = Color(0xFF000000.toInt() or (c.mood.rgb and 0xFFFFFF))
-                drawRoundRect(Brush.radialGradient(listOf(mc.copy(alpha = .30f), Color.Transparent), Offset(235f, 390f), 240f), Offset(110f, 230f), Size(250f, 330f), CornerRadius(40f))
-            }
-        }
-        androidx.compose.animation.Crossfade(frame, animationSpec = tween(450), label = "cab") { k -> Img(cabFrames[k], 0, 0, 470, 756) }
-        Canvas(Modifier.at(0, 0, 470, 756)) {
+    Box(Modifier.fillMaxSize().graphicsLayer { alpha = enter.value; val s = .96f + .04f * enter.value; scaleX = s; scaleY = s }) {
+        // The render is drawn larger than its box; a layer scale keeps taps lined up with the picture.
+        Abs(725, 300, 470, 756, Modifier.graphicsLayer { scaleX = 1.2f; scaleY = 1.2f; translationY = -34f.dpx.toPx() }) {
+            androidx.compose.animation.Crossfade(frame, animationSpec = tween(600, easing = EaseOut), label = "cab") { k -> Img(cabFrames[k], 0, 0, 470, 756) }
+            // Seat controls, sitting on the cushions.
             for (i in 0..4) {
-                val ctr = Offset(seatX[i], seatY[i])
-                if (heat[i] > 0) drawCircle(Brush.radialGradient(listOf(Warm.copy(alpha = .16f * heat[i]), Color.Transparent), ctr, 70f), 70f, ctr, blendMode = androidx.compose.ui.graphics.BlendMode.Plus)
-            }
-            for (i in 0..1) {
-                val v = if (i == 0) c.comfort.ventDriver else c.comfort.ventPassenger
-                if (v > 0) {
-                    val ctr = Offset(seatX[i], seatY[i])
-                    drawCircle(Brush.radialGradient(listOf(Cool.copy(alpha = .14f * v), Color.Transparent), ctr, 70f), 70f, ctr, blendMode = androidx.compose.ui.graphics.BlendMode.Plus)
-                    for (k in 0 until 3) {
-                        val t = (ph + k / 3f) % 1f
-                        val x = seatX[i] - 22f + k * 22f
-                        drawLine(Cool.copy(alpha = (1f - t) * .9f), Offset(x, seatY[i] + 40f - t * 60f), Offset(x, seatY[i] + 24f - t * 60f), 4f, StrokeCap.Round)
-                    }
+                val front = i < 2
+                HeatIcon(seatX[i] - (if (front) 40f else 17f), seatY[i] - 20f, heat[i]) { val n = (heat[i] + 1) % 4; if (front) m.setSeatHeat0(i, n) else m.setRearHeat(i - 2, n) }
+                if (front) {
+                    val v = if (i == 0) c.comfort.ventDriver else c.comfort.ventPassenger
+                    VentIcon(seatX[i] + 6f, seatY[i] - 20f, v) { m.setSeatVent0(i, (v + 1) % 4) }
                 }
+                if (c.comfort.occupied[i] && !c.comfort.belted[i]) BeltIcon(seatX[i] - 12f, seatY[i] + 30f, ph) { m.toggleBelt(i) }
             }
-            if (c.comfort.steeringHeat) {
-                val w = Offset(172f, 284f)
-                drawCircle(Warm.copy(alpha = .55f + .3f * sin(ph * 2 * PI.toFloat())), 24f, w, style = Stroke(5f))
+            // Tap zones: windows cycle closed → half → open; lids and port toggle.
+            val wp = listOf(WindowPos.FRONT_LEFT, WindowPos.FRONT_RIGHT, WindowPos.REAR_LEFT, WindowPos.REAR_RIGHT)
+            val win = listOf(c.windows.fl, c.windows.fr, c.windows.rl, c.windows.rr)
+            for (i in 0..3) {
+                val x = if (i % 2 == 0) DOOR_L - 30f else DOOR_R - 14f
+                val y = if (i < 2) 300f else 420f
+                Abs(x, y, 44, 100, Modifier.tap { m.setWindow(wp[i], if (win[i] < .25f) .5f else if (win[i] < .75f) 1f else 0f) })
             }
-            drawRoof(roof)
-            drawWindows(win)
-            drawChargeCable(c.energy.plugged, c.energy.charging, c.body.chargePortOpen, ph)
+            Abs(140, 90, 190, 150, Modifier.tap { m.frunkOpen = !m.frunkOpen })
+            Abs(140, 560, 190, 140, Modifier.tap { m.trunkOpen = !m.trunkOpen })
+            Abs(PORT.x - 30, PORT.y - 30, 60, 60, Modifier.tap { m.chargeOpen = !m.chargeOpen })
+            // Child-lock buttons beside the rear doors, joined to them by a hairline.
+            ChildLockButton(-170f, REAR_DOOR_Y - 34f, c.childLock, left = true) { m.setChildLock(!c.childLock) }
+            ChildLockButton(470f + 82f, REAR_DOOR_Y - 34f, c.childLock, left = false) { m.setChildLock(!c.childLock) }
         }
-        // Controls on each seat.
-        for (i in 0..4) {
-            val front = i < 2
-            HeatIcon(seatX[i] - (if (front) 37f else 17f), seatY[i] - 24f, heat[i], ph) { val n = (heat[i] + 1) % 4; if (front) m.setSeatHeat0(i, n) else m.setRearHeat(i - 2, n) }
-            if (front) {
-                val v = if (i == 0) c.comfort.ventDriver else c.comfort.ventPassenger
-                VentIcon(seatX[i] + 3f, seatY[i] - 24f, v) { m.setSeatVent0(i, (v + 1) % 4) }
-            }
-            if (c.comfort.occupied[i]) BeltIcon(seatX[i] - 14f, seatY[i] + 22f, c.comfort.belted[i], ph) { m.toggleBelt(i) }
-        }
-        // Windows: tap to cycle closed → half → open; the percentage sits next to the glass.
-        val wp = listOf(WindowPos.FRONT_LEFT, WindowPos.FRONT_RIGHT, WindowPos.REAR_LEFT, WindowPos.REAR_RIGHT)
-        for (i in 0..3) {
-            val x = if (i % 2 == 0) WIN_L else WIN_R
-            Abs(x - 20, winTop[i], 52, winLen[i], Modifier.tap { m.setWindow(wp[i], if (win[i] < .25f) .5f else if (win[i] < .75f) 1f else 0f) })
-            if (win[i] > .01f) Txt("${(win[i] * 100).toInt()}%", if (i % 2 == 0) x - 64 else x + 22, winTop[i] + winLen[i] / 2 - 10, ts(16f, Color.White, weight = 500, lineHeight = 20f, align = if (i % 2 == 0) TextAlign.End else TextAlign.Start), w = 52)
-        }
-        Abs(150, 232, 170, 40, Modifier.tap { m.sunroofOpen = !m.sunroofOpen })
-        Abs(130, 40, 210, 150, Modifier.tap { m.frunkOpen = !m.frunkOpen })
-        Abs(130, 600, 210, 140, Modifier.tap { m.trunkOpen = !m.trunkOpen })
-        Abs(PORT.x - 40, PORT.y - 30, 60, 60, Modifier.tap { m.chargeOpen = !m.chargeOpen })
-        Txt(if (c.body.frunkOpen) "Front trunk open" else "Front trunk", 0, -22, ts(16f, Color(0x99FFFFFF), lineHeight = 20f, align = TextAlign.Center), w = 470)
-        Txt(if (c.body.trunkOpen) "Trunk open" else "Trunk", 0, 744, ts(16f, Color(0x99FFFFFF), lineHeight = 20f, align = TextAlign.Center), w = 470)
-        Txt(if (c.body.sunroofOpen) "Roof open" else "Roof", 360, 222, ts(16f, Color(0x99FFFFFF), lineHeight = 20f), w = 120)
-        // Child-lock buttons beside the rear doors, as on the car's own screen.
-        ChildLockButton(-150f, 500f, c.childLock, left = true) { m.setChildLock(!c.childLock) }
-        ChildLockButton(470f + 62f, 500f, c.childLock, left = false) { m.setChildLock(!c.childLock) }
+        Chip("Easy Entry", c.comfort.easyEntry, 78, 250) { m.setEasyEntry(!c.comfort.easyEntry) }
+        Chip("Steering wheel heat", c.comfort.steeringHeat, 78, 312) { m.setSteeringHeat(!c.comfort.steeringHeat) }
     }
-    Chip("Easy Entry", c.comfort.easyEntry, 78, 250) { m.setEasyEntry(!c.comfort.easyEntry) }
-    Chip("Steering wheel heat", c.comfort.steeringHeat, 78, 312) { m.setSteeringHeat(!c.comfort.steeringHeat) }
-    Txt("Tap a seat's icons to change heat or ventilation. Tap a window, the roof, a lid or the charge port to move it.", 1440, 440, ts(17f, Color(0x80FFFFFF), lineHeight = 24f), w = 400)
 }
 
 @Composable
 private fun ChildLockButton(x: Float, y: Float, on: Boolean, left: Boolean, onClick: () -> Unit) {
-    // Leader line to the rear door.
-    val lineX = if (left) x + 88f else WIN_R + 22f
-    val lineW = if (left) WIN_L - 22f - lineX else x - lineX
-    Abs(lineX, y + 31, lineW, 2, Modifier.background(Color(0x66FFFFFF)))
-    Box(Modifier.at(x, y, 88, 64).clip(RoundedCornerShape(14f.dpx)).background(if (on) css("#ffffff30") else css("#ffffff12")).press { onClick() }, contentAlignment = Alignment.Center) {
-        Canvas(Modifier.at(0, 0, 88, 64)) {
-            val col = if (on) Color.White else Color(0xB3FFFFFF)
-            // A child figure with a small padlock.
-            drawCircle(col, 6f, Offset(36f, 18f))
-            drawRoundRect(col, Offset(28f, 27f), Size(16f, 20f), CornerRadius(6f))
-            drawRoundRect(col, Offset(48f, 34f), Size(14f, 12f), CornerRadius(2f))
-            drawArc(col, 180f, 180f, false, Offset(50f, 27f), Size(10f, 12f), style = Stroke(2.5f))
-        }
+    val tint by animateColorAsState(if (on) Color.White else Color(0x99FFFFFF), tween(300), label = "cl")
+    val bg by animateColorAsState(if (on) Color(0x2EFFFFFF) else Color(0x14FFFFFF), tween(300), label = "clb")
+    // Hairline from the button to the rear door, ending in a small dot on the door.
+    val bx0 = if (left) x + 88f else DOOR_R
+    val bx1 = if (left) DOOR_L else x
+    Canvas(Modifier.at(minOf(bx0, bx1) - 4f, y + 30f, kotlin.math.abs(bx1 - bx0) + 8f, 8f)) {
+        val a = if (left) 4f else size.width - 4f
+        val b = if (left) size.width - 4f else 4f
+        drawLine(Color(0x59FFFFFF), Offset(a, 4f), Offset(b, 4f), 1.2f)
+        drawCircle(Color(0xCCFFFFFF), 3f, Offset(b, 4f))
     }
-    Txt(if (on) "On" else "Off", x, y + 68, ts(14f, Color(0x80FFFFFF), lineHeight = 18f, align = TextAlign.Center), w = 88)
+    Box(Modifier.at(x, y, 88, 68).clip(RoundedCornerShape(16f.dpx)).background(bg).press { onClick() })
+    Canvas(Modifier.at(x, y, 88, 68)) {
+        val st = Stroke(2f, cap = StrokeCap.Round)
+        // A small figure and a padlock, drawn in thin strokes.
+        drawCircle(tint, 4.5f, Offset(34f, 17f), style = st)
+        drawRoundRect(tint, Offset(28f, 25f), Size(12f, 18f), CornerRadius(5f), style = st)
+        drawRoundRect(tint, Offset(46f, 31f), Size(14f, 12f), CornerRadius(2.5f), style = st)
+        drawArc(tint, 180f, 180f, false, Offset(48.5f, 24f), Size(9f, 14f), style = st)
+        if (!on) drawLine(tint, Offset(24f, 48f), Offset(64f, 12f), 2f, StrokeCap.Round)
+    }
+    Txt(if (on) "Child lock on" else "Child lock off", x - 16, y + 76, ts(14f, Color(0x80FFFFFF), lineHeight = 18f, align = TextAlign.Center), w = 120)
 }
 
 @Composable
@@ -171,87 +151,52 @@ private fun Chip(label: String, on: Boolean, x: Number, y: Number, onClick: () -
     }
 }
 
-// ------------------------------------------------------------------ drawing
-
-private fun DrawScope.drawRoof(open: Float) {
-    // The glass roof over the front seats slides rearward when opened.
-    val x = 140f; val w = 190f; val y0 = 262f; val h = 170f
-    val top = y0 + h * .85f * open
-    val bottom = y0 + h + 30f * open
-    drawRoundRect(Brush.verticalGradient(listOf(Color(0x149FC4E6), Color(0x0A9FC4E6)), startY = top, endY = bottom), Offset(x, top), Size(w, bottom - top), CornerRadius(22f))
-    drawRoundRect(Color(0x30FFFFFF), Offset(x, top), Size(w, bottom - top), CornerRadius(22f), style = Stroke(1.5f))
-}
-
-private fun DrawScope.drawWindows(win: List<Float>) {
-    for (i in 0..3) {
-        val x = (if (i % 2 == 0) WIN_L else WIN_R) - 6f
-        val g = winLen[i] * (1f - win[i])
-        drawRoundRect(Color(0x55000000), Offset(x, winTop[i]), Size(12f, winLen[i]), CornerRadius(6f))
-        if (g > 1f) drawRoundRect(Brush.verticalGradient(listOf(Color(0xCC9FC4E6), Color(0x889FC4E6)), startY = winTop[i], endY = winTop[i] + g), Offset(x, winTop[i]), Size(12f, g), CornerRadius(6f))
-        if (win[i] > .01f) drawRoundRect(Cool, Offset(x - 2f, winTop[i] + g - 1.5f), Size(16f, 3f), CornerRadius(2f))
-    }
-}
-
-private fun DrawScope.drawChargeCable(plugged: Boolean, charging: Boolean, open: Boolean, ph: Float) {
-    if (open) {
-        val glow = if (charging) Ok else if (plugged) Color(0xFFFFB347) else Cool
-        val a = if (charging) .4f + .3f * sin(ph * 2 * PI.toFloat()) else .35f
-        drawCircle(Brush.radialGradient(listOf(glow.copy(alpha = a), Color.Transparent), PORT, 40f), 40f, PORT, blendMode = androidx.compose.ui.graphics.BlendMode.Plus)
-    }
-    if (!plugged) return
-    val cable = Path().apply { moveTo(PORT.x, PORT.y); cubicTo(PORT.x - 50f, PORT.y + 10f, PORT.x - 90f, PORT.y + 50f, PORT.x - 150f, PORT.y + 96f) }
-    drawPath(cable, Color(0xFF111214), style = Stroke(12f, cap = StrokeCap.Round))
-    drawPath(cable, Color(0xFF3B3F45), style = Stroke(7f, cap = StrokeCap.Round))
-    if (charging) {
-        val t = 1f - ph
-        val p = Offset(PORT.x - 150f + 150f * t, PORT.y + 96f - 96f * t)
-        drawCircle(Brush.radialGradient(listOf(Ok, Color.Transparent), p, 10f), 10f, p)
-    }
-}
-
 // ------------------------------------------------------------------ icons
 
-/** Three wavy lines; as many glow red as the heat level. Active lines drift upward. */
+/** Lerps each of three lines from white to [lit] as the animated level passes it. */
+private fun lineColor(level: Float, k: Int, lit: Color): Color = androidx.compose.ui.graphics.lerp(Line, lit, (level - k).coerceIn(0f, 1f))
+
+/** Three thin heat waves; as many turn red as the heat level, fading smoothly between levels. */
 @Composable
-private fun HeatIcon(x: Float, y: Float, level: Int, ph: Float, onClick: () -> Unit) {
-    Box(Modifier.at(x - 8, y - 8, 50, 56).clip(RoundedCornerShape(10f.dpx)).press { onClick() })
-    Canvas(Modifier.at(x, y, 34, 40)) {
+private fun HeatIcon(x: Float, y: Float, level: Int, onClick: () -> Unit) {
+    val lv by animateFloatAsState(level.toFloat(), tween(380, easing = EaseOut), label = "heat")
+    Box(Modifier.at(x - 8, y - 8, 46, 52).clip(RoundedCornerShape(12f.dpx)).press { onClick() })
+    Canvas(Modifier.at(x, y, 30, 36)) {
         for (k in 0..2) {
-            val lit = k < level
-            val col = if (lit) Warm else Color(0xE6FFFFFF)
-            val drift = if (lit) ph * 10f else 0f
-            val alpha = if (lit) .55f + .45f * sin((ph + k * .2f) * 2 * PI.toFloat()) else 1f
+            val cx = 5f + k * 10f
             val path = Path().apply {
-                val cx = 5f + k * 12f
-                moveTo(cx, 36f - drift % 10f * 0f)
-                cubicTo(cx - 5f, 28f, cx + 5f, 20f, cx, 12f)
-                cubicTo(cx - 3f, 7f, cx + 3f, 3f, cx, 0f - 0f)
+                moveTo(cx, 34f)
+                cubicTo(cx - 4.5f, 27f, cx + 4.5f, 20f, cx, 13f)
+                cubicTo(cx - 3.5f, 8f, cx + 2.5f, 4f, cx, 1f)
             }
-            translate(0f, -drift * .35f) { drawPath(path, col.copy(alpha = alpha), style = Stroke(3.4f, cap = StrokeCap.Round)) }
+            drawPath(path, lineColor(lv, k, Warm), style = Stroke(2.2f, cap = StrokeCap.Round))
         }
     }
 }
 
+/** Three thin upward arrows; as many turn blue as the ventilation level. */
 @Composable
 private fun VentIcon(x: Float, y: Float, level: Int, onClick: () -> Unit) {
-    Box(Modifier.at(x - 8, y - 8, 50, 56).clip(RoundedCornerShape(10f.dpx)).press { onClick() })
-    Canvas(Modifier.at(x, y, 34, 40)) {
+    val lv by animateFloatAsState(level.toFloat(), tween(380, easing = EaseOut), label = "vent")
+    Box(Modifier.at(x - 8, y - 8, 46, 52).clip(RoundedCornerShape(12f.dpx)).press { onClick() })
+    Canvas(Modifier.at(x, y, 30, 36)) {
         for (k in 0..2) {
-            val lit = k < level
-            val col = if (lit) Cool else Color(0xE6FFFFFF)
-            val p = Path().apply { moveTo(4f + k * 12f, 30f); lineTo(4f + k * 12f, 6f); moveTo(0f + k * 12f, 12f); lineTo(4f + k * 12f, 6f); lineTo(8f + k * 12f, 12f) }
-            drawPath(p, col, style = Stroke(3f, cap = StrokeCap.Round))
+            val cx = 5f + k * 10f
+            val p = Path().apply { moveTo(cx, 34f); lineTo(cx, 4f); moveTo(cx - 3.5f, 9f); lineTo(cx, 3f); lineTo(cx + 3.5f, 9f) }
+            drawPath(p, lineColor(lv, k, Cool), style = Stroke(2.2f, cap = StrokeCap.Round))
         }
     }
 }
 
+/** A thin red belt mark, shown only for a seated passenger who is not buckled. Tap to buckle. */
 @Composable
-private fun BeltIcon(x: Float, y: Float, fastened: Boolean, ph: Float, onClick: () -> Unit) {
-    val col = if (fastened) Ok else Bad.copy(alpha = .55f + .45f * sin(ph * 2 * PI.toFloat()))
-    Box(Modifier.at(x - 6, y - 6, 40, 40).press { onClick() })
-    Canvas(Modifier.at(x, y, 28, 28)) {
-        drawCircle(col.copy(alpha = .22f), 14f)
-        drawLine(col, Offset(7f, 5f), Offset(21f, 23f), 3.4f, StrokeCap.Round)
-        drawRoundRect(col, Offset(15f, 15f), Size(9f, 7f), CornerRadius(2f))
+private fun BeltIcon(x: Float, y: Float, ph: Float, onClick: () -> Unit) {
+    val a = .6f + .4f * sin(ph * 2 * PI.toFloat())
+    Box(Modifier.at(x - 8, y - 8, 40, 40).press { onClick() })
+    Canvas(Modifier.at(x, y, 24, 24)) {
+        val col = Bad.copy(alpha = a)
+        drawCircle(col, 11f, style = Stroke(1.6f))
+        drawLine(col, Offset(7f, 5.5f), Offset(16.5f, 17.5f), 2f, StrokeCap.Round)
+        drawRoundRect(col, Offset(13f, 14f), Size(6f, 5f), CornerRadius(1.5f))
     }
 }
