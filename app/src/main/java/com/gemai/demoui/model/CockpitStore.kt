@@ -34,7 +34,7 @@ class CockpitStore(context: Context) {
                 put("frontDefrost", c.climate.frontDefrost); put("rearDefrost", c.climate.rearDefrost)
             })
             put("seats", JSONArray(listOf(c.seats.driverPosition, c.seats.driverRecline, c.seats.passengerPosition, c.seats.passengerRecline).map { it.toDouble() }))
-            put("mood", JSONObject().apply { put("on", c.mood.on); put("color", c.mood.colorIndex) })
+            put("mood", JSONObject().apply { put("on", c.mood.on); put("rgb", c.mood.rgb) })
         }
 
         /** Missing or damaged fields fall back to the car's defaults. Gear and speed are not restored: the car wakes in Park. */
@@ -59,7 +59,7 @@ class CockpitStore(context: Context) {
                     f(s, 0, 0f).coerceIn(Seats.POSITION_MIN, Seats.POSITION_MAX), f(s, 1, 0f).coerceIn(Seats.RECLINE_MIN, Seats.RECLINE_MAX),
                     f(s, 2, 0f).coerceIn(Seats.POSITION_MIN, Seats.POSITION_MAX), f(s, 3, 0f).coerceIn(Seats.RECLINE_MIN, Seats.RECLINE_MAX),
                 ),
-                mood = if (m == null) d.mood else MoodLight(m.optBoolean("on"), m.optInt("color", 0).coerceIn(0, MoodLight.COLORS - 1)),
+                mood = if (m == null) d.mood else MoodLight(m.optBoolean("on"), m.optInt("rgb", d.mood.rgb) and 0xFFFFFF),
             )
         }
 

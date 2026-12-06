@@ -41,7 +41,8 @@ interface GemCar {
     fun resetSeats(): Outcome
 
     // Lighting
-    fun setMoodLight(on: Boolean, colorIndex: Int? = null): Outcome
+    /** [rgb] is any colour as 0xRRGGBB (the alpha byte is ignored); null keeps the current colour. */
+    fun setMoodLight(on: Boolean, rgb: Int? = null): Outcome
 }
 
 enum class Zone { DRIVER, PASSENGER }
@@ -113,6 +114,9 @@ data class Seats(
     }
 }
 
-data class MoodLight(val on: Boolean = false, val colorIndex: Int = 0) {
-    companion object { const val COLORS = 6 }
+data class MoodLight(val on: Boolean = false, val rgb: Int = PRESETS[0]) {
+    companion object {
+        /** Quick picks shown next to the colour wheel (blue, teal, green, amber, violet, pink). */
+        val PRESETS = listOf(0x5AA9FF, 0x3FD6D0, 0x6BD66F, 0xFFB347, 0xA78BFA, 0xFF7AA8)
+    }
 }

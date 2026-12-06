@@ -106,8 +106,11 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     val lockPulse: Int get() = car.body.lockEvents
     val locked: Boolean get() = car.body.locked
 
+    /** The mood light's colour wheel is showing in the climate drawer. */
+    var moodPickerOpen by mutableStateOf(false)
     var moodOn: Boolean get() = car.mood.on; set(v) { act(vehicle.setMoodLight(v)) }
-    var moodColor: Int get() = car.mood.colorIndex; set(v) { act(vehicle.setMoodLight(car.mood.on, v)) }
+    /** The mood light's colour as 0xRRGGBB. */
+    var moodRgb: Int get() = car.mood.rgb; set(v) { act(vehicle.setMoodLight(car.mood.on, v)) }
 
     /** Front seats: index 0 driver, 1 passenger. */
     val seatPosition: List<Float> get() = listOf(car.seats.driverPosition, car.seats.passengerPosition)

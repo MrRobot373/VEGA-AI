@@ -66,8 +66,8 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     override fun resetSeats(): Outcome { flow.update { it.copy(seats = Seats()) }; return Outcome.Done }
 
     // ---- Lighting
-    override fun setMoodLight(on: Boolean, colorIndex: Int?): Outcome {
-        flow.update { s -> s.copy(mood = MoodLight(on, (colorIndex ?: s.mood.colorIndex).coerceIn(0, MoodLight.COLORS - 1))) }
+    override fun setMoodLight(on: Boolean, rgb: Int?): Outcome {
+        flow.update { s -> s.copy(mood = MoodLight(on, (rgb ?: s.mood.rgb) and 0xFFFFFF)) }
         return Outcome.Done
     }
 

@@ -31,7 +31,7 @@ class PersistenceTest {
         first.setSeat(0, position = .6f, recline = .3f)
         first.changeSetting("doorsLocked", false)
         first.changeSetting("headlights", "On")
-        first.moodColor = 4; first.moodOn = true
+        first.moodRgb = 0x2E9F5B; first.moodOn = true
         first.setVol(30)
         first.profileName = "Asha"
         settle()
@@ -41,7 +41,7 @@ class PersistenceTest {
         assertEquals(.6f, second.seatPosition[0]); assertEquals(.3f, second.seatRecline[0])
         assertFalse(second.locked)
         assertEquals("On", second.pref("headlights"))
-        assertTrue(second.moodOn); assertEquals(4, second.moodColor)
+        assertTrue(second.moodOn); assertEquals(0x2E9F5B, second.moodRgb)
         assertEquals(30, second.volume)
         assertEquals("Asha", second.profileName)
     }

@@ -63,7 +63,9 @@ class VehicleSimTest {
     }
 
     @Test fun moodLightKeepsItsColour() {
-        car.setMoodLight(true, 3); car.setMoodLight(false); car.setMoodLight(true)
-        assertEquals(MoodLight(true, 3), s.mood)
+        car.setMoodLight(true, 0x123456); car.setMoodLight(false); car.setMoodLight(true)
+        assertEquals(MoodLight(true, 0x123456), s.mood)
+        car.setMoodLight(true, 0xFFABCDEF.toInt())
+        assertEquals(0xABCDEF, s.mood.rgb)
     }
 }

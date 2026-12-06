@@ -532,13 +532,13 @@ private fun Handle(
 
 // ---------------------------------------------------------------- Mood light
 
-private val moodColors = listOf(css("#5aa9ff"), css("#3fd6d0"), css("#6bd66f"), css("#ffb347"), css("#a78bfa"), css("#ff7aa8"))
+private fun moodColor(rgb: Int) = Color(0xFF000000.toInt() or (rgb and 0xFFFFFF))
 
 /** The cabin's trim lights, tinted: the prototype's lit strip rendered once and coloured here. */
 @Composable
 private fun MoodGlow(m: Cockpit) {
     val alpha by animateFloatAsState(if (m.moodOn) 1f else 0f, tween(400), label = "mood")
-    val color by androidx.compose.animation.animateColorAsState(moodColors[m.moodColor], tween(300), label = "moodColor")
+    val color by androidx.compose.animation.animateColorAsState(moodColor(m.moodRgb), tween(250), label = "moodColor")
     if (alpha <= 0f) return
     val img = androidx.compose.ui.graphics.ImageBitmap.imageResource(R.drawable.cabin_mood)
     Canvas(Modifier.at(0, 305, 1920, 520)) {
@@ -548,20 +548,76 @@ private fun MoodGlow(m: Cockpit) {
     }
 }
 
-/** Label plus colour swatches in the right zone, in the same quiet style as the A/C options. */
+private const val WHEEL = 200f
+
+/** Label and colour dot in the right zone, in the same quiet style as the A/C options; the dot opens the colour wheel. */
 @Composable
 private fun MoodLight(m: Cockpit) {
     val on = m.moodOn
+    val picker = m.moodPickerOpen
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { m.moodPickerOpen = false } }
     val bar by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "moodBar")
     Abs(1325, 987, 120, 56, Modifier.press(pressed = .94f) { m.toggleMood() }) {
         Txt("Mood light", 0, 8, ts(20f, if (on) css("#cad5df") else css("#687482"), lineHeight = 24f, tabular = true), w = 120)
         Abs(0, 49, 22, 2, Modifier.graphicsLayer { alpha = bar }.clip(RoundedCornerShape(2f.dpx)).background(css("#a6bdcf")))
     }
-    moodColors.forEachIndexed { i, c ->
-        val selected = on && m.moodColor == i
-        Abs(1455 + i * 36, 1002, 26, 26, Modifier.press(pressed = .9f) {
-            if (selected) m.toggleMood() else { m.moodColor = i; if (!m.moodOn) m.toggleMood() }
-        }.clip(CircleShape).background(c.copy(alpha = if (on) 1f else .45f))
-            .border(if (selected) 2.dp else 1.dp, if (selected) css("#f1f5f9") else css("#ffffff22"), CircleShape))
+    Abs(1455, 1002, 26, 26, Modifier.press(pressed = .9f) { m.moodPickerOpen = !m.moodPickerOpen }.clip(CircleShape)
+        .background(moodColor(m.moodRgb).copy(alpha = if (on) 1f else .45f))
+        .border(if (picker) 2.dp else 1.dp, if (picker) css("#f1f5f9") else css("#ffffff33"), CircleShape))
+    if (!picker) return
+
+    fun pick(rgb: Int) { m.moodRgb = rgb; if (!m.moodOn) m.moodOn = true }
+    Abs(0, 0, 1920, 1080, Modifier.tap { m.moodPickerOpen = false })
+    Abs(1640, 536, 260, 312, Modifier.boxShadow(RoundedCornerShape(20f.dpx), css("#0008"), dy = 14f, blur = 40f)
+        .background(css("#171b21"), RoundedCornerShape(20f.dpx)).border(1.dp, css("#ffffff12"), RoundedCornerShape(20f.dpx)).tap { }) {
+        Txt("Mood light", 24, 18, ts(18f, css("#b9c3ce"), lineHeight = 22f))
+        ColorWheel(m.moodRgb, ::pick, 30f, 54f)
+        val gap = 14f
+        MoodLightPresets.forEachIndexed { i, c ->
+            val selected = (m.moodRgb and 0xFFFFFF) == c
+            Abs(18 + i * (26 + gap), 270, 26, 26, Modifier.press(pressed = .9f) { pick(c) }.clip(CircleShape).background(moodColor(c))
+                .border(if (selected) 2.dp else 1.dp, if (selected) css("#f1f5f9") else css("#ffffff22"), CircleShape))
+        }
+    }
+}
+
+private val MoodLightPresets get() = com.gemai.gemcar.MoodLight.PRESETS
+
+/** Hue around the circle, saturation from the centre (white) to the rim; drag or tap to choose any colour. */
+@Composable
+private fun ColorWheel(rgb: Int, onPick: (Int) -> Unit, x: Float, y: Float) {
+    val hsv = FloatArray(3).also { android.graphics.Color.colorToHSV(0xFF000000.toInt() or rgb, it) }
+    val r = WHEEL / 2f
+    Abs(x, y, WHEEL, WHEEL, Modifier.pointerInput(Unit) {
+        awaitEachGesture {
+            val down = awaitFirstDown(); down.consume()
+            fun at(p: Offset) {
+                val d = p - Offset(r, r)
+                val hue = ((Math.toDegrees(kotlin.math.atan2(d.y.toDouble(), d.x.toDouble())) + 360.0) % 360.0).toFloat()
+                val sat = (d.getDistance() / r).coerceIn(0f, 1f)
+                onPick(android.graphics.Color.HSVToColor(floatArrayOf(hue, sat, 1f)) and 0xFFFFFF)
+            }
+            at(down.position)
+            while (true) {
+                val e = awaitPointerEvent()
+                val c = e.changes.firstOrNull { it.id == down.id } ?: break
+                if (!c.pressed) break
+                at(c.position); c.consume()
+            }
+        }
+    }) {
+        Canvas(Modifier.at(0, 0, WHEEL, WHEEL)) {
+            val c = Offset(r, r)
+            val hues = (0..12).map { Color.hsv((it * 30f) % 360f, 1f, 1f) }
+            drawCircle(Brush.sweepGradient(hues, c), r, c)
+            drawCircle(Brush.radialGradient(listOf(Color.White, Color.White.copy(alpha = 0f)), c, r), r, c)
+            drawCircle(css("#ffffff22"), r - .5f, c, style = Stroke(1f))
+            // Thumb at the current colour.
+            val a = Math.toRadians(hsv[0].toDouble())
+            val t = c + Offset((cos(a) * hsv[1] * r).toFloat(), (sin(a) * hsv[1] * r).toFloat())
+            drawCircle(css("#0006"), 14.5f, t + Offset(0f, 1.5f))
+            drawCircle(Color(0xFF000000.toInt() or rgb), 12f, t)
+            drawCircle(Color.White, 12f, t, style = Stroke(2.5f))
+        }
     }
 }
