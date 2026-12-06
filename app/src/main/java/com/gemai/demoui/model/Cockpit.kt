@@ -11,7 +11,10 @@ import android.app.Application
 import android.util.Log
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.AndroidViewModel
+import com.gemai.demoui.platform.AppEntry
+import com.gemai.demoui.platform.AppRegistry
 import com.gemai.demoui.platform.DeviceCaps
+import com.gemai.demoui.platform.SystemMonitor
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
@@ -73,7 +76,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     // App.tsx
     var expanded by mutableStateOf(false)
     var appToastOpen by mutableStateOf(false)
-    var profileName by mutableStateOf("Driver")
+    var profileName by mutableStateOf("Driver 1")
     var climateOpen by mutableStateOf(false)
 
     // ---- The car. Screens read [car] state through these properties and change it only through VehicleSim's
@@ -212,8 +215,68 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
 
 
     /** What this device can do (SIM, camera, overlay permission, RAM tier, …). */
-    val caps: DeviceCaps = DeviceCaps.detect(app)
+    var caps: DeviceCaps by mutableStateOf(DeviceCaps.detect(app))
+        private set
+    fun refreshCaps() { caps = DeviceCaps.detect(getApplication()) }
     private val store = CockpitStore(app)
+    val apps = AppRegistry(app)
+    val system = SystemMonitor(app)
+
+    // ---- OS shell
+    /** Apps shown in the tray; reloaded each time the tray opens (installs change). */
+    var appList by mutableStateOf<List<AppEntry>>(emptyList())
+        private set
+    /** The last real app opened, shown at the right end of the dock. */
+    var recentApp by mutableStateOf<AppEntry?>(null)
+    /** A Gem screen that replaces the map area (notes, manual, …); null shows the map. */
+    var builtInApp by mutableStateOf<String?>(null)
+    var bootDone by mutableStateOf(system.fixed)
+    var setupOpen by mutableStateOf(false)
+    var setupDone by mutableStateOf(true)
+    var quickOpen by mutableStateOf(false)
+    private var recentPkg = ""
+
+    val profileNames = listOf("Driver 1", "Driver 2", "Guest", "Valet")
+    private val profileData = mutableMapOf<String, JSONObject>()
+
+    private fun profileSnapshot() = JSONObject().apply {
+        put("dt", driverTemp.toDouble()); put("pt", passengerTemp.toDouble()); put("vol", volume)
+        put("sd", car.seats.driverPosition.toDouble()); put("rd", car.seats.driverRecline.toDouble())
+        put("sp", car.seats.passengerPosition.toDouble()); put("rp", car.seats.passengerRecline.toDouble())
+        put("mood", car.mood.on); put("rgb", car.mood.rgb)
+    }
+
+    /** Saves the current driver's seats, temperatures, mood light and volume, then applies the chosen profile's. */
+    fun switchProfile(name: String) {
+        if (name == profileName) return
+        profileData[profileName] = profileSnapshot()
+        profileName = name
+        profileData[name]?.let { d ->
+            vehicle.setTemperature(Zone.DRIVER, d.optDouble("dt", 21.0).toFloat())
+            vehicle.setTemperature(Zone.PASSENGER, d.optDouble("pt", 21.0).toFloat())
+            vehicle.setSeat(Zone.DRIVER, d.optDouble("sd").toFloat(), d.optDouble("rd").toFloat())
+            vehicle.setSeat(Zone.PASSENGER, d.optDouble("sp").toFloat(), d.optDouble("rp").toFloat())
+            vehicle.setMoodLight(d.optBoolean("mood"), d.optInt("rgb"))
+            volume = d.optInt("vol", volume)
+            car = vehicle.state.value
+        }
+        flash("Profile: $name")
+    }
+
+    fun finishSetup() { setupOpen = false; setupDone = true }
+    fun refreshApps() { appList = apps.entries() }
+
+    fun openApp(e: AppEntry) {
+        appToastOpen = false
+        if (e.builtIn && e.pkg == null) { builtInApp = e.id; flash("${e.label} opens in a later update"); builtInApp = null; return }
+        if (!e.installed) { apps.openStore(e); flash("${e.label} is not installed"); return }
+        if (apps.launch(e)) recentApp = e else flash("Could not open ${e.label}")
+    }
+
+    fun goHome() {
+        appToastOpen = false; quickOpen = false; volumeOpen = false
+        musicOpen = false; settingsOpen = false; climateOpen = false; seatOpen = false
+    }
 
     private fun restore() {
         val doc = store.read() ?: return
@@ -227,7 +290,10 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         volume = doc.optInt("volume", volume).coerceIn(0, 100)
         doc.optJSONArray("favorites")?.let { a -> favorites.clear(); for (i in 0 until a.length()) a.optInt(i, -1).takeIf { it in songs.indices }?.let(favorites::add) }
         mapLabels = doc.optBoolean("mapLabels", mapLabels); mapBuildings = doc.optBoolean("mapBuildings", mapBuildings)
-        profileName = doc.optString("profile", profileName).ifBlank { "Driver" }
+        profileName = doc.optString("profile", profileName).ifBlank { "Driver 1" }
+        doc.optJSONObject("profiles")?.let { o -> o.keys().forEach { k -> o.optJSONObject(k)?.let { profileData[k] = it } } }
+        setupDone = doc.optBoolean("setupDone", false) || system.fixed
+        recentPkg = doc.optString("recent", "")
     }
 
     private fun snapshot() = JSONObject().apply {
@@ -236,10 +302,14 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         put("keys", JSONArray(keys.map { JSONObject().put("id", it.id).put("name", it.name).put("type", it.type) }))
         put("volume", volume); put("favorites", JSONArray(favorites.toList()))
         put("mapLabels", mapLabels); put("mapBuildings", mapBuildings); put("profile", profileName)
+        put("profiles", JSONObject().also { o -> profileData.forEach { (k, v) -> o.put(k, v) } })
+        put("setupDone", setupDone); put("recent", recentApp?.id ?: recentPkg)
     }
 
     init {
         restore()
+        setupOpen = !setupDone
+        if (recentPkg.isNotEmpty()) recentApp = apps.entries().firstOrNull { it.id == recentPkg && it.installed && !it.builtIn }
         Log.i("Cockpit", "Device: ${caps.summary()}")
         // Save half a second after anything a real car would remember changes.
         viewModelScope.launch { snapshotFlow { snapshot().toString() }.drop(1).debounce(500).collect { store.write(JSONObject(it)) } }

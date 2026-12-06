@@ -13,12 +13,12 @@ import com.gemai.demoui.model.Cockpit
 
 /** App.tsx — the cockpit canvas (1920×1200 on the prototype's shape, wider or taller on other screens). */
 @Composable
-fun CockpitScreen(m: Cockpit) {
-    CockpitStage { CockpitContent(m) }
+fun CockpitScreen(m: Cockpit, onGrant: (String) -> Unit = {}) {
+    CockpitStage { CockpitContent(m, onGrant) }
 }
 
 @Composable
-private fun CockpitContent(m: Cockpit) {
+private fun CockpitContent(m: Cockpit, onGrant: (String) -> Unit) {
     val st = LocalStage.current
     val S = st.stageH
     m.mapViewW = st.mapW; m.mapViewH = S
@@ -33,15 +33,17 @@ private fun CockpitContent(m: Cockpit) {
             Sidebar(m, viz)
             SettingsPanel(m, viz, navWidth)
             DockMusic(m)
-            StatusBar(m.expanded, m.locked)
+            StatusBar(m.expanded, m.locked, m.system.clock)
             Handle(viz) { m.toggleExpanded() }
             ClimatePanel(m)
             SeatPanel(m)
             ControlBar(m)
             PanelDismiss(m)
             DockOverlays(m)
-            AppToast(m)
+            AppTray(m)
             ScreenCleaning(m)
+            SetupWizard(m, onGrant)
+            BootScreen(m)
         }
     }
 }

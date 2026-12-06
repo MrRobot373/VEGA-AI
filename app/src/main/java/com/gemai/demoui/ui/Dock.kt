@@ -39,7 +39,7 @@ import com.gemai.demoui.model.Cockpit
 
 /** StatusBar.tsx (A zone), drawn at x = 580. */
 @Composable
-fun StatusBar(expanded: Boolean, locked: Boolean = true) {
+fun StatusBar(expanded: Boolean, locked: Boolean = true, clock: String = "10:21 PM") {
     val zoneW = LocalStage.current.mapW
     val fade by animateFloatAsState(if (expanded) 0f else 1f, tween(500, easing = EaseOut), label = "sb")
     val left by animateFloatAsState(if (expanded) 800f else 20f, tween(500, easing = EaseOut), label = "sbl")
@@ -58,7 +58,7 @@ fun StatusBar(expanded: Boolean, locked: Boolean = true) {
         Box(Modifier.at(0, 22, zoneW - 50, 25), contentAlignment = Alignment.CenterEnd) {
             Row(horizontalArrangement = Arrangement.spacedBy(50f.dpx), verticalAlignment = Alignment.CenterVertically) {
                 BasicText("17 °C", style = ts(20f, lineHeight = 24f), softWrap = false)
-                BasicText("10:21 PM", style = ts(20f, lineHeight = 24f), softWrap = false)
+                BasicText(clock, style = ts(20f, lineHeight = 24f), softWrap = false)
             }
         }
     }
@@ -159,6 +159,7 @@ fun ControlBar(m: Cockpit) {
             Box(Modifier.at(0, 30, 50, 52).dockPress { m.volumeOpen = !m.volumeOpen }) { Img(speaker, 1, 3, 48, 46.08) }
             Box(Modifier.at(0, 82, 50, 30).dockPress(v > 0) { m.setVol(v - 5) }) { Img(R.drawable.ctl_chevron_down, 13, 3, 24, 24) }
         }
+        RecentSlot(m)
       }
     }
 }
@@ -193,21 +194,3 @@ fun DockOverlays(m: Cockpit) {
 }
 
 fun Modifier.padding2(h: Float, v: Float) = this.padding(horizontal = h.dpx, vertical = v.dpx)
-
-/** AppToast.tsx and its backdrop. */
-@Composable
-fun AppToast(m: Cockpit) {
-    val st = LocalStage.current
-    if (m.appToastOpen) Abs(0, 0, st.w, st.h, Modifier.tap { m.toggleAppToast() })
-    val a by animateFloatAsState(if (m.appToastOpen) 1f else 0f, tween(150, easing = EaseOut), label = "toast")
-    if (a > 0f) {
-        Abs(460 + st.dx, 660 + st.dy, 1000, 400, Modifier.graphicsLayer { alpha = a; translationY = 20f * (1 - a) }.background(Tok.ToastBg, RoundedCornerShape(24f.dpx)).tap { }) {
-            // Driver profile (the prototype showed its author's own name and photo here).
-            Box(Modifier.at(30, 30, 80, 80).press { }.clip(RoundedCornerShape(16f.dpx)).background(css("#3a4552")), contentAlignment = Alignment.Center) {
-                BasicText(m.profileName.take(1).uppercase(), style = ts(36f, css("#dfe7f0"), weight = 500, lineHeight = 44f), softWrap = false)
-            }
-            Txt(m.profileName, 30, 130, ts(24f, Color(0xB8FFFFFF), weight = 500, lineHeight = 36f))
-            Txt("Gem profile", 30, 172, ts(20f, Color(0x73FFFFFF), lineHeight = 30f))
-        }
-    }
-}
