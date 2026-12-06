@@ -95,4 +95,16 @@ class VehicleSim2Test {
         car.tick(120f)
         assertTrue(s.cabinTemp > before && s.cabinTemp < 24f)
     }
+
+    @Test fun rearHeatAndOccupantBelts() {
+        car.setRearSeatHeat(1, 2); assertEquals(listOf(0, 2, 0), s.comfort.heatRear)
+        assertTrue(refused(car.setRearSeatHeat(3, 1)))
+        car.drive(Gear.D, 20)
+        car.setOccupied(3, true); car.setSeatBelt(3, false)
+        assertTrue("Fasten seat belt" in s.warnings)
+        car.setSeatBelt(3, true)
+        assertFalse("Fasten seat belt" in s.warnings)
+        car.setOccupied(4, false); car.setSeatBelt(4, false)
+        assertFalse("Fasten seat belt" in s.warnings)
+    }
 }

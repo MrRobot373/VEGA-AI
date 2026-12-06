@@ -130,6 +130,11 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun setCharging(on: Boolean) { act(vehicle.setCharging(on)) }
     fun setSeatHeat(z: Zone, l: Int) { act(vehicle.setSeatHeat(z, l)) }
     fun setSeatVent(z: Zone, l: Int) { act(vehicle.setSeatVentilation(z, l)) }
+    var seatView by mutableStateOf("seats")
+    fun setRearHeat(i: Int, l: Int) { act(vehicle.setRearSeatHeat(i, l)) }
+    fun setSeatHeat0(side: Int, l: Int) { setSeatHeat(if (side == 0) Zone.DRIVER else Zone.PASSENGER, l) }
+    fun setSeatVent0(side: Int, l: Int) { setSeatVent(if (side == 0) Zone.DRIVER else Zone.PASSENGER, l) }
+    fun toggleBelt(i: Int) { vehicle.setSeatBelt(i, !car.comfort.belted[i]); car = vehicle.state.value }
     fun setSteeringHeat(on: Boolean) { act(vehicle.setSteeringHeat(on)) }
     fun saveMemory(i: Int) { act(vehicle.saveSeatMemory(i)); flash("Seat saved to memory ${i + 1}") }
     fun recallMemory(i: Int) { act(vehicle.recallSeatMemory(i)) }
@@ -507,7 +512,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         if (next && expanded) expanded = false
     }
     fun openSeat(side: Int) {
-        musicOpen = false
+        musicOpen = false; seatView = "seats"
         seatOpen = !seatOpen || selectedSeat != side; selectedSeat = side
         climateOpen = false; settingsOpen = false; appToastOpen = false
     }

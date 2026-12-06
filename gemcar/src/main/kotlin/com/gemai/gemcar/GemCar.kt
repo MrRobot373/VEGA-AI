@@ -68,6 +68,8 @@ interface GemCar {
     fun setSeatHeat(seat: Zone, level: Int): Outcome
     fun setSeatVentilation(seat: Zone, level: Int): Outcome
     fun setSteeringHeat(on: Boolean): Outcome
+    /** Rear seats: 0 left, 1 middle, 2 right. */
+    fun setRearSeatHeat(index: Int, level: Int): Outcome
     /** Stores the driver's seat pose in slot 0..2. */
     fun saveSeatMemory(slot: Int): Outcome
     fun recallSeatMemory(slot: Int): Outcome
@@ -126,7 +128,14 @@ data class Comfort(
     val airFace: Boolean = true, val airFeet: Boolean = false, val airWindshield: Boolean = false,
     val tempSync: Boolean = false,
     val driverBelted: Boolean = true, val passengerBelted: Boolean = true,
+    val heatRear: List<Int> = listOf(0, 0, 0),
+    val rearBelted: List<Boolean> = listOf(true, true, true),
+    /** Who is sitting where: driver, passenger, rear left, middle, right (set by the presenter or sensors). */
+    val occupied: List<Boolean> = listOf(true, false, false, false, false),
 ) {
+    /** Belt state in seat order driver, passenger, rear L/M/R. */
+    val belted: List<Boolean> get() = listOf(driverBelted, passengerBelted) + rearBelted
+    val unbeltedOccupants: Boolean get() = occupied.indices.any { occupied[it] && !belted[it] }
     fun heat(z: Zone) = if (z == Zone.DRIVER) heatDriver else heatPassenger
     fun vent(z: Zone) = if (z == Zone.DRIVER) ventDriver else ventPassenger
 }
@@ -163,7 +172,7 @@ data class CarState(
     val warnings: List<String> get() = buildList {
         if (!parked && (body.doorsOpen)) add("Door open")
         if (!parked && (body.frunkOpen || body.trunkOpen)) add("Trunk open")
-        if (!parked && !comfort.driverBelted) add("Fasten seat belt")
+        if (!parked && comfort.unbeltedOccupants) add("Fasten seat belt")
         if (energy.batteryPct <= 10f) add("Battery very low") else if (energy.batteryPct <= 20f) add("Battery low")
         if (tyres.low) add("Low tyre pressure")
         if (wipers.fluidPct <= 10) add("Washer fluid low")

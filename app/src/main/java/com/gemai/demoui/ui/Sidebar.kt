@@ -64,6 +64,7 @@ fun Sidebar(m: Cockpit, viz: Float) {
             Box(Modifier.graphicsLayer { translationX = slide }) {
                 Abs(20, 0, 540, 160) { NowPlaying(m) }
                 Abs(600, 0, 540, 160) { TirePressure(m) }
+                Abs(1180, 0, 540, 160) { ChargingCard(m) }
             }
         }
         if (progress > 0f) {
@@ -71,8 +72,8 @@ fun Sidebar(m: Cockpit, viz: Float) {
                 NavigateCard(onNavigate = { m.openNavigation("search") }, onHome = { m.openNavigation("home") }, onWork = { m.openNavigation("work") })
             }
         }
-        for (i in 0..1) {
-            Abs(276 + i * 20 + bottomCenter, 1044 + st.dy, 8, 24, Modifier.tap { m.cardIndex = i }) {
+        for (i in 0..2) {
+            Abs(266 + i * 20 + bottomCenter, 1044 + st.dy, 8, 24, Modifier.tap { m.cardIndex = i }) {
                 val c by androidx.compose.animation.animateColorAsState(if (m.cardIndex == i) Tok.White else Tok.DotInactive, tween(300, easing = EaseOut), label = "dot")
                 Abs(0, 8, 8, 8, Modifier.background(c, CircleShape))
             }
@@ -227,6 +228,7 @@ fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
         }
     }
     LockFlash(m, viz, progress)
+    ExteriorFx(m, viz, progress)
 
     val interactive = progress >= 0.9999f
     val open = booleanArrayOf(m.frunkOpen, m.trunkOpen, m.chargeOpen, m.doorsOpen, !m.locked, m.sunroofOpen)

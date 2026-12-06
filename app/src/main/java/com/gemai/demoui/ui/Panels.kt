@@ -327,7 +327,7 @@ fun SeatPanel(m: Cockpit) {
             ).drawBehind { topBorder(css("#ffffff13")) }) {
                 Box(Modifier.pos(st.dx, 0)) {
                 // The prototype's seat scene, rendered per pose: 7 fore/aft x 5 recline steps for each seat.
-                for (side in 0..1) {
+                if (m.seatView == "seats") for (side in 0..1) {
                     val i = (((m.seatPosition[side] + 1f) / 2f) * 6f).roundToInt().coerceIn(0, 6)
                     val j = (((m.seatRecline[side] + .16f) / .64f) * 4f).roundToInt().coerceIn(0, 4)
                     androidx.compose.animation.Crossfade(i * 5 + j, animationSpec = androidx.compose.animation.core.tween(140), label = "seat$side") { k ->
@@ -338,9 +338,13 @@ fun SeatPanel(m: Cockpit) {
             }
             Box(Modifier.pos(st.dx, st.dy)) {
             Abs(928, 237, 64, 4, Modifier.clip(RoundedCornerShape(8f.dpx)).background(css("#41464e")))
+            if (m.seatView == "cabin") CabinView(m)
+            Abs(1560, 237, 120, 60, Modifier.clip(RoundedCornerShape(30f.dpx)).background(css("#ffffff14")).press { m.seatView = if (m.seatView == "seats") "cabin" else "seats" }) {
+                Txt(if (m.seatView == "seats") "Cabin" else "Seats", 0, 16, ts(19f, lineHeight = 26f, align = androidx.compose.ui.text.style.TextAlign.Center), w = 120)
+            }
             SeatAction(1727) { m.resetSeats(); adjust(m.selectedSeat, "recline", 0f) }
             SeatAction(1805, close = true) { m.seatOpen = false }
-            for (side in 0..1) SeatControls(m, ui, side, m.seatOpen, ::adjust, ::pose)
+            if (m.seatView == "seats") for (side in 0..1) SeatControls(m, ui, side, m.seatOpen, ::adjust, ::pose)
             }
         }
     }

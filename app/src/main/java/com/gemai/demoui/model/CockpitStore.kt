@@ -44,7 +44,7 @@ class CockpitStore(context: Context) {
             put("ext", JSONObject().apply {
                 val k = c.comfort
                 put("heat", JSONArray(listOf(k.heatDriver, k.heatPassenger))); put("vent", JSONArray(listOf(k.ventDriver, k.ventPassenger)))
-                put("steeringHeat", k.steeringHeat); put("easyEntry", k.easyEntry)
+                put("rearHeat", JSONArray(k.heatRear)); put("steeringHeat", k.steeringHeat); put("easyEntry", k.easyEntry)
                 put("memory", JSONArray(k.memory.map { m -> if (m == null) JSONArray() else JSONArray(listOf(m.first.toDouble(), m.second.toDouble())) }))
                 put("auto", k.auto); put("maxAc", k.maxAc); put("sync", k.tempSync)
                 put("air", JSONArray(listOf(k.airFace, k.airFeet, k.airWindshield)))
@@ -90,7 +90,7 @@ class CockpitStore(context: Context) {
             return d.copy(
                 comfort = Comfort(
                     heatDriver = heat[0], heatPassenger = heat[1], ventDriver = vent[0], ventPassenger = vent[1],
-                    steeringHeat = e.optBoolean("steeringHeat"), easyEntry = e.optBoolean("easyEntry", true), memory = mem,
+                    heatRear = ints("rearHeat", 3), steeringHeat = e.optBoolean("steeringHeat"), easyEntry = e.optBoolean("easyEntry", true), memory = mem,
                     auto = e.optBoolean("auto"), maxAc = e.optBoolean("maxAc"), airFace = air[0], airFeet = air[1], airWindshield = air[2], tempSync = e.optBoolean("sync"),
                 ),
                 lights = Lights(e.optBoolean("hazard"), runCatching { HeadlightMode.valueOf(e.optString("headlights")) }.getOrDefault(HeadlightMode.AUTO), e.optBoolean("highBeam")),

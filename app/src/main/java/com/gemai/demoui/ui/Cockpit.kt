@@ -34,7 +34,7 @@ private fun CockpitContent(m: Cockpit, onGrant: (String) -> Unit) {
             SettingsPanel(m, viz, navWidth)
             DockMusic(m)
             BuiltInApps(m)
-            StatusBar(m.expanded, m.locked, m.system.clock)
+            StatusBar(m.expanded, m.locked, m.system.clock, m.hazard, m.system.fixed)
             Handle(viz) { m.toggleExpanded() }
             ClimatePanel(m)
             SeatPanel(m)

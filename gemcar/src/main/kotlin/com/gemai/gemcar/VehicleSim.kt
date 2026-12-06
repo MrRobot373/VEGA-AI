@@ -140,6 +140,11 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         val l = level.coerceIn(0, 3)
         return comfort { if (seat == Zone.DRIVER) it.copy(ventDriver = l) else it.copy(ventPassenger = l) }
     }
+    override fun setRearSeatHeat(index: Int, level: Int): Outcome {
+        if (index !in 0..2) return refuse("Rear seats are 1 to 3")
+        val l = level.coerceIn(0, 3)
+        return comfort { it.copy(heatRear = it.heatRear.toMutableList().also { h -> h[index] = l }) }
+    }
     override fun setSteeringHeat(on: Boolean) = comfort { it.copy(steeringHeat = on) }
 
     override fun saveSeatMemory(slot: Int): Outcome {
@@ -201,6 +206,14 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     fun setTyres(t: Tyres) { flow.update { it.copy(tyres = t) } }
     fun setOutsideTemp(c: Float) { flow.update { it.copy(outsideTemp = c) } }
     fun setBelt(driver: Boolean, passenger: Boolean) { flow.update { it.copy(comfort = it.comfort.copy(driverBelted = driver, passengerBelted = passenger)) } }
+    /** [seat]: 0 driver, 1 passenger, 2..4 rear left, middle, right. */
+    fun setOccupied(seat: Int, occupied: Boolean) { flow.update { s -> s.copy(comfort = s.comfort.copy(occupied = s.comfort.occupied.toMutableList().also { if (seat in it.indices) it[seat] = occupied })) } }
+    fun setSeatBelt(seat: Int, fastened: Boolean) {
+        flow.update { s ->
+            val c = s.comfort
+            s.copy(comfort = when (seat) { 0 -> c.copy(driverBelted = fastened); 1 -> c.copy(passengerBelted = fastened); else -> c.copy(rearBelted = c.rearBelted.toMutableList().also { if (seat - 2 in it.indices) it[seat - 2] = fastened }) })
+        }
+    }
     fun setWasherFluid(pct: Int) { flow.update { it.copy(wipers = it.wipers.copy(fluidPct = pct.coerceIn(0, 100))) } }
 
     /** Plugs or unplugs a charging cable; the port must be open to plug in. */

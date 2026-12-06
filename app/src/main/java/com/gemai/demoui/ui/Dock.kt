@@ -1,6 +1,7 @@
 package com.gemai.demoui.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -39,7 +40,7 @@ import com.gemai.demoui.model.Cockpit
 
 /** StatusBar.tsx (A zone), drawn at x = 580. */
 @Composable
-fun StatusBar(expanded: Boolean, locked: Boolean = true, clock: String = "10:21 PM") {
+fun StatusBar(expanded: Boolean, locked: Boolean = true, clock: String = "10:21 PM", hazard: Boolean = false, fixed: Boolean = true) {
     val zoneW = LocalStage.current.mapW
     val fade by animateFloatAsState(if (expanded) 0f else 1f, tween(500, easing = EaseOut), label = "sb")
     val left by animateFloatAsState(if (expanded) 800f else 20f, tween(500, easing = EaseOut), label = "sbl")
@@ -55,6 +56,7 @@ fun StatusBar(expanded: Boolean, locked: Boolean = true, clock: String = "10:21 
         }
         Img(R.drawable.ic_bluetooth, left + 60, 10, 48, 48)
         Img(R.drawable.ic_cell_signal, left + 120, 10, 48, 48)
+        if (hazard) HazardIcon(left + 180, fixed)
         Box(Modifier.at(0, 22, zoneW - 50, 25), contentAlignment = Alignment.CenterEnd) {
             Row(horizontalArrangement = Arrangement.spacedBy(50f.dpx), verticalAlignment = Alignment.CenterVertically) {
                 BasicText("17 °C", style = ts(20f, lineHeight = 24f), softWrap = false)
@@ -194,3 +196,19 @@ fun DockOverlays(m: Cockpit) {
 }
 
 fun Modifier.padding2(h: Float, v: Float) = this.padding(horizontal = h.dpx, vertical = v.dpx)
+
+/** The hazard triangle in the status bar; it blinks with the lights. */
+@Composable
+private fun HazardIcon(x: Float, fixed: Boolean) {
+    val blink = if (fixed) 1f else {
+        val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "hz")
+        val v by t.animateFloat(1f, 0.25f, androidx.compose.animation.core.infiniteRepeatable(tween(500), androidx.compose.animation.core.RepeatMode.Reverse), label = "hv")
+        v
+    }
+    Canvas(Modifier.at(x, 10, 48, 48).alpha(blink)) {
+        val p = androidx.compose.ui.graphics.Path().apply { moveTo(24f, 9f); lineTo(42f, 40f); lineTo(6f, 40f); close() }
+        drawPath(p, Color(0xFFFFB02E), style = Stroke(4f, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+        drawLine(Color(0xFFFFB02E), Offset(24f, 20f), Offset(24f, 30f), 3.5f, androidx.compose.ui.graphics.StrokeCap.Round)
+        drawCircle(Color(0xFFFFB02E), 2f, Offset(24f, 35f))
+    }
+}
