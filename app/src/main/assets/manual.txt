@@ -1,0 +1,22 @@
+# About this manual
+This is sample content so search and layout can be demonstrated. Replace the file app/src/main/assets/manual.txt with your own manual: each "# Title" line starts a new topic and the lines below it are its text.
+# Locking and unlocking
+Press the lock icon on the car view or the Locks page in Settings to lock or unlock. The car locks itself when you shift out of Park. Opening a door while the car is locked unlocks it first.
+# Opening the trunk and front trunk
+Park the car, then tap Open next to the trunk or front trunk on the car view. They cannot be opened while the car is moving.
+# Charging
+Open the charge port, plug in the cable and start charging from Settings, Energy. Charging stops at the charge limit you choose. You cannot drive away while the charger is connected.
+# Climate control
+Tap the temperature or fan on the bottom bar to open Climate. Use Auto for automatic fan speed, Max A/C for fast cooling, and Sync to make both sides match.
+# Seats
+Use the seat icons on the bottom bar to move a front seat forward or back and to recline it. Seat heating, ventilation and driver memory are in Settings, Comfort.
+# Windows and wipers
+Windows and wipers are in Settings, Windows. Locking the car closes the windows. If the washer fluid is empty the washer will not spray.
+# Tyre pressure
+Tyre pressure is shown on the vehicle card and in Settings, Monitor. A warning appears when any tyre falls below 2.4 bar.
+# Warnings and alerts
+Door open, trunk open, seat belt, low battery, low tyre pressure and low washer fluid all appear as alerts in Settings, Monitor and as a message on screen.
+# Hazard lights
+Switch hazard lights on or off in Settings, Windows. They stay on until you turn them off.
+# Child locks
+Child locks stop the rear doors and rear windows being used from inside. Turn them on in Settings, Locks.

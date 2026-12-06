@@ -11,6 +11,11 @@ import android.app.Application
 import android.util.Log
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.AndroidViewModel
+import com.gemai.demoui.apps.ManualStore
+import com.gemai.demoui.apps.ManualTopic
+import com.gemai.demoui.apps.Note
+import com.gemai.demoui.apps.Reminder
+import com.gemai.demoui.apps.ReminderScheduler
 import com.gemai.demoui.platform.AppEntry
 import com.gemai.demoui.platform.AppRegistry
 import com.gemai.demoui.platform.DeviceCaps
@@ -267,6 +272,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         when {
             id.startsWith("mem") -> recallMemory(id.last() - '0')
             id.startsWith("save") -> saveMemory(id.last() - '0')
+            id == "manual" -> { settingsOpen = false; builtInApp = "manual" }
             id == "winAll" -> setWindow(null, 0f)
             id == "washer" -> wash()
             id == "chargeToggle" -> setCharging(!car.energy.charging)
@@ -351,6 +357,31 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     var quickOpen by mutableStateOf(false)
     private var recentPkg = ""
 
+    // ---- Notes, reminders, manual
+    val notes = mutableStateListOf<Note>()
+    val reminders = mutableStateListOf<Reminder>()
+    val manual: List<ManualTopic> by lazy { ManualStore.load(getApplication()) }
+    var notesTab by mutableIntStateOf(0)
+    var manualQuery by mutableStateOf("")
+    var manualTopic by mutableIntStateOf(0)
+
+    fun addNote(text: String) { if (text.isNotBlank()) notes.add(0, Note(System.currentTimeMillis(), text.trim(), System.currentTimeMillis())) }
+    fun deleteNote(id: Long) { notes.removeAll { it.id == id } }
+    fun addReminder(text: String, due: Long) {
+        if (text.isBlank()) return
+        val r = Reminder(System.currentTimeMillis(), text.trim(), due)
+        reminders.add(r); reminders.sortBy { it.due }
+        ReminderScheduler.schedule(getApplication(), r)
+    }
+    fun deleteReminder(id: Long) { reminders.firstOrNull { it.id == id }?.let { ReminderScheduler.cancel(getApplication(), it) }; reminders.removeAll { it.id == id } }
+    private fun checkReminders() {
+        val now = System.currentTimeMillis()
+        reminders.toList().filter { !it.done && it.due <= now }.forEach { r ->
+            reminders[reminders.indexOf(r)] = r.copy(done = true)
+            if (!system.fixed) flash("Reminder: ${r.text}")
+        }
+    }
+
     val profileNames = listOf("Driver 1", "Driver 2", "Guest", "Valet")
     private val profileData = mutableMapOf<String, JSONObject>()
 
@@ -383,14 +414,17 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
 
     fun openApp(e: AppEntry) {
         appToastOpen = false
-        if (e.builtIn && e.pkg == null) { builtInApp = e.id; flash("${e.label} opens in a later update"); builtInApp = null; return }
+        if (e.builtIn && e.pkg == null) {
+            if (e.id == "notes" || e.id == "manual") { goHome(); builtInApp = e.id } else flash("${e.label} opens in a later update")
+            return
+        }
         if (!e.installed) { apps.openStore(e); flash("${e.label} is not installed"); return }
         if (apps.launch(e)) recentApp = e else flash("Could not open ${e.label}")
     }
 
     fun goHome() {
         appToastOpen = false; quickOpen = false; volumeOpen = false
-        musicOpen = false; settingsOpen = false; climateOpen = false; seatOpen = false
+        musicOpen = false; settingsOpen = false; climateOpen = false; seatOpen = false; builtInApp = null
     }
 
     private fun restore() {
@@ -408,6 +442,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         profileName = doc.optString("profile", profileName).ifBlank { "Driver 1" }
         doc.optJSONObject("profiles")?.let { o -> o.keys().forEach { k -> o.optJSONObject(k)?.let { profileData[k] = it } } }
         setupDone = doc.optBoolean("setupDone", false) || system.fixed
+        doc.optJSONArray("notes")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { notes.add(Note(it.optLong("id"), it.optString("t"), it.optLong("time"))) } }
+        doc.optJSONArray("reminders")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { reminders.add(Reminder(it.optLong("id"), it.optString("t"), it.optLong("due"), it.optBoolean("done"))) } }
         recentPkg = doc.optString("recent", "")
     }
 
@@ -418,6 +454,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         put("volume", volume); put("favorites", JSONArray(favorites.toList()))
         put("mapLabels", mapLabels); put("mapBuildings", mapBuildings); put("profile", profileName)
         put("profiles", JSONObject().also { o -> profileData.forEach { (k, v) -> o.put(k, v) } })
+        put("notes", JSONArray(notes.map { JSONObject().put("id", it.id).put("t", it.text).put("time", it.time) }))
+        put("reminders", JSONArray(reminders.map { JSONObject().put("id", it.id).put("t", it.text).put("due", it.due).put("done", it.done) }))
         put("setupDone", setupDone); put("recent", recentApp?.id ?: recentPkg)
     }
 
@@ -431,7 +469,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         // Changes that do not come from these screens (Gem, the presenter panel) still reach them.
         viewModelScope.launch { vehicle.state.collect { car = it } }
         // The simulated car lives on: charging, battery use and the cabin temperature move with time.
-        viewModelScope.launch { while (isActive) { delay(1000); vehicle.tick(if (system.fixed) 0f else 1f) } }
+        viewModelScope.launch { while (isActive) { delay(1000); vehicle.tick(if (system.fixed) 0f else 1f); checkReminders() } }
         viewModelScope.launch {
             vehicle.events.collect { e ->
                 when (e) {
