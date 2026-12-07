@@ -388,7 +388,8 @@ private fun SeatControls(
 
     // Invitation pulse on the selected seat's handles: 1.4 s ease-out, twice, when the drawer opens.
     val pulse = remember { Animatable(1f) }
-    LaunchedEffect(open, selected) {
+    // Keyed on open only: touching the other seat must not start a 2.8 s animation under the finger.
+    LaunchedEffect(open) {
         if (open && selected) repeat(2) { pulse.snapTo(0f); pulse.animateTo(1f, tween(1400, easing = EaseOut)) }
     }
 
@@ -432,16 +433,16 @@ private fun SeatControls(
     val reclineEnd = a.orbit(130.9f, 4.9f)
     StepButton(reclineStart, LEFT, side, "recline", .06f * sign, ui, adjust, pose, guideStrong("recline"))
     StepButton(reclineEnd, RIGHT, side, "recline", -.06f * sign, ui, adjust, pose, guideStrong("recline"))
-    Handle(reclineHandle, side, "recline", ui, adjust, pose, if (selected) pulse.value else 1f)
+    Handle(reclineHandle, side, "recline", ui, adjust, pose) { if (selected) pulse.value else 1f }
 
     StepButton(Offset(a.railX + .5f, a.guideTop), UP, side, "position", -.16f, ui, adjust, pose, guideStrong("position"))
     StepButton(Offset(a.railX + .5f, a.guideTop + 228f), DOWN, side, "position", .16f, ui, adjust, pose, guideStrong("position"))
-    Handle(Offset(positionHandle.x + .5f, positionHandle.y), side, "position", ui, adjust, pose, if (selected) pulse.value else 1f)
+    Handle(Offset(positionHandle.x + .5f, positionHandle.y), side, "position", ui, adjust, pose, moves = true) { if (selected) pulse.value else 1f }
 }
 
 private fun Modifier.seatDrag(
     ui: SeatUi, side: Int, axis: String,
-    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float,
+    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float, moves: Boolean = false,
 ): Modifier = pointerInput(side, axis) {
     awaitEachGesture {
         val down = awaitFirstDown(); down.consume()
@@ -452,7 +453,10 @@ private fun Modifier.seatDrag(
             val e = awaitPointerEvent()
             val c = e.changes.firstOrNull { it.id == down.id } ?: break
             if (!c.pressed) break
-            val d = c.position - down.position
+            // Touch positions are local to this element; the position knob itself slides 228 × .26 px per unit, so add
+            // that travel back or the knob lags the finger.
+            val travel = if (moves) Offset(0f, 228f * .26f * (pose(side, axis) - initial)) else Offset.Zero
+            val d = c.position + travel - down.position
             // Relative to .seat-stage (1740 × 654).
             val delta = when (axis) { "recline" -> d.x / 1740f * (if (side == 0) -5.4f else 5.4f); else -> d.y / 654f * 7.2f }
             adjust(side, axis, initial + delta); c.consume()
@@ -508,12 +512,13 @@ private fun StepButton(
 @Composable
 private fun Handle(
     center: Offset, side: Int, axis: String, ui: SeatUi,
-    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float, pulse: Float,
+    adjust: (Int, String, Float) -> Unit, pose: (Int, String) -> Float, moves: Boolean = false, pulse: () -> Float,
 ) {
     val on = ui.active == (side to axis)
     // 24 px knob plus the 12 px ::before touch margin.
-    Abs(center.x - 24f, center.y - 24f, 48, 48, Modifier.seatDrag(ui, side, axis, adjust, pose)) {
+    Abs(center.x - 24f, center.y - 24f, 48, 48, Modifier.seatDrag(ui, side, axis, adjust, pose, moves)) {
         Canvas(Modifier.at(0, 0, 48, 48)) {
+            val pulse = pulse()
             val c = Offset(24f, 24f)
             // box-shadow: 0 0 0 2.5px #0a10177a, 0 1.5px 7px #0007 (outside the 24 px knob)
             shadowCircle(c, 12f, css("#0007"), dy = 1.5f, blur = 7f)
