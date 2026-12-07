@@ -26,6 +26,18 @@ class ManualIndex(val topics: List<ManualTopic>) {
      *  matches in the title, then in sub-headings and table labels, then by how often the words occur. */
     fun search(query: String): List<ManualTopic> = ranked(words(query)).map { topics[it.first] }
 
+    /**
+     * Chapters most related to [question], for an AI model's facts: ranked by how many of its words they contain
+     * (title words count double), so a question that no single chapter answers word for word still finds its pages.
+     */
+    fun related(question: String, n: Int = 2): List<ManualTopic> {
+        val ws = content(question)
+        if (ws.isEmpty()) return emptyList()
+        return topics.indices.map { t ->
+            t to ws.sumOf { f -> (if (f.any { has(titleText[t], it) }) 2 else 0) + (if (f.any { has(bodyText[t], it) }) 1 else 0) as Int }
+        }.filter { it.second >= 2 }.sortedByDescending { it.second }.take(n).map { topics[it.first] }
+    }
+
     /** True when some topic contains every content word of [question] and at least one of them is in its title. */
     fun strong(question: String): Boolean {
         val ws = content(question)
@@ -48,8 +60,10 @@ class ManualIndex(val topics: List<ManualTopic>) {
         var hits = ranked(ws, optional)
         if (hits.isEmpty()) {
             relaxed = true
+            val asked = ws.size
             ws = ws.filter { f -> topics.indices.any { t -> f.any { has(titleText[t], it) || has(bodyText[t], it) } } }
-            if (ws.isEmpty()) return null
+            // When most of the question is about things the manual never mentions, it isn't a manual question.
+            if (ws.isEmpty() || asked >= 3 && ws.size * 2 < asked) return null
             hits = ranked(ws, optional)
             if (hits.isEmpty()) {
                 val best = topics.indices.map { t -> t to ws.count { f -> f.any { has(titleText[t], it) || has(bodyText[t], it) } } }.maxByOrNull { it.second } ?: return null
@@ -148,7 +162,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
         /** Question and filler words that never help find a topic (English, Hinglish and Hindi). */
         val STOP = setOf(
             "what", "whats", "which", "who", "where", "when", "why", "how", "is", "are", "was", "the", "a", "an", "of", "my", "car",
-            "vehicle", "does", "do", "did", "need", "needs", "i", "to", "should", "can", "could", "you", "tell", "me", "about", "please",
+            "vehicle", "im", "ive", "id", "dont", "cant", "whats", "its", "thats", "youre", "isnt", "bit", "little", "really", "very", "feel", "feeling", "does", "do", "did", "need", "needs", "i", "to", "should", "can", "could", "you", "tell", "me", "about", "please",
             "gem", "hey", "it", "its", "for", "in", "on", "this", "that", "there", "be", "any", "and", "or", "with", "if", "at", "by",
             "kya", "hai", "hain", "ka", "ki", "ke", "mera", "meri", "mere", "kaise", "kitna", "kitni", "kitne", "batao", "bataiye",
             "bolo", "ko", "me", "mein", "se", "kaun", "kaunsa", "konsa", "kab", "kyon", "kyun", "chahiye", "hota", "hoti", "karna",
@@ -174,7 +188,9 @@ class ManualIndex(val topics: List<ManualTopic>) {
         private val CUE_WORDS = setOf("often", "interval", "much", "capacity", "long", "time", "minutes", "hours", "type", "grade", "spec", "specification", "take", "takes", "many", "location", "kahan", "kidhar")
 
         fun words(query: String): List<List<String>> =
-            query.lowercase().split(Regex("[^\\p{L}\\p{M}\\p{N}/]+")).filter { it.isNotBlank() }.map { forms(it) }
+            query.lowercase().replace(Regex("['’]"), "").split(Regex("[^\\p{L}\\p{M}\\p{N}/]+"))
+                // a lone letter ("m" from "I'm") would prefix-match half the manual
+                .filter { it.isNotBlank() && (it.length > 1 || it[0].isDigit()) }.map { forms(it) }
 
         private fun forms(w: String): List<String> {
             val alias = ALIASES[w]

@@ -1,0 +1,107 @@
+package com.gemai.gemvoice
+
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.addJsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.putJsonObject
+import java.net.HttpURLConnection
+import java.net.URL
+
+/** Something that can answer a question Gem's own layers could not. Returns null when it can't (offline, no key, error). */
+interface AiAnswerer {
+    val tier: Tier
+    fun answer(system: String, context: String, history: List<Pair<String, String>>, question: String): String?
+}
+
+/** A chat model Gem can use, as shown in the management screen. */
+data class AiModel(val id: String, val label: String)
+
+/**
+ * A chat model behind an OpenAI-compatible endpoint (NVIDIA's API by default). The key is supplied by the app at call
+ * time from its encrypted store; it is never part of the code. Models are tried in order, so a slow or failing first
+ * choice falls back to the next.
+ */
+class CloudAi(
+    private val baseUrl: String = NVIDIA_URL,
+    private val models: () -> List<String>,
+    private val key: () -> String?,
+    private val timeoutMs: Int = 9000,
+) : AiAnswerer {
+    override val tier = Tier.CLOUD_AI
+
+    /** The model that answered last, and how long it took (for the management screen). */
+    @Volatile var lastModel: String? = null; private set
+    @Volatile var lastMillis: Long = 0; private set
+    @Volatile var lastError: String? = null; private set
+
+    override fun answer(system: String, context: String, history: List<Pair<String, String>>, question: String): String? {
+        val k = key()?.trim().orEmpty()
+        if (k.isEmpty()) { lastError = "No API key"; return null }
+        for (model in models()) {
+            val t0 = System.currentTimeMillis()
+            val text = runCatching { call(k, model, system, context, history, question) }
+                .onFailure { lastError = it.message ?: it.javaClass.simpleName }.getOrNull()
+            if (!text.isNullOrBlank()) {
+                lastModel = model; lastMillis = System.currentTimeMillis() - t0; lastError = null
+                return text
+            }
+        }
+        return null
+    }
+
+    private fun call(key: String, model: String, system: String, context: String, history: List<Pair<String, String>>, question: String): String? {
+        val body = buildJsonObject {
+            put("model", model)
+            put("temperature", 0.3)
+            put("max_tokens", 260)
+            // Spoken answers need to come at once: no hidden reasoning before the reply.
+            putJsonObject("chat_template_kwargs") { put("enable_thinking", false) }
+            putJsonArray("messages") {
+                addJsonObject { put("role", "system"); put("content", if (context.isBlank()) system else "$system\n\nFacts:\n$context") }
+                for ((u, a) in history.takeLast(4)) {
+                    addJsonObject { put("role", "user"); put("content", u) }
+                    addJsonObject { put("role", "assistant"); put("content", a) }
+                }
+                addJsonObject { put("role", "user"); put("content", question) }
+            }
+        }
+        val c = URL(baseUrl.trimEnd('/') + "/chat/completions").openConnection() as HttpURLConnection
+        try {
+            c.requestMethod = "POST"; c.doOutput = true
+            c.connectTimeout = timeoutMs; c.readTimeout = timeoutMs
+            c.setRequestProperty("Authorization", "Bearer $key")
+            c.setRequestProperty("Content-Type", "application/json")
+            c.setRequestProperty("Accept", "application/json")
+            c.outputStream.use { it.write(body.toString().toByteArray()) }
+            val code = c.responseCode
+            if (code !in 200..299) error("HTTP $code")
+            val json = Json.parseToJsonElement(c.inputStream.bufferedReader().readText()).jsonObject
+            val msg = json["choices"]?.jsonArray?.firstOrNull()?.jsonObject?.get("message") as? JsonObject ?: return null
+            return clean(msg["content"]?.jsonPrimitive?.contentOrNull)
+        } finally { c.disconnect() }
+    }
+
+    companion object {
+        const val NVIDIA_URL = "https://integrate.api.nvidia.com/v1"
+        val NVIDIA_MODELS = listOf(
+            AiModel("nvidia/nemotron-3-ultra-550b-a55b", "Nemotron Ultra · best answers, about 1 s"),
+            AiModel("nvidia/nemotron-3.5-super-vl-120b-a12b", "Nemotron Super · balanced"),
+            AiModel("nvidia/nemotron-3.5-lightning-30b-a3b", "Nemotron Lightning · fastest, also the automatic fallback"),
+        )
+
+        /** Drops any reasoning block and markdown a model adds despite the instructions. */
+        fun clean(s: String?): String? = s
+            ?.replace(Regex("(?s)<think>.*?</think>"), "")
+            ?.replace(Regex("[*_#`]+"), "")
+            ?.replace(Regex("\\s*\\n\\s*-\\s+"), " ")
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+    }
+}

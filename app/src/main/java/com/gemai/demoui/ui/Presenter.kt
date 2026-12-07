@@ -6,6 +6,19 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import kotlinx.coroutines.launch
+import com.gemai.gemvoice.CloudAi
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -25,8 +38,13 @@ fun PresenterPanel(m: Cockpit) {
     val c = m.car
     Abs(0, 0, st.w, st.h, Modifier.background(css("#000000aa")).tap { m.presenterOpen = false })
     Abs((st.w - 1000) / 2, (st.stageH - 800) / 2, 1000, 800, Modifier.background(css("#1b1d20"), RoundedCornerShape(24f.dpx)).tap { }) {
-        Txt("Presenter controls", 40, 28, ts(30f, weight = 500, lineHeight = 36f))
+        Txt(if (m.presenterTab == 0) "Presenter controls" else "Management", 40, 28, ts(30f, weight = 500, lineHeight = 36f))
         Txt("Hidden from clients. Long-press the gear letter to open.", 40, 70, ts(17f, Color(0x80FFFFFF), lineHeight = 22f))
+        for ((k, label) in listOf("Car", "Management").withIndex()) {
+            Box(Modifier.at(620f + k * 170f, 28, 160, 48).clip(RoundedCornerShape(24f.dpx)).background(css(if (m.presenterTab == k) "#ffffff30" else "#ffffff10")).press { m.presenterTab = k },
+                contentAlignment = Alignment.Center) { BasicText(label, style = ts(18f, lineHeight = 24f), softWrap = false) }
+        }
+        if (m.presenterTab == 1) { Management(m); return@Abs }
         var row = 0
         @Composable fun line(label: String, vararg items: Pair<String, () -> Unit>) {
             val y = 120 + row * 80; row++
@@ -52,4 +70,54 @@ fun PresenterPanel(m: Cockpit) {
         Txt(if (m.voice.handsFree) "Hands-free on: Gem listens for \"Hey Gem\" (Google may beep)." else "Hands-free off: tap Ask Gem to talk.",
             530, 120 + 8 * 80 + 14, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 440)
     }
+}
+
+/**
+ * Management: Gem's cloud AI. The API key is typed here on the tablet, encrypted by the Android Keystore and never
+ * shown again (only its last four characters).
+ */
+@Composable
+private fun Management(m: Cockpit) {
+    val ai = m.voice.aiSettings
+    val scope = rememberCoroutineScope()
+    var draft by remember { mutableStateOf("") }
+    var test by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
+    var testing by remember { mutableStateOf(false) }
+    @Composable fun pill(x: Float, y: Int, w: Int, label: String, on: Boolean = false, f: () -> Unit) {
+        Box(Modifier.at(x, y, w, 54).clip(RoundedCornerShape(14f.dpx)).background(css(if (on) "#3e6ae1" else "#ffffff1c")).press { f() }, contentAlignment = Alignment.Center) {
+            BasicText(label, style = ts(18f, lineHeight = 24f), softWrap = false, maxLines = 1)
+        }
+    }
+    Txt("GEM AI", 40, 124, ts(16f, Color(0xFF7FA8FF), 600, lineHeight = 20f, spacing = 1.2f))
+    Txt("Answers open questions Gem's rules and the manual can't, using NVIDIA's API. Car actions it suggests still go through Gem's safety rules.",
+        40, 150, ts(17f, Color(0x99FFFFFF), lineHeight = 23f), w = 920, maxLines = 2)
+
+    Txt("Cloud AI", 40, 222, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    pill(250f, 208, 120, "On", ai.enabled) { ai.switchEnabled(true) }
+    pill(382f, 208, 120, "Off", !ai.enabled) { ai.switchEnabled(false) }
+
+    Txt("Model", 40, 302, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    for ((k, md) in CloudAi.NVIDIA_MODELS.withIndex()) pill(250f + k * 248f, 288, 236, md.label.substringBefore(" ·").removePrefix("Nemotron ").let { "Nemotron $it" }, ai.model == md.id) { ai.chooseModel(md.id) }
+    Txt(CloudAi.NVIDIA_MODELS.first { it.id == ai.model }.label.substringAfter("· ", "").replaceFirstChar { it.uppercase() },
+        250, 350, ts(15f, Color(0x80FFFFFF), lineHeight = 20f), w = 700)
+
+    Txt("API key", 40, 406, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    Txt(if (ai.hasKey) "Saved on this tablet, ends in ••••${ai.keyHint}" else "No key saved", 250, 380, ts(15f, if (ai.hasKey) Color(0xFF7FD8A6) else Color(0xFFFFB347), lineHeight = 20f), w = 700)
+    Box(Modifier.at(250, 402, 480, 54).clip(RoundedCornerShape(14f.dpx)).background(css("#0e0f11")).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+        if (draft.isEmpty()) BasicText(if (ai.hasKey) "Paste a new key to replace it" else "Paste the NVIDIA API key", style = ts(18f, Color(0x59FFFFFF), lineHeight = 24f))
+        BasicTextField(draft, { draft = it.trim() }, Modifier.fillMaxWidth(), textStyle = ts(18f, lineHeight = 24f), cursorBrush = SolidColor(Color.White),
+            singleLine = true, visualTransformation = PasswordVisualTransformation())
+    }
+    pill(742f, 402, 110, "Save") { if (draft.isNotBlank()) { ai.saveKey(draft); draft = ""; test = null } }
+    pill(864f, 402, 96, "Clear") { ai.clearKey(); draft = ""; test = null }
+
+    Txt("Check", 40, 500, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    pill(250f, 486, 200, if (testing) "Testing…" else "Test connection") {
+        if (!testing && ai.hasKey) { testing = true; test = null; scope.launch { test = m.voice.testAi(); testing = false } }
+        else if (!ai.hasKey) test = false to "Save a key first."
+    }
+    test?.let { (ok, msg) -> Txt(msg, 470, 490, ts(17f, if (ok) Color(0xFF7FD8A6) else Color(0xFFFFB4A0), lineHeight = 23f), w = 490, maxLines = 3) }
+
+    Txt("The key is encrypted with the tablet's Android Keystore. It is not part of the app, the APK or the code repository, and is sent only to NVIDIA's API.",
+        40, 700, ts(15f, Color(0x80FFFFFF), lineHeight = 21f), w = 920, maxLines = 2)
 }

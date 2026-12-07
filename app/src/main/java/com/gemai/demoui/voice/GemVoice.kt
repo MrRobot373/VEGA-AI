@@ -16,7 +16,10 @@ import com.gemai.demoui.model.mapPlaces
 import com.gemai.demoui.model.pageNames
 import com.gemai.demoui.model.songs
 import com.gemai.gemcar.GemCar
+import com.gemai.demoui.platform.AiSettings
+import com.gemai.gemvoice.AiAnswerer
 import com.gemai.gemvoice.BrainEnv
+import com.gemai.gemvoice.CloudAi
 import com.gemai.gemvoice.GemBrain
 import com.gemai.gemvoice.Kind
 import com.gemai.gemvoice.ManualIndex
@@ -62,7 +65,10 @@ class GemVoice(private val m: Cockpit) {
     var wordSize by mutableIntStateOf(0); private set
     private var mutedJob: Job? = null
     /** Optional AI model for questions nothing else can answer (cloud when online, on-device otherwise). */
-    var ai: AiAnswerer? = null
+    /** Cloud AI settings and client. The key comes from the encrypted store at request time. */
+    val aiSettings by lazy { AiSettings(ctx) }
+    val cloud by lazy { CloudAi(models = { aiSettings.models() }, key = { aiSettings.key() }) }
+    private val ai: AiAnswerer? get() = cloud.takeIf { aiSettings.enabled && aiSettings.hasKey }
 
     private val env = object : BrainEnv {
         override val car: GemCar get() = m.vehicle
@@ -180,11 +186,29 @@ class GemVoice(private val m: Cockpit) {
     }
 
     private suspend fun askAi(text: String, fallback: Reply): Reply {
-        val a = ai ?: return fallback.copy(en = "I'm not sure about that one. I can control the car, answer questions from the ${env.vehicleCode} manual, play music or navigate.",
-            hi = "इसका जवाब मेरे पास नहीं है। मैं गाड़ी कंट्रोल कर सकती हूँ, मैनुअल से सवालों के जवाब दे सकती हूँ, म्यूज़िक या नेविगेशन चला सकती हूँ।")
-        val answer = withContext(Dispatchers.IO) { runCatching { a.answer(brain.aiPrompt(fallback.lang), fallback.aiContext.orEmpty(), brain.history.toList(), text) }.getOrNull() }
-        return if (answer.isNullOrBlank()) fallback.copy(en = "I couldn't reach my AI model just now. Ask me about the car and I'll answer from the manual.", hi = "अभी एआई मॉडल से जुड़ नहीं पाई। गाड़ी के बारे में पूछिए, मैनुअल से बताऊँगी।")
-        else fallback.copy(en = answer, hi = answer, kind = Kind.ANSWER, tier = a.tier, needsAi = false)
+        // With no model (or no network) a reply the rules already had, such as a manual answer, still stands.
+        val keep = fallback.kind != Kind.UNKNOWN
+        val none = if (keep) fallback.copy(needsAi = false) else fallback.copy(
+            en = "I'm not sure about that one. I can control the car, answer questions from the ${env.vehicleCode} manual, play music or navigate.",
+            hi = "इसका जवाब मेरे पास नहीं है। मैं गाड़ी कंट्रोल कर सकती हूँ, मैनुअल से सवालों के जवाब दे सकती हूँ, म्यूज़िक या नेविगेशन चला सकती हूँ।", needsAi = false)
+        val a = ai ?: return none
+        val answer = withContext(Dispatchers.IO) {
+            runCatching { a.answer(brain.aiPrompt(fallback.lang), fallback.aiContext.orEmpty(), brain.history.toList().dropLast(1), text) }.getOrNull()
+        }
+        if (answer.isNullOrBlank()) return if (keep) none else none.copy(
+            en = "I couldn't reach my AI model just now. Ask me about the car and I'll answer from the manual.",
+            hi = "अभी एआई मॉडल से जुड़ नहीं पाई। गाड़ी के बारे में पूछिए, मैनुअल से बताऊँगी।")
+        val r = brain.aiReply(answer, fallback, a.tier)
+        m.syncCar()
+        return r
+    }
+
+    /** A short round trip for the Management screen: (ok, message). */
+    suspend fun testAi(): Pair<Boolean, String> = withContext(Dispatchers.IO) {
+        val t = System.currentTimeMillis()
+        val a = runCatching { cloud.answer("Reply with one short friendly sentence.", "", emptyList(), "Say hello as Gem, the car's assistant.") }.getOrNull()
+        if (a.isNullOrBlank()) false to "Failed: ${cloud.lastError ?: "no answer"}"
+        else true to "${System.currentTimeMillis() - t} ms · ${CloudAi.NVIDIA_MODELS.firstOrNull { it.id == cloud.lastModel }?.label ?: cloud.lastModel}: $a"
     }
 
     private var listenAfterSpeech = false
@@ -284,11 +308,4 @@ class GemVoice(private val m: Cockpit) {
     }
 
     fun destroy() { runCatching { input.destroy(); output.shutdown() } }
-}
-
-/** An AI model that answers what the command engine, car state and manual could not. */
-interface AiAnswerer {
-    val tier: com.gemai.gemvoice.Tier
-    /** Blocking; called off the main thread. Returns null when unavailable. */
-    fun answer(system: String, context: String, history: List<Pair<String, String>>, question: String): String?
 }

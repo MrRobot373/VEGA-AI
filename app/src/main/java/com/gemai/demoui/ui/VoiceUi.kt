@@ -114,8 +114,9 @@ fun VoiceOverlay(m: Cockpit) {
 
     val w = minOf(820f, st.mapW - 120f)
     val x = VIZ_NORMAL + (st.mapW - w) / 2f
-    val long = (r?.text?.length ?: 0) > 70 || v.lastError != null
-    val h by animateFloatAsState(if (long) 172f else 146f, tween(260, easing = EaseOutCubic), label = "vh")
+    val len = r?.text?.length ?: 0
+    val lines = when { len > 190 -> 4; len > 70 || v.lastError != null -> 3; else -> 2 }
+    val h by animateFloatAsState(146f + (lines - 2) * 26f, tween(260, easing = EaseOutCubic), label = "vh")
     val status = when (v.phase) {
         VoicePhase.LISTENING -> if (hi) "सुन रही हूँ…" else "Listening…"
         VoicePhase.THINKING -> if (hi) "सोच रही हूँ…" else "Thinking…"
@@ -136,7 +137,7 @@ fun VoiceOverlay(m: Cockpit) {
             Spacer(Modifier.width(6.dp))
             BasicText("Gem", style = ts(17f, Color.White.copy(alpha = .9f), 600, lineHeight = 20f, tabular = false))
         }
-        Column(Modifier.at(26, 16, w - 150, 96)) {
+        Column(Modifier.at(26, 16, w - 150, h - 50)) {
             val heard = v.heard
             if (heard.isNotBlank()) {
                 BasicText("“$heard”", style = ts(15f, Color(0x8CFFFFFF), lineHeight = 20f, tabular = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -145,7 +146,7 @@ fun VoiceOverlay(m: Cockpit) {
             when {
                 v.lastError != null -> BasicText(v.lastError!!, style = ts(19f, Color(0xFFFFB4A0), lineHeight = 25f, tabular = false), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 status != null && (r == null || listening || thinking) -> BasicText(status, style = ts(20f, Color.White, 500, lineHeight = 26f, tabular = false))
-                r != null -> BasicText(r.text, style = ts(19f, Color.White, lineHeight = 25f, tabular = false), maxLines = if (long) 3 else 2, overflow = TextOverflow.Ellipsis)
+                r != null -> BasicText(r.text, style = ts(19f, Color.White, lineHeight = 25f, tabular = false), maxLines = lines, overflow = TextOverflow.Ellipsis)
             }
         }
         // Controls on the glow: talk (when the wake word isn't used), mic on/off, speaker on/off.

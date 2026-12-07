@@ -19,6 +19,14 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
 
+/** Words that mark a question as wanting an explanation or advice (English, Hinglish, Hindi). */
+private val OPEN = listOf("why", "how come", "explain", "difference", "compare", "comparison", "suggest", "recommend", "advice", "advise",
+    "tips", "ideas", "idea", "what should i do", "what can i do", "is it better", "is it bad", "is it ok", "is it okay", "is it safe", "pros", "cons",
+    "kyun", "kyon", "kyu", "क्यों", "क्यूँ", "फर्क", "अंतर", "सुझाव", "सलाह", "समझाओ", "समझाइए", "farak", "fark", "salah", "sujhav", "samjhao")
+
+/** Intents an AI model may never trigger, even through the command engine: security, driving, charging and the app itself. */
+private val AI_DENY = listOf("body.", "lock", "door", "trunk", "frunk", "charge", "drive", "routine.", "app.", "dialog.", "assistant.", "ivi.", "nav")
+
 /** What kind of turn this was; the UI styles the reply and the logs count tiers by it. */
 enum class Kind { ACTION, ANSWER, ASK, CHAT, REFUSED, UNSUPPORTED, UNKNOWN }
 
@@ -135,6 +143,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
         val question = isQuestion(raw, tokens)
         val mq = manualQuery(raw, tokens)
+        // "Why…", "what's the difference…", "suggest…": these want an explanation, not a reading or a command. An AI model
+        // answers them with the manual as its facts; the manual's own answer stays as the reply if no model is reachable.
+        if (open(raw) && (parse.isUnknown || parse.confidence < 0.8 || parse.intent.endsWith(".get") || parse.intent.startsWith("status."))) {
+            val fromManual = if (env.manual.strong(mq)) manualReply(raw, tokens) else null
+            return (fromManual ?: unknown(raw, tokens)).copy(needsAi = true, aiContext = aiContext(raw))
+        }
         if (question) {
             // "How do I open the boot?" is a question about the car, not a request to open it.
             if (howTo(raw)) manualReply(raw, tokens)?.let { return it }
@@ -197,6 +211,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     // ================================================================== dialogue helpers
     private fun say(en: String, hi: String, kind: Kind = Kind.ACTION, tier: Tier = Tier.RULES, intent: String = "", screen: String? = null, expect: Boolean = false) =
         Reply(en, hi, kind = kind, tier = tier, intent = intent, screen = screen, expectReply = expect)
+
+    /** Questions that want an explanation, advice or ideas rather than a fact or a command. */
+    private fun open(raw: String): Boolean {
+        val l = " " + Text.fold(raw) + " "
+        return OPEN.any { " $it " in l }
+    }
 
     private fun isQuestion(raw: String, tokens: List<String>): Boolean {
         val l = " " + Text.fold(raw) + " "
@@ -350,17 +370,56 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         appendLine("Live state: gear ${c.gear}, speed ${c.speedKmh} km/h, ${if (c.body.locked) "locked" else "unlocked"}, battery ${c.energy.batteryPct.roundToInt()}% (${c.energy.rangeKm} km), " +
             "cabin ${c.cabinTemp.roundToInt()} °C, outside ${c.outsideTemp.roundToInt()} °C, climate ${if (c.climate.on) "on at ${c.climate.driverTemp.fmt()} °C fan ${c.climate.fan}" else "off"}, " +
             "tyres ${c.tyres.fl}/${c.tyres.fr}/${c.tyres.rl}/${c.tyres.rr} bar, warnings: ${c.warnings.ifEmpty { listOf("none") }.joinToString()}.")
-        val hits = env.manual.search(ManualIndex.words(question).map { it.first() }.filter { it !in ManualIndex.STOP }.joinToString(" ")).take(2)
+        val q = manualQuery(question, Normalizer.normalize(question).tokens)
+        val hits = env.manual.search(ManualIndex.words(q).map { it.first() }.filter { it !in ManualIndex.STOP }.joinToString(" ")).take(2)
+            .ifEmpty { env.manual.related(q) }
         val topics = hits.ifEmpty { env.manual.topics.filter { it.title == "Key specifications" } }
         topics.forEach { appendLine("Manual — ${it.title}:\n${it.body.take(1400)}") }
     }
 
     /** System prompt for an AI model answering as Gem. Keep answers short and spoken. */
     fun aiPrompt(lang: Lang): String =
-        "You are Gem, the in-car AI assistant of a ${env.vehicleCode}. Answer in ${if (lang == Lang.HI) "Hindi (Devanagari) or Hinglish, matching the user" else "English"}, " +
-            "in at most three short spoken sentences, no lists or markdown. Use only the facts given for anything about this vehicle; " +
-            "if a vehicle fact is not given, say you don't have that detail. Never invent specifications. " +
-            "Never claim to have changed anything in the car. Never name a real car brand or model."
+        "You are Gem, the warm, knowledgeable in-car AI assistant of a ${env.vehicleCode}. " +
+            (if (lang == Lang.HI) "Reply in Hindi written in Devanagari script (English car words are fine), " else "Reply in English, ") +
+            "in at most three short spoken sentences: no lists, no markdown, no emojis. " +
+            "For this vehicle's own numbers, specifications and procedures, use only the facts given; if one is asked for and is not " +
+            "in the facts, say you don't have that detail. For everything else (how cars, batteries, charging and driving work, advice, " +
+            "trip ideas, general knowledge, small talk) answer from your own knowledge like a helpful expert friend, and tie it to the " +
+            "facts when they help. Never name a real car brand or model. " +
+            "You cannot change the car yourself. If the user clearly wants something in the cabin changed now (for example they feel cold, " +
+            "or want it quieter), you may end with up to two lines of the form 'ACTION: <short English car command>', such as " +
+            "'ACTION: turn on driver seat heating' or 'ACTION: set temperature to 23'. Only climate, seats, fan, windows, lights or media. " +
+            "Do not say the action is done; the car confirms it."
+
+    /**
+     * Turns an AI model's answer into Gem's reply. Any 'ACTION:' lines go through the command engine exactly like a spoken
+     * command, so the model can only suggest what the rules allow, and the car's own confirmation (or refusal) is spoken.
+     */
+    fun aiReply(answer: String, asked: Reply, tier: Tier): Reply {
+        val lines = answer.lines()
+        val cmds = lines.mapNotNull { l -> Regex("^\\s*ACTION\\s*:\\s*(.+)$", RegexOption.IGNORE_CASE).find(l)?.groupValues?.get(1)?.trim() }.take(2)
+        val talk = lines.filterNot { Regex("^\\s*ACTION\\s*:", RegexOption.IGNORE_CASE).containsMatchIn(it) }.joinToString(" ").replace(Regex("\\s+"), " ").trim()
+        val done = cmds.mapNotNull { aiAction(it) }
+        val said = (listOf(talk) + done.map { if (asked.lang == Lang.HI) it.hi else it.en }).filter { it.isNotBlank() }.joinToString(" ")
+        val acted = done.firstOrNull { it.kind == Kind.ACTION }
+        val out = asked.copy(en = said.ifBlank { asked.en }, hi = said.ifBlank { asked.hi }, kind = if (acted != null) Kind.ACTION else Kind.ANSWER,
+            tier = tier, needsAi = false, screen = acted?.screen ?: asked.screen, intent = acted?.intent ?: "ai.answer")
+        lastReply = out
+        if (history.isNotEmpty()) { val (u, _) = history.removeLast(); history.addLast(u to out.en) }
+        return out
+    }
+
+    /** One command suggested by an AI model: only comfort controls, only when the engine understands it with confidence. */
+    private fun aiAction(cmd: String): Reply? {
+        val p = runCatching { nlu.parse(cmd) }.getOrNull() ?: return null
+        val i = p.intent
+        if (p.isUnknown || p.confidence < (if (p.confirm) 0.7 else 0.55)) return null
+        if (AI_DENY.any { it in i } || i.endsWith(".get") || i.startsWith("status.")) return null
+        val zoned = if (p.needsZone) p.copy(zone = "driver", needsZone = false) else p
+        val r = execute(zoned, cmd, Normalizer.normalize(cmd).tokens)
+        pending = null
+        return r.takeIf { it.kind == Kind.ACTION || it.kind == Kind.REFUSED }?.copy(expectReply = false)
+    }
 
     // ================================================================== execution
     fun execute(p: Parse, raw: String, tokens: List<String>): Reply {
@@ -408,6 +467,33 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             }
             is Outcome.Refused -> say("I can't do that right now: ${o.reason.replaceFirstChar { it.lowercase() }}.", "अभी यह नहीं हो सकता: ${o.reason}।", Kind.REFUSED, intent = intent, screen = screen)
         }
+
+    /** "I'm cold" / "I'm hot": do what a thoughtful passenger would, in one go, and say what was done. */
+    private fun comfort(cold: Boolean): Reply {
+        val cl = s.climate; val cf = s.comfort
+        val i = if (cold) "comfort.cold" else "comfort.hot"
+        val restore = {
+            car.setTemperature(Zone.DRIVER, cl.driverTemp); car.setTemperature(Zone.PASSENGER, cl.passengerTemp)
+            car.setAc(cl.ac); car.setFan(cl.fan); car.setSeatHeat(Zone.DRIVER, cf.heatDriver); car.setSeatVentilation(Zone.DRIVER, cf.ventDriver)
+            car.setClimateOn(cl.on)
+        }
+        if (!cl.on) car.setClimateOn(true)
+        return if (cold) {
+            val t = maxOf(cl.driverTemp + 2f, 23f).coerceAtMost(com.gemai.gemcar.Climate.TEMP_MAX)
+            car.setTemperature(Zone.DRIVER, t); val o = car.setTemperature(Zone.PASSENGER, t)
+            val seat = env.has("seat_heat_front_levels") && car.setSeatHeat(Zone.DRIVER, maxOf(cf.heatDriver, 2)) is Outcome.Done
+            done(o, "Warming you up: temperature ${t.fmt()} degrees" + (if (seat) " and seat heating on." else "."),
+                "गर्म कर रही हूँ: तापमान ${t.fmt()} डिग्री" + (if (seat) " और सीट हीटिंग चालू।" else "।"), "climate", i, undoFn = restore)
+        } else {
+            val t = minOf(cl.driverTemp - 2f, 20f).coerceAtLeast(com.gemai.gemcar.Climate.TEMP_MIN)
+            car.setAc(true); car.setTemperature(Zone.DRIVER, t); val o = car.setTemperature(Zone.PASSENGER, t)
+            val f = maxOf(cl.fan + 1, 3).coerceAtMost(com.gemai.gemcar.Climate.FAN_MAX); car.setFan(f)
+            val vent = env.has("seat_vent_front_levels") && car.setSeatVentilation(Zone.DRIVER, maxOf(cf.ventDriver, 2)) is Outcome.Done
+            if (cf.heatDriver > 0) car.setSeatHeat(Zone.DRIVER, 0)
+            done(o, "Cooling you down: A/C on at ${t.fmt()} degrees, fan $f" + (if (vent) ", seat ventilation on." else "."),
+                "ठंडा कर रही हूँ: एसी ${t.fmt()} डिग्री पर, फैन $f" + (if (vent) ", सीट वेंटिलेशन चालू।" else "।"), "climate", i, undoFn = restore)
+        }
+    }
 
     private fun lacks(en: String, hi: String, intent: String) = say("This ${env.vehicleCode} doesn't have $en.", "इस ${env.vehicleCode} में $hi नहीं है।", Kind.UNSUPPORTED, intent = intent)
 
@@ -538,6 +624,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i.startsWith("sim.") -> notHere("Simulation tests are run from the presenter panel.", "सिमुलेशन टेस्ट प्रेज़ेंटर पैनल से चलते हैं।", i)
             i.startsWith("mirror.") -> notHere("Mirror controls are in Settings, Controls; I can't move them by voice yet.", "मिरर कंट्रोल सेटिंग्स में हैं; आवाज़ से अभी नहीं।", i)
             i.startsWith("security.") -> security(p)
+            i == "comfort.cold" || i == "comfort.hot" -> comfort(i == "comfort.cold")
             else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
         }
     }

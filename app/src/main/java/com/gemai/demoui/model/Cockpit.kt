@@ -153,6 +153,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun setTempSync(on: Boolean) { act(vehicle.setTempSync(on)) }
     /** Hidden presenter panel (long-press the gear letter). */
     var presenterOpen by mutableStateOf(false)
+    /** 0: presenter car controls, 1: Management (Gem AI). */
+    var presenterTab by mutableStateOf(0)
     /** A page of the car-status screen: "controls", "energy", "monitor". null = closed. */
     var carScreen by mutableStateOf<String?>(null)
 

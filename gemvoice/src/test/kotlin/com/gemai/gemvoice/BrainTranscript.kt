@@ -9,7 +9,7 @@ import java.io.File
 class FakeEnv(override val powertrain: String = "EV", override val vehicleCode: String = "GMS SE EV") : BrainEnv {
     override val car: GemCar = VehicleSim()
     override val manual = ManualIndex(ManualIndex.parse(File("../vehicles/" + vehicleCode.lowercase().replace(' ', '-') + "/manual.txt").readText()))
-    val features = mutableSetOf("frunk", "trunk", "charge_port", "sunroof", "child_lock", "seat_heat_rear_levels", "seat_vent_front_levels", "steering_heat", "mood_light", "front_fog", "rear_fog", "sentry", "dashcam")
+    val features = mutableSetOf("frunk", "trunk", "charge_port", "sunroof", "child_lock", "seat_heat_front_levels", "seat_heat_rear_levels", "seat_vent_front_levels", "steering_heat", "mood_light", "front_fog", "rear_fog", "sentry", "dashcam")
     override fun has(feature: String) = feature in features
     var vol = 50
     val log = mutableListOf<String>()
