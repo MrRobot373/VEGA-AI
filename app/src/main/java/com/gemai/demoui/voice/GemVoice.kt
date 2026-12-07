@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
@@ -53,6 +54,13 @@ class GemVoice(private val m: Cockpit) {
     var lastError by mutableStateOf<String?>(null); private set
     /** Experimental: keeps Google's recogniser listening for "Hey Gem" (most devices beep at each restart). */
     var handsFree by mutableStateOf(false); private set
+    /** The driver can switch Gem's microphone off (no listening at all) and its voice off (replies on screen only). */
+    var micOn by mutableStateOf(true); private set
+    var speakerOn by mutableStateOf(true); private set
+    /** Bumps each time a spoken word starts; the glow pulses with it. */
+    var wordTick by mutableIntStateOf(0); private set
+    var wordSize by mutableIntStateOf(0); private set
+    private var mutedJob: Job? = null
     /** Optional AI model for questions nothing else can answer (cloud when online, on-device otherwise). */
     var ai: AiAnswerer? = null
 
@@ -129,6 +137,7 @@ class GemVoice(private val m: Cockpit) {
                 else -> { phase = VoicePhase.IDLE; scheduleHide(2500); scheduleWake(1000) }
             }
         }
+        output.onWord = { n -> m.viewModelScope.launch { wordSize = n; wordTick++ } }
         output.onDone = { m.viewModelScope.launch { afterSpeech() } }
         m.viewModelScope.launch { input.level.collectLatest { level = it } }
         m.viewModelScope.launch { input.partial.collectLatest { if (phase == VoicePhase.LISTENING && it.isNotBlank()) heard = it } }
@@ -144,10 +153,12 @@ class GemVoice(private val m: Cockpit) {
     }
 
     fun stop() {
+        mutedJob?.cancel()
         input.stop(); output.stop(); phase = VoicePhase.IDLE; level = 0f; scheduleHide(1500); scheduleWake(800)
     }
 
     private fun listen(greet: Boolean) {
+        if (!micOn) { visible = true; hideJob?.cancel(); lastError = "Microphone is off. Tap the mic to turn it on."; scheduleHide(4000); return }
         if (!micAllowed()) { visible = true; lastError = "Allow the microphone to talk to Gem."; m.requestMic(); scheduleHide(4000); return }
         returnJob?.cancel(); hideJob?.cancel()
         lastError = null; heard = ""; if (!greet) reply = null
@@ -182,7 +193,24 @@ class GemVoice(private val m: Cockpit) {
         reply = r; listenAfterSpeech = listenAfter
         phase = VoicePhase.SPEAKING
         input.markSpeaking(true)
-        output.speak(spoken(r.text), r.lang)
+        mutedJob?.cancel()
+        if (speakerOn) output.speak(spoken(r.text), r.lang)
+        else mutedJob = m.viewModelScope.launch { delay((1200L + r.text.length * 45L).coerceAtMost(7000L)); afterSpeech() }
+    }
+
+    /** Mic switch: off stops any listening and the "Hey Gem" loop until it is turned back on. */
+    fun toggleMic() {
+        micOn = !micOn; lastError = null; hideJob?.cancel(); visible = true
+        if (!micOn) { input.stop(); if (phase == VoicePhase.LISTENING || phase == VoicePhase.WAKE) phase = VoicePhase.IDLE }
+        else scheduleWake(300)
+        if (phase == VoicePhase.IDLE) scheduleHide(3500)
+    }
+
+    /** Speaker switch: off silences Gem at once; replies still show on screen. */
+    fun toggleSpeaker() {
+        speakerOn = !speakerOn; hideJob?.cancel(); visible = true
+        if (!speakerOn && phase == VoicePhase.SPEAKING) { output.stop(); mutedJob = m.viewModelScope.launch { delay(1500); afterSpeech() } }
+        if (phase == VoicePhase.IDLE) scheduleHide(3500)
     }
 
     /** Text for the voice: no table pipes, units read naturally. */
@@ -204,10 +232,10 @@ class GemVoice(private val m: Cockpit) {
     }
 
     private fun scheduleWake(ms: Long) {
-        if (!handsFree || !micAllowed()) return
+        if (!handsFree || !micOn || !micAllowed()) return
         m.viewModelScope.launch {
             delay(ms)
-            if (handsFree && (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE)) { phase = VoicePhase.WAKE; input.listenForWake() }
+            if (handsFree && micOn && (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE)) { phase = VoicePhase.WAKE; input.listenForWake() }
         }
     }
 

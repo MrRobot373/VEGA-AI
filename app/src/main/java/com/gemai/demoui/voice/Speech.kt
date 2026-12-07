@@ -260,6 +260,8 @@ class SpeechOutput(context: Context) {
     val speaking: StateFlow<Boolean> = _speaking.asStateFlow()
     var rate = 1.0f
     var onDone: () -> Unit = {}
+    /** Called as each word starts playing, with its length in characters (drives the voice glow). */
+    var onWord: (Int) -> Unit = {}
     var hindiAvailable = false; private set
     val audio = AssistantAudio(context)
     /** The utterance whose end means "Gem finished talking" (a Bluetooth lead-in is a separate, earlier utterance). */
@@ -275,6 +277,7 @@ class SpeechOutput(context: Context) {
         tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
             override fun onStart(utteranceId: String?) { _speaking.value = true }
             override fun onDone(utteranceId: String?) { if (utteranceId == current) finished() }
+            override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) { if (utteranceId == current) onWord(end - start) }
             @Deprecated("Deprecated in Java") override fun onError(utteranceId: String?) { if (utteranceId == current) finished() }
         })
     }
