@@ -1,0 +1,353 @@
+{
+  "id": "gms-sv-ev",
+  "name": "GMS SV EV",
+  "body": "SUV",
+  "powertrain": "Electric",
+  "tagline": "Electric SUV",
+  "drivetrain": {
+    "drive": "Dual-motor all-wheel drive",
+    "motor": "Front + rear motors, 160 kW, 337 Nm",
+    "transmission": "Single-speed reduction gear"
+  },
+  "energy": {
+    "type": "battery",
+    "battery_kwh": 71.4,
+    "range_km": 450,
+    "ac_charge_kw": 11,
+    "dc_charge_kw": 150,
+    "dc_10_80_min": 30,
+    "charge_port": "Front left wing, manual cover",
+    "default_charge_limit_pct": 90
+  },
+  "performance": {
+    "acceleration": "6.9 s (0–100 km/h)",
+    "top_speed_kmh": 160
+  },
+  "dimensions": {
+    "length_mm": 4690,
+    "width_mm": 1860,
+    "height_mm": 1650,
+    "wheelbase_mm": 2850,
+    "kerb_kg": 2005,
+    "ground_mm": 210
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 452,
+    "front_trunk": 0
+  },
+  "tyres": {
+    "size": "235/60 R18",
+    "front_bar": 2.5,
+    "rear_bar": 2.5,
+    "low_warning_bar": 2.0
+  },
+  "features": {
+    "frunk": false,
+    "trunk": "powered liftgate",
+    "charge_port": true,
+    "fuel_door": false,
+    "sunroof": "fixed panoramic glass",
+    "doors": 4,
+    "seat_heat_front": 3,
+    "seat_heat_rear": 2,
+    "seat_vent_front": 3,
+    "steering_heat": true,
+    "seat_memory": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "ambient": true,
+    "auto_wipers": true,
+    "auto_headlights": true,
+    "adaptive_headlights": true,
+    "fog_front": false,
+    "fog_rear": true,
+    "cruise": "Adaptive cruise + lane tracing",
+    "sentry": false,
+    "dashcam": true,
+    "child_lock": "electronic",
+    "camera_360": true,
+    "regen": true,
+    "one_pedal": false,
+    "drive_modes": [
+      "Eco",
+      "Normal",
+      "Sport",
+      "Trail"
+    ]
+  },
+  "app_controls": {
+    "frunk": false,
+    "trunk": true,
+    "trunk_powered": true,
+    "charge_port": true,
+    "charging_card": true,
+    "charge_limit": true,
+    "fuel_door": false,
+    "energy_page": "Energy",
+    "range_ring": true,
+    "sunroof": false,
+    "windows": 4,
+    "child_lock": true,
+    "doors_open_on_screen": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 2,
+    "seat_vent_front_levels": 3,
+    "steering_heat": true,
+    "seat_memory_slots": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "mood_light": true,
+    "front_fog": false,
+    "rear_fog": true,
+    "adaptive_headlights": true,
+    "sentry": false,
+    "dashcam": true,
+    "regen_braking": true,
+    "one_pedal": false,
+    "ev_mode": false,
+    "auto_start_stop": false,
+    "drive_modes": [
+      "Eco",
+      "Normal",
+      "Sport",
+      "Trail"
+    ],
+    "low_energy_warning_pct": 20
+  },
+  "model": {
+    "file": "model.glb",
+    "units": "m",
+    "forward": "-Z",
+    "parts": {
+      "doors": {
+        "nodes": {
+          "fl": "door_dside_f",
+          "rl": "door_dside_r",
+          "fr": "door_pside_f",
+          "rr": "door_pside_r.001"
+        },
+        "note": "hinge at each door's front edge"
+      },
+      "trunk": {
+        "node": "boot"
+      },
+      "hood": null,
+      "charge_flap": null,
+      "sunroof": null,
+      "roof_cut": "62% of height"
+    },
+    "hide_when_rendering": [
+      "glass materials",
+      "badges and logos (remove before client renders)"
+    ]
+  },
+  "technical": {
+    "vin": "Stamped on the floor under the front passenger seat cover, on a plate at the lower left of the windscreen, and in Settings, Service",
+    "motor": {
+      "type": "Two permanent-magnet synchronous motors (front and rear)",
+      "peak_kw": 160,
+      "cont_kw": 80,
+      "torque_nm": 337,
+      "max_rpm": 16000,
+      "cooling": "Liquid, shared loop with the inverter"
+    },
+    "battery": {
+      "chem": "Lithium-ion (nickel-manganese-cobalt)",
+      "nominal_v": 355,
+      "gross_kwh": 72.8,
+      "usable_kwh": 71.4,
+      "layout": "Single under-floor pack, 96 cells",
+      "thermal": "Liquid heating and cooling, heat pump, battery pre-heating before DC charging",
+      "charge_to_100": "Daily limit 80–90%; charge to 100% before long trips only"
+    },
+    "charging": {
+      "connector": "CCS2 (Type 2 AC + DC pins)",
+      "ac": [
+        [
+          "3.3 kW portable charger (16 A)",
+          "about 23 h, 0–100%"
+        ],
+        [
+          "7.4 kW wall box (single phase 32 A)",
+          "about 10 h 30 min, 0–100%"
+        ],
+        [
+          "11 kW wall box (three phase 16 A)",
+          "about 7 h 30 min, 0–100%"
+        ]
+      ],
+      "dc_peak": 150,
+      "dc_10_80": 30,
+      "dc_curve": "About 150 kW from 10% to 40%, tapering to about 45 kW at 80%. Cold batteries charge slower: use pre-heating",
+      "port_light": [
+        [
+          "White",
+          "Port open, ready"
+        ],
+        [
+          "Blue",
+          "Cable detected"
+        ],
+        [
+          "Flashing green",
+          "Charging"
+        ],
+        [
+          "Solid green",
+          "Charge complete"
+        ],
+        [
+          "Red",
+          "Charging fault: unplug and plug in again"
+        ]
+      ]
+    },
+    "hv_safety": "400 V-class high-voltage system. Orange cables are high voltage: never touch or cut them. First-responder cut point is the fuse box in the motor bay.",
+    "brakes": {
+      "front": "328 × 28 mm ventilated discs, twin-piston floating calipers",
+      "rear": "317 × 18 mm ventilated discs, single-piston floating calipers with electric parking brake",
+      "pad_min": 1.0,
+      "disc_min_front": 26.0,
+      "disc_min_rear": 16.0,
+      "fluid": "DOT 3 or DOT 4",
+      "fluid_l": 1.0,
+      "booster": "Electronically controlled brake system blending regenerative and friction braking",
+      "regen": "Regeneration level selectable with paddles (4 levels); friction brakes add in harder stops"
+    },
+    "steering": {
+      "type": "Electric power steering, rack-mounted motor",
+      "ratio": "14.3:1",
+      "turns": 2.7,
+      "circle_m": 11.2,
+      "modes": "Normal, Sport"
+    },
+    "susp": {
+      "front": "MacPherson strut with coil springs",
+      "rear": "Double wishbone with coil springs",
+      "anti_roll": "Front and rear anti-roll bars",
+      "adaptive": false
+    },
+    "align": {
+      "f_camber": "−0°30′ ± 45′",
+      "f_caster": "5°20′ ± 45′",
+      "f_toe": "0°00′ ± 06′ per side",
+      "r_camber": "−1°00′ ± 45′",
+      "r_toe": "+0°08′ ± 06′ per side"
+    },
+    "wheels": {
+      "rim": "18 × 7.5J ET35",
+      "pcd": "5 × 114.3",
+      "bore": "60.1 mm",
+      "nut_nm": 103,
+      "nut": "M12 × 1.5 wheel nuts, 21 mm socket",
+      "tyre": "235/60 R18 103H",
+      "normal": [
+        2.5,
+        2.5
+      ],
+      "full": [
+        2.6,
+        2.7
+      ],
+      "spare": "No spare wheel; tyre repair kit with sealant and compressor under the boot floor"
+    },
+    "fluids": [
+      [
+        "Coolant (battery, motors and inverter)",
+        "Super long-life coolant, pink, pre-mixed",
+        "9.0 L",
+        "First change at 160,000 km, then every 80,000 km"
+      ],
+      [
+        "Front reduction gear oil",
+        "EV transaxle fluid to the manufacturer's spec",
+        "1.1 L",
+        "Lifetime; inspect every 40,000 km"
+      ],
+      [
+        "Rear reduction gear oil",
+        "EV transaxle fluid",
+        "1.0 L",
+        "Lifetime; inspect every 40,000 km"
+      ],
+      [
+        "Brake fluid",
+        "DOT 3 or DOT 4",
+        "1.0 L",
+        "Every 2 years or 40,000 km"
+      ],
+      [
+        "Washer fluid",
+        "Screen wash",
+        "4.5 L",
+        "Top up as needed"
+      ],
+      [
+        "A/C refrigerant",
+        "R-1234yf with POE oil (heat pump)",
+        "600 g",
+        "Check every 2 years"
+      ]
+    ],
+    "lv_battery": "12 V lead-acid auxiliary battery, 45 Ah, in the motor bay; charged from the high-voltage battery",
+    "safety": {
+      "airbags": "8: front, front side, curtain, driver knee, front centre",
+      "isofix": "ISOFIX on both rear outer seats; top tethers on all three rear seats",
+      "passenger_off": "Front passenger airbag switches off automatically for a child seat (occupant sensor)"
+    },
+    "adas": [
+      [
+        "Pre-collision system",
+        "Cars, pedestrians, cyclists and motorcycles, 10–160 km/h; also at junctions"
+      ],
+      [
+        "Dynamic radar cruise control",
+        "0–160 km/h with stop and go"
+      ],
+      [
+        "Lane tracing assist",
+        "Lane centring above 50 km/h"
+      ],
+      [
+        "Blind-spot monitor and rear cross-traffic alert",
+        "Above 16 km/h / when reversing"
+      ],
+      [
+        "Panoramic view monitor",
+        "360° cameras"
+      ],
+      [
+        "Safe exit assist",
+        "Warns before a door opens into traffic"
+      ],
+      [
+        "Automatic high beams",
+        "Above 40 km/h"
+      ]
+    ],
+    "limits": {
+      "gvw_kg": 2540,
+      "kerb_kg": 2005,
+      "payload_kg": 535,
+      "roof_kg": 80,
+      "tow_braked": 750,
+      "tow_unbraked": 750,
+      "nose_kg": 75,
+      "wading_mm": 500
+    },
+    "warranty": {
+      "vehicle": "3 years or 100,000 km",
+      "battery": "8 years or 160,000 km, at least 70% capacity",
+      "corrosion": "12 years"
+    }
+  },
+  "manual": "manual.txt",
+  "credit": {
+    "author": "koelkastasbers",
+    "license": "Sketchfab Free Standard",
+    "source": "https://sketchfab.com/models/e10068b2511b4ed7b724a8d87a362727",
+    "note": "The uploader says it was taken from a game mod, so they may not own it; use for internal testing only."
+  },
+  "note": "Specifications are demo values for a fictional code-named vehicle."
+}

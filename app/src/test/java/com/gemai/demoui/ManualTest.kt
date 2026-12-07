@@ -23,11 +23,23 @@ class ManualTest {
     }
 
     @Test fun realManualAnswersWorkshopQuestions() {
-        val t = ManualStore.parse(java.io.File("src/main/assets/manual.txt").readText())
+        val t = ManualStore.parse(java.io.File("src/main/assets/vehicles/gms-se-ev/manual.txt").readText())
         assertTrue(t.size > 40)
         assertEquals("Brake pads and discs", ManualStore.search(t, "brake pad minimum thickness").first().title)
         assertEquals("Brake fluid", ManualStore.search(t, "breaks fluid").first().title)
         assertEquals("Wheels, tyres and pressures", ManualStore.search(t, "wheel nut torque").first().title)
         assertTrue(ManualStore.search(t, "tire pressure").first().title.contains("yre"))
+    }
+
+    @Test fun everyCarHasAManualAndProfile() {
+        val cars = java.io.File("src/main/assets/vehicles").listFiles()!!.filter { it.isDirectory }
+        assertEquals(6, cars.size)
+        for (dir in cars) {
+            val t = ManualStore.parse(java.io.File(dir, "manual.txt").readText())
+            assertTrue("${dir.name} manual", t.size > 10)
+            val p = java.io.File(dir, "profile.json").readText()
+            assertTrue("${dir.name} name", Regex("\"name\":\\s*\"GMS ").containsMatchIn(p))
+            assertTrue("${dir.name} credit", p.contains("\"source\": \"https://sketchfab.com/models/"))
+        }
     }
 }

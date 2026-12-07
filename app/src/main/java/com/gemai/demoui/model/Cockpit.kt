@@ -90,6 +90,27 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     // ---- The car. Screens read [car] state through these properties and change it only through VehicleSim's
     // actions, so taps (and later Gem's voice commands) follow the same rules.
     val vehicle = VehicleSim()
+
+    // ---- Which GMS car this is. Switching changes the simulated car's features, the pictures, the manual and Gem.
+    val vehicleIds: List<String> = VehicleProfile.ids(app).ifEmpty { listOf(VehicleProfile.DEFAULT) }
+    var profile by mutableStateOf(VehicleProfile.load(app, VehicleProfile.DEFAULT)); private set
+    val vehicleId: String get() = profile.id
+    /** The active car's spec: what it is and which features its screens may offer. */
+    val spec get() = profile.spec
+    fun has(feature: String) = profile.has(feature)
+    var manual: List<ManualTopic> by mutableStateOf(ManualStore.load(app, VehicleProfile.DEFAULT)); private set
+
+    /** Becomes another GMS car: as delivered (parked, locked, full), with its own manual and features. */
+    fun switchVehicle(id: String, fresh: Boolean = true) {
+        if (id !in vehicleIds) return
+        profile = VehicleProfile.load(getApplication(), id)
+        manual = ManualStore.load(getApplication(), id)
+        manualTopic = 0; manualQuery = ""
+        vehicle.configure(profile.spec, fresh)
+        car = vehicle.state.value
+        if (fresh) { cardIndex = 0; if (voiceMade) voice.forget() }
+    }
+
     /** Compose-visible copy of the car's state, refreshed after every action. */
     var car by mutableStateOf(vehicle.state.value)
         private set
@@ -98,7 +119,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun syncCar() { car = vehicle.state.value }
 
     /** Gem's voice assistant (microphone → brain → speech). */
-    val voice by lazy { com.gemai.demoui.voice.GemVoice(this) }
+    val voice by lazy { voiceMade = true; com.gemai.demoui.voice.GemVoice(this) }
+    private var voiceMade = false
     /** Set by the activity: asks Android for a permission ("mic"). */
     var onGrant: (String) -> Unit = {}
     fun requestMic() = onGrant("mic")
@@ -262,6 +284,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         return when (id) {
             "iBattery" -> "${c.energy.batteryPct.toInt()}%"
             "iRange" -> "${c.energy.rangeKm} km"
+            "iTank" -> "${profile.energy.optInt("tank_l")} L"
+            "iFuel" -> profile.energy.optString("fuel").ifBlank { "Petrol" }
             "iCharge" -> if (c.energy.charging) "Charging · ${c.energy.chargeKw.toInt()} kW" else if (c.energy.plugged) "Plugged in" else "Not connected"
             "iPort" -> if (c.body.chargePortOpen) "Open" else "Closed"
             "iWarn" -> c.warnings.ifEmpty { listOf("None") }.joinToString(" · ")
@@ -375,7 +399,6 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     // ---- Notes, reminders, manual
     val notes = mutableStateListOf<Note>()
     val reminders = mutableStateListOf<Reminder>()
-    val manual: List<ManualTopic> by lazy { ManualStore.load(getApplication()) }
     var notesTab by mutableIntStateOf(0)
     var manualQuery by mutableStateOf("")
     var manualTopic by mutableIntStateOf(0)
@@ -445,6 +468,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     private fun restore() {
         val doc = store.read() ?: return
         vehicle.restore(CockpitStore.carFromJson(doc.optJSONObject("car")))
+        switchVehicle(doc.optString("vehicle", VehicleProfile.DEFAULT).takeIf { it in vehicleIds } ?: VehicleProfile.DEFAULT, fresh = false)
         car = vehicle.state.value
         prefs.putAll(CockpitStore.prefsFromJson(doc.optJSONObject("prefs")))
         doc.optJSONArray("keys")?.let { a ->
@@ -471,10 +495,11 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         put("profiles", JSONObject().also { o -> profileData.forEach { (k, v) -> o.put(k, v) } })
         put("notes", JSONArray(notes.map { JSONObject().put("id", it.id).put("t", it.text).put("time", it.time) }))
         put("reminders", JSONArray(reminders.map { JSONObject().put("id", it.id).put("t", it.text).put("due", it.due).put("done", it.done) }))
-        put("setupDone", setupDone); put("recent", recentApp?.id ?: recentPkg)
+        put("setupDone", setupDone); put("recent", recentApp?.id ?: recentPkg); put("vehicle", vehicleId)
     }
 
     init {
+        vehicle.configure(profile.spec)
         restore()
         setupOpen = !setupDone
         if (recentPkg.isNotEmpty()) recentApp = apps.entries().firstOrNull { it.id == recentPkg && it.installed && !it.builtIn }

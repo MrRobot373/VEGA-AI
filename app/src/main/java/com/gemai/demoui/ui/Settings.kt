@@ -265,7 +265,7 @@ private fun Workspace(m: Cockpit) {
                     VFlow {
                         T(page, st(36f, weight = 500, lineHeight = 43.2f, spacing = 1f))
                         Spacer(Modifier.height(12.dp))
-                        T(pageDescriptions[page] ?: "", st(19f, css("#7c838d"), lineHeight = 28.5f))
+                        T(if (page == "Energy" && !m.spec.electric) "Fuel level and range" else pageDescriptions[page] ?: "", st(19f, css("#7c838d"), lineHeight = 28.5f))
                     }
                     Box(Modifier.border(1.dp, css("#383c43"), RoundedCornerShape(9f.dpx)).padding(horizontal = 13.dp, vertical = 8.dp)) {
                         T("P", st(20f, css("#a8afb9"), lineHeight = 24f))
@@ -275,18 +275,19 @@ private fun Workspace(m: Cockpit) {
                 Spacer(Modifier.height(if (preview) 34.dp else 0.dp))
                 if (preview) Preview(m, page)
                 if (page == "Locks") Keys(m)
-                settingsSections[page]!!.forEach { section ->
+                com.gemai.demoui.model.sectionsFor(page, m.spec.electric).forEach { section ->
                     Spacer(Modifier.height(36.dp))
                     T(section.title, st(23f, css("#a3abb5"), 500, 27.6f))
                     Spacer(Modifier.height(12.dp))
                     section.fields.forEachIndexed { i, f -> Field(m, f, last = i == section.fields.lastIndex) }
                 }
+                if (page == "Service") Credits(m)
                 // footer.settings-page-footer
                 Spacer(Modifier.height(35.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(css("#ffffff0a")))
                 Spacer(Modifier.height(25.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    T("GMS SE EV", st(14f, css("#4e5966"), lineHeight = 16.8f, spacing = 2f))
+                    T(m.profile.name, st(14f, css("#4e5966"), lineHeight = 16.8f, spacing = 2f))
                     T("Settings saved automatically", st(14f, css("#4e5966"), lineHeight = 16.8f))
                 }
             }
@@ -610,6 +611,31 @@ private fun Keys(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
     }
 }
 
+/** 3D model credits for every GMS car, as their licences ask (author, licence and source). */
+@Composable
+private fun Credits(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val all = androidx.compose.runtime.remember { m.vehicleIds.map { com.gemai.demoui.model.VehicleProfile.load(ctx, it) } }
+    VFlow(bottom = 12f) { T("3D model credits", st(23f, css("#a3abb5"), 500, 27.6f)) }
+    VFlow(Modifier.fillMaxWidth().border(1.dp, css("#ffffff0d"), RoundedCornerShape(18f.dpx)).padding(horizontal = 23.dp), top = 1f, bottom = 1f) {
+        all.forEachIndexed { i, p ->
+            val c = p.credit ?: return@forEachIndexed
+            val divider = i < all.lastIndex
+            VFlow(Modifier.fillMaxWidth().then(if (divider) Modifier.drawBehind { drawRect(css("#ffffff0b"), Offset(0f, size.height - 1f), Size(size.width, 1f)) } else Modifier),
+                top = 20f, bottom = 20f) {
+                T(p.name + if (p.id == m.vehicleId) "  ·  this car" else "", st(21f, lineHeight = 25f))
+                Spacer(Modifier.height(6.dp))
+                val licence = c.optString("license").let { if (it.startsWith("CC-")) "CC " + it.removePrefix("CC-").substringBeforeLast('-') + " " + it.substringAfterLast('-') else it }
+                T("Model by ${c.optString("author")} · $licence", st(16f, css("#8a96a4"), lineHeight = 20f))
+                Spacer(Modifier.height(4.dp))
+                T(c.optString("source").removePrefix("https://"), st(14f, css("#5f6b78"), lineHeight = 18f))
+            }
+        }
+    }
+    Spacer(Modifier.height(10.dp))
+    T("Models changed for this demo: recoloured and with makers' badges removed.", st(14f, css("#5f6b78"), lineHeight = 18f))
+}
+
 // ---------------------------------------------------------------- SettingsDialog.tsx
 
 private val explanations = mapOf(
@@ -728,7 +754,7 @@ private fun SettingsDialog(m: Cockpit) {
                     Segments(listOf("Summer", "All-season", "Winter"), tire, true) { tire = it }
                 }
                 if (id == "maintenance") {
-                    Para("From the GMS SE EV service schedule. Adjust intervals to suit actual use.")
+                    Para("From the ${m.profile.name} service schedule. Adjust intervals to suit actual use.")
                     Column(Modifier.padding(bottom = 24.dp)) {
                         listOf("Cabin air filter" to "Replace annually", "Wiper blades" to "Replace annually", "Brake fluid condition" to "Check every 4 years", "Tire rotation" to "Every 10,000 km, or at a 1.5 mm difference in tread depth").forEach { (dt, dd) ->
                             Row(Modifier.fillMaxWidth().drawBehind { drawRect(css("#ffffff0c"), Offset(0f, size.height - 1f), Size(size.width, 1f)) }.padding(top = 22.dp, bottom = 23.dp), horizontalArrangement = Arrangement.spacedBy(30.dp)) {
@@ -740,7 +766,7 @@ private fun SettingsDialog(m: Cockpit) {
                     T("Open maintenance in the car manual", st(21f, css("#b7cede")), Modifier.button { openManual("maintenance") })
                 }
                 if (id == "manual") {
-                    Para("GMS SE EV · Owner’s manual")
+                    Para("${m.profile.name} · Owner’s manual")
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         listOf("Owner’s Manual" to "", "Lights & lighting" to "lights", "Driver assistance" to "driver assistance", "Maintenance" to "maintenance").forEach { (label, query) ->
                             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12f.dpx)).background(css("#232932")).button { openManual(query) }.padding(22.dp), horizontalArrangement = Arrangement.SpaceBetween) {

@@ -114,6 +114,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     fun cancelPending() { pending = null }
 
+    /** Forgets the conversation (for example when the app switches to another car). */
+    fun reset() {
+        pending = null; lastAction = null; lastManualWords = emptyList(); lastManualTopic = null
+        undo = null; unlockThen = null; undoLabel = null; lastReply = null; history.clear()
+    }
+
     /** True when [partial] already reads as a complete, confident command (used to stop listening early). */
     fun confident(partial: String): Boolean = runCatching {
         val p = nlu.parse(Normalizer.stripWake(partial))

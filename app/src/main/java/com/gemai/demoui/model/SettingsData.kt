@@ -181,6 +181,15 @@ val settingsSections: Map<String, List<SettingSection>> = mapOf(
     ),
 )
 
+/** A fuel car's Energy page: fuel level and range in place of battery and charging. */
+val fuelEnergySections = listOf(
+    SettingSection("Fuel", listOf(info("iBattery", "Fuel level"), info("iRange", "Estimated range"), info("iTank", "Tank"), info("iFuel", "Fuel"))),
+)
+
+/** The page's sections for the active car. */
+fun sectionsFor(page: String, electric: Boolean): List<SettingSection> =
+    if (page == "Energy" && !electric) fuelEnergySections else settingsSections[page].orEmpty()
+
 val pageDescriptions = mapOf(
     "Controls" to "Everyday controls within reach", "Autopilot" to "Set up assistance for the way you drive", "Lights" to "Exterior and cabin lighting", "Locks" to "Keys, doors and passenger protection",
     "Display" to "Adjust the display and information formats", "Dynamics" to "Customize the driving feel", "Safety" to "Parked protection and vehicle access", "Service" to "Vehicle status, maintenance and help",

@@ -103,9 +103,12 @@ data class Energy(
     val chargeLimit: Int = 90,
     /** kW going into the battery while charging. */
     val chargeKw: Float = 0f,
+    /** Range on a full battery (or, for a fuel car, a full tank: [batteryPct] is then the fuel level). */
+    val fullRangeKm: Int = 440,
 ) {
-    /** Estimated range; a typical mixed-driving figure of 4.4 km per percent. */
-    val rangeKm: Int get() = (batteryPct * 4.4f).toInt()
+    /** Estimated range at a typical mixed-driving consumption. */
+    val rangeKm: Int get() = (batteryPct * fullRangeKm / 100f).toInt()
+    val kmPerPct: Float get() = fullRangeKm / 100f
     companion object { const val AC_KW = 11f; const val KM_PER_PCT = 4.4f }
 }
 

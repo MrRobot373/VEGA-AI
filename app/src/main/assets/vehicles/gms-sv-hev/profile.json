@@ -1,0 +1,341 @@
+{
+  "id": "gms-sv-hev",
+  "name": "GMS SV HEV",
+  "body": "SUV",
+  "powertrain": "Petrol hybrid",
+  "tagline": "Hybrid SUV",
+  "drivetrain": {
+    "drive": "Electric all-wheel drive",
+    "motor": "2.5 L petrol + 2 electric motors, 163 kW system, 1.6 kWh hybrid battery",
+    "transmission": "Electronic CVT"
+  },
+  "energy": {
+    "type": "fuel",
+    "tank_l": 55,
+    "fuel": "Petrol, 91 RON or higher",
+    "consumption_l_per_100km": 5.6,
+    "range_km": 980,
+    "hybrid_battery_kwh": 1.6,
+    "ev_mode_km": 2
+  },
+  "performance": {
+    "acceleration": "7.8 s (0–100 km/h)",
+    "top_speed_kmh": 180
+  },
+  "dimensions": {
+    "length_mm": 4600,
+    "width_mm": 1855,
+    "height_mm": 1685,
+    "wheelbase_mm": 2690,
+    "kerb_kg": 1720,
+    "ground_mm": 200
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 580,
+    "front_trunk": 0
+  },
+  "tyres": {
+    "size": "225/60 R18",
+    "front_bar": 2.4,
+    "rear_bar": 2.4,
+    "low_warning_bar": 1.9
+  },
+  "features": {
+    "frunk": false,
+    "trunk": "powered liftgate",
+    "charge_port": false,
+    "fuel_door": true,
+    "sunroof": "none",
+    "doors": 4,
+    "seat_heat_front": 3,
+    "seat_heat_rear": 2,
+    "seat_vent_front": 3,
+    "steering_heat": true,
+    "seat_memory": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "ambient": false,
+    "auto_wipers": true,
+    "auto_headlights": true,
+    "adaptive_headlights": true,
+    "fog_front": true,
+    "fog_rear": false,
+    "cruise": "Adaptive cruise + lane tracing",
+    "sentry": false,
+    "dashcam": false,
+    "child_lock": "manual lever",
+    "camera_360": true,
+    "regen": true,
+    "ev_mode": true,
+    "drive_modes": [
+      "Eco",
+      "Normal",
+      "Sport",
+      "Trail"
+    ]
+  },
+  "app_controls": {
+    "frunk": false,
+    "trunk": true,
+    "trunk_powered": true,
+    "charge_port": false,
+    "charging_card": false,
+    "charge_limit": false,
+    "fuel_door": true,
+    "energy_page": "Fuel",
+    "range_ring": true,
+    "sunroof": false,
+    "windows": 4,
+    "child_lock": true,
+    "doors_open_on_screen": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 2,
+    "seat_vent_front_levels": 3,
+    "steering_heat": true,
+    "seat_memory_slots": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "mood_light": false,
+    "front_fog": true,
+    "rear_fog": false,
+    "adaptive_headlights": true,
+    "sentry": false,
+    "dashcam": false,
+    "regen_braking": true,
+    "one_pedal": false,
+    "ev_mode": true,
+    "auto_start_stop": false,
+    "drive_modes": [
+      "Eco",
+      "Normal",
+      "Sport",
+      "Trail"
+    ],
+    "low_energy_warning_pct": 12
+  },
+  "model": {
+    "file": "model.glb",
+    "units": "unknown (rigged; measure at render time)",
+    "forward": "check at render time",
+    "parts": {
+      "doors": {
+        "nodes": {
+          "fl": "T:SK_Door_FL_101_003…",
+          "fr": "T:SK_Door_FR_101_003…",
+          "rl": "T:SK_Door_BL_101_002…",
+          "rr": "T:SK_Door_BR_101_002…"
+        },
+        "note": "skinned meshes; rotate their bones"
+      },
+      "hood": {
+        "node": "T:SK_Hood_101_003…"
+      },
+      "trunk": {
+        "node": "T:SK_Trunk_101_003…"
+      },
+      "fuel_flap": null,
+      "sunroof": null,
+      "roof_cut": "62% of height"
+    },
+    "hide_when_rendering": [
+      "glass materials",
+      "badges and logos (remove before client renders)"
+    ]
+  },
+  "technical": {
+    "vin": "Stamped on the floor under the front passenger seat cover, on a plate at the lower left of the windscreen, and in Settings, Service",
+    "engine": {
+      "code": "GM25H",
+      "type": "Inline 4-cylinder, naturally aspirated, Atkinson cycle",
+      "cc": 2487,
+      "bore_stroke": "87.5 × 103.4 mm",
+      "cr": "14.0:1",
+      "power": "131 kW at 5,700 rpm (engine alone)",
+      "torque": "221 Nm at 3,600–5,200 rpm (engine alone)",
+      "injection": "Direct and port injection (dual injection)",
+      "valvetrain": "DOHC, 16 valves, electric variable intake timing, cooled EGR",
+      "drive": "Timing chain (no scheduled replacement)",
+      "redline": 6000,
+      "emissions": "BS6 Phase 2",
+      "fuel_note": "Use 91 RON or higher. Approved for E20 petrol"
+    },
+    "hybrid": {
+      "system": "Series-parallel full hybrid (power-split)",
+      "mg1": "Generator / starter motor-generator (MG1)",
+      "mg2": "Front traction motor (MG2), 88 kW, 202 Nm",
+      "rear": "Rear traction motor (MGR), 40 kW, 121 Nm, electric all-wheel drive",
+      "battery": "Lithium-ion, 259 V, 1.6 kWh, under the rear seat, air-cooled by a cabin-air fan",
+      "system_kw": 163,
+      "ev_mode": "EV mode up to 2 km below 40 km/h when the battery has enough charge",
+      "inlet": "Hybrid battery cooling air inlet beside the rear seat cushion: keep it clear, clean the filter every 20,000 km"
+    },
+    "trans": {
+      "type": "Electronically controlled continuously variable transmission (planetary power-split, no clutches or belts)",
+      "awd": "Electric all-wheel drive: rear motor works on launch, on slippery roads and in Trail mode",
+      "launch": false
+    },
+    "hv_safety": "High-voltage hybrid system (up to 650 V after boost). Orange cables are high voltage: never touch or cut them. Switch the car off and remove the key card from range before working in the engine bay.",
+    "brakes": {
+      "front": "328 × 28 mm ventilated discs, twin-piston floating calipers",
+      "rear": "317 × 18 mm solid discs, single-piston floating calipers with electric parking brake",
+      "pad_min": 1.0,
+      "disc_min_front": 26.0,
+      "disc_min_rear": 16.0,
+      "fluid": "DOT 3 or DOT 4",
+      "fluid_l": 1.0,
+      "booster": "Electronically controlled brake system (brake-by-wire) blending regenerative and friction braking",
+      "regen": "Most gentle braking is regenerative; friction brakes add in harder stops and below about 10 km/h"
+    },
+    "steering": {
+      "type": "Electric power steering, rack-mounted motor",
+      "ratio": "13.9:1",
+      "turns": 2.6,
+      "circle_m": 11.0,
+      "modes": "Normal, Sport"
+    },
+    "susp": {
+      "front": "MacPherson strut with coil springs",
+      "rear": "Double wishbone with coil springs",
+      "anti_roll": "Front and rear anti-roll bars",
+      "adaptive": false
+    },
+    "align": {
+      "f_camber": "−0°25′ ± 45′",
+      "f_caster": "5°05′ ± 45′",
+      "f_toe": "0°00′ ± 06′ per side",
+      "r_camber": "−0°50′ ± 45′",
+      "r_toe": "+0°08′ ± 06′ per side"
+    },
+    "wheels": {
+      "rim": "18 × 7J ET40",
+      "pcd": "5 × 114.3",
+      "bore": "60.1 mm",
+      "nut_nm": 103,
+      "nut": "M12 × 1.5 wheel nuts, 21 mm socket",
+      "tyre": "225/60 R18 100H",
+      "normal": [
+        2.4,
+        2.4
+      ],
+      "full": [
+        2.5,
+        2.6
+      ],
+      "spare": "Space-saver spare T165/90 D18 under the boot floor, 4.2 bar, max 80 km/h"
+    },
+    "fluids": [
+      [
+        "Engine oil",
+        "0W-16 or 0W-20, API SP / ILSAC GF-6",
+        "4.5 L with filter",
+        "Every 10,000 km or 1 year"
+      ],
+      [
+        "Engine coolant",
+        "Super long-life coolant, pink, pre-mixed",
+        "7.5 L",
+        "First change at 160,000 km, then every 80,000 km"
+      ],
+      [
+        "Inverter coolant",
+        "Super long-life coolant, pink, pre-mixed",
+        "2.0 L",
+        "First change at 160,000 km, then every 80,000 km"
+      ],
+      [
+        "Hybrid transaxle fluid",
+        "Hybrid transaxle fluid to the manufacturer's spec",
+        "3.8 L",
+        "Inspect every 40,000 km"
+      ],
+      [
+        "Rear drive unit fluid",
+        "Hybrid transaxle fluid",
+        "1.0 L",
+        "Inspect every 40,000 km"
+      ],
+      [
+        "Brake fluid",
+        "DOT 3 or DOT 4",
+        "1.0 L",
+        "Every 2 years or 40,000 km"
+      ],
+      [
+        "Washer fluid",
+        "Screen wash",
+        "4.5 L",
+        "Top up as needed"
+      ],
+      [
+        "A/C refrigerant",
+        "R-1234yf with ND-11 oil (electric compressor)",
+        "460 g",
+        "Check every 2 years"
+      ]
+    ],
+    "lv_battery": "12 V AGM auxiliary battery, 45 Ah, under the rear seat on the right; charged by the hybrid system (no alternator)",
+    "safety": {
+      "airbags": "8: front, front side, curtain, driver knee, front passenger cushion",
+      "isofix": "ISOFIX on both rear outer seats; top tethers on all three rear seats",
+      "passenger_off": "Front passenger airbag switches off automatically for a child seat (occupant sensor)"
+    },
+    "adas": [
+      [
+        "Pre-collision system",
+        "Cars, pedestrians, cyclists and motorcycles, 10–180 km/h; also at junctions"
+      ],
+      [
+        "Dynamic radar cruise control",
+        "0–180 km/h with stop and go"
+      ],
+      [
+        "Lane tracing assist",
+        "Lane centring above 50 km/h"
+      ],
+      [
+        "Lane departure alert",
+        "With steering assist"
+      ],
+      [
+        "Blind-spot monitor and rear cross-traffic alert",
+        "Above 16 km/h / when reversing"
+      ],
+      [
+        "Panoramic view monitor",
+        "360° cameras with see-through view"
+      ],
+      [
+        "Automatic high beams",
+        "Above 40 km/h"
+      ],
+      [
+        "Road sign assist",
+        "Shown on the display"
+      ]
+    ],
+    "limits": {
+      "gvw_kg": 2270,
+      "kerb_kg": 1720,
+      "payload_kg": 550,
+      "roof_kg": 80,
+      "tow_braked": 1650,
+      "tow_unbraked": 750,
+      "nose_kg": 80,
+      "wading_mm": 500
+    },
+    "warranty": {
+      "vehicle": "3 years or 100,000 km",
+      "battery": "Hybrid battery 8 years or 160,000 km",
+      "corrosion": "12 years"
+    }
+  },
+  "manual": "manual.txt",
+  "credit": {
+    "author": "ddiaz-design",
+    "license": "CC-BY-NC-SA-4.0",
+    "source": "https://sketchfab.com/models/ed155ad0cb7d447085a519eaff9aa2df",
+    "note": "Non-commercial only: get the author's written permission before any client or commercial use."
+  },
+  "note": "Specifications are demo values for a fictional code-named vehicle."
+}

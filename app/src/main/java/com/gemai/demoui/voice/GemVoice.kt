@@ -44,8 +44,8 @@ enum class VoicePhase { IDLE, WAKE, LISTENING, THINKING, SPEAKING }
  */
 class GemVoice(private val m: Cockpit) {
     private val ctx = m.getApplication<android.app.Application>()
-    private val profile: JSONObject = runCatching { JSONObject(ctx.assets.open("profile.json").bufferedReader().readText()) }.getOrDefault(JSONObject())
-    private val controls: JSONObject = profile.optJSONObject("app_controls") ?: JSONObject()
+    /** Manual search index for the active car, rebuilt when the car changes. */
+    private var manualIndex: Pair<String, ManualIndex>? = null
 
     var phase by mutableStateOf(VoicePhase.IDLE); private set
     /** What Gem heard (live while listening). */
@@ -72,14 +72,11 @@ class GemVoice(private val m: Cockpit) {
 
     private val env = object : BrainEnv {
         override val car: GemCar get() = m.vehicle
-        override val vehicleCode: String = profile.optString("name").takeIf { it.isNotBlank() } ?: "GMS SE EV"
-        override val powertrain: String = profile.optString("powertrain", "Electric").lowercase().let { p ->
-            when { "hybrid" in p -> "HEV"; "electric" in p -> "EV"; else -> "PET" }
-        }
-        override fun has(feature: String): Boolean = when (val v = controls.opt(feature)) {
-            is Boolean -> v; is Number -> v.toDouble() > 0; is String -> v.isNotBlank(); null -> false; else -> true
-        }
-        override val manual: ManualIndex by lazy { ManualIndex(m.manual) }
+        override val vehicleCode: String get() = m.profile.name
+        override val powertrain: String get() = m.spec.powertrain.name
+        override fun has(feature: String): Boolean = m.has(feature)
+        override val manual: ManualIndex get() = manualIndex?.takeIf { it.first == m.vehicleId }?.second
+            ?: ManualIndex(m.manual).also { manualIndex = m.vehicleId to it }
         override fun media(action: String, value: Int?, query: String?): Boolean {
             when (action) {
                 "play" -> m.playing = true
@@ -156,6 +153,12 @@ class GemVoice(private val m: Cockpit) {
             VoicePhase.LISTENING, VoicePhase.SPEAKING, VoicePhase.THINKING -> stop()
             else -> listen(greet = false)
         }
+    }
+
+    /** Drops the conversation so far (another car is now active). */
+    fun forget() {
+        if (phase != VoicePhase.IDLE) stop()
+        brain.reset(); reply = null; heard = ""
     }
 
     fun stop() {

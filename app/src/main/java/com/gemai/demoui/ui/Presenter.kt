@@ -40,11 +40,12 @@ fun PresenterPanel(m: Cockpit) {
     Abs((st.w - 1000) / 2, (st.stageH - 800) / 2, 1000, 800, Modifier.background(css("#1b1d20"), RoundedCornerShape(24f.dpx)).tap { }) {
         Txt(if (m.presenterTab == 0) "Presenter controls" else "Management", 40, 28, ts(30f, weight = 500, lineHeight = 36f))
         Txt("Hidden from clients. Long-press the gear letter to open.", 40, 70, ts(17f, Color(0x80FFFFFF), lineHeight = 22f))
-        for ((k, label) in listOf("Car", "Management").withIndex()) {
-            Box(Modifier.at(620f + k * 170f, 28, 160, 48).clip(RoundedCornerShape(24f.dpx)).background(css(if (m.presenterTab == k) "#ffffff30" else "#ffffff10")).press { m.presenterTab = k },
+        for ((k, label) in listOf("Car", "Vehicles", "Gem AI").withIndex()) {
+            Box(Modifier.at(490f + k * 160f, 28, 150, 48).clip(RoundedCornerShape(24f.dpx)).background(css(if (m.presenterTab == k) "#ffffff30" else "#ffffff10")).press { m.presenterTab = k },
                 contentAlignment = Alignment.Center) { BasicText(label, style = ts(18f, lineHeight = 24f), softWrap = false) }
         }
-        if (m.presenterTab == 1) { Management(m); return@Abs }
+        if (m.presenterTab == 1) { Vehicles(m); return@Abs }
+        if (m.presenterTab == 2) { Management(m); return@Abs }
         var row = 0
         @Composable fun line(label: String, vararg items: Pair<String, () -> Unit>) {
             val y = 120 + row * 80; row++
@@ -60,8 +61,8 @@ fun PresenterPanel(m: Cockpit) {
         fun drive(g: Gear, s: Int) { v.drive(g, s).also { m.act2(it) } }
         line("Gear", "P" to { drive(Gear.P, 0) }, "R" to { drive(Gear.R, 5) }, "N" to { drive(Gear.N, 0) }, "D" to { drive(Gear.D, c.speedKmh.coerceAtLeast(30)) })
         line("Speed", "−10" to { if (!c.parked) drive(c.gear, (c.speedKmh - 10).coerceAtLeast(0)) }, "+10" to { if (!c.parked) drive(c.gear, c.speedKmh + 10) }, "Stop" to { drive(Gear.P, 0) })
-        line("Battery", "100%" to { v.setBattery(100f) }, "50%" to { v.setBattery(50f) }, "19%" to { v.setBattery(19f) }, "8%" to { v.setBattery(8f) })
-        line("Charger", "Plug in" to { m.act2(v.plug(true)) }, "Unplug" to { m.act2(v.plug(false)) })
+        line(if (m.spec.electric) "Battery" else "Fuel", "100%" to { v.setBattery(100f) }, "50%" to { v.setBattery(50f) }, "19%" to { v.setBattery(19f) }, "8%" to { v.setBattery(8f) })
+        if (m.has("charge_port")) line("Charger", "Plug in" to { m.act2(v.plug(true)) }, "Unplug" to { m.act2(v.plug(false)) })
         line("Tyres", "Normal" to { v.setTyres(Tyres()) }, "Rear low" to { v.setTyres(Tyres(2.97f, 3.03f, 2.1f, 3.03f)) })
         line("Seat belt", "Fasten" to { v.setBelt(true, true) }, "Unfasten" to { v.setBelt(false, true) })
         line("Outside", "10 °C" to { v.setOutsideTemp(10f) }, "17 °C" to { v.setOutsideTemp(17f) }, "38 °C" to { v.setOutsideTemp(38f) })
@@ -73,7 +74,33 @@ fun PresenterPanel(m: Cockpit) {
 }
 
 /**
- * Management: Gem's cloud AI. The API key is typed here on the tablet, encrypted by the Android Keystore and never
+ * Management › Vehicles: the six GMS cars. Switching gives the tablet that car's pictures, manual, features and Gem's
+ * knowledge, as delivered (parked, locked, full).
+ */
+@Composable
+private fun Vehicles(m: Cockpit) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val all = remember { m.vehicleIds.map { com.gemai.demoui.model.VehicleProfile.load(ctx, it) } }
+    Txt("VEHICLES", 40, 124, ts(16f, Color(0xFF7FA8FF), 600, lineHeight = 20f, spacing = 1.2f))
+    Txt("Each car brings its own pictures, owner's manual, features and powertrain. Switching starts it parked, locked and full.",
+        40, 150, ts(17f, Color(0x99FFFFFF), lineHeight = 23f), w = 920, maxLines = 2)
+    for ((k, p) in all.withIndex()) {
+        val y = 200 + k * 92
+        val active = p.id == m.vehicleId
+        Abs(40, y, 920, 80, Modifier.clip(RoundedCornerShape(16f.dpx)).background(css(if (active) "#3e6ae126" else "#ffffff0d"))) {
+            Txt(p.name, 24, 12, ts(22f, weight = 500, lineHeight = 28f))
+            val range = p.energy.optInt("range_km")
+            Txt("${p.tagline.ifBlank { p.body }} · ${p.powertrainText} · $range km", 24, 44, ts(16f, Color(0x99FFFFFF), lineHeight = 22f), w = 640, maxLines = 1)
+            Box(Modifier.at(756, 13, 140, 54).clip(RoundedCornerShape(14f.dpx)).background(css(if (active) "#ffffff14" else "#3e6ae1"))
+                .press { if (!active) { m.switchVehicle(p.id); m.presenterOpen = false } }, contentAlignment = Alignment.Center) {
+                BasicText(if (active) "Active" else "Switch", style = ts(18f, if (active) Color(0x99FFFFFF) else Color.White, lineHeight = 24f), softWrap = false)
+            }
+        }
+    }
+}
+
+/**
+ * Management › Gem AI: Gem's cloud AI. The API key is typed here on the tablet, encrypted by the Android Keystore and never
  * shown again (only its last four characters).
  */
 @Composable

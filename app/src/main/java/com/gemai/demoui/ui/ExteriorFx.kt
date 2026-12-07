@@ -90,7 +90,9 @@ fun ExteriorFx(m: Cockpit, viz: Float, progress: Float) {
             }
             // Charging: a cable from the left tail light and a glow that breathes while charging.
             if (c.energy.plugged) {
-                val port = Offset(224f, 694f)
+                // The port's place on this car's top view (the charge callout's anchor).
+                val row = (VehicleArtSet.of(m.vehicleId)?.callouts ?: calloutTable)[0]
+                val port = Offset(110f + 66f + row[14], row[13] - 31f)
                 val cable = Path().apply { moveTo(port.x, port.y); cubicTo(180f, 700f, 140f, 740f, 70f, 800f) }
                 drawPath(cable, Color(0xFF111214), style = Stroke(11f, cap = StrokeCap.Round))
                 drawPath(cable, Color(0xFF3A3E44), style = Stroke(6f, cap = StrokeCap.Round))

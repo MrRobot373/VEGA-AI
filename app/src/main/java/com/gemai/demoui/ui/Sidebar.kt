@@ -64,7 +64,7 @@ fun Sidebar(m: Cockpit, viz: Float) {
             Box(Modifier.graphicsLayer { translationX = slide }) {
                 Abs(20, 0, 540, 160) { NowPlaying(m) }
                 Abs(600, 0, 540, 160) { TirePressure(m) }
-                Abs(1180, 0, 540, 160) { ChargingCard(m) }
+                if (m.has("charging_card")) Abs(1180, 0, 540, 160) { ChargingCard(m) }
             }
         }
         if (progress > 0f) {
@@ -72,8 +72,10 @@ fun Sidebar(m: Cockpit, viz: Float) {
                 NavigateCard(onNavigate = { m.openNavigation("search") }, onHome = { m.openNavigation("home") }, onWork = { m.openNavigation("work") })
             }
         }
-        for (i in 0..2) {
-            Abs(266 + i * 20 + bottomCenter, 1044 + st.dy, 8, 24, Modifier.tap { m.cardIndex = i }) {
+        val cards = if (m.has("charging_card")) 3 else 2
+        if (m.cardIndex >= cards) m.cardIndex = 0
+        for (i in 0 until cards) {
+            Abs(276 - (cards - 2) * 10 + i * 20 + bottomCenter, 1044 + st.dy, 8, 24, Modifier.tap { m.cardIndex = i }) {
                 val c by androidx.compose.animation.animateColorAsState(if (m.cardIndex == i) Tok.White else Tok.DotInactive, tween(300, easing = EaseOut), label = "dot")
                 Abs(0, 8, 8, 8, Modifier.background(c, CircleShape))
             }
@@ -177,7 +179,7 @@ private val carTop = intArrayOf(R.drawable.car_top_0, R.drawable.car_top_1, R.dr
 private val carSide = intArrayOf(R.drawable.car_side_0, R.drawable.car_side_1, R.drawable.car_side_2, R.drawable.car_side_3, R.drawable.car_side_4, R.drawable.car_side_5, R.drawable.car_side_6, R.drawable.car_side_7, R.drawable.car_side_8, R.drawable.car_side_9, R.drawable.car_side_10, R.drawable.car_side_11, R.drawable.car_side_12, R.drawable.car_side_13, R.drawable.car_side_14, R.drawable.car_side_15, R.drawable.car_side_16, R.drawable.car_side_17, R.drawable.car_side_18, R.drawable.car_side_19, R.drawable.car_side_20, R.drawable.car_side_21, R.drawable.car_side_22, R.drawable.car_side_23, R.drawable.car_side_24, R.drawable.car_side_25, R.drawable.car_side_26, R.drawable.car_side_27, R.drawable.car_side_28, R.drawable.car_side_29, R.drawable.car_side_30, R.drawable.car_side_31)
 
 /** [mask][callout*6 + (compact left, top, side leader, expanded left, top, leader)] measured from the prototype scene. */
-private val calloutTable = arrayOf(
+internal val calloutTable = arrayOf(
     floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
     floatArrayOf(470.0f, 440.8f, 114.0f, 638.7f, 343.2f, 51.2f, 470.0f, 745.9f, 114.0f, 1217.3f, 480.3f, 120.0f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
     floatArrayOf(470.0f, 441.4f, 114.0f, 561.8f, 529.5f, 120.0f, 470.0f, 715.8f, 114.0f, 1195.1f, 356.7f, 64.7f, 110.0f, 722.6f, 48.7f, 1311.8f, 490.3f, 120.0f, 110.0f, 580.0f, 37.6f, 1043.6f, 471.4f, 120.0f, 110.0f, 505.0f, 38.7f, 958.6f, 489.4f, 120.0f, 470.0f, 583.8f, 114.0f, 997.7f, 396.4f, 104.4f),
@@ -214,20 +216,27 @@ private val calloutTable = arrayOf(
 
 private val calloutLabels = arrayOf("Close" to "Open", "Close" to "Open", "Close" to "Open", "Close" to "Open", "Lock" to "Unlock", "Close" to "Open")
 
-/** The 3D vehicle (B zone): one render of the prototype's own scene per frunk / trunk / charge port / doors / sunroof state. */
+/**
+ * The 3D vehicle (B zone): one render of the prototype's own scene per frunk / trunk / charge port / doors / sunroof
+ * state. Other GMS cars use their own renders from the same scene ([VehicleArtSet]); a part the car lacks has no label.
+ */
 @Composable
 fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
-    val mask = (if (m.frunkOpen) 1 else 0) or (if (m.trunkOpen) 2 else 0) or (if (m.chargeOpen) 4 else 0) or
-        (if (m.doorsOpen) 8 else 0) or (if (m.sunroofOpen) 16 else 0)
+    val art = VehicleArtSet.of(m.vehicleId)
+    val mask = ((if (m.frunkOpen) 1 else 0) or (if (m.trunkOpen) 2 else 0) or (if (m.chargeOpen) 4 else 0) or
+        (if (m.doorsOpen) 8 else 0) or (if (m.sunroofOpen) 16 else 0)) and (art?.parts ?: 31)
+    val tops = art?.top ?: carTop
+    val sides = art?.side ?: carSide
+    val table = art?.callouts ?: calloutTable
     // The car renders are 1080 high; on a taller screen they stay centred in the extra height.
     val lift = LocalStage.current.dy / 2f
-    androidx.compose.animation.Crossfade(mask, animationSpec = tween(450), label = "cargo") { k ->
+    androidx.compose.animation.Crossfade(m.vehicleId to mask, animationSpec = tween(450), label = "cargo") { (_, k) ->
         Box(Modifier.fillMaxSize()) {
-            if (progress < 1f) Img(carTop[k], (viz - 580) / 2, lift, 580, 1080, alpha = 1f - progress)
-            if (progress > 0f) Img(carSide[k], (viz - 1920) / 2, lift, 1920, 1080, alpha = progress)
+            if (progress < 1f) Img(tops[k], (viz - 580) / 2, lift, 580, 1080, alpha = 1f - progress)
+            if (progress > 0f) Img(sides[k], (viz - 1920) / 2, lift, 1920, 1080, alpha = progress)
         }
     }
-    LockFlash(m, viz, progress)
+    LockFlash(m, viz, progress, art)
     ExteriorFx(m, viz, progress)
 
     val interactive = progress >= 0.9999f
@@ -236,8 +245,10 @@ fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
         { m.frunkOpen = !m.frunkOpen }, { m.trunkOpen = !m.trunkOpen }, { m.chargeOpen = !m.chargeOpen },
         { m.toggleDoors() }, { m.toggleLock() }, { m.sunroofOpen = !m.sunroofOpen },
     )
+    val shown = booleanArrayOf(m.has("frunk"), m.has("trunk"), m.has("charge_port"), true, true, m.has("sunroof"))
     for (i in 0..5) {
-        val pos = calloutTable[mask]
+        if (!shown[i]) continue
+        val pos = table[mask]
         CargoCallout(
             if (open[i]) calloutLabels[i].first else calloutLabels[i].second,
             pos.copyOfRange(i * 6, i * 6 + 6), progress, right = i == 2 || i == 3 || i == 4,
@@ -273,7 +284,7 @@ private fun CargoCallout(label: String, p: FloatArray, progress: Float, right: B
 
 /** Lock / unlock cue: the head and tail lights blink twice (additive overlay of the prototype's lit lamps). */
 @Composable
-private fun LockFlash(m: Cockpit, viz: Float, progress: Float) {
+private fun LockFlash(m: Cockpit, viz: Float, progress: Float, art: CarArt?) {
     val amount = remember { androidx.compose.animation.core.Animatable(0f) }
     val first = remember { m.lockPulse }
     LaunchedEffect(m.lockPulse) {
@@ -282,8 +293,8 @@ private fun LockFlash(m: Cockpit, viz: Float, progress: Float) {
     }
     val a = amount.value
     if (a <= 0f) return
-    val top = ImageBitmap.imageResource(R.drawable.car_top_flash)
-    val side = ImageBitmap.imageResource(R.drawable.car_side_flash)
+    val top = ImageBitmap.imageResource(art?.topFlash ?: R.drawable.car_top_flash)
+    val side = ImageBitmap.imageResource(art?.sideFlash ?: R.drawable.car_side_flash)
     @Composable fun overlay(img: ImageBitmap, x: Float, w: Int, alpha: Float) {
         Abs(x, LocalStage.current.dy / 2f, w, 1080) {
             Canvas(Modifier.fillMaxSize()) {

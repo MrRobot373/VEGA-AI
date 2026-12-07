@@ -1,0 +1,453 @@
+# About this manual
+This is the owner's and service manual for the GMS SE PET (Petrol sports sedan, 5 seats).
+Search by any word, for example "brake pads", "tyre pressure", "oil capacity" or a warning light. You can also ask "Hey Gem" and Gem answers from this manual.
+## How to read it
+- Topics run from everyday use to workshop data: specifications, brakes, steering, suspension, wheels, fluids, maintenance, warning lights and fault finding.
+- Values marked with ± are tolerances. Torques are in newton-metres (Nm), pressures in bar (1 bar = 14.5 psi = 100 kPa).
+- WARNING notes protect people; CAUTION notes protect the vehicle.
+Specifications are demo values for a fictional vehicle.
+# Key specifications
+Body | Sedan, 5 seats, 4 doors
+Engine | Inline 4-cylinder, turbocharged, intercooled, 1984 cc
+Power | 170 kW at 5,000–6,200 rpm
+Torque | 350 Nm at 1,600–4,400 rpm
+Fuel tank | 50 L
+Consumption | 7.4 L/100 km (about 13.5 km/L)
+Range | up to 675 km
+Transmission | 7-speed wet dual-clutch automatic
+Drive | Front-wheel drive
+0–100 km/h | 6.4 s
+Top speed | 240 km/h
+Length × width × height | 4762 × 1799 × 1458 mm
+Wheelbase | 2686 mm
+Ground clearance | 135 mm
+Turning circle | 11.1 m
+Kerb weight | 1450 kg
+Gross vehicle weight | 1970 kg
+Boot | 400 L
+Tyres | 225/40 R18 92Y XL
+# Vehicle identification
+## VIN (vehicle identification number)
+Stamped on the bulkhead in the engine bay, on a plate at the lower left of the windscreen, and in Settings, Service.
+## Labels
+- Tyre and load label: driver's door B-pillar (tyre sizes, pressures, load limits).
+- Paint code and manufacturing date: same B-pillar label.
+- Emission and fuel label: inside the fuel filler door.
+- Engine number: stamped on the cylinder block, front left, near the gearbox joint.
+# Keys and phone key
+## Key types
+- Phone key: paired phone over Bluetooth, unlocks as you approach, locks as you walk away (Walk-Away Lock).
+- Key card: hold it on the reader on the driver's door pillar to lock or unlock, and on the centre console to drive.
+- Key fob (optional): lock, unlock, boot and panic buttons.
+## Adding and removing keys
+Settings, Locks, Keys, Add. You need an already paired key in the car. Up to 19 keys can be paired. Remove a lost key from the same list.
+## Key fob battery
+CR2032 coin cell. Prise the fob apart at the notch, swap the cell with + facing up. A low-battery message appears about 4 weeks before it goes flat.
+## If the phone key does not work
+- Check Bluetooth is on and the Gem app runs in the background.
+- Use the key card on the door pillar.
+- Restart the phone. If it still fails, remove and pair the phone again.
+# Locking and unlocking
+Tap the lock icon on the car view, use Settings, Locks, or say "Hey Gem, lock the car".
+## Automatic functions
+- Walk-Away Lock locks when the paired key moves more than about 3 m away.
+- Drive-Away Lock locks all doors above 8 km/h.
+- Locking closes the windows and the sunroof when Close Windows on Lock is on.
+- Unlock on Park unlocks all doors when you shift to P.
+## Emergency
+- Mechanical key blade in the fob/key-card holder opens the driver's door if the 12 V battery is flat.
+- Inside door release: front doors always open from inside with the handle; rear doors open unless child locks are on.
+# Doors
+Open a door from the car view while parked, or with the door handle.
+- A door-open alert shows until it is closed; the car will not shift out of Park with a door open.
+- Doors re-lock automatically after 30 s if unlocked but not opened.
+# Child locks
+Child locks stop the rear doors and rear windows being opened from inside.
+## How to set them
+Turn the small lever on the edge of each rear door with the key blade (set per door). The cabin view shows the state reported by the door switch.
+## Check
+With child locks on, pull the inside handle of a rear door: it must not open. The outside handle still works.
+# Windows
+Tap a window on the cabin view to move it closed, half or fully open, use Settings, Windows, or say "Hey Gem, open the driver's window".
+## Features
+- One-touch up and down on all four windows with pinch protection: the glass reverses if it meets resistance.
+- Windows can be closed from outside by holding the lock button on the fob (comfort close).
+- Rear windows are blocked from inside while child locks are on.
+## After a battery disconnect
+If one-touch stops working, re-learn each window: close it fully and hold the switch up for 2 s, open it fully and hold down for 2 s, then close it again.
+# Sunroof
+Tilt-and-slide glass sunroof with an electric sun blind.
+- Open, tilt or close from the cabin view or by voice: "Hey Gem, open the sunroof".
+- Pinch protection reverses the glass if blocked.
+- It closes when you lock the car and when rain is detected (rain-close).
+- Clean the drain holes at each corner once a year so water does not enter the cabin.
+## Re-initialise
+After a battery disconnect hold the close switch for 10 s after the glass closes, until it tilts and returns.
+# Boot
+Volume 400 litres.
+Tap Open on the car view or press the release under the badge, then lift the lid by hand.
+- It cannot open while driving.
+- Emergency release: glow-in-the-dark handle on the inside of the lid opens it from inside.
+- Maximum load on the boot floor: 200 kg, secured to the tie-down rings.
+# Bonnet
+Covers the engine bay.
+- Pull the release lever under the left of the dashboard; the bonnet springs up slightly.
+- Push the safety catch under the front edge sideways and lift. Gas struts hold it open.
+- Close by lowering it to about 20 cm and letting it drop, then press on the front edge.
+- WARNING: the cooling fan can start even with the engine off. Keep hands clear.
+# Seats and driving position
+- Electric front seats: fore/aft, height, backrest, cushion tilt and lumbar. Use the seat icons on the bottom bar or the seat controls.
+- Seat position is not memorised.
+- Rear seats fold 60/40 (fold the backrest with the release on top of each side).
+## Correct position
+- Sit with your back against the backrest; wrists rest on the top of the wheel with arms straight.
+- At least 25 cm between your chest and the steering-wheel centre.
+- Head restraint top level with the top of your head.
+# Seat heating and ventilation
+Front seat heating: 3 levels. Rear seats: not heated.
+Front seat ventilation: 2 levels (fans pull air through perforated cushions).
+Tap the heat or vent icons on each seat in the cabin view; the lines turn red (heat) or blue (vent) for each level. Say "Hey Gem, driver seat heat 2".
+Auto mode adjusts heating and ventilation with cabin temperature when Climate is on Auto. Heating switches off after 30 minutes on level 3 to protect the cushion.
+# Steering wheel and mirrors
+Steering wheel heating: on from the cabin view or Settings, Comfort; heats the rim in about 3 minutes.
+## Adjusting
+Electric reach and rake: Settings, Controls, Steering wheel, then use the arrows. Mirrors: Settings, Controls, Mirrors. Mirrors fold automatically when locking (Fold mirrors on lock).
+Reverse tilt: the passenger mirror dips when you select R to show the kerb.
+# Seat belts and airbags
+## Seat belts
+- All seats have 3-point belts. Front belts have pretensioners and load limiters; rear outer belts have pretensioners.
+- The cabin view shows a belt mark on every occupied seat: grey when buckled, flashing red when not. A chime sounds above 20 km/h.
+- Replace any belt that was worn in a crash, even if it looks undamaged.
+## Airbags
+8: front, front side, rear side, curtain.
+Front passenger airbag key switch on the side of the dashboard (door open).
+WARNING: never fit a rear-facing child seat in front of an active airbag. Airbags fire once; after deployment the airbag control unit, airbags and pretensioners must be replaced at a workshop.
+# Child seats
+ISOFIX on both rear outer seats; top tethers on rear seats.
+- Use seats approved to UN R129 (i-Size) or R44.
+- Children under 150 cm should travel in the rear in a suitable seat.
+- Attach the top tether to the anchor on the back of the rear seat and tighten it.
+# Climate control
+2-zone automatic climate control. Tap the temperature or fan on the bottom bar to open Climate.
+## Controls
+- Auto: chooses fan speed, air direction and recirculation.
+- Max A/C: coldest setting, high fan and recirculation for fast cool-down.
+- Recirculate: shuts outside air; use in heavy traffic or dust. The cabin turns stuffy and may mist after about 20 minutes.
+- Sync: matches all zones to the driver's temperature.
+- Air quality: cabin filter with activated carbon removes PM2.5 particles and odours.
+## Engine notes
+With auto start-stop the A/C fan keeps running when the engine stops at a light; the engine restarts if the cabin warms or the windscreen starts to mist.
+## Specifications
+Refrigerant | 450 g of R-1234yf
+Cabin filter | Activated carbon, PM2.5; replace every 12 months or 15,000 km
+# Defrost and demist
+- Front defrost (bottom bar): maximum air to the windscreen, A/C on to dry the air, recirculation off.
+- Rear defrost heats the rear window and the door mirrors; switches off after 15 minutes.
+- If the windscreen mists in rain: turn recirculation off and A/C on.
+- Never scrape the inside of the rear window: it damages the heater lines.
+# Mood light
+Cabin ambient lighting along the dashboard and door trims. Pick any colour in Climate, Mood light, or say "Hey Gem, mood light blue". Brightness follows the screen brightness.
+# Lights
+Headlights | LED projector, automatic levelling
+Daytime running lights | LED, dim when indicators flash
+Front fog lights | Not fitted
+Rear fog light | LED, driver's side
+Indicators | LED, sequential at the rear
+## Modes
+Off, Parking, On and Auto in Settings, Lights. Auto switches headlights on in the dark, in tunnels and with the wipers running.
+## Rules
+- Use the rear fog light only when visibility is under 50 m.
+- Headlight aim: adjust in Settings, Lights, Headlight adjustment only after loading changes; a workshop sets the base aim.
+## Bulbs
+All exterior lights are LED units. A failed LED needs a complete lamp unit replaced at a workshop.
+# Wipers and washer
+- Settings, Windows: Off, Auto (rain sensor) and speeds 1 to 4. One push of the stalk end gives a single wipe.
+- Washer: hold the stalk button; the wipers make three extra wipes afterwards.
+- Washer fluid capacity: 3.0 L. A warning shows when it is low.
+- Service position (to change blades or protect them in snow): Settings, Service, Wiper Service Mode raises the arms.
+- Replace blades every year or when they smear. Clean the windscreen and blades with screen wash, not wax-based cleaners.
+# Hazard lights
+Switch on with the hazard button, Settings, Windows, or "Hey Gem, hazards on". All indicators and the screen icon flash. They come on automatically after hard braking from above 60 km/h and after a crash.
+# Starting and driving
+## Starting
+- Press the brake and the START button; the engine starts. With a flat key battery hold the key against the marked area on the console.
+- Select D, R or M (manual) with the selector.
+- Auto start-stop stops the engine when you hold the car on the brake; lifting off restarts it. Switch it off with the A button.
+- After a hard drive, idle for 30 s before switching off to let the turbo cool.
+## Running in
+For the first 1,500 km avoid full throttle and keep below 4,500 rpm; avoid towing. Brakes and tyres reach full grip after about 300 km.
+## Drive rules
+- The car will not leave Park while a door, the boot is open or connected.
+- Hill hold keeps the car still for 2 s on slopes when you release the brake.
+- Drive modes: Chill, Standard. They change throttle, steering weight.
+# Dual-clutch gearbox
+7-speed wet dual-clutch automatic: two wet multi-plate clutches, one for odd and one for even gears, so shifts happen without a break in power.
+- D: automatic. S: sportier shift points. M or paddles: manual, the gearbox holds the gear up to the rev limit.
+- Creep: the car moves slowly when you release the brake in D or R, like a torque-converter automatic.
+- Do not hold the car on a slope with the accelerator: use the brake or Auto Hold. Repeated hill-holding overheats the clutches; a warning shows and the car must rest.
+- Launch control: ESC Sport, S mode, brake hard, full throttle, release the brake.
+- Electronically controlled front limited-slip differential: reduces wheelspin on corner exits.
+## Service
+Gearbox oil and filter change every 60,000 km (see Fluids and capacities). Jerky low-speed shifts after a battery disconnect are normal for about 50 km while the clutches re-adapt.
+# Driver assistance
+Systems use the front camera, radar and ultrasonic sensors. They help; they do not drive the car. Keep your hands on the wheel and your eyes on the road.
+Automatic emergency braking | Cars and pedestrians, 5–210 km/h
+Adaptive cruise control | 0–210 km/h with stop and go
+Lane keeping assist | Above 65 km/h
+Blind-spot monitor and rear cross-traffic alert | Above 15 km/h / when reversing
+Park distance control | Front and rear sensors, rear camera
+## Limits
+- Heavy rain, fog, dirt or stickers on the sensors reduce performance; a message shows when a sensor is blocked.
+- Lane systems need clear lane markings.
+- Emergency braking may not react to stationary objects at high speed or to animals.
+- Calibrate the front camera after a windscreen replacement (Settings, Service, Camera calibration).
+# Brake system overview
+Front brakes | 340 × 30 mm ventilated discs, single-piston floating calipers (red)
+Rear brakes | 272 × 10 mm solid discs with electric parking brake actuators
+Brake assist | Vacuum booster
+Parking brake | Electric, on the rear calipers, with Auto Hold
+Fluid | DOT 4 low viscosity (ISO 4925 class 6), 0.9 L system
+Electronic aids | ABS, EBD (brake-force distribution), brake assist, ESC with traction control, hill hold, Auto Hold, brake disc wiping in rain
+## How it works
+- The brake pedal pushes the master cylinder; brake fluid carries the pressure to each caliper, where pistons press the pads on the disc.
+- ABS releases and re-applies pressure up to 15 times a second when a wheel is about to lock, so you can still steer. A pulsing pedal during ABS is normal.
+- EBD shares braking front to rear by load; brake assist applies full pressure in a panic stop.
+- The booster multiplies pedal force; an electric vacuum pump keeps assistance when the engine is stopped by start-stop.
+# Brake pads and discs
+Pad minimum friction thickness | 2.0 mm (replace before this)
+New pad thickness | about 10–11 mm front, 9–10 mm rear
+Front disc minimum thickness | 28.0 mm
+Rear disc minimum thickness | 8.0 mm
+Front disc | 340 × 30 mm ventilated discs
+Rear disc | 272 × 10 mm solid discs with electric parking brake actuators
+Maximum disc runout | 0.05 mm
+Typical pad life | 30,000–50,000 km front, 50,000–70,000 km rear
+## When to replace
+- Pad wear sensor warning or a high-pitched squeal from the wear indicator.
+- Pads below the minimum thickness, cracked, or contaminated by oil or fluid.
+- Discs below minimum thickness, deeply scored or with a lip over 1 mm.
+- Always replace pads per axle (both sides); replace discs with new pads if they are at the limit.
+## Inspection
+Check pads at every service through the wheel spokes. Rear pads on the electric parking brake need Service Mode (Settings, Service, Brake service) to wind back the pistons before pad change.
+## Bedding in new pads and discs
+- Do 8–10 moderate stops from 80 to 20 km/h without stopping completely, with 30 s gaps.
+- Avoid hard braking and holding the car on the brakes for the first 300 km.
+# Brake fluid
+Specification | DOT 4 low viscosity (ISO 4925 class 6)
+System capacity | 0.9 L
+Change interval | Every 2 years, regardless of distance
+Reservoir | Engine bay, driver's side
+## Why it matters
+Brake fluid absorbs water from the air. Water lowers its boiling point, so after long descents the fluid can boil and the pedal goes soft (vapour lock). Test the water content every 2 years; replace above 3%.
+## Level
+The level must be between MIN and MAX. The level drops slowly as the pads wear; a sudden drop means a leak: do not drive, call service.
+CAUTION: use only new fluid from a sealed container. Do not mix DOT 5 (silicone). Brake fluid damages paint: wipe spills at once with water.
+# Parking brake and Auto Hold
+- The electric parking brake applies when you select P and releases when you drive off with the seat belt fastened.
+- Apply it manually by pulling the P switch; release with the brake pressed and pushing the switch.
+- Auto Hold (Settings, Dynamics) holds the car at a stop after you release the brake pedal; press the accelerator to drive off.
+- Emergency: pull and hold the P switch while moving: the car brakes hard with ABS active.
+- If the 12 V battery is flat the parking brake cannot be released: jump-start first (see 12 V battery).
+# Brake warnings and troubleshooting
+## Warning lights
+Red BRAKE / (!) | Low brake fluid or brake system fault. Stop safely, do not drive; call service.
+Amber ABS | ABS off; normal brakes still work. Drive carefully to a workshop.
+Amber (P) flashing | Parking brake fault. Park on level ground, use P and chock the wheels.
+Amber pad symbol | Brake pads worn to the limit; replace soon.
+## Symptoms
+Soft or spongy pedal | Air in the system, boiled fluid or a leak. Do not drive; have the brakes bled and checked.
+Pedal goes to the floor | Fluid leak or master cylinder failure. Stop using the parking brake switch; call service.
+Steering wheel shakes when braking | Disc thickness variation (warped feeling) or loose wheel bolts. Check runout; skim or replace discs.
+Car pulls to one side | Sticking caliper, contaminated pad or uneven tyre pressure. Check pressures first.
+Squeal at low speed | Dust or glazing; often harmless. A constant high squeal is the wear indicator.
+Grinding | Pads worn through to the backing plate. Stop driving and replace pads and discs.
+Burning smell after a descent | Overheated brakes. Use a lower gear (M) for engine braking on long descents and let the brakes cool.
+Clicking when stopping in rain | Normal: the disc-wiping function lightly touches the pads to the discs.
+# Steering
+Type | Electric power steering with progressive variable-ratio rack
+Ratio | 14.1:1 at centre, 9.5:1 at full lock
+Turns lock to lock | 2.1
+Turning circle (kerb to kerb) | 11.1 m
+Steering modes | Normal, Sport
+- Steering assistance needs the car to be on; with no power the wheel is very heavy but still steers.
+- If the steering warning lights: stop safely, switch off and on again. If it stays on, drive slowly to a workshop with extra effort on the wheel.
+- A knocking felt in the wheel over bumps usually means worn tie-rod ends or drop links: have them checked.
+- After replacing tie rods or the rack, wheel alignment and steering-angle sensor calibration are needed.
+# Suspension
+Front | MacPherson strut with lower wishbone
+Rear | Multi-link with separate springs and dampers
+Anti-roll bars | Front and rear anti-roll bars
+Dampers | Sport-tuned passive dampers, 15 mm lower than standard
+Ground clearance | 135 mm
+## Care
+- Drive slowly over speed breakers (under 15 km/h) and avoid hitting potholes at an angle.
+- Signs of worn dampers: bouncing after bumps, nose-dive under braking, uneven tyre wear, oil on the damper body.
+- Clunks over bumps: worn anti-roll bar links or bushes; have them inspected.
+- Inspect suspension joints and bushes every 15,000 km and after any heavy impact.
+# Wheel alignment
+Check alignment every 20,000 km, after a heavy kerb or pothole impact, when tyres wear unevenly, or when the car pulls or the steering wheel is off-centre.
+Front camber | −0°50′ ± 30′
+Front caster | 7°05′ ± 30′
+Front toe | +0°05′ ± 05′ per side
+Rear camber | −1°25′ ± 30′
+Rear toe | +0°10′ ± 07′ per side
+Ride height | Measure at kerb weight with full fuel, tyres at normal pressure
+Calibrate the steering-angle sensor and front camera after alignment.
+# Wheels, tyres and pressures
+Tyre size | 225/40 R18 92Y XL
+Rim | 18 × 7.5J ET51
+Bolt pattern (PCD) | 5 × 112
+Centre bore | 57.1 mm
+Wheel fastening | M14 × 1.5 wheel bolts, 17 mm socket
+Tightening torque | 140 Nm
+Spare | Space-saver spare 125/70 R17 under the boot floor, 4.2 bar, max 80 km/h
+## Tyre pressure (cold)
+Normal load front / rear | 2.5 / 2.4 bar
+Full load front / rear | 2.8 / 3.0 bar
+Low-pressure warning | below 1.9 bar
+## Care
+- Check pressures monthly with cold tyres (driven under 3 km). Hot tyres read 0.2–0.4 bar higher: do not let air out of hot tyres.
+- Legal minimum tread 1.6 mm (wear bars in the grooves); replace at 3 mm for wet grip.
+- Rotate tyres every 10,000 km front to rear on the same side (directional tyres).
+- Replace tyres older than 6 years even if tread remains (date code: last four digits, week and year).
+- Fit tyres of the same size, load index and speed rating on all four wheels.
+# TPMS sensors and warnings
+Direct sensors in each wheel report pressure and temperature to the vehicle card and Settings, Monitor.
+- A warning shows when any tyre is below 1.9 bar or loses pressure quickly.
+- After inflating, drive for a few minutes: the reading updates and the warning clears.
+- After fitting new wheels or rotating, select Settings, Service, Wheels to re-learn the sensor positions.
+- Sensor batteries last about 7–10 years; a failed sensor shows dashes for that tyre.
+# Flat tyre
+- Stop on level, firm ground away from traffic, switch on hazard lights, apply the parking brake and set up the warning triangle 50 m behind.
+- Spare wheel: loosen the wheel bolts half a turn, jack at the marked point behind the front or in front of the rear wheel, swap the wheel, tighten diagonally, lower and torque to 140 Nm. Space-saver: max 80 km/h.
+- Sealant cannot fix sidewall cuts or holes larger than 4 mm.
+- Re-check wheel bolt torque (140 Nm) after 50 km whenever a wheel was removed.
+# Engine
+Engine code | GM20T-170
+Type | Inline 4-cylinder, turbocharged, intercooled
+Displacement | 1984 cc
+Bore × stroke | 82.5 × 92.8 mm
+Compression ratio | 9.6:1
+Power | 170 kW at 5,000–6,200 rpm
+Torque | 350 Nm at 1,600–4,400 rpm
+Fuel system | Direct injection, 250 bar
+Valve train | DOHC, 16 valves, variable valve timing intake and exhaust
+Cam drive | Timing chain (no scheduled replacement)
+Rev limit | 6500 rpm
+Emissions | BS6 Phase 2 with gasoline particulate filter
+## Engine care
+- Check the oil level every 2,000 km or before a long trip: on level ground, 5 minutes after switching off, between MIN and MAX on the dipstick.
+- Oil consumption up to 0.5 L per 1,000 km is within normal limits.
+- Let the engine warm up gently: no high revs until the coolant reaches 90 °C.
+- A gasoline particulate filter cleans itself on runs above 60 km/h; very short trips only can fill it, and a warning asks for a 15-minute highway drive.
+# Fuel and refuelling
+Fuel | Use 91 RON or higher; 95 RON gives full power. Approved for E20 petrol
+Tank | 50 L
+Consumption | 7.4 L/100 km combined
+Range | up to 675 km
+Fuel door | Rear right
+- Switch off the engine. Unlock the car and press the fuel door; it opens.
+- Fill until the nozzle clicks off the first time. Do not top up further: fuel can reach the vapour canister.
+- Never use diesel or fuel with more than 20% ethanol. If the wrong fuel was used, do not start the engine: call service to drain the tank.
+- Low fuel warning at about 7 L (about 90 km).
+# Fuel economy
+Combined consumption 7.4 L/100 km (about 13.5 km/L).
+- Use Eco mode and smooth acceleration.
+- Keep tyres at the correct pressure: 0.5 bar low costs about 3%.
+- Remove the roof rack when not needed (up to 10%).
+- Auto start-stop saves fuel in city traffic.
+# 12 V battery and jump-starting
+12 V AGM battery, 68 Ah, in the engine bay (start-stop rated; replace with AGM only).
+## Jump-starting
+- Use a booster pack or another car with a 12 V battery. Switch everything off.
+- Red lead to the + jump terminal in the engine bay, black lead to the marked earth point (not the battery − terminal).
+- Start the donor engine, wait 2 minutes, then start this car. Remove leads in reverse order.
+- Do not jump-start with a damaged or frozen battery.
+## Signs of a weak battery
+- Slow cranking or no start
+- Windows or locks work slowly
+- Start-stop no longer stops the engine
+Replace with the same type and capacity; the battery must be registered with a diagnostic tool after replacement.
+# Fluids and capacities
+## Fluids
+Engine oil | 0W-20, ACEA C5 / manufacturer long-life spec, 5.7 L with filter. Every 15,000 km or 1 year.
+Coolant | Silicate-enhanced OAT coolant, purple, 50% mix, 7.6 L. First change at 5 years, then every 3 years.
+Dual-clutch gearbox oil | DCT fluid to the manufacturer's spec, 5.5 L. Change with filter every 60,000 km.
+Brake fluid | DOT 4 low viscosity, 0.9 L. Every 2 years.
+Washer fluid | Screen wash, 3.0 L. Top up as needed.
+A/C refrigerant | R-1234yf with PAG oil, 450 g. Check every 2 years.
+CAUTION: use only fluids to the stated specification. Wrong coolant or gearbox oil can cause damage not covered by warranty.
+# Maintenance schedule
+Every 15,000 km or 12 months | Engine oil and filter, cabin air filter, check tyres, brakes, lights, fluids, wiper blades
+Every 30,000 km or 2 years | Brake fluid (every 2 years regardless), inspect drive belts and exhaust, drive-shaft boots
+Every 60,000 km | Engine air filter, spark plugs, dual-clutch gearbox oil and filter
+5 years, then every 3 years | Coolant
+Every 90,000 km | Inspect timing chain tension through the diagnostic system (no scheduled replacement)
+Severe use (dusty roads, short trips, towing, taxi use) halves the oil, air filter and cabin filter intervals.
+# Loads, towing and transport
+Kerb weight | 1450 kg
+Gross vehicle weight | 1970 kg
+Maximum payload | 520 kg including occupants
+Roof load | 75 kg including the rack
+Trailer, braked | 1500 kg
+Trailer, unbraked | 700 kg
+Tow-bar nose weight | 75 kg
+Wading depth | 300 mm at walking pace
+## Being towed
+- Screw the towing eye (in the tool kit under the boot floor) into the front bumper.
+- Transport on a flatbed truck is preferred. With front-wheel drive, a lift tow from the front is allowed; max 50 km/h, 50 km.
+# Warning lights
+Red: stop safely as soon as possible. Amber: have it checked soon. Green/white: information.
+Red seat belt | Belt not fastened on an occupied seat.
+Red airbag | Airbag or pretensioner fault: airbags may not work. Service immediately.
+Red brake (!) | Brake fluid low or brake fault: stop safely.
+Red steering wheel (!) | Power steering failure: stop safely, steering is heavy.
+Amber ABS | ABS fault; normal brakes still work.
+Amber ESC (flashing) | ESC is working on a slippery road.
+Amber ESC OFF | ESC switched off or faulty.
+Amber tyre (!) | Low tyre pressure: check all tyres.
+Amber washer | Washer fluid low.
+Red oil can | Oil pressure low: stop the engine at once and check the level. Do not drive.
+Red thermometer | Coolant too hot: stop, idle 2 minutes then switch off; check level when cool.
+Red battery | Charging system fault.
+Amber engine (check engine) | Emissions or engine fault: drive gently to a workshop. Flashing means misfire: reduce speed, do not tow.
+Amber GPF | Particulate filter is full: drive 15 minutes at 60 km/h or more.
+Amber fuel pump | Low fuel, about 90 km left.
+Amber gearbox (cog) | Dual-clutch gearbox fault or overheating: stop and let it cool; avoid creeping on slopes.
+# Troubleshooting
+Car will not start | Weak key battery: hold the key on the console reader. Flat 12 V battery: jump-start. Brake not pressed. Gear not in P.
+A/C not cooling | Check Max A/C and recirculation; clean or replace the cabin filter; refrigerant leak or compressor fault needs a workshop.
+Windscreen keeps misting | Recirculation on for too long or wet floor mats; switch A/C on and recirculation off.
+Tyre warning after inflating | Drive a few minutes; if it stays, a sensor may be faulty or wheels were rotated without re-learning.
+Steering wheel off-centre | Wheel alignment needed; check after a pothole impact.
+Vibration at highway speed | Wheel balance, a bent rim, or a tyre with a bulge. Balance and inspect wheels.
+Rattle from underneath over bumps | Loose heat shield or worn anti-roll bar links.
+High fuel consumption | Low tyre pressure, short trips, idling, dirty air filter, or a sticking brake. Check the trip computer average.
+Engine runs rough at idle | Possible misfire, dirty throttle or vacuum leak; diagnostic check needed.
+White smoke for a few seconds on cold start | Normal condensation; continuous white smoke with sweet smell means coolant loss: stop.
+Judder when pulling away | Dual-clutch adaptation; drive normally for 50 km. If it continues, have the clutches re-adapted.
+# Emergency
+- Switch on hazard lights, move off the road if you can, everyone out on the side away from traffic.
+- Use SOS on the phone screen to call 112; the car sends its location automatically after a crash that fires the airbags.
+- Warning triangle and first-aid kit are under the boot floor.
+- Fuel smell after a crash: switch off and keep away; no smoking.
+- Flooded roads: do not drive through water deeper than 300 mm. If water entered the cabin, do not start the car; call service.
+# Warranty
+Vehicle | 3 years or 100,000 km
+Powertrain | 5 years or 100,000 km for engine and gearbox
+Corrosion perforation | 12 years
+Roadside assistance | Included for the vehicle warranty period
+Follow the maintenance schedule and keep service records to keep the warranty valid.
+# Voice: Hey Gem
+Say "Hey Gem" and a command or question in English, Hindi or Hinglish. Gem opens the right screen, acts and returns. For questions it answers from this GMS SE PET manual.
+- "Hey Gem, open the boot"
+- "AC 22 degree karo"
+- "Driver seat heat 2"
+- "Close all windows"
+- "Hazards on"
+- "What is my tyre pressure?"
+- "How do I change a flat tyre?"
+- "What brake fluid does my car need?"
+- "Open the fuel door"
+- "What fuel should I use?"
+If the GMS SE PET does not have a feature, Gem says so.

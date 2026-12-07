@@ -14,6 +14,34 @@ import kotlin.math.roundToInt
  */
 class VehicleSim(initial: CarState = CarState()) : GemCar {
     private val flow = MutableStateFlow(initial)
+    /** The car being simulated; see [configure]. */
+    var spec: VehicleSpec = VehicleSpec.DEFAULT; private set
+
+    /**
+     * Becomes another car: openings it lacks are shut, a fuel car is unplugged, and the range follows its
+     * battery or tank. With [fresh] the car also starts parked, locked and full, as delivered.
+     */
+    fun configure(next: VehicleSpec, fresh: Boolean = false) {
+        spec = next
+        flow.update { s ->
+            val b = if (fresh) Body() else s.body
+            val e = (if (fresh) Energy() else s.energy).copy(fullRangeKm = next.fullRangeKm)
+            s.copy(
+                body = b.copy(frunkOpen = b.frunkOpen && next.has("frunk"), trunkOpen = b.trunkOpen && next.has("trunk"),
+                    chargePortOpen = b.chargePortOpen && next.has("charge_port"), sunroofOpen = b.sunroofOpen && next.has("sunroof")),
+                energy = if (next.has("charge_port")) e else e.copy(plugged = false, charging = false, chargeKw = 0f),
+                gear = if (fresh) Gear.P else s.gear, speedKmh = if (fresh) 0 else s.speedKmh,
+                comfort = s.comfort.copy(
+                    ventDriver = if (next.has("seat_vent_front_levels")) s.comfort.ventDriver else 0,
+                    ventPassenger = if (next.has("seat_vent_front_levels")) s.comfort.ventPassenger else 0,
+                    heatRear = if (next.has("seat_heat_rear_levels")) s.comfort.heatRear else s.comfort.heatRear.map { 0 },
+                ),
+                mood = if (next.has("mood_light")) s.mood else s.mood.copy(on = false),
+            )
+        }
+    }
+
+    private fun lacks(what: String): Outcome = refuse("This ${spec.name} has no $what")
     override val state: StateFlow<CarState> = flow
     private val bus = MutableSharedFlow<CarEvent>(extraBufferCapacity = 32)
     override val events: SharedFlow<CarEvent> = bus
@@ -41,14 +69,15 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         return body { it.copy(doorsOpen = open) }
     }
 
-    override fun setFrunkOpen(open: Boolean) = needsPark(open, "front trunk") ?: body { it.copy(frunkOpen = open) }
-    override fun setTrunkOpen(open: Boolean) = needsPark(open, "trunk") ?: body { it.copy(trunkOpen = open) }
+    override fun setFrunkOpen(open: Boolean) = if (open && !spec.has("frunk")) lacks("front trunk") else needsPark(open, "front trunk") ?: body { it.copy(frunkOpen = open) }
+    override fun setTrunkOpen(open: Boolean) = if (open && !spec.has("trunk")) lacks("powered trunk") else needsPark(open, "trunk") ?: body { it.copy(trunkOpen = open) }
     override fun setChargePortOpen(open: Boolean): Outcome {
+        if (open && !spec.has("charge_port")) return lacks("charge port")
         needsPark(open, "charge port")?.let { return it }
         if (!open && now.energy.plugged) return refuse("Unplug the charger first")
         return body { it.copy(chargePortOpen = open) }
     }
-    override fun setSunroofOpen(open: Boolean) = body { it.copy(sunroofOpen = open) }
+    override fun setSunroofOpen(open: Boolean) = if (open && !spec.has("sunroof")) lacks("sunroof") else body { it.copy(sunroofOpen = open) }
 
     // ---- Climate
     override fun setClimateOn(on: Boolean) = climate { it.copy(on = on) }
@@ -83,6 +112,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
 
     // ---- Lighting
     override fun setMoodLight(on: Boolean, rgb: Int?): Outcome {
+        if (on && !spec.has("mood_light")) return lacks("ambient lighting")
         flow.update { s -> s.copy(mood = MoodLight(on, (rgb ?: s.mood.rgb) and 0xFFFFFF)) }
         return Outcome.Done
     }
@@ -112,6 +142,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
 
     // ---- Charging
     override fun setChargeLimit(percent: Int): Outcome {
+        if (!spec.has("charge_limit")) return lacks("charge limit")
         val p = ((percent + 2) / 5 * 5).coerceIn(50, 100)
         flow.update { it.copy(energy = it.energy.copy(chargeLimit = p)) }
         return Outcome.Done
@@ -119,6 +150,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
 
     override fun setCharging(on: Boolean): Outcome {
         val e = now.energy
+        if (on && !spec.has("charge_port")) return lacks("charge port")
         if (on) {
             if (!now.body.chargePortOpen) return refuse("Open the charge port first")
             if (!e.plugged) return refuse("Plug in the charger first")
@@ -133,22 +165,26 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     private inline fun comfort(change: (Comfort) -> Comfort): Outcome { flow.update { it.copy(comfort = change(it.comfort)) }; return Outcome.Done }
 
     override fun setSeatHeat(seat: Zone, level: Int): Outcome {
-        val l = level.coerceIn(0, 3)
+        if (level > 0 && !spec.has("seat_heat_front_levels")) return lacks("seat heating")
+        val l = level.coerceIn(0, spec.level("seat_heat_front_levels").coerceIn(1, 3))
         return comfort { if (seat == Zone.DRIVER) it.copy(heatDriver = l) else it.copy(heatPassenger = l) }
     }
     override fun setSeatVentilation(seat: Zone, level: Int): Outcome {
-        val l = level.coerceIn(0, 3)
+        if (level > 0 && !spec.has("seat_vent_front_levels")) return lacks("seat ventilation")
+        val l = level.coerceIn(0, spec.level("seat_vent_front_levels").coerceIn(1, 3))
         return comfort { if (seat == Zone.DRIVER) it.copy(ventDriver = l) else it.copy(ventPassenger = l) }
     }
     override fun setRearSeatHeat(index: Int, level: Int): Outcome {
         if (index !in 0..2) return refuse("Rear seats are 1 to 3")
-        val l = level.coerceIn(0, 3)
+        if (level > 0 && !spec.has("seat_heat_rear_levels")) return lacks("rear seat heating")
+        val l = level.coerceIn(0, spec.level("seat_heat_rear_levels").coerceIn(1, 3))
         return comfort { it.copy(heatRear = it.heatRear.toMutableList().also { h -> h[index] = l }) }
     }
-    override fun setSteeringHeat(on: Boolean) = comfort { it.copy(steeringHeat = on) }
+    override fun setSteeringHeat(on: Boolean) = if (on && !spec.has("steering_heat")) lacks("heated steering wheel") else comfort { it.copy(steeringHeat = on) }
 
     override fun saveSeatMemory(slot: Int): Outcome {
-        if (slot !in 0..2) return refuse("Memory slots are 1 to 3")
+        if (!spec.has("seat_memory_slots")) return lacks("seat memory")
+        if (slot !in 0 until spec.level("seat_memory_slots").coerceIn(1, 3)) return refuse("Memory slots are 1 to ${spec.level("seat_memory_slots").coerceIn(1, 3)}")
         val pose = now.seats.driverPosition to now.seats.driverRecline
         return comfort { it.copy(memory = it.memory.toMutableList().also { m -> m[slot] = pose }) }
     }
@@ -159,7 +195,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         return setSeat(Zone.DRIVER, pose.first, pose.second)
     }
 
-    override fun setEasyEntry(on: Boolean) = comfort { it.copy(easyEntry = on) }
+    override fun setEasyEntry(on: Boolean) = if (on && !spec.has("easy_entry")) lacks("easy entry") else comfort { it.copy(easyEntry = on) }
 
     override fun setClimateAuto(on: Boolean): Outcome {
         flow.update { it.copy(comfort = it.comfort.copy(auto = on, maxAc = it.comfort.maxAc && !on), climate = if (on) it.climate.copy(on = true, ac = true) else it.climate) }
@@ -218,6 +254,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
 
     /** Plugs or unplugs a charging cable; the port must be open to plug in. */
     fun plug(plugged: Boolean): Outcome {
+        if (plugged && !spec.has("charge_port")) return lacks("charge port")
         if (plugged && !now.body.chargePortOpen) return refuse("Open the charge port first")
         flow.update { it.copy(energy = it.energy.copy(plugged = plugged, charging = it.energy.charging && plugged, chargeKw = if (plugged) it.energy.chargeKw else 0f)) }
         bus.tryEmit(if (plugged) CarEvent.PLUGGED else CarEvent.UNPLUGGED)
@@ -236,7 +273,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
             pct += s.energy.chargeKw / 75f * seconds / 36f
             if (pct >= s.energy.chargeLimit) { pct = s.energy.chargeLimit.toFloat(); charging = false; kw = 0f; bus.tryEmit(CarEvent.CHARGE_DONE) }
         } else if (s.speedKmh > 0) {
-            pct -= s.speedKmh * seconds / 3600f / Energy.KM_PER_PCT
+            pct -= s.speedKmh * seconds / 3600f / s.energy.kmPerPct
         }
         val target = if (s.climate.on) (s.climate.driverTemp + s.climate.passengerTemp) / 2f else s.outsideTemp
         val cabin = s.cabinTemp + (target - s.cabinTemp) * (1f - kotlin.math.exp(-seconds / 90f))
