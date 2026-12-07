@@ -21,4 +21,13 @@ class ManualTest {
         assertTrue(ManualStore.search(t, "tyre").isEmpty())
         assertEquals(3, ManualStore.search(t, "  ").size)
     }
+
+    @Test fun realManualAnswersWorkshopQuestions() {
+        val t = ManualStore.parse(java.io.File("src/main/assets/manual.txt").readText())
+        assertTrue(t.size > 40)
+        assertEquals("Brake pads and discs", ManualStore.search(t, "brake pad minimum thickness").first().title)
+        assertEquals("Brake fluid", ManualStore.search(t, "breaks fluid").first().title)
+        assertEquals("Wheels and tyres", ManualStore.search(t, "wheel nut torque").first().title)
+        assertTrue(ManualStore.search(t, "tire pressure").first().title.contains("yre"))
+    }
 }

@@ -141,6 +141,163 @@
       "badges and logos (remove before client renders)"
     ]
   },
+  "technical": {
+    "vin": "Stamped on the bulkhead in the engine bay, on a plate at the lower left of the windscreen, and in Settings, Service",
+    "engine": {
+      "code": "GM20T-180",
+      "type": "Inline 4-cylinder, turbocharged, intercooled",
+      "cc": 1984,
+      "bore_stroke": "82.5 × 92.8 mm",
+      "cr": "9.6:1",
+      "power": "180 kW at 5,250–6,500 rpm",
+      "torque": "370 Nm at 1,600–4,500 rpm",
+      "injection": "Direct and port injection (dual injection), 350 bar",
+      "valvetrain": "DOHC, 16 valves, variable valve timing intake and exhaust, variable valve lift",
+      "drive": "Timing chain (no scheduled replacement)",
+      "redline": 6500,
+      "emissions": "BS6 Phase 2 with gasoline particulate filter",
+      "fuel_note": "Use 95 RON or higher. Approved for E20 petrol"
+    },
+    "trans": {
+      "type": "7-speed wet dual-clutch automatic",
+      "awd": null,
+      "lsd": "Electronically controlled front limited-slip differential",
+      "launch": true
+    },
+    "brakes": {
+      "front": "340 × 30 mm ventilated discs, single-piston floating calipers (red)",
+      "rear": "310 × 22 mm solid discs with electric parking brake actuators",
+      "pad_min": 2.0,
+      "disc_min_front": 28.0,
+      "disc_min_rear": 20.0,
+      "fluid": "DOT 4 low viscosity (ISO 4925 class 6)",
+      "fluid_l": 0.9,
+      "booster": "Electromechanical brake booster"
+    },
+    "steering": {
+      "type": "Electric power steering with progressive variable-ratio rack",
+      "ratio": "14.0:1 at centre, 8.9:1 at full lock",
+      "turns": 2.1,
+      "circle_m": 10.9,
+      "modes": "Comfort, Sport (follows drive mode)"
+    },
+    "susp": {
+      "front": "MacPherson strut with lower wishbone",
+      "rear": "Multi-link with separate springs and dampers",
+      "anti_roll": "Front and rear anti-roll bars",
+      "adaptive": true,
+      "adaptive_note": "Adaptive dampers with 15 settings; 15 mm lower sport chassis"
+    },
+    "align": {
+      "f_camber": "−1°00′ ± 30′",
+      "f_caster": "7°10′ ± 30′",
+      "f_toe": "+0°05′ ± 05′ per side",
+      "r_camber": "−1°30′ ± 30′",
+      "r_toe": "+0°10′ ± 07′ per side"
+    },
+    "wheels": {
+      "rim": "19 × 8J ET49",
+      "pcd": "5 × 112",
+      "bore": "57.1 mm",
+      "nut_nm": 140,
+      "nut": "M14 × 1.5 wheel bolts, 17 mm socket, locking bolt adaptor in the boot",
+      "tyre": "235/35 R19 91Y XL",
+      "normal": [
+        2.6,
+        2.4
+      ],
+      "full": [
+        2.9,
+        3.0
+      ],
+      "spare": "No spare wheel; tyre repair kit with sealant and compressor under the boot floor"
+    },
+    "fluids": [
+      [
+        "Engine oil",
+        "0W-20, ACEA C5 / manufacturer long-life spec",
+        "5.7 L with filter",
+        "Every 15,000 km or 1 year"
+      ],
+      [
+        "Coolant",
+        "Silicate-enhanced OAT coolant, purple, 50% mix",
+        "7.6 L",
+        "First change at 5 years, then every 3 years"
+      ],
+      [
+        "Dual-clutch gearbox oil",
+        "DCT fluid to the manufacturer's spec",
+        "5.5 L",
+        "Change with filter every 60,000 km"
+      ],
+      [
+        "Brake fluid",
+        "DOT 4 low viscosity",
+        "0.9 L",
+        "Every 2 years"
+      ],
+      [
+        "Washer fluid",
+        "Screen wash",
+        "3.0 L",
+        "Top up as needed"
+      ],
+      [
+        "A/C refrigerant",
+        "R-1234yf with PAG oil",
+        "450 g",
+        "Check every 2 years"
+      ]
+    ],
+    "lv_battery": "12 V AGM battery, 68 Ah, in the engine bay (start-stop rated; replace with AGM only)",
+    "safety": {
+      "airbags": "9: front, front side, rear side, curtain, front centre",
+      "isofix": "ISOFIX on both rear outer seats and the front passenger seat; top tethers on rear seats",
+      "passenger_off": "Front passenger airbag key switch on the side of the dashboard (door open)"
+    },
+    "adas": [
+      [
+        "Automatic emergency braking",
+        "Cars, pedestrians and cyclists, 5–210 km/h"
+      ],
+      [
+        "Adaptive cruise control",
+        "0–210 km/h with stop and go"
+      ],
+      [
+        "Lane assist",
+        "Lane centring above 60 km/h"
+      ],
+      [
+        "Blind-spot monitor and rear cross-traffic alert",
+        "Above 15 km/h / when reversing"
+      ],
+      [
+        "Park assist",
+        "Front and rear sensors, rear camera"
+      ],
+      [
+        "Traffic sign recognition",
+        "Shown on the display"
+      ]
+    ],
+    "limits": {
+      "gvw_kg": 1910,
+      "kerb_kg": 1429,
+      "payload_kg": 481,
+      "roof_kg": 75,
+      "tow_braked": 1600,
+      "tow_unbraked": 720,
+      "nose_kg": 80,
+      "wading_mm": 300
+    },
+    "warranty": {
+      "vehicle": "3 years or 100,000 km",
+      "battery": null,
+      "corrosion": "12 years"
+    }
+  },
   "manual": "manual.txt",
   "credit": {
     "author": "geyges",

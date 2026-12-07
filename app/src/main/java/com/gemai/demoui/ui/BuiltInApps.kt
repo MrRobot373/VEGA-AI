@@ -5,6 +5,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,6 +18,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -137,9 +140,63 @@ private fun ManualApp(m: Cockpit) {
             }
         }
     }
-    if (sel != null) Column(Modifier.at(540, 210, 720, 760).verticalScroll(rememberScrollState())) {
-        BasicText(sel.title, style = ts(28f, weight = 500, lineHeight = 36f))
-        Spacer(Modifier.height(16.dp))
-        BasicText(sel.body, style = ts(21f, Color(0xD9FFFFFF), lineHeight = 32f, tabular = false))
+    if (sel != null) key(sel.title) {
+        Column(Modifier.at(540, 210, 720, 760).verticalScroll(rememberScrollState())) {
+            BasicText(sel.title, style = ts(30f, weight = 500, lineHeight = 38f))
+            Spacer(Modifier.height(18.dp))
+            ManualBody(sel.body)
+            Spacer(Modifier.height(40.dp))
+        }
+    }
+}
+
+/** Draws a manual topic: "## " sub-headings, "- " bullets, "Label | Value" rows as a table, other lines as paragraphs. */
+@Composable
+private fun ManualBody(body: String) {
+    val text = Color(0xD9FFFFFF)
+    val lines = body.lines().filter { it.isNotBlank() }
+    var i = 0
+    while (i < lines.size) {
+        val line = lines[i]
+        when {
+            line.startsWith("## ") -> {
+                Spacer(Modifier.height(14.dp))
+                BasicText(line.removePrefix("## ").uppercase(), style = ts(16f, accent, weight = 600, lineHeight = 22f, tabular = false))
+                Spacer(Modifier.height(10.dp))
+                i++
+            }
+            line.contains(" | ") -> {
+                val rows = mutableListOf<Pair<String, String>>()
+                while (i < lines.size && lines[i].contains(" | ") && !lines[i].startsWith("- ")) {
+                    rows += lines[i].substringBefore(" | ").trim() to lines[i].substringAfter(" | ").trim(); i++
+                }
+                Column(Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(14f.dpx)).background(css("#ffffff0a"))) {
+                    rows.forEachIndexed { r, (k, v) ->
+                        Row(Modifier.fillMaxWidth().background(if (r % 2 == 1) css("#ffffff08") else Color.Transparent).padding(horizontal = 18.dp, vertical = 11.dp)) {
+                            BasicText(k, Modifier.weight(0.42f).padding(end = 14.dp), style = ts(18f, Color(0x99FFFFFF), lineHeight = 25f, tabular = false))
+                            BasicText(v, Modifier.weight(0.58f), style = ts(18f, Color.White, lineHeight = 25f, tabular = false))
+                        }
+                    }
+                }
+            }
+            line.startsWith("- ") -> {
+                Row(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+                    Box(Modifier.padding(top = 12.dp, end = 14.dp).size(6.dp).clip(androidx.compose.foundation.shape.CircleShape).background(css("#ffffff66")))
+                    BasicText(line.removePrefix("- "), style = ts(20f, text, lineHeight = 29f, tabular = false))
+                }
+                i++
+            }
+            line.startsWith("WARNING") || line.startsWith("CAUTION") -> {
+                val warn = line.startsWith("WARNING")
+                Box(Modifier.fillMaxWidth().padding(vertical = 8.dp).clip(RoundedCornerShape(12f.dpx)).background(if (warn) css("#ff5a5a1c") else css("#ffb4401a")).padding(horizontal = 18.dp, vertical = 14.dp)) {
+                    BasicText(line, style = ts(19f, if (warn) css("#ffb0b0") else css("#ffd29a"), lineHeight = 27f, tabular = false))
+                }
+                i++
+            }
+            else -> {
+                BasicText(line, Modifier.padding(bottom = 10.dp), style = ts(20f, text, lineHeight = 30f, tabular = false))
+                i++
+            }
+        }
     }
 }
