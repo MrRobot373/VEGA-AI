@@ -109,7 +109,9 @@ class ManualIndex(val topics: List<ManualTopic>) {
             } + optional.sumOf { f -> f.maxOf { w -> (if (has(headText[t], w)) 30 else 0) + (if (has(bodyText[t], w)) 5 else 0) } }
             // A table row named exactly by the question ("engine oil" in the fluids table) is the answer's home.
             val rowHit = if (words.size >= 2 && labels[t].any { l -> words.all { f -> f.any { has(l, it) } } }) 150 else 0
-            t to score + rowHit
+            // ...unless a whole topic is named by it ("brake fluid" has its own chapter).
+            val titleHit = if (words.size >= 2 && words.all { f -> f.any { has(titleText[t], it) } }) 200 else 0
+            t to score + rowHit + titleHit
         }.sortedByDescending { it.second }
     }
 

@@ -106,6 +106,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     fun cancelPending() { pending = null }
 
+    /** True when [partial] already reads as a complete, confident command (used to stop listening early). */
+    fun confident(partial: String): Boolean = runCatching {
+        val p = nlu.parse(Normalizer.stripWake(partial))
+        !p.isUnknown && !p.confirm && !p.needsZone && p.confidence >= 0.6 && !isQuestion(partial, emptyList())
+    }.getOrDefault(false)
+
     // ================================================================== entry point
     fun handle(text: String): Reply {
         val raw = Normalizer.stripWake(text)

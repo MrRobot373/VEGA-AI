@@ -36,6 +36,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val m: Cockpit = viewModel()
             DisposableEffect(Unit) { m.system.start(); onDispose { m.system.stop() } }
+            DisposableEffect(Unit) { m.onGrant = ::grant; m.voice.start(); onDispose { m.voice.stop() } }
             LaunchedEffect(Unit) { while (true) { m.system.tick(); delay(15_000) } }
             Surface(modifier = Modifier.fillMaxSize(), color = Color.Black) {
                 com.gemai.demoui.ui.CockpitScreen(m, onGrant = ::grant)

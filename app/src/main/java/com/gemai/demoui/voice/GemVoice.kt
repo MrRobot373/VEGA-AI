@@ -1,0 +1,266 @@
+package com.gemai.demoui.voice
+
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.viewModelScope
+import com.gemai.demoui.model.Cockpit
+import com.gemai.demoui.model.NavigationMode
+import com.gemai.demoui.model.PlaceKind
+import com.gemai.demoui.model.mapPlaces
+import com.gemai.demoui.model.pageNames
+import com.gemai.demoui.model.songs
+import com.gemai.gemcar.GemCar
+import com.gemai.gemvoice.BrainEnv
+import com.gemai.gemvoice.GemBrain
+import com.gemai.gemvoice.Kind
+import com.gemai.gemvoice.ManualIndex
+import com.gemai.gemvoice.Reply
+import com.gemai.gemvoice.nlu.Lang
+import com.gemai.gemvoice.nlu.Nlu
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONObject
+
+/** What the voice overlay shows. */
+enum class VoicePhase { IDLE, WAKE, LISTENING, THINKING, SPEAKING }
+
+/**
+ * Gem's voice: microphone (Google speech recognition, en-IN / hi-IN with automatic switching) → [GemBrain] →
+ * speech (Google text-to-speech). Each reply opens the screen that shows the result, then returns to the previous
+ * screen shortly after Gem finishes speaking.
+ */
+class GemVoice(private val m: Cockpit) {
+    private val ctx = m.getApplication<android.app.Application>()
+    private val profile: JSONObject = runCatching { JSONObject(ctx.assets.open("profile.json").bufferedReader().readText()) }.getOrDefault(JSONObject())
+    private val controls: JSONObject = profile.optJSONObject("app_controls") ?: JSONObject()
+
+    var phase by mutableStateOf(VoicePhase.IDLE); private set
+    /** What Gem heard (live while listening). */
+    var heard by mutableStateOf(""); private set
+    var reply by mutableStateOf<Reply?>(null); private set
+    var level by mutableFloatStateOf(0f); private set
+    /** The overlay is shown from the first tap until a few seconds after the last reply. */
+    var visible by mutableStateOf(false); private set
+    var lastError by mutableStateOf<String?>(null); private set
+    /** Experimental: keeps Google's recogniser listening for "Hey Gem" (most devices beep at each restart). */
+    var handsFree by mutableStateOf(false); private set
+    /** Optional AI model for questions nothing else can answer (cloud when online, on-device otherwise). */
+    var ai: AiAnswerer? = null
+
+    private val env = object : BrainEnv {
+        override val car: GemCar get() = m.vehicle
+        override val vehicleCode: String = profile.optString("name").takeIf { it.isNotBlank() } ?: "GMS SE EV"
+        override val powertrain: String = profile.optString("powertrain", "Electric").lowercase().let { p ->
+            when { "hybrid" in p -> "HEV"; "electric" in p -> "EV"; else -> "PET" }
+        }
+        override fun has(feature: String): Boolean = when (val v = controls.opt(feature)) {
+            is Boolean -> v; is Number -> v.toDouble() > 0; is String -> v.isNotBlank(); null -> false; else -> true
+        }
+        override val manual: ManualIndex by lazy { ManualIndex(m.manual) }
+        override fun media(action: String, value: Int?, query: String?): Boolean {
+            when (action) {
+                "play" -> m.playing = true
+                "pause" -> m.playing = false
+                "next" -> { m.skip(1); m.playing = true }
+                "previous" -> { m.skip(-1); m.playing = true }
+                "volume" -> m.setVol(value ?: m.volume)
+                "mute" -> if (m.volume > 0) m.toggleMute()
+                "unmute" -> if (m.volume == 0) m.toggleMute()
+                "search" -> {
+                    val q = query.orEmpty().lowercase()
+                    val i = songs.indexOfFirst { q in it.title.lowercase() || q in it.artist.lowercase() || it.title.lowercase() in q }
+                    if (i >= 0) m.selectSong(i) else m.playing = true
+                }
+                else -> return false
+            }
+            return true
+        }
+        override fun volume(): Int = m.volume
+        override fun nowPlaying(): String? = songs.getOrNull(m.songIndex)?.let { "${it.title} by ${it.artist}" }
+        override fun navigate(kind: String, query: String?): Boolean {
+            if (kind == "stop") { m.resetNavigation(); return true }
+            val place = when (kind) {
+                "home" -> mapPlaces.firstOrNull { it.kind == PlaceKind.Home }
+                "work" -> mapPlaces.firstOrNull { it.kind == PlaceKind.Work }
+                "charge" -> mapPlaces.firstOrNull { it.kind == PlaceKind.Charging }
+                else -> query?.lowercase()?.let { q -> mapPlaces.firstOrNull { q in it.name.lowercase() || it.name.lowercase() in q || q in it.detail.lowercase() } }
+                    ?: mapPlaces.firstOrNull { p -> kind in p.kind.name.lowercase() }
+            } ?: return false
+            m.goHome(); m.choosePlace(place); m.startNavigation()
+            return true
+        }
+        override fun openApp(name: String): Boolean {
+            val e = m.appList.firstOrNull { it.label.lowercase().contains(name.lowercase()) } ?: return false
+            m.openApp(e); return true
+        }
+    }
+
+    private val brain: GemBrain by lazy {
+        GemBrain(Nlu.load(GemBrain::class.java.getResourceAsStream("/nlu/catalogue.json")!!.bufferedReader().readText()), env)
+    }
+    private val input by lazy { SpeechInput(ctx) }
+    private val output by lazy { SpeechOutput(ctx) }
+    private var returnJob: Job? = null
+    private var hideJob: Job? = null
+    private var snapshot: Snapshot? = null
+    private var shown: Snapshot? = null
+
+    private fun micAllowed() = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
+    fun start() {
+        input.onFinal = { text -> handle(text) }
+        input.onWake = { rest -> if (rest.isBlank()) listen(greet = true) else handle(rest) }
+        // Ends listening early once the words already make a complete, confident command.
+        input.understood = { t -> brain.confident(t) }
+        input.onError = { e ->
+            when (e) {
+                "wake-restart" -> scheduleWake(400)
+                "nomatch" -> { if (phase == VoicePhase.LISTENING || phase == VoicePhase.THINKING) { heard = ""; say(Reply("I didn't catch that.", "सुन नहीं पाई, फिर से बोलिए।"), listenAfter = false) } }
+                "network" -> { lastError = "Speech recognition needs the offline language pack or a connection."; phase = VoicePhase.IDLE; scheduleHide(4000) }
+                else -> { phase = VoicePhase.IDLE; scheduleHide(2500); scheduleWake(1000) }
+            }
+        }
+        output.onDone = { m.viewModelScope.launch { afterSpeech() } }
+        m.viewModelScope.launch { input.level.collectLatest { level = it } }
+        m.viewModelScope.launch { input.partial.collectLatest { if (phase == VoicePhase.LISTENING && it.isNotBlank()) heard = it } }
+        scheduleWake(1500)
+    }
+
+    /** The mic button: listen now (or stop if already listening or speaking). */
+    fun tap() {
+        when (phase) {
+            VoicePhase.LISTENING, VoicePhase.SPEAKING, VoicePhase.THINKING -> stop()
+            else -> listen(greet = false)
+        }
+    }
+
+    fun stop() {
+        input.stop(); output.stop(); phase = VoicePhase.IDLE; level = 0f; scheduleHide(1500); scheduleWake(800)
+    }
+
+    private fun listen(greet: Boolean) {
+        if (!micAllowed()) { visible = true; lastError = "Allow the microphone to talk to Gem."; m.requestMic(); scheduleHide(4000); return }
+        returnJob?.cancel(); hideJob?.cancel()
+        lastError = null; heard = ""; if (!greet) reply = null
+        visible = true; phase = VoicePhase.LISTENING
+        output.stop(); input.listen()
+    }
+
+    /** Text from the microphone, the presenter panel or tests. */
+    fun handle(text: String) {
+        if (text.isBlank()) { stop(); return }
+        visible = true; heard = text; phase = VoicePhase.THINKING; hideJob?.cancel()
+        m.viewModelScope.launch {
+            var r = brain.handle(text)
+            m.syncCar()
+            if (r.needsAi) r = askAi(text, r)
+            show(r)
+            say(r, listenAfter = r.expectReply)
+        }
+    }
+
+    private suspend fun askAi(text: String, fallback: Reply): Reply {
+        val a = ai ?: return fallback.copy(en = "I'm not sure about that one. I can control the car, answer questions from the ${env.vehicleCode} manual, play music or navigate.",
+            hi = "इसका जवाब मेरे पास नहीं है। मैं गाड़ी कंट्रोल कर सकती हूँ, मैनुअल से सवालों के जवाब दे सकती हूँ, म्यूज़िक या नेविगेशन चला सकती हूँ।")
+        val answer = withContext(Dispatchers.IO) { runCatching { a.answer(brain.aiPrompt(fallback.lang), fallback.aiContext.orEmpty(), brain.history.toList(), text) }.getOrNull() }
+        return if (answer.isNullOrBlank()) fallback.copy(en = "I couldn't reach my AI model just now. Ask me about the car and I'll answer from the manual.", hi = "अभी एआई मॉडल से जुड़ नहीं पाई। गाड़ी के बारे में पूछिए, मैनुअल से बताऊँगी।")
+        else fallback.copy(en = answer, hi = answer, kind = Kind.ANSWER, tier = a.tier, needsAi = false)
+    }
+
+    private var listenAfterSpeech = false
+
+    private fun say(r: Reply, listenAfter: Boolean) {
+        reply = r; listenAfterSpeech = listenAfter
+        phase = VoicePhase.SPEAKING
+        input.markSpeaking(true)
+        output.speak(spoken(r.text), r.lang)
+    }
+
+    /** Text for the voice: no table pipes, units read naturally. */
+    private fun spoken(t: String) = t.replace(" | ", ": ").replace("km/h", "kilometres per hour").replace(" Nm", " newton metres")
+        .replace(" kWh", " kilowatt hours").replace(" kW", " kilowatts").replace(" mm", " millimetres").replace("°C", " degrees")
+
+    private suspend fun afterSpeech() {
+        input.markSpeaking(false)
+        if (listenAfterSpeech) { listenAfterSpeech = false; delay(250); listen(greet = true); return }
+        phase = VoicePhase.IDLE
+        scheduleReturn(if (reply?.screen?.startsWith("manual:") == true) 8000 else 1500)
+        scheduleHide(4500)
+        scheduleWake(800)
+    }
+
+    private fun scheduleHide(ms: Long) {
+        hideJob?.cancel()
+        hideJob = m.viewModelScope.launch { delay(ms); if (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE) visible = false }
+    }
+
+    private fun scheduleWake(ms: Long) {
+        if (!handsFree || !micAllowed()) return
+        m.viewModelScope.launch {
+            delay(ms)
+            if (handsFree && (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE)) { phase = VoicePhase.WAKE; input.listenForWake() }
+        }
+    }
+
+    fun switchHandsFree(on: Boolean) { handsFree = on; if (on) scheduleWake(200) else if (phase == VoicePhase.WAKE) { input.stop(); phase = VoicePhase.IDLE } }
+
+    // ------------------------------------------------------------------ screens (voice rule: show, act, return)
+    private data class Snapshot(val climate: Boolean, val seat: Boolean, val seatView: String, val settings: Boolean, val page: Int,
+                                val music: Boolean, val app: String?, val manualQuery: String, val nav: NavigationMode)
+
+    private fun snap() = Snapshot(m.climateOpen, m.seatOpen, m.seatView, m.settingsOpen, m.settingsPage, m.musicOpen, m.builtInApp, m.manualQuery, m.navMode)
+
+    private fun show(r: Reply) {
+        val target = r.screen ?: return
+        returnJob?.cancel()
+        if (snapshot == null) snapshot = snap()
+        fun page(name: String) { m.goHome(); m.settingsOpen = true; m.settingsPage = pageNames.indexOf(name).coerceAtLeast(0) }
+        when {
+            target == "climate" -> { m.goHome(); m.climateOpen = true }
+            target == "cabin" -> { m.goHome(); m.seatView = "cabin"; m.seatOpen = true }
+            target == "seats" -> { m.goHome(); m.seatView = "seats"; m.seatOpen = true }
+            target == "lights" -> page("Lights")
+            target == "energy" -> page("Energy")
+            target == "settings" -> page("Controls")
+            target == "music" -> { m.goHome(); m.musicOpen = true }
+            target == "notes" -> { m.goHome(); m.builtInApp = "notes" }
+            target == "map" || target == "car" -> m.goHome()
+            target.startsWith("manual:") -> { m.goHome(); m.manualQuery = target.removePrefix("manual:"); m.manualTopic = 0; m.builtInApp = "manual" }
+        }
+        shown = snap()
+    }
+
+    private fun scheduleReturn(ms: Long) {
+        val back = snapshot ?: return
+        returnJob?.cancel()
+        returnJob = m.viewModelScope.launch {
+            delay(ms)
+            // Only go back if the driver hasn't moved on to another screen meanwhile.
+            if (snap() == shown && phase != VoicePhase.LISTENING) {
+                m.goHome()
+                m.climateOpen = back.climate; m.seatOpen = back.seat; m.seatView = back.seatView
+                m.settingsOpen = back.settings; m.settingsPage = back.page; m.musicOpen = back.music
+                m.builtInApp = back.app; m.manualQuery = back.manualQuery
+            }
+            snapshot = null; shown = null
+        }
+    }
+
+    fun destroy() { runCatching { input.destroy(); output.shutdown() } }
+}
+
+/** An AI model that answers what the command engine, car state and manual could not. */
+interface AiAnswerer {
+    val tier: com.gemai.gemvoice.Tier
+    /** Blocking; called off the main thread. Returns null when unavailable. */
+    fun answer(system: String, context: String, history: List<Pair<String, String>>, question: String): String?
+}

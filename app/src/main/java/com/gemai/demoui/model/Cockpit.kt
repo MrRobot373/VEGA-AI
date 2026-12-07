@@ -94,6 +94,14 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     var car by mutableStateOf(vehicle.state.value)
         private set
     fun act2(o: Outcome) { act(o) }
+    /** Refreshes the screens after Gem's voice changed the car directly. */
+    fun syncCar() { car = vehicle.state.value }
+
+    /** Gem's voice assistant (microphone → brain → speech). */
+    val voice by lazy { com.gemai.demoui.voice.GemVoice(this) }
+    /** Set by the activity: asks Android for a permission ("mic"). */
+    var onGrant: (String) -> Unit = {}
+    fun requestMic() = onGrant("mic")
     private fun act(o: Outcome): Outcome {
         car = vehicle.state.value
         if (o is Outcome.Refused) flash(o.reason)

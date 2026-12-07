@@ -48,5 +48,8 @@ fun PresenterPanel(m: Cockpit) {
         line("Seat belt", "Fasten" to { v.setBelt(true, true) }, "Unfasten" to { v.setBelt(false, true) })
         line("Outside", "10 °C" to { v.setOutsideTemp(10f) }, "17 °C" to { v.setOutsideTemp(17f) }, "38 °C" to { v.setOutsideTemp(38f) })
         line("Washer", "Refill" to { v.setWasherFluid(100) }, "Empty" to { v.setWasherFluid(0) })
+        line("Hey Gem", "Off" to { m.voice.switchHandsFree(false) }, "On" to { m.voice.switchHandsFree(true) })
+        Txt(if (m.voice.handsFree) "Hands-free on: Gem listens for \"Hey Gem\" (Google may beep)." else "Hands-free off: tap Ask Gem to talk.",
+            530, 120 + 8 * 80 + 14, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 440)
     }
 }
