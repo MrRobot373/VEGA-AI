@@ -195,7 +195,6 @@ val dialogDefaults: Map<String, Any> = mapOf(
 val defaultPreferences: Map<String, Any> =
     settingsSections.values.flatten().flatMap { it.fields }.filter { it.initial != null }.associate { it.id to it.initial!! } + dialogDefaults
 
-const val MANUAL_BASE = "https://www.tesla.com/ownersmanual/2017_2023_model3/zh_cn/"
 
 data class KeyEntry(val id: Long, val name: String, val type: String)
 

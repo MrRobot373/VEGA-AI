@@ -1,0 +1,146 @@
+{
+  "id": "gms-gt-pet",
+  "name": "GMS GT PET",
+  "body": "5-door fastback",
+  "powertrain": "Petrol",
+  "tagline": "Petrol grand tourer",
+  "drivetrain": {
+    "drive": "All-wheel drive",
+    "motor": "2.0 L turbo petrol, 4 cyl, 206 kW, 400 Nm",
+    "transmission": "7-speed dual-clutch automatic"
+  },
+  "energy": {
+    "type": "fuel",
+    "tank_l": 66,
+    "fuel": "Petrol, 95 RON or higher",
+    "consumption_l_per_100km": 8.3,
+    "range_km": 795
+  },
+  "performance": {
+    "acceleration": "5.6 s (0–100 km/h)",
+    "top_speed_kmh": 250
+  },
+  "dimensions": {
+    "length_mm": 4866,
+    "width_mm": 1871,
+    "height_mm": 1442,
+    "wheelbase_mm": 2835,
+    "kerb_kg": 1716,
+    "ground_mm": 135
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 563,
+    "front_trunk": 0
+  },
+  "tyres": {
+    "size": "245/35 R20",
+    "front_bar": 2.6,
+    "rear_bar": 2.5,
+    "low_warning_bar": 2.0
+  },
+  "features": {
+    "frunk": false,
+    "trunk": "powered liftgate",
+    "charge_port": false,
+    "fuel_door": true,
+    "sunroof": "tilt-and-slide",
+    "doors": 4,
+    "seat_heat_front": 3,
+    "seat_heat_rear": 2,
+    "seat_vent_front": 3,
+    "steering_heat": true,
+    "seat_memory": 3,
+    "easy_entry": true,
+    "massage_driver": true,
+    "climate_zones": 3,
+    "ambient": true,
+    "auto_wipers": true,
+    "auto_headlights": true,
+    "adaptive_headlights": true,
+    "fog_front": false,
+    "fog_rear": true,
+    "cruise": "Adaptive cruise + lane assist",
+    "sentry": false,
+    "dashcam": false,
+    "child_lock": "electronic",
+    "camera_360": true,
+    "regen": false,
+    "auto_start_stop": true
+  },
+  "app_controls": {
+    "frunk": false,
+    "trunk": true,
+    "trunk_powered": true,
+    "charge_port": false,
+    "charging_card": false,
+    "charge_limit": false,
+    "fuel_door": true,
+    "energy_page": "Fuel",
+    "range_ring": true,
+    "sunroof": true,
+    "windows": 4,
+    "child_lock": true,
+    "doors_open_on_screen": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 2,
+    "seat_vent_front_levels": 3,
+    "steering_heat": true,
+    "seat_memory_slots": 3,
+    "easy_entry": true,
+    "climate_zones": 3,
+    "mood_light": true,
+    "front_fog": false,
+    "rear_fog": true,
+    "adaptive_headlights": true,
+    "sentry": false,
+    "dashcam": false,
+    "regen_braking": false,
+    "one_pedal": false,
+    "ev_mode": false,
+    "auto_start_stop": true,
+    "drive_modes": [
+      "Chill",
+      "Standard"
+    ],
+    "low_energy_warning_pct": 12
+  },
+  "model": {
+    "file": "model.glb",
+    "units": "m",
+    "forward": "-Z",
+    "parts": {
+      "doors": {
+        "animation": {
+          "all": "Open all doors",
+          "fl": "Front left door",
+          "fr": "Front right door",
+          "rl": "Rear left door",
+          "rr": "Rear right door"
+        }
+      },
+      "trunk": {
+        "animation": "Tailgate and shelf"
+      },
+      "hood": null,
+      "fuel_flap": null,
+      "sunroof": {
+        "node": "EXT SUN ROOF",
+        "note": "no animation; slide rearward along the roof"
+      },
+      "roof_cut": "62% of height"
+    },
+    "hide_when_rendering": [
+      "glass materials",
+      "badges and logos (remove before client renders)"
+    ]
+  },
+  "manual": "manual.txt",
+  "credit": {
+    "author": "geyges",
+    "license": "Sketchfab Free Standard",
+    "source": "https://sketchfab.com/models/8d125c0f4f4a40a0ac40e082b1502a46",
+    "note": "Commercial use allowed."
+  },
+  "note": "Specifications are demo values for a fictional code-named vehicle."
+}

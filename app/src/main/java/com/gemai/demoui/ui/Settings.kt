@@ -74,7 +74,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
@@ -85,7 +84,6 @@ import androidx.compose.ui.unit.dp
 import com.gemai.demoui.R
 import com.gemai.demoui.model.Cockpit
 import com.gemai.demoui.model.FieldKind
-import com.gemai.demoui.model.MANUAL_BASE
 import com.gemai.demoui.model.SettingField
 import com.gemai.demoui.model.pageDescriptions
 import com.gemai.demoui.model.pageNames
@@ -288,7 +286,7 @@ private fun Workspace(m: Cockpit) {
                 Box(Modifier.fillMaxWidth().height(1.dp).background(css("#ffffff0a")))
                 Spacer(Modifier.height(25.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    T("MODEL 3", st(14f, css("#4e5966"), lineHeight = 16.8f, spacing = 2f))
+                    T("GMS SE EV", st(14f, css("#4e5966"), lineHeight = 16.8f, spacing = 2f))
                     T("Settings saved automatically", st(14f, css("#4e5966"), lineHeight = 16.8f))
                 }
             }
@@ -638,7 +636,8 @@ private fun SettingsDialog(m: Cockpit) {
     var wheel by remember { mutableStateOf((m.pref("wheels") as? String) ?: "18-inch Aero") }
     var tire by remember { mutableStateOf((m.pref("tires") as? String) ?: "All-season") }
     var poweredOff by remember { mutableStateOf(false) }
-    val uri = LocalUriHandler.current
+    // Manual links open Gem's own offline car manual, searched for the topic.
+    fun openManual(query: String) { m.settingsDialog = null; m.settingsOpen = false; m.manualQuery = query; m.builtInApp = "manual" }
 
     val adjustment = id in listOf("mirrors", "steering", "headlightAim")
     val prefix = if (id == "mirrors") "mirror${if (side == "Left") "Left" else "Right"}" else id
@@ -729,7 +728,7 @@ private fun SettingsDialog(m: Cockpit) {
                     Segments(listOf("Summer", "All-season", "Winter"), tire, true) { tire = it }
                 }
                 if (id == "maintenance") {
-                    Para("Based on the China-market Model 3 manual. Adjust intervals to suit actual use.")
+                    Para("From the GMS SE EV service schedule. Adjust intervals to suit actual use.")
                     Column(Modifier.padding(bottom = 24.dp)) {
                         listOf("Cabin air filter" to "Replace annually", "Wiper blades" to "Replace annually", "Brake fluid condition" to "Check every 4 years", "Tire rotation" to "Every 10,000 km, or at a 1.5 mm difference in tread depth").forEach { (dt, dd) ->
                             Row(Modifier.fillMaxWidth().drawBehind { drawRect(css("#ffffff0c"), Offset(0f, size.height - 1f), Size(size.width, 1f)) }.padding(top = 22.dp, bottom = 23.dp), horizontalArrangement = Arrangement.spacedBy(30.dp)) {
@@ -738,14 +737,14 @@ private fun SettingsDialog(m: Cockpit) {
                             }
                         }
                     }
-                    T("View official maintenance guidance ↗", st(21f, css("#b7cede")), Modifier.button { runCatching { uri.openUri(MANUAL_BASE + "GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html") } })
+                    T("Open maintenance in the car manual", st(21f, css("#b7cede")), Modifier.button { openManual("maintenance") })
                 }
                 if (id == "manual") {
-                    Para("MODEL 3 · 2017–2023")
+                    Para("GMS SE EV · Owner’s manual")
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        listOf("Owner’s Manual" to "", "Lights & lighting" to "GUID-371B94E9-E74F-4BBB-9A55-5F4182894B99.html", "Driver assistance" to "GUID-20F2262F-CDF6-408E-A752-2AD9B0CC2FD6.html", "Maintenance" to "GUID-E95DAAD9-646E-4249-9930-B109ED7B1D91.html").forEach { (label, path) ->
-                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12f.dpx)).background(css("#232932")).button { runCatching { uri.openUri(MANUAL_BASE + path) } }.padding(22.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                                T(label, st(21f, css("#b7cede"))); T("↗", st(21f, css("#b7cede")))
+                        listOf("Owner’s Manual" to "", "Lights & lighting" to "lights", "Driver assistance" to "driver assistance", "Maintenance" to "maintenance").forEach { (label, query) ->
+                            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12f.dpx)).background(css("#232932")).button { openManual(query) }.padding(22.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                                T(label, st(21f, css("#b7cede"))); T("›", st(21f, css("#b7cede")))
                             }
                         }
                     }

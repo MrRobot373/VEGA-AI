@@ -1,0 +1,58 @@
+# About this manual
+This is the owner's manual for the GMS HT PET, a petrol hot hatch (5-door hatchback, 5 seats). Ask "Hey Gem" or search here for any topic. Figures are demo values.
+# Key specifications
+2.0 L turbo petrol, 4 cyl, 180 kW, 370 Nm. 7-speed dual-clutch automatic. Front-wheel drive. 0–100 km/h in 5.9 s, top speed 250 km/h. Length 4289 mm, width 1789 mm, height 1471 mm, wheelbase 2627 mm. Boot 374 litres.
+# Keys and phone key
+Use the key card or your paired phone to unlock. Add or remove keys in Settings, Locks. With a phone key the car unlocks as you walk up and locks as you walk away when Walk-Away Lock is on.
+# Locking and unlocking
+Tap the lock icon on the car view or use Settings, Locks. The car locks when you drive off and closes the windows and sunroof when it locks. Opening a door from inside unlocks it.
+# Doors
+Open any door on the car view while parked. A door-open alert shows until it is closed. You cannot shift out of Park with a door open.
+# Child locks
+Child locks stop the rear doors and rear windows being opened from inside. Set them with the small lever on each rear door edge; the cabin view shows their state.
+# Windows
+Tap a window on the cabin view to move it closed, half or fully open, or use Settings, Windows. Close all windows from the same page. Rear windows are blocked while child locks are on.
+# Sunroof
+The panoramic tilt-and-slide sunroof opens from the cabin view or by voice: "Hey Gem, open the sunroof". It closes automatically when you lock the car.
+# Boot
+The boot has 374 litres of space. Tap Open on the car view to release it, then lift the lid by hand. It cannot be opened while driving.
+# Bonnet
+The bonnet covers the engine bay and is opened only for service: pull the release lever under the dashboard, then the safety catch at the front.
+# Seats
+Use the seat icons on the bottom bar to move a front seat forward or back and recline it.
+# Seat heating and ventilation
+Front seat heating has 3 levels. Seat ventilation is not fitted. Tap the icons on each seat in the cabin view, or say "Hey Gem, heat my seat".
+# Steering wheel heating
+Turn steering wheel heating on from the cabin view or Settings, Comfort.
+# Climate control
+2-zone climate. Tap the temperature or fan on the bottom bar to open Climate. Use Auto, Max A/C for fast cooling, Recirculate in heavy traffic, and Sync to match both sides.
+# Defrost and demist
+Use front defrost on the bottom bar to clear the windscreen quickly, and rear defrost for the rear window and mirrors. Both switch off by themselves after a while.
+# Mood light
+Choose the cabin light colour from Climate, Mood light. The light follows the colour you pick on the dashboard and door trims.
+# Lights
+Exterior lights: Off, Parking, On and Auto in Settings, Lights. Auto switches the headlights on in the dark and in tunnels. Adaptive high beams dip automatically for other vehicles. Use the rear fog light only in thick fog.
+# Wipers and washer
+Wipers: Off, Auto and speeds 1 to 4 in Settings, Windows. Auto uses the rain sensor. If washer fluid is low a warning appears; refill with screen wash.
+# Hazard lights
+Switch the hazard lights on or off in Settings, Windows or say "Hey Gem, hazards on". All four indicators and the screen icon flash.
+# Driving and gears
+Press the brake and select D or R. Shift to P before getting out. The car will not leave Park while a door or the boot is open. Drive modes: Eco, Comfort, Sport, Individual.
+# Driver assistance
+Adaptive cruise + lane assist. Set the following distance and speed in Settings, Autopilot. Stay attentive and keep your hands on the wheel.
+# Refuelling
+Fuel: Petrol, 95 RON or higher. Tank 50 litres. Switch the car off, open the fuel door on the car view, and fill until the nozzle clicks off. Do not overfill.
+# Fuel economy and range
+Average consumption about 7.6 L/100 km, range up to 655 km on a full tank. The range ring shows what is left. A warning appears below 12%. Auto start-stop switches the engine off at standstill to save fuel.
+# Tyres
+Tyre size 235/35 R19. Recommended pressure 2.6 bar front, 2.4 bar rear (cold). Pressures are shown on the vehicle card and in Settings, Monitor; a warning appears below 1.9 bar.
+# Warnings and alerts
+Door open, boot open, seat belt, low fuel, low tyre pressure and low washer fluid appear as alerts in Settings, Monitor and as a message on screen.
+# Seat belts
+Every occupied seat shows a belt mark on the cabin view: grey when buckled, flashing red when not. A chime sounds above walking speed while a belt is unbuckled.
+# Maintenance
+Engine oil and filter: every 15,000 km or 1 year; Air filter: every 30,000 km; Spark plugs: every 60,000 km; Cabin air filter: every year; Wiper blades: every year; Brake fluid: check every 2 years; Tyre rotation: every 10,000 km. Settings, Service shows tyre pressures and service tools.
+# Voice: Hey Gem
+Say "Hey Gem" and a command in English, Hindi or Hinglish, for example "open the boot", "AC 22 degree karo" or "seat heat on". Gem opens the matching screen, acts and returns. If the GMS HT PET does not have a feature, Gem tells you.
+# Emergency
+Switch the hazard lights on and move to a safe place. Use SOS from the phone screen to call for help. Keep the first-aid kit and warning triangle in the boot.

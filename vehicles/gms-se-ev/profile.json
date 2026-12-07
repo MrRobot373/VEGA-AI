@@ -1,0 +1,161 @@
+{
+  "id": "gms-se-ev",
+  "name": "GMS SE EV",
+  "body": "Sedan",
+  "powertrain": "Electric",
+  "tagline": "Electric sedan",
+  "drivetrain": {
+    "drive": "Rear-wheel drive",
+    "motor": "Single rear motor, 208 kW, 420 Nm",
+    "transmission": "Single-speed reduction gear"
+  },
+  "energy": {
+    "type": "battery",
+    "battery_kwh": 60.0,
+    "range_km": 440,
+    "ac_charge_kw": 11,
+    "dc_charge_kw": 170,
+    "dc_10_80_min": 27,
+    "charge_port": "Left rear, power-operated cover",
+    "default_charge_limit_pct": 90
+  },
+  "performance": {
+    "acceleration": "6.1 s (0–100 km/h)",
+    "top_speed_kmh": 225
+  },
+  "dimensions": {
+    "length_mm": 4720,
+    "width_mm": 1850,
+    "height_mm": 1441,
+    "wheelbase_mm": 2875,
+    "kerb_kg": 1760,
+    "ground_mm": 140
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 425,
+    "front_trunk": 88
+  },
+  "tyres": {
+    "size": "235/45 R18",
+    "front_bar": 2.9,
+    "rear_bar": 2.9,
+    "low_warning_bar": 2.4
+  },
+  "features": {
+    "frunk": true,
+    "trunk": "powered",
+    "charge_port": true,
+    "fuel_door": false,
+    "sunroof": "glass-roof-slide (demo)",
+    "doors": 4,
+    "seat_heat_front": 3,
+    "seat_heat_rear": 3,
+    "seat_vent_front": 3,
+    "steering_heat": true,
+    "seat_memory": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "ambient": true,
+    "auto_wipers": true,
+    "auto_headlights": true,
+    "adaptive_headlights": true,
+    "fog_front": true,
+    "fog_rear": true,
+    "cruise": "Traffic-aware cruise + lane keeping",
+    "sentry": true,
+    "dashcam": true,
+    "child_lock": "electronic",
+    "camera_360": false,
+    "regen": true,
+    "one_pedal": true
+  },
+  "app_controls": {
+    "frunk": true,
+    "trunk": true,
+    "trunk_powered": true,
+    "charge_port": true,
+    "charging_card": true,
+    "charge_limit": true,
+    "fuel_door": false,
+    "energy_page": "Energy",
+    "range_ring": true,
+    "sunroof": true,
+    "windows": 4,
+    "child_lock": true,
+    "doors_open_on_screen": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 3,
+    "seat_vent_front_levels": 3,
+    "steering_heat": true,
+    "seat_memory_slots": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "mood_light": true,
+    "front_fog": true,
+    "rear_fog": true,
+    "adaptive_headlights": true,
+    "sentry": true,
+    "dashcam": true,
+    "regen_braking": true,
+    "one_pedal": true,
+    "ev_mode": false,
+    "auto_start_stop": false,
+    "drive_modes": [
+      "Chill",
+      "Standard"
+    ],
+    "low_energy_warning_pct": 20
+  },
+  "model": {
+    "file": "model.glb",
+    "units": "cm",
+    "forward": "-Z",
+    "parts": {
+      "hood": {
+        "node": "Object_445",
+        "hinge": [
+          0,
+          24,
+          -133
+        ],
+        "axis": "x",
+        "open_rad": 1.05
+      },
+      "trunk": {
+        "node": "Object_246",
+        "hinge": [
+          0,
+          60,
+          167
+        ],
+        "axis": "x",
+        "open_rad": -1.15
+      },
+      "charge_flap": {
+        "node": "Charge_Cap_GLOBAL001",
+        "hinge": [
+          -99,
+          35,
+          199
+        ],
+        "axis": "y",
+        "open_rad": -1.6
+      },
+      "doors": "opened by the prototype vehicle scene",
+      "roof_cut_y": 46
+    },
+    "hide_when_rendering": [
+      "glass materials",
+      "badges and logos (remove before client renders)"
+    ]
+  },
+  "manual": "manual.txt",
+  "credit": {
+    "author": "aarajesh",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/models/2a4ee44439dc4b1b98f452a9ff427116",
+    "note": "Credit the author."
+  },
+  "note": "Specifications are demo values for a fictional code-named vehicle."
+}

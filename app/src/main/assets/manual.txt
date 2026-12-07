@@ -1,22 +1,62 @@
 # About this manual
-This is sample content so search and layout can be demonstrated. Replace the file app/src/main/assets/manual.txt with your own manual: each "# Title" line starts a new topic and the lines below it are its text.
+This is the owner's manual for the GMS SE EV, a electric sedan (sedan, 5 seats). Ask "Hey Gem" or search here for any topic. Figures are demo values.
+# Key specifications
+Single rear motor, 208 kW, 420 Nm. Single-speed reduction gear. Rear-wheel drive. 0–100 km/h in 6.1 s, top speed 225 km/h. Length 4720 mm, width 1850 mm, height 1441 mm, wheelbase 2875 mm. Boot 425 litres, front trunk 88 litres.
+# Keys and phone key
+Use the key card or your paired phone to unlock. Add or remove keys in Settings, Locks. With a phone key the car unlocks as you walk up and locks as you walk away when Walk-Away Lock is on.
 # Locking and unlocking
-Press the lock icon on the car view or the Locks page in Settings to lock or unlock. The car locks itself when you shift out of Park. Opening a door while the car is locked unlocks it first.
-# Opening the trunk and front trunk
-Park the car, then tap Open next to the trunk or front trunk on the car view. They cannot be opened while the car is moving.
-# Charging
-Open the charge port, plug in the cable and start charging from Settings, Energy. Charging stops at the charge limit you choose. You cannot drive away while the charger is connected.
-# Climate control
-Tap the temperature or fan on the bottom bar to open Climate. Use Auto for automatic fan speed, Max A/C for fast cooling, and Sync to make both sides match.
-# Seats
-Use the seat icons on the bottom bar to move a front seat forward or back and to recline it. Seat heating, ventilation and driver memory are in Settings, Comfort.
-# Windows and wipers
-Windows and wipers are in Settings, Windows. Locking the car closes the windows. If the washer fluid is empty the washer will not spray.
-# Tyre pressure
-Tyre pressure is shown on the vehicle card and in Settings, Monitor. A warning appears when any tyre falls below 2.4 bar.
-# Warnings and alerts
-Door open, trunk open, seat belt, low battery, low tyre pressure and low washer fluid all appear as alerts in Settings, Monitor and as a message on screen.
-# Hazard lights
-Switch hazard lights on or off in Settings, Windows. They stay on until you turn them off.
+Tap the lock icon on the car view or use Settings, Locks. The car locks when you drive off and closes the windows and sunroof when it locks. Opening a door from inside unlocks it.
+# Doors
+Open any door on the car view while parked. A door-open alert shows until it is closed. You cannot shift out of Park with a door open.
 # Child locks
-Child locks stop the rear doors and rear windows being used from inside. Turn them on in Settings, Locks.
+Child locks stop the rear doors and rear windows being opened from inside. Turn them on with the child-lock buttons on the cabin view or in Settings, Locks.
+# Windows
+Tap a window on the cabin view to move it closed, half or fully open, or use Settings, Windows. Close all windows from the same page. Rear windows are blocked while child locks are on.
+# Sunroof
+The glass-roof-slide (demo) sunroof opens from the cabin view or by voice: "Hey Gem, open the sunroof". It closes automatically when you lock the car.
+# Boot
+The boot has 425 litres of space. It opens and closes by itself; tap Open on the car view or press the button on the lid. It cannot be opened while driving.
+# Front trunk
+The front trunk holds 88 litres. Open it from the car view while parked. Press down firmly on the front edge to close it.
+# Seats
+Use the seat icons on the bottom bar to move a front seat forward or back and recline it. Driver memory has 2 slots in Settings, Comfort. Easy Entry moves the seat back when you get out.
+# Seat heating and ventilation
+Front seat heating has 3 levels, rear outer seats 3 levels. Front seat ventilation has 3 levels. Tap the icons on each seat in the cabin view, or say "Hey Gem, heat my seat".
+# Steering wheel heating
+Turn steering wheel heating on from the cabin view or Settings, Comfort.
+# Climate control
+2-zone climate. Tap the temperature or fan on the bottom bar to open Climate. Use Auto, Max A/C for fast cooling, Recirculate in heavy traffic, and Sync to match both sides. Climate can run while parked to pre-cool the cabin.
+# Defrost and demist
+Use front defrost on the bottom bar to clear the windscreen quickly, and rear defrost for the rear window and mirrors. Both switch off by themselves after a while.
+# Mood light
+Choose the cabin light colour from Climate, Mood light. The light follows the colour you pick on the dashboard and door trims.
+# Lights
+Exterior lights: Off, Parking, On and Auto in Settings, Lights. Auto switches the headlights on in the dark and in tunnels. Adaptive high beams dip automatically for other vehicles. Front fog lights work with low beams. Use the rear fog light only in thick fog.
+# Wipers and washer
+Wipers: Off, Auto and speeds 1 to 4 in Settings, Windows. Auto uses the rain sensor. If washer fluid is low a warning appears; refill with screen wash.
+# Hazard lights
+Switch the hazard lights on or off in Settings, Windows or say "Hey Gem, hazards on". All four indicators and the screen icon flash.
+# Driving and gears
+Press the brake and select D or R. Shift to P before getting out. The car will not leave Park while a door or the boot is open or while the charging cable is connected.
+# Driver assistance
+Traffic-aware cruise + lane keeping. Set the following distance and speed in Settings, Autopilot. Stay attentive and keep your hands on the wheel.
+# Charging
+The charge port is at the left rear, power-operated cover. Open it from the car view, plug in, and charging starts. AC charging up to 11 kW; DC fast charging up to 170 kW, about 27 minutes from 10 to 80%. Set the charge limit in Settings, Energy (default 90%). You cannot drive away while plugged in.
+# Battery and range
+Battery 60.0 kWh, range up to 440 km. The range ring around the car shows what is left. A warning appears below 20%. Heat, speed and climate use reduce range.
+# Regenerative braking
+Lifting off the accelerator slows the car and puts energy back into the battery. Choose Standard or Low in Settings, Dynamics. One-pedal driving can bring the car to a stop.
+# Tyres
+Tyre size 235/45 R18. Recommended pressure 2.9 bar front, 2.9 bar rear (cold). Pressures are shown on the vehicle card and in Settings, Monitor; a warning appears below 2.4 bar.
+# Warnings and alerts
+Door open, boot open, seat belt, low battery, low tyre pressure and low washer fluid appear as alerts in Settings, Monitor and as a message on screen.
+# Seat belts
+Every occupied seat shows a belt mark on the cabin view: grey when buckled, flashing red when not. A chime sounds above walking speed while a belt is unbuckled.
+# Security cameras
+Sentry Mode records around the parked car when it detects a threat. The dashcam records while driving.
+# Maintenance
+Cabin air filter: every year; Wiper blades: every year; Brake fluid: check every 2 years; Tyre rotation: every 10,000 km; Battery coolant: check every 4 years. Settings, Service shows tyre pressures and service tools.
+# Voice: Hey Gem
+Say "Hey Gem" and a command in English, Hindi or Hinglish, for example "open the boot", "AC 22 degree karo" or "seat heat on". Gem opens the matching screen, acts and returns. If the GMS SE EV does not have a feature, Gem tells you.
+# Emergency
+Switch the hazard lights on and move to a safe place. Use SOS from the phone screen to call for help. Keep the first-aid kit and warning triangle in the boot.

@@ -1,0 +1,153 @@
+{
+  "id": "gms-sv-ev",
+  "name": "GMS SV EV",
+  "body": "SUV",
+  "powertrain": "Electric",
+  "tagline": "Electric SUV",
+  "drivetrain": {
+    "drive": "Dual-motor all-wheel drive",
+    "motor": "Front + rear motors, 160 kW, 337 Nm",
+    "transmission": "Single-speed reduction gear"
+  },
+  "energy": {
+    "type": "battery",
+    "battery_kwh": 71.4,
+    "range_km": 450,
+    "ac_charge_kw": 11,
+    "dc_charge_kw": 150,
+    "dc_10_80_min": 30,
+    "charge_port": "Front left wing, manual cover",
+    "default_charge_limit_pct": 90
+  },
+  "performance": {
+    "acceleration": "6.9 s (0–100 km/h)",
+    "top_speed_kmh": 160
+  },
+  "dimensions": {
+    "length_mm": 4690,
+    "width_mm": 1860,
+    "height_mm": 1650,
+    "wheelbase_mm": 2850,
+    "kerb_kg": 2005,
+    "ground_mm": 210
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 452,
+    "front_trunk": 0
+  },
+  "tyres": {
+    "size": "235/60 R18",
+    "front_bar": 2.5,
+    "rear_bar": 2.5,
+    "low_warning_bar": 2.0
+  },
+  "features": {
+    "frunk": false,
+    "trunk": "powered liftgate",
+    "charge_port": true,
+    "fuel_door": false,
+    "sunroof": "fixed panoramic glass",
+    "doors": 4,
+    "seat_heat_front": 3,
+    "seat_heat_rear": 2,
+    "seat_vent_front": 3,
+    "steering_heat": true,
+    "seat_memory": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "ambient": true,
+    "auto_wipers": true,
+    "auto_headlights": true,
+    "adaptive_headlights": true,
+    "fog_front": false,
+    "fog_rear": true,
+    "cruise": "Adaptive cruise + lane tracing",
+    "sentry": false,
+    "dashcam": true,
+    "child_lock": "electronic",
+    "camera_360": true,
+    "regen": true,
+    "one_pedal": false,
+    "drive_modes": [
+      "Eco",
+      "Normal",
+      "Sport",
+      "Trail"
+    ]
+  },
+  "app_controls": {
+    "frunk": false,
+    "trunk": true,
+    "trunk_powered": true,
+    "charge_port": true,
+    "charging_card": true,
+    "charge_limit": true,
+    "fuel_door": false,
+    "energy_page": "Energy",
+    "range_ring": true,
+    "sunroof": false,
+    "windows": 4,
+    "child_lock": true,
+    "doors_open_on_screen": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 2,
+    "seat_vent_front_levels": 3,
+    "steering_heat": true,
+    "seat_memory_slots": 2,
+    "easy_entry": true,
+    "climate_zones": 2,
+    "mood_light": true,
+    "front_fog": false,
+    "rear_fog": true,
+    "adaptive_headlights": true,
+    "sentry": false,
+    "dashcam": true,
+    "regen_braking": true,
+    "one_pedal": false,
+    "ev_mode": false,
+    "auto_start_stop": false,
+    "drive_modes": [
+      "Eco",
+      "Normal",
+      "Sport",
+      "Trail"
+    ],
+    "low_energy_warning_pct": 20
+  },
+  "model": {
+    "file": "model.glb",
+    "units": "m",
+    "forward": "-Z",
+    "parts": {
+      "doors": {
+        "nodes": {
+          "fl": "door_dside_f",
+          "rl": "door_dside_r",
+          "fr": "door_pside_f",
+          "rr": "door_pside_r.001"
+        },
+        "note": "hinge at each door's front edge"
+      },
+      "trunk": {
+        "node": "boot"
+      },
+      "hood": null,
+      "charge_flap": null,
+      "sunroof": null,
+      "roof_cut": "62% of height"
+    },
+    "hide_when_rendering": [
+      "glass materials",
+      "badges and logos (remove before client renders)"
+    ]
+  },
+  "manual": "manual.txt",
+  "credit": {
+    "author": "koelkastasbers",
+    "license": "Sketchfab Free Standard",
+    "source": "https://sketchfab.com/models/e10068b2511b4ed7b724a8d87a362727",
+    "note": "The uploader says it was taken from a game mod, so they may not own it; use for internal testing only."
+  },
+  "note": "Specifications are demo values for a fictional code-named vehicle."
+}

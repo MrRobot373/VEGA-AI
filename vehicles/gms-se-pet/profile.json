@@ -1,0 +1,148 @@
+{
+  "id": "gms-se-pet",
+  "name": "GMS SE PET",
+  "body": "Sedan",
+  "powertrain": "Petrol",
+  "tagline": "Petrol sports sedan",
+  "drivetrain": {
+    "drive": "Front-wheel drive",
+    "motor": "2.0 L turbo petrol, 4 cyl, 170 kW, 350 Nm",
+    "transmission": "7-speed dual-clutch automatic"
+  },
+  "energy": {
+    "type": "fuel",
+    "tank_l": 50,
+    "fuel": "Petrol, 91 RON or higher",
+    "consumption_l_per_100km": 7.4,
+    "range_km": 675
+  },
+  "performance": {
+    "acceleration": "6.4 s (0–100 km/h)",
+    "top_speed_kmh": 240
+  },
+  "dimensions": {
+    "length_mm": 4762,
+    "width_mm": 1799,
+    "height_mm": 1458,
+    "wheelbase_mm": 2686,
+    "kerb_kg": 1450,
+    "ground_mm": 135
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 400,
+    "front_trunk": 0
+  },
+  "tyres": {
+    "size": "225/40 R18",
+    "front_bar": 2.5,
+    "rear_bar": 2.4,
+    "low_warning_bar": 1.9
+  },
+  "features": {
+    "frunk": false,
+    "trunk": "manual",
+    "charge_port": false,
+    "fuel_door": true,
+    "sunroof": "tilt-and-slide",
+    "doors": 4,
+    "seat_heat_front": 3,
+    "seat_heat_rear": 0,
+    "seat_vent_front": 2,
+    "steering_heat": true,
+    "seat_memory": 0,
+    "easy_entry": false,
+    "climate_zones": 2,
+    "ambient": true,
+    "auto_wipers": true,
+    "auto_headlights": true,
+    "adaptive_headlights": false,
+    "fog_front": false,
+    "fog_rear": true,
+    "cruise": "Adaptive cruise + lane assist",
+    "sentry": false,
+    "dashcam": false,
+    "child_lock": "manual lever",
+    "camera_360": false,
+    "regen": false,
+    "auto_start_stop": true
+  },
+  "app_controls": {
+    "frunk": false,
+    "trunk": true,
+    "trunk_powered": false,
+    "charge_port": false,
+    "charging_card": false,
+    "charge_limit": false,
+    "fuel_door": true,
+    "energy_page": "Fuel",
+    "range_ring": true,
+    "sunroof": true,
+    "windows": 4,
+    "child_lock": true,
+    "doors_open_on_screen": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 0,
+    "seat_vent_front_levels": 2,
+    "steering_heat": true,
+    "seat_memory_slots": 0,
+    "easy_entry": false,
+    "climate_zones": 2,
+    "mood_light": true,
+    "front_fog": false,
+    "rear_fog": true,
+    "adaptive_headlights": false,
+    "sentry": false,
+    "dashcam": false,
+    "regen_braking": false,
+    "one_pedal": false,
+    "ev_mode": false,
+    "auto_start_stop": true,
+    "drive_modes": [
+      "Chill",
+      "Standard"
+    ],
+    "low_energy_warning_pct": 12
+  },
+  "model": {
+    "file": "model.glb",
+    "units": "m",
+    "forward": "-Z",
+    "parts": {
+      "doors": {
+        "animation": {
+          "all": "Open all doors",
+          "fl": "Front left door",
+          "fr": "Front right door",
+          "rl": "Rear left door",
+          "rr": "Rear right door"
+        }
+      },
+      "trunk": {
+        "animation": "Tailgate and shelf"
+      },
+      "hood": null,
+      "fuel_flap": null,
+      "sunroof": {
+        "animation": [
+          "rmuqasc2::Ext Sun Roof#Material AtlasAction",
+          "rmuqasc2::Ext Sun Roof#WindowsAction",
+          "rmuqasc2::Ext Sun Roof#Windows TintedAction"
+        ]
+      },
+      "roof_cut": "62% of height"
+    },
+    "hide_when_rendering": [
+      "glass materials",
+      "badges and logos (remove before client renders)"
+    ]
+  },
+  "manual": "manual.txt",
+  "credit": {
+    "author": "geyges",
+    "license": "Sketchfab Free Standard",
+    "source": "https://sketchfab.com/models/4adbe6ffcf5246ddac95921cb39bd2bf",
+    "note": "Commercial use allowed."
+  },
+  "note": "Specifications are demo values for a fictional code-named vehicle."
+}
