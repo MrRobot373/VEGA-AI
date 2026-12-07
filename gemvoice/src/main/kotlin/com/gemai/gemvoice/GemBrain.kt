@@ -1,0 +1,934 @@
+package com.gemai.gemvoice
+
+import com.gemai.gemcar.CarState
+import com.gemai.gemcar.GemCar
+import com.gemai.gemcar.HeadlightMode
+import com.gemai.gemcar.Outcome
+import com.gemai.gemcar.WindowPos
+import com.gemai.gemcar.WiperMode
+import com.gemai.gemcar.Zone
+import com.gemai.gemvoice.nlu.Lang
+import com.gemai.gemvoice.nlu.Loanwords
+import com.gemai.gemvoice.nlu.Nlu
+import com.gemai.gemvoice.nlu.Normalizer
+import com.gemai.gemvoice.nlu.Parse
+import com.gemai.gemvoice.nlu.SteeringSide
+import com.gemai.gemvoice.nlu.Text
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.roundToInt
+
+/** What kind of turn this was; the UI styles the reply and the logs count tiers by it. */
+enum class Kind { ACTION, ANSWER, ASK, CHAT, REFUSED, UNSUPPORTED, UNKNOWN }
+
+/** Which layer produced the reply: the command engine, live car state, the manual, or an AI model. */
+enum class Tier { RULES, STATE, MANUAL, CLOUD_AI, LOCAL_AI }
+
+/**
+ * One assistant turn. [screen] names the screen that shows the result ("climate", "cabin", "seats", "car", "lights",
+ * "energy", "music", "map", "manual:<topic title>"); the app opens it, then returns after a moment.
+ * When [needsAi] is true no layer could answer: ask an AI model with [aiContext] (see [GemBrain.aiPrompt]).
+ */
+data class Reply(
+    val en: String,
+    val hi: String,
+    val lang: Lang = Lang.EN,
+    val kind: Kind = Kind.ACTION,
+    val tier: Tier = Tier.RULES,
+    val intent: String = "",
+    val screen: String? = null,
+    val expectReply: Boolean = false,
+    val needsAi: Boolean = false,
+    val aiContext: String? = null,
+) {
+    val text: String get() = if (lang == Lang.HI) hi else en
+}
+
+/** Everything the brain may touch outside itself. The app implements it; tests fake it. */
+interface BrainEnv {
+    val car: GemCar
+    /** Short code of the active vehicle, for example "GMS SE EV". */
+    val vehicleCode: String
+    /** "EV", "PET" or "HEV". */
+    val powertrain: String
+    /** Feature switches from the vehicle profile (app_controls): a missing key means the car does not have it. */
+    fun has(feature: String): Boolean
+    val manual: ManualIndex
+    /** play, pause, next, previous, volume (value 0..100), mute, unmute, search (query). Returns false when not possible. */
+    fun media(action: String, value: Int? = null, query: String? = null): Boolean = false
+    /** Current media volume 0..100. */
+    fun volume(): Int = 50
+    /** Now-playing title, or null. */
+    fun nowPlaying(): String? = null
+    /** Starts navigation: kind is home, work, charge, fuel, food, parking or place (with [query]). */
+    fun navigate(kind: String, query: String?): Boolean = false
+    fun openApp(name: String): Boolean = false
+    fun now(): LocalDateTime = LocalDateTime.now()
+}
+
+/**
+ * Gem's dialogue manager. Every turn tries, in order:
+ *  1. a pending question (which window? did you mean…?) and follow-ups ("and the passenger side?"),
+ *  2. the command engine for car actions, media, navigation and small talk,
+ *  3. live car state for status questions,
+ *  4. the vehicle manual for technical questions,
+ *  5. otherwise the reply asks for an AI model ([Reply.needsAi]); the model never acts on the car by itself.
+ * The NLU output is treated as untrusted: every car action goes through [GemCar], which refuses unsafe ones.
+ */
+class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val clock: () -> Long = System::currentTimeMillis) {
+
+    private sealed interface Pending {
+        val expires: Long
+        data class Zone(val p: Parse, override val expires: Long) : Pending
+        data class Confirm(val p: Parse, val alt: Parse?, override val expires: Long) : Pending
+        data class Suggest(val p: Parse, override val expires: Long) : Pending
+    }
+
+    private var pending: Pending? = null
+    /** Last car action, for "and the passenger side", "make it 24", "a bit more". */
+    private var lastAction: Parse? = null
+    /** Content words of the last manual question, for "and the rear?". */
+    private var lastManualWords: List<String> = emptyList()
+    private var lastManualTopic: String? = null
+    private var undo: (() -> Outcome)? = null
+    private var unlockThen: Parse? = null
+    private var undoLabel: Pair<String, String>? = null
+    var lastReply: Reply? = null; private set
+    /** Recent turns for an AI model's context (user, assistant). */
+    val history = ArrayDeque<Pair<String, String>>()
+
+    init { nlu.steering = SteeringSide.LHD }
+
+    private val car get() = env.car
+    private val s: CarState get() = env.car.state.value
+    private fun ttl() = clock() + 25_000
+
+    fun cancelPending() { pending = null }
+
+    // ================================================================== entry point
+    fun handle(text: String): Reply {
+        val raw = Normalizer.stripWake(text)
+        val n = Normalizer.normalize(raw)
+        val lang = n.lang
+        val r = turn(raw, n.tokens, lang)
+        val out = r.copy(lang = lang)
+        if (out.intent != "assistant.repeat") lastReply = out
+        history.addLast(raw to out.en); while (history.size > 6) history.removeFirst()
+        return out
+    }
+
+    private fun turn(raw: String, tokens: List<String>, lang: Lang): Reply {
+        pending?.let { p ->
+            pending = null
+            if (p.expires >= clock()) resolvePending(p, raw, tokens)?.let { return it }
+        }
+        val parse = nlu.parse(raw)
+        if (parse.slots["wakeOnly"] == "true") return say("Yes? How can I help?", "जी, बताइए?", Kind.CHAT, intent = "assistant.wake", expect = true)
+        followUp(raw, tokens, parse)?.let { return it }
+
+        val question = isQuestion(raw, tokens)
+        val mq = manualQuery(raw, tokens)
+        if (question) {
+            // "How do I open the boot?" is a question about the car, not a request to open it.
+            if (howTo(raw)) manualReply(raw, tokens)?.let { return it }
+            stateByWords(raw)?.let { return it }
+            // A question never runs a car action: "is the car locked?" reads the lock, it doesn't lock.
+            if (!parse.isUnknown && !parse.isCompound && isCarIntent(parse.intent) && !parse.intent.endsWith(".get") && !env.manual.strong(mq)) {
+                STATUS_OF.entries.firstOrNull { parse.intent.startsWith(it.key) }?.let { return state(Parse(it.value, zone = parse.zone, lang = parse.lang), raw, tokens) }
+            }
+            evOnly(raw, mq)?.let { return it }
+            // A technical question the manual clearly covers beats a weak or unrelated command guess.
+            val getter = parse.intent.endsWith(".get") || parse.intent.startsWith("status.")
+            if (env.manual.strong(mq) && (!getter || parse.confidence < 0.6 || parse.confirm) && !parse.intent.startsWith("assistant.time"))
+                manualReply(raw, tokens)?.let { return it }
+            if (getter && parse.source == "retrieval" && parse.confidence < 0.5) return unknown(raw, tokens)
+        } else if (parse.isUnknown || parse.confirm && parse.confidence < 0.6) {
+            // Statements about the car ("my brakes are squealing") are answered from the manual's fault finding.
+            if (env.manual.strong(mq)) manualReply(raw, tokens)?.let { return it }
+        }
+
+        return when {
+            parse.isCompound -> compound(parse)
+            parse.isUnknown -> unknown(raw, tokens)
+            parse.confirm -> askToConfirm(parse)
+            else -> execute(parse, raw, tokens)
+        }
+    }
+
+    /** Status questions recognised by their words, whatever the command engine guessed. */
+    private fun stateByWords(raw: String): Reply? {
+        val w = " " + Text.fold(Loanwords.toLatin(Text.fold(raw)).first) + " "
+        fun any(vararg k: String) = k.any { " $it" in w }
+        if (SPEC_WORDS.any { " $it " in w }) return null
+        return when {
+            any("battery", "बैटरी", "charge level", "charge kitna", "kitna charge", "चार्ज कितना") && !any("capacity", "12", "kwh", "chemistry", "warranty", "care") ->
+                if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, emptyList()) else null
+            any("range", "रेंज", "kitna chalegi", "kitni door", "how far") && !any("rated") -> if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, emptyList()) else null
+            any("tyre pressure", "tire pressure", "टायर प्रेशर", "air pressure", "hawa") -> state(Parse("status.tpms.get"), raw, emptyList())
+            any("locked", "lock hai", "लॉक है") -> state(Parse("body.lock.get"), raw, emptyList())
+            any("window open", "windows open", "khidki khuli", "खिड़की खुली") -> state(Parse("window.status.get"), raw, emptyList())
+            any("seat belt", "seatbelt", "belt") && !any("pretension", "replace") -> state(Parse("status.seatbelt.get"), raw, emptyList())
+            any("warning", "problem", "issue", "dikkat", "kharabi") && !any("light", "lights", "mean", "means") -> state(Parse("status.warnings.get"), raw, emptyList())
+            else -> null
+        }
+    }
+
+    /** Engine and fuel questions on an electric car: say so, and give the electric equivalent. */
+    private fun evOnly(raw: String, mq: String): Reply? {
+        if (env.powertrain != "EV") return null
+        val w = " " + mq.lowercase() + " "
+        if (listOf(" engine", " petrol", " diesel", " spark plug", " fuel").none { it in w }) return null
+        val extra = when {
+            " oil" in w -> env.manual.answer("reduction gearbox oil")?.spoken?.let { " The only oil is the reduction gear oil. $it" } ?: ""
+            " fuel" in w || " petrol" in w -> " It charges instead: ask me about charging times."
+            else -> " Ask me about the motor, battery or charging instead."
+        }
+        return say("This ${env.vehicleCode} is fully electric, so there's no engine, engine oil or fuel.$extra",
+            "यह ${env.vehicleCode} पूरी तरह इलेक्ट्रिक है, इसमें इंजन, इंजन ऑयल या फ्यूल नहीं है।", Kind.ANSWER, Tier.MANUAL, "manual.ev")
+    }
+
+    // ================================================================== dialogue helpers
+    private fun say(en: String, hi: String, kind: Kind = Kind.ACTION, tier: Tier = Tier.RULES, intent: String = "", screen: String? = null, expect: Boolean = false) =
+        Reply(en, hi, kind = kind, tier = tier, intent = intent, screen = screen, expectReply = expect)
+
+    private fun isQuestion(raw: String, tokens: List<String>): Boolean {
+        val l = " " + Text.fold(raw) + " "
+        return raw.trim().endsWith("?") || QUESTION.any { " $it " in l } || l.trimStart().let { s -> QUESTION_START.any { s.startsWith("$it ") } }
+    }
+
+    private fun howTo(raw: String): Boolean {
+        val l = Text.fold(raw)
+        return HOW_TO.any { it in l }
+    }
+
+    private fun compound(p: Parse): Reply {
+        val parts = p.parts.map { execute(it, it.text, emptyList()) }
+        val ok = parts.all { it.kind == Kind.ACTION || it.kind == Kind.ANSWER }
+        return Reply(parts.joinToString(" ") { it.en }, parts.joinToString(" ") { it.hi }, kind = if (ok) Kind.ACTION else Kind.REFUSED,
+            intent = "compound", screen = parts.lastOrNull { it.screen != null }?.screen)
+    }
+
+    private fun askToConfirm(p: Parse): Reply {
+        val alt = p.altId?.let { nlu.parseFor(it, p) }?.takeIf { it.intent != p.intent }
+        // Two near-identical readings ("seat heat on" / "seat heat set") are the same request: just do it.
+        val fam = { x: Parse -> x.intent.split('.').take(2).joinToString(".") }
+        if (p.confidence >= 0.6 && (alt == null || fam(alt) == fam(p))) return execute(p.copy(confirm = false), p.text, emptyList())
+        pending = Pending.Confirm(p, alt, ttl())
+        val en = nlu.describe(p, Lang.EN).lowercase(); val hi = nlu.describe(p, Lang.HI)
+        return if (alt == null) say("Just to be sure, do you want me to $en?", "पक्का कर लूँ, क्या आप चाहते हैं: $hi?", Kind.ASK, intent = "dialog.confirm", expect = true)
+        else say("Should I $en, or ${nlu.describe(alt, Lang.EN).lowercase()}?", "$hi, या ${nlu.describe(alt, Lang.HI)}?", Kind.ASK, intent = "dialog.confirm", expect = true)
+    }
+
+    private fun isYes(t: List<String>) = t.any { it in YES } && t.none { it in NO }
+    private fun isNo(t: List<String>) = t.any { it in NO }
+
+    private fun resolvePending(p: Pending, raw: String, tokens: List<String>): Reply? {
+        val words = Text.fold(raw).split(' ', ',', '.', '?', '!').filter { it.isNotBlank() }
+        return when (p) {
+            is Pending.Confirm -> {
+                val again = nlu.parse(raw)
+                when {
+                    p.alt != null && (words.any { it in SECOND } || (again.intent == p.alt.intent && again.intent != p.p.intent)) -> execute(p.alt, raw, tokens)
+                    words.any { it in FIRST } || again.intent == p.p.intent -> execute(p.p.copy(confirm = false), raw, tokens)
+                    isNo(words) -> say("Okay, I'll leave it.", "ठीक है, रहने देती हूँ।", Kind.CHAT, intent = "dialog.confirm_no")
+                    isYes(words) -> execute(p.p.copy(confirm = false), raw, tokens)
+                    else -> null
+                }
+            }
+            is Pending.Suggest -> when {
+                isNo(words) -> { unlockThen = null; say("Okay.", "ठीक है।", Kind.CHAT, intent = "dialog.confirm_no") }
+                isYes(words) -> {
+                    if (unlockThen == p.p) { unlockThen = null; car.setLocked(false); execute(p.p, raw, tokens).let { it.copy(en = "Unlocked. " + it.en, hi = "अनलॉक कर दिया। " + it.hi) } }
+                    else execute(p.p, raw, tokens)
+                }
+                else -> null
+            }
+            is Pending.Zone -> {
+                val m = nlu.mentionOf(tokens)
+                val zone = m?.let { nlu.resolveZone(p.p.intent, it) } ?: if (words.any { it in ALL_WORDS }) "all".takeIf { "all" in (nlu.zonesByIntent[p.p.intent] ?: emptySet()) } else null
+                when {
+                    zone != null -> execute(p.p.copy(zone = zone, needsZone = false), raw, tokens)
+                    isNo(words) -> say("Okay, cancelled.", "ठीक है, रद्द किया।", Kind.CHAT)
+                    else -> null
+                }
+            }
+        }
+    }
+
+    /** "and the passenger side?", "make it 24", "thoda aur", "and the rear?" after a manual answer. */
+    private fun followUp(raw: String, tokens: List<String>, parse: Parse): Reply? {
+        val l = Text.fold(raw)
+        val cue = FOLLOW_CUES.any { l.startsWith("$it ") || l == it } || MORE.any { l == it || l.startsWith("$it ") }
+        val last = lastAction
+        val sameFamily = last != null && !parse.isUnknown && parse.intent.substringBefore('.') == last.intent.substringBefore('.')
+        val weak = parse.isUnknown && tokens.size <= 4 || (parse.confirm || parse.needsZone) && sameFamily
+        if (last != null && (cue || weak || sameFamily && parse.zone == null && tokens.size <= 4)) {
+            val m = nlu.mentionOf(tokens)
+            val zone = m?.let { nlu.resolveZone(last.intent, it) }
+            val n = Normalizer.normalize(raw)
+            val q = if (n.quantities.isNotEmpty()) n.quantities else last.quantities
+            if (zone != null && zone != last.zone) return execute(last.copy(zone = zone, needsZone = false, quantities = q), raw, tokens)
+            if (n.quantities.isNotEmpty() && (parse.isUnknown || parse.intent == last.intent || cue)) return execute(last.copy(quantities = n.quantities), raw, tokens)
+            if (weak || cue) {
+                if (l.split(' ').any { it in MORE }) relative(last, +1)?.let { return it }
+                if (l.split(' ').any { it in LESS }) relative(last, -1)?.let { return it }
+            }
+        }
+        if (lastManualWords.isNotEmpty() && (cue || parse.isUnknown)) {
+            val fresh = ManualIndex.words(manualQuery(raw, tokens)).map { it.first() }.filter { it !in ManualIndex.STOP && it !in FOLLOW_CUES }
+            if (fresh.isEmpty()) return null
+            // A complete new question answers on its own; only a fragment ("and the rear?") borrows the last topic.
+            if (!cue && (fresh.size > 2 || env.manual.covers(fresh.joinToString(" ")))) return null
+            val swapped = lastManualWords.filter { w -> OPPOSITE[w]?.let { it !in fresh } ?: true }
+            val q = (swapped + fresh).distinct().joinToString(" ")
+            env.manual.answer(q)?.let { return manualFrom(it, q) }
+        }
+        return null
+    }
+
+    private fun relative(p: Parse, dir: Int): Reply? = when {
+        p.intent.startsWith("hvac.temp") || p.intent.startsWith("hvac.relative.warmer") || p.intent.startsWith("hvac.relative.cooler") ->
+            execute(Parse(if (dir > 0) "hvac.relative.warmer" else "hvac.relative.cooler"), "", emptyList())
+        p.intent.startsWith("hvac.fan") -> execute(Parse(if (dir > 0) "hvac.relative.fan_up" else "hvac.relative.fan_down"), "", emptyList())
+        p.intent.startsWith("media.volume") -> execute(Parse(if (dir > 0) "media.volume_up" else "media.volume_down"), "", emptyList())
+        p.intent.startsWith("window.") -> {
+            val pos = windowPositions(p.zone).firstOrNull() ?: WindowPos.FRONT_LEFT
+            val now = (s.windows.of(pos) * 100).roundToInt()
+            execute(p.copy(intent = "window.set", quantities = listOf(com.gemai.gemvoice.nlu.Quantity((now + dir * 25.0).coerceIn(0.0, 100.0), "percent"))), "", emptyList())
+        }
+        else -> null
+    }
+
+    // ================================================================== unknown → manual → AI
+    private fun unknown(raw: String, tokens: List<String>): Reply {
+        manualReply(raw, tokens)?.let { return it }
+        return say(
+            "I'm not sure about that one yet.",
+            "इसके बारे में मैं अभी पक्की नहीं हूँ।",
+            Kind.UNKNOWN, intent = Parse.UNKNOWN,
+        ).copy(needsAi = true, aiContext = aiContext(raw))
+    }
+
+    private fun manualReply(raw: String, tokens: List<String>): Reply? {
+        val q = manualQuery(raw, tokens)
+        val a = env.manual.answer(q) ?: return null
+        return manualFrom(a, q)
+    }
+
+    /** The question in manual words: the original text plus the engine's canonical English tokens (helps Hindi). */
+    private fun manualQuery(raw: String, tokens: List<String>): String {
+        val all = Loanwords.toLatin(Text.fold(Normalizer.stripWake(raw))).first.split(' ').filter { it.isNotBlank() }
+        val latin = all.filter { w -> w.all { it.code < 128 } }
+        val english = tokens.filter { t -> t.all { it.code < 128 } && !t.startsWith("#") }
+        // Devanagari words stay: question words like "कौन" and "कब" tell the manual what kind of answer is wanted.
+        val q = (if (latin.size >= english.size || latin.size >= 2) all else english + all.filter { w -> w.any { it.code >= 128 } })
+        // In a car with an engine, plain "oil" means engine oil unless the gearbox is named.
+        val engineOil = env.powertrain != "EV" && "oil" in q && q.none { it in setOf("engine", "gear", "gearbox", "transmission", "coupling", "dct", "reduction", "brake") }
+        return (if (engineOil) q + "engine" else q).joinToString(" ")
+    }
+
+    private fun manualFrom(a: ManualAnswer, q: String): Reply {
+        lastManualWords = ManualIndex.words(q).map { it.first() }.filter { it !in ManualIndex.STOP }
+        lastManualTopic = a.topic.title
+        lastAction = null
+        val spoken = a.spoken
+        return Reply(spoken, "${a.topic.title}: $spoken", kind = Kind.ANSWER, tier = Tier.MANUAL, intent = "manual.answer",
+            screen = "manual:${a.topic.title}", aiContext = a.topic.title + "\n" + a.topic.body)
+    }
+
+    /** Facts an AI model needs to answer like the car's own assistant. */
+    fun aiContext(question: String): String = buildString {
+        val c = s
+        appendLine("Vehicle: ${env.vehicleCode} (${powertrainName()}).")
+        appendLine("Live state: gear ${c.gear}, speed ${c.speedKmh} km/h, ${if (c.body.locked) "locked" else "unlocked"}, battery ${c.energy.batteryPct.roundToInt()}% (${c.energy.rangeKm} km), " +
+            "cabin ${c.cabinTemp.roundToInt()} °C, outside ${c.outsideTemp.roundToInt()} °C, climate ${if (c.climate.on) "on at ${c.climate.driverTemp.fmt()} °C fan ${c.climate.fan}" else "off"}, " +
+            "tyres ${c.tyres.fl}/${c.tyres.fr}/${c.tyres.rl}/${c.tyres.rr} bar, warnings: ${c.warnings.ifEmpty { listOf("none") }.joinToString()}.")
+        val hits = env.manual.search(ManualIndex.words(question).map { it.first() }.filter { it !in ManualIndex.STOP }.joinToString(" ")).take(2)
+        val topics = hits.ifEmpty { env.manual.topics.filter { it.title == "Key specifications" } }
+        topics.forEach { appendLine("Manual — ${it.title}:\n${it.body.take(1400)}") }
+    }
+
+    /** System prompt for an AI model answering as Gem. Keep answers short and spoken. */
+    fun aiPrompt(lang: Lang): String =
+        "You are Gem, the in-car AI assistant of a ${env.vehicleCode}. Answer in ${if (lang == Lang.HI) "Hindi (Devanagari) or Hinglish, matching the user" else "English"}, " +
+            "in at most three short spoken sentences, no lists or markdown. Use only the facts given for anything about this vehicle; " +
+            "if a vehicle fact is not given, say you don't have that detail. Never invent specifications. " +
+            "Never claim to have changed anything in the car. Never name a real car brand or model."
+
+    // ================================================================== execution
+    fun execute(p: Parse, raw: String, tokens: List<String>): Reply {
+        val i = p.intent
+        if (p.needsZone && (i.startsWith("window.") || i.startsWith("body.door")) && ALL_WORDS.any { " $it " in " " + Text.fold(p.text.ifBlank { raw }) + " " } ||
+            p.needsZone && Regex("\\b(windows|doors|खिड़कियाँ|खिड़कियां)\\b").containsMatchIn(Text.fold(p.text.ifBlank { raw })))
+            return execute(p.copy(zone = "all", needsZone = false), raw, tokens)
+        if (p.needsZone) {
+            pending = Pending.Zone(p, ttl())
+            return when {
+                i.startsWith("window.") -> say("Which window? Driver, passenger, rear, or all of them?", "कौन सी खिड़की? ड्राइवर, पैसेंजर, पीछे वाली, या सभी?", Kind.ASK, expect = true, intent = i)
+                i.startsWith("seat.") -> say("Which seat, driver or passenger?", "कौन सी सीट, ड्राइवर या पैसेंजर?", Kind.ASK, expect = true, intent = i)
+                i.startsWith("body.door") -> say("Which door?", "कौन सा दरवाज़ा?", Kind.ASK, expect = true, intent = i)
+                else -> say("Which one?", "कौन सा?", Kind.ASK, expect = true, intent = i)
+            }
+        }
+        val r = when {
+            i.startsWith("assistant.") -> assistant(p)
+            i.startsWith("dialog.") -> dialog(p)
+            i.startsWith("media.") -> media(p, raw)
+            i.startsWith("ivi.") -> navigation(p, raw)
+            i == "app.open" -> openApp(p, raw)
+            i.startsWith("routine.") -> routine(p, raw, tokens)
+            i.endsWith(".get") || i.startsWith("status.") -> state(p, raw, tokens)
+            else -> vehicle(p)
+        }
+        if ((r.kind == Kind.ACTION || r.kind == Kind.REFUSED) && r.tier == Tier.RULES && isCarIntent(i)) { lastAction = p; lastManualWords = emptyList() }
+        if (r.kind == Kind.REFUSED && s.body.locked && "unlock" in r.en.lowercase()) {
+            pending = Pending.Suggest(p, ttl())
+            car.state.value // the offer below runs the same action after unlocking
+            unlockThen = p
+            return r.copy(en = "The car is locked. Shall I unlock it and ${nlu.describe(p, Lang.EN).replaceFirstChar { it.lowercase() }}?",
+                hi = "गाड़ी लॉक है। अनलॉक करके ${nlu.describe(p, Lang.HI)}?", kind = Kind.ASK, expectReply = true)
+        }
+        return r
+    }
+
+    private fun isCarIntent(i: String) = CAR_PREFIXES.any { i.startsWith(it) }
+
+    private fun done(o: Outcome, en: String, hi: String, screen: String?, intent: String, before: CarState? = null, undoFn: (() -> Outcome)? = null): Reply =
+        when (o) {
+            is Outcome.Done -> {
+                if (undoFn != null) { undo = undoFn; undoLabel = en to hi }
+                say(en, hi, Kind.ACTION, intent = intent, screen = screen)
+            }
+            is Outcome.Refused -> say("I can't do that right now: ${o.reason.replaceFirstChar { it.lowercase() }}.", "अभी यह नहीं हो सकता: ${o.reason}।", Kind.REFUSED, intent = intent, screen = screen)
+        }
+
+    private fun lacks(en: String, hi: String, intent: String) = say("This ${env.vehicleCode} doesn't have $en.", "इस ${env.vehicleCode} में $hi नहीं है।", Kind.UNSUPPORTED, intent = intent)
+
+    private fun notHere(en: String, hi: String, intent: String) = say(en, hi, Kind.UNSUPPORTED, intent = intent)
+
+    private fun windowPositions(zone: String?): List<WindowPos> = when (zone) {
+        "driver" -> listOf(WindowPos.FRONT_LEFT); "front_passenger" -> listOf(WindowPos.FRONT_RIGHT)
+        "rear_left" -> listOf(WindowPos.REAR_LEFT); "rear_right" -> listOf(WindowPos.REAR_RIGHT)
+        "rear", "rear_all" -> listOf(WindowPos.REAR_LEFT, WindowPos.REAR_RIGHT)
+        "front" -> listOf(WindowPos.FRONT_LEFT, WindowPos.FRONT_RIGHT)
+        else -> WindowPos.entries
+    }
+
+    private fun windowName(zone: String?): Pair<String, String> = when (zone) {
+        "driver" -> "driver's window" to "ड्राइवर की खिड़की"; "front_passenger" -> "passenger window" to "पैसेंजर की खिड़की"
+        "rear_left" -> "rear left window" to "पीछे बाईं खिड़की"; "rear_right" -> "rear right window" to "पीछे दाईं खिड़की"
+        else -> "windows" to "सभी खिड़कियाँ"
+    }
+
+    private fun percent(p: Parse) = p.quantities.firstOrNull { it.unit == "percent" || it.unit == null }?.value
+    private fun number(p: Parse) = p.quantities.firstOrNull()?.value
+    private fun Float.fmt() = if (this % 1f == 0f) toInt().toString() else "%.1f".format(Locale.US, this)
+
+    private fun vehicle(p: Parse): Reply {
+        val i = p.intent
+        val c = s
+        return when {
+            // ---------------------------------------------------------- body & access
+            i == "body.lock.lock" -> done(car.setLocked(true), "Locked.", "गाड़ी लॉक कर दी।", "car", i, undoFn = { car.setLocked(false) })
+            i == "body.lock.unlock" -> done(car.setLocked(false), "Unlocked.", "गाड़ी अनलॉक कर दी।", "car", i, undoFn = { car.setLocked(true) })
+            i == "body.door.open" -> done(car.setDoorsOpen(true), "Opening the doors.", "दरवाज़े खोल रही हूँ।", "car", i, undoFn = { car.setDoorsOpen(false) })
+            i == "body.door.close" -> done(car.setDoorsOpen(false), "Closing the doors.", "दरवाज़े बंद कर रही हूँ।", "car", i, undoFn = { car.setDoorsOpen(true) })
+            i == "body.trunk.open" || i == "body.tailgate_lower.open" -> if (!env.has("trunk")) lacks("a powered boot", "पावर बूट", i)
+                else done(car.setTrunkOpen(true), "Opening the boot.", "डिक्की खोल रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(false) })
+            i == "body.trunk.close" || i == "body.tailgate_lower.close" -> done(car.setTrunkOpen(false), "Closing the boot.", "डिक्की बंद कर रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(true) })
+            i == "body.frunk.open" || i == "body.hood.open" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
+                else done(car.setFrunkOpen(true), "Opening the front trunk.", "फ्रंट ट्रंक खोल रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(false) })
+            i == "body.frunk.close" || i == "body.hood.close" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
+                else done(car.setFrunkOpen(false), "Closing the front trunk.", "फ्रंट ट्रंक बंद कर रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(true) })
+            i == "body.charge_flap.open" || i == "ev.connector_lock.unlock" -> if (!env.has("charge_port")) lacks("a charge port", "चार्ज पोर्ट", i)
+                else done(car.setChargePortOpen(true), "Charge port open.", "चार्ज पोर्ट खोल दिया।", "car", i, undoFn = { car.setChargePortOpen(false) })
+            i == "body.charge_flap.close" || i == "ev.connector_lock.lock" -> done(car.setChargePortOpen(false), "Charge port closed.", "चार्ज पोर्ट बंद कर दिया।", "car", i, undoFn = { car.setChargePortOpen(true) })
+            i == "body.fuel_flap.open" || i == "body.fuel_flap.close" || i.startsWith("cng.fill_flap") ->
+                if (env.powertrain == "EV") {
+                    pending = Pending.Suggest(Parse(if (i.endsWith("open")) "body.charge_flap.open" else "body.charge_flap.close"), ttl())
+                    say("This ${env.vehicleCode} is fully electric, so it has a charge port instead of a fuel door. Shall I ${if (i.endsWith("open")) "open" else "close"} the charge port?",
+                        "यह ${env.vehicleCode} पूरी तरह इलेक्ट्रिक है, इसमें फ्यूल ढक्कन की जगह चार्ज पोर्ट है। चार्ज पोर्ट ${if (i.endsWith("open")) "खोल" else "बंद कर"} दूँ?", Kind.ASK, intent = i, expect = true)
+                } else notHere("The fuel door opens when you press it with the car unlocked.", "गाड़ी अनलॉक हो तो फ्यूल ढक्कन दबाने पर खुल जाता है।", i)
+            i == "body.sunroof.open" || i == "body.sunshade.open" -> if (!env.has("sunroof")) lacks("an opening sunroof", "खुलने वाली सनरूफ", i)
+                else done(car.setSunroofOpen(true), "Opening the sunroof.", "सनरूफ खोल रही हूँ।", "cabin", i, undoFn = { car.setSunroofOpen(false) })
+            i == "body.sunroof.close" || i == "body.sunshade.close" -> if (!env.has("sunroof")) lacks("an opening sunroof", "खुलने वाली सनरूफ", i)
+                else done(car.setSunroofOpen(false), "Closing the sunroof.", "सनरूफ बंद कर रही हूँ।", "cabin", i, undoFn = { car.setSunroofOpen(true) })
+            i == "body.child_lock.on" -> if (!env.has("child_lock")) lacks("electronic child locks", "इलेक्ट्रॉनिक चाइल्ड लॉक", i)
+                else done(car.setChildLock(true), "Child locks on for the rear doors and windows.", "पीछे के दरवाज़ों और खिड़कियों पर चाइल्ड लॉक लगा दिया।", "cabin", i, undoFn = { car.setChildLock(false) })
+            i == "body.child_lock.off" -> done(car.setChildLock(false), "Child locks off.", "चाइल्ड लॉक हटा दिया।", "cabin", i, undoFn = { car.setChildLock(true) })
+            i == "body.locate" || i == "body.flash" || i == "body.horn" -> done(car.setHazard(true).also { car.setHazard(false) }, "Flashing the lights so you can find the car.", "गाड़ी ढूँढने के लिए लाइटें फ्लैश कर रही हूँ।", "car", i)
+
+            // ---------------------------------------------------------- windows
+            i.startsWith("window.") -> windows(p)
+
+            // ---------------------------------------------------------- climate
+            i.startsWith("hvac.") -> climate(p)
+
+            // ---------------------------------------------------------- seats & steering
+            i.startsWith("seat.") || i.startsWith("steering.") -> seats(p)
+
+            // ---------------------------------------------------------- lights, wipers
+            i == "light.hazard.on" -> done(car.setHazard(true), "Hazard lights on.", "हैज़र्ड लाइट चालू।", "car", i, undoFn = { car.setHazard(false) })
+            i == "light.hazard.off" -> done(car.setHazard(false), "Hazard lights off.", "हैज़र्ड लाइट बंद।", "car", i, undoFn = { car.setHazard(true) })
+            i == "light.headlights.on" || i == "light.low_beam.on" -> headlights(HeadlightMode.ON, "Headlights on.", "हेडलाइट चालू।", i)
+            i == "light.headlights.off" || i == "light.low_beam.off" -> headlights(HeadlightMode.OFF, "Headlights off.", "हेडलाइट बंद।", i)
+            i == "light.auto_headlights.on" -> headlights(HeadlightMode.AUTO, "Headlights on auto.", "हेडलाइट ऑटो पर।", i)
+            i == "light.auto_headlights.off" -> headlights(HeadlightMode.ON, "Auto headlights off; headlights stay on.", "ऑटो हेडलाइट बंद, हेडलाइट चालू रहेगी।", i)
+            i == "light.parking.on" -> headlights(HeadlightMode.PARKING, "Parking lights on.", "पार्किंग लाइट चालू।", i)
+            i == "light.parking.off" -> headlights(HeadlightMode.AUTO, "Parking lights off; headlights back on auto.", "पार्किंग लाइट बंद।", i)
+            i == "light.high_beam.on" || i == "light.auto_high.on" -> done(car.setHighBeam(true), "High beam on.", "हाई बीम चालू।", "lights", i, undoFn = { car.setHighBeam(false) })
+            i == "light.high_beam.off" || i == "light.auto_high.off" -> done(car.setHighBeam(false), "High beam off.", "हाई बीम बंद।", "lights", i, undoFn = { car.setHighBeam(true) })
+            i == "light.front_fog.on" || i == "light.rear_fog.on" || i == "light.front_fog.off" || i == "light.rear_fog.off" -> {
+                val rear = "rear" in i; val on = i.endsWith(".on")
+                if (!env.has(if (rear) "rear_fog" else "front_fog")) lacks(if (rear) "a rear fog light" else "front fog lights", if (rear) "रियर फॉग लाइट" else "फ्रंट फॉग लाइट", i)
+                else say("${if (rear) "Rear fog light" else "Front fog lights"} ${if (on) "on" else "off"}." + if (on && !rear) " They work with the low beams." else "",
+                    "${if (rear) "रियर" else "फ्रंट"} फॉग लाइट ${if (on) "चालू" else "बंद"}।", intent = i, screen = "lights")
+            }
+            i.startsWith("wiper.front.") -> {
+                val mode = when (i.substringAfterLast('.')) { "off" -> WiperMode.OFF; "auto" -> WiperMode.AUTO; "high" -> WiperMode.HIGH; else -> WiperMode.LOW }
+                val (en, hi) = when (mode) { WiperMode.OFF -> "Wipers off." to "वाइपर बंद।"; WiperMode.AUTO -> "Wipers on auto, they'll follow the rain." to "वाइपर ऑटो पर।"; WiperMode.HIGH -> "Wipers on fast." to "वाइपर तेज़।"; WiperMode.LOW -> "Wipers on." to "वाइपर चालू।" }
+                val prev = c.wipers.mode
+                done(car.setWipers(mode), en, hi, "lights", i, undoFn = { car.setWipers(prev) })
+            }
+            i.startsWith("wiper.rear.") -> lacks("a rear wiper", "पीछे का वाइपर", i)
+            i == "washer.front.spray" -> done(car.washWindshield(), "Washing the windscreen.", "विंडशील्ड धो रही हूँ।", "lights", i)
+
+            // ---------------------------------------------------------- cabin light
+            i == "cabin.light.ambient.on" || i.startsWith("cabin.light.") && i.endsWith(".on") && ("door" in i || "dash" in i || "footwell" in i) ->
+                if (!env.has("mood_light")) lacks("ambient lighting", "एम्बिएंट लाइट", i)
+                else done(car.setMoodLight(true), "Mood light on.", "मूड लाइट चालू।", "cabin", i, undoFn = { car.setMoodLight(false) })
+            i == "cabin.light.ambient.off" || i.startsWith("cabin.light.") && i.endsWith(".off") && ("door" in i || "dash" in i || "footwell" in i) ->
+                done(car.setMoodLight(false), "Mood light off.", "मूड लाइट बंद।", "cabin", i, undoFn = { car.setMoodLight(true) })
+            i.startsWith("cabin.color.") || i.startsWith("cabin.theme.") -> {
+                val hex = p.color ?: THEMES[i.substringAfterLast('.')]
+                if (hex == null) { pending = Pending.Zone(p, ttl()); say("Which colour would you like?", "कौन सा रंग चाहिए?", Kind.ASK, intent = i, expect = true) }
+                else {
+                    val rgb = hex.removePrefix("#").toInt(16); val name = COLOR_NAMES[hex] ?: ("this colour" to "यह रंग")
+                    val before = c.mood
+                    done(car.setMoodLight(true, rgb), "Mood light set to ${name.first}.", "मूड लाइट ${name.second} कर दी।", "cabin", i, undoFn = { car.setMoodLight(before.on, before.rgb) })
+                }
+            }
+            i.startsWith("cabin.brightness.") -> done(car.setMoodLight(true), "Mood light brightness follows the screen brightness; I've switched it on.", "मूड लाइट चालू कर दी।", "cabin", i)
+
+            // ---------------------------------------------------------- charging
+            i == "ev.charging.on" -> if (env.powertrain != "EV") lacks("plug-in charging", "प्लग-इन चार्जिंग", i)
+                else done(car.setCharging(true), "Charging started, up to ${c.energy.chargeLimit}%.", "चार्जिंग शुरू, ${c.energy.chargeLimit}% तक।", "energy", i, undoFn = { car.setCharging(false) })
+            i == "ev.charging.off" -> done(car.setCharging(false), "Charging stopped.", "चार्जिंग रोक दी।", "energy", i, undoFn = { car.setCharging(true) })
+            i == "ev.limit.set" -> {
+                val v = percent(p)?.roundToInt()
+                if (v == null) { pending = Pending.Zone(p, ttl()); say("What charge limit, in percent?", "चार्ज लिमिट कितने प्रतिशत?", Kind.ASK, intent = i, expect = true) }
+                else { val prev = c.energy.chargeLimit; val v2 = v.coerceIn(50, 100)
+                    done(car.setChargeLimit(v2), "Charge limit set to $v2%." + if (v2 == 100) " For daily use 80 to 90% is gentler on the battery." else "", "चार्ज लिमिट $v2% कर दी।", "energy", i, undoFn = { car.setChargeLimit(prev) }) }
+            }
+            i == "ev.precondition.on" || i == "hvac.precondition.on" || i == "security.keep_climate.on" -> done(car.setClimateOn(true), "Climate on; the cabin will be ready at ${c.climate.driverTemp.fmt()} degrees.", "क्लाइमेट चालू, केबिन ${c.climate.driverTemp.fmt()} डिग्री पर तैयार होगा।", "climate", i)
+            i == "ev.precondition.off" || i == "hvac.precondition.off" || i == "security.keep_climate.off" -> done(car.setClimateOn(false), "Climate off.", "क्लाइमेट बंद।", "climate", i)
+
+            // ---------------------------------------------------------- views
+            i.startsWith("ev.view.") -> say("Here's the energy screen.", "यह रहा एनर्जी स्क्रीन।", Kind.ACTION, intent = i, screen = "energy")
+            i.startsWith("camera.") -> notHere("Camera feeds aren't connected in this demo.", "इस डेमो में कैमरा फ़ीड नहीं जुड़ी है।", i)
+            i.startsWith("ui.") -> display(p)
+            i.startsWith("ice.") || i.startsWith("hybrid.") || i.startsWith("diesel.") || i.startsWith("cng.") -> powertrainMismatch(i)
+            i.startsWith("sim.") -> notHere("Simulation tests are run from the presenter panel.", "सिमुलेशन टेस्ट प्रेज़ेंटर पैनल से चलते हैं।", i)
+            i.startsWith("mirror.") -> notHere("Mirror controls are in Settings, Controls; I can't move them by voice yet.", "मिरर कंट्रोल सेटिंग्स में हैं; आवाज़ से अभी नहीं।", i)
+            i.startsWith("security.") -> security(p)
+            else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
+        }
+    }
+
+    private fun headlights(m: HeadlightMode, en: String, hi: String, i: String): Reply {
+        val prev = s.lights.headlights
+        return done(car.setHeadlights(m), en, hi, "lights", i, undoFn = { car.setHeadlights(prev) })
+    }
+
+    private fun powertrainMismatch(i: String): Reply = when (env.powertrain) {
+        "EV" -> say("This ${env.vehicleCode} is fully electric, so it has no engine or fuel tank. Ask me about the battery or charging instead.",
+            "यह ${env.vehicleCode} पूरी तरह इलेक्ट्रिक है, इसमें इंजन या फ्यूल टैंक नहीं है।", Kind.UNSUPPORTED, intent = i)
+        else -> say("Live engine data isn't connected in this demo, but the manual has the specifications. Ask me, for example, about the oil capacity.",
+            "इस डेमो में इंजन का लाइव डेटा नहीं जुड़ा है, पर मैनुअल में जानकारी है।", Kind.UNSUPPORTED, intent = i)
+    }
+
+    private fun security(p: Parse): Reply {
+        val i = p.intent; val on = i.endsWith(".on")
+        val name = when { "sentry" in i -> "Sentry mode" to "सेंट्री मोड"; "dashcam" in i -> "Dashcam" to "डैशकैम"; "camp" in i -> "Camp mode" to "कैंप मोड"; "pet" in i -> "Pet mode" to "पेट मोड"; "valet" in i -> "Valet mode" to "वैले मोड"; else -> null }
+        if (name == null) return notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
+        if ("sentry" in i && !env.has("sentry") || "dashcam" in i && !env.has("dashcam")) return lacks(name.first.lowercase(), name.second, i)
+        if ("camp" in i || "pet" in i) { car.setClimateOn(on) }
+        return say("${name.first} ${if (on) "on" else "off"}." + if (on && ("camp" in i || "pet" in i)) " Climate stays on while you're parked." else "",
+            "${name.second} ${if (on) "चालू" else "बंद"}।", intent = i, screen = "car")
+    }
+
+    private fun windows(p: Parse): Reply {
+        val i = p.intent; val c = s
+        val positions = windowPositions(p.zone)
+        val (en, hi) = windowName(p.zone)
+        if (i == "window.stop") return say("Stopped.", "रोक दिया।", intent = i, screen = "cabin")
+        val target: Float = when (i) {
+            "window.open", "window.lower" -> percent(p)?.div(100)?.toFloat() ?: 1f
+            "window.close", "window.raise" -> 0f
+            "window.vent" -> .1f
+            "window.set" -> (percent(p) ?: 50.0).toFloat() / 100f
+            "window.relative" -> ((c.windows.of(positions.first()) * 100 + (percent(p) ?: 25.0)).toFloat() / 100f)
+            else -> 0f
+        }.coerceIn(0f, 1f)
+        if (c.childLock && positions.any { it == WindowPos.REAR_LEFT || it == WindowPos.REAR_RIGHT } && positions.size < 4 && target > 0f)
+            return say("The rear windows are blocked by the child locks. Say \"child lock off\" first.", "चाइल्ड लॉक की वजह से पीछे की खिड़कियाँ बंद हैं। पहले \"चाइल्ड लॉक बंद\" कहिए।", Kind.REFUSED, intent = i, screen = "cabin")
+        val before = c.windows
+        var outcome: Outcome = Outcome.Done
+        if (positions.size == 4) outcome = car.setWindow(null, target) else positions.forEach { pos -> car.setWindow(pos, target).let { if (it is Outcome.Refused) outcome = it } }
+        val pct = (target * 100).roundToInt()
+        val (sEn, sHi) = when {
+            pct == 0 -> "Closing the $en." to "$hi बंद कर रही हूँ।"
+            pct == 100 -> "Opening the $en." to "$hi खोल रही हूँ।"
+            pct == 10 && i == "window.vent" -> "Venting the $en a little." to "$hi थोड़ी खोल दी।"
+            else -> "Setting the $en to $pct% open." to "$hi $pct% खोल रही हूँ।"
+        }
+        return done(outcome, sEn, sHi, "cabin", i, undoFn = { WindowPos.entries.forEach { car.setWindow(it, before.of(it)) }; Outcome.Done })
+    }
+
+    private fun climate(p: Parse): Reply {
+        val i = p.intent; val c = s; val cl = c.climate
+        val before = c
+        val restore: () -> Outcome = { car.setClimateOn(before.climate.on); car.setTemperature(Zone.DRIVER, before.climate.driverTemp); car.setTemperature(Zone.PASSENGER, before.climate.passengerTemp); car.setFan(before.climate.fan); car.setAc(before.climate.ac) }
+        fun temp(zone: String?, v: Float): Reply {
+            val t = v.coerceIn(com.gemai.gemcar.Climate.TEMP_MIN, com.gemai.gemcar.Climate.TEMP_MAX)
+            val note = if (t != v) (if (v > t) " That's the warmest setting." else " That's the coolest setting.") else ""
+            val noteHi = if (t != v) " यह सबसे ${if (v > t) "गर्म" else "ठंडी"} सेटिंग है।" else ""
+            if (!cl.on) car.setClimateOn(true)
+            return when (zone) {
+                "driver" -> done(car.setTemperature(Zone.DRIVER, t), "Driver side set to ${t.fmt()} degrees.$note", "ड्राइवर साइड ${t.fmt()} डिग्री कर दिया।$noteHi", "climate", i, undoFn = restore)
+                "passenger" -> done(car.setTemperature(Zone.PASSENGER, t), "Passenger side set to ${t.fmt()} degrees.$note", "पैसेंजर साइड ${t.fmt()} डिग्री कर दिया।$noteHi", "climate", i, undoFn = restore)
+                else -> { car.setTemperature(Zone.DRIVER, t); done(car.setTemperature(Zone.PASSENGER, t), "Temperature set to ${t.fmt()} degrees.$note", "तापमान ${t.fmt()} डिग्री कर दिया।$noteHi", "climate", i, undoFn = restore) }
+            }
+        }
+        return when (i) {
+            "hvac.temp.set", "hvac.temp.rear.set" -> {
+                val v = number(p)?.toFloat()
+                if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("What temperature would you like?", "कितना तापमान चाहिए?", Kind.ASK, intent = i, expect = true) }
+                else temp(p.zone, if (v > 40f) (v - 32f) * 5f / 9f else v)
+            }
+            "hvac.relative.warmer" -> temp(p.zone ?: "all", cl.driverTemp + 1f)
+            "hvac.relative.cooler" -> temp(p.zone ?: "all", cl.driverTemp - 1f)
+            "hvac.fan.set", "hvac.fan.rear.set" -> {
+                val v = number(p)?.roundToInt()
+                if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("Which fan speed, 1 to 3?", "फैन स्पीड कितनी, 1 से 3?", Kind.ASK, intent = i, expect = true) }
+                else { val f = v.coerceIn(0, com.gemai.gemcar.Climate.FAN_MAX); if (!cl.on && f > 0) car.setClimateOn(true)
+                    done(car.setFan(f), if (f == 0) "Fan off." else "Fan speed $f." + if (v > f) " That's the maximum." else "", if (f == 0) "फैन बंद।" else "फैन स्पीड $f।", "climate", i, undoFn = restore) }
+            }
+            "hvac.relative.fan_up" -> { if (!cl.on) car.setClimateOn(true); val f = (cl.fan + 1).coerceAtMost(com.gemai.gemcar.Climate.FAN_MAX)
+                done(car.setFan(f), if (f == cl.fan) "Fan is already at maximum." else "Fan up to $f.", "फैन $f पर।", "climate", i, undoFn = restore) }
+            "hvac.relative.fan_down" -> { val f = (cl.fan - 1).coerceAtLeast(0); done(car.setFan(f), if (f == 0) "Fan off." else "Fan down to $f.", if (f == 0) "फैन बंद।" else "फैन $f पर।", "climate", i, undoFn = restore) }
+            "hvac.ac.on" -> { if (!cl.on) car.setClimateOn(true); done(car.setAc(true), "A/C on.", "एसी चालू।", "climate", i, undoFn = restore) }
+            "hvac.ac.off" -> done(car.setAc(false), "A/C off. The fan keeps running.", "एसी बंद, फैन चलता रहेगा।", "climate", i, undoFn = restore)
+            "hvac.climate.on", "hvac.heater.on", "hvac.rear_climate.on" -> {
+                val r = done(car.setClimateOn(true), "Climate on at ${cl.driverTemp.fmt()} degrees.", "क्लाइमेट चालू, ${cl.driverTemp.fmt()} डिग्री।", "climate", i, undoFn = restore)
+                if (i == "hvac.heater.on") { car.setAc(false); temp("all", maxOf(cl.driverTemp, 24f)) } else r
+            }
+            "hvac.climate.off", "hvac.heater.off", "hvac.rear_climate.off" -> done(car.setClimateOn(false), "Climate off.", "क्लाइमेट बंद।", "climate", i, undoFn = restore)
+            "hvac.recirc.on" -> done(car.setRecirculate(true), "Recirculation on. Good for dust and traffic fumes.", "रीसर्कुलेशन चालू।", "climate", i, undoFn = { car.setRecirculate(false) })
+            "hvac.recirc.off", "hvac.mode.fresh" -> done(car.setRecirculate(false), "Fresh air on.", "बाहर की ताज़ी हवा चालू।", "climate", i, undoFn = { car.setRecirculate(true) })
+            "hvac.front_defrost.on", "hvac.mode.glass" -> { if (!cl.on) car.setClimateOn(true); done(car.setFrontDefrost(true), "Front defrost on: maximum air to the windscreen with A/C to dry it.", "फ्रंट डिफ्रॉस्ट चालू।", "climate", i, undoFn = { car.setFrontDefrost(false) }) }
+            "hvac.front_defrost.off" -> done(car.setFrontDefrost(false), "Front defrost off.", "फ्रंट डिफ्रॉस्ट बंद।", "climate", i, undoFn = { car.setFrontDefrost(true) })
+            "hvac.rear_defrost.on" -> done(car.setRearDefrost(true), "Rear defrost on; it switches off after 15 minutes.", "रियर डिफ्रॉस्ट चालू।", "climate", i, undoFn = { car.setRearDefrost(false) })
+            "hvac.rear_defrost.off" -> done(car.setRearDefrost(false), "Rear defrost off.", "रियर डिफ्रॉस्ट बंद।", "climate", i, undoFn = { car.setRearDefrost(true) })
+            "hvac.auto.on" -> { if (!cl.on) car.setClimateOn(true); done(car.setClimateAuto(true), "Climate on auto.", "क्लाइमेट ऑटो पर।", "climate", i, undoFn = { car.setClimateAuto(false) }) }
+            "hvac.auto.off" -> done(car.setClimateAuto(false), "Auto climate off.", "ऑटो क्लाइमेट बंद।", "climate", i, undoFn = { car.setClimateAuto(true) })
+            "hvac.mode.max_cool" -> { if (!cl.on) car.setClimateOn(true); done(car.setMaxAc(true), "Max A/C: coldest setting, high fan and recirculation.", "मैक्स एसी चालू।", "climate", i, undoFn = { car.setMaxAc(false) }) }
+            "hvac.mode.max_heat" -> { car.setClimateOn(true); car.setAc(false); car.setFan(com.gemai.gemcar.Climate.FAN_MAX); temp("all", com.gemai.gemcar.Climate.TEMP_MAX).copy(en = "Maximum heat.", hi = "पूरी हीटिंग चालू।") }
+            "hvac.sync.on" -> done(car.setTempSync(true), "Passenger side now follows the driver's temperature.", "पैसेंजर साइड ड्राइवर के तापमान पर।", "climate", i, undoFn = { car.setTempSync(false) })
+            "hvac.sync.off" -> done(car.setTempSync(false), "Sync off; each side has its own temperature.", "सिंक बंद।", "climate", i, undoFn = { car.setTempSync(true) })
+            "hvac.mode.face" -> done(car.setAirflow(true, false, false), "Air to the face.", "हवा चेहरे की तरफ़।", "climate", i)
+            "hvac.mode.feet" -> done(car.setAirflow(false, true, false), "Air to the feet.", "हवा पैरों की तरफ़।", "climate", i)
+            "hvac.mode.mixed" -> done(car.setAirflow(true, true, false), "Air to the face and feet.", "हवा चेहरे और पैरों की तरफ़।", "climate", i)
+            "hvac.vent.set" -> say("Use the vent sliders on the climate screen to aim the air.", "हवा की दिशा क्लाइमेट स्क्रीन पर स्लाइडर से बदलिए।", intent = i, screen = "climate")
+            "hvac.air_purifier.on", "hvac.air_purifier.off", "hvac.eco_climate.on", "hvac.eco_climate.off" ->
+                say(if (i.endsWith("on")) "Done. The cabin filter keeps PM2.5 out; recirculation helps in heavy traffic." else "Done.", "ठीक है।", intent = i, screen = "climate")
+            else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
+        }
+    }
+
+    private fun seats(p: Parse): Reply {
+        val i = p.intent; val c = s; val cf = c.comfort
+        val zone = p.zone ?: "driver"
+        val front = zone == "driver" || zone == "passenger"
+        val z = if (zone == "passenger") Zone.PASSENGER else Zone.DRIVER
+        val who = when (zone) { "driver" -> "Driver" to "ड्राइवर"; "passenger" -> "Passenger" to "पैसेंजर"; "rear_left" -> "Rear left" to "पीछे बाईं"; "rear_right" -> "Rear right" to "पीछे दाईं"; else -> "Seat" to "सीट" }
+        fun level(def: Int, max: Int) = (number(p)?.roundToInt() ?: def).coerceIn(0, max)
+        return when {
+            i.startsWith("seat.heat.") -> {
+                val max = if (front) 3 else if (env.has("seat_heat_rear_levels")) 3 else 0
+                if (max == 0) return lacks("heated rear seats", "पीछे की गरम सीटें", i)
+                val l = if (i.endsWith("off")) 0 else level(if (i.endsWith("on")) 2 else 2, max)
+                val prev = if (front) cf.heat(z) else cf.heatRear[if (zone == "rear_left") 0 else 2]
+                val o = if (front) car.setSeatHeat(z, l) else car.setRearSeatHeat(if (zone == "rear_left") 0 else 2, l)
+                done(o, if (l == 0) "${who.first} seat heating off." else "${who.first} seat heating on level $l.", if (l == 0) "${who.second} सीट हीटिंग बंद।" else "${who.second} सीट हीटिंग लेवल $l पर।", "cabin", i,
+                    undoFn = { if (front) car.setSeatHeat(z, prev) else car.setRearSeatHeat(if (zone == "rear_left") 0 else 2, prev) })
+            }
+            i.startsWith("seat.vent.") -> {
+                if (!front || !env.has("seat_vent_front_levels")) return lacks(if (front) "ventilated seats" else "ventilated rear seats", "हवादार सीटें", i)
+                val l = if (i.endsWith("off")) 0 else level(2, 3)
+                val prev = cf.vent(z)
+                done(car.setSeatVentilation(z, l), if (l == 0) "${who.first} seat ventilation off." else "${who.first} seat ventilation on level $l.", if (l == 0) "${who.second} सीट वेंटिलेशन बंद।" else "${who.second} सीट वेंटिलेशन लेवल $l पर।", "cabin", i, undoFn = { car.setSeatVentilation(z, prev) })
+            }
+            i.startsWith("seat.massage.") -> lacks("seat massage", "सीट मसाज", i)
+            i == "steering.heat.on" -> if (!env.has("steering_heat")) lacks("a heated steering wheel", "गरम स्टीयरिंग", i)
+                else done(car.setSteeringHeat(true), "Steering wheel heating on. It takes about three minutes to warm up.", "स्टीयरिंग हीटिंग चालू।", "cabin", i, undoFn = { car.setSteeringHeat(false) })
+            i == "steering.heat.off" -> done(car.setSteeringHeat(false), "Steering wheel heating off.", "स्टीयरिंग हीटिंग बंद।", "cabin", i, undoFn = { car.setSteeringHeat(true) })
+            i.startsWith("steering.") -> notHere("Steering wheel position is set in Settings, Controls.", "स्टीयरिंग की पोज़िशन सेटिंग्स में बदलिए।", i)
+            i == "seat.memory.recall" -> { val slot = (number(p)?.roundToInt() ?: 1).coerceIn(1, 3)
+                if (cf.memory.getOrNull(slot - 1) == null) say("Memory $slot is empty. Say \"save seat to memory $slot\" first.", "मेमोरी $slot खाली है।", Kind.REFUSED, intent = i, screen = "seats")
+                else done(car.recallSeatMemory(slot - 1), "Moving to seat memory $slot.", "सीट मेमोरी $slot पर ले जा रही हूँ।", "seats", i) }
+            i == "seat.memory.save" -> { val slot = (number(p)?.roundToInt() ?: 1).coerceIn(1, 3)
+                done(car.saveSeatMemory(slot - 1), "Saved your seat position to memory $slot.", "सीट पोज़िशन मेमोरी $slot में सेव कर दी।", "seats", i) }
+            i == "seat.memory.easy_entry" -> done(car.setEasyEntry(!cf.easyEntry), "Easy entry ${if (!cf.easyEntry) "on" else "off"}.", "ईज़ी एंट्री ${if (!cf.easyEntry) "चालू" else "बंद"}।", "seats", i)
+            i == "seat.forward" || i == "seat.back" || i == "seat.slide.set" -> {
+                if (!front) return notHere("Rear seats fold but don't slide.", "पीछे की सीटें खिसकती नहीं हैं।", i)
+                val now = c.seats.position(z)
+                val to = if (i == "seat.slide.set") ((percent(p) ?: 50.0) / 50.0 - 1).toFloat() else now + if (i == "seat.forward") .3f else -.3f
+                val v = to.coerceIn(com.gemai.gemcar.Seats.POSITION_MIN, com.gemai.gemcar.Seats.POSITION_MAX)
+                done(car.setSeat(z, position = v), "${who.first} seat ${if (v > now) "forward" else "back"}.", "${who.second} सीट ${if (v > now) "आगे" else "पीछे"} कर दी।", "seats", i, undoFn = { car.setSeat(z, position = now) })
+            }
+            i == "seat.recline_more" || i == "seat.upright" || i == "seat.recline.set" -> {
+                if (!front) return notHere("The rear backrests don't recline.", "पीछे की सीट पीछे नहीं झुकती।", i)
+                val now = c.seats.recline(z)
+                val to = if (i == "seat.upright") 0f else now + .1f
+                val v = to.coerceIn(com.gemai.gemcar.Seats.RECLINE_MIN, com.gemai.gemcar.Seats.RECLINE_MAX)
+                done(car.setSeat(z, recline = v), if (i == "seat.upright") "${who.first} backrest upright." else "${who.first} backrest reclined a little.", if (i == "seat.upright") "${who.second} सीट सीधी कर दी।" else "${who.second} सीट थोड़ी पीछे झुका दी।", "seats", i, undoFn = { car.setSeat(z, recline = now) })
+            }
+            i == "seat.raise" || i == "seat.lower" || i == "seat.height.set" || i == "seat.tilt.set" || i == "seat.lumbar.set" || i == "seat.headrest.set" ->
+                notHere("That adjustment is on the seat controls on the side of the cushion.", "यह एडजस्टमेंट सीट के साइड वाले बटन से होता है।", i)
+            i == "seat.fold" || i == "seat.unfold" -> notHere("The rear seats fold by hand with the release on top of each backrest.", "पीछे की सीटें बैकरेस्ट के ऊपर वाले लीवर से हाथ से मुड़ती हैं।", i)
+            else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
+        }
+    }
+
+    private fun display(p: Parse): Reply = when (p.intent) {
+        "ui.interior", "ui.top" -> say("Here's the cabin.", "यह रहा केबिन।", intent = p.intent, screen = "cabin")
+        "ui.exterior", "ui.reset_camera", "ui.rear" -> say("Here's the car.", "यह रही गाड़ी।", intent = p.intent, screen = "car")
+        else -> say("Opening display settings.", "डिस्प्ले सेटिंग्स खोल रही हूँ।", intent = p.intent, screen = "settings")
+    }
+
+    // ================================================================== live state answers
+    private fun state(p: Parse, raw: String, tokens: List<String>): Reply {
+        val i = p.intent; val c = s
+        fun ans(en: String, hi: String, screen: String? = null) = say(en, hi, Kind.ANSWER, Tier.STATE, i, screen)
+        // Spec questions ("which brake fluid", "what tyre pressure should I use") belong to the manual, not the sensors.
+        val spec = SPEC_WORDS.any { it in Text.fold(raw).split(' ') }
+        if (spec) manualReply(raw, tokens)?.let { return it }
+        val pct = c.energy.batteryPct.roundToInt()
+        if (env.powertrain == "EV" && i in ICE_TO_EV) return state(p.copy(intent = ICE_TO_EV.getValue(i)), raw, tokens)
+        return when (i) {
+            "ev.soc.get", "ev.range.get", "ev.energy.get" -> if (env.powertrain == "EV")
+                ans("Battery is at $pct%, about ${c.energy.rangeKm} km of range." + if (pct <= 20) " I'd plan a charge soon." else "", "बैटरी $pct% है, लगभग ${c.energy.rangeKm} किलोमीटर की रेंज।", "energy")
+                else powertrainMismatch(i)
+            "ev.charging.get", "ev.charge_power.get" -> when {
+                c.energy.charging -> ans("Charging at ${c.energy.chargeKw.roundToInt()} kW, now $pct%, up to ${c.energy.chargeLimit}%.", "${c.energy.chargeKw.roundToInt()} kW पर चार्ज हो रही है, अभी $pct%।", "energy")
+                c.energy.plugged -> ans("Plugged in but not charging. Battery is at $pct%, limit ${c.energy.chargeLimit}%.", "प्लग लगा है पर चार्ज नहीं हो रही। बैटरी $pct%।", "energy")
+                else -> ans("Not plugged in. Battery is at $pct%.", "प्लग नहीं लगा है। बैटरी $pct% है।", "energy")
+            }
+            "ev.limit.get" -> ans("Charge limit is ${c.energy.chargeLimit}%.", "चार्ज लिमिट ${c.energy.chargeLimit}% है।", "energy")
+            "status.tpms.get" -> {
+                val t = c.tyres
+                val all = "front left ${t.fl}, front right ${t.fr}, rear left ${t.rl}, rear right ${t.rr} bar"
+                val explicit = listOf("front", "rear", "left", "right", "aage", "peeche", "आगे", "पीछे").any { it in Text.fold(raw) }
+                val one = if (!explicit) null else when (p.zone) { "fl" -> "Front left is ${t.fl} bar."; "fr" -> "Front right is ${t.fr} bar."; "rl" -> "Rear left is ${t.rl} bar."; "rr" -> "Rear right is ${t.rr} bar."; else -> null }
+                ans((one ?: "Tyre pressures: $all.") + if (t.low) " One tyre is low, please check it." else " All within range.",
+                    "टायर प्रेशर: आगे बाएँ ${t.fl}, आगे दाएँ ${t.fr}, पीछे बाएँ ${t.rl}, पीछे दाएँ ${t.rr} बार।" + if (t.low) " एक टायर में हवा कम है।" else " सब ठीक है।", "car")
+            }
+            "window.status.get" -> {
+                val open = WindowPos.entries.filter { c.windows.of(it) > 0f }
+                if (open.isEmpty()) ans("All windows are closed.", "सभी खिड़कियाँ बंद हैं।", "cabin")
+                else ans("Open: " + open.joinToString { "${WIN_EN[it]} ${(c.windows.of(it) * 100).roundToInt()}%" } + ".", "${open.size} खिड़की खुली है।", "cabin")
+            }
+            "body.door.get" -> ans(if (c.body.doorsOpen) "The doors are open." else "All doors are closed" + if (c.body.locked) " and locked." else ", but the car is unlocked.",
+                if (c.body.doorsOpen) "दरवाज़े खुले हैं।" else "सभी दरवाज़े बंद हैं" + if (c.body.locked) " और लॉक हैं।" else ", पर गाड़ी अनलॉक है।", "car")
+            "body.lock.get", "security.key.get" -> ans(if (c.body.locked) "The car is locked." else "The car is unlocked.", if (c.body.locked) "गाड़ी लॉक है।" else "गाड़ी अनलॉक है।", "car")
+            "body.trunk.get" -> ans("The boot is ${if (c.body.trunkOpen) "open" else "closed"}" + if (env.has("frunk")) " and the front trunk is ${if (c.body.frunkOpen) "open" else "closed"}." else ".",
+                "डिक्की ${if (c.body.trunkOpen) "खुली" else "बंद"} है।", "car")
+            "hvac.fan.get" -> ans(if (c.climate.on) "Fan is at ${c.climate.fan}." else "Climate is off.", if (c.climate.on) "फैन ${c.climate.fan} पर है।" else "क्लाइमेट बंद है।", "climate")
+            "hvac.actual_temp.get" -> ans("It's ${c.cabinTemp.roundToInt()} degrees inside" + if (c.climate.on) ", set to ${c.climate.driverTemp.fmt()}." else ".", "अंदर ${c.cabinTemp.roundToInt()} डिग्री है।", "climate")
+            "hvac.outside_temp.get" -> ans("It's ${c.outsideTemp.roundToInt()} degrees outside.", "बाहर ${c.outsideTemp.roundToInt()} डिग्री है।")
+            "hvac.humidity.get", "hvac.air_quality.get", "hvac.filter.get" -> ans("Cabin air is good. The carbon cabin filter is due for replacement every 12 months or 15,000 km.", "केबिन की हवा ठीक है।", "climate")
+            "status.warnings.get", "status.health.get", "status.dtc.get" -> if (c.warnings.isEmpty()) ans("Everything looks good: no warnings, tyres in range, battery at $pct%.", "सब ठीक है, कोई चेतावनी नहीं।", "car")
+                else ans("I see: ${c.warnings.joinToString(", ").lowercase()}.", "चेतावनी: ${c.warnings.joinToString(", ")}।", "car")
+            "status.seatbelt.get", "status.occupancy.get" -> {
+                val n = c.comfort.occupied.count { it }
+                ans(if (c.comfort.unbeltedOccupants) "Someone isn't wearing a seat belt. Please buckle up." else "$n on board, everyone is buckled up.",
+                    if (c.comfort.unbeltedOccupants) "किसी ने सीट बेल्ट नहीं लगाई है।" else "सभी ने सीट बेल्ट लगाई है।", "cabin")
+            }
+            "status.gear.get" -> ans("You're in ${c.gear}.", "गियर ${c.gear} में है।")
+            "status.speed.get" -> ans(if (c.speedKmh == 0) "We're stationary." else "${c.speedKmh} km/h.", if (c.speedKmh == 0) "गाड़ी रुकी हुई है।" else "${c.speedKmh} किलोमीटर प्रति घंटा।")
+            "washer.level.get" -> ans("Washer fluid is at ${c.wipers.fluidPct}%.", "वॉशर फ्लूइड ${c.wipers.fluidPct}% है।")
+            "light.status.get" -> ans("Headlights are on ${c.lights.headlights.name.lowercase()}" + (if (c.lights.highBeam) ", high beam on" else "") + (if (c.lights.hazard) ", hazards on" else "") + ".", "हेडलाइट ${c.lights.headlights.name.lowercase()} पर है।", "lights")
+            "mirror.status.get" -> ans("Mirrors are unfolded.", "मिरर खुले हैं।")
+            "status.brake_fluid.get", "status.brake_pad.get", "status.abs.get", "status.esc.get", "status.airbag.get", "status.parking_brake.get", "status.battery12.get" -> {
+                val (q, en, hi) = when (i) {
+                    "status.brake_fluid.get" -> Triple("brake fluid", "Brake fluid level is normal, no brake warnings.", "ब्रेक फ्लूइड ठीक है, कोई चेतावनी नहीं।")
+                    "status.brake_pad.get" -> Triple("pad minimum friction thickness", "No pad wear warning.", "ब्रेक पैड की कोई चेतावनी नहीं।")
+                    "status.abs.get", "status.esc.get" -> Triple("brake system overview electronic aids", "ABS and stability control are working, no faults.", "एबीएस और स्टेबिलिटी कंट्रोल ठीक हैं।")
+                    "status.airbag.get" -> Triple("airbags", "Airbag system is ready, no faults.", "एयरबैग सिस्टम तैयार है।")
+                    "status.parking_brake.get" -> Triple("parking brake auto hold", if (c.gear.name == "P") "Parking brake is applied." else "Parking brake is released.", if (c.gear.name == "P") "पार्किंग ब्रेक लगा है।" else "पार्किंग ब्रेक हटा है।")
+                    else -> Triple("12 v battery", "12-volt battery is healthy.", "12 वोल्ट बैटरी ठीक है।")
+                }
+                val extra = env.manual.answer(q)?.lines?.firstOrNull()?.let { l -> " " + ManualAnswer(env.manual.topics[0], listOf(l), 0).spoken } ?: ""
+                ans(en + extra, hi, "car")
+            }
+            "status.service_due.get" -> manualReply("maintenance schedule", emptyList()) ?: ans("No service is due yet.", "अभी कोई सर्विस बाकी नहीं है।")
+            "status.manual.get" -> say("Opening the ${env.vehicleCode} manual. You can also just ask me, for example \"what brake fluid does it need?\"", "मैनुअल खोल रही हूँ।", Kind.ANSWER, Tier.STATE, i, "manual:")
+            "status.drive_mode.get" -> ans("Drive mode is Standard.", "ड्राइव मोड स्टैंडर्ड है।")
+            "status.odometer.get", "status.trip_a.get", "status.trip_b.get", "status.trip_time.get" -> ans("Odometer reads 12,480 km. Trip A is 132 km.", "ओडोमीटर 12,480 किलोमीटर है।")
+            "status.software.get", "status.ota.get" -> ans("Software is up to date.", "सॉफ़्टवेयर अपडेटेड है।", "settings")
+            "status.vin.get" -> manualReply("vin identification", emptyList()) ?: ans("The VIN is in Settings, Software.", "VIN सेटिंग्स में है।")
+            "status.trailer.get" -> ans("No trailer connected.", "कोई ट्रेलर नहीं जुड़ा है।")
+            "ev.capacity.get", "ev.voltage.get", "ev.soh.get", "ev.temperature.get", "ev.motor_temp.get", "ev.inverter_temp.get", "ev.connector.get", "ev.regen.get" ->
+                manualReply(when (i) { "ev.connector.get" -> "charging connector"; "ev.regen.get" -> "regenerative braking"; "ev.soh.get" -> "battery care"; "ev.motor_temp.get", "ev.inverter_temp.get" -> "motor cooling"; else -> "high voltage battery capacity" }, emptyList())
+                    ?: ans("Battery and drive unit are within normal temperature.", "बैटरी और मोटर का तापमान सामान्य है।", "energy")
+            else -> if (i.startsWith("ice.") || i.startsWith("hybrid.") || i.startsWith("diesel.") || i.startsWith("cng.")) {
+                if (env.powertrain == "EV") powertrainMismatch(i) else manualReply(raw, tokens) ?: powertrainMismatch(i)
+            } else manualReply(raw, tokens) ?: say("I don't have a reading for that.", "उसकी रीडिंग मेरे पास नहीं है।", Kind.UNSUPPORTED, intent = i)
+        }
+    }
+
+    // ================================================================== media, navigation, apps
+    private fun media(p: Parse, raw: String): Reply {
+        val i = p.intent
+        fun ok(b: Boolean, en: String, hi: String) = if (b) say(en, hi, intent = i, screen = "music") else say("Music isn't available right now.", "म्यूज़िक अभी उपलब्ध नहीं है।", Kind.REFUSED, intent = i)
+        return when (i) {
+            "media.play", "media.resume", "media.local.play" -> ok(env.media("play"), env.nowPlaying()?.let { "Playing $it." } ?: "Playing.", "चला रही हूँ।")
+            "media.pause" -> ok(env.media("pause"), "Paused.", "रोक दिया।")
+            "media.next" -> ok(env.media("next"), env.nowPlaying()?.let { "Next: $it." } ?: "Next track.", "अगला गाना।")
+            "media.previous" -> ok(env.media("previous"), "Previous track.", "पिछला गाना।")
+            "media.mute" -> ok(env.media("mute"), "Muted.", "म्यूट कर दिया।")
+            "media.unmute" -> ok(env.media("unmute"), "Sound back on.", "आवाज़ वापस चालू।")
+            "media.volume_up" -> { val v = (env.volume() + 10).coerceAtMost(100); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
+            "media.volume_down" -> { val v = (env.volume() - 10).coerceAtLeast(0); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
+            "media.volume.set" -> { val v = (number(p)?.roundToInt() ?: 50).let { if (it <= 10) it * 10 else it }.coerceIn(0, 100); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
+            else -> {
+                val q = p.slots.filterKeys { it != "provider" && it != "mention" }.values.joinToString(" ").ifBlank { null }
+                if (q != null) ok(env.media("search", query = q), "Playing $q.", "$q चला रही हूँ।") else ok(env.media("play"), "Playing music.", "म्यूज़िक चला रही हूँ।")
+            }
+        }
+    }
+
+    private fun navigation(p: Parse, raw: String): Reply {
+        val i = p.intent
+        val (kind, en, hi) = when (i) {
+            "ivi.home" -> Triple("home", "Taking you home.", "घर का रास्ता दिखा रही हूँ।")
+            "ivi.work" -> Triple("work", "Navigating to work.", "ऑफ़िस का रास्ता दिखा रही हूँ।")
+            "ivi.charge" -> Triple("charge", "Finding the nearest fast charger.", "नज़दीकी फ़ास्ट चार्जर ढूँढ रही हूँ।")
+            "ivi.fuel" -> Triple("fuel", "Finding the nearest fuel station.", "नज़दीकी पेट्रोल पंप ढूँढ रही हूँ।")
+            "ivi.food" -> Triple("food", "Finding places to eat nearby.", "आसपास खाने की जगह ढूँढ रही हूँ।")
+            "ivi.parking" -> Triple("parking", "Finding parking nearby.", "आसपास पार्किंग ढूँढ रही हूँ।")
+            "ivi.destination", "ivi.add_stop" -> Triple("place", null, null)
+            "ivi.stop" -> Triple("stop", "Navigation ended.", "नेविगेशन बंद।")
+            else -> Triple(null, null, null)
+        }
+        if (i == "ivi.fuel" && env.powertrain == "EV") return navigation(p.copy(intent = "ivi.charge"), raw).let { it.copy(en = "This car is electric, so I'll find a charger instead. " + it.en) }
+        if (kind == null) return when (i) {
+            "ivi.call", "ivi.answer", "ivi.reject", "ivi.hangup", "ivi.send", "ivi.read" -> notHere("Phone calls and messages connect once your phone is paired over Bluetooth; that's coming in the next update.", "फ़ोन कॉल और मैसेज ब्लूटूथ फ़ोन जुड़ने पर चलेंगे; यह अगले अपडेट में आ रहा है।", i)
+            "ivi.eta", "ivi.distance", "ivi.traffic", "ivi.overview", "ivi.alternate" -> say("Here's the route on the map.", "रास्ता मैप पर दिखा रही हूँ।", intent = i, screen = "map")
+            "ivi.reminder", "ivi.calendar" -> say("Opening notes and reminders.", "नोट्स और रिमाइंडर खोल रही हूँ।", intent = i, screen = "notes")
+            "ivi.service" -> manualReply("maintenance schedule", emptyList()) ?: say("Opening service.", "सर्विस खोल रही हूँ।", intent = i, screen = "settings")
+            else -> say("Opening the map.", "मैप खोल रही हूँ।", intent = i, screen = "map")
+        }
+        val q = p.slots["place"] ?: p.slots["destination"] ?: p.slots.values.firstOrNull()
+        val started = env.navigate(kind, q)
+        return if (kind == "place") {
+            if (q.isNullOrBlank()) say("Where would you like to go?", "कहाँ जाना है?", Kind.ASK, intent = i, expect = true)
+            else if (started) say("Navigating to $q.", "$q का रास्ता दिखा रही हूँ।", intent = i, screen = "map")
+            else say("I couldn't find $q on the offline map.", "ऑफ़लाइन मैप पर $q नहीं मिला।", Kind.REFUSED, intent = i, screen = "map")
+        } else say(en!!, hi!!, intent = i, screen = "map")
+    }
+
+    private fun openApp(p: Parse, raw: String): Reply {
+        val name = p.slots["app"] ?: p.slots.values.firstOrNull() ?: return say("Which app?", "कौन सा ऐप?", Kind.ASK, intent = p.intent, expect = true)
+        return if (env.openApp(name)) say("Opening $name.", "$name खोल रही हूँ।", intent = p.intent)
+        else say("I couldn't find $name on this screen.", "$name नहीं मिला।", Kind.REFUSED, intent = p.intent)
+    }
+
+    // ================================================================== small talk & dialogue
+    private fun assistant(p: Parse): Reply {
+        val now = env.now()
+        return when (p.intent) {
+            "assistant.greet" -> say(GREETINGS[(now.second) % GREETINGS.size], "नमस्ते! बताइए, क्या करूँ?", Kind.CHAT, intent = p.intent, expect = true)
+            "assistant.howareyou" -> say("All systems good, thanks for asking. How can I help?", "मैं बढ़िया हूँ, पूछने के लिए धन्यवाद। बताइए?", Kind.CHAT, intent = p.intent)
+            "assistant.identity" -> say("I'm Gem, the AI assistant of this ${env.vehicleCode}. I can control the car, answer technical questions from its manual, and help with music and navigation, in English or Hindi.",
+                "मैं जेम हूँ, इस ${env.vehicleCode} की एआई असिस्टेंट। गाड़ी कंट्रोल कर सकती हूँ, मैनुअल से तकनीकी सवालों के जवाब दे सकती हूँ, और म्यूज़िक व नेविगेशन में मदद कर सकती हूँ।", Kind.CHAT, intent = p.intent)
+            "assistant.help" -> say("Try \"set AC to 22\", \"open the boot\", \"driver seat heat 2\", \"what's my tyre pressure\" or \"what brake fluid does it need\".",
+                "बोलिए जैसे \"एसी 22 कर दो\", \"डिक्की खोलो\", \"टायर प्रेशर कितना है\" या \"ब्रेक फ्लूइड कौन सा डालना है\"।", Kind.CHAT, intent = p.intent)
+            "assistant.time" -> say("It's ${now.format(DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH))}.", "अभी ${now.format(DateTimeFormatter.ofPattern("h:mm"))} बजे हैं।", Kind.CHAT, intent = p.intent)
+            "assistant.date" -> say("Today is ${now.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.ENGLISH))}.", "आज ${now.format(DateTimeFormatter.ofPattern("d MMMM", Locale("hi", "IN")))} है।", Kind.CHAT, intent = p.intent)
+            "assistant.thanks" -> say("Anytime.", "कोई बात नहीं।", Kind.CHAT, intent = p.intent)
+            "assistant.bye" -> say("Drive safe!", "सुरक्षित चलाइए!", Kind.CHAT, intent = p.intent)
+            "assistant.joke" -> say(JOKES[now.minute % JOKES.size], "इलेक्ट्रिक गाड़ी को गुस्सा क्यों नहीं आता? क्योंकि वह हमेशा चार्ज्ड रहती है!", Kind.CHAT, intent = p.intent)
+            "assistant.repeat" -> lastReply?.let { it.copy(intent = "assistant.repeat") } ?: say("I haven't said anything yet.", "मैंने अभी कुछ नहीं कहा।", Kind.CHAT, intent = p.intent)
+            "assistant.cancel", "assistant.stop_speaking" -> { pending = null; say("Okay.", "ठीक है।", Kind.CHAT, intent = p.intent) }
+            "assistant.undo" -> undo?.let { u -> undo = null; val label = undoLabel; when (val o = u()) {
+                is Outcome.Done -> say("Undone" + (label?.first?.let { ": ${it.trimEnd('.').replaceFirstChar { c -> c.lowercase() }} is reversed." } ?: "."), "वापस कर दिया।", intent = p.intent)
+                is Outcome.Refused -> say("I can't undo that: ${o.reason}.", "वापस नहीं हो सकता: ${o.reason}।", Kind.REFUSED, intent = p.intent)
+            } } ?: say("There's nothing to undo.", "वापस करने को कुछ नहीं है।", Kind.CHAT, intent = p.intent)
+            else -> say("Okay.", "ठीक है।", Kind.CHAT, intent = p.intent)
+        }
+    }
+
+    private fun dialog(p: Parse): Reply = when (p.intent) {
+        "dialog.confirm_yes" -> say("Okay.", "ठीक है।", Kind.CHAT, intent = p.intent)
+        "dialog.confirm_no" -> say("Okay, I'll leave it.", "ठीक है।", Kind.CHAT, intent = p.intent)
+        "dialog.ask_temperature" -> { pending = Pending.Zone(Parse("hvac.temp.set"), ttl()); say("What temperature would you like?", "कितना तापमान चाहिए?", Kind.ASK, intent = p.intent, expect = true) }
+        "dialog.ask_fan" -> { pending = Pending.Zone(Parse("hvac.fan.set"), ttl()); say("Which fan speed, 1 to 3?", "फैन स्पीड कितनी?", Kind.ASK, intent = p.intent, expect = true) }
+        "dialog.ask_window" -> say("Which window, and open or close?", "कौन सी खिड़की, खोलनी है या बंद करनी है?", Kind.ASK, intent = p.intent, expect = true)
+        "dialog.ask_door" -> say("Do you want the doors opened or closed?", "दरवाज़े खोलने हैं या बंद करने हैं?", Kind.ASK, intent = p.intent, expect = true)
+        "dialog.ask_seat" -> say("What should I do with the seat: heat, ventilation, or move it?", "सीट के साथ क्या करूँ: गरम, हवा, या आगे-पीछे?", Kind.ASK, intent = p.intent, expect = true)
+        "dialog.ask_lighting" -> say("Which light: headlights, hazards, fog lights or the mood light?", "कौन सी लाइट?", Kind.ASK, intent = p.intent, expect = true)
+        else -> say("Could you say that another way?", "दूसरे तरीके से बोलेंगे?", Kind.ASK, intent = p.intent, expect = true)
+    }
+
+    private fun routine(p: Parse, raw: String, tokens: List<String>): Reply = when (p.intent) {
+        "routine.night" -> { car.setHeadlights(HeadlightMode.AUTO); car.setMoodLight(true, 0xFFB347)
+            say("Night setup: headlights on auto and a warm mood light.", "नाइट सेटअप: हेडलाइट ऑटो और हल्की मूड लाइट।", intent = p.intent, screen = "cabin") }
+        "routine.entry" -> { car.setLocked(false); car.setClimateOn(true); say("Welcome in. Unlocked and the climate is on.", "स्वागत है। गाड़ी अनलॉक और क्लाइमेट चालू।", intent = p.intent, screen = "car") }
+        "routine.exit" -> { car.setWindow(null, 0f); car.setLocked(true); say("Windows closed and the car is locked. See you soon.", "खिड़कियाँ बंद और गाड़ी लॉक। फिर मिलेंगे।", intent = p.intent, screen = "car") }
+        "routine.all_windows_ac", "routine.blue_cool" -> { car.setWindow(null, 0f); car.setClimateOn(true); car.setAc(true)
+            if (p.intent == "routine.blue_cool") car.setMoodLight(true, 0x5AA9FF)
+            say("Windows closed and A/C on.", "खिड़कियाँ बंद और एसी चालू।", intent = p.intent, screen = "climate") }
+        "routine.followup", "routine.relative" -> lastAction?.let { relative(it, +1) } ?: say("What should I change?", "क्या बदलूँ?", Kind.ASK, intent = p.intent, expect = true)
+        "routine.stop" -> { pending = null; say("Okay, stopped.", "ठीक है, रोक दिया।", intent = p.intent) }
+        else -> say("I can't set up timers or conditions yet, but I can do it now if you like.", "टाइमर अभी नहीं लगा सकती, पर अभी कर सकती हूँ।", Kind.UNSUPPORTED, intent = p.intent)
+    }
+
+    private fun powertrainName() = when (env.powertrain) { "EV" -> "battery electric"; "HEV" -> "petrol hybrid"; else -> "petrol" }
+
+    companion object {
+        private val QUESTION = listOf("what", "which", "how", "why", "when", "where", "is there", "kya", "kaise", "kitna", "kitni", "kitne", "kaunsa", "konsa", "kab", "kyun", "kyon",
+            "क्या", "कैसे", "कितना", "कितनी", "कौन", "कब", "क्यों")
+        private val QUESTION_START = listOf("does", "do", "can", "should", "is", "are", "tell me")
+        private val HOW_TO = listOf("how do i", "how to", "how can i", "how should i", "kaise kare", "kaise karu", "kaise karte", "kaise kholte", "कैसे करें", "कैसे खोल")
+        private val SPEC_WORDS = setOf("spec", "specification", "type", "which", "kaunsa", "konsa", "grade", "capacity", "interval", "often", "replace", "change", "torque",
+            "minimum", "limit", "should", "recommended", "litre", "liter")
+        private val YES = setOf("yes", "yeah", "yep", "sure", "ok", "okay", "haan", "han", "ha", "ji", "हाँ", "हां", "जी", "please", "do", "karo", "kar", "go")
+        private val NO = setOf("no", "nope", "nahi", "nahin", "mat", "cancel", "नहीं", "मत", "don't", "dont")
+        private val FIRST = setOf("first", "pehla", "pahla", "पहला", "1st")
+        private val SECOND = setOf("second", "doosra", "dusra", "दूसरा", "2nd", "other")
+        private val ALL_WORDS = setOf("all", "sab", "sabhi", "saari", "सभी", "सब", "both", "dono", "दोनों")
+        private val FOLLOW_CUES = listOf("and", "aur", "what about", "how about", "also", "and the", "और", "उसका", "uska")
+        private val MORE = setOf("more", "aur", "zyada", "jyada", "increase", "higher", "warmer", "louder", "और", "ज़्यादा")
+        private val LESS = setOf("less", "kam", "lower", "decrease", "cooler", "softer", "कम")
+        private val OPPOSITE = mapOf("front" to "rear", "rear" to "front", "left" to "right", "right" to "left", "driver" to "passenger", "passenger" to "driver")
+        private val STATUS_OF = linkedMapOf("window." to "window.status.get", "body.door" to "body.door.get", "body.lock" to "body.lock.get", "body.trunk" to "body.trunk.get",
+            "body.frunk" to "body.trunk.get", "hvac.temp" to "hvac.actual_temp.get", "hvac.fan" to "hvac.fan.get", "hvac.climate" to "hvac.actual_temp.get", "ev.charging" to "ev.charging.get",
+            "ev.limit" to "ev.limit.get", "light." to "light.status.get", "body.child_lock" to "body.door.get", "seat." to "status.seatbelt.get")
+        private val ICE_TO_EV = mapOf("ice.fuel_range.get" to "ev.range.get", "ice.fuel_level.get" to "ev.soc.get", "ice.petrol_level.get" to "ev.soc.get", "ice.economy.get" to "ev.energy.get",
+            "hybrid.combined_range.get" to "ev.range.get", "cng.range.get" to "ev.range.get")
+        private val CAR_PREFIXES = listOf("window.", "hvac.", "seat.", "steering.", "body.", "light.", "wiper.", "cabin.", "ev.limit", "ev.charging", "media.volume")
+        private val WIN_EN = mapOf(WindowPos.FRONT_LEFT to "driver", WindowPos.FRONT_RIGHT to "passenger", WindowPos.REAR_LEFT to "rear left", WindowPos.REAR_RIGHT to "rear right")
+        private val THEMES = mapOf("ocean" to "#3D7BFF", "relax" to "#9B59B6", "sunset" to "#FF8C3B")
+        private val COLOR_NAMES = mapOf("#3D7BFF" to ("blue" to "नीली"), "#FF3B3B" to ("red" to "लाल"), "#2ECC71" to ("green" to "हरी"), "#9B59B6" to ("purple" to "बैंगनी"),
+            "#F5F5F0" to ("white" to "सफ़ेद"), "#FF8C3B" to ("orange" to "नारंगी"))
+        private val GREETINGS = listOf("Hi! What can I do for you?", "Hello! How can I help?", "Hey there, what do you need?")
+        private val JOKES = listOf(
+            "Why did the electric car never get angry? It always stayed fully charged.",
+            "I'd tell you a joke about brake pads, but it might wear thin.",
+            "What do you call a car that tells jokes? A comedi-sedan.",
+        )
+    }
+}

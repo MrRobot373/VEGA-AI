@@ -1,0 +1,72 @@
+package com.gemai.gemvoice
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** The conversations the client demo relies on. Each pair: what is said, words the reply must contain. */
+class BrainTest {
+    private fun check(b: GemBrain, said: String, vararg must: String): Reply {
+        val r = b.handle(said)
+        must.forEach { assertTrue("\"$said\" → \"${r.text}\" should contain \"$it\"", r.text.contains(it, ignoreCase = true)) }
+        return r
+    }
+
+    @Test fun evConversation() {
+        val env = FakeEnv(); val b = brain(env)
+        check(b, "set the temperature to 22", "22")
+        check(b, "and the passenger side to 24", "Passenger", "24")
+        assertEquals(24f, env.car.state.value.climate.passengerTemp)
+        check(b, "is the car locked", "locked"); assertTrue(env.car.state.value.body.locked)
+        check(b, "open the driver window", "unlock it")
+        check(b, "yes", "Unlocked"); assertEquals(1f, env.car.state.value.windows.fl)
+        check(b, "driver seat heat 2", "level 2"); assertEquals(2, env.car.state.value.comfort.heatDriver)
+        check(b, "open the boot", "boot"); check(b, "undo", "Undone"); assertFalse(env.car.state.value.body.trunkOpen)
+        check(b, "close the windows and turn on the AC", "Closing the windows", "A/C on")
+        check(b, "open the fuel door", "charge port"); check(b, "yes", "Charge port open")
+        check(b, "volume up", "Volume 60")
+        check(b, "find a petrol pump", "charger")
+    }
+
+    @Test fun technicalAnswers() {
+        val b = brain()
+        check(b, "what brake fluid does my car need", "DOT 4")
+        check(b, "how often should I change the brake fluid", "2 years")
+        check(b, "brake pad minimum thickness", "2.0 mm")
+        check(b, "and the rear", "Rear disc", "18")
+        check(b, "what is the wheel nut torque", "175 Nm")
+        check(b, "what tyre pressure should I use", "2.9")
+        check(b, "my brakes are squealing", "squeal")
+        check(b, "steering wheel shakes when braking", "runout")
+        check(b, "how long does fast charging take", "27 min")
+        check(b, "what is the battery capacity", "60.0 kWh")
+        check(b, "how much can it tow", "1000 kg")
+        check(b, "wading depth", "300 mm")
+        check(b, "ब्रेक फ्लूइड कौन सा है", "DOT 4")
+        check(b, "engine oil kab change karna hai", "इलेक्ट्रिक")
+    }
+
+    @Test fun liveState() {
+        val b = brain()
+        check(b, "what's my tyre pressure", "front left", "rear right")
+        check(b, "how much range do I have", "km")
+        check(b, "gaadi ka battery kitna hai", "%")
+        check(b, "is any window open", "closed")
+    }
+
+    @Test fun unknownGoesToAi() {
+        val r = brain().handle("what is the meaning of life")
+        assertTrue(r.needsAi); assertTrue(r.aiContext!!.contains("GMS SE EV"))
+    }
+
+    @Test fun petrolCar() {
+        val env = FakeEnv("PET", "GMS GT PET").apply { features -= setOf("frunk", "charge_port") }
+        val b = brain(env)
+        check(b, "what engine oil does it need", "0W-20")
+        check(b, "what is the oil capacity", "5.7")
+        check(b, "open the frunk", "doesn't have")
+        check(b, "what gearbox does it have", "dual-clutch")
+        check(b, "how do I use launch control", "launch")
+    }
+}

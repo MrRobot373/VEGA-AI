@@ -295,7 +295,7 @@ Rear camber | −1°30′ ± 30′
 Rear toe | +0°10′ ± 07′ per side
 Ride height | Measure at kerb weight with full fuel, tyres at normal pressure
 Calibrate the steering-angle sensor and front camera after alignment.
-# Wheels and tyres
+# Wheels, tyres and pressures
 Tyre size | 235/35 R19 91Y XL
 Rim | 19 × 8J ET49
 Bolt pattern (PCD) | 5 × 112
@@ -313,7 +313,7 @@ Low-pressure warning | below 1.9 bar
 - Rotate tyres every 10,000 km front to rear on the same side (directional tyres).
 - Replace tyres older than 6 years even if tread remains (date code: last four digits, week and year).
 - Fit tyres of the same size, load index and speed rating on all four wheels.
-# Tyre pressure monitoring
+# TPMS sensors and warnings
 Direct sensors in each wheel report pressure and temperature to the vehicle card and Settings, Monitor.
 - A warning shows when any tyre is below 1.9 bar or loses pressure quickly.
 - After inflating, drive for a few minutes: the reading updates and the warning clears.

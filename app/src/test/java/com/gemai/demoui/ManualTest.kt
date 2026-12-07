@@ -27,7 +27,7 @@ class ManualTest {
         assertTrue(t.size > 40)
         assertEquals("Brake pads and discs", ManualStore.search(t, "brake pad minimum thickness").first().title)
         assertEquals("Brake fluid", ManualStore.search(t, "breaks fluid").first().title)
-        assertEquals("Wheels and tyres", ManualStore.search(t, "wheel nut torque").first().title)
+        assertEquals("Wheels, tyres and pressures", ManualStore.search(t, "wheel nut torque").first().title)
         assertTrue(ManualStore.search(t, "tire pressure").first().title.contains("yre"))
     }
 }
