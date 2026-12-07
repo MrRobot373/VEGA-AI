@@ -170,8 +170,12 @@ fun ControlBar(m: Cockpit) {
 @Composable
 fun DockOverlays(m: Cockpit) {
     val st = LocalStage.current
-    m.feedback?.let { text ->
-        Box(Modifier.at(0, st.stageH - 74, st.w, 56.4), contentAlignment = Alignment.Center) {
+    // The toast fades and rises in, and fades out with its last text.
+    val last = remember { arrayOfNulls<String>(1) }
+    m.feedback?.let { last[0] = it }
+    val ta by androidx.compose.animation.core.animateFloatAsState(if (m.feedback != null) 1f else 0f, androidx.compose.animation.core.tween(220), label = "toast")
+    if (ta > 0f) (m.feedback ?: last[0])?.let { text ->
+        Box(Modifier.at(0, st.stageH - 74 + (1f - ta) * 14f, st.w, 56.4).graphicsLayer { alpha = ta }, contentAlignment = Alignment.Center) {
             BasicText(text, Modifier.boxShadow(RoundedCornerShape(14f.dpx), css("#0005"), dy = 8f, blur = 24f)
                 .background(css("#252a30f2"), RoundedCornerShape(14f.dpx))
                 .padding2(25f, 15f), style = ts(22f, css("#e6e9ed"), tabular = true), softWrap = false)

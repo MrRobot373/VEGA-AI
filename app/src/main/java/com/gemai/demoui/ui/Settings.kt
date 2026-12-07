@@ -245,7 +245,8 @@ private fun NavTree(m: Cockpit) {
             Abs(50, 60 + i * 88, 360, 68, Modifier.alpha(a).clip(RoundedCornerShape(10f.dpx))
                 .then(if (selected) Modifier.background(Tok.NavItemSelected) else Modifier)
                 .button { m.settingsPage = i }) {
-                Img(navIcons[i], 30, 9, 50, 50)
+                if (i < 9) Img(navIcons[i], 30, 9, 50, 50)
+                else androidx.compose.foundation.Canvas(Modifier.at(30, 9, 50, 50)) { navGlyph(label, androidx.compose.ui.graphics.Color.White) }
                 Txt(label, 100, 20.5, ts(18f, lineHeight = 27f, tabular = false))
             }
         }

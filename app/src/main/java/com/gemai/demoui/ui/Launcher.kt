@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -90,9 +91,9 @@ private fun AppTile(m: Cockpit, e: AppEntry, w: Float) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(14.dpx))
             val dim = if (e.installed) 1f else .4f
-            Box(Modifier.size(80.dpx).alpha(dim).clip(RoundedCornerShape(20f.dpx)).background(if (icon == null) tileBg else Color.Transparent), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(80.dpx).alpha(dim).clip(RoundedCornerShape(20f.dpx)).then(if (icon == null) Modifier.background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(css("#ffffff1f"), css("#ffffff0a")))).border(1.dpx, css("#ffffff14"), RoundedCornerShape(20f.dpx)) else Modifier), contentAlignment = Alignment.Center) {
                 if (icon != null) Image(icon, null, Modifier.size(80.dpx), contentScale = ContentScale.Fit)
-                else BasicText(e.letter.uppercase(), style = ts(34f, css("#cfd8e3"), weight = 500, lineHeight = 40f), softWrap = false)
+                else AppGlyph(e.id, 44f)
             }
             Spacer(Modifier.height(10.dpx))
             BasicText(e.label, Modifier.width((w - 12).dpx).alpha(dim), style = ts(17f, css("#dfe4ea"), lineHeight = 22f, align = TextAlign.Center), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -108,7 +109,7 @@ fun RecentSlot(m: Cockpit) {
     val icon = remember(e.id) { m.apps.icon(e) }
     Abs(1848, 34, 52, 52, Modifier.clip(RoundedCornerShape(14f.dpx)).press { m.openApp(e) }) {
         if (icon != null) Image(icon, null, Modifier.size(52.dpx), contentScale = ContentScale.Fit)
-        else Box(Modifier.size(52.dpx).background(tileBg), contentAlignment = Alignment.Center) { BasicText(e.letter, style = ts(24f), softWrap = false) }
+        else Box(Modifier.size(52.dpx).background(tileBg), contentAlignment = Alignment.Center) { AppGlyph(e.id, 30f) }
     }
 }
 
