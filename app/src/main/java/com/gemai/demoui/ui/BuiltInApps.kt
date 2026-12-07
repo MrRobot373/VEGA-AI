@@ -53,6 +53,8 @@ fun BuiltInApps(m: Cockpit) {
             when (shown) {
                 "notes" -> NotesApp(m)
                 "manual" -> ManualApp(m)
+                "phone" -> PhoneApp(m)
+                "messages" -> MessagesApp(m)
             }
             Abs(1276, 16, 48, 48, Modifier.press(pressed = .92f) { m.builtInApp = null }.clip(androidx.compose.foundation.shape.CircleShape).background(css("#ffffff0c"))) {
                 Txt("✕", 0, 10, ts(24f, css("#aeb4bc"), lineHeight = 28f, align = TextAlign.Center), w = 48)

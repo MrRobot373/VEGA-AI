@@ -38,14 +38,15 @@ fun PresenterPanel(m: Cockpit) {
     val c = m.car
     Abs(0, 0, st.w, st.h, Modifier.background(css("#000000aa")).tap { m.presenterOpen = false })
     Abs((st.w - 1000) / 2, (st.stageH - 800) / 2, 1000, 800, Modifier.background(css("#1b1d20"), RoundedCornerShape(24f.dpx)).tap { }) {
-        Txt(if (m.presenterTab == 0) "Presenter controls" else "Management", 40, 28, ts(30f, weight = 500, lineHeight = 36f))
+        Txt(if (m.presenterTab == 0 || m.presenterTab == 2) "Presenter controls" else "Management", 40, 28, ts(30f, weight = 500, lineHeight = 36f))
         Txt("Hidden from clients. Long-press the gear letter to open.", 40, 70, ts(17f, Color(0x80FFFFFF), lineHeight = 22f))
-        for ((k, label) in listOf("Car", "Vehicles", "Gem AI").withIndex()) {
-            Box(Modifier.at(490f + k * 160f, 28, 150, 48).clip(RoundedCornerShape(24f.dpx)).background(css(if (m.presenterTab == k) "#ffffff30" else "#ffffff10")).press { m.presenterTab = k },
+        for ((k, label) in listOf("Car", "Vehicles", "Phone", "Gem AI").withIndex()) {
+            Box(Modifier.at(370f + k * 152f, 28, 142, 48).clip(RoundedCornerShape(24f.dpx)).background(css(if (m.presenterTab == k) "#ffffff30" else "#ffffff10")).press { m.presenterTab = k },
                 contentAlignment = Alignment.Center) { BasicText(label, style = ts(18f, lineHeight = 24f), softWrap = false) }
         }
         if (m.presenterTab == 1) { Vehicles(m); return@Abs }
-        if (m.presenterTab == 2) { Management(m); return@Abs }
+        if (m.presenterTab == 2) { PhoneDemo(m); return@Abs }
+        if (m.presenterTab == 3) { Management(m); return@Abs }
         var row = 0
         @Composable fun line(label: String, vararg items: Pair<String, () -> Unit>) {
             val y = 120 + row * 80; row++
@@ -71,6 +72,36 @@ fun PresenterPanel(m: Cockpit) {
         Txt(if (m.voice.handsFree) "Hands-free on: Gem listens for \"Hey Gem\" (Google may beep)." else "Hands-free off: tap Ask Gem to talk.",
             530, 120 + 8 * 80 + 14, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 440)
     }
+}
+
+/** Presenter › Phone: show the call, message and SOS screens without a real phone, and set who SOS reaches. */
+@Composable
+private fun PhoneDemo(m: Cockpit) {
+    @Composable fun pill(x: Number, y: Number, w: Number, label: String, on: Boolean = false, f: () -> Unit) {
+        Box(Modifier.at(x, y, w, 54).clip(RoundedCornerShape(14f.dpx)).background(css(if (on) "#3e6ae1" else "#ffffff1c")).press { f() }, contentAlignment = Alignment.Center) {
+            BasicText(label, style = ts(18f, lineHeight = 24f), softWrap = false, maxLines = 1)
+        }
+    }
+    Txt("PHONE DEMO", 40, 124, ts(16f, Color(0xFF7FA8FF), 600, lineHeight = 20f, spacing = 1.2f))
+    Txt(if (m.caps.canCall) "This tablet has a SIM: calls and SMS are real." else "No SIM in this tablet: calls and SMS are simulated and marked as a demo.",
+        40, 150, ts(17f, Color(0x99FFFFFF), lineHeight = 23f), w = 920)
+    Txt("Show", 40, 222, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    pill(250, 208, 220, "Incoming call") { m.presenterOpen = false; m.demoIncomingCall() }
+    pill(482, 208, 220, "New message") { m.presenterOpen = false; m.demoMessage() }
+    pill(714, 208, 220, "Test SOS") { m.presenterOpen = false; m.startSos() }
+    var num by remember { mutableStateOf(m.emergencyNumber) }
+    Txt("SOS number", 40, 302, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    Box(Modifier.at(250, 288, 220, 54).clip(RoundedCornerShape(14f.dpx)).background(css("#0e0f11")).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+        BasicTextField(num, { v -> num = v.filter { it.isDigit() || it == '+' }.take(15); if (num.isNotBlank()) m.emergencyNumber = num }, Modifier.fillMaxWidth(),
+            textStyle = ts(20f, lineHeight = 26f), cursorBrush = SolidColor(Color.White), singleLine = true)
+    }
+    for ((k, n) in listOf("112", "108", "100").withIndex()) pill(482 + k * 120, 288, 108, n, m.emergencyNumber == n) { num = n; m.emergencyNumber = n }
+    Txt("SOS contact", 40, 382, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    Txt(m.emergencyContact.ifBlank { "None: pick who gets the SOS text with the car's location" }, 250, 384, ts(17f, Color(0x99FFFFFF), lineHeight = 22f), w = 700)
+    m.contacts.take(10).forEachIndexed { k, c ->
+        pill(250 + (k % 4) * 180, 420 + (k / 4) * 66, 168, c.name.substringBefore(' '), m.emergencyContact == c.name) { m.emergencyContact = if (m.emergencyContact == c.name) "" else c.name }
+    }
+    Txt("Gem says \"SOS\", \"emergency\" or \"help me\" to start the 5-second countdown; \"cancel\" stops it.", 40, 640, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 920)
 }
 
 /**

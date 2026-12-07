@@ -75,6 +75,23 @@ interface BrainEnv {
     fun navigate(kind: String, query: String?): Boolean = false
     fun openApp(name: String): Boolean = false
     fun now(): LocalDateTime = LocalDateTime.now()
+
+    // Phone and messages. Defaults mean "no phone here".
+    /** The saved contact name for a spoken one ("mom", "priya"), or null when nobody matches. */
+    fun contact(spoken: String): String? = null
+    /** Calls the contact; false when calls are not possible. */
+    fun call(name: String): Boolean = false
+    fun answerCall(): Boolean = false
+    /** Ends or declines the current call; false when there is none. */
+    fun hangUp(): Boolean = false
+    /** Sends a message; returns how it went ("whatsapp", "telegram", "sms" or "demo"), or null when it could not be sent. */
+    fun sendMessage(name: String, body: String, app: String?): String? = null
+    /** Unread messages as (from, text), newest first, optionally only from one app. */
+    fun messages(app: String?): List<Pair<String, String>> = emptyList()
+    /** Upcoming calendar entries, already worded ("Design review at 3:00 PM"). */
+    fun agenda(): List<String> = emptyList()
+    /** Starts the SOS countdown; false when it is not available. */
+    fun sos(): Boolean = false
 }
 
 /**
@@ -93,6 +110,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         data class Zone(val p: Parse, override val expires: Long) : Pending
         data class Confirm(val p: Parse, val alt: Parse?, override val expires: Long) : Pending
         data class Suggest(val p: Parse, override val expires: Long) : Pending
+        /** Waiting for who to call or message. */
+        data class Who(val intent: String, val body: String?, val app: String?, override val expires: Long) : Pending
+        /** Waiting for what to write to [name]. */
+        data class Body(val name: String, val app: String?, override val expires: Long) : Pending
     }
 
     private var pending: Pending? = null
@@ -115,6 +136,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private fun ttl() = clock() + 25_000
 
     fun cancelPending() { pending = null }
+
+    /** The mic button in a message thread: the next thing said becomes the message to [name]. */
+    fun dictateTo(name: String, app: String? = null): Reply {
+        pending = Pending.Body(name, app, clock() + 40_000)
+        return say("What should I tell $name?", "$name को क्या लिखूँ?", Kind.ASK, intent = "ivi.send", expect = true)
+    }
 
     /** Forgets the conversation (for example when the app switches to another car). */
     fun reset() {
@@ -145,6 +172,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             pending = null
             if (p.expires >= clock()) resolvePending(p, raw, tokens)?.let { return it }
         }
+        if (isSos(raw)) return sos()
+        if (CALENDAR.containsMatchIn(Text.fold(raw))) return agenda()
         val parse = nlu.parse(raw)
         if (parse.slots["wakeOnly"] == "true") return say("Yes? How can I help?", "जी, बताइए?", Kind.CHAT, intent = "assistant.wake", expect = true)
         followUp(raw, tokens, parse)?.let { return it }
@@ -281,6 +310,17 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                     else execute(p.p, raw, tokens)
                 }
                 else -> null
+            }
+            is Pending.Who -> when {
+                isNo(words) || words.any { it in CANCEL } -> say("Okay, cancelled.", "ठीक है, रद्द किया।", Kind.CHAT)
+                else -> {
+                    val name = raw.trim().trimEnd('.', '?', '!')
+                    if (p.intent == "ivi.call") call(name) else message(name, p.body, p.app)
+                }
+            }
+            is Pending.Body -> when {
+                words.size <= 2 && (isNo(words) || words.any { it in CANCEL }) -> say("Okay, not sent.", "ठीक है, नहीं भेजा।", Kind.CHAT)
+                else -> message(p.name, raw.trim(), p.app)
             }
             is Pending.Zone -> {
                 val m = nlu.mentionOf(tokens)
@@ -508,6 +548,55 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     }
 
     private fun lacks(en: String, hi: String, intent: String) = say("This ${env.vehicleCode} doesn't have $en.", "इस ${env.vehicleCode} में $hi नहीं है।", Kind.UNSUPPORTED, intent = intent)
+
+    // ================================================================== phone, messages, calendar, SOS
+    private fun call(spoken: String): Reply {
+        val name = env.contact(spoken)
+            ?: return say("I couldn't find $spoken in your contacts.", "कॉन्टैक्ट्स में $spoken नहीं मिला।", Kind.REFUSED, intent = "ivi.call")
+        return if (env.call(name)) say("Calling $name.", "$name को कॉल कर रही हूँ।", intent = "ivi.call", screen = "call")
+        else say("Calls aren't available on this screen yet.", "इस स्क्रीन से अभी कॉल नहीं हो सकती।", Kind.UNSUPPORTED, intent = "ivi.call")
+    }
+
+    private fun message(spoken: String, body: String?, app: String?): Reply {
+        val name = env.contact(spoken)
+            ?: return say("I couldn't find $spoken in your contacts.", "कॉन्टैक्ट्स में $spoken नहीं मिला।", Kind.REFUSED, intent = "ivi.send")
+        if (body.isNullOrBlank()) {
+            pending = Pending.Body(name, app, clock() + 40_000)
+            return say("What should I tell $name?", "$name को क्या लिखूँ?", Kind.ASK, intent = "ivi.send", expect = true)
+        }
+        val via = env.sendMessage(name, body, app)
+            ?: return say("I couldn't send that message.", "मैसेज नहीं भेज पाई।", Kind.REFUSED, intent = "ivi.send")
+        val how = when (via) { "whatsapp" -> " on WhatsApp"; "telegram" -> " on Telegram"; "sms" -> " by SMS"; "demo" -> " (demo: no SIM or chat app here)"; else -> "" }
+        val howHi = when (via) { "whatsapp" -> " व्हाट्सएप पर"; "telegram" -> " टेलीग्राम पर"; "sms" -> " SMS से"; "demo" -> " (डेमो)"; else -> "" }
+        return say("Sent to $name$how: \"$body\".", "$name को$howHi भेज दिया: \"$body\"।", intent = "ivi.send")
+    }
+
+    private fun readMessages(app: String?): Reply {
+        val list = env.messages(app)
+        if (list.isEmpty()) return say("No new messages.", "कोई नया मैसेज नहीं है।", Kind.ANSWER, intent = "ivi.read")
+        val top = list.take(3)
+        val en = (if (list.size == 1) "One new message. " else "${list.size} new messages. ") + top.joinToString(" ") { "${it.first} says: ${it.second}." }
+        val hi = (if (list.size == 1) "एक नया मैसेज। " else "${list.size} नए मैसेज। ") + top.joinToString(" ") { "${it.first}: ${it.second}।" }
+        return say(en, hi, Kind.ANSWER, intent = "ivi.read")
+    }
+
+    private fun agenda(): Reply {
+        val list = env.agenda()
+        if (list.isEmpty()) return say("Your calendar is clear for the next two days.", "अगले दो दिन कैलेंडर ख़ाली है।", Kind.ANSWER, intent = "ivi.calendar")
+        val en = "Coming up: " + list.take(3).joinToString("; ") + "."
+        return say(en, "आगे: " + list.take(3).joinToString("; ") + "।", Kind.ANSWER, intent = "ivi.calendar")
+    }
+
+    private fun isSos(raw: String): Boolean {
+        val w = " " + Text.fold(raw).replace(Regex("[.,!?]"), " ").replace(Regex("\\s+"), " ").trim() + " "
+        if (SOS_NOT.any { " $it" in w }) return false
+        return SOS_WORDS.any { " $it " in w } || w.trim() in SOS_ALONE
+    }
+
+    private fun sos(): Reply =
+        if (env.sos()) say("Starting SOS. I'll call emergency services and text your emergency contact in 5 seconds. Say cancel to stop.",
+            "SOS शुरू। 5 सेकंड में इमरजेंसी नंबर पर कॉल और आपके इमरजेंसी कॉन्टैक्ट को मैसेज जाएगा। रोकने के लिए कैंसल बोलें।", intent = "ivi.sos", screen = "sos")
+        else say("Emergency calling isn't set up on this screen. Please dial 112.", "इस स्क्रीन पर इमरजेंसी कॉल सेट नहीं है। कृपया 112 डायल करें।", Kind.UNSUPPORTED, intent = "ivi.sos")
 
     private fun notHere(en: String, hi: String, intent: String) = say(en, hi, Kind.UNSUPPORTED, intent = intent)
 
@@ -944,9 +1033,14 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         }
         if (i == "ivi.fuel" && env.powertrain == "EV") return navigation(p.copy(intent = "ivi.charge"), raw).let { it.copy(en = "This car is electric, so I'll find a charger instead. " + it.en) }
         if (kind == null) return when (i) {
-            "ivi.call", "ivi.answer", "ivi.reject", "ivi.hangup", "ivi.send", "ivi.read" -> notHere("Phone calls and messages connect once your phone is paired over Bluetooth; that's coming in the next update.", "फ़ोन कॉल और मैसेज ब्लूटूथ फ़ोन जुड़ने पर चलेंगे; यह अगले अपडेट में आ रहा है।", i)
+            "ivi.call" -> p.slots["contact"]?.let { call(it) } ?: run { pending = Pending.Who(i, null, p.slots["app"], ttl()); say("Who should I call?", "किसे कॉल करूँ?", Kind.ASK, intent = i, expect = true) }
+            "ivi.send" -> p.slots["contact"]?.let { message(it, p.slots["body"], p.slots["app"]) } ?: run { pending = Pending.Who(i, p.slots["body"], p.slots["app"], ttl()); say("Who should I send it to?", "किसे भेजूँ?", Kind.ASK, intent = i, expect = true) }
+            "ivi.answer" -> if (env.answerCall()) say("Answering.", "कॉल उठा रही हूँ।", intent = i, screen = "call") else say("There's no incoming call.", "कोई कॉल नहीं आ रही।", Kind.REFUSED, intent = i)
+            "ivi.reject", "ivi.hangup" -> if (env.hangUp()) say(if (i == "ivi.reject") "Declined." else "Call ended.", if (i == "ivi.reject") "कॉल काट दी।" else "कॉल ख़त्म।", intent = i) else say("There's no call right now.", "अभी कोई कॉल नहीं है।", Kind.REFUSED, intent = i)
+            "ivi.read" -> readMessages(p.slots["app"])
+            "ivi.calendar" -> agenda()
             "ivi.eta", "ivi.distance", "ivi.traffic", "ivi.overview", "ivi.alternate" -> say("Here's the route on the map.", "रास्ता मैप पर दिखा रही हूँ।", intent = i, screen = "map")
-            "ivi.reminder", "ivi.calendar" -> say("Opening notes and reminders.", "नोट्स और रिमाइंडर खोल रही हूँ।", intent = i, screen = "notes")
+            "ivi.reminder" -> say("Opening notes and reminders.", "नोट्स और रिमाइंडर खोल रही हूँ।", intent = i, screen = "notes")
             "ivi.service" -> manualReply("maintenance schedule", emptyList()) ?: say("Opening service.", "सर्विस खोल रही हूँ।", intent = i, screen = "settings")
             else -> say("Opening the map.", "मैप खोल रही हूँ।", intent = i, screen = "map")
         }
@@ -1025,6 +1119,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val SPEC_WORDS = setOf("spec", "specification", "type", "which", "kaunsa", "konsa", "grade", "capacity", "interval", "often", "replace", "change", "torque",
             "minimum", "limit", "should", "recommended", "litre", "liter")
         private val YES = setOf("yes", "yeah", "yep", "sure", "ok", "okay", "haan", "han", "ha", "ji", "हाँ", "हां", "जी", "please", "do", "karo", "kar", "go")
+        private val CALENDAR = Regex("\\b(calendar|agenda|my (next )?meetings?|my appointments?|my schedule)\\b|कैलेंडर|मीटिंग")
+        private val CANCEL = setOf("cancel", "stop", "never", "rehne", "chhodo", "रहने", "छोड़ो", "कैंसल")
+        private val SOS_WORDS = listOf("sos", "emergency", "call ambulance", "ambulance bulao", "accident", "i've had an accident", "बचाओ", "bachao", "एक्सीडेंट", "इमरजेंसी", "एम्बुलेंस")
+        private val SOS_ALONE = setOf("help", "help me", "help help", "मदद", "मदद करो", "madad", "madad karo")
+        /** Manual and feature questions that only mention the word. */
+        private val SOS_NOT = listOf("brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "call feature")
         private val NO = setOf("no", "nope", "nahi", "nahin", "mat", "cancel", "नहीं", "मत", "don't", "dont")
         private val FIRST = setOf("first", "pehla", "pahla", "पहला", "1st")
         private val SECOND = setOf("second", "doosra", "dusra", "दूसरा", "2nd", "other")

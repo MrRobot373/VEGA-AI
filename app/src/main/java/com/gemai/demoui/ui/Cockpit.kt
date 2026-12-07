@@ -35,6 +35,7 @@ private fun CockpitContent(m: Cockpit, onGrant: (String) -> Unit) {
             DockMusic(m)
             BuiltInApps(m)
             StatusBar(m.expanded, m.locked, m.system.clock, m.hazard, m.system.fixed)
+            NotificationBell(m)
             VoiceButton(m)
             Handle(viz) { m.toggleExpanded() }
             ClimatePanel(m)
@@ -42,6 +43,10 @@ private fun CockpitContent(m: Cockpit, onGrant: (String) -> Unit) {
             ControlBar(m)
             PanelDismiss(m)
             DockOverlays(m)
+            NotificationCentre(m)
+            IncomingBanner(m)
+            CallScreen(m)
+            SosOverlay(m)
             VoiceOverlay(m)
             AppTray(m)
             ScreenCleaning(m)

@@ -39,7 +39,13 @@ import com.gemai.gemcar.Zone
 import kotlin.math.max
 import kotlin.math.min
 
-data class Song(val title: String, val artist: String, val duration: Int, val color: Long)
+data class Song(val title: String, val artist: String, val duration: Int, val color: Long, val local: com.gemai.demoui.platform.LocalTrack? = null)
+
+/** What the player shows: Gem's demo songs, a song file on the tablet, or another app's media session. */
+data class Track(
+    val title: String, val artist: String, val duration: Float, val elapsed: Float, val playing: Boolean, val color: Long,
+    val art: androidx.compose.ui.graphics.ImageBitmap?, val cover: Int?, val source: String, val external: Boolean,
+)
 
 val songs = listOf(
     Song("Under Mount Fuji", "Eason Chan", 259, 0xFF856747),
@@ -212,6 +218,60 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     var musicPanel by mutableStateOf<String?>(null) // "player" | "search"
     var musicQuery by mutableStateOf("")
     val favorites = mutableStateListOf<Int>()
+    /** Songs in the player: the tablet's own music when there is any, otherwise Gem's demo songs. */
+    var library by mutableStateOf(songs)
+        private set
+    val localMusic = com.gemai.demoui.platform.LocalMusic(app).also { it.onDone = { skip(1) } }
+    val hasLocalMusic: Boolean get() = library.firstOrNull()?.local != null
+    /** Another app's session is followed while it plays, or after the user controlled it. */
+    private var followExt by mutableStateOf(false)
+    val ext: com.gemai.demoui.platform.ExtMedia? get() = com.gemai.demoui.platform.MediaHub.ext?.takeIf { it.playing || followExt }
+
+    val track: Track get() {
+        ext?.let { e ->
+            return Track(e.title, e.artist, (e.durationMs / 1000f).coerceAtLeast(1f), elapsed.coerceAtMost(e.durationMs / 1000f), e.playing, 0xFF5A6E8C,
+                e.art, null, "Playing from ${e.app}", true)
+        }
+        val i = songIndex.coerceIn(0, library.lastIndex)
+        val s = library[i]
+        return Track(s.title, s.artist, s.duration.toFloat(), elapsed, playing, s.color, null, if (s.local == null) com.gemai.demoui.ui.songCovers.getOrNull(i) else null,
+            if (s.local == null) "Demo playback · No audio" else "On this tablet", false)
+    }
+
+    /** Reloads the tablet's music (after the permission is granted). */
+    fun loadLocalMusic() {
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val found = localMusic.tracks()
+            val palette = listOf(0xFF856747, 0xFF557B89, 0xFF7D8870, 0xFF575777, 0xFFA66951, 0xFF6B5A7D)
+            val list = found.mapIndexed { k, t -> Song(t.title, t.artist, (t.durationMs / 1000).toInt(), palette[k % palette.size], t) }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                if (list.isEmpty() || list.map { it.local?.id } == library.map { it.local?.id }) return@withContext
+                localMusic.stop(); library = list; songIndex = 0; elapsed = 0f; playing = false; favorites.clear()
+            }
+        }
+    }
+
+    fun playPause() {
+        ext?.let { e -> followExt = true; if (e.playing) com.gemai.demoui.platform.MediaHub.pause() else com.gemai.demoui.platform.MediaHub.play(); return }
+        playMusic(!playing)
+    }
+
+    fun playMusic(on: Boolean) {
+        val e = ext
+        if (e != null) { followExt = true; if (on) com.gemai.demoui.platform.MediaHub.play() else com.gemai.demoui.platform.MediaHub.pause(); return }
+        playing = on
+        val s = library.getOrNull(songIndex)?.local ?: return
+        if (!on) localMusic.pause() else if (localMusic.active) localMusic.resume() else localMusic.play(s, (elapsed * 1000).toInt())
+    }
+
+    fun seekTo(seconds: Float) {
+        ext?.let { com.gemai.demoui.platform.MediaHub.seek((seconds * 1000).toLong()); elapsed = seconds; return }
+        elapsed = seconds
+        if (library.getOrNull(songIndex)?.local != null && localMusic.active) localMusic.seek((seconds * 1000).toInt())
+    }
+
+    /** Plays Gem's own player (demo or tablet music), pausing another app if it was playing. */
+    private fun takeOver() { if (ext?.playing == true) com.gemai.demoui.platform.MediaHub.pause(); followExt = false }
 
     // Navigate
     /** Size of the map view in design pixels; set by the screen so the camera limits follow the screen shape. */
@@ -453,9 +513,11 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun openApp(e: AppEntry) {
         appToastOpen = false
         if (e.builtIn && e.pkg == null) {
-            if (e.id == "notes" || e.id == "manual") { goHome(); builtInApp = e.id } else flash("${e.label} opens in a later update")
+            if (e.id == "music") { goHome(); musicOpen = true } else { goHome(); builtInApp = e.id }
             return
         }
+        // Phone and Messages open Gem's own screens (made for driving); the phone's apps stay one tap away there.
+        if (e.id == "phone" || e.id == "messages") { goHome(); builtInApp = e.id; return }
         if (!e.installed) { apps.openStore(e); flash("${e.label} is not installed"); return }
         if (apps.launch(e)) recentApp = e else flash("Could not open ${e.label}")
     }
@@ -529,9 +591,12 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
                 val now = System.nanoTime()
                 val delta = (now - last) / 1e9f
                 last = now
-                if (playing) {
+                val x = ext
+                if (x != null) elapsed = x.positionNow() / 1000f
+                else if (playing && hasLocalMusic) { if (localMusic.active) elapsed = localMusic.positionMs / 1000f }
+                else if (playing) {
                     val e = elapsed + delta
-                    if (e >= songs[songIndex].duration) { songIndex = (songIndex + 1) % songs.size; elapsed = 0f } else elapsed = e
+                    if (e >= library[songIndex].duration) { songIndex = (songIndex + 1) % library.size; elapsed = 0f } else elapsed = e
                 }
             }
         }
@@ -563,6 +628,121 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     // ---- ControlBar
     fun toggleFrontDefrost() { flash("Front defrost ${if (frontDefrost) "off" else "on"}"); frontDefrost = !frontDefrost }
     fun toggleRearDefrost() { flash("Rear defrost ${if (rearDefrost) "off" else "on"}"); rearDefrost = !rearDefrost }
+    // ---- Device: tablet music, contacts, calendar (reloaded when permissions change)
+    var contacts by mutableStateOf(com.gemai.demoui.platform.Contacts.demo)
+        private set
+    var events by mutableStateOf<List<com.gemai.demoui.platform.Event>>(emptyList())
+        internal set
+    val calendarAllowed: Boolean get() = androidx.core.content.ContextCompat.checkSelfPermission(getApplication(), android.Manifest.permission.READ_CALENDAR) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    val contactsReal: Boolean get() = com.gemai.demoui.platform.Contacts.allowed(getApplication())
+    fun refreshDevice() {
+        loadLocalMusic()
+        viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            val c = com.gemai.demoui.platform.Contacts.load(getApplication())
+            val e = com.gemai.demoui.platform.Agenda.upcoming(getApplication())
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { contacts = c; events = e }
+        }
+    }
+
+    // ---- Phone, messages, SOS
+    /** A call in progress. [demo] when the tablet has no SIM (shown as a demo call); [connectedAt] once answered. */
+    data class CallState(val name: String, val number: String, val demo: Boolean, val incoming: Boolean = false, val connectedAt: Long? = null, val muted: Boolean = false, val speaker: Boolean = true)
+    var call by mutableStateOf<CallState?>(null)
+    val phone = com.gemai.demoui.platform.Phone(app)
+    /** Messages sent from Gem (shown in Messages; on a tablet without SIM or reply action they stay here as a demo). */
+    data class Sent(val to: String, val text: String, val time: Long, val via: String)
+    val sent = mutableStateListOf<Sent>()
+    var phoneTab by mutableIntStateOf(0)
+    var messageThread by mutableStateOf<String?>(null)
+    var notificationsOpen by mutableStateOf(false)
+    /** SOS countdown start (ms), or null. */
+    var sosAt by mutableStateOf<Long?>(null)
+    var sosSent by mutableStateOf<String?>(null)
+    var emergencyNumber: String get() = prefs["sosNumber"] as? String ?: "112"; set(v) { prefs["sosNumber"] = v }
+    var emergencyContact: String get() = prefs["sosContact"] as? String ?: ""; set(v) { prefs["sosContact"] = v }
+
+    fun findContact(spoken: String) = com.gemai.demoui.platform.Contacts.find(contacts, spoken)
+
+    data class Recent(val name: String, val number: String, val time: Long, val incoming: Boolean)
+    val recentCalls = mutableStateListOf<Recent>()
+
+    fun startCall(name: String, number: String) {
+        recentCalls.add(0, Recent(name, number, System.currentTimeMillis(), false))
+        val real = phone.call(number, caps)
+        call = CallState(name, number, demo = !real)
+        if (!real) viewModelScope.launch { delay(2200); call?.takeIf { it.number == number && it.connectedAt == null }?.let { call = it.copy(connectedAt = System.currentTimeMillis()) } }
+    }
+
+    fun hangUp() {
+        val c = call
+        if (c != null && !c.demo || c == null) com.gemai.demoui.platform.Notifications.callAction(answer = false)
+        call = null
+    }
+
+    fun answerCall(): Boolean {
+        call?.takeIf { it.incoming }?.let { call = it.copy(connectedAt = System.currentTimeMillis()); if (!it.demo) com.gemai.demoui.platform.Notifications.callAction(true); return true }
+        return com.gemai.demoui.platform.Notifications.callAction(answer = true)
+    }
+
+    /** Presenter: a pretend incoming call so the call screens can be shown without a phone. */
+    fun demoIncomingCall() {
+        val c = contacts.firstOrNull { it.starred } ?: contacts.first()
+        call = CallState(c.name, c.number, demo = true, incoming = true)
+        recentCalls.add(0, Recent(c.name, c.number, System.currentTimeMillis(), true))
+    }
+    /** Presenter: a pretend WhatsApp message, to show the banner, read-aloud and reply. */
+    fun demoMessage() {
+        val c = contacts.firstOrNull { it.starred } ?: contacts.first()
+        val texts = listOf("Are you on your way?", "Call me when you're free", "Dinner at 8 tonight?", "Reached the office. Where are you?")
+        com.gemai.demoui.platform.Notifications.demo(c.name, texts[(System.currentTimeMillis() / 1000 % texts.size).toInt()])
+    }
+    fun toggleCallMute() { call = call?.let { it.copy(muted = !it.muted) } }
+    fun toggleCallSpeaker() { call = call?.let { it.copy(speaker = !it.speaker) } }
+
+    /**
+     * Sends a message the best way available: the person's own chat app (reply button on their last message), then SMS
+     * from this tablet's SIM, then a demo entry. Returns how it went ("WhatsApp", "SMS", "demo").
+     */
+    fun sendMessage(name: String, number: String?, text: String): String {
+        val note = com.gemai.demoui.platform.Notifications.messagesFrom(name).firstOrNull { it.canReply }
+        val via = when {
+            note != null && com.gemai.demoui.platform.Notifications.reply(getApplication(), note, text) -> note.app
+            number != null && phone.sms(number, text, caps) -> "SMS"
+            else -> "demo"
+        }
+        sent.add(0, Sent(name, text, System.currentTimeMillis(), via))
+        return via
+    }
+
+    fun startSos() { sosSent = null; sosAt = System.currentTimeMillis() }
+    fun cancelSos() { sosAt = null; sosSent = null }
+    /** After the countdown: dial the emergency number and text the emergency contact with the car's position. */
+    fun fireSos() {
+        sosAt = null
+        val where = phone.whereAmI()
+        val text = "SOS from ${profile.name}: I need help." + (where?.let { " Location: $it" } ?: "")
+        val contact = emergencyContact.takeIf { it.isNotBlank() }?.let { findContact(it) ?: com.gemai.demoui.platform.Contact(it, it) }
+        val via = contact?.let { sendMessage(it.name, it.number, text) }
+        val dialled = phone.dialEmergency(emergencyNumber, caps)
+        sosSent = buildString {
+            append(if (dialled) "Dialling $emergencyNumber" else "Demo: would call $emergencyNumber")
+            if (contact != null) append(if (via == "demo") " · demo SMS to ${contact.name}" else " · message sent to ${contact.name} via $via")
+            if (where == null) append(" · location off")
+        }
+    }
+
+    /** Hands the route to Google Maps (real turn-by-turn) when it is installed; otherwise any maps app. */
+    fun openInMaps(query: String, drive: Boolean = true): Boolean {
+        val ctx = getApplication<Application>()
+        val q = android.net.Uri.encode(query)
+        val tries = listOf(
+            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(if (drive) "google.navigation:q=$q" else "geo:0,0?q=$q")).setPackage("com.google.android.apps.maps"),
+            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("geo:0,0?q=$q")),
+        )
+        for (i in tries) if (runCatching { ctx.startActivity(i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)); true }.getOrDefault(false)) return true
+        flash("No maps app on this tablet"); return false
+    }
+
     private fun flash(text: String) {
         feedback = text; feedbackKey++
         feedbackJob?.cancel()
@@ -572,8 +752,15 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun toggleMute() { if (volume > 0) { previousVolume = volume; volume = 0 } else volume = previousVolume }
 
     // ---- Music
-    fun skip(direction: Int) { songIndex = (songIndex + direction + songs.size) % songs.size; elapsed = 0f }
-    fun selectSong(i: Int) { songIndex = i; elapsed = 0f; playing = true }
+    fun skip(direction: Int) {
+        ext?.let { followExt = true; if (direction > 0) com.gemai.demoui.platform.MediaHub.next() else com.gemai.demoui.platform.MediaHub.previous(); return }
+        selectSong((songIndex + direction + library.size) % library.size)
+    }
+    fun selectSong(i: Int) {
+        takeOver()
+        songIndex = i.coerceIn(0, library.lastIndex); elapsed = 0f; playing = true
+        library[songIndex].local?.let { localMusic.play(it) }
+    }
     fun toggleFavorite() { if (songIndex in favorites) favorites.remove(songIndex) else favorites.add(songIndex) }
 
     // ---- Navigate

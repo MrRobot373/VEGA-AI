@@ -25,6 +25,13 @@ import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     private val model: Cockpit by lazy { ViewModelProvider(this)[Cockpit::class.java] }
+    /** Gem's small bar over other apps (back to Gem, play/pause, mic). */
+    private val dock by lazy {
+        com.gemai.demoui.platform.OverlayDock(applicationContext, MainActivity::class.java).apply {
+            onPlayPause = { model.playPause() }
+            isPlaying = { model.track.playing }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,11 +55,23 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.hasCategory(Intent.CATEGORY_HOME)) model.goHome()
+        if (intent.getBooleanExtra(com.gemai.demoui.platform.OverlayDock.EXTRA_LISTEN, false)) model.voice.tap()
     }
+
+    override fun onStart() { super.onStart(); dock.hide() }
+
+    /** Leaving Gem for another app: show the dock over it (when allowed). */
+    override fun onStop() {
+        super.onStop()
+        if (!isChangingConfigurations && !isFinishing) dock.show()
+    }
+
+    override fun onDestroy() { dock.hide(); super.onDestroy() }
 
     override fun onResume() {
         super.onResume()
         model.refreshCaps()
+        model.refreshDevice()
     }
 
     private fun grant(what: String) {
@@ -60,6 +79,9 @@ class MainActivity : ComponentActivity() {
             "home" -> model.apps.openHomeSettings()
             "overlay" -> startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
             "notif" -> startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+            "phone" -> ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.READ_CONTACTS, Manifest.permission.CALL_PHONE, Manifest.permission.SEND_SMS,
+                Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION), 2)
+            "media" -> ActivityCompat.requestPermissions(this, arrayOf(model.localMusic.permission, Manifest.permission.READ_CALENDAR), 3)
             "mic" -> ActivityCompat.requestPermissions(this, if (android.os.Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.POST_NOTIFICATIONS) else arrayOf(Manifest.permission.RECORD_AUDIO), 1)
         }
     }
@@ -67,5 +89,6 @@ class MainActivity : ComponentActivity() {
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         model.refreshCaps()
+        model.refreshDevice()
     }
 }

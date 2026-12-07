@@ -445,7 +445,10 @@ private fun RoutePanel(m: Cockpit) {
                 BasicText("Start navigation", style = ts(23f, css("#172333"), weight = 500), softWrap = false)
             }
         }
-        Txt("Demo route", 0, 559, ts(13f, css("#6e7d8e"), spacing = 3f, align = TextAlign.Center), w = 440)
+        // The route here is a demo; real turn-by-turn goes to Google Maps (or any maps app).
+        Abs(60, 548, 320, 40, Modifier.press(.96f) { m.openInMaps(dest.name + if (dest.detail.isNotBlank()) ", " + dest.detail else "") }) {
+            Txt("Demo route · Open in Maps ›", 0, 11, ts(13f, css("#8fb4dd"), spacing = 1.5f, align = TextAlign.Center), w = 320)
+        }
     }
 }
 

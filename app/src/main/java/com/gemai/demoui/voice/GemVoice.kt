@@ -1,5 +1,6 @@
 package com.gemai.demoui.voice
 
+import com.gemai.demoui.platform.Notifications
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.compose.runtime.getValue
@@ -14,7 +15,6 @@ import com.gemai.demoui.model.NavigationMode
 import com.gemai.demoui.model.PlaceKind
 import com.gemai.demoui.model.mapPlaces
 import com.gemai.demoui.model.pageNames
-import com.gemai.demoui.model.songs
 import com.gemai.gemcar.GemCar
 import com.gemai.demoui.platform.AiSettings
 import com.gemai.gemvoice.AiAnswerer
@@ -80,24 +80,29 @@ class GemVoice(private val m: Cockpit) {
             ?: ManualIndex(m.manual).also { manualIndex = m.vehicleId to it }
         override fun media(action: String, value: Int?, query: String?): Boolean {
             when (action) {
-                "play" -> m.playing = true
-                "pause" -> m.playing = false
-                "next" -> { m.skip(1); m.playing = true }
-                "previous" -> { m.skip(-1); m.playing = true }
+                "play" -> m.playMusic(true)
+                "pause" -> m.playMusic(false)
+                "next" -> { m.skip(1); if (m.ext == null) m.playMusic(true) }
+                "previous" -> { m.skip(-1); if (m.ext == null) m.playMusic(true) }
                 "volume" -> m.setVol(value ?: m.volume)
                 "mute" -> if (m.volume > 0) m.toggleMute()
                 "unmute" -> if (m.volume == 0) m.toggleMute()
                 "search" -> {
-                    val q = query.orEmpty().lowercase()
-                    val i = songs.indexOfFirst { q in it.title.lowercase() || q in it.artist.lowercase() || it.title.lowercase() in q }
-                    if (i >= 0) m.selectSong(i) else m.playing = true
+                    val q = query.orEmpty().lowercase().trim()
+                    val i = m.library.indexOfFirst { q.isNotEmpty() && (q in it.title.lowercase() || q in it.artist.lowercase() || it.title.lowercase() in q) }
+                    when {
+                        i >= 0 -> m.selectSong(i)
+                        // Not in Gem's library: ask the music app that is open (Spotify, YouTube Music) to find it.
+                        q.isNotEmpty() && com.gemai.demoui.platform.MediaHub.ext != null -> com.gemai.demoui.platform.MediaHub.playSearch(q)
+                        else -> m.playMusic(true)
+                    }
                 }
                 else -> return false
             }
             return true
         }
         override fun volume(): Int = m.volume
-        override fun nowPlaying(): String? = songs.getOrNull(m.songIndex)?.let { "${it.title} by ${it.artist}" }
+        override fun nowPlaying(): String? = m.track.let { t -> "${t.title}${if (t.artist.isNotBlank()) " by ${t.artist}" else ""}" + if (t.external) " (${t.source.removePrefix("Playing from ").let { "on $it" }})" else "" }
         override fun navigate(kind: String, query: String?): Boolean {
             if (kind == "stop") { m.resetNavigation(); return true }
             val place = when (kind) {
@@ -106,7 +111,7 @@ class GemVoice(private val m: Cockpit) {
                 "charge" -> mapPlaces.firstOrNull { it.kind == PlaceKind.Charging }
                 else -> query?.lowercase()?.let { q -> mapPlaces.firstOrNull { q in it.name.lowercase() || it.name.lowercase() in q || q in it.detail.lowercase() } }
                     ?: mapPlaces.firstOrNull { p -> kind in p.kind.name.lowercase() }
-            } ?: return false
+            } ?: return kind == "place" && !query.isNullOrBlank() && m.openInMaps(query)
             m.goHome(); m.choosePlace(place); m.startNavigation()
             return true
         }
@@ -114,6 +119,24 @@ class GemVoice(private val m: Cockpit) {
             val e = m.appList.firstOrNull { it.label.lowercase().contains(name.lowercase()) } ?: return false
             m.openApp(e); return true
         }
+        override fun contact(spoken: String): String? = m.findContact(spoken)?.name
+        override fun call(name: String): Boolean {
+            val c = m.findContact(name) ?: return false
+            m.startCall(c.name, c.number); return true
+        }
+        override fun answerCall(): Boolean = m.answerCall()
+        override fun hangUp(): Boolean = (m.call != null).also { m.hangUp() }
+        override fun sendMessage(name: String, body: String, app: String?): String =
+            m.sendMessage(name, m.findContact(name)?.number, body).lowercase().let { if (it == "demo" || it == "sms") it else if ("whats" in it) "whatsapp" else if ("telegram" in it) "telegram" else it }
+        override fun messages(app: String?): List<Pair<String, String>> = Notifications.messagesFrom()
+            .filter { app == null || it.app.lowercase().replace(" ", "").contains(app) }
+            .map { it.title to it.text }
+        override fun agenda(): List<String> = m.events.take(3).map { e ->
+            val t = java.time.Instant.ofEpochMilli(e.begin).atZone(java.time.ZoneId.systemDefault())
+            val day = when (t.toLocalDate()) { java.time.LocalDate.now() -> ""; java.time.LocalDate.now().plusDays(1) -> " tomorrow"; else -> " on " + t.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH) }
+            "${e.title} at ${t.format(java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH))}$day"
+        }
+        override fun sos(): Boolean { m.startSos(); return true }
     }
 
     private val brain: GemBrain by lazy {
@@ -179,6 +202,11 @@ class GemVoice(private val m: Cockpit) {
     /** Text from the microphone, the presenter panel or tests. */
     fun handle(text: String) {
         if (text.isBlank()) { stop(); return }
+        if (m.sosAt != null && Regex("(?i)cancel|stop|no|false alarm|ruko|nahi|mat|रुको|नहीं|मत|कैंसल").containsMatchIn(text)) {
+            m.cancelSos(); brain.cancelPending()
+            visible = true; heard = text
+            val r = Reply("SOS cancelled.", "SOS रद्द कर दिया।"); reply = r; say(r, listenAfter = false); return
+        }
         visible = true; heard = text; phase = VoicePhase.THINKING; hideJob?.cancel()
         m.viewModelScope.launch {
             var r = brain.handle(text)
@@ -224,6 +252,21 @@ class GemVoice(private val m: Cockpit) {
         mutedJob?.cancel()
         if (speakerOn) output.speak(spoken(r.text), r.lang)
         else mutedJob = m.viewModelScope.launch { delay((1200L + r.text.length * 45L).coerceAtMost(7000L)); afterSpeech() }
+    }
+
+    /** Voice dictation for a message to [name]: Gem asks what to write, then sends what is said. */
+    fun dictate(name: String) {
+        visible = true; hideJob?.cancel(); heard = ""
+        val r = brain.dictateTo(name); reply = r
+        say(r, listenAfter = true)
+    }
+
+    /** Reads something out without being asked (an incoming message), unless Gem is busy or muted. */
+    fun announce(en: String, hi: String) {
+        if (!speakerOn || phase != VoicePhase.IDLE && phase != VoicePhase.WAKE) return
+        visible = true; hideJob?.cancel(); heard = ""
+        val r = Reply(en, hi); reply = r
+        say(r, listenAfter = false)
     }
 
     /** Mic switch: off stops any listening and the "Hey Gem" loop until it is turned back on. */
@@ -289,6 +332,7 @@ class GemVoice(private val m: Cockpit) {
             target == "settings" -> page("Controls")
             target == "music" -> { m.goHome(); m.musicOpen = true }
             target == "notes" -> { m.goHome(); m.builtInApp = "notes" }
+            target == "messages" -> { m.goHome(); m.builtInApp = "messages" }
             target == "map" || target == "car" -> m.goHome()
             target.startsWith("manual:") -> { m.goHome(); m.manualQuery = target.removePrefix("manual:"); m.manualTopic = 0; m.builtInApp = "manual" }
         }

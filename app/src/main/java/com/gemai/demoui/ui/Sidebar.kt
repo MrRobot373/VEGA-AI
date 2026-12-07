@@ -34,7 +34,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.foundation.text.BasicText
 import com.gemai.demoui.R
 import com.gemai.demoui.model.Cockpit
-import com.gemai.demoui.model.songs
 
 val songCovers = listOf(R.drawable.art_album_cover, R.drawable.art_sunny_day, R.drawable.art_the_meaning_of_travel, R.drawable.art_brightest_star_in_the_night_sky, R.drawable.art_sunset_boulevard)
 
@@ -60,11 +59,15 @@ fun Sidebar(m: Cockpit, viz: Float) {
 
         // NowPlaying / TirePressure carousel
         val slide by animateFloatAsState(-m.cardIndex * 580f, tween(600, easing = EaseOut), label = "card")
+        val deck = buildList<@Composable () -> Unit> {
+            add { NowPlaying(m) }
+            add { TirePressure(m) }
+            if (m.has("charging_card")) add { ChargingCard(m) }
+            if (m.events.isNotEmpty()) add { CalendarCard(m) }
+        }
         Abs(bottomCenter, top, 580, 160, Modifier.clip(RoundedCornerShape(0))) {
             Box(Modifier.graphicsLayer { translationX = slide }) {
-                Abs(20, 0, 540, 160) { NowPlaying(m) }
-                Abs(600, 0, 540, 160) { TirePressure(m) }
-                if (m.has("charging_card")) Abs(1180, 0, 540, 160) { ChargingCard(m) }
+                deck.forEachIndexed { i, card -> Abs(20 + i * 580, 0, 540, 160) { card() } }
             }
         }
         if (progress > 0f) {
@@ -72,7 +75,7 @@ fun Sidebar(m: Cockpit, viz: Float) {
                 NavigateCard(onNavigate = { m.openNavigation("search") }, onHome = { m.openNavigation("home") }, onWork = { m.openNavigation("work") })
             }
         }
-        val cards = if (m.has("charging_card")) 3 else 2
+        val cards = deck.size
         if (m.cardIndex >= cards) m.cardIndex = 0
         for (i in 0 until cards) {
             Abs(276 - (cards - 2) * 10 + i * 20 + bottomCenter, 1044 + st.dy, 8, 24, Modifier.tap { m.cardIndex = i }) {
@@ -121,24 +124,24 @@ fun SpeedCard(gear: Char = 'P', speed: Int = 0, battery: Int = 100, power: Float
 
 @Composable
 fun NowPlaying(m: Cockpit, expandedPlayer: Boolean = false, onExpand: () -> Unit = { m.musicPanel = "player" }) {
-    val song = songs[m.songIndex]
-    val progress = (m.elapsed / song.duration).coerceIn(0f, 1f)
+    val song = m.track
+    val progress = (song.elapsed / song.duration).coerceIn(0f, 1f)
     Box(Modifier.at(0, 0, 540, if (expandedPlayer) 100 else 160).let { if (expandedPlayer) it else it.clip(RoundedCornerShape(10f.dpx)).background(Tok.NavTree) }) {
         val y0 = if (expandedPlayer) -79f else 0f
         if (!expandedPlayer) {
             Abs(0, 0, 540, 79, Modifier.tap(onExpand))
-            Img(songCovers[m.songIndex], 0, 0, 84, 79, scale = ContentScale.Crop)
+            TrackArt(m, null, 0, 0, 84, 79)
             Txt(song.title, 98, 13.5, ts(20f, lineHeight = 28f), w = 422, maxLines = 1)
             Txt(song.artist, 98, 41.5, ts(16f, lineHeight = 24f), w = 422, maxLines = 1)
         }
         Abs(0, 79 + y0, 540, 3, Modifier.background(Tok.Divider))
         Abs(0, 79 + y0, 540 * progress, 3, Modifier.background(Tok.White, RoundedCornerShape(2f.dpx)))
-        Abs(0, 70 + y0, 540, 21, Modifier.seekBar(540f) { m.elapsed = it * song.duration })
+        Abs(0, 70 + y0, 540, 21, Modifier.seekBar(540f) { m.seekTo(it * song.duration) })
         val by = if (expandedPlayer) 24f + (100 - 24 - 64) / 2f else 79 + 8.5f
         val xs = listOf(20f, 133f, 246f, 359f, 472f)
         Abs(xs[0], by, 48, 64, Modifier.press { m.skip(-1) }) { Img(R.drawable.ctl_previous, 0, 8, 48, 48) }
-        Abs(xs[1], by, 48, 64, Modifier.press { m.playing = !m.playing }) {
-            if (m.playing) Img(R.drawable.ctl_pause, 0, 8, 48, 48) else PlaySymbol(17f, 20f)
+        Abs(xs[1], by, 48, 64, Modifier.press { m.playPause() }) {
+            if (song.playing) Img(R.drawable.ctl_pause, 0, 8, 48, 48) else PlaySymbol(17f, 20f)
         }
         Abs(xs[2], by, 48, 64, Modifier.press { m.skip(1) }) { Img(R.drawable.ctl_next, 0, 8, 48, 48) }
         Abs(xs[3], by, 48, 64, Modifier.press { m.musicPanel = "search" }) { Img(R.drawable.ctl_search, 0, 8, 48, 48) }
@@ -167,6 +170,29 @@ fun TirePressure(m: Cockpit) {
                 append("$v ")
                 withStyle(SpanStyle(color = Tok.Secondary)) { append("psi") }
             }, Modifier.pos(x, y), style = ts(16f, lineHeight = 22f), softWrap = false)
+        }
+    }
+}
+
+/** The next entries from the tablet's calendar; tapping one with a place hands it to the maps app. */
+@Composable
+fun CalendarCard(m: Cockpit) {
+    val fmt = remember { java.text.SimpleDateFormat("h:mm a", java.util.Locale.getDefault()) }
+    fun day(t: Long): String {
+        val c = java.util.Calendar.getInstance(); val today = c.get(java.util.Calendar.DAY_OF_YEAR)
+        c.timeInMillis = t
+        return when (c.get(java.util.Calendar.DAY_OF_YEAR) - today) { 0 -> "Today"; 1 -> "Tomorrow"; else -> java.text.SimpleDateFormat("EEE", java.util.Locale.getDefault()).format(java.util.Date(t)) }
+    }
+    Box(Modifier.at(0, 0, 540, 160).clip(RoundedCornerShape(10f.dpx)).background(Tok.NavTree)) {
+        Txt("Calendar", 14, 11, ts(16f, lineHeight = 22f))
+        m.events.take(2).forEachIndexed { i, e ->
+            val y = 44 + i * 56
+            Abs(14, y, 512, 50, Modifier.press(pressed = .97f) { if (e.location.isNotBlank()) m.openInMaps(e.location) }) {
+                Abs(0, 4, 4, 42, Modifier.background(if (i == 0) Tok.SwitchOn else Tok.Secondary, RoundedCornerShape(2f.dpx)))
+                Txt(e.title, 16, 2, ts(17f, lineHeight = 22f), w = 330, maxLines = 1)
+                Txt(day(e.begin) + " · " + fmt.format(java.util.Date(e.begin)) + if (e.location.isNotBlank()) " · " + e.location else "", 16, 26, ts(13f, Tok.Secondary, lineHeight = 19f), w = 480, maxLines = 1)
+                if (e.location.isNotBlank()) Txt("Go ›", 420, 2, ts(15f, css("#7fb0ff"), lineHeight = 22f, align = androidx.compose.ui.text.style.TextAlign.End), w = 90)
+            }
         }
     }
 }

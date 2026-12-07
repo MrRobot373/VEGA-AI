@@ -74,4 +74,56 @@ class BrainTest {
         check(b, "kitna petrol bacha hai", "फ्यूल")
         check(b, "what fuel does it take", "RON")
     }
+
+    private class PhoneEnv : BrainEnv by FakeEnv() {
+        val people = listOf("Mom", "Priya Mehta", "Rahul Verma")
+        val log = mutableListOf<String>()
+        var ringing = false; var inCall = false; var sosStarted = false
+        override fun contact(spoken: String) = people.firstOrNull { it.lowercase().startsWith(spoken.lowercase().removeSuffix(" ko").trim()) }
+        override fun call(name: String): Boolean { log += "call:$name"; inCall = true; return true }
+        override fun answerCall() = ringing.also { if (it) { ringing = false; inCall = true } }
+        override fun hangUp() = inCall.also { inCall = false }
+        override fun sendMessage(name: String, body: String, app: String?): String { log += "send:$name:$body"; return app ?: "sms" }
+        override fun messages(app: String?) = listOf("Priya Mehta" to "Running 10 minutes late")
+        override fun agenda() = listOf("Design review at 3:00 PM")
+        override fun sos(): Boolean { sosStarted = true; return true }
+    }
+
+    @Test fun phoneAndMessages() {
+        val env = PhoneEnv(); val b = brain(env)
+        check(b, "call mom", "Calling Mom"); assertEquals("call:Mom", env.log.last())
+        check(b, "end the call", "ended")
+        check(b, "call", "Who should I call")
+        check(b, "Rahul", "Calling Rahul Verma")
+        env.ringing = true
+        check(b, "answer the call", "Answering")
+        check(b, "send a message to priya saying I'm on my way", "Sent to Priya Mehta")
+        assertTrue(env.log.last().startsWith("send:Priya Mehta:"))
+        check(b, "send a whatsapp to rahul", "What should I tell Rahul Verma")
+        check(b, "reaching in five minutes", "Sent to Rahul Verma")
+        assertEquals("send:Rahul Verma:reaching in five minutes", env.log.last())
+        check(b, "read my messages", "Priya Mehta says", "late")
+        check(b, "what's on my calendar", "Design review")
+        check(b, "call zorro", "couldn't find")
+        check(b, "mom ko call karo", "Mom")
+        assertEquals("call:Mom", env.log.last())
+        check(b, "priya ko message bhejo ki main aa raha hoon", "Priya Mehta")
+        assertTrue(env.log.last(), env.log.last().startsWith("send:Priya Mehta:"))
+    }
+
+    @Test fun sosOnlyWhenMeant() {
+        val env = PhoneEnv(); val b = brain(env)
+        check(b, "what is the emergency brake", "")
+        assertFalse(env.sosStarted)
+        check(b, "how do I turn on the hazard lights", "")
+        assertFalse(env.sosStarted)
+        check(b, "SOS", "SOS"); assertTrue(env.sosStarted)
+        val e2 = PhoneEnv(); check(brain(e2), "help me", "SOS"); assertTrue(e2.sosStarted)
+        val e3 = PhoneEnv(); check(brain(e3), "accident ho gaya", "SOS"); assertTrue(e3.sosStarted)
+    }
+
+    @Test fun noPhoneHere() {
+        val b = brain()
+        check(b, "call mom", "couldn't find")
+    }
 }

@@ -139,7 +139,7 @@ fun SetupWizard(m: Cockpit, onGrant: (String) -> Unit) {
     val home = m.apps.isDefaultHome()
     val c = m.caps
     Abs(0, 0, st.w, st.h, Modifier.background(css("#000000cc")).tap { }) {
-        Abs((st.w - 980) / 2, (st.stageH - 640) / 2, 980, 640, Modifier.background(css("#1a1a1a"), RoundedCornerShape(28f.dpx))) {
+        Abs((st.w - 980) / 2, (st.stageH - 820) / 2, 980, 820, Modifier.background(css("#1a1a1a"), RoundedCornerShape(28f.dpx))) {
             Txt("Set up Gem", 48, 40, ts(36f, weight = 500, lineHeight = 44f))
             Txt("Each step is optional. You can reopen this from Settings.", 48, 92, ts(20f, Color(0x80FFFFFF), lineHeight = 28f))
             val rows = listOf(
@@ -147,6 +147,8 @@ fun SetupWizard(m: Cockpit, onGrant: (String) -> Unit) {
                 Triple("Show the dock over other apps", c.overlayAllowed, "overlay"),
                 Triple("Read notifications (WhatsApp, Telegram, calls)", c.notificationAccess, "notif"),
                 Triple("Microphone for \"Hey Gem\"", c.microphone, "mic"),
+                Triple("Contacts, calls and SMS", m.contactsReal, "phone"),
+                Triple("Music files and calendar on this tablet", m.localMusic.allowed() && m.calendarAllowed, "media"),
             )
             rows.forEachIndexed { i, (label, ok, key) ->
                 val y = 150 + i * 88
@@ -158,7 +160,7 @@ fun SetupWizard(m: Cockpit, onGrant: (String) -> Unit) {
                     }
                 }
             }
-            Box(Modifier.at(732, 548, 200, 56).clip(RoundedCornerShape(28f.dpx)).background(css("#ffffff24")).press { m.finishSetup() }, contentAlignment = Alignment.Center) {
+            Box(Modifier.at(732, 728, 200, 56).clip(RoundedCornerShape(28f.dpx)).background(css("#ffffff24")).press { m.finishSetup() }, contentAlignment = Alignment.Center) {
                 BasicText("Done", style = ts(22f, weight = 500, lineHeight = 28f), softWrap = false)
             }
         }
