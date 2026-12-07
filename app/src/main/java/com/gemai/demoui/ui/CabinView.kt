@@ -58,17 +58,40 @@ private val cabFrames = intArrayOf(
     com.gemai.demoui.R.drawable.cab_top_100, com.gemai.demoui.R.drawable.cab_top_101, com.gemai.demoui.R.drawable.cab_top_110, com.gemai.demoui.R.drawable.cab_top_111,
 )
 
-// Points on the rendered cabin (470 × 756 box): seat cushions, door edges, charge port.
-private val seatX = floatArrayOf(182f, 290f, 180f, 236f, 292f)
-private val seatY = floatArrayOf(344f, 344f, 452f, 452f, 452f)
-private const val DOOR_L = 114f
-private const val DOOR_R = 356f
-private const val REAR_DOOR_Y = 462f
-private val PORT = Offset(100f, 592f)
-private const val GLASS_L = 124f
-private const val GLASS_R = 347f
-private val glassTop = floatArrayOf(288f, 288f, 404f, 404f)
-private val glassLen = floatArrayOf(104f, 104f, 90f, 90f)
+// Points on the rendered cabin (470 × 756 box): seat cushions, door edges, charge port. One layout per car.
+internal class CabLayout(
+    /** Cabin renders by frame bits (frunk 4, trunk 2, port 1); a car's frame is `bits and mask`. */
+    val frames: IntArray, val mask: Int,
+    val seatX: FloatArray, val seatY: FloatArray,
+    val doorL: Float, val doorR: Float, val port: Offset,
+) {
+    val rearDoorY = seatY[2] + 10f
+    val glassL = doorL + 10f
+    val glassR = doorR - 9f
+    private val k = (seatY[2] - seatY[0]) / 108f
+    val glassTop = floatArrayOf(seatY[0] - 56f * k, seatY[0] - 56f * k, seatY[2] - 48f * k, seatY[2] - 48f * k)
+    val glassLen = floatArrayOf(104f * k, 104f * k, 90f * k, 90f * k)
+    val roofX = doorL + 38f
+    val roofW = doorR - doorL - 76f
+    val roofTop = seatY[0] - 88f
+    fun frame(bits: Int) = frames[(bits and mask).let { b -> if (frames.size == 8) b else if ((b and 2) != 0) 1 else 0 }]
+
+    companion object {
+        private fun seats(fl: Float, fr: Float, fy: Float, ry: Float) = floatArrayOf(fl, fr, fl, (fl + fr) / 2f, fr) to floatArrayOf(fy, fy, ry, ry, ry)
+        private fun car(t0: Int, t2: Int, fl: Float, fr: Float, fy: Float, ry: Float, dl: Float, dr: Float, port: Offset) =
+            seats(fl, fr, fy, ry).let { (x, y) -> CabLayout(intArrayOf(t0, t2), 2, x, y, dl, dr, port) }
+        val EV = CabLayout(cabFrames, 7, floatArrayOf(182f, 290f, 180f, 236f, 292f), floatArrayOf(344f, 344f, 452f, 452f, 452f), 114f, 356f, Offset(100f, 592f))
+        private val cars = mapOf(
+            "gms-gt-pet" to car(com.gemai.demoui.R.drawable.veh_gt_pet_cab_0, com.gemai.demoui.R.drawable.veh_gt_pet_cab_2, 188f, 279f, 361f, 472f, 134f, 333f, Offset(120f, 560f)),
+            "gms-ht-pet" to car(com.gemai.demoui.R.drawable.veh_ht_pet_cab_0, com.gemai.demoui.R.drawable.veh_ht_pet_cab_2, 184f, 282f, 388f, 503f, 124f, 346f, Offset(110f, 590f)),
+            "gms-se-pet" to car(com.gemai.demoui.R.drawable.veh_se_pet_cab_0, com.gemai.demoui.R.drawable.veh_se_pet_cab_2, 191f, 277f, 358f, 476f, 130f, 333f, Offset(118f, 570f)),
+            "gms-sv-ev" to car(com.gemai.demoui.R.drawable.veh_sv_ev_cab_0, com.gemai.demoui.R.drawable.veh_sv_ev_cab_2, 181f, 276f, 381f, 493f, 127f, 336f, Offset(117f, 250f)),
+            "gms-sv-hev" to car(com.gemai.demoui.R.drawable.veh_sv_hev_cab_0, com.gemai.demoui.R.drawable.veh_sv_hev_cab_2, 185f, 280f, 385f, 505f, 134f, 336f, Offset(124f, 590f)),
+        )
+        fun of(vehicleId: String) = cars[vehicleId] ?: EV
+    }
+}
+
 private val Ok = Color(0xFF5AD67D)
 private val Amber = Color(0xFFFFB347)
 private val Glass = Color(0xFFBFD9F2)
@@ -85,6 +108,8 @@ private val Line = Color(0xE6FFFFFF)
 fun CabinView(m: Cockpit) {
     val ph = phase(m)
     val c = m.car
+    val L = CabLayout.of(m.vehicleId)
+    val seatX = L.seatX; val seatY = L.seatY
     val heat = listOf(c.comfort.heatDriver, c.comfort.heatPassenger) + c.comfort.heatRear
     val frame = (if (c.body.frunkOpen) 4 else 0) or (if (c.body.trunkOpen) 2 else 0) or (if (c.body.chargePortOpen) 1 else 0)
     val roof by animateFloatAsState(if (c.body.sunroofOpen) 1f else 0f, tween(900, easing = EaseOut), label = "roof")
@@ -98,18 +123,18 @@ fun CabinView(m: Cockpit) {
     Box(Modifier.fillMaxSize().graphicsLayer { alpha = enter.value; val s = .96f + .04f * enter.value; scaleX = s; scaleY = s }) {
         // The render is drawn larger than its box; a layer scale keeps taps lined up with the picture.
         Abs(725, 300, 470, 756, Modifier.graphicsLayer { scaleX = 1.2f; scaleY = 1.2f; translationY = -34f.dpx.toPx() }) {
-            androidx.compose.animation.Crossfade(frame, animationSpec = tween(600, easing = EaseOut), label = "cab") { k -> Img(cabFrames[k], 0, 0, 470, 756) }
+            androidx.compose.animation.Crossfade(L.frame(frame), animationSpec = tween(600, easing = EaseOut), label = "cab") { k -> Img(k, 0, 0, 470, 756) }
             // Light, glass and cable over the render, under the controls.
             Canvas(Modifier.at(0, 0, 470, 756)) {
-                if (mood > 0f) drawMood(moodCol, mood)
-                drawRoof(roof)
-                drawGlass(win)
-                drawChargePort(c.body.chargePortOpen, c.energy.plugged, c.energy.charging, ph)
+                if (mood > 0f) drawMood(L, moodCol, mood)
+                if (m.has("sunroof")) drawRoof(L, roof)
+                drawGlass(L, win)
+                if (m.has("charge_port")) drawChargePort(L, c.body.chargePortOpen, c.energy.plugged, c.energy.charging, ph)
             }
             // Window position, on the glass while it is down.
             for (i in 0..3) if (win[i] > .02f) {
-                val x = if (i % 2 == 0) GLASS_L else GLASS_R
-                val gy = glassTop[i] + glassLen[i] * (1f - win[i])
+                val x = if (i % 2 == 0) L.glassL else L.glassR
+                val gy = L.glassTop[i] + L.glassLen[i] * (1f - win[i])
                 Box(Modifier.at(x - 24f, gy - 11f, 48, 22).clip(RoundedCornerShape(11f.dpx)).background(Color(0xCC1A1C20)), contentAlignment = Alignment.Center) {
                     BasicText("${(win[i] * 100).toInt()}%", style = ts(13f, Color.White, weight = 500, lineHeight = 16f), softWrap = false)
                 }
@@ -117,8 +142,9 @@ fun CabinView(m: Cockpit) {
             // Seat controls, sitting on the cushions.
             for (i in 0..4) {
                 val front = i < 2
-                HeatIcon(seatX[i] - (if (front) 40f else 17f), seatY[i] - 20f, heat[i]) { val n = (heat[i] + 1) % 4; if (front) m.setSeatHeat0(i, n) else m.setRearHeat(i - 2, n) }
-                if (front) {
+                if (m.has(if (front) "seat_heat_front_levels" else "seat_heat_rear_levels"))
+                    HeatIcon(seatX[i] - (if (front) 40f else 17f), seatY[i] - 20f, heat[i]) { val n = (heat[i] + 1) % 4; if (front) m.setSeatHeat0(i, n) else m.setRearHeat(i - 2, n) }
+                if (front && m.has("seat_vent_front_levels")) {
                     val v = if (i == 0) c.comfort.ventDriver else c.comfort.ventPassenger
                     VentIcon(seatX[i] + 6f, seatY[i] - 20f, v) { m.setSeatVent0(i, (v + 1) % 4) }
                 }
@@ -128,37 +154,37 @@ fun CabinView(m: Cockpit) {
             val wp = listOf(WindowPos.FRONT_LEFT, WindowPos.FRONT_RIGHT, WindowPos.REAR_LEFT, WindowPos.REAR_RIGHT)
             val win = listOf(c.windows.fl, c.windows.fr, c.windows.rl, c.windows.rr)
             for (i in 0..3) {
-                val x = if (i % 2 == 0) DOOR_L - 30f else DOOR_R - 14f
-                val y = if (i < 2) 300f else 420f
+                val x = if (i % 2 == 0) L.doorL - 30f else L.doorR - 14f
+                val y = if (i < 2) seatY[0] - 44f else seatY[2] - 32f
                 Abs(x, y, 44, 100, Modifier.tap { m.setWindow(wp[i], if (win[i] < .25f) .5f else if (win[i] < .75f) 1f else 0f) })
             }
-            Abs(150, 250, 170, 40, Modifier.tap { m.sunroofOpen = !m.sunroofOpen })
-            Abs(140, 90, 190, 150, Modifier.tap { m.frunkOpen = !m.frunkOpen })
-            Abs(140, 560, 190, 140, Modifier.tap { m.trunkOpen = !m.trunkOpen })
-            Abs(PORT.x - 30, PORT.y - 30, 60, 60, Modifier.tap { m.chargeOpen = !m.chargeOpen })
+            if (m.has("sunroof")) Abs(L.roofX, L.roofTop - 6f, L.roofW, 40, Modifier.tap { m.sunroofOpen = !m.sunroofOpen })
+            if (m.has("frunk")) Abs(140, 90, 190, 150, Modifier.tap { m.frunkOpen = !m.frunkOpen })
+            if (m.has("trunk")) Abs(140, seatY[2] + 108f, 190, 140, Modifier.tap { m.trunkOpen = !m.trunkOpen })
+            if (m.has("charge_port")) Abs(L.port.x - 30, L.port.y - 30, 60, 60, Modifier.tap { m.chargeOpen = !m.chargeOpen })
             // Child-lock buttons beside the rear doors, joined to them by a hairline.
-            ChildLockButton(-170f, REAR_DOOR_Y - 34f, c.childLock, left = true) { m.setChildLock(!c.childLock) }
-            ChildLockButton(470f + 82f, REAR_DOOR_Y - 34f, c.childLock, left = false) { m.setChildLock(!c.childLock) }
+            ChildLockButton(L, -170f, L.rearDoorY - 34f, c.childLock, left = true) { m.setChildLock(!c.childLock) }
+            ChildLockButton(L, 470f + 82f, L.rearDoorY - 34f, c.childLock, left = false) { m.setChildLock(!c.childLock) }
         }
         Chip("Easy Entry", c.comfort.easyEntry, 78, 250) { m.setEasyEntry(!c.comfort.easyEntry) }
-        Chip("Steering wheel heat", c.comfort.steeringHeat, 78, 312) { m.setSteeringHeat(!c.comfort.steeringHeat) }
+        if (m.has("steering_heat")) Chip("Steering wheel heat", c.comfort.steeringHeat, 78, 312) { m.setSteeringHeat(!c.comfort.steeringHeat) }
     }
 }
 
 @Composable
-private fun ChildLockButton(x: Float, y: Float, on: Boolean, left: Boolean, onClick: () -> Unit) {
+private fun ChildLockButton(L: CabLayout, x: Float, y: Float, on: Boolean, left: Boolean, onClick: () -> Unit) {
     val tint by animateColorAsState(if (on) Color.White else Color(0x99FFFFFF), tween(300), label = "cl")
     val bg by animateColorAsState(if (on) Color(0x2EFFFFFF) else Color(0x14FFFFFF), tween(300), label = "clb")
     // Hairline from the button to the rear door, ending in a small dot on the door.
-    val bx0 = if (left) x + 88f else DOOR_R
-    val bx1 = if (left) DOOR_L else x
+    val bx0 = if (left) x + 88f else L.doorR
+    val bx1 = if (left) L.doorL else x
     Canvas(Modifier.at(minOf(bx0, bx1) - 4f, y + 30f, kotlin.math.abs(bx1 - bx0) + 8f, 8f)) {
         val a = if (left) 4f else size.width - 4f
         val b = if (left) size.width - 4f else 4f
         drawLine(Color(0x59FFFFFF), Offset(a, 4f), Offset(b + (if (left) -9f else 9f), 4f), 1.2f)
     }
     // A small padlock on the rear door itself: shackle closed when locked.
-    val doorX = if (left) DOOR_L else DOOR_R
+    val doorX = if (left) L.doorL else L.doorR
     Canvas(Modifier.at(doorX - 9f, y + 21f, 18, 22)) {
         drawRoundRect(Color(0xE61A1C20), Offset(1f, 8f), Size(16f, 13f), CornerRadius(3.5f))
         drawRoundRect(tint, Offset(1f, 8f), Size(16f, 13f), CornerRadius(3.5f), style = Stroke(1.6f))
@@ -240,8 +266,9 @@ private fun BeltIcon(x: Float, y: Float, fastened: Boolean, ph: Float, onClick: 
 // ------------------------------------------------------------------ drawing
 
 /** Ambient light: thin soft lines along the dash and the door trims in the mood colour. */
-private fun DrawScope.drawMood(col: Color, k: Float) {
-    val lines = listOf(Offset(152f, 294f) to Offset(318f, 294f), Offset(140f, 300f) to Offset(140f, 492f), Offset(331f, 300f) to Offset(331f, 492f))
+private fun DrawScope.drawMood(L: CabLayout, col: Color, k: Float) {
+    val y0 = L.seatY[0] - 50f; val y1 = L.seatY[2] + 40f; val xl = L.doorL + 26f; val xr = L.doorR - 25f
+    val lines = listOf(Offset(xl + 12f, y0) to Offset(xr - 13f, y0), Offset(xl, y0 + 6f) to Offset(xl, y1), Offset(xr, y0 + 6f) to Offset(xr, y1))
     for ((a, b) in lines) {
         drawLine(col.copy(alpha = .10f * k), a, b, 12f, StrokeCap.Round)
         drawLine(col.copy(alpha = .18f * k), a, b, 5f, StrokeCap.Round)
@@ -250,20 +277,21 @@ private fun DrawScope.drawMood(col: Color, k: Float) {
 }
 
 /** The glass roof panel over the front seats; it slides rearward as it opens. */
-private fun DrawScope.drawRoof(open: Float) {
-    val x = 152f; val w = 166f; val h = 86f
-    val top = 256f + h * open
+private fun DrawScope.drawRoof(L: CabLayout, open: Float) {
+    val x = L.roofX; val w = L.roofW; val h = 86f
+    val top = L.roofTop + h * open
     drawRoundRect(Brush.verticalGradient(listOf(Glass.copy(alpha = .16f), Glass.copy(alpha = .06f)), startY = top, endY = top + h), Offset(x, top), Size(w, h), CornerRadius(14f))
     drawRoundRect(Color(0x40FFFFFF), Offset(x, top), Size(w, h), CornerRadius(14f), style = Stroke(1.2f))
     // A faint diagonal sheen.
     drawLine(Color(0x1FFFFFFF), Offset(x + 20f, top + h - 8f), Offset(x + 70f, top + 8f), 10f, StrokeCap.Round)
-    if (open > .01f) drawRoundRect(Color(0x26FFFFFF), Offset(x + 6f, 256f), Size(w - 12f, 2f), CornerRadius(1f))
+    if (open > .01f) drawRoundRect(Color(0x26FFFFFF), Offset(x + 6f, L.roofTop), Size(w - 12f, 2f), CornerRadius(1f))
 }
 
 /** Each side window as a thin strip of glass on the door; the glass shortens as the window goes down. */
-private fun DrawScope.drawGlass(win: List<Float>) {
+private fun DrawScope.drawGlass(L: CabLayout, win: List<Float>) {
+    val glassTop = L.glassTop; val glassLen = L.glassLen
     for (i in 0..3) {
-        val x = (if (i % 2 == 0) GLASS_L else GLASS_R) - 2.5f
+        val x = (if (i % 2 == 0) L.glassL else L.glassR) - 2.5f
         drawRoundRect(Color(0x33000000), Offset(x, glassTop[i]), Size(5f, glassLen[i]), CornerRadius(2.5f))
         val g = glassLen[i] * (1f - win[i])
         if (g > 1f) drawRoundRect(Brush.verticalGradient(listOf(Glass.copy(alpha = .85f), Glass.copy(alpha = .55f)), startY = glassTop[i], endY = glassTop[i] + g), Offset(x, glassTop[i]), Size(5f, g), CornerRadius(2.5f))
@@ -271,7 +299,8 @@ private fun DrawScope.drawGlass(win: List<Float>) {
 }
 
 /** A soft glow at the open port (green while charging, amber when plugged in) and the charging cable. */
-private fun DrawScope.drawChargePort(open: Boolean, plugged: Boolean, charging: Boolean, ph: Float) {
+private fun DrawScope.drawChargePort(L: CabLayout, open: Boolean, plugged: Boolean, charging: Boolean, ph: Float) {
+    val PORT = L.port
     if (open || plugged) {
         val glow = if (charging) Ok else if (plugged) Amber else Glass
         val a = if (charging) .38f + .22f * sin(ph * 2 * PI.toFloat()) else .3f

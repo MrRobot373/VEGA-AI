@@ -68,5 +68,10 @@ class BrainTest {
         check(b, "open the frunk", "doesn't have")
         check(b, "what gearbox does it have", "dual-clutch")
         check(b, "how do I use launch control", "launch")
+        check(b, "how much petrol is left", "Fuel is at")
+        check(b, "what's the fuel level", "Fuel is at")
+        check(b, "what is my range", "Fuel is at")
+        check(b, "kitna petrol bacha hai", "फ्यूल")
+        check(b, "what fuel does it take", "RON")
     }
 }

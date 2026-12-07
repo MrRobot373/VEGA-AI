@@ -119,9 +119,9 @@ val mapPlaces = listOf(
     MapPlace("plaza", "City Plaza", PlaceKind.Shopping, "Atlantic Station · Parking", node("plaza")),
     MapPlace("gallery", "Arts Center", PlaceKind.Culture, "Brookwood · East entrance", node("northeast")),
     MapPlace("coffee", "Lakeside Cafe", PlaceKind.Coffee, "Piedmont Park · Lakeside", node("parkSouth")),
-    MapPlace("charge-river", "Park Supercharger", PlaceKind.Charging, "250 kW · 8 stalls available (demo)", node("monroe")),
-    MapPlace("charge-west", "Plaza Supercharger", PlaceKind.Charging, "250 kW · 6 stalls available (demo)", node("west14")),
-    MapPlace("charge-east", "Central Supercharger", PlaceKind.Charging, "250 kW · 12 stalls available (demo)", node("south")),
+    MapPlace("charge-river", "Park Fast Charger", PlaceKind.Charging, "250 kW · 8 stalls available (demo)", node("monroe")),
+    MapPlace("charge-west", "Plaza Fast Charger", PlaceKind.Charging, "250 kW · 6 stalls available (demo)", node("west14")),
+    MapPlace("charge-east", "Central Fast Charger", PlaceKind.Charging, "250 kW · 12 stalls available (demo)", node("south")),
 )
 
 private data class Step(val node: MapNode, val edge: Road, val reverse: Boolean)

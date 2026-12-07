@@ -74,6 +74,7 @@ class GemVoice(private val m: Cockpit) {
         override val car: GemCar get() = m.vehicle
         override val vehicleCode: String get() = m.profile.name
         override val powertrain: String get() = m.spec.powertrain.name
+        override val tankLitres: Int get() = m.profile.energy.optInt("tank_l")
         override fun has(feature: String): Boolean = m.has(feature)
         override val manual: ManualIndex get() = manualIndex?.takeIf { it.first == m.vehicleId }?.second
             ?: ManualIndex(m.manual).also { manualIndex = m.vehicleId to it }

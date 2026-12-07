@@ -62,6 +62,8 @@ interface BrainEnv {
     val powertrain: String
     /** Feature switches from the vehicle profile (app_controls): a missing key means the car does not have it. */
     fun has(feature: String): Boolean
+    /** Fuel tank size in litres (0 on an electric car). */
+    val tankLitres: Int get() = 0
     val manual: ManualIndex
     /** play, pause, next, previous, volume (value 0..100), mute, unmute, search (query). Returns false when not possible. */
     fun media(action: String, value: Int? = null, query: String? = null): Boolean = false
@@ -190,7 +192,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return when {
             any("battery", "बैटरी", "charge level", "charge kitna", "kitna charge", "चार्ज कितना") && !any("capacity", "12", "kwh", "chemistry", "warranty", "care") ->
                 if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, emptyList()) else null
-            any("range", "रेंज", "kitna chalegi", "kitni door", "how far") && !any("rated") -> if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, emptyList()) else null
+            env.powertrain != "EV" && any("fuel", "petrol", "tank", "पेट्रोल", "फ्यूल", "टैंक", "tel kitna", "तेल कितना") &&
+                any("level", "left", "kitna", "kitni", "how much", "बचा", "bacha", "कितना", "status", "full", "empty", "khali") &&
+                !any("capacity", "type", "grade", "octane", "ron", "which", "kaunsa") -> fuel()
+            any("range", "रेंज", "kitna chalegi", "kitni door", "how far") && !any("rated") ->
+                if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, emptyList()) else fuel()
             any("tyre pressure", "tire pressure", "टायर प्रेशर", "air pressure", "hawa") -> state(Parse("status.tpms.get"), raw, emptyList())
             any("locked", "lock hai", "लॉक है") -> state(Parse("body.lock.get"), raw, emptyList())
             any("window open", "windows open", "khidki khuli", "खिड़की खुली") -> state(Parse("window.status.get"), raw, emptyList())
@@ -373,7 +379,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     fun aiContext(question: String): String = buildString {
         val c = s
         appendLine("Vehicle: ${env.vehicleCode} (${powertrainName()}).")
-        appendLine("Live state: gear ${c.gear}, speed ${c.speedKmh} km/h, ${if (c.body.locked) "locked" else "unlocked"}, battery ${c.energy.batteryPct.roundToInt()}% (${c.energy.rangeKm} km), " +
+        appendLine("Live state: gear ${c.gear}, speed ${c.speedKmh} km/h, ${if (c.body.locked) "locked" else "unlocked"}, ${if (env.powertrain == "EV") "battery" else "fuel"} ${c.energy.batteryPct.roundToInt()}% (${c.energy.rangeKm} km), " +
             "cabin ${c.cabinTemp.roundToInt()} °C, outside ${c.outsideTemp.roundToInt()} °C, climate ${if (c.climate.on) "on at ${c.climate.driverTemp.fmt()} °C fan ${c.climate.fan}" else "off"}, " +
             "tyres ${c.tyres.fl}/${c.tyres.fr}/${c.tyres.rl}/${c.tyres.rr} bar, warnings: ${c.warnings.ifEmpty { listOf("none") }.joinToString()}.")
         val q = manualQuery(question, Normalizer.normalize(question).tokens)
@@ -640,6 +646,19 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return done(car.setHeadlights(m), en, hi, "lights", i, undoFn = { car.setHeadlights(prev) })
     }
 
+    /** Fuel level, litres and range on a petrol or hybrid car. */
+    private fun fuel(): Reply {
+        val e = s.energy
+        val pct = e.batteryPct.roundToInt()
+        val litres = if (env.tankLitres > 0) (env.tankLitres * e.batteryPct / 100f).roundToInt() else 0
+        val l = if (litres > 0) ", about $litres litres" else ""
+        val lHi = if (litres > 0) ", लगभग $litres लीटर" else ""
+        val low = pct <= 15
+        return say("Fuel is at $pct%$l, good for about ${e.rangeKm} km." + if (low) " I'd fill up soon." else "",
+            "फ्यूल $pct% है$lHi, लगभग ${e.rangeKm} किलोमीटर चलेगी।" + if (low) " जल्दी फ्यूल भरवा लीजिए।" else "",
+            Kind.ANSWER, Tier.STATE, "ice.fuel_level.get", "energy")
+    }
+
     private fun powertrainMismatch(i: String): Reply = when (env.powertrain) {
         "EV" -> say("This ${env.vehicleCode} is fully electric, so it has no engine or fuel tank. Ask me about the battery or charging instead.",
             "यह ${env.vehicleCode} पूरी तरह इलेक्ट्रिक है, इसमें इंजन या फ्यूल टैंक नहीं है।", Kind.UNSUPPORTED, intent = i)
@@ -816,6 +835,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (spec) manualReply(raw, tokens)?.let { return it }
         val pct = c.energy.batteryPct.roundToInt()
         if (env.powertrain == "EV" && i in ICE_TO_EV) return state(p.copy(intent = ICE_TO_EV.getValue(i)), raw, tokens)
+        if (env.powertrain != "EV" && (i in ICE_TO_EV || i == "ev.soc.get" || i == "ev.range.get")) return fuel()
         return when (i) {
             "ev.soc.get", "ev.range.get", "ev.energy.get" -> if (env.powertrain == "EV")
                 ans("Battery is at $pct%, about ${c.energy.rangeKm} km of range." + if (pct <= 20) " I'd plan a charge soon." else "", "बैटरी $pct% है, लगभग ${c.energy.rangeKm} किलोमीटर की रेंज।", "energy")

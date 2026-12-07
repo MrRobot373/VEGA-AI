@@ -55,7 +55,7 @@ fun Sidebar(m: Cockpit, viz: Float) {
         Box(Modifier.pos(moveLeft, 60)) {
             val c = m.car
             Box(Modifier.at(0, 0, 580, 149).pointerInput(Unit) { detectTapGestures(onLongPress = { m.presenterOpen = true }) })
-            SpeedCard(c.gear.name[0], c.speedKmh, c.energy.batteryPct.toInt(), if (c.speedKmh > 0) c.speedKmh / 200f else 0f)
+            SpeedCard(c.gear.name[0], c.speedKmh, c.energy.batteryPct.toInt(), if (c.speedKmh > 0) c.speedKmh / 200f else 0f, fuel = !m.spec.electric)
         }
 
         // NowPlaying / TirePressure carousel
@@ -85,7 +85,7 @@ fun Sidebar(m: Cockpit, viz: Float) {
 }
 
 @Composable
-fun SpeedCard(gear: Char = 'P', speed: Int = 0, battery: Int = 100, power: Float = 0f) {
+fun SpeedCard(gear: Char = 'P', speed: Int = 0, battery: Int = 100, power: Float = 0f, fuel: Boolean = false) {
     Box(Modifier.at(0, 0, 580, 149)) {
         Txt(if (gear == 'P') "P" else "$speed", 0, -10, ts(110f, lineHeight = 120f, align = TextAlign.Center), w = 580)
         if (gear != 'P') Txt("km/h", 250, 99, ts(16f, Tok.Muted, align = TextAlign.Center), w = 80)
@@ -93,9 +93,26 @@ fun SpeedCard(gear: Char = 'P', speed: Int = 0, battery: Int = 100, power: Float
             Txt("$g", 20 + i * 27, 108, ts(20f, if (g == gear) Tok.White else Tok.Muted, lineHeight = 24f), w = 27)
         }
         Txt("$battery%", 380, 108, ts(20f, Tok.Muted, lineHeight = 24f, align = TextAlign.End), w = 102)
-        Abs(496, 110, 60, 20, Modifier.border(2f.dpx, Tok.Muted, RoundedCornerShape(1f.dpx)))
-        Abs(498, 112, 56f * battery / 100f, 16, Modifier.background(Tok.Green))
-        Abs(556, 116, 3, 8, Modifier.background(Tok.Muted))
+        if (fuel) {
+            // Fuel pump and a slim gauge in place of the battery.
+            androidx.compose.foundation.Canvas(Modifier.at(492, 106, 24, 26)) {
+                val k = size.width / 24f
+                val st = androidx.compose.ui.graphics.drawscope.Stroke(1.8f * k)
+                drawRoundRect(Tok.Muted, Offset(2f * k, 2f * k), androidx.compose.ui.geometry.Size(12f * k, 21f * k), androidx.compose.ui.geometry.CornerRadius(2f * k), style = st)
+                drawRect(Tok.Muted, Offset(5f * k, 5.5f * k), androidx.compose.ui.geometry.Size(6f * k, 5f * k))
+                val hose = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(14f * k, 9f * k); lineTo(18f * k, 9f * k); lineTo(19.5f * k, 11f * k); lineTo(19.5f * k, 19f * k)
+                    quadraticBezierTo(19.5f * k, 21f * k, 21f * k, 21f * k); quadraticBezierTo(22.5f * k, 21f * k, 22.5f * k, 19f * k); lineTo(22.5f * k, 7f * k); lineTo(19.5f * k, 4f * k)
+                }
+                drawPath(hose, Tok.Muted, style = st)
+            }
+            Abs(522, 117, 38, 6, Modifier.clip(RoundedCornerShape(3f.dpx)).background(Tok.Muted.copy(alpha = .35f)))
+            Abs(522, 117, 38f * battery / 100f, 6, Modifier.clip(RoundedCornerShape(3f.dpx)).background(if (battery <= 15) css("#f0a040") else Tok.White))
+        } else {
+            Abs(496, 110, 60, 20, Modifier.border(2f.dpx, Tok.Muted, RoundedCornerShape(1f.dpx)))
+            Abs(498, 112, 56f * battery / 100f, 16, Modifier.background(Tok.Green))
+            Abs(556, 116, 3, 8, Modifier.background(Tok.Muted))
+        }
         Abs(20, 145, 540, 2, Modifier.background(Tok.Muted))
         val p = power.coerceIn(-1f, 1f)
         Abs(20 + 540 * (0.5f + p * 0.46f) - 20.5f, 143, 41, 6, Modifier.background(Tok.Green, RoundedCornerShape(3f.dpx)))

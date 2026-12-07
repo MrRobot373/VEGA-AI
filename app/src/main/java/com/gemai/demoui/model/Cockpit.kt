@@ -583,7 +583,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun filteredPlaces(): List<MapPlace> {
         val text = navQuery.trim().lowercase()
         return mapPlaces.filter { p ->
-            if (text.isNotEmpty()) "${p.name} ${p.detail} ${if (p.kind == PlaceKind.Charging) "charging supercharger" else ""}".lowercase().contains(text)
+            if (text.isNotEmpty()) "${p.name} ${p.detail} ${if (p.kind == PlaceKind.Charging) "charging fast charger supercharger" else ""}".lowercase().contains(text)
             else p.kind !in setOf(PlaceKind.Home, PlaceKind.Work, PlaceKind.Charging)
         }
     }

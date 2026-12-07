@@ -213,7 +213,7 @@ fun Navigate(m: Cockpit) {
                 drawCircle(if (charging) css("#502f36") else css("#202a33"), 21f, s)
                 drawCircle(if (charging) css("#b0676a") else css("#74839580"), 21f, s, style = Stroke(1.5f))
                 navGlyph(kindName(p.kind), 24f, poiColor(p.kind), Offset(s.x - 12, s.y - 12))
-                if (labelsOn) labelText(tm, if (charging) "Supercharger" else p.name, ts(19f, poiColor(p.kind), spacing = 1f, tabular = true), s.x + 31, s.y + 7, css("#1c2329"), 5f, false, baseline = true)
+                if (labelsOn) labelText(tm, if (charging) "Fast charger" else p.name, ts(19f, poiColor(p.kind), spacing = 1f, tabular = true), s.x + 31, s.y + 7, css("#1c2329"), 5f, false, baseline = true)
             }
             val dest = m.destination
             if (m.routeVisible && dest != null) {
@@ -433,9 +433,9 @@ private fun RoutePanel(m: Cockpit) {
         Txt("${arrivalTime(route.minutes)} Arrival", 28, 428.2, ts(15f, css("#93a0af"), lineHeight = 18f))
         Box(Modifier.at(0, 427.2, 412, 19), contentAlignment = Alignment.CenterEnd) {
             BasicText(androidx.compose.ui.text.buildAnnotatedString {
-                append("Battery at arrival ")
+                append(if (m.spec.electric) "Battery at arrival " else "Fuel at arrival ")
                 pushStyle(androidx.compose.ui.text.SpanStyle(color = css("#c4d5c8"), fontWeight = androidx.compose.ui.text.font.FontWeight(450)))
-                append("${100 - kotlin.math.ceil(route.distance * .7).toInt()}%")
+                append("${(m.car.energy.batteryPct - route.distance / m.car.energy.kmPerPct).toInt().coerceAtLeast(0)}%")
                 pop()
             }, style = ts(15f, css("#93a0af"), lineHeight = 18f), softWrap = false)
         }
