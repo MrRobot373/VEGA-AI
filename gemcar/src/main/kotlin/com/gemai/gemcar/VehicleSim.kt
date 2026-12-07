@@ -125,7 +125,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     // ---- Windows and wipers
     override fun setWindow(which: WindowPos?, open: Float): Outcome {
         val v = open.coerceIn(0f, 1f)
-        if (v > 0f && now.body.locked) return refuse("Unlock the car to open the windows")
+        // Windows work from inside whether or not the doors are locked, as in most cars.
         flow.update { s -> s.copy(windows = if (which == null) Windows(v, v, v, v) else s.windows.with(which, v)) }
         return Outcome.Done
     }

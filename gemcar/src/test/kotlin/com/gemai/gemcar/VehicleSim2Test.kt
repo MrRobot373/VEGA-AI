@@ -10,8 +10,9 @@ class VehicleSim2Test {
     private val s get() = car.state.value
     private fun refused(o: Outcome) = o is Outcome.Refused
 
-    @Test fun windowsNeedAnUnlockedCarAndCloseOnLock() {
-        assertTrue(refused(car.setWindow(WindowPos.FRONT_LEFT, 1f)))
+    @Test fun windowsWorkFromInsideAndCloseOnLock() {
+        // Like most cars, the windows work from inside while the doors are locked.
+        assertEquals(Outcome.Done, car.setWindow(WindowPos.FRONT_LEFT, 1f))
         car.setLocked(false)
         assertEquals(Outcome.Done, car.setWindow(null, .5f))
         assertEquals(.5f, s.windows.rr, 0f)

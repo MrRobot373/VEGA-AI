@@ -97,10 +97,15 @@ object Normalizer {
         return sb.toString()
     }
 
+    private val DIGIT = listOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+    private val PAIR = Regex("\\b(one|two|three) (zero|one|two|three|four|five|six|seven|eight|nine)(?= degrees?\\b)")
+    /** A recogniser sometimes hears "twenty four degrees" as "two four degrees". */
+    private fun digitPairs(s: String) = PAIR.replace(s) { m -> (DIGIT.indexOf(m.groupValues[1]) * 10 + DIGIT.indexOf(m.groupValues[2])).toString() }
+
     fun normalize(raw: String): Normalized {
         // English spoken to a Hindi recogniser arrives in Devanagari ("ओपन द डोर"): turn the loanwords back into English
         // (a Hindi sentence keeps its own words for places, names and messages; the loanwords only help understanding)
-        val base = clean(Text.fold(stripWake(raw)))
+        val base = digitPairs(clean(Text.fold(stripWake(raw))))
         val (latin, englishInDevanagari) = Loanwords.toLatin(base)
         val light = if (englishInDevanagari) latin else base
         val words = Lexicon.tokenize(latin)

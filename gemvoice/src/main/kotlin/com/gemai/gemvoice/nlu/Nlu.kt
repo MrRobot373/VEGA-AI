@@ -230,6 +230,32 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     fun parse(text: String): Parse {
         val n = Normalizer.normalize(text)
         if (n.light.isBlank()) return Parse("assistant.greet", lang = n.lang, text = text, slots = mapOf("wakeOnly" to "true"))
+        if (!looksCompound(n)) grammar(n, text)?.let { return arbitrate(it, n, text) }
+        return base(n, text)
+    }
+
+    /**
+     * The grammar knows the everyday way of saying the common commands; the catalogue knows hundreds of finer ones
+     * ("rear wiper", "footwell light", "unlock the charging cable"). When the words name something finer than the
+     * grammar's frame, the catalogue's reading wins.
+     */
+    private fun arbitrate(g: Parse, n: Normalized, text: String): Parse {
+        // Finer words the grammar's own command never uses ("rear" in "rear wiper", "connector" in "unlock the connector").
+        val extra = n.tokens.filter { it !in vocab(g.intent) && it !in Grammar.FILLER }
+        val b = base(n, text)
+        if (b.isUnknown || b.isCompound || b.intent == g.intent || b.confirm || g.intent.startsWith("note.")) return g
+        if (ZONE_LIKE[b.intent] == g.intent || setOf(b.intent, g.intent) in SAME_ACTION) return g
+        val strong = 0.9
+        return if (b.confidence >= strong && extra.any { it in vocab(b.intent) } || extra.any { it in SPECIFIC && it in vocab(b.intent) } && b.confidence >= 0.45) b else g
+    }
+
+    private val vocabCache = HashMap<String, Set<String>>()
+    /** Every word used in the catalogue's examples of [intent], normalised. */
+    private fun vocab(intent: String): Set<String> = vocabCache.getOrPut(intent) {
+        entries.filter { it.intent == intent }.flatMap { e -> e.ex.values.flatten() }.flatMap { Normalizer.normalize(it).tokens }.toSet()
+    }
+
+    private fun base(n: Normalized, text: String): Parse {
         Rules.match(n)?.let { rule ->
             // A bare "chalao/start <thing>" without a provider may be a vehicle command ("washer chalao").
             if (rule.intent.startsWith("media.content.") && !rule.slots.containsKey("provider")) {
@@ -243,17 +269,44 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         if ("and" in n.tokens) {
             val pieces = n.light.split(Regex("\\s+(?:and|aur|और|then|also)\\s+")).filter { it.isNotBlank() }
             val comps = pieces.map { p -> Normalizer.normalize(p).tokens.filter { it in COMPONENTS }.toSet() }
-            if (pieces.size >= 2 && comps.all { it.isNotEmpty() } && comps.zipWithNext().all { (a, b) -> a != b }) {
+            val framed = pieces.map { Grammar.match(Normalizer.normalize(it)) }
+            if (pieces.size >= 2 && (comps.all { it.isNotEmpty() } && comps.zipWithNext().all { (a, b) -> a != b } ||
+                    framed.all { it != null } && framed.map { it!!.intent }.distinct().size == framed.size)) {
                 val parsed = pieces.map { parseSingle(Normalizer.normalize(it), it) }
                 if (parsed.all { !it.isUnknown && !it.confirm && it.confidence >= THRESHOLD }) {
                     return Parse("compound", parts = parsed, confidence = parsed.minOf { it.confidence }, source = "compound", lang = n.lang, text = text)
                 }
             }
         }
-        return parseSingle(n, text)
+        return retrieve(n, text)
+    }
+
+    private fun looksCompound(n: Normalized): Boolean {
+        if ("and" !in n.tokens) return false
+        // "AC aur fan dono band karo": one request about both, not two.
+        if (n.tokens.contains("all") && Regex("\\b(dono|both)\\b|दोनों").containsMatchIn(Text.fold(n.raw))) return false
+        val pieces = n.light.split(Regex("\\s+(?:and|aur|और|then|also)\\s+")).filter { it.isNotBlank() }
+        return pieces.size >= 2 && pieces.count { p -> Grammar.match(Normalizer.normalize(p)) != null || Normalizer.normalize(p).tokens.any { it in COMPONENTS } } >= 2
+    }
+
+    /** The deterministic command frames ([Grammar]), as a parse. */
+    private fun grammar(n: Normalized, text: String): Parse? {
+        var g = Grammar.match(n) ?: return null
+        // Left and right depend on which side the steering wheel is on.
+        val side = mentionOf(n.tokens)
+        if (g.zone != null && side in setOf(ZoneMention.FRONT_LEFT, ZoneMention.FRONT_RIGHT, ZoneMention.LEFT, ZoneMention.RIGHT))
+            resolveZone(g.intent, side!!)?.let { g = g.copy(zone = it) }
+        // Seats, doors and fans: the zone named ("rear left seat") is resolved the same way as everywhere else.
+        if (side != null && side != ZoneMention.MY && !g.intent.startsWith("window.") && zonesByIntent[g.intent]?.isNotEmpty() == true)
+            resolveZone(g.intent, side)?.let { g = g.copy(zone = it) }
+        val q = g.slots["level"]?.toDoubleOrNull()?.let { listOf(Quantity(it, "level")) } ?: n.quantities
+        return Parse(g.intent, zone = g.zone, needsZone = g.needsZone, slots = g.slots - "level", quantities = q, color = n.color,
+            confidence = g.confidence, source = "grammar", catalogueId = entries.firstOrNull { it.intent == g.intent && (g.zone == null || it.zone == g.zone) }?.id
+                ?: entries.firstOrNull { it.intent == g.intent }?.id, lang = n.lang, text = text)
     }
 
     private fun parseSingle(n: Normalized, text: String): Parse {
+        grammar(n, text)?.let { return it }
         Rules.match(n)?.let { return it.copy(lang = n.lang, text = text, quantities = n.quantities, color = n.color) }
         return retrieve(n, text)
     }
@@ -386,6 +439,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         /** Commands catalogued without per-window variants that still act on one window ("which window?"). */
         /** Slot commands that [Rules] extract themselves (place / contact). */
         val RULE_SLOTTED = setOf("ivi.destination", "ivi.call", "ivi.send")
+        /** Catalogue commands that do the same thing as the grammar's (the grammar's version is kept). */
+        val SAME_ACTION = setOf(setOf("washer.front.spray", "wiper.front.single"), setOf("note.reminder", "ivi.reminder"), setOf("window.lower", "window.open"), setOf("window.raise", "window.close"))
         val ZONE_LIKE = mapOf("window.lower" to "window.open", "window.raise" to "window.close")
         /** Below this, a car action is confirmed first ("Did you mean …?"). */
         const val ACT = 0.55
@@ -414,3 +469,12 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         fun load(json: String, steering: SteeringSide = SteeringSide.RHD) = Nlu(JSON.decodeFromString(CatFile.serializer(), json), steering)
     }
 }
+
+/** Words that name a finer control than the grammar's frames cover. */
+private val SPECIFIC = setOf("rear", "interval", "intermittent", "single", "once", "footwell", "roof", "dash", "dashboard", "puddle", "welcome",
+    "drl", "daytime", "auto", "automatic", "automatically", "follow", "show", "sync", "speech", "voice", "connector", "cable", "plug",
+    "walkaway", "walk", "approach", "tailgate", "shade", "sunshade", "blind", "cargo", "reading", "read", "percent", "%", "half", "aadha",
+    "aadhi", "quarter", "stop", "recline", "fold", "unfold", "slide", "vents", "eco", "keep", "carwash", "wash", "theme", "custom",
+    "brightness", "dim", "cost", "eta", "power", "voltage", "current", "kw", "trip", "reset", "mode", "max", "maximum", "seek", "artist",
+    "album", "timer", "if", "when", "repeat", "again", "undo", "level", "door", "doors", "hood", "bonnet", "service", "due",
+    "brake", "parking", "spray", "fluid", "fresh", "assistant", "gem", "fuel", "cng", "petrol", "diesel", "hybrid", "range", "battery")

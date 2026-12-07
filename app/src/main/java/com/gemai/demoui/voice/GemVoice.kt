@@ -116,9 +116,20 @@ class GemVoice(private val m: Cockpit) {
             return true
         }
         override fun openApp(name: String): Boolean {
+            when (name.lowercase()) {
+                "notes", "phone", "messages", "manual" -> { m.goHome(); m.builtInApp = name.lowercase(); return true }
+                "music" -> { m.goHome(); m.musicOpen = true; return true }
+                "settings" -> { m.goHome(); m.settingsOpen = true; return true }
+                "maps", "calendar" -> { m.goHome(); return true }
+            }
             val e = m.appList.firstOrNull { it.label.lowercase().contains(name.lowercase()) } ?: return false
             m.openApp(e); return true
         }
+        override fun addReminder(text: String, at: java.time.LocalDateTime?): Boolean {
+            val due = (at ?: java.time.LocalDateTime.now().plusHours(1)).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            m.addReminder(text, due); m.notesTab = 1; return true
+        }
+        override fun addNote(text: String): Boolean { m.addNote(text); m.notesTab = 0; return true }
         override fun contact(spoken: String): String? = m.findContact(spoken)?.name
         override fun call(name: String): Boolean {
             val c = m.findContact(name) ?: return false
@@ -292,7 +303,8 @@ class GemVoice(private val m: Cockpit) {
         input.markSpeaking(false)
         if (listenAfterSpeech) { listenAfterSpeech = false; delay(250); listen(greet = true); return }
         phase = VoicePhase.IDLE
-        scheduleReturn(if (reply?.screen?.startsWith("manual:") == true) 8000 else 1500)
+        val s = reply?.screen.orEmpty()
+        scheduleReturn(if (s.startsWith("manual:")) 8000 else if (s == "notes" || s.startsWith("messages")) 3500 else 1500)
         scheduleHide(4500)
         scheduleWake(800)
     }
@@ -321,6 +333,8 @@ class GemVoice(private val m: Cockpit) {
     private fun show(r: Reply) {
         val target = r.screen ?: return
         returnJob?.cancel()
+        // The app opened, the call screen and the SOS countdown are where the driver wants to be: no return.
+        if (target == "stay" || target == "call" || target == "sos") { snapshot = null; shown = null; return }
         if (snapshot == null) snapshot = snap()
         fun page(name: String) { m.goHome(); m.settingsOpen = true; m.settingsPage = pageNames.indexOf(name).coerceAtLeast(0) }
         when {
@@ -332,7 +346,7 @@ class GemVoice(private val m: Cockpit) {
             target == "settings" -> page("Controls")
             target == "music" -> { m.goHome(); m.musicOpen = true }
             target == "notes" -> { m.goHome(); m.builtInApp = "notes" }
-            target == "messages" -> { m.goHome(); m.builtInApp = "messages" }
+            target == "messages" || target.startsWith("messages:") -> { m.goHome(); m.builtInApp = "messages" }
             target == "map" || target == "car" -> m.goHome()
             target.startsWith("manual:") -> { m.goHome(); m.manualQuery = target.removePrefix("manual:"); m.manualTopic = 0; m.builtInApp = "manual" }
         }

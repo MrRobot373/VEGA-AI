@@ -110,6 +110,7 @@ object Rules {
         r("(?:please )?send $ANY to $NAME(?: on (?:whatsapp|telegram|sms))?"),
         r("$NAME (?:ko|को) (?:(?:whatsapp|telegram|sms|व्हाट्सएप|टेलीग्राम) (?:par |pe |पर )?)?(?:$MSGW )?(?:bhejo|भेजो|karo|करो|kar do|कर दो|likho|लिखो)? ?(?:ki|कि) $ANY"),
         r("$NAME (?:ko|को) $ANY (?:bhejo|भेजो|bol do|बोल दो|keh do|कह दो|message karo|मैसेज करो)"),
+        r("$NAME (?:ko|को) (?:bolo|bol do|batao|bata do|keh do|बोलो|बोल दो|बताओ|कह दो) (?:ki |कि )?$ANY"),
     )
     private val SEND_NO_BODY = listOf(
         r("(?:please )?(?:send |write )?(?:an? )?$MSGW(?: message)?(?: (?:to|for))? $NAME"),

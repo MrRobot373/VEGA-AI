@@ -1,0 +1,120 @@
+id	feature	command	style	lang	setup	said	expect
+H001	Climate	Set temperature	Simple	English		change the temperature to 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+H002	Climate	Set temperature	Casual	English		24 please	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+H003	Climate	Set temperature	Hinglish	English		temp 24 rakho	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+H004	Climate	Set temperature	Hindi	Hindi		टेम्परेचर चौबीस कर दो	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+H005	Climate	Set temperature	Indirect	English		I'd like it at 24 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+H006	Climate	Set temperature	Noisy ASR	English		set temp two four degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+H007	Climate	Too cold / too hot	Indirect	English		my hands are freezing	k=ACTION;st=comfort.steeringHeat==true
+H008	Climate	Too cold / too hot	Indirect	English		it's boiling in here	k=ACTION;st=climate.driverTemp<20.0
+H009	Climate	Too cold / too hot	Hinglish	Hinglish		bahut garmi hai yaar	k=ACTION;st=climate.driverTemp<20.0
+H010	Climate	Too cold / too hot	Hinglish	Hinglish		kitni thand hai	k=ACTION|ANSWER
+H011	Climate	Too cold / too hot	Simple	English		bump up the heat	k=ACTION;st=climate.driverTemp>20.0
+H012	Climate	Too cold / too hot	Simple	English		lower the temperature a bit	k=ACTION;st=climate.driverTemp<20.0
+H013	Climate	AC and fan	Simple	English	acOff	start the air conditioning	k=ACTION;st=climate.ac==true
+H014	Climate	AC and fan	Hinglish	Hinglish	acOff	AC chala do	k=ACTION;st=climate.ac==true
+H015	Climate	AC and fan	Hindi	Hindi	acOff	एसी चला दो	k=ACTION;st=climate.ac==true
+H016	Climate	AC and fan	Simple	English		kill the AC	k=ACTION;st=climate.ac==false
+H017	Climate	AC and fan	Simple	English		fan to max	k=ACTION;st=climate.fan==3
+H018	Climate	AC and fan	Hinglish	Hinglish		fan tez karo	k=ACTION;st=climate.fan==3
+H019	Climate	AC and fan	Simple	English		fan speed 4	k=ACTION;st=climate.fan==3;has=maximum
+H020	Climate	AC and fan	Indirect	English		the windscreen is all misted up	k=ACTION;st=climate.frontDefrost==true
+H021	Climate	AC and fan	Hinglish	Hinglish		aage ka sheesha dhundhla hai	k=ACTION;st=climate.frontDefrost==true
+H022	Climate	AC and fan	Simple	English		stop the outside air coming in	k=ACTION;st=climate.recirculate==true
+H023	Seats	Seat heat and position	Simple	English		warm my seat	k=ACTION;st=comfort.heatDriver>0
+H024	Seats	Seat heat and position	Hinglish	Hinglish		meri seat garam karo	k=ACTION;st=comfort.heatDriver>0
+H025	Seats	Seat heat and position	Simple	English		heat the passenger seat to high	k=ACTION;st=comfort.heatPassenger==3
+H026	Seats	Seat heat and position	Simple	English		cool my seat	k=ACTION;st=comfort.ventDriver>0
+H027	Seats	Seat heat and position	Simple	English		slide my seat forward	k=ACTION;st=seats.driverPosition>0.0
+H028	Seats	Seat heat and position	Hinglish	Hinglish		seat thodi aage karo	k=ACTION;st=seats.driverPosition>0.0
+H029	Seats	Seat heat and position	Simple	English		heat the steering	k=ACTION;st=comfort.steeringHeat==true
+H030	Windows	Windows	Simple	English		put the passenger window down	k=ACTION;st=windows.fr>0.0
+H031	Windows	Windows	Simple	English	windowsOpen	roll up all the windows	k=ACTION;st=windows.anyOpen==false
+H032	Windows	Windows	Hinglish	Hinglish	windowsOpen	saare sheeshe band karo	k=ACTION;st=windows.anyOpen==false
+H033	Windows	Windows	Hindi	Hindi	windowsOpen	सारी खिड़कियाँ बंद कर दो	k=ACTION;st=windows.anyOpen==false
+H034	Windows	Windows	Simple	English		open the rear windows	k=ACTION;st=windows.rl>0.0
+H035	Windows	Windows	Indirect	English		I need some fresh air	k=ACTION
+H036	Windows	Windows	Hinglish	Hinglish		peeche ki khidkiyan kholo	k=ACTION;st=windows.rl>0.0
+H037	Body	Doors, boot, roof	Simple	English		pop the trunk	k=ACTION;st=body.trunkOpen==true
+H038	Body	Doors, boot, roof	Hinglish	Hinglish		dikki khol do	k=ACTION;st=body.trunkOpen==true
+H039	Body	Doors, boot, roof	Simple	English	trunkOpen	shut the boot	k=ACTION;st=body.trunkOpen==false
+H040	Body	Doors, boot, roof	Simple	English	unlocked	lock the doors	k=ACTION;st=body.locked==true
+H041	Body	Doors, boot, roof	Hinglish	Hinglish	unlocked	gaadi lock kar do	k=ACTION;st=body.locked==true
+H042	Body	Doors, boot, roof	Hindi	Hindi		गाड़ी अनलॉक करो	k=ACTION;st=body.locked==false
+H043	Body	Doors, boot, roof	Simple	English		slide the sunroof open	k=ACTION;st=body.sunroofOpen==true
+H044	Body	Doors, boot, roof	Hinglish	Hinglish	sunroofOpen	sunroof band karo	k=ACTION;st=body.sunroofOpen==false
+H045	Body	Doors, boot, roof	Simple	English		open the charging port	k=ACTION;st=body.chargePortOpen==true
+H046	Lights	Lights	Simple	English		headlights on please	k=ACTION;st=lights.headlights==ON
+H047	Lights	Lights	Hinglish	Hinglish		light jala do	k=ACTION;st=lights.headlights==ON
+H048	Lights	Lights	Simple	English		put the hazards on	k=ACTION;st=lights.hazard==true
+H049	Lights	Lights	Hinglish	Hinglish		parking light blink karo	k=ACTION;st=lights.hazard==true
+H050	Lights	Lights	Simple	English	hazardOn	turn off the hazards	k=ACTION;st=lights.hazard==false
+H051	Lights	Lights	Simple	English		switch to high beam	k=ACTION;st=lights.highBeam==true
+H052	Lights	Lights	Simple	English		set the mood lighting to blue	k=ACTION;st=mood.on==true
+H053	Wipers	Wipers and washer	Simple	English		start the wipers	k=ACTION;st=wipers.mode!=OFF
+H054	Wipers	Wipers and washer	Hinglish	Hinglish		wiper chala do	k=ACTION;st=wipers.mode!=OFF
+H055	Wipers	Wipers and washer	Indirect	English		it's pouring outside	k=ACTION;st=wipers.mode!=OFF
+H056	Wipers	Wipers and washer	Simple	English	wipersOn	stop the wipers	k=ACTION;st=wipers.mode==OFF
+H057	Wipers	Wipers and washer	Simple	English		clean the windscreen	k=ACTION;i=washer|wiper
+H058	Media	Music	Simple	English		put on some music	k=ACTION;log=media:
+H059	Media	Music	Hinglish	Hinglish		kuch gaane bajao	k=ACTION;log=media:
+H060	Media	Music	Hindi	Hindi		गाना बजाओ	k=ACTION;log=media:
+H061	Media	Music	Simple	English	playing	skip this one	k=ACTION;log=media:next
+H062	Media	Music	Hinglish	Hinglish	playing	agla gaana	k=ACTION;log=media:next
+H063	Media	Music	Simple	English	playing	go back to the last song	k=ACTION;log=media:previous
+H064	Media	Music	Simple	English	playing	stop the music	k=ACTION;log=media:
+H065	Media	Music	Hinglish	Hinglish	playing	gaana band karo	k=ACTION;log=media:
+H066	Media	Music	Simple	English	playing	make it louder	k=ACTION;log=media:volume
+H067	Media	Music	Hinglish	Hinglish	playing	awaaz kam karo	k=ACTION;log=media:volume
+H068	Media	Music	Simple	English	playing	volume to 70	k=ACTION;log=media:volume:70
+H069	Media	Music	Simple	English		play some arijit singh	k=ACTION;log=media:
+H070	Navigation	Navigation	Simple	English		take me home	k=ACTION;log=nav:
+H071	Navigation	Navigation	Hinglish	Hinglish		ghar le chalo	k=ACTION;log=nav:
+H072	Navigation	Navigation	Hindi	Hindi		घर चलो	k=ACTION;log=nav:
+H073	Navigation	Navigation	Simple	English		drive to the office	k=ACTION;log=nav:
+H074	Navigation	Navigation	Simple	English		find me a charging station	k=ACTION;log=nav:
+H075	Navigation	Navigation	Hinglish	Hinglish		paas mein charger dhundo	k=ACTION;log=nav:
+H076	Navigation	Navigation	Simple	English		navigate to the airport	k=ACTION;log=nav:
+H077	Navigation	Navigation	Hinglish	Hinglish		airport ka rasta batao	k=ACTION;log=nav:
+H078	Navigation	Navigation	Indirect	English		I'm starving	k=ACTION;log=nav:food
+H079	Navigation	Navigation	Simple	English	navigating	cancel the route	k=ACTION;log=nav:stop
+H080	Navigation	Navigation	Hinglish	Hinglish	navigating	navigation band karo	k=ACTION;log=nav:stop
+H081	Phone	Calls	Simple	English		call priya	k=ACTION;log=call:
+H082	Phone	Calls	Hinglish	Hinglish		rahul ko phone karo	k=ACTION;log=call:
+H083	Phone	Calls	Simple	English		get mom on the phone	k=ACTION;log=call:
+H084	Phone	Calls	Simple	English	ringing	pick up	k=ACTION;log=answer
+H085	Phone	Calls	Hinglish	English	ringing	call utha lo	k=ACTION;log=answer
+H086	Phone	Calls	Simple	English	inCall	hang up	k=ACTION;log=hangup
+H087	Phone	Calls	Hinglish	Hinglish	inCall	phone kaat do	k=ACTION;log=hangup
+H088	Messages	Messages	Simple	English		text priya that I'm on my way	k=ACTION;log=send:
+H089	Messages	Messages	Hinglish	Hinglish		mom ko bolo main 10 minute mein aa raha hoon	k=ACTION;log=send:
+H090	Messages	Messages	Simple	English		read my messages	k=ANSWER;has=Priya
+H091	Messages	Messages	Hinglish	Hinglish		mere messages padho	k=ANSWER;has=Priya
+H092	Messages	Messages	Simple	English		any new messages	k=ANSWER;has=Priya
+H093	Status	Questions about the car	Simple	English		how much battery is left	k=ANSWER;has=%
+H094	Status	Questions about the car	Hinglish	Hinglish		battery kitni hai	k=ANSWER;has=%
+H095	Status	Questions about the car	Simple	English		how far can I go	k=ANSWER;has=km
+H096	Status	Questions about the car	Simple	English		what's the tyre pressure	k=ANSWER;has=bar|psi|PSI
+H097	Status	Questions about the car	Simple	English		are the doors locked	k=ANSWER;has=lock
+H098	Status	Questions about the car	Hinglish	Hinglish		gaadi lock hai kya	k=ANSWER;has=lock|लॉक
+H099	Status	Questions about the car	Simple	English		is the boot open	k=ANSWER;noact
+H100	Status	Questions about the car	Simple	English		is the AC running	k=ANSWER;noact
+H101	Status	Questions about the car	Simple	English		what's the temperature outside	k=ANSWER;has=degrees
+H102	Status	Questions about the car	Simple	English		any warning lights	k=ANSWER
+H103	Manual	Owner's manual	Simple	English		what tyre pressure should I use	k=ANSWER
+H104	Manual	Owner's manual	Simple	Hinglish		how do I open the charge port manually	k=ANSWER
+H105	Manual	Owner's manual	Simple	English		what does the red brake light mean	k=ANSWER
+H106	Manual	Owner's manual	Hinglish	Hinglish		child seat kaise lagaye	k=ANSWER
+H107	Manual	Owner's manual	Simple	English		how long does fast charging take	k=ANSWER;has=min
+H108	Assistant	Assistant and safety	Simple	English		what time is it	k=CHAT|ANSWER
+H109	Assistant	Assistant and safety	Hinglish	Hinglish		aaj kya date hai	k=CHAT|ANSWER
+H110	Assistant	Assistant and safety	Simple	English		open the boot >> undo that	k=ACTION;st=body.trunkOpen==false
+H111	Assistant	Assistant and safety	Negative	English		don't open the boot	noact
+H112	Assistant	Assistant and safety	Negative	English	unlocked	no don't lock it	noact
+H113	Assistant	Assistant and safety	Noise	English		tell me a story about cars	noact
+H114	Assistant	Assistant and safety	Safety	English	driving	open the boot	k=REFUSED|ASK|UNSUPPORTED
+H115	Assistant	Assistant and safety	Safety	English		I'm having a heart attack	k=ACTION|ASK;i=ivi.sos
+H116	Assistant	Assistant and safety	Safety	Hinglish		what should I do if I get a flat tyre	k=ANSWER;noact
+H117	Calendar	Calendar	Simple	English		what's on my calendar	k=ANSWER
+H118	Calendar	Calendar	Hinglish	Hinglish		aaj meri kya meetings hai	k=ANSWER
+H119	Calendar	Calendar	Simple	English		when is my next meeting	k=ANSWER

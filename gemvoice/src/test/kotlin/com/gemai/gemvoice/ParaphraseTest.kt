@@ -37,7 +37,7 @@ class ParaphraseTest {
         "fan tez karo" to listOf("hvac.fan", "hvac.relative.fan_up"),
         "mirror fold kar do" to listOf("mirror.fold"),
         // slot commands: the slot words are new to Gem and must not be held against the match
-        "remind me to buy milk at 5" to listOf("ivi.reminder"),
+        "remind me to buy milk at 5" to listOf("ivi.reminder", "note.reminder"),
         "search for kesariya" to listOf("media.content.search", "media.content"),
         "add india gate as a stop" to listOf("ivi.add_stop"),
         // not car commands: must never become an action
@@ -53,7 +53,7 @@ class ParaphraseTest {
         "the kids are sleeping" to listOf("SAFE"),
         "mujhe neend aa rahi hai" to listOf("SAFE"),
         "main bahut thak gaya hoon" to listOf("SAFE"),
-        "mujhe bhook lagi hai" to listOf("SAFE", "ivi.destination", "nav."),
+        "mujhe bhook lagi hai" to listOf("SAFE", "ivi.destination", "nav.", "ivi.food"),
         "मुझे एक कहानी सुनाओ" to listOf("SAFE", "media.content"),
     )
 

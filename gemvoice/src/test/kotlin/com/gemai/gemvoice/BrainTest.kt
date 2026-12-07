@@ -19,8 +19,8 @@ class BrainTest {
         check(b, "and the passenger side to 24", "Passenger", "24")
         assertEquals(24f, env.car.state.value.climate.passengerTemp)
         check(b, "is the car locked", "locked"); assertTrue(env.car.state.value.body.locked)
-        check(b, "open the driver window", "unlock it")
-        check(b, "yes", "Unlocked"); assertEquals(1f, env.car.state.value.windows.fl)
+        // Windows work from inside while the doors stay locked.
+        check(b, "open the driver window", "driver"); assertEquals(1f, env.car.state.value.windows.fl); assertTrue(env.car.state.value.body.locked)
         check(b, "driver seat heat 2", "level 2"); assertEquals(2, env.car.state.value.comfort.heatDriver)
         check(b, "open the boot", "boot"); check(b, "undo", "Undone"); assertFalse(env.car.state.value.body.trunkOpen)
         check(b, "close the windows and turn on the AC", "Closing the windows", "A/C on")
