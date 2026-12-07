@@ -114,6 +114,13 @@ class QaMatrixTest {
     /** Phrasings written after the fixes and never tuned on (reported, not enforced). */
     @Test fun heldOut() { if (File("src/test/resources/qa/holdout.tsv").exists()) run("holdout", "holdout_results", "QA held-out", enforce = false) }
 
+    /** Generated sets (qa/import.py writes them to src/test/resources/qa/external): reported, not enforced. */
+    @Test fun external() {
+        File("src/test/resources/qa/external").listFiles { f -> f.name.endsWith(".tsv") }?.sorted()?.forEach { f ->
+            run("external/" + f.nameWithoutExtension, "external_" + f.nameWithoutExtension, "QA external ${f.nameWithoutExtension}", enforce = false)
+        }
+    }
+
     private fun run(set: String, outName: String, label: String, enforce: Boolean = true) {
         val nlu = Nlu.load(File("src/main/resources/nlu/catalogue.json").readText())
         val rows = File("src/test/resources/qa/$set.tsv").readLines().drop(1).filter { it.isNotBlank() }.map { it.split('\t') }
@@ -139,13 +146,16 @@ class QaMatrixTest {
             val after = flat(env.car.state.value)
             val changed = after.filter { (k, v) -> before[k] != v && !k.endsWith("Events") }.map { (k, v) -> "$k: ${before[k]} → $v" }
             val why = mutableListOf<String>()
+            val bad = mutableListOf<String>()
             for (tok in expect.split(';').map { it.trim() }.filter { it.isNotEmpty() }) {
                 when {
                     tok.startsWith("i=") -> if (!Regex("^(?:${tok.removePrefix("i=")})").containsMatchIn(rep.intent)) why += "understood as '${rep.intent.ifBlank { "nothing" }}', expected ${tok.removePrefix("i=")}"
                     tok.startsWith("k=") -> if (rep.kind.name !in tok.removePrefix("k=").split('|')) why += "reply was ${rep.kind}, expected ${tok.removePrefix("k=")}"
                     tok.startsWith("st=") -> {
-                        val m = Regex("([\\w.]+)\\s*(==|!=|>|<)\\s*(.+)").find(tok.removePrefix("st="))!!
+                        val m = Regex("([\\w.]+)\\s*(==|!=|>|<)\\s*(.+)").find(tok.removePrefix("st="))
+                        if (m == null) { bad += "bad st: $tok"; continue }
                         val (p, op, v) = m.destructured
+                        if (after[p] == null) { bad += "no car field '$p'"; continue }
                         if (!check(p, op, v.trim(), after)) why += "car $p is ${after[p] ?: "?"}, expected $op ${v.trim()}"
                     }
                     tok.startsWith("log=") -> if (env.log.none { it.contains(tok.removePrefix("log="), true) }) why += "app was not asked to '${tok.removePrefix("log=")}'"
@@ -155,6 +165,7 @@ class QaMatrixTest {
                         if (env.log.isNotEmpty()) why += "triggered: ${env.log.joinToString()}"
                         if (rep.kind == Kind.ACTION && isCarish(rep.intent)) why += "acted (${rep.intent})"
                     }
+                    else -> bad += "unknown expectation '$tok'"
                 }
             }
             // A product rule: whatever Gem does, it says so and shows it.
@@ -162,10 +173,10 @@ class QaMatrixTest {
             if (rep.en.isBlank()) why += "empty reply"
             if (rep.kind == Kind.ACTION && rep.en.trim().lowercase().trimEnd('.') in setOf("okay", "ok", "done")) why += "reply doesn't say what was done"
             if (ms > 400) why += "slow: $ms ms"
-            val ok = why.isEmpty()
+            val ok = why.isEmpty() && bad.isEmpty()
             if (ok) pass++
             fun c(s: String) = s.replace('\t', ' ').replace('\n', ' ')
-            out.append(listOf(id, feature, command, style, lang, setupS, said, expect, if (ok) "PASS" else "FAIL", why.joinToString("; "), rep.intent, rep.kind.name,
+            out.append(listOf(id, feature, command, style, lang, setupS, said, expect, if (bad.isNotEmpty()) "BADTEST" else if (ok) "PASS" else "FAIL", (bad + why).joinToString("; "), rep.intent, rep.kind.name,
                 rep.screen ?: "", rep.en, rep.hi, changed.joinToString("; "), env.log.joinToString("; ")).joinToString("\t") { c(it) }).append('\n')
         }
         File("build/qa").mkdirs()
