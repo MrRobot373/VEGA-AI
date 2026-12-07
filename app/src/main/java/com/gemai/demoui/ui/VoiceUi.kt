@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
@@ -67,72 +68,140 @@ fun VoiceButton(m: Cockpit) {
     }
 }
 
-/** The voice card above the dock: orb, what Gem heard, the reply and where the answer came from. */
+/**
+ * The voice panel: drops from the top of the map. A black glass body for what Gem heard and said, and a soft
+ * violet-to-blue glow along its lower edge that drifts while Gem listens and sweeps while it thinks.
+ */
 @Composable
 fun VoiceOverlay(m: Cockpit) {
     val st = LocalStage.current
     val v = m.voice
-    val show by animateFloatAsState(if (v.visible) 1f else 0f, tween(if (v.visible) 260 else 420, easing = EaseOutCubic), label = "vo")
+    val show by animateFloatAsState(if (v.visible) 1f else 0f, tween(if (v.visible) 320 else 420, easing = EaseOutCubic), label = "vo")
     if (show < 0.01f) return
-    val t = rememberInfiniteTransition(label = "orb")
-    val spin by t.animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "spin")
-    val w = minOf(1000f, st.mapW - 80f)
+    val t = rememberInfiniteTransition(label = "glow")
+    val drift by t.animateFloat(0f, 1f, infiniteRepeatable(tween(6000, easing = LinearEasing), RepeatMode.Reverse), label = "drift")
+    val sweep by t.animateFloat(0f, 1f, infiniteRepeatable(tween(1400, easing = LinearEasing)), label = "sweep")
+    val lvl by animateFloatAsState(v.level, tween(120), label = "lvl")
+    val w = minOf(1040f, st.mapW - 80f)
     val x = VIZ_NORMAL + (st.mapW - w) / 2f
-    val h = 176f
-    val y = st.stageH - h - 28f
     val r = v.reply
+    val long = (r?.text?.length ?: 0) > 75 || v.lastError != null
+    val h by animateFloatAsState(if (long) 240f else 204f, tween(260, easing = EaseOutCubic), label = "vh")
     val hi = r?.lang == Lang.HI
+    val listening = v.phase == VoicePhase.LISTENING
+    val thinking = v.phase == VoicePhase.THINKING
     val status = when (v.phase) {
         VoicePhase.LISTENING -> if (hi) "सुन रही हूँ…" else "Listening…"
         VoicePhase.THINKING -> if (hi) "सोच रही हूँ…" else "Thinking…"
         VoicePhase.WAKE -> "Say \"Hey Gem\""
         else -> null
     }
-    Abs(x, y, w, h, Modifier
-        .graphicsLayer { alpha = show; translationY = (1f - show) * 24f; scaleX = .97f + .03f * show; scaleY = .97f + .03f * show }
-        .boxShadow(RoundedCornerShape(30f.dpx), Color(0x99000000), dy = 18f, blur = 48f)
-        .clip(RoundedCornerShape(30f.dpx))
-        .background(Brush.verticalGradient(listOf(Color(0xF2181C24), Color(0xF20E1016))))
-        .border(1.dp, Color.White.copy(alpha = .08f), RoundedCornerShape(30f.dpx))
-        .press(pressed = .99f) { v.tap() }) {
-        // soft colour wash behind the orb
-        Canvas(Modifier.at(0, 0, 260, h)) {
-            drawCircle(Brush.radialGradient(listOf(GemViolet.copy(alpha = .16f), Color.Transparent), center = Offset(92f, h / 2), radius = 170f), 170f, Offset(92f, h / 2))
+    val shape = RoundedCornerShape(28f.dpx)
+    Abs(x, 12, w, h, Modifier
+        .graphicsLayer { alpha = show; translationY = -(1f - show) * 60f }
+        .boxShadow(shape, Color(0xB3000000), dy = 16f, blur = 50f)
+        .clip(shape)
+        .background(Color(0xFF050507))
+        .border(1.dp, Color.White.copy(alpha = .07f), shape)
+        .press(pressed = .995f) { }) {
+        // The glow: a horizontal colour band, brighter and moving while listening, fading up into the black body.
+        Canvas(Modifier.at(0, 0, w, h)) {
+            val band = 132f
+            val top = size.height - band
+            val energy = when { listening -> .75f + .25f * lvl; thinking -> .85f; else -> .8f }
+            val shift = size.width * (drift - .5f) * .35f
+            drawRect(Brush.horizontalGradient(
+                listOf(Color(0xFF7B4FD6), Color(0xFFB07AE0), Color(0xFFE39BCB), Color(0xFFB9B8F2), Color(0xFF8EC5FF), Color(0xFF6FA8F5)),
+                startX = -size.width * .2f + shift, endX = size.width * 1.2f + shift),
+                Offset(0f, top + 3f), androidx.compose.ui.geometry.Size(size.width, band), alpha = energy)
+            clipRect(top = top + 3f) {
+                // soft blooms so the band looks lit rather than painted
+                drawCircle(Brush.radialGradient(listOf(Color(0xFFFF9AD5).copy(alpha = .55f * energy), Color.Transparent),
+                    Offset(size.width * (.22f + .1f * drift), size.height), band * 1.1f), band * 1.1f, Offset(size.width * (.22f + .1f * drift), size.height))
+                drawCircle(Brush.radialGradient(listOf(Color(0xFF9FD8FF).copy(alpha = .5f * energy), Color.Transparent),
+                    Offset(size.width * (.8f - .1f * drift), size.height), band), band, Offset(size.width * (.8f - .1f * drift), size.height))
+                if (thinking) {
+                    val sx = size.width * (sweep * 1.4f - .2f)
+                    drawRect(Brush.horizontalGradient(listOf(Color.Transparent, Color.White.copy(alpha = .35f), Color.Transparent), sx - 160f, sx + 160f),
+                        Offset(0f, top), androidx.compose.ui.geometry.Size(size.width, band))
+                }
+            }
+            // fade the band up into the black body
+            drawRect(Brush.verticalGradient(listOf(Color(0xFF050507), Color(0xD9050507), Color(0x00050507)), top, top + band * .72f),
+                Offset(0f, top - 2f), androidx.compose.ui.geometry.Size(size.width, band + 2f))
         }
-        Canvas(Modifier.at(40, (h - 104) / 2, 104, 104)) { orb(this, v.phase, v.level, spin, small = false) }
-        Column(Modifier.at(176, 26, w - 216, h - 52), verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
+        // Wordmark, top right
+        Row(Modifier.at(w - 150, 22, 124, 30), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End) {
+            Canvas(Modifier.size(20.dp)) { gemMark(this) }
+            Spacer(Modifier.width(8.dp))
+            BasicText("Gem", style = ts(22f, Color.White, 600, lineHeight = 26f, tabular = false))
+            Spacer(Modifier.width(6.dp))
+            BasicText("AI", style = ts(11f, Color(0x99FFFFFF), 600, lineHeight = 14f, spacing = 1f, tabular = false), modifier = Modifier.padding(top = 6.dp))
+        }
+        // What Gem heard and said
+        Column(Modifier.at(34, 22, w - 210, 124)) {
             val heard = v.heard
             if (heard.isNotBlank()) {
-                BasicText("“$heard”", style = ts(19f, Color(0x8CFFFFFF), lineHeight = 25f, tabular = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                BasicText("“$heard”", style = ts(18f, Color(0x8CFFFFFF), lineHeight = 24f, tabular = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(8.dp))
             }
             when {
-                v.lastError != null -> BasicText(v.lastError!!, style = ts(23f, Color(0xFFFFB4A0), lineHeight = 31f, tabular = false), maxLines = 3, overflow = TextOverflow.Ellipsis)
-                status != null && (v.phase != VoicePhase.SPEAKING) && (r == null || v.phase == VoicePhase.LISTENING || v.phase == VoicePhase.THINKING) ->
+                v.lastError != null -> BasicText(v.lastError!!, style = ts(23f, Color(0xFFFFB4A0), lineHeight = 30f, tabular = false), maxLines = 3, overflow = TextOverflow.Ellipsis)
+                status != null && (r == null || listening || thinking) ->
                     BasicText(status, style = ts(25f, Color.White, 500, lineHeight = 32f, tabular = false))
-                r != null -> {
-                    BasicText(r.text, style = ts(23f, Color.White, lineHeight = 31f, tabular = false), maxLines = 3, overflow = TextOverflow.Ellipsis)
-                    source(r.tier, r.kind, r.screen)?.let { s ->
-                        Spacer(Modifier.height(10.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(7.dp).clip(RoundedCornerShape(4.dp)).background(s.second))
-                            Spacer(Modifier.width(8.dp))
-                            BasicText(s.first, style = ts(15f, Color(0x99FFFFFF), 500, lineHeight = 20f, spacing = .4f, tabular = false), maxLines = 1)
-                        }
-                    }
-                }
+                r != null -> BasicText(r.text, style = ts(23f, Color.White, lineHeight = 30f, tabular = false), maxLines = if (heard.isBlank()) 4 else 3, overflow = TextOverflow.Ellipsis)
             }
         }
+        // Controls on the glow: mic, language, where the answer came from
+        val cy = h - 66f
+        Box(Modifier.at(26, cy, 52, 52).clip(RoundedCornerShape(26f.dpx))
+            .background(if (listening) Color.White.copy(alpha = .92f) else Color(0x66000000))
+            .press(pressed = .9f) { v.tap() }, contentAlignment = Alignment.Center) {
+            Canvas(Modifier.size(24.dp)) { mic(this, if (listening) Color(0xFF3A2470) else Color.White) }
+        }
+        Row(Modifier.at(90, cy + 4, w - 120, 44), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+            chip(if (hi) "हिंदी" else "English")
+            r?.takeIf { !listening && !thinking }?.let { source(it.tier, it.kind, it.screen) }?.let { chip(it.first, it.second) }
+        }
+        // handle
+        Box(Modifier.at(w / 2 - 28, h - 12, 56, 4).clip(RoundedCornerShape(2.dp)).background(Color.White.copy(alpha = .35f)))
     }
+}
+
+@Composable
+private fun chip(text: String, dot: Color? = null) {
+    Row(Modifier.height(44.dp).clip(RoundedCornerShape(22.dp)).background(Color(0x59000000)).padding(horizontal = 17.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        if (dot != null) { Box(Modifier.size(7.dp).clip(RoundedCornerShape(4.dp)).background(dot)); Spacer(Modifier.width(9.dp)) }
+        BasicText(text, style = ts(16f, Color.White, 500, lineHeight = 20f, tabular = false), maxLines = 1, softWrap = false)
+    }
+}
+
+/** Gem's mark: a cut gem, cyan to violet. */
+private fun gemMark(d: DrawScope) = with(d) {
+    val s = size.minDimension
+    val p = androidx.compose.ui.graphics.Path().apply {
+        moveTo(s * .25f, s * .12f); lineTo(s * .75f, s * .12f); lineTo(s, s * .4f); lineTo(s * .5f, s * .95f); lineTo(0f, s * .4f); close()
+    }
+    drawPath(p, Brush.linearGradient(listOf(GemCyan, GemViolet, GemPink), Offset(0f, 0f), Offset(s, s)))
+    drawLine(Color.White.copy(alpha = .55f), Offset(0f, s * .4f), Offset(s, s * .4f), 1.2f)
+}
+
+/** A simple microphone glyph. */
+private fun mic(d: DrawScope, c: Color) = with(d) {
+    val s = size.minDimension
+    drawRoundRect(c, Offset(s * .36f, s * .06f), androidx.compose.ui.geometry.Size(s * .28f, s * .52f), androidx.compose.ui.geometry.CornerRadius(s * .14f))
+    drawArc(c, 0f, 180f, false, Offset(s * .22f, s * .22f), androidx.compose.ui.geometry.Size(s * .56f, s * .5f), style = Stroke(s * .08f, cap = StrokeCap.Round))
+    drawLine(c, Offset(s * .5f, s * .72f), Offset(s * .5f, s * .9f), s * .08f, StrokeCap.Round)
 }
 
 /** A small label saying where the answer came from, which an automotive audience will want to know. */
 private fun source(tier: Tier, kind: Kind, screen: String?): Pair<String, Color>? = when (tier) {
-    Tier.MANUAL -> ("FROM THE OWNER'S MANUAL" + (screen?.removePrefix("manual:")?.takeIf { it.isNotBlank() && it != screen }?.let { " · ${it.uppercase()}" } ?: "")) to Color(0xFF7FD8A6)
-    Tier.STATE -> "LIVE VEHICLE DATA" to GemCyan
-    Tier.CLOUD_AI -> "GEM AI" to GemViolet
-    Tier.LOCAL_AI -> "GEM AI · ON DEVICE" to GemViolet
-    Tier.RULES -> when (kind) { Kind.ACTION -> "DONE" to Color(0xFF7FD8A6); Kind.REFUSED -> "SAFETY CHECK" to Color(0xFFFFB347); Kind.UNSUPPORTED -> "NOT AVAILABLE" to Color(0x80FFFFFF); else -> null }
+    Tier.MANUAL -> ("Owner's manual" + (screen?.removePrefix("manual:")?.takeIf { it.isNotBlank() && it != screen }?.let { " · $it" } ?: "")) to Color(0xFF7FD8A6)
+    Tier.STATE -> "Live vehicle data" to GemCyan
+    Tier.CLOUD_AI -> "Gem AI" to GemViolet
+    Tier.LOCAL_AI -> "Gem AI · on device" to GemViolet
+    Tier.RULES -> when (kind) { Kind.ACTION -> "Done" to Color(0xFF7FD8A6); Kind.REFUSED -> "Safety check" to Color(0xFFFFB347); Kind.UNSUPPORTED -> "Not available" to Color(0x80FFFFFF); else -> null }
 }
 
 /**
