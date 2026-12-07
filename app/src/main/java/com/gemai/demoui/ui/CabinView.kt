@@ -64,7 +64,14 @@ private val seatY = floatArrayOf(344f, 344f, 452f, 452f, 452f)
 private const val DOOR_L = 114f
 private const val DOOR_R = 356f
 private const val REAR_DOOR_Y = 462f
-private val PORT = Offset(106f, 592f)
+private val PORT = Offset(100f, 592f)
+private const val GLASS_L = 124f
+private const val GLASS_R = 347f
+private val glassTop = floatArrayOf(288f, 288f, 404f, 404f)
+private val glassLen = floatArrayOf(104f, 104f, 90f, 90f)
+private val Ok = Color(0xFF5AD67D)
+private val Amber = Color(0xFFFFB347)
+private val Glass = Color(0xFFBFD9F2)
 private val Line = Color(0xE6FFFFFF)
 
 /**
@@ -80,6 +87,10 @@ fun CabinView(m: Cockpit) {
     val c = m.car
     val heat = listOf(c.comfort.heatDriver, c.comfort.heatPassenger) + c.comfort.heatRear
     val frame = (if (c.body.frunkOpen) 4 else 0) or (if (c.body.trunkOpen) 2 else 0) or (if (c.body.chargePortOpen) 1 else 0)
+    val roof by animateFloatAsState(if (c.body.sunroofOpen) 1f else 0f, tween(900, easing = EaseOut), label = "roof")
+    val win = listOf(c.windows.fl, c.windows.fr, c.windows.rl, c.windows.rr).mapIndexed { i, v -> animateFloatAsState(v, tween(700, easing = EaseOut), label = "w$i").value }
+    val mood by animateFloatAsState(if (c.mood.on) 1f else 0f, tween(600), label = "mood")
+    val moodCol by animateColorAsState(Color(0xFF000000.toInt() or (c.mood.rgb and 0xFFFFFF)), tween(600), label = "moodc")
     // Fade and settle in when the view opens.
     val enter = remember { androidx.compose.animation.core.Animatable(if (m.system.fixed) 1f else 0f) }
     LaunchedEffect(Unit) { enter.animateTo(1f, tween(520, easing = EaseOut)) }
@@ -88,6 +99,21 @@ fun CabinView(m: Cockpit) {
         // The render is drawn larger than its box; a layer scale keeps taps lined up with the picture.
         Abs(725, 300, 470, 756, Modifier.graphicsLayer { scaleX = 1.2f; scaleY = 1.2f; translationY = -34f.dpx.toPx() }) {
             androidx.compose.animation.Crossfade(frame, animationSpec = tween(600, easing = EaseOut), label = "cab") { k -> Img(cabFrames[k], 0, 0, 470, 756) }
+            // Light, glass and cable over the render, under the controls.
+            Canvas(Modifier.at(0, 0, 470, 756)) {
+                if (mood > 0f) drawMood(moodCol, mood)
+                drawRoof(roof)
+                drawGlass(win)
+                drawChargePort(c.body.chargePortOpen, c.energy.plugged, c.energy.charging, ph)
+            }
+            // Window position, on the glass while it is down.
+            for (i in 0..3) if (win[i] > .02f) {
+                val x = if (i % 2 == 0) GLASS_L else GLASS_R
+                val gy = glassTop[i] + glassLen[i] * (1f - win[i])
+                Box(Modifier.at(x - 24f, gy - 11f, 48, 22).clip(RoundedCornerShape(11f.dpx)).background(Color(0xCC1A1C20)), contentAlignment = Alignment.Center) {
+                    BasicText("${(win[i] * 100).toInt()}%", style = ts(13f, Color.White, weight = 500, lineHeight = 16f), softWrap = false)
+                }
+            }
             // Seat controls, sitting on the cushions.
             for (i in 0..4) {
                 val front = i < 2
@@ -96,7 +122,7 @@ fun CabinView(m: Cockpit) {
                     val v = if (i == 0) c.comfort.ventDriver else c.comfort.ventPassenger
                     VentIcon(seatX[i] + 6f, seatY[i] - 20f, v) { m.setSeatVent0(i, (v + 1) % 4) }
                 }
-                if (c.comfort.occupied[i] && !c.comfort.belted[i]) BeltIcon(seatX[i] - 12f, seatY[i] + 30f, ph) { m.toggleBelt(i) }
+                if (c.comfort.occupied[i]) BeltIcon(seatX[i] - 12f, seatY[i] + 30f, c.comfort.belted[i], ph) { m.toggleBelt(i) }
             }
             // Tap zones: windows cycle closed → half → open; lids and port toggle.
             val wp = listOf(WindowPos.FRONT_LEFT, WindowPos.FRONT_RIGHT, WindowPos.REAR_LEFT, WindowPos.REAR_RIGHT)
@@ -106,6 +132,7 @@ fun CabinView(m: Cockpit) {
                 val y = if (i < 2) 300f else 420f
                 Abs(x, y, 44, 100, Modifier.tap { m.setWindow(wp[i], if (win[i] < .25f) .5f else if (win[i] < .75f) 1f else 0f) })
             }
+            Abs(150, 250, 170, 40, Modifier.tap { m.sunroofOpen = !m.sunroofOpen })
             Abs(140, 90, 190, 150, Modifier.tap { m.frunkOpen = !m.frunkOpen })
             Abs(140, 560, 190, 140, Modifier.tap { m.trunkOpen = !m.trunkOpen })
             Abs(PORT.x - 30, PORT.y - 30, 60, 60, Modifier.tap { m.chargeOpen = !m.chargeOpen })
@@ -128,8 +155,16 @@ private fun ChildLockButton(x: Float, y: Float, on: Boolean, left: Boolean, onCl
     Canvas(Modifier.at(minOf(bx0, bx1) - 4f, y + 30f, kotlin.math.abs(bx1 - bx0) + 8f, 8f)) {
         val a = if (left) 4f else size.width - 4f
         val b = if (left) size.width - 4f else 4f
-        drawLine(Color(0x59FFFFFF), Offset(a, 4f), Offset(b, 4f), 1.2f)
-        drawCircle(Color(0xCCFFFFFF), 3f, Offset(b, 4f))
+        drawLine(Color(0x59FFFFFF), Offset(a, 4f), Offset(b + (if (left) -9f else 9f), 4f), 1.2f)
+    }
+    // A small padlock on the rear door itself: shackle closed when locked.
+    val doorX = if (left) DOOR_L else DOOR_R
+    Canvas(Modifier.at(doorX - 9f, y + 21f, 18, 22)) {
+        drawRoundRect(Color(0xE61A1C20), Offset(1f, 8f), Size(16f, 13f), CornerRadius(3.5f))
+        drawRoundRect(tint, Offset(1f, 8f), Size(16f, 13f), CornerRadius(3.5f), style = Stroke(1.6f))
+        val lift = if (on) 0f else 3.5f
+        drawArc(tint, 180f, if (on) 180f else 150f, false, Offset(4.5f, 1f - lift), Size(9f, 13f), style = Stroke(1.6f, cap = StrokeCap.Round))
+        drawCircle(tint, 1.6f, Offset(9f, 14.5f))
     }
     Box(Modifier.at(x, y, 88, 68).clip(RoundedCornerShape(16f.dpx)).background(bg).press { onClick() })
     Canvas(Modifier.at(x, y, 88, 68)) {
@@ -188,15 +223,78 @@ private fun VentIcon(x: Float, y: Float, level: Int, onClick: () -> Unit) {
     }
 }
 
-/** A thin red belt mark, shown only for a seated passenger who is not buckled. Tap to buckle. */
+/** A thin belt mark on every occupied seat: quiet white when buckled, pulsing red when not. Tap to toggle. */
 @Composable
-private fun BeltIcon(x: Float, y: Float, ph: Float, onClick: () -> Unit) {
-    val a = .6f + .4f * sin(ph * 2 * PI.toFloat())
+private fun BeltIcon(x: Float, y: Float, fastened: Boolean, ph: Float, onClick: () -> Unit) {
+    val base by animateColorAsState(if (fastened) Color(0x8C3A3E44) else Bad, tween(300), label = "belt")
+    val a = if (fastened) 1f else .6f + .4f * sin(ph * 2 * PI.toFloat())
     Box(Modifier.at(x - 8, y - 8, 40, 40).press { onClick() })
     Canvas(Modifier.at(x, y, 24, 24)) {
-        val col = Bad.copy(alpha = a)
+        val col = base.copy(alpha = base.alpha * a)
         drawCircle(col, 11f, style = Stroke(1.6f))
         drawLine(col, Offset(7f, 5.5f), Offset(16.5f, 17.5f), 2f, StrokeCap.Round)
         drawRoundRect(col, Offset(13f, 14f), Size(6f, 5f), CornerRadius(1.5f))
     }
+}
+
+// ------------------------------------------------------------------ drawing
+
+/** Ambient light: thin soft lines along the dash and the door trims in the mood colour. */
+private fun DrawScope.drawMood(col: Color, k: Float) {
+    val lines = listOf(Offset(152f, 294f) to Offset(318f, 294f), Offset(140f, 300f) to Offset(140f, 492f), Offset(331f, 300f) to Offset(331f, 492f))
+    for ((a, b) in lines) {
+        drawLine(col.copy(alpha = .10f * k), a, b, 12f, StrokeCap.Round)
+        drawLine(col.copy(alpha = .18f * k), a, b, 5f, StrokeCap.Round)
+        drawLine(col.copy(alpha = .75f * k), a, b, 1.2f, StrokeCap.Round)
+    }
+}
+
+/** The glass roof panel over the front seats; it slides rearward as it opens. */
+private fun DrawScope.drawRoof(open: Float) {
+    val x = 152f; val w = 166f; val h = 86f
+    val top = 256f + h * open
+    drawRoundRect(Brush.verticalGradient(listOf(Glass.copy(alpha = .16f), Glass.copy(alpha = .06f)), startY = top, endY = top + h), Offset(x, top), Size(w, h), CornerRadius(14f))
+    drawRoundRect(Color(0x40FFFFFF), Offset(x, top), Size(w, h), CornerRadius(14f), style = Stroke(1.2f))
+    // A faint diagonal sheen.
+    drawLine(Color(0x1FFFFFFF), Offset(x + 20f, top + h - 8f), Offset(x + 70f, top + 8f), 10f, StrokeCap.Round)
+    if (open > .01f) drawRoundRect(Color(0x26FFFFFF), Offset(x + 6f, 256f), Size(w - 12f, 2f), CornerRadius(1f))
+}
+
+/** Each side window as a thin strip of glass on the door; the glass shortens as the window goes down. */
+private fun DrawScope.drawGlass(win: List<Float>) {
+    for (i in 0..3) {
+        val x = (if (i % 2 == 0) GLASS_L else GLASS_R) - 2.5f
+        drawRoundRect(Color(0x33000000), Offset(x, glassTop[i]), Size(5f, glassLen[i]), CornerRadius(2.5f))
+        val g = glassLen[i] * (1f - win[i])
+        if (g > 1f) drawRoundRect(Brush.verticalGradient(listOf(Glass.copy(alpha = .85f), Glass.copy(alpha = .55f)), startY = glassTop[i], endY = glassTop[i] + g), Offset(x, glassTop[i]), Size(5f, g), CornerRadius(2.5f))
+    }
+}
+
+/** A soft glow at the open port (green while charging, amber when plugged in) and the charging cable. */
+private fun DrawScope.drawChargePort(open: Boolean, plugged: Boolean, charging: Boolean, ph: Float) {
+    if (open || plugged) {
+        val glow = if (charging) Ok else if (plugged) Amber else Glass
+        val a = if (charging) .38f + .22f * sin(ph * 2 * PI.toFloat()) else .3f
+        drawCircle(Brush.radialGradient(listOf(glow.copy(alpha = a), Color.Transparent), PORT, 34f), 34f, PORT, blendMode = androidx.compose.ui.graphics.BlendMode.Plus)
+    }
+    if (!plugged) return
+    val end = Offset(PORT.x - 130f, PORT.y + 120f)
+    val cable = Path().apply { moveTo(PORT.x - 6f, PORT.y + 2f); cubicTo(PORT.x - 60f, PORT.y + 4f, PORT.x - 70f, PORT.y + 70f, end.x, end.y) }
+    drawPath(cable, Color(0xFF0E0F11), style = Stroke(9f, cap = StrokeCap.Round))
+    drawPath(cable, Color(0xFF3A3E44), style = Stroke(5f, cap = StrokeCap.Round))
+    drawPath(cable, Color(0x40FFFFFF), style = Stroke(1.2f, cap = StrokeCap.Round))
+    // Connector head.
+    drawRoundRect(Color(0xFF2A2D32), Offset(PORT.x - 16f, PORT.y - 6f), Size(16f, 12f), CornerRadius(4f))
+    drawRoundRect(Color(0x55FFFFFF), Offset(PORT.x - 16f, PORT.y - 6f), Size(16f, 12f), CornerRadius(4f), style = Stroke(1f))
+    if (charging) {
+        // Energy moving along the cable toward the car.
+        val t = 1f - ph
+        val pt = cubic(Offset(PORT.x - 6f, PORT.y + 2f), Offset(PORT.x - 60f, PORT.y + 4f), Offset(PORT.x - 70f, PORT.y + 70f), end, t)
+        drawCircle(Brush.radialGradient(listOf(Ok.copy(alpha = .9f), Color.Transparent), pt, 9f), 9f, pt)
+    }
+}
+
+private fun cubic(a: Offset, b: Offset, c: Offset, d: Offset, t: Float): Offset {
+    val u = 1f - t
+    return a * (u * u * u) + b * (3 * u * u * t) + c * (3 * u * t * t) + d * (t * t * t)
 }
