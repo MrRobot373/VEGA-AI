@@ -494,6 +494,13 @@ fun NotificationCentre(m: Cockpit) {
                     Pill("Allow", css("#5e8bff"), h = 44) { runCatching { ctx.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
                 }
             }
+            if (!com.gemai.demoui.platform.GemAccess.running) Box(Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(14f.dpx)).background(css("#ffffff0d")).padding(18.dp)) {
+                Column {
+                    BasicText("Send WhatsApp and Telegram messages hands-free: turn on \"Gem: send messages for me\" in Accessibility. Without it, Gem opens the chat with your message typed and you tap Send.", style = ts(17f, lineHeight = 23f))
+                    Spacer(Modifier.height(12.dp))
+                    Pill("Turn on", css("#5e8bff"), h = 44) { runCatching { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
+                }
+            }
             if (Notifications.list.isEmpty() && Notifications.connected) BasicText("You're all caught up.", style = ts(19f, faint, lineHeight = 25f), modifier = Modifier.padding(8.dp))
             Notifications.list.forEach { n -> NoteCard(m, n) }
         }

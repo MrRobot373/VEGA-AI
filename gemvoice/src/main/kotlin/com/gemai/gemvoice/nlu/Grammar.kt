@@ -96,6 +96,12 @@ internal object Grammar {
         if (has("jawab", "answer", "जवाब") && say("dobara", "again", "repeat", "pichhla", "pichla", "previous", "last", "phir se", "दोबारा", "पिछला")) return Hit("assistant.repeat")
 
         // ---------------------------------------------------------------- reminders and notes
+        Regex(" (?:set (?:an |the |my |a )?(?:wake ?up )?alarm|wake me(?: up)?|alarm (?:laga\\w*|set kar\\w*)|अलार्म लगा\\S*)(?: for| at| ko)? (.*\\d.*|.*(?:baje|बजे|morning|subah|सुबह).*) ").find(raw)?.let { m ->
+            var t = m.groupValues[1].trim()
+            if (Regex("\\d").containsMatchIn(t) && !Regex("\\b(?:am|pm|a m|p m|baje|बजे|evening|night|shaam|raat)\\b").containsMatchIn(t)) t = Regex("(\\d{1,2}(?:[:.]\\d{2})?)").replaceFirst(t, "$1 am")
+            if (!t.startsWith("at ") && !t.startsWith("in ") && !t.startsWith("tomorrow")) t = "at $t"
+            return Hit("note.reminder", slots = mapOf("body" to "wake-up alarm $t"))
+        }
         Regex("(?:remind me (?:to |about )?|set (?:a )?reminder (?:to |for )?|reminder (?:to |for )?)(.+)").find(light)?.let { m ->
             return Hit("note.reminder", slots = mapOf("body" to m.groupValues[1].trim()))
         }

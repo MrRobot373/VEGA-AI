@@ -97,21 +97,45 @@ class GemVoice(private val m: Cockpit) {
                         else -> m.playMusic(true)
                     }
                 }
+                "shuffle", "repeat", "like" -> return if (m.ext != null) com.gemai.demoui.platform.MediaHub.custom(action, (value ?: 1) == 1) else m.playMode(action, (value ?: 1) == 1)
                 else -> return false
             }
             return true
+        }
+        override fun play(query: String?, provider: String?, kind: String): String? {
+            val I = com.gemai.demoui.platform.Integrations
+            val q = query?.lowercase()?.trim()
+            if (provider == null || provider == "radio") {
+                val wanted = q?.let { if (provider == "radio") "$it radio" else it }
+                // Gem's own library first, then the music app that is already playing, then the driver's music app.
+                val i = wanted?.let { w -> m.library.indexOfFirst { w in it.title.lowercase() || w in it.artist.lowercase() || it.title.lowercase() in w } } ?: -1
+                return when {
+                    wanted == null -> { m.playMusic(true); "" }
+                    i >= 0 -> { m.selectSong(i); "" }
+                    com.gemai.demoui.platform.MediaHub.ext != null -> { com.gemai.demoui.platform.MediaHub.playSearch(wanted); m.ext?.app ?: "" }
+                    else -> I.defaultMusicApp(ctx)?.let { I.play(ctx, it, wanted, kind) } ?: run { m.playMusic(true); "" }
+                }
+            }
+            return I.play(ctx, provider, query, kind)
         }
         override fun volume(): Int = m.volume
         override fun nowPlaying(): String? = m.track.let { t -> "${t.title}${if (t.artist.isNotBlank()) " by ${t.artist}" else ""}" + if (t.external) " (${t.source.removePrefix("Playing from ").let { "on $it" }})" else "" }
         override fun navigate(kind: String, query: String?): Boolean {
             if (kind == "stop") { m.resetNavigation(); return true }
+            if (kind == "nearby") return !query.isNullOrBlank() && com.gemai.demoui.platform.Integrations.nearby(ctx, query)
+            if (kind == "route") return !query.isNullOrBlank() && (mapPlaces.firstOrNull { query.lowercase() in it.name.lowercase() }?.let { m.goHome(); m.choosePlace(it); true }
+                ?: com.gemai.demoui.platform.Integrations.route(ctx, query))
             val place = when (kind) {
                 "home" -> mapPlaces.firstOrNull { it.kind == PlaceKind.Home }
                 "work" -> mapPlaces.firstOrNull { it.kind == PlaceKind.Work }
                 "charge" -> mapPlaces.firstOrNull { it.kind == PlaceKind.Charging }
                 else -> query?.lowercase()?.let { q -> mapPlaces.firstOrNull { q in it.name.lowercase() || it.name.lowercase() in q || q in it.detail.lowercase() } }
                     ?: mapPlaces.firstOrNull { p -> kind in p.kind.name.lowercase() }
-            } ?: return kind == "place" && !query.isNullOrBlank() && m.openInMaps(query)
+            } ?: return when {
+                query.isNullOrBlank() -> kind in setOf("fuel", "food", "parking") && com.gemai.demoui.platform.Integrations.nearby(ctx, mapOf("fuel" to "petrol pump", "food" to "restaurants", "parking" to "parking").getValue(kind))
+                kind == "place" -> m.openInMaps(query)
+                else -> false
+            }
             m.goHome(); m.choosePlace(place); m.startNavigation()
             return true
         }
@@ -122,7 +146,9 @@ class GemVoice(private val m: Cockpit) {
                 "settings" -> { m.goHome(); m.settingsOpen = true; return true }
                 "maps", "calendar" -> { m.goHome(); return true }
             }
-            val e = m.appList.firstOrNull { it.label.lowercase().contains(name.lowercase()) } ?: return false
+            val n = name.lowercase().replace(" ", "")
+            val e = m.appList.firstOrNull { it.id == n && it.installed } ?: m.appList.firstOrNull { it.installed && it.label.lowercase().replace(" ", "").contains(n) }
+                ?: m.appList.firstOrNull { it.installed && n.contains(it.label.lowercase().replace(" ", "")) && it.label.length > 2 } ?: return false
             m.openApp(e); return true
         }
         override fun addReminder(text: String, at: java.time.LocalDateTime?): Boolean {
@@ -135,10 +161,21 @@ class GemVoice(private val m: Cockpit) {
             val c = m.findContact(name) ?: return false
             m.startCall(c.name, c.number); return true
         }
+        override fun callOn(name: String, app: String?, video: Boolean): Boolean =
+            com.gemai.demoui.platform.Integrations.call(ctx, m.findContact(name)?.name ?: name, app ?: "whatsapp", video)
+        override fun dial(number: String): Boolean { m.startCall(number, number); return true }
+        override fun recentCalls(): List<Pair<String, Boolean>> = m.recentCalls.map { it.name to it.incoming }
+        override fun locationLink(): String? = m.phone.whereAmI()
+        override fun eta(): String? = m.etaText()
+        override fun setAlarm(at: java.time.LocalDateTime): Boolean =
+            com.gemai.demoui.platform.Integrations.alarm(ctx, at.hour, at.minute, "Wake up") || addReminder("Wake-up alarm", at)
         override fun answerCall(): Boolean = m.answerCall()
         override fun hangUp(): Boolean = (m.call != null).also { m.hangUp() }
         override fun sendMessage(name: String, body: String, app: String?): String =
-            m.sendMessage(name, m.findContact(name)?.number, body).lowercase().let { if (it == "demo" || it == "sms") it else if ("whats" in it) "whatsapp" else if ("telegram" in it) "telegram" else it }
+            m.sendMessage(name, m.findContact(name)?.number, body, app).lowercase().let {
+                val draft = if ("draft" in it) "_draft" else ""
+                if (it == "demo" || it == "sms") it else if ("whats" in it) "whatsapp$draft" else if ("telegram" in it) "telegram$draft" else it
+            }
         override fun messages(app: String?): List<Pair<String, String>> = Notifications.messagesFrom()
             .filter { app == null || it.app.lowercase().replace(" ", "").contains(app) }
             .map { it.title to it.text }

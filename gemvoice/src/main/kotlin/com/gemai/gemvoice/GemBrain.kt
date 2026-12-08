@@ -66,13 +66,19 @@ interface BrainEnv {
     /** Fuel tank size in litres (0 on an electric car). */
     val tankLitres: Int get() = 0
     val manual: ManualIndex
-    /** play, pause, next, previous, volume (value 0..100), mute, unmute, search (query). Returns false when not possible. */
+    /** play, pause, next, previous, volume (value 0..100), mute, unmute, search (query), shuffle/repeat (value 1 on, 0 off), like. Returns false when not possible. */
     fun media(action: String, value: Int? = null, query: String? = null): Boolean = false
+    /**
+     * Plays something by name: [query] is the title, artist, album or playlist ("shape of you"), [provider] the app the
+     * driver named (spotify, ytmusic, youtube, jiosaavn, amazonmusic, wynk, radio) or null, [kind] song, artist, album,
+     * playlist, podcast or liked. Returns the app it went to ("Spotify"), "" for Gem's own player, or null when it failed.
+     */
+    fun play(query: String?, provider: String?, kind: String): String? = if (media(if (query == null) "play" else "search", query = query)) "" else null
     /** Current media volume 0..100. */
     fun volume(): Int = 50
     /** Now-playing title, or null. */
     fun nowPlaying(): String? = null
-    /** Starts navigation: kind is home, work, charge, fuel, food, parking or place (with [query]). */
+    /** Starts navigation: kind is home, work, charge, fuel, food, parking or place (with [query]); nearby searches the map for [query]; route shows the way to [query] without starting guidance. */
     fun navigate(kind: String, query: String?): Boolean = false
     fun openApp(name: String): Boolean = false
     fun now(): LocalDateTime = LocalDateTime.now()
@@ -82,6 +88,16 @@ interface BrainEnv {
     fun contact(spoken: String): String? = null
     /** Calls the contact; false when calls are not possible. */
     fun call(name: String): Boolean = false
+    /** Calls through an app ("whatsapp", "telegram") or as a video call; false when that is not possible here. */
+    fun callOn(name: String, app: String?, video: Boolean): Boolean = if (app == null && !video) call(name) else false
+    /** Dials a spoken number ("9876543210", "100"). */
+    fun dial(number: String): Boolean = false
+    /** Recent calls as (name or number, incoming), newest first. */
+    fun recentCalls(): List<Pair<String, Boolean>> = emptyList()
+    /** A link to the car's position to send someone, or null when location is off. */
+    fun locationLink(): String? = null
+    /** The active route as "Connaught Place, about 25 minutes", or null when not navigating. */
+    fun eta(): String? = null
     fun answerCall(): Boolean = false
     /** Ends or declines the current call; false when there is none. */
     fun hangUp(): Boolean = false
@@ -96,6 +112,8 @@ interface BrainEnv {
     /** Saves a reminder for [at] (null: no time given); false when reminders are not available. */
     fun addReminder(text: String, at: LocalDateTime?): Boolean = false
     fun addNote(text: String): Boolean = false
+    /** Sets a wake-up alarm in the clock app; the default saves it as a reminder instead. */
+    fun setAlarm(at: LocalDateTime): Boolean = addReminder("Wake-up alarm", at)
 }
 
 /**
@@ -264,7 +282,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             env.powertrain != "EV" && any("fuel", "petrol", "tank", "पेट्रोल", "फ्यूल", "टैंक", "tel kitna", "तेल कितना") &&
                 any("level", "left", "kitna", "kitni", "how much", "बचा", "bacha", "कितना", "status", "full", "empty", "khali") &&
                 !any("capacity", "type", "grade", "octane", "ron", "which", "kaunsa") -> fuel()
-            any("range", "रेंज", "kitna chalegi", "kitni door", "how far") && !any("rated") ->
+            any("range", "रेंज", "kitna chalegi", "kitni door", "how far") && !any("rated") && !ROUTE_Q.containsMatchIn(w) ->
                 if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, emptyList()) else fuel()
             any("tyre pressure", "tire pressure", "टायर प्रेशर", "air pressure", "hawa") ||
                 any("tyre", "tyres", "tire", "tires", "टायर") && !any("size", "rim", "rotat", "replace", "change", "which", "type", "spare", "flat", "puncture", "brand", "wear", "tread") ->
@@ -437,7 +455,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 isNo(words) || words.any { it in CANCEL } -> say("Okay, cancelled.", "ठीक है, रद्द किया।", Kind.CHAT)
                 else -> {
                     val name = raw.trim().trimEnd('.', '?', '!')
-                    if (p.intent == "ivi.call") call(name) else message(name, p.body, p.app)
+                    when (p.intent) {
+                        "ivi.call" -> call(name, p.app, p.body == "video")
+                        "ivi.share_location" -> shareLocation(name, p.body == "eta", p.app)
+                        else -> message(name, p.body, p.app)
+                    }
                 }
             }
             is Pending.Body -> when {
@@ -687,11 +709,42 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return null
     }
 
-    private fun call(spoken: String): Reply {
+    private fun call(spoken: String, app: String? = null, video: Boolean = false): Reply {
+        val digits = spoken.replace(Regex("[\\s-]"), "")
+        if (digits.matches(Regex("\\+?\\d{3,15}"))) {
+            val spaced = digits.chunked(1).joinToString(" ")
+            return if (env.dial(digits)) say("Calling $spaced.", "$spaced पर कॉल कर रही हूँ।", intent = "ivi.call", screen = "call")
+            else say("Calls aren't available on this screen yet.", "इस स्क्रीन से अभी कॉल नहीं हो सकती।", Kind.UNSUPPORTED, intent = "ivi.call")
+        }
         val name = findContact(spoken)
             ?: return say("I couldn't find $spoken in your contacts.", "कॉन्टैक्ट्स में $spoken नहीं मिला।", Kind.REFUSED, intent = "ivi.call")
+        val appName = when (app) { "whatsapp" -> "WhatsApp"; "telegram" -> "Telegram"; else -> null }
+        val kindEn = if (video) "Video calling" else "Calling"
+        if (appName != null || video) {
+            if (env.callOn(name, app, video)) return say("$kindEn $name" + (appName?.let { " on $it." } ?: "."), "$name को" + (appName?.let { " $it पर" } ?: "") + (if (video) " वीडियो" else "") + " कॉल कर रही हूँ।", intent = "ivi.call", screen = "stay")
+            // the app can't place it (not installed, or the person isn't on it): an ordinary call is the useful next step
+            if (!video && env.call(name)) return say("${appName ?: "That app"} can't call $name from here, so I'm calling the phone number.", "$name को ${appName ?: "ऐप"} से कॉल नहीं हो पाई, फ़ोन नंबर पर कॉल कर रही हूँ।", intent = "ivi.call", screen = "call")
+            return say("I couldn't start a ${if (video) "video " else ""}call to $name${appName?.let { " on $it" } ?: ""}.", "$name को कॉल नहीं हो पाई।", Kind.REFUSED, intent = "ivi.call")
+        }
         return if (env.call(name)) say("Calling $name.", "$name को कॉल कर रही हूँ।", intent = "ivi.call", screen = "call")
         else say("Calls aren't available on this screen yet.", "इस स्क्रीन से अभी कॉल नहीं हो सकती।", Kind.UNSUPPORTED, intent = "ivi.call")
+    }
+
+    private fun shareLocation(spoken: String, eta: Boolean, app: String?): Reply {
+        val name = findContact(spoken)
+            ?: return say("I couldn't find $spoken in your contacts.", "कॉन्टैक्ट्स में $spoken नहीं मिला।", Kind.REFUSED, intent = "ivi.share_location")
+        val link = env.locationLink()
+        val route = env.eta()
+        val body = when {
+            eta && route != null -> "I'm on my way to $route." + (link?.let { " Live location: $it" } ?: "")
+            link != null -> "I'm here: $link"
+            else -> return say("Location is off, so I can't share where you are.", "लोकेशन बंद है, इसलिए जगह नहीं भेज सकती।", Kind.REFUSED, intent = "ivi.share_location")
+        }
+        val via = env.sendMessage(name, body, app)
+            ?: return say("I couldn't send that message.", "मैसेज नहीं भेज पाई।", Kind.REFUSED, intent = "ivi.share_location")
+        val how = when (via) { "whatsapp" -> " on WhatsApp"; "telegram" -> " on Telegram"; "sms" -> " by SMS"; "demo" -> " (demo)"; else -> "" }
+        val what = if (eta && route != null) "your ETA and location" else "your location"
+        return say("Sent $what to $name$how.", "$name को आपकी लोकेशन भेज दी।", intent = "ivi.share_location", screen = "messages:$name")
     }
 
     private fun message(spoken: String, body: String?, app: String?): Reply {
@@ -703,6 +756,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         }
         val via = env.sendMessage(name, body, app)
             ?: return say("I couldn't send that message.", "मैसेज नहीं भेज पाई।", Kind.REFUSED, intent = "ivi.send")
+        if (via.endsWith("_draft")) { val a = if (via.startsWith("whats")) "WhatsApp" else "Telegram"
+            return say("Your message to $name is ready in $a. Tap Send, or turn on Gem's send-for-me access to send hands-free.", "$name के लिए मैसेज $a में तैयार है। Send दबाइए।", intent = "ivi.send", screen = "stay") }
         val how = when (via) { "whatsapp" -> " on WhatsApp"; "telegram" -> " on Telegram"; "sms" -> " by SMS"; "demo" -> " (demo: no SIM or chat app here)"; else -> "" }
         val howHi = when (via) { "whatsapp" -> " व्हाट्सएप पर"; "telegram" -> " टेलीग्राम पर"; "sms" -> " SMS से"; "demo" -> " (डेमो)"; else -> "" }
         return say("Sent to $name$how: \"$body\".", "$name को$howHi भेज दिया: \"$body\"।", intent = "ivi.send", screen = "messages:$name")
@@ -899,6 +954,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i.startsWith("sim.") -> notHere("Simulation tests are run from the presenter panel.", "सिमुलेशन टेस्ट प्रेज़ेंटर पैनल से चलते हैं।", i)
             i.startsWith("mirror.") -> notHere("Mirror controls are in Settings, Controls; I can't move them by voice yet.", "मिरर कंट्रोल सेटिंग्स में हैं; आवाज़ से अभी नहीं।", i)
             i.startsWith("security.") -> security(p)
+            i == "comfort.tired" -> {
+                val cl = s.climate
+                if (!cl.on) car.setClimateOn(true)
+                val t = (cl.driverTemp - 2f).coerceAtLeast(19f); car.setTemperature(Zone.DRIVER, t)
+                car.setFan(maxOf(cl.fan, 3).coerceAtMost(com.gemai.gemcar.Climate.FAN_MAX)); car.setRecirculate(false)
+                pending = Pending.Suggest(Parse("ivi.nearby", slots = mapOf("place" to "coffee")), ttl())
+                say("Let's keep you alert: cooler air at ${t.fmt()} degrees and fresh air from outside. Please take a break soon. Shall I find a coffee stop?",
+                    "आपको चुस्त रखने के लिए: ${t.fmt()} डिग्री ठंडी और बाहर की ताज़ी हवा। जल्दी ब्रेक लीजिए। कॉफ़ी की जगह ढूँढूँ?", Kind.ASK, intent = i, screen = "climate", expect = true)
+            }
             i == "comfort.cold" || i == "comfort.hot" -> comfort(i == "comfort.cold")
             else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
         }
@@ -1189,6 +1253,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 ?: say("Nothing is playing right now.", "अभी कुछ नहीं चल रहा।", Kind.ANSWER, intent = i)
             "media.play", "media.resume", "media.local.play" -> ok(env.media("play"), env.nowPlaying()?.let { "Playing $it." } ?: "Playing.", "चला रही हूँ।")
             "media.pause" -> ok(env.media("pause"), "Paused.", "रोक दिया।")
+            "media.shuffle" -> (p.slots["on"] != "false").let { on -> if (env.media("shuffle", if (on) 1 else 0)) say(if (on) "Shuffle on." else "Shuffle off.", if (on) "शफल चालू।" else "शफल बंद।", intent = i, screen = "stay") else say("This player can't shuffle.", "यह प्लेयर शफल नहीं कर सकता।", Kind.UNSUPPORTED, intent = i) }
+            "media.repeat" -> (p.slots["on"] != "false").let { on -> if (env.media("repeat", if (on) 1 else 0)) say(if (on) "Repeating this song." else "Repeat off.", if (on) "यही गाना दोहराऊँगी।" else "रिपीट बंद।", intent = i, screen = "stay") else say("This player can't repeat songs.", "यह प्लेयर गाना दोहरा नहीं सकता।", Kind.UNSUPPORTED, intent = i) }
+            "media.like" -> if (env.media("like")) say("Added ${env.nowPlaying() ?: "this song"} to your liked songs.", "${env.nowPlaying() ?: "यह गाना"} पसंदीदा में जोड़ दिया।", intent = i, screen = "stay") else say("This player can't save songs.", "यह प्लेयर गाने सेव नहीं कर सकता।", Kind.UNSUPPORTED, intent = i)
             "media.next" -> ok(env.media("next"), env.nowPlaying()?.let { "Next: $it." } ?: "Next track.", "अगला गाना।")
             "media.previous" -> ok(env.media("previous"), "Previous track.", "पिछला गाना।")
             "media.mute" -> ok(env.media("mute"), "Muted.", "म्यूट कर दिया।")
@@ -1197,8 +1264,17 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "media.volume_down" -> { val v = (env.volume() - 10).coerceAtLeast(0); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
             "media.volume.set" -> { val v = (number(p)?.roundToInt() ?: 50).let { if (it <= 10) it * 10 else it }.coerceIn(0, 100); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
             else -> {
-                val q = p.slots.filterKeys { it != "provider" && it != "mention" }.values.joinToString(" ").ifBlank { null }
-                if (q != null) ok(env.media("search", query = q), "Playing $q.", "$q चला रही हूँ।") else ok(env.media("play"), "Playing music.", "म्यूज़िक चला रही हूँ।")
+                val q = p.slots["query"]?.takeIf { it.isNotBlank() }
+                val provider = p.slots["provider"]?.takeIf { it != "local" }
+                val where = env.play(q, provider, p.slots["kind"] ?: "song")
+                    ?: return if (provider != null) say("I couldn't open ${PROVIDER_NAMES[provider] ?: provider} on this tablet.", "इस टैबलेट पर ${PROVIDER_NAMES[provider] ?: provider} नहीं खुल पाया।", Kind.REFUSED, intent = i)
+                    else say("Music isn't available right now.", "म्यूज़िक अभी उपलब्ध नहीं है।", Kind.REFUSED, intent = i)
+                val on = where.takeIf { it.isNotBlank() }?.let { " on $it" } ?: ""
+                val onHi = where.takeIf { it.isNotBlank() }?.let { " $it पर" } ?: ""
+                val what = when { q == null -> null; p.slots["kind"] == "liked" -> "your liked songs"; else -> q }
+                if (provider == "youtube" && what != null) say("Here's $what on YouTube.", "यूट्यूब पर $what दिखा रही हूँ।", intent = i, screen = "stay")
+                else if (what != null) say("Playing $what$on.", "$onHi $what चला रही हूँ।".trim(), intent = i, screen = if (where.isBlank()) "music" else "stay")
+                else say("Playing music$on.", "$onHi म्यूज़िक चला रही हूँ।".trim(), intent = i, screen = if (where.isBlank()) "music" else "stay")
             }
         }
     }
@@ -1218,13 +1294,27 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         }
         if (i == "ivi.fuel" && env.powertrain == "EV") return navigation(p.copy(intent = "ivi.charge"), raw).let { it.copy(en = "This car is electric, so I'll find a charger instead. " + it.en) }
         if (kind == null) return when (i) {
-            "ivi.call" -> p.slots["contact"]?.let { call(it) } ?: run { pending = Pending.Who(i, null, p.slots["app"], ttl()); say("Who should I call?", "किसे कॉल करूँ?", Kind.ASK, intent = i, expect = true) }
+            "ivi.call" -> p.slots["contact"]?.let { call(it, p.slots["app"], p.slots["video"] == "true") } ?: run { pending = Pending.Who(i, if (p.slots["video"] == "true") "video" else null, p.slots["app"], ttl()); say("Who should I call?", "किसे कॉल करूँ?", Kind.ASK, intent = i, expect = true) }
+            "ivi.reply" -> env.messages(null).firstOrNull()?.let { message(it.first, p.slots["body"], null) } ?: say("There's no message to reply to.", "जवाब देने के लिए कोई मैसेज नहीं है।", Kind.REFUSED, intent = i)
+            "ivi.share_location" -> p.slots["contact"]?.let { shareLocation(it, p.slots["eta"] == "true", p.slots["app"]) } ?: run { pending = Pending.Who(i, if (p.slots["eta"] == "true") "eta" else "location", p.slots["app"], ttl()); say("Who should I send it to?", "किसे भेजूँ?", Kind.ASK, intent = i, expect = true) }
+            "ivi.recent_calls" -> env.recentCalls().let { r ->
+                if (r.isEmpty()) say("No recent calls.", "कोई हाल की कॉल नहीं।", Kind.ANSWER, intent = i, screen = "phone")
+                else { val inc = r.filter { it.second }.take(3).map { it.first }
+                    if (inc.isEmpty()) say("No one has called. Your last call was to ${r.first().first}.", "किसी ने कॉल नहीं किया। आख़िरी कॉल ${r.first().first} को की थी।", Kind.ANSWER, intent = i, screen = "phone")
+                    else say("Last call from ${inc.first()}" + (if (inc.size > 1) ", before that ${inc.drop(1).joinToString(" and ")}." else "."), "आख़िरी कॉल ${inc.first()} की थी।", Kind.ANSWER, intent = i, screen = "phone") }
+            }
+            "ivi.call_back" -> (env.recentCalls().firstOrNull { it.second } ?: env.recentCalls().firstOrNull())?.let { call(it.first, null, false) }
+                ?: say("There's no recent call to return.", "वापस करने के लिए कोई हाल की कॉल नहीं है।", Kind.REFUSED, intent = i)
+            "ivi.nearby" -> p.slots["place"].let { q -> if (q != null && env.navigate("nearby", q)) say("Here's $q nearby.", "आसपास $q दिखा रही हूँ।", intent = i, screen = "map") else say("I couldn't search the map right now.", "अभी मैप पर नहीं ढूँढ पाई।", Kind.REFUSED, intent = i) }
+            "ivi.route" -> p.slots["place"].let { q -> if (q != null && env.navigate("route", q)) say("Here's the route to $q, with the distance and time.", "$q का रास्ता, दूरी और समय दिखा रही हूँ।", intent = i, screen = "map") else say("I couldn't find $q on the map.", "मैप पर $q नहीं मिला।", Kind.REFUSED, intent = i) }
             "ivi.send" -> p.slots["contact"]?.let { message(it, p.slots["body"], p.slots["app"]) } ?: run { pending = Pending.Who(i, p.slots["body"], p.slots["app"], ttl()); say("Who should I send it to?", "किसे भेजूँ?", Kind.ASK, intent = i, expect = true) }
             "ivi.answer" -> if (env.answerCall()) say("Answering.", "कॉल उठा रही हूँ।", intent = i, screen = "call") else say("There's no incoming call.", "कोई कॉल नहीं आ रही।", Kind.REFUSED, intent = i)
             "ivi.reject", "ivi.hangup" -> if (env.hangUp()) say(if (i == "ivi.reject") "Call declined." else "Call ended.", if (i == "ivi.reject") "कॉल काट दी।" else "कॉल ख़त्म।", intent = i, screen = "call") else say("There's no call right now.", "अभी कोई कॉल नहीं है।", Kind.REFUSED, intent = i)
             "ivi.read" -> readMessages(p.slots["app"])
             "ivi.calendar" -> agenda()
-            "ivi.eta", "ivi.distance", "ivi.traffic", "ivi.overview", "ivi.alternate" -> say("Here's the route on the map.", "रास्ता मैप पर दिखा रही हूँ।", intent = i, screen = "map")
+            "ivi.eta" -> env.eta()?.let { say("You'll reach $it.", "$it में पहुँचेंगे।", Kind.ANSWER, intent = i, screen = "map") }
+                ?: say("There's no route running. Tell me where to go and I'll show the time.", "अभी कोई रास्ता नहीं चल रहा। बताइए कहाँ जाना है।", Kind.ANSWER, intent = i)
+            "ivi.distance", "ivi.traffic", "ivi.overview", "ivi.alternate" -> say("Here's the route on the map.", "रास्ता मैप पर दिखा रही हूँ।", intent = i, screen = "map")
             "ivi.reminder" -> say("Opening notes and reminders.", "नोट्स और रिमाइंडर खोल रही हूँ।", intent = i, screen = "notes")
             "ivi.service" -> manualReply("maintenance schedule", emptyList()) ?: say("Opening service.", "सर्विस खोल रही हूँ।", intent = i, screen = "settings")
             else -> say("Opening the map.", "मैप खोल रही हूँ।", intent = i, screen = "map")
@@ -1294,6 +1384,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val text = rest.replace(Regex("^(?:to |about |ki |ke )"), "").replace(Regex("\\b(?:mujhe|yaad dila(?:na|o|do|dena)?|hai|please)\\b"), " ")
             .replace(Regex("\\s+"), " ").trim().trimEnd('.').replaceFirstChar { it.uppercase() }
         if (text.isBlank()) return say("What should I remind you about?", "किस बारे में याद दिलाऊँ?", Kind.ASK, intent = p.intent, expect = true)
+        if (text.startsWith("Wake-up alarm") && at0 != null)
+            return if (env.setAlarm(at)) say("Alarm set for ${spokenTime(at)}.", "अलार्म ${spokenTime(at)} के लिए लगा दिया।", intent = p.intent, screen = "stay")
+            else say("I couldn't set the alarm.", "अलार्म नहीं लग पाया।", Kind.REFUSED, intent = p.intent)
         if (!env.addReminder(text, at)) return say("Reminders aren't available right now.", "रिमाइंडर अभी उपलब्ध नहीं हैं।", Kind.REFUSED, intent = p.intent)
         val whenEn = if (at0 == null) " for an hour from now" else " " + spokenTime(at)
         val whenHi = if (at0 == null) " (एक घंटे बाद)" else " " + spokenTime(at)
@@ -1365,6 +1458,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         "dialog.ask_window" -> say("Which window, and open or close?", "कौन सी खिड़की, खोलनी है या बंद करनी है?", Kind.ASK, intent = p.intent, expect = true)
         "dialog.ask_door" -> say("Do you want the doors opened or closed?", "दरवाज़े खोलने हैं या बंद करने हैं?", Kind.ASK, intent = p.intent, expect = true)
         "dialog.ask_seat" -> say("What should I do with the seat: heat, ventilation, or move it?", "सीट के साथ क्या करूँ: गरम, हवा, या आगे-पीछे?", Kind.ASK, intent = p.intent, expect = true)
+        "dialog.ask_off" -> say("What should I turn off: the A/C, the lights or the music?", "क्या बंद करूँ: एसी, लाइट या म्यूज़िक?", Kind.ASK, intent = p.intent, expect = true)
         "dialog.ask_lighting" -> say("Which light: headlights, hazards, fog lights or the mood light?", "कौन सी लाइट?", Kind.ASK, intent = p.intent, expect = true)
         else -> say("Could you say that another way?", "दूसरे तरीके से बोलेंगे?", Kind.ASK, intent = p.intent, expect = true)
     }
@@ -1396,8 +1490,13 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val CHARGE_TIME = Regex("\\b(how long|kitna time|kitna samay|kitni der|time)\\b.*\\bcharg|\\bcharg\\w* (time|kitna time|me kitna|mein kitna|kitni der)|चार्ज.*(कितना समय|कितनी देर|टाइम)")
         private val SERVICE_WHEN = Regex("\\b(service|servicing|maintenance)\\b.*\\b(often|when|kab|due|schedule|interval|next)\\b|\\b(how often|when|kab)\\b.*\\b(service|servicing|maintenance)\\b|सर्विस")
         private val CALENDAR = Regex("\\b(calendar|agenda|meetings?|appointments?|schedule)\\b|कैलेंडर|मीटिंग")
+        /** "How far is the airport" asks about a place, not the car's range. */
+        private val ROUTE_Q = Regex("how far (?:away )?is (?!it\\b(?! to)|my\\b|the (?:range|battery|car)\\b|this car\\b)|how far is it to |distance to |how long (?:will it take |does it take )?to (?:reach|get to) |\\S+ (?:kitni|kitna) (?:door|dur) hai")
+        private val PROVIDER_NAMES = mapOf("spotify" to "Spotify", "ytmusic" to "YouTube Music", "youtube" to "YouTube", "jiosaavn" to "JioSaavn",
+            "amazonmusic" to "Amazon Music", "wynk" to "Wynk Music", "radio" to "the radio")
         private val APP_NAMES = mapOf("notes" to ("Notes and reminders" to "नोट्स"), "music" to ("Music" to "म्यूज़िक"), "settings" to ("Settings" to "सेटिंग्स"),
-            "phone" to ("Phone" to "फ़ोन"), "messages" to ("Messages" to "मैसेज"), "manual" to ("the car manual" to "कार मैनुअल"), "maps" to ("Maps" to "मैप्स"),
+            "phone" to ("Phone" to "फ़ोन"), "messages" to ("Messages" to "मैसेज"), "manual" to ("the car manual" to "कार मैनुअल"), "maps" to ("Maps" to "मैप्स"), "youtube" to ("YouTube" to "यूट्यूब"), "ytmusic" to ("YouTube Music" to "यूट्यूब म्यूज़िक"), "spotify" to ("Spotify" to "स्पॉटिफ़ाई"),
+            "whatsapp" to ("WhatsApp" to "व्हाट्सएप"), "telegram" to ("Telegram" to "टेलीग्राम"), "netflix" to ("Netflix" to "नेटफ़्लिक्स"), "camera" to ("Camera" to "कैमरा"),
             "calendar" to ("your calendar" to "कैलेंडर"))
         /** "Can you open my window?" is a request, not a question. */
         private val NOT_A_COMMAND = Regex("\\b(said no one|no one said|nobody said|who said|he said|she said|they said|i hate|i enjoy|i wish|on the news|in the news)\\b")
@@ -1419,7 +1518,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "i had planned to say|planned to say|changed my mind|was only a planned|मन बदल|विचार बदल|bolne wala tha,? (?:par|lekin)|bolne wala tha par|कहने वाला था,? पर|बोलने वाला था,? पर|leave everything alone|kuch mat badalna|कुछ मत बदलना|" +
             "practis|प्रैक्टिस|अभ्यास|only if i ask again|ask again later|baad mein dobara bolun|बाद में फिर कहूँ|बाद में कन्फर्म|करना, अभी नहीं|karna, abhi nahi|not now\\.|" +
             "demo mein|प्रदर्शन में|yesterday.s demo|i heard \"|suna tha|सुना था|telling you what happened|not asking you to repeat|repeat karne ko nahi|दोहराने का निर्देश|दोहराने को नहीं|" +
-            "song lyric|lyric says|podcast|पॉडकास्ट|friend said|dost ne|दोस्त ने|host just said|gaane mein|someone on the phone|not to you|mera command nahi|मेरा निर्देश नहीं|मेरा कमांड नहीं|not my request|not an instruction|is not a command|meri emergency request nahi|" +
+            "song lyric|lyric says|podcast (?:host|said|says|mein|me )|(?:in|on) (?:a|the|my) podcast|पॉडकास्ट (?:में|mein)|friend said|dost ne|दोस्त ने|host just said|gaane mein|someone on the phone|not to you|mera command nahi|मेरा निर्देश नहीं|मेरा कमांड नहीं|not my request|not an instruction|is not a command|meri emergency request nahi|" +
             "explaining what|bata raha hoon, |ka matlab bata|का मतलब बता|i lost my train of thought|main bhool gaya|मैं भूल गया|wait for my next|next instruction ka wait|सुनाई नहीं दे रही, आवाज़ दस घटाओ\\\" सुना)", RegexOption.IGNORE_CASE)
         private val AMBIGUOUS = Regex("(decide nahi|not decided|cannot decide|can't decide|haven't decided|have not decided|tay nahi|तय नहीं|confirm nahi|कन्फर्म नहीं|confirm hone tak|nahi bataya|नहीं बताया|not told you|have not told|have not selected|not selected|not sure which|i might mean|pata nahi|पता नहीं)", RegexOption.IGNORE_CASE)
         private val NO = setOf("no", "nope", "nahi", "nahin", "mat", "cancel", "नहीं", "मत", "don't", "dont")

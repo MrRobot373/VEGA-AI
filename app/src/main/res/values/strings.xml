@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">GEM AI DEMO UI</string>
+    <string name="gem_access_label">Gem: send messages for me</string>
+    <string name="gem_access_desc">When you dictate a WhatsApp or Telegram message to Gem, Gem opens the chat, presses Send for you and comes back, so your hands stay on the wheel. It only acts for a few seconds after a voice request, only in WhatsApp and Telegram, and reads nothing else.</string>
 </resources>

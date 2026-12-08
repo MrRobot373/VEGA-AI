@@ -116,6 +116,25 @@ object MediaHub {
     fun seek(ms: Long) = controller?.transportControls?.seekTo(ms)
     /** Asks the playing app to search and play (supported by most music apps). */
     fun playSearch(query: String) = controller?.transportControls?.playFromSearch(query, null)
+
+    /**
+     * Shuffle, repeat and like in the app that is playing, through the buttons it offers on its media controls
+     * (Spotify, YouTube Music and most players list them as custom actions). False when it offers none.
+     */
+    fun custom(action: String, on: Boolean): Boolean {
+        val c = controller ?: return false
+        val words = when (action) {
+            "shuffle" -> listOf("shuffle")
+            "repeat" -> listOf("repeat")
+            "like" -> listOf("like", "heart", "save", "add to", "favourite", "favorite", "liked")
+            else -> return false
+        }
+        val acts = c.playbackState?.customActions.orEmpty()
+        val a = acts.firstOrNull { ca -> val n = "${ca.name} ${ca.action}".lowercase(); words.any { it in n } && !(action == "like" && ("remove" in n || "unlike" in n || "dislike" in n)) }
+            ?: return action == "like" && runCatching { c.transportControls.setRating(android.media.Rating.newHeartRating(true)); true }.getOrDefault(false)
+        // the apps expose one toggle button; Gem presses it (their own screen shows the new state)
+        return runCatching { c.transportControls.sendCustomAction(a, null); true }.getOrDefault(false)
+    }
 }
 
 /** A song file on this tablet. */

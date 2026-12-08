@@ -28,7 +28,7 @@ class ParaphraseTest {
         "peeche wali khidki thodi neeche karo" to listOf("window.", "dialog.clarify"),
         "kitna petrol bacha hai" to listOf("ice.fuel_level.get", "ice.fuel_range.get", "status.", "dialog.clarify"),
         "I want to go to the airport" to listOf("ivi.destination"),
-        "take me to the nearest petrol pump" to listOf("ivi.destination", "nav."),
+        "take me to the nearest petrol pump" to listOf("ivi.fuel", "ivi.destination", "nav."),
         "it's too dark in here" to listOf("cabin.light", "light.", "dialog.clarify", "SAFE"),
         "lock the car" to listOf("body.lock"),
         "gaadi lock kar do" to listOf("body.lock"),

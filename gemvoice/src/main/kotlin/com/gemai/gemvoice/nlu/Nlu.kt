@@ -258,6 +258,17 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     }
 
     private fun base(n: Normalized, text: String): Parse {
+        // "call mom and play music": a title or place swallowed a second command after "and"
+        Rules.match(n)?.takeIf { (it.intent.startsWith("media.") || it.intent in setOf("ivi.destination", "ivi.nearby", "ivi.route")) &&
+                Regex("\\s(?:and|aur|और|then|and then|phir|फिर)\\s").containsMatchIn(n.light) }?.let {
+            val pieces = n.light.split(Regex("\\s+(?:and then|and|aur|और|then|phir|फिर)\\s+")).filter { p -> p.isNotBlank() }
+            if (pieces.size == 2) {
+                val parsed = pieces.map { p -> parseSingle(Normalizer.normalize(p), p) }
+                if (parsed.all { p -> !p.isUnknown && !p.confirm && p.confidence >= THRESHOLD } && parsed[0].intent != parsed[1].intent &&
+                    parsed.any { p -> !p.intent.startsWith("media.") || p.intent in setOf("media.play", "media.pause") })
+                    return Parse("compound", parts = parsed, confidence = parsed.minOf { p -> p.confidence }, source = "compound", lang = n.lang, text = text)
+            }
+        }
         Rules.match(n)?.let { rule ->
             // A bare "chalao/start <thing>" without a provider may be a vehicle command ("washer chalao").
             if (rule.intent.startsWith("media.content.") && !rule.slots.containsKey("provider")) {
@@ -298,7 +309,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         // "AC aur fan dono band karo": one request about both, not two.
         if (n.tokens.contains("all") && Regex("\\b(dono|both)\\b|दोनों").containsMatchIn(Text.fold(n.raw))) return false
         val pieces = n.light.split(Regex("\\s+(?:and|aur|और|then|also)\\s+")).filter { it.isNotBlank() }
-        return pieces.size >= 2 && pieces.count { p -> Grammar.match(Normalizer.normalize(p)) != null || Normalizer.normalize(p).tokens.any { it in COMPONENTS } } >= 2
+        return pieces.size >= 2 && pieces.count { p -> val pn = Normalizer.normalize(p); Grammar.match(pn) != null || pn.tokens.any { it in COMPONENTS } || Rules.match(pn) != null } >= 2
     }
 
     /** The deterministic command frames ([Grammar]), as a parse. */

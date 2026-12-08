@@ -24,11 +24,29 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Calendar card and the music on this tablet. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- "Wake me up at 7": a real alarm in the clock app. -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
     <!-- Needed to list and open the real apps installed on the device. -->
     <queries>
+        <!-- The driver's own music, chat and map apps that Gem hands requests to. -->
+        <package android:name="com.spotify.music" />
+        <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="com.jio.media.jiobeats" />
+        <package android:name="com.amazon.mp3" />
+        <package android:name="com.bsbportal.music" />
+        <package android:name="com.whatsapp" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="com.google.android.apps.maps" />
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SET_ALARM" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
@@ -95,6 +113,17 @@
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
+        </service>
+        <!-- Optional: lets Gem press Send in WhatsApp or Telegram for a message dictated by voice. -->
+        <service
+            android:name=".platform.GemAccess"
+            android:exported="false"
+            android:label="@string/gem_access_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/gem_access" />
         </service>
     </application>
 </manifest>

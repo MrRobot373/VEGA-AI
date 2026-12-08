@@ -221,7 +221,25 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     /** Songs in the player: the tablet's own music when there is any, otherwise Gem's demo songs. */
     var library by mutableStateOf(songs)
         private set
-    val localMusic = com.gemai.demoui.platform.LocalMusic(app).also { it.onDone = { skip(1) } }
+    val localMusic = com.gemai.demoui.platform.LocalMusic(app).also { it.onDone = { songEnded() } }
+    /** Gem's own player: shuffle, repeat-one and the songs the driver liked by voice. */
+    var shuffle by mutableStateOf(false)
+    var repeatOne by mutableStateOf(false)
+    val liked = mutableStateListOf<String>()
+    private fun songEnded() = when {
+        repeatOne -> selectSong(songIndex)
+        shuffle && library.size > 1 -> selectSong((library.indices - songIndex).random())
+        else -> skip(1)
+    }
+    fun playMode(action: String, on: Boolean): Boolean {
+        when (action) {
+            "shuffle" -> shuffle = on
+            "repeat" -> repeatOne = on
+            "like" -> library.getOrNull(songIndex)?.title?.let { if (it !in liked) liked.add(it) } ?: return false
+            else -> return false
+        }
+        return true
+    }
     val hasLocalMusic: Boolean get() = library.firstOrNull()?.local != null
     /** Another app's session is followed while it plays, or after the user controlled it. */
     private var followExt by mutableStateOf(false)
@@ -703,19 +721,29 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun toggleCallSpeaker() { call = call?.let { it.copy(speaker = !it.speaker) } }
 
     /**
-     * Sends a message the best way available: the person's own chat app (reply button on their last message), then SMS
-     * from this tablet's SIM, then a demo entry. Returns how it went ("WhatsApp", "SMS", "demo").
+     * Sends a message the best way available: the reply button on the person's last message in their chat app, then the
+     * app the driver named (WhatsApp, Telegram), then SMS from this tablet's SIM, then WhatsApp if the person has it,
+     * then a demo entry. Returns how it went ("WhatsApp", "Telegram", "WhatsApp draft", "SMS", "demo").
      */
-    fun sendMessage(name: String, number: String?, text: String): String {
-        val note = com.gemai.demoui.platform.Notifications.messagesFrom(name).firstOrNull { it.canReply }
+    fun sendMessage(name: String, number: String?, text: String, app: String? = null): String {
+        val ctx = getApplication<Application>()
+        val I = com.gemai.demoui.platform.Integrations
+        val note = com.gemai.demoui.platform.Notifications.messagesFrom(name)
+            .firstOrNull { it.canReply && (app == null || app == "sms" || it.app.lowercase().replace(" ", "").contains(app)) }
+        fun chat(a: String) = I.message(ctx, name, number, text, a)?.let { r -> (if (a == "whatsapp") "WhatsApp" else "Telegram") + if (r == "draft") " draft" else "" }
         val via = when {
-            note != null && com.gemai.demoui.platform.Notifications.reply(getApplication(), note, text) -> note.app
+            note != null && app != "sms" && com.gemai.demoui.platform.Notifications.reply(ctx, note, text) -> note.app
+            app == "whatsapp" || app == "telegram" -> chat(app) ?: number?.takeIf { phone.sms(it, text, caps) }?.let { "SMS" } ?: "demo"
             number != null && phone.sms(number, text, caps) -> "SMS"
+            app == null && I.hasChat(ctx, name, "whatsapp") -> chat("whatsapp") ?: "demo"
             else -> "demo"
         }
         sent.add(0, Sent(name, text, System.currentTimeMillis(), via))
         return via
     }
+
+    /** "Connaught Place in about 25 minutes" while a route is running, else null. */
+    fun etaText(): String? = destination?.takeIf { navMode == NavigationMode.Navigating }?.let { d -> route?.let { "${d.name} in about ${it.minutes} minutes" } ?: d.name }
 
     fun startSos() { sosSent = null; sosAt = System.currentTimeMillis() }
     fun cancelSos() { sosAt = null; sosSent = null }
