@@ -181,6 +181,17 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (CALENDAR.containsMatchIn(Text.fold(raw)) && !MESSAGING.containsMatchIn(Text.fold(raw))) return agenda()
         chargeOrService(raw)?.let { return it }
         val parse = nlu.parse(raw)
+        val folded = Text.fold(raw)
+        // Reporting or joking is not a request ("I love open windows in winter, said no one").
+        if (NOT_A_COMMAND.containsMatchIn(folded)) return say("Understood.", "ठीक है।", Kind.CHAT, intent = "assistant.chatter")
+        // Shopping, ordering and bookings are outside what a car assistant does: say so instead of guessing.
+        if (OUT_OF_SCOPE.containsMatchIn(folded) && !parse.intent.startsWith("note.") && parse.intent != "ivi.send" && parse.intent != "ivi.reminder" && !Regex("remind|yaad|note").containsMatchIn(folded))
+            return say("I can't do that from the car. I can navigate to a restaurant or a shop if you like.", "यह मैं कार से नहीं कर सकती। चाहें तो किसी रेस्टोरेंट या दुकान का रास्ता बता दूँ।", Kind.UNSUPPORTED, intent = "assistant.outofscope")
+        // A bare status noun ("inside temperature", "battery") is a question.
+        if ((parse.isUnknown || parse.confidence < 0.5) && !isQuestion(raw, tokens)) stateByWords(raw)?.let { return it }
+        // A lone zone ("front passenger") with nothing to apply it to: ask, don't guess a seat.
+        if (parse.source == "retrieval" && lastAction == null && pending == null && lastManualWords.isEmpty() && tokens.filterNot { it in ZONE_FILLER || it.startsWith("#") }.let { it.isNotEmpty() && it.size <= 2 && nlu.mentionOf(it) != null })
+            return say("Which control do you mean for that seat?", "उस सीट के लिए कौन सा कंट्रोल?", Kind.ASK, intent = "dialog.ask_what", expect = true)
         if (parse.slots["wakeOnly"] == "true") return say("Yes? How can I help?", "जी, बताइए?", Kind.CHAT, intent = "assistant.wake", expect = true)
         followUp(raw, tokens, parse)?.let { return it }
 
@@ -377,6 +388,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     /** "and the passenger side?", "make it 24", "thoda aur", "and the rear?" after a manual answer. */
     private fun followUp(raw: String, tokens: List<String>, parse: Parse): Reply? {
         val l = Text.fold(raw)
+        // "the other one": the opposite side of what was just done.
+        if (lastAction != null && OTHER_ONE.containsMatchIn(l) && lastAction!!.zone != null) {
+            val opposite = mapOf("driver" to "front_passenger", "front_passenger" to "driver", "passenger" to "driver", "rear_left" to "rear_right", "rear_right" to "rear_left", "left" to "right", "right" to "left")[lastAction!!.zone]
+            if (opposite != null) return execute(lastAction!!.copy(zone = opposite, needsZone = false), raw, tokens)
+        }
         val cue = FOLLOW_CUES.any { l.startsWith("$it ") || l == it } || MORE.any { l == it || l.startsWith("$it ") }
         val last = lastAction
         val sameFamily = last != null && !parse.isUnknown && parse.intent.substringBefore('.') == last.intent.substringBefore('.')
@@ -854,7 +870,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "hvac.temp.set", "hvac.temp.rear.set" -> {
                 val v = number(p)?.toFloat()
                 if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("What temperature would you like?", "कितना तापमान चाहिए?", Kind.ASK, intent = i, expect = true) }
-                else temp(p.zone, if (v > 40f) (v - 32f) * 5f / 9f else v)
+                else temp(p.zone, if (v >= 60f) (v - 32f) * 5f / 9f else v)
             }
             "hvac.relative.warmer" -> temp(p.zone ?: "all", cl.driverTemp + 1f)
             "hvac.relative.cooler" -> temp(p.zone ?: "all", cl.driverTemp - 1f)
@@ -1231,14 +1247,18 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "phone" to ("Phone" to "फ़ोन"), "messages" to ("Messages" to "मैसेज"), "manual" to ("the car manual" to "कार मैनुअल"), "maps" to ("Maps" to "मैप्स"),
             "calendar" to ("your calendar" to "कैलेंडर"))
         /** "Can you open my window?" is a request, not a question. */
+        private val NOT_A_COMMAND = Regex("\\b(said no one|no one said|nobody said|who said|he said|she said|they said|i hate|i enjoy|i wish|on the news|in the news)\\b")
+        private val OUT_OF_SCOPE = Regex("\\b(order|buy|purchase|swiggy|zomato|amazon|flipkart|uber|ola cab|book a (?:cab|table|ticket|flight|hotel|taxi)|shares|stocks)\\b")
+        private val OTHER_ONE = Regex("\\b(the other one|other one|another one|the other side|dusri wali|doosri wali|dusra wala|doosra wala|दूसरी वाली|दूसरा वाला)\\b")
         private val POLITE = Regex("^(?:(?:hey |ok |okay )?(?:can|could|would|will) (?:you|u)|please|kindly|can we|could we)\\b")
         private val CANCEL = setOf("cancel", "stop", "never", "rehne", "chhodo", "रहने", "छोड़ो", "कैंसल")
         private val SOS_WORDS = listOf("sos", "emergency", "call ambulance", "ambulance bulao", "accident", "i've had an accident", "बचाओ", "bachao", "एक्सीडेंट", "इमरजेंसी", "एम्बुलेंस",
             "heart attack", "chest pain", "can't breathe", "cannot breathe", "cant breathe", "unconscious", "fainted", "having a stroke", "badly hurt", "bleeding badly",
-            "seene mein dard", "saans nahi", "dil ka daura", "हार्ट अटैक", "सीने में दर्द", "सांस नहीं")
+            "seene mein dard", "saans nahi", "dil ka daura", "call police", "call the police", "police bulao", "call 112", "call 100", "call 108", "call fire brigade", "call the fire brigade",
+            "crash happened", "had a crash", "i crashed", "we crashed", "just crashed", "car crashed", "hit by a car", "got hit by a car", "gaadi thok di", "टक्कर हो गई", "पुलिस बुलाओ", "हार्ट अटैक", "सीने में दर्द", "सांस नहीं")
         private val SOS_ALONE = setOf("help me", "help help", "please help me", "मदद करो", "बचाओ", "madad karo", "bachao")
         /** Manual and feature questions that only mention the word. */
-        private val SOS_NOT = listOf("brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "call feature",
+        private val SOS_NOT = listOf("brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
             "what should", "what do i do", "after an accident", "after accident", "in case of", "how does", "insurance", "tell me", "find", "charger", "navigate")
         private val NO = setOf("no", "nope", "nahi", "nahin", "mat", "cancel", "नहीं", "मत", "don't", "dont")
         private val FIRST = setOf("first", "pehla", "pahla", "पहला", "1st")

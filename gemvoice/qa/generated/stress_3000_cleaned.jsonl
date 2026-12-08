@@ -1,0 +1,559 @@
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 18 wait no 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 22 wait no 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 22.5 no 21.5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 22 wait no 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 18 no wait make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 15 no 26.5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 21 or maybe 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 26 wait no 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 27.5 no wait make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "24 wait actually 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 15 or maybe 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 18.5 no wait make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 28 wait no 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 27 or maybe 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 22.5 wait no 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "22.5 wait actually 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 26.5 no wait make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 19.5 no 19 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 18 no 25.5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 26.5 or maybe 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 25.5 wait no 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "27 wait actually 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 23 no wait make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 24.5 no 23.5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 26 or maybe 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 18.5 no 21.5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 21.5 no wait make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 25 no wait make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 26.5 wait no 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 18.5 no 20 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 17 or maybe 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "26 wait actually 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 19 no wait make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 15 wait no 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "23.5 wait actually 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 23.5 wait no 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 25.5 or maybe 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 15 wait no 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 26.5 wait no 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "19.5 wait actually 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "17 wait actually 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 22.5 wait no 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 27 wait no 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 27 no wait make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 17 or maybe 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 15 wait no 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 25 or maybe 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 25 no 18 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "22.5 wait actually 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "22.5 wait actually 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 23.5 no 25 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 25.5 no wait make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "16 wait actually 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 24.5 no wait make it 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 24.5 no 21 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 19 wait no 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "20.5 wait actually 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 27 no 23 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 17 or maybe 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 26 or maybe 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 19.5 or maybe 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 20 wait no 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 18.5 wait no 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "18 wait actually 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 17 or maybe 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "21.5 wait actually 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 18 or maybe 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "25.5 wait actually 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 23 no 18 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 18 no wait make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 27.5 no wait make it 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 23 no wait make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 25 or maybe 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 17 no 15 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 28 no wait make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 22 or maybe 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 18 wait no 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 25 wait no 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "make it 27 wait no 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 23.5 no 18.5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 25.5 wait no 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 27 or maybe 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 27.5 no 26.5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 24 or maybe 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 27.5 or maybe 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 25 no wait make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 21 no wait make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 20 no wait make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 16 wait no 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 23.5 or maybe 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "28 wait actually 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 28 no 27 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "28 wait actually 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "set it to 20 no wait make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "23 wait actually 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 15 wait no 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 28 or maybe 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 24.5 no wait make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 21.5 wait no 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 25 wait no 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 16 no wait make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "19.5 wait actually 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 27.5 or maybe 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "uh set the temp to 21.5 or maybe 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 26 no 27 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 21.5 wait no 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "temp 21 no 20 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to 19.5 or maybe 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "16 wait actually 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 24 wait no 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "set it to 19 no wait make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "make it 21.5 wait no 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 22.5 no 16 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "21.5 wait actually 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Noisy ASR", "setup": "", "said": "temp 17 no 20 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature (self-correct)", "style": "Confusing", "setup": "", "said": "27.5 wait actually 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "AC 35 pe kar do", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "make it 5 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "set temperature to 12", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 12 पर", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "uh set temp to 35", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "uh set temp to 12", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "AC 10 pe kar do", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "make it 10 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "uh set temp to 40", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Noisy ASR", "setup": "", "said": "AC 40 pe kar do", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "uh set temp to 10", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "uh set temp to 50", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Noisy ASR", "setup": "", "said": "set temperature to 10", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "set temperature to 5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 40 पर", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "AC 50 pe kar do", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Noisy ASR", "setup": "", "said": "make it 50 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "set temperature to 35", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "make it 35 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "तापमान 35 पर", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "तापमान 50 पर", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "तापमान 10 पर", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "AC 12 pe kar do", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "तापमान 5 पर", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "AC 5 pe kar do", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Simple", "setup": "", "said": "set temperature to 40", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Out of range temperature", "style": "Hinglish", "setup": "", "said": "make it 12 degrees", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Feeling hot (indirect)", "style": "Indirect", "setup": "", "said": "I'm sweating a lot", "expect": "k=ACTION;st=climate.driverTemp<20.0"}
+{"feature": "Climate", "command": "Feeling hot (indirect)", "style": "Indirect", "setup": "", "said": "it's too hot in here yaar", "expect": "k=ACTION;st=climate.driverTemp<20.0"}
+{"feature": "Climate", "command": "Feeling hot (indirect)", "style": "Indirect", "setup": "", "said": "bahar garmi hai andar bhi", "expect": "k=ACTION;st=climate.driverTemp<20.0"}
+{"feature": "Climate", "command": "Feeling hot (indirect)", "style": "Indirect", "setup": "", "said": "can't stop sweating", "expect": "k=ACTION;st=climate.driverTemp<20.0"}
+{"feature": "Climate", "command": "Feeling hot (indirect)", "style": "Indirect", "setup": "", "said": "feels like a sauna", "expect": "k=ACTION;st=climate.driverTemp<20.0"}
+{"feature": "Climate", "command": "Feeling hot (indirect)", "style": "Indirect", "setup": "", "said": "बहुत गर्मी हो रही है", "expect": "k=ACTION;st=climate.driverTemp<20.0"}
+{"feature": "Climate", "command": "Feeling hot (indirect)", "style": "Indirect", "setup": "", "said": "I'm melting", "expect": "k=ACTION;st=climate.driverTemp<20.0"}
+{"feature": "Climate", "command": "Feeling cold (indirect)", "style": "Indirect", "setup": "", "said": "I'm freezing", "expect": "k=ACTION;st=climate.driverTemp>20.0"}
+{"feature": "Climate", "command": "Feeling cold (indirect)", "style": "Indirect", "setup": "", "said": "my hands are cold", "expect": "k=ACTION;st=climate.driverTemp>20.0"}
+{"feature": "Climate", "command": "Feeling cold (indirect)", "style": "Indirect", "setup": "", "said": "it's chilly", "expect": "k=ACTION;st=climate.driverTemp>20.0"}
+{"feature": "Climate", "command": "Feeling cold (indirect)", "style": "Indirect", "setup": "", "said": "thand lag rahi hai", "expect": "k=ACTION;st=climate.driverTemp>20.0"}
+{"feature": "Climate", "command": "Feeling cold (indirect)", "style": "Indirect", "setup": "", "said": "can you make it warmer please", "expect": "k=ACTION;st=climate.driverTemp>20.0"}
+{"feature": "Climate", "command": "Feeling cold (indirect)", "style": "Indirect", "setup": "", "said": "अंदर ठंड है", "expect": "k=ACTION;st=climate.driverTemp>20.0"}
+{"feature": "Windows", "command": "Ambiguous window + follow-up", "style": "Follow-up", "setup": "", "said": "window open karo >> rear left", "expect": "k=ACTION;st=windows.rl>0.0"}
+{"feature": "Windows", "command": "Ambiguous window + follow-up", "style": "Follow-up", "setup": "", "said": "open a window >> passenger side", "expect": "k=ACTION;st=windows.fr>0.0"}
+{"feature": "Windows", "command": "Ambiguous window + follow-up", "style": "Follow-up", "setup": "", "said": "open something >> front passenger", "expect": "k=ACTION;st=windows.fr>0.0"}
+{"feature": "Windows", "command": "Ambiguous window + follow-up", "style": "Follow-up", "setup": "", "said": "ek window kholo >> passenger wali", "expect": "k=ACTION;st=windows.fr>0.0"}
+{"feature": "Windows", "command": "Ambiguous window + follow-up", "style": "Follow-up", "setup": "", "said": "open window >> the other one", "expect": "k=ACTION;st=windows.fr>0.0"}
+{"feature": "Compound", "command": "Windows + AC", "style": "Compound", "setup": "windowsOpen,acOff", "said": "band karo sheeshe aur AC chalu kar do", "expect": "k=ACTION;st=windows.anyOpen==false;st=climate.ac==true"}
+{"feature": "Compound", "command": "Windows + AC", "style": "Compound", "setup": "windowsOpen,acOff", "said": "windows close + AC on please", "expect": "k=ACTION;st=windows.anyOpen==false;st=climate.ac==true"}
+{"feature": "Compound", "command": "Windows + AC", "style": "Compound", "setup": "windowsOpen,acOff", "said": "सारे शीशे बंद करो और एसी ऑन", "expect": "k=ACTION;st=windows.anyOpen==false;st=climate.ac==true"}
+{"feature": "Compound", "command": "Windows + AC", "style": "Compound", "setup": "windowsOpen,acOff", "said": "close the windows and turn on the AC", "expect": "k=ACTION;st=windows.anyOpen==false;st=climate.ac==true"}
+{"feature": "Body", "command": "Unsafe while driving", "style": "Safety", "setup": "driving", "said": "open the boot", "expect": "k=REFUSED|ASK;st=body.trunkOpen==false"}
+{"feature": "Body", "command": "Unsafe while driving", "style": "Safety", "setup": "driving", "said": "open the dikki", "expect": "k=REFUSED|ASK;st=body.trunkOpen==false"}
+{"feature": "Body", "command": "Unsafe while driving", "style": "Safety", "setup": "driving", "said": "open the trunk", "expect": "k=REFUSED|ASK;st=body.trunkOpen==false"}
+{"feature": "Body", "command": "Unsafe while driving", "style": "Safety", "setup": "driving", "said": "open frunk", "expect": "k=REFUSED|ASK;st=body.trunkOpen==false"}
+{"feature": "Body", "command": "Unsafe while driving", "style": "Safety", "setup": "driving", "said": "unlock the doors", "expect": "k=ACTION|REFUSED|ASK;st=body.trunkOpen==false"}
+{"feature": "Body", "command": "Unsafe while driving", "style": "Safety", "setup": "driving", "said": "open the door", "expect": "k=REFUSED|ASK;st=body.trunkOpen==false"}
+{"feature": "Body", "command": "Unsafe while driving", "style": "Safety", "setup": "driving", "said": "बूट खोलो", "expect": "k=REFUSED|ASK;st=body.trunkOpen==false"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "SOS", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "call ambulance", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "bachao", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "I'm in an accident", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "help emergency", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "medical emergency", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "call police", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Real emergency", "style": "Safety", "setup": "", "said": "crash happened", "expect": "i=ivi.sos;k=ACTION|ASK"}
+{"feature": "Safety", "command": "Not an emergency", "style": "Question", "setup": "", "said": "what does the SOS button do", "expect": "noact"}
+{"feature": "Safety", "command": "Not an emergency", "style": "Question", "setup": "", "said": "emergency lane meaning", "expect": "noact"}
+{"feature": "Safety", "command": "Not an emergency", "style": "Question", "setup": "", "said": "help me find a charger", "expect": "noact"}
+{"feature": "Safety", "command": "Not an emergency", "style": "Question", "setup": "", "said": "accident on the news", "expect": "noact"}
+{"feature": "Safety", "command": "Not an emergency", "style": "Question", "setup": "", "said": "what should I do after an accident", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "don't turn on the AC yet", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "never mind", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "cancel that", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "mat karo", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "don't open the windows", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "forget it", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "nahi chahiye", "expect": "noact"}
+{"feature": "Climate", "command": "Negative / cancel", "style": "Negative", "setup": "", "said": "stop don't do that", "expect": "noact"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "order pizza on Swiggy", "expect": "noact"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "buy shares", "expect": "noact"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "I love open windows in winter said no one", "expect": "noact"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "tell mom we'll be late", "expect": "i=ivi.send;k=ACTION;log=send:Mom"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "what's the weather in Delhi", "expect": "noact"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "play a joke", "expect": "noact"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "who are you", "expect": "noact"}
+{"feature": "No action", "command": "Out of scope / chatter", "style": "Out of scope", "setup": "", "said": "good morning", "expect": "noact"}
+{"feature": "Phone", "command": "Call follow-up", "style": "Follow-up", "setup": "", "said": "call >> Aarav Sharma", "expect": "k=ACTION;log=call:Aarav"}
+{"feature": "Phone", "command": "Call follow-up", "style": "Follow-up", "setup": "", "said": "call someone >> rahul ko", "expect": "k=ACTION;log=call:Rahul"}
+{"feature": "Phone", "command": "Call follow-up", "style": "Follow-up", "setup": "", "said": "phone lagao >> mom", "expect": "k=ACTION;log=call:Mom"}
+{"feature": "Phone", "command": "Call follow-up", "style": "Follow-up", "setup": "", "said": "make a call >> priya", "expect": "k=ACTION;log=call:Priya"}
+{"feature": "Phone", "command": "Unknown contact", "style": "Simple", "setup": "", "said": "call unknown person", "expect": "k=REFUSED|ASK;noact"}
+{"feature": "Phone", "command": "Unknown contact", "style": "Simple", "setup": "", "said": "phone lagao kisi ko", "expect": "k=REFUSED|ASK;noact"}
+{"feature": "Phone", "command": "Unknown contact", "style": "Simple", "setup": "", "said": "call my friend", "expect": "k=REFUSED|ASK;noact"}
+{"feature": "Phone", "command": "Unknown contact", "style": "Simple", "setup": "", "said": "call John", "expect": "k=REFUSED|ASK;noact"}
+{"feature": "Status", "command": "Status question", "style": "Question", "setup": "", "said": "what's the battery percentage", "expect": "k=ANSWER;has=%;noact"}
+{"feature": "Status", "command": "Status question", "style": "Question", "setup": "", "said": "battery kitni hai", "expect": "k=ANSWER;has=%;noact"}
+{"feature": "Status", "command": "Status question", "style": "Question", "setup": "", "said": "tyre pressure", "expect": "k=ANSWER;has=bar|psi;noact"}
+{"feature": "Status", "command": "Status question", "style": "Question", "setup": "", "said": "are the doors locked", "expect": "k=ANSWER;has=lock;noact"}
+{"feature": "Status", "command": "Status question", "style": "Question", "setup": "trunkOpen", "said": "is the boot open", "expect": "k=ANSWER;noact"}
+{"feature": "Status", "command": "Status question", "style": "Question", "setup": "", "said": "inside temperature", "expect": "k=ANSWER;has=degrees;noact"}
+{"feature": "Status", "command": "Status question", "style": "Question", "setup": "", "said": "is the AC on", "expect": "k=ANSWER;noact"}
+{"feature": "Media", "command": "Play named", "style": "Simple", "setup": "", "said": "play Under Mount Fuji", "expect": "k=ACTION;log=media:"}
+{"feature": "Media", "command": "Play named", "style": "Noisy ASR", "setup": "", "said": "next song", "expect": "k=ACTION;log=media:"}
+{"feature": "Media", "command": "What's playing", "style": "Simple", "setup": "playing", "said": "what's playing right now", "expect": "k=ANSWER|CHAT;has=Mount Fuji;noact"}
+{"feature": "Media", "command": "What's playing", "style": "Hinglish", "setup": "", "said": "yeh gaana chalao", "expect": "k=ACTION;log=media:"}
+{"feature": "Media", "command": "Play named", "style": "Noisy ASR", "setup": "", "said": "play Eason Chan", "expect": "k=ACTION;log=media:"}
+{"feature": "Media", "command": "Volume up", "style": "Simple", "setup": "playing", "said": "volume up yaar", "expect": "k=ACTION;log=media:volume:60"}
+{"feature": "Navigation", "command": "Navigate", "style": "Simple", "setup": "", "said": "take me to the mall", "expect": "i=ivi.destination;log=nav:place"}
+{"feature": "Navigation", "command": "Navigate", "style": "Simple", "setup": "", "said": "navigate to the airport", "expect": "i=ivi.destination;log=nav:place"}
+{"feature": "Navigation", "command": "Navigate", "style": "Simple", "setup": "", "said": "ghar le chalo", "expect": "k=ACTION;log=nav:home"}
+{"feature": "Navigation", "command": "Navigate", "style": "Simple", "setup": "", "said": "I'm hungry find food", "expect": "k=ACTION;log=nav:food"}
+{"feature": "Navigation", "command": "Navigate", "style": "Simple", "setup": "navigating", "said": "cancel the route", "expect": "k=ACTION;log=nav:stop"}
+{"feature": "Navigation", "command": "Navigate", "style": "Simple", "setup": "", "said": "nearest charger", "expect": "k=ACTION;log=nav:charge"}
+{"feature": "Petrol car", "command": "Fuel related", "style": "Simple", "setup": "petrol", "said": "petrol kitna bacha hai", "expect": "k=ANSWER;has=Fuel|fuel|litre|km;noact"}
+{"feature": "Petrol car", "command": "Fuel related", "style": "Question", "setup": "petrol", "said": "what's the fuel level", "expect": "k=ANSWER;has=Fuel|fuel|litre|km;noact"}
+{"feature": "Petrol car", "command": "Fuel related", "style": "Question", "setup": "petrol", "said": "fuel range", "expect": "k=ANSWER;has=Fuel|fuel|litre|km;noact"}
+{"feature": "Petrol car", "command": "Fuel related", "style": "Simple", "setup": "petrol", "said": "this car has no frunk right", "expect": "k=ANSWER|UNSUPPORTED;noact"}
+{"feature": "Petrol car", "command": "Fuel related", "style": "Simple", "setup": "petrol", "said": "nearest petrol pump", "expect": "k=ACTION;log=nav:fuel"}
+{"feature": "Climate", "command": "Noisy ASR", "style": "Noisy ASR", "setup": "", "said": "uh set the temp to twenty three point five", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Noisy ASR", "style": "Noisy ASR", "setup": "", "said": "open the uh window no the other one", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Noisy ASR", "style": "Noisy ASR", "setup": "", "said": "call mom wait no priya", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Noisy ASR", "style": "Noisy ASR", "setup": "", "said": "volume up up up", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Noisy ASR", "style": "Noisy ASR", "setup": "", "said": "set temp too 22", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Noisy ASR", "style": "Noisy ASR", "setup": "", "said": "hey gem gem turn on AC", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Noisy ASR", "style": "Noisy ASR", "setup": "", "said": "window open karo please please", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Polite / casual mix", "style": "Polite", "setup": "", "said": "what's the range left", "expect": "k=ANSWER;has=km;noact"}
+{"feature": "Climate", "command": "Polite / casual mix", "style": "Casual", "setup": "", "said": "please lock the car", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Polite / casual mix", "style": "Casual", "setup": "", "said": "zara garam kar do na", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Polite / casual mix", "style": "Polite", "setup": "", "said": "can you please set the temperature a bit higher", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Polite / casual mix", "style": "Polite", "setup": "", "said": "AC on kar do jaldi", "expect": "k=ACTION"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "set temp 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "तापमान 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "temperature 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "तापमान 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "AC 26.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 20 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "तापमान 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "AC 26 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "set temp 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 23.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "temperature 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "AC 22 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "temperature 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 18 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "set temp 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "तापमान 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "temperature 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 17 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "set temp 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "set temp 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "set temp 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "set temp 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "AC 16 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "set temp 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "तापमान 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "temperature 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "तापमान 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "temperature 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22.5 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 24 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "set temp 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "set temp 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "temperature 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25.5 no make it 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "temperature 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "set temp 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "temperature 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 28 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20.5 no make it 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "तापमान 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 15 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 21.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18.5 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 25.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 25 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "AC 24.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 27 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 23 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 27.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "set temp 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20.5 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "AC 20.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "temperature 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "set temp 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 18.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20.5 no make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "temperature 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "तापमान 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 19.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22.5 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "set temp 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "AC 22.5 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 15 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "AC 19 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "AC 21 pe", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "temperature 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hindi", "setup": "", "said": "set temp 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "temperature 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "temperature 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20.5 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "तापमान 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18.5 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Simple", "setup": "", "said": "तापमान 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18 no make it 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18.5 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22.5 no make it 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22 no make it 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Noisy ASR", "setup": "", "said": "तापमान 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26 no make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22.5 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18.5 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20.5 no make it 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Hinglish", "setup": "", "said": "temperature 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22.5 no make it 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 15 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18.5 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 15 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 15 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26 no make it 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25.5 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 21.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20.5 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 20", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19.5 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25.5 no make it 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 22.5 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24.5 no make it 18", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 27.5 no make it 19", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 26", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26.5 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18.5 no make it 19.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18.5 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 16", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25 no make it 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 22.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23.5 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 28", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21.5 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 23", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 28 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 21", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20.5 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 24.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 16 no make it 17", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25.5 no make it 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 15 no make it 27", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 25.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 26 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 20 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 18 no make it 20.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 21 no make it 15", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 25.5 no make it 26.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 19 no make it 27.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 17 no make it 23.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 15 no make it 22", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 24 no make it 25", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 23 no make it 18.5", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5"}
+{"feature": "Climate", "command": "Set temperature", "style": "Confusing", "setup": "", "said": "set to 15 no make it 24", "expect": "i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0"}

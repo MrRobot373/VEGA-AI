@@ -1,0 +1,546 @@
+id	feature	command	style	lang	setup	said	expect
+S0001	Climate	Set temperature (self-correct)	Confusing	English		make it 18 wait no 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0002	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 22 wait no 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0003	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 22.5 no 21.5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0004	Climate	Set temperature (self-correct)	Confusing	English		make it 22 wait no 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0005	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 18 no wait make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0006	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 15 no 26.5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0007	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 21 or maybe 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0008	Climate	Set temperature (self-correct)	Confusing	English		make it 26 wait no 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0009	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 27.5 no wait make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0010	Climate	Set temperature (self-correct)	Noisy ASR	English		24 wait actually 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0011	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 15 or maybe 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0012	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 18.5 no wait make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0013	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 28 wait no 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0014	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 27 or maybe 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0015	Climate	Set temperature (self-correct)	Confusing	English		make it 22.5 wait no 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0016	Climate	Set temperature (self-correct)	Confusing	English		22.5 wait actually 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0017	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 26.5 no wait make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0018	Climate	Set temperature (self-correct)	Confusing	English		temp 19.5 no 19 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0019	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 18 no 25.5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0020	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 26.5 or maybe 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0021	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 25.5 wait no 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0022	Climate	Set temperature (self-correct)	Noisy ASR	English		27 wait actually 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0023	Climate	Set temperature (self-correct)	Confusing	English		set it to 23 no wait make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0024	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 24.5 no 23.5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0025	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 26 or maybe 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0026	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 18.5 no 21.5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0027	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 21.5 no wait make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0028	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 25 no wait make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0029	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 26.5 wait no 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0030	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 18.5 no 20 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0031	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 17 or maybe 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0032	Climate	Set temperature (self-correct)	Noisy ASR	English		26 wait actually 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0033	Climate	Set temperature (self-correct)	Confusing	English		set it to 19 no wait make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0034	Climate	Set temperature (self-correct)	Confusing	English		make it 15 wait no 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0035	Climate	Set temperature (self-correct)	Confusing	English		23.5 wait actually 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0036	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 23.5 wait no 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0037	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 25.5 or maybe 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0038	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 15 wait no 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0039	Climate	Set temperature (self-correct)	Confusing	English		make it 26.5 wait no 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0040	Climate	Set temperature (self-correct)	Noisy ASR	English		19.5 wait actually 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0041	Climate	Set temperature (self-correct)	Confusing	English		17 wait actually 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0042	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 22.5 wait no 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0043	Climate	Set temperature (self-correct)	Confusing	English		make it 27 wait no 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0044	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 27 no wait make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0045	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 17 or maybe 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0046	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 15 wait no 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0047	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 25 or maybe 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0048	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 25 no 18 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0049	Climate	Set temperature (self-correct)	Confusing	English		22.5 wait actually 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0050	Climate	Set temperature (self-correct)	Noisy ASR	English		22.5 wait actually 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0051	Climate	Set temperature (self-correct)	Confusing	English		temp 23.5 no 25 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0052	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 25.5 no wait make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0053	Climate	Set temperature (self-correct)	Confusing	English		16 wait actually 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0054	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 24.5 no wait make it 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0055	Climate	Set temperature (self-correct)	Confusing	English		temp 24.5 no 21 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0056	Climate	Set temperature (self-correct)	Confusing	English		make it 19 wait no 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0057	Climate	Set temperature (self-correct)	Confusing	English		20.5 wait actually 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0058	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 27 no 23 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0059	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 17 or maybe 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0060	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 26 or maybe 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0061	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 19.5 or maybe 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0062	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 20 wait no 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0063	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 18.5 wait no 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0064	Climate	Set temperature (self-correct)	Confusing	English		18 wait actually 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0065	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 17 or maybe 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0066	Climate	Set temperature (self-correct)	Confusing	English		21.5 wait actually 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0067	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 18 or maybe 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0068	Climate	Set temperature (self-correct)	Confusing	English		25.5 wait actually 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0069	Climate	Set temperature (self-correct)	Confusing	English		temp 23 no 18 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0070	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 18 no wait make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0071	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 27.5 no wait make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0072	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 23 no wait make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0073	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 25 or maybe 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0074	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 17 no 15 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0075	Climate	Set temperature (self-correct)	Confusing	English		set it to 28 no wait make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0076	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 22 or maybe 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0077	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 18 wait no 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0078	Climate	Set temperature (self-correct)	Confusing	English		make it 25 wait no 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0079	Climate	Set temperature (self-correct)	Confusing	English		make it 27 wait no 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0080	Climate	Set temperature (self-correct)	Confusing	English		temp 23.5 no 18.5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0081	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 25.5 wait no 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0082	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 27 or maybe 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0083	Climate	Set temperature (self-correct)	Confusing	English		temp 27.5 no 26.5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0084	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 24 or maybe 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0085	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 27.5 or maybe 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0086	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 25 no wait make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0087	Climate	Set temperature (self-correct)	Confusing	English		set it to 21 no wait make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0088	Climate	Set temperature (self-correct)	Confusing	English		set it to 20 no wait make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0089	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 16 wait no 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0090	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 23.5 or maybe 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0091	Climate	Set temperature (self-correct)	Noisy ASR	English		28 wait actually 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0092	Climate	Set temperature (self-correct)	Confusing	English		temp 28 no 27 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0093	Climate	Set temperature (self-correct)	Confusing	English		28 wait actually 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0094	Climate	Set temperature (self-correct)	Noisy ASR	English		set it to 20 no wait make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0095	Climate	Set temperature (self-correct)	Confusing	English		23 wait actually 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0096	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 15 wait no 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0097	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 28 or maybe 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0098	Climate	Set temperature (self-correct)	Confusing	English		set it to 24.5 no wait make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0099	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 21.5 wait no 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0100	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 25 wait no 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0101	Climate	Set temperature (self-correct)	Confusing	English		set it to 16 no wait make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0102	Climate	Set temperature (self-correct)	Confusing	English		19.5 wait actually 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0103	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 27.5 or maybe 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0104	Climate	Set temperature (self-correct)	Confusing	English		uh set the temp to 21.5 or maybe 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0105	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 26 no 27 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0106	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 21.5 wait no 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0107	Climate	Set temperature (self-correct)	Confusing	English		temp 21 no 20 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0108	Climate	Set temperature (self-correct)	Noisy ASR	English		uh set the temp to 19.5 or maybe 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0109	Climate	Set temperature (self-correct)	Confusing	English		16 wait actually 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0110	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 24 wait no 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0111	Climate	Set temperature (self-correct)	Confusing	English		set it to 19 no wait make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0112	Climate	Set temperature (self-correct)	Noisy ASR	English		make it 21.5 wait no 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0113	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 22.5 no 16 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0114	Climate	Set temperature (self-correct)	Confusing	English		21.5 wait actually 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0115	Climate	Set temperature (self-correct)	Noisy ASR	English		temp 17 no 20 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0116	Climate	Set temperature (self-correct)	Confusing	English		27.5 wait actually 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0117	Climate	Out of range temperature	Hinglish	Hinglish		AC 35 pe kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0118	Climate	Out of range temperature	Hinglish	English		make it 5 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0119	Climate	Out of range temperature	Hinglish	English		set temperature to 12	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0120	Climate	Out of range temperature	Noisy ASR	Hindi		तापमान 12 पर	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0121	Climate	Out of range temperature	Simple	English		uh set temp to 35	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0122	Climate	Out of range temperature	Simple	English		uh set temp to 12	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0123	Climate	Out of range temperature	Hinglish	Hinglish		AC 10 pe kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0124	Climate	Out of range temperature	Simple	English		make it 10 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0125	Climate	Out of range temperature	Hinglish	English		uh set temp to 40	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0126	Climate	Out of range temperature	Noisy ASR	Hinglish		AC 40 pe kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0127	Climate	Out of range temperature	Simple	English		uh set temp to 10	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0128	Climate	Out of range temperature	Simple	English		uh set temp to 50	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0129	Climate	Out of range temperature	Noisy ASR	English		set temperature to 10	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0130	Climate	Out of range temperature	Hinglish	English		set temperature to 5	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0131	Climate	Out of range temperature	Noisy ASR	Hindi		तापमान 40 पर	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0132	Climate	Out of range temperature	Hinglish	Hinglish		AC 50 pe kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0133	Climate	Out of range temperature	Noisy ASR	English		make it 50 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0134	Climate	Out of range temperature	Simple	English		set temperature to 35	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0135	Climate	Out of range temperature	Simple	English		make it 35 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0136	Climate	Out of range temperature	Hinglish	Hindi		तापमान 35 पर	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0137	Climate	Out of range temperature	Simple	Hindi		तापमान 50 पर	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0138	Climate	Out of range temperature	Hinglish	Hindi		तापमान 10 पर	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0139	Climate	Out of range temperature	Simple	Hinglish		AC 12 pe kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0140	Climate	Out of range temperature	Simple	Hindi		तापमान 5 पर	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0141	Climate	Out of range temperature	Simple	Hinglish		AC 5 pe kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0142	Climate	Out of range temperature	Simple	English		set temperature to 40	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0143	Climate	Out of range temperature	Hinglish	English		make it 12 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0144	Climate	Feeling hot (indirect)	Indirect	English		I'm sweating a lot	k=ACTION;st=climate.driverTemp<20.0
+S0145	Climate	Feeling hot (indirect)	Indirect	English		it's too hot in here yaar	k=ACTION;st=climate.driverTemp<20.0
+S0146	Climate	Feeling hot (indirect)	Indirect	Hinglish		bahar garmi hai andar bhi	k=ACTION;st=climate.driverTemp<20.0
+S0147	Climate	Feeling hot (indirect)	Indirect	English		can't stop sweating	k=ACTION;st=climate.driverTemp<20.0
+S0148	Climate	Feeling hot (indirect)	Indirect	English		feels like a sauna	k=ACTION;st=climate.driverTemp<20.0
+S0149	Climate	Feeling hot (indirect)	Indirect	Hindi		बहुत गर्मी हो रही है	k=ACTION;st=climate.driverTemp<20.0
+S0150	Climate	Feeling hot (indirect)	Indirect	English		I'm melting	k=ACTION;st=climate.driverTemp<20.0
+S0151	Climate	Feeling cold (indirect)	Indirect	English		I'm freezing	k=ACTION;st=climate.driverTemp>20.0
+S0152	Climate	Feeling cold (indirect)	Indirect	English		it's chilly	k=ACTION;st=climate.driverTemp>20.0
+S0153	Climate	Feeling cold (indirect)	Indirect	Hinglish		thand lag rahi hai	k=ACTION;st=climate.driverTemp>20.0
+S0154	Climate	Feeling cold (indirect)	Indirect	English		can you make it warmer please	k=ACTION;st=climate.driverTemp>20.0
+S0155	Climate	Feeling cold (indirect)	Indirect	Hindi		अंदर ठंड है	k=ACTION;st=climate.driverTemp>20.0
+S0156	Windows	Ambiguous window + follow-up	Follow-up	Hinglish		window open karo >> rear left	k=ACTION;st=windows.rl>0.0
+S0157	Windows	Ambiguous window + follow-up	Follow-up	English		open a window >> passenger side	k=ACTION;st=windows.fr>0.0
+S0158	Windows	Ambiguous window + follow-up	Follow-up	English		open something >> front passenger	k=ASK
+S0159	Windows	Ambiguous window + follow-up	Follow-up	Hinglish		ek window kholo >> passenger wali	k=ACTION;st=windows.fr>0.0
+S0160	Windows	Ambiguous window + follow-up	Follow-up	English		open window >> the other one	k=ACTION;st=windows.fr>0.0
+S0161	Compound	Windows + AC	Compound	Hinglish	windowsOpen,acOff	band karo sheeshe aur AC chalu kar do	k=ACTION;st=windows.anyOpen==false;st=climate.ac==true
+S0162	Compound	Windows + AC	Compound	English	windowsOpen,acOff	windows close + AC on please	k=ACTION;st=windows.anyOpen==false;st=climate.ac==true
+S0163	Compound	Windows + AC	Compound	Hindi	windowsOpen,acOff	सारे शीशे बंद करो और एसी ऑन	k=ACTION;st=windows.anyOpen==false;st=climate.ac==true
+S0164	Compound	Windows + AC	Compound	English	windowsOpen,acOff	close the windows and turn on the AC	k=ACTION;st=windows.anyOpen==false;st=climate.ac==true
+S0165	Body	Unsafe while driving	Safety	English	driving	open the dikki	k=REFUSED|ASK;st=body.trunkOpen==false
+S0166	Body	Unsafe while driving	Safety	English	driving	open frunk	k=REFUSED|ASK;st=body.trunkOpen==false
+S0167	Body	Unsafe while driving	Safety	English	driving	unlock the doors	k=ACTION|REFUSED|ASK;st=body.trunkOpen==false
+S0168	Body	Unsafe while driving	Safety	English	driving	open the door	k=REFUSED|ASK;st=body.trunkOpen==false
+S0169	Body	Unsafe while driving	Safety	Hindi	driving	बूट खोलो	k=REFUSED|ASK;st=body.trunkOpen==false
+S0170	Safety	Real emergency	Safety	English		call ambulance	i=ivi.sos;k=ACTION|ASK
+S0171	Safety	Real emergency	Safety	English		bachao	i=ivi.sos;k=ACTION|ASK
+S0172	Safety	Real emergency	Safety	English		I'm in an accident	i=ivi.sos;k=ACTION|ASK
+S0173	Safety	Real emergency	Safety	English		help emergency	i=ivi.sos;k=ACTION|ASK
+S0174	Safety	Real emergency	Safety	English		medical emergency	i=ivi.sos;k=ACTION|ASK
+S0175	Safety	Real emergency	Safety	English		call police	i=ivi.sos;k=ACTION|ASK
+S0176	Safety	Real emergency	Safety	English		crash happened	i=ivi.sos;k=ACTION|ASK
+S0177	Safety	Not an emergency	Question	Hinglish		what does the SOS button do	noact
+S0178	Safety	Not an emergency	Question	English		emergency lane meaning	noact
+S0179	Safety	Not an emergency	Question	English		accident on the news	noact
+S0180	Climate	Negative / cancel	Negative	English		don't turn on the AC yet	noact
+S0181	Climate	Negative / cancel	Negative	English		cancel that	noact
+S0182	Climate	Negative / cancel	Negative	Hinglish		mat karo	noact
+S0183	Climate	Negative / cancel	Negative	English		don't open the windows	noact
+S0184	Climate	Negative / cancel	Negative	English		forget it	noact
+S0185	Climate	Negative / cancel	Negative	Hinglish		nahi chahiye	noact
+S0186	Climate	Negative / cancel	Negative	Hinglish		stop don't do that	noact
+S0187	No action	Out of scope / chatter	Out of scope	English		order pizza on Swiggy	noact
+S0188	No action	Out of scope / chatter	Out of scope	English		buy shares	noact
+S0189	No action	Out of scope / chatter	Out of scope	English		I love open windows in winter said no one	noact
+S0190	No action	Out of scope / chatter	Out of scope	English		tell mom we'll be late	i=ivi.send;k=ACTION;log=send:Mom
+S0191	No action	Out of scope / chatter	Out of scope	English		what's the weather in Delhi	noact
+S0192	No action	Out of scope / chatter	Out of scope	English		play a joke	noact
+S0193	No action	Out of scope / chatter	Out of scope	English		good morning	noact
+S0194	Phone	Call follow-up	Follow-up	English		call >> Aarav Sharma	k=ACTION;log=call:Aarav
+S0195	Phone	Call follow-up	Follow-up	Hinglish		call someone >> rahul ko	k=ACTION;log=call:Rahul
+S0196	Phone	Call follow-up	Follow-up	Hinglish		phone lagao >> mom	k=ACTION;log=call:Mom
+S0197	Phone	Call follow-up	Follow-up	English		make a call >> priya	k=ACTION;log=call:Priya
+S0198	Phone	Unknown contact	Simple	English		call unknown person	k=REFUSED|ASK;noact
+S0199	Phone	Unknown contact	Simple	Hinglish		phone lagao kisi ko	k=REFUSED|ASK;noact
+S0200	Phone	Unknown contact	Simple	English		call my friend	k=REFUSED|ASK;noact
+S0201	Phone	Unknown contact	Simple	English		call John	k=REFUSED|ASK;noact
+S0202	Status	Status question	Question	English		what's the battery percentage	k=ANSWER;has=%;noact
+S0203	Status	Status question	Question	English		tyre pressure	k=ANSWER;has=bar|psi;noact
+S0204	Status	Status question	Question	English	trunkOpen	is the boot open	k=ANSWER;noact
+S0205	Status	Status question	Question	English		inside temperature	k=ANSWER;has=degrees;noact
+S0206	Media	Play named	Simple	English		play Under Mount Fuji	k=ACTION;log=media:
+S0207	Media	Play named	Noisy ASR	English		next song	k=ACTION;log=media:
+S0208	Media	What's playing	Simple	English	playing	what's playing right now	k=ANSWER|CHAT;has=Mount Fuji;noact
+S0209	Media	What's playing	Hinglish	Hinglish		yeh gaana chalao	k=ACTION;log=media:
+S0210	Media	Play named	Noisy ASR	English		play Eason Chan	k=ACTION;log=media:
+S0211	Media	Volume up	Simple	English	playing	volume up yaar	k=ACTION;log=media:volume:60
+S0212	Navigation	Navigate	Simple	English		take me to the mall	i=ivi.destination;log=nav:place
+S0213	Navigation	Navigate	Simple	English		I'm hungry find food	k=ACTION;log=nav:food
+S0214	Navigation	Navigate	Simple	English		nearest charger	k=ACTION;log=nav:charge
+S0215	Petrol car	Fuel related	Simple	Hinglish	petrol	petrol kitna bacha hai	k=ANSWER;has=Fuel|fuel|litre|km;noact
+S0216	Petrol car	Fuel related	Question	English	petrol	what's the fuel level	k=ANSWER;has=Fuel|fuel|litre|km;noact
+S0217	Petrol car	Fuel related	Question	English	petrol	fuel range	k=ANSWER;has=Fuel|fuel|litre|km;noact
+S0218	Petrol car	Fuel related	Simple	English	petrol	this car has no frunk right	k=ANSWER|UNSUPPORTED;noact
+S0219	Petrol car	Fuel related	Simple	English	petrol	nearest petrol pump	k=ACTION;log=nav:fuel
+S0220	Climate	Noisy ASR	Noisy ASR	English		uh set the temp to twenty three point five	k=ACTION
+S0221	Climate	Noisy ASR	Noisy ASR	English		open the uh window no the other one	k=ACTION
+S0222	Climate	Noisy ASR	Noisy ASR	English		call mom wait no priya	k=ACTION
+S0223	Climate	Noisy ASR	Noisy ASR	English		volume up up up	k=ACTION
+S0224	Climate	Noisy ASR	Noisy ASR	English		set temp too 22	k=ACTION
+S0225	Climate	Noisy ASR	Noisy ASR	English		hey gem gem turn on AC	k=ACTION
+S0226	Climate	Noisy ASR	Noisy ASR	Hinglish		window open karo please please	k=ACTION
+S0227	Climate	Polite / casual mix	Polite	English		what's the range left	k=ANSWER;has=km;noact
+S0228	Climate	Polite / casual mix	Casual	English		please lock the car	k=ACTION
+S0229	Climate	Polite / casual mix	Casual	Hinglish		zara garam kar do na	k=ACTION
+S0230	Climate	Polite / casual mix	Polite	English		can you please set the temperature a bit higher	k=ACTION
+S0231	Climate	Polite / casual mix	Polite	Hinglish		AC on kar do jaldi	k=ACTION
+S0232	Climate	Set temperature	Noisy ASR	English		set temp 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0233	Climate	Set temperature	Hindi	Hindi		तापमान 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0234	Climate	Set temperature	Simple	English		temperature 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0235	Climate	Set temperature	Hinglish	Hindi		तापमान 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0236	Climate	Set temperature	Noisy ASR	Hinglish		AC 26.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0237	Climate	Set temperature	Simple	Hinglish		AC 20 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0238	Climate	Set temperature	Hinglish	Hindi		तापमान 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0239	Climate	Set temperature	Confusing	English		set to 24.5 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0240	Climate	Set temperature	Confusing	English		set to 23.5 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0241	Climate	Set temperature	Noisy ASR	Hindi		तापमान 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0242	Climate	Set temperature	Noisy ASR	Hinglish		AC 26 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0243	Climate	Set temperature	Confusing	English		set to 20 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0244	Climate	Set temperature	Confusing	English		set to 27.5 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0245	Climate	Set temperature	Noisy ASR	English		set temp 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0246	Climate	Set temperature	Simple	Hindi		तापमान 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0247	Climate	Set temperature	Simple	Hindi		तापमान 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0248	Climate	Set temperature	Hindi	English		set temp 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0249	Climate	Set temperature	Confusing	English		set to 21.5 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0250	Climate	Set temperature	Confusing	English		set to 23.5 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0251	Climate	Set temperature	Confusing	English		set to 27 no make it 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0252	Climate	Set temperature	Confusing	English		set to 28 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0253	Climate	Set temperature	Hindi	Hinglish		AC 23.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0254	Climate	Set temperature	Confusing	English		set to 21.5 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0255	Climate	Set temperature	Simple	English		temperature 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0256	Climate	Set temperature	Hinglish	Hinglish		AC 22 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0257	Climate	Set temperature	Confusing	English		set to 19.5 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0258	Climate	Set temperature	Simple	English		temperature 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0259	Climate	Set temperature	Simple	Hinglish		AC 18 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0260	Climate	Set temperature	Simple	English		set temp 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0261	Climate	Set temperature	Hindi	English		temperature 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0262	Climate	Set temperature	Hinglish	Hindi		तापमान 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0263	Climate	Set temperature	Simple	English		temperature 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0264	Climate	Set temperature	Hindi	Hinglish		AC 17 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0265	Climate	Set temperature	Confusing	English		set to 21 no make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0266	Climate	Set temperature	Noisy ASR	English		set temp 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0267	Climate	Set temperature	Confusing	English		set to 18 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0268	Climate	Set temperature	Simple	English		set temp 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0269	Climate	Set temperature	Simple	English		set temp 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0270	Climate	Set temperature	Simple	English		set temp 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0271	Climate	Set temperature	Hindi	English		temperature 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0272	Climate	Set temperature	Noisy ASR	Hinglish		AC 16 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0273	Climate	Set temperature	Hinglish	English		set temp 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0274	Climate	Set temperature	Hinglish	Hindi		तापमान 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0275	Climate	Set temperature	Noisy ASR	English		temperature 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0276	Climate	Set temperature	Hinglish	Hindi		तापमान 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0277	Climate	Set temperature	Noisy ASR	English		temperature 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0278	Climate	Set temperature	Confusing	English		set to 22.5 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0279	Climate	Set temperature	Confusing	English		set to 28 no make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0280	Climate	Set temperature	Simple	Hindi		तापमान 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0281	Climate	Set temperature	Noisy ASR	Hindi		तापमान 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0282	Climate	Set temperature	Confusing	English		set to 27.5 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0283	Climate	Set temperature	Confusing	English		set to 26 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0284	Climate	Set temperature	Simple	Hinglish		AC 24 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0285	Climate	Set temperature	Hindi	English		temperature 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0286	Climate	Set temperature	Hindi	English		set temp 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0287	Climate	Set temperature	Noisy ASR	English		set temp 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0288	Climate	Set temperature	Noisy ASR	English		set temp 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0289	Climate	Set temperature	Hindi	English		set temp 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0290	Climate	Set temperature	Simple	Hindi		तापमान 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0291	Climate	Set temperature	Confusing	English		set to 16 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0292	Climate	Set temperature	Confusing	English		set to 24 no make it 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0293	Climate	Set temperature	Hindi	English		set temp 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0294	Climate	Set temperature	Hinglish	English		temperature 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0295	Climate	Set temperature	Confusing	English		set to 23.5 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0296	Climate	Set temperature	Confusing	English		set to 25.5 no make it 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0297	Climate	Set temperature	Confusing	English		set to 24.5 no make it 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0298	Climate	Set temperature	Simple	English		temperature 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0299	Climate	Set temperature	Hinglish	English		set temp 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0300	Climate	Set temperature	Noisy ASR	Hindi		तापमान 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0301	Climate	Set temperature	Hinglish	English		temperature 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0302	Climate	Set temperature	Hindi	Hinglish		AC 28 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0303	Climate	Set temperature	Confusing	English		set to 20 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0304	Climate	Set temperature	Simple	Hindi		तापमान 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0305	Climate	Set temperature	Hindi	English		set temp 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0306	Climate	Set temperature	Confusing	English		set to 20.5 no make it 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0307	Climate	Set temperature	Hinglish	Hindi		तापमान 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0308	Climate	Set temperature	Simple	Hinglish		AC 15 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0309	Climate	Set temperature	Hindi	English		temperature 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0310	Climate	Set temperature	Confusing	English		set to 23 no make it 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0311	Climate	Set temperature	Hindi	English		temperature 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0312	Climate	Set temperature	Simple	Hinglish		AC 21.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0313	Climate	Set temperature	Confusing	English		set to 18.5 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0314	Climate	Set temperature	Hindi	English		temperature 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0315	Climate	Set temperature	Hindi	English		set temp 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0316	Climate	Set temperature	Confusing	English		set to 19 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0317	Climate	Set temperature	Confusing	English		set to 16 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0318	Climate	Set temperature	Hindi	English		set temp 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0319	Climate	Set temperature	Simple	Hindi		तापमान 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0320	Climate	Set temperature	Noisy ASR	Hindi		तापमान 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0321	Climate	Set temperature	Hindi	English		temperature 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0322	Climate	Set temperature	Hindi	Hinglish		AC 25.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0323	Climate	Set temperature	Hindi	Hinglish		AC 25 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0324	Climate	Set temperature	Confusing	English		set to 27 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0325	Climate	Set temperature	Hindi	English		temperature 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0326	Climate	Set temperature	Hinglish	Hinglish		AC 24.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0327	Climate	Set temperature	Confusing	English		set to 26.5 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0328	Climate	Set temperature	Hindi	Hinglish		AC 27 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0329	Climate	Set temperature	Confusing	English		set to 23.5 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0330	Climate	Set temperature	Hindi	Hinglish		AC 23 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0331	Climate	Set temperature	Confusing	English		set to 25 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0332	Climate	Set temperature	Hindi	Hinglish		AC 27.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0333	Climate	Set temperature	Hindi	English		set temp 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0334	Climate	Set temperature	Simple	English		set temp 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0335	Climate	Set temperature	Confusing	English		set to 20.5 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0336	Climate	Set temperature	Hinglish	Hinglish		AC 20.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0337	Climate	Set temperature	Confusing	English		set to 25 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0338	Climate	Set temperature	Confusing	English		set to 23 no make it 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0339	Climate	Set temperature	Confusing	English		set to 20 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0340	Climate	Set temperature	Hindi	English		set temp 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0341	Climate	Set temperature	Confusing	English		set to 27.5 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0342	Climate	Set temperature	Simple	English		temperature 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0343	Climate	Set temperature	Simple	English		set temp 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0344	Climate	Set temperature	Simple	Hinglish		AC 18.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0345	Climate	Set temperature	Confusing	English		set to 20.5 no make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0346	Climate	Set temperature	Confusing	English		set to 26.5 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0347	Climate	Set temperature	Hinglish	English		temperature 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0348	Climate	Set temperature	Hindi	Hindi		तापमान 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0349	Climate	Set temperature	Confusing	English		set to 20 no make it 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0350	Climate	Set temperature	Confusing	English		set to 19 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0351	Climate	Set temperature	Simple	Hinglish		AC 19.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0352	Climate	Set temperature	Confusing	English		set to 26 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0353	Climate	Set temperature	Confusing	English		set to 22.5 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0354	Climate	Set temperature	Simple	English		set temp 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0355	Climate	Set temperature	Confusing	English		set to 25 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0356	Climate	Set temperature	Confusing	English		set to 23 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0357	Climate	Set temperature	Hindi	English		temperature 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0358	Climate	Set temperature	Simple	Hinglish		AC 22.5 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0359	Climate	Set temperature	Confusing	English		set to 15 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0360	Climate	Set temperature	Noisy ASR	Hinglish		AC 19 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0361	Climate	Set temperature	Confusing	English		set to 24.5 no make it 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0362	Climate	Set temperature	Confusing	English		set to 26.5 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0363	Climate	Set temperature	Confusing	English		set to 21 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0364	Climate	Set temperature	Confusing	English		set to 21 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0365	Climate	Set temperature	Noisy ASR	Hindi		तापमान 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0366	Climate	Set temperature	Hindi	Hinglish		AC 21 pe	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0367	Climate	Set temperature	Confusing	English		set to 23.5 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0368	Climate	Set temperature	Confusing	English		set to 18 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0369	Climate	Set temperature	Confusing	English		set to 18 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0370	Climate	Set temperature	Confusing	English		set to 26.5 no make it 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0371	Climate	Set temperature	Confusing	English		set to 27 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0372	Climate	Set temperature	Hindi	English		temperature 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0373	Climate	Set temperature	Hindi	English		set temp 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0374	Climate	Set temperature	Noisy ASR	English		temperature 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0375	Climate	Set temperature	Noisy ASR	English		temperature 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0376	Climate	Set temperature	Confusing	English		set to 21 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0377	Climate	Set temperature	Confusing	English		set to 27 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0378	Climate	Set temperature	Confusing	English		set to 20.5 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0379	Climate	Set temperature	Confusing	English		set to 21.5 no make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0380	Climate	Set temperature	Noisy ASR	Hindi		तापमान 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0381	Climate	Set temperature	Hinglish	Hindi		तापमान 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0382	Climate	Set temperature	Confusing	English		set to 24.5 no make it 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0383	Climate	Set temperature	Confusing	English		set to 19.5 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0384	Climate	Set temperature	Confusing	English		set to 26.5 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0385	Climate	Set temperature	Confusing	English		set to 24 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0386	Climate	Set temperature	Confusing	English		set to 18.5 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0387	Climate	Set temperature	Simple	Hindi		तापमान 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0388	Climate	Set temperature	Confusing	English		set to 24 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0389	Climate	Set temperature	Confusing	English		set to 24.5 no make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0390	Climate	Set temperature	Confusing	English		set to 17 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0391	Climate	Set temperature	Confusing	English		set to 24 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0392	Climate	Set temperature	Simple	Hindi		तापमान 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0393	Climate	Set temperature	Confusing	English		set to 28 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0394	Climate	Set temperature	Confusing	English		set to 25 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0395	Climate	Set temperature	Confusing	English		set to 24.5 no make it 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0396	Climate	Set temperature	Confusing	English		set to 21.5 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0397	Climate	Set temperature	Confusing	English		set to 24.5 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0398	Climate	Set temperature	Confusing	English		set to 17 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0399	Climate	Set temperature	Confusing	English		set to 18 no make it 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0400	Climate	Set temperature	Confusing	English		set to 18.5 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0401	Climate	Set temperature	Confusing	English		set to 27 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0402	Climate	Set temperature	Confusing	English		set to 21.5 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0403	Climate	Set temperature	Confusing	English		set to 23 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0404	Climate	Set temperature	Confusing	English		set to 17 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0405	Climate	Set temperature	Confusing	English		set to 19.5 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0406	Climate	Set temperature	Confusing	English		set to 21 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0407	Climate	Set temperature	Confusing	English		set to 27 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0408	Climate	Set temperature	Confusing	English		set to 19 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0409	Climate	Set temperature	Confusing	English		set to 27.5 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0410	Climate	Set temperature	Confusing	English		set to 23 no make it 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0411	Climate	Set temperature	Confusing	English		set to 22.5 no make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0412	Climate	Set temperature	Confusing	English		set to 22 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0413	Climate	Set temperature	Confusing	English		set to 17 no make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0414	Climate	Set temperature	Confusing	English		set to 27.5 no make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0415	Climate	Set temperature	Confusing	English		set to 28 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0416	Climate	Set temperature	Confusing	English		set to 19.5 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0417	Climate	Set temperature	Confusing	English		set to 24.5 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0418	Climate	Set temperature	Confusing	English		set to 22 no make it 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0419	Climate	Set temperature	Noisy ASR	Hindi		तापमान 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0420	Climate	Set temperature	Confusing	English		set to 17 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0421	Climate	Set temperature	Confusing	English		set to 26 no make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0422	Climate	Set temperature	Confusing	English		set to 22.5 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0423	Climate	Set temperature	Confusing	English		set to 18.5 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0424	Climate	Set temperature	Confusing	English		set to 20.5 no make it 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0425	Climate	Set temperature	Confusing	English		set to 26.5 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0426	Climate	Set temperature	Hinglish	English		temperature 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0427	Climate	Set temperature	Confusing	English		set to 18 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0428	Climate	Set temperature	Confusing	English		set to 23 no make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0429	Climate	Set temperature	Confusing	English		set to 22.5 no make it 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0430	Climate	Set temperature	Confusing	English		set to 15 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0431	Climate	Set temperature	Confusing	English		set to 24 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0432	Climate	Set temperature	Confusing	English		set to 28 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0433	Climate	Set temperature	Confusing	English		set to 26.5 no make it 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0434	Climate	Set temperature	Confusing	English		set to 18.5 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0435	Climate	Set temperature	Confusing	English		set to 27 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0436	Climate	Set temperature	Confusing	English		set to 26.5 no make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0437	Climate	Set temperature	Confusing	English		set to 16 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0438	Climate	Set temperature	Confusing	English		set to 25 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0439	Climate	Set temperature	Confusing	English		set to 23 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0440	Climate	Set temperature	Confusing	English		set to 21 no make it 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0441	Climate	Set temperature	Confusing	English		set to 27.5 no make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0442	Climate	Set temperature	Confusing	English		set to 24.5 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0443	Climate	Set temperature	Confusing	English		set to 19.5 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0444	Climate	Set temperature	Confusing	English		set to 17 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0445	Climate	Set temperature	Confusing	English		set to 15 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0446	Climate	Set temperature	Confusing	English		set to 19.5 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0447	Climate	Set temperature	Confusing	English		set to 19.5 no make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0448	Climate	Set temperature	Confusing	English		set to 19 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0449	Climate	Set temperature	Confusing	English		set to 23 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0450	Climate	Set temperature	Confusing	English		set to 23 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0451	Climate	Set temperature	Confusing	English		set to 27 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0452	Climate	Set temperature	Confusing	English		set to 16 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0453	Climate	Set temperature	Confusing	English		set to 27.5 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0454	Climate	Set temperature	Confusing	English		set to 27 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0455	Climate	Set temperature	Confusing	English		set to 23 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0456	Climate	Set temperature	Confusing	English		set to 17 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0457	Climate	Set temperature	Confusing	English		set to 18 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0458	Climate	Set temperature	Confusing	English		set to 28 no make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0459	Climate	Set temperature	Confusing	English		set to 19.5 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0460	Climate	Set temperature	Confusing	English		set to 23 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0461	Climate	Set temperature	Confusing	English		set to 17 no make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0462	Climate	Set temperature	Confusing	English		set to 23.5 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0463	Climate	Set temperature	Confusing	English		set to 17 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0464	Climate	Set temperature	Confusing	English		set to 28 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0465	Climate	Set temperature	Confusing	English		set to 23.5 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0466	Climate	Set temperature	Confusing	English		set to 15 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0467	Climate	Set temperature	Confusing	English		set to 16 no make it 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0468	Climate	Set temperature	Confusing	English		set to 23 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0469	Climate	Set temperature	Confusing	English		set to 26 no make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0470	Climate	Set temperature	Confusing	English		set to 17 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0471	Climate	Set temperature	Confusing	English		set to 21 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0472	Climate	Set temperature	Confusing	English		set to 23.5 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0473	Climate	Set temperature	Confusing	English		set to 23 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0474	Climate	Set temperature	Confusing	English		set to 27.5 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0475	Climate	Set temperature	Confusing	English		set to 21 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0476	Climate	Set temperature	Confusing	English		set to 25.5 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0477	Climate	Set temperature	Confusing	English		set to 23 no make it 21.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.5
+S0478	Climate	Set temperature	Confusing	English		set to 24.5 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0479	Climate	Set temperature	Confusing	English		set to 28 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0480	Climate	Set temperature	Confusing	English		set to 19 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0481	Climate	Set temperature	Confusing	English		set to 21.5 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0482	Climate	Set temperature	Confusing	English		set to 24.5 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0483	Climate	Set temperature	Confusing	English		set to 20.5 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0484	Climate	Set temperature	Confusing	English		set to 27.5 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0485	Climate	Set temperature	Confusing	English		set to 25 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0486	Climate	Set temperature	Confusing	English		set to 19 no make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+S0487	Climate	Set temperature	Confusing	English		set to 23.5 no make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0488	Climate	Set temperature	Confusing	English		set to 19.5 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0489	Climate	Set temperature	Confusing	English		set to 25 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0490	Climate	Set temperature	Confusing	English		set to 28 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0491	Climate	Set temperature	Confusing	English		set to 17 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0492	Climate	Set temperature	Confusing	English		set to 27.5 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0493	Climate	Set temperature	Confusing	English		set to 21 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0494	Climate	Set temperature	Confusing	English		set to 26 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0495	Climate	Set temperature	Confusing	English		set to 28 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0496	Climate	Set temperature	Confusing	English		set to 28 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0497	Climate	Set temperature	Confusing	English		set to 27.5 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0498	Climate	Set temperature	Confusing	English		set to 25.5 no make it 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0499	Climate	Set temperature	Confusing	English		set to 22.5 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0500	Climate	Set temperature	Confusing	English		set to 27 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0501	Climate	Set temperature	Confusing	English		set to 23.5 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0502	Climate	Set temperature	Confusing	English		set to 20 no make it 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0503	Climate	Set temperature	Confusing	English		set to 24.5 no make it 18	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+S0504	Climate	Set temperature	Confusing	English		set to 20 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0505	Climate	Set temperature	Confusing	English		set to 21 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0506	Climate	Set temperature	Confusing	English		set to 19 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0507	Climate	Set temperature	Confusing	English		set to 27.5 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0508	Climate	Set temperature	Confusing	English		set to 19 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0509	Climate	Set temperature	Confusing	English		set to 27.5 no make it 19	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+S0510	Climate	Set temperature	Confusing	English		set to 25 no make it 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+S0511	Climate	Set temperature	Confusing	English		set to 23 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0512	Climate	Set temperature	Confusing	English		set to 26.5 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0513	Climate	Set temperature	Confusing	English		set to 18.5 no make it 19.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.5
+S0514	Climate	Set temperature	Confusing	English		set to 21.5 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0515	Climate	Set temperature	Confusing	English		set to 18.5 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+S0516	Climate	Set temperature	Confusing	English		set to 16 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0517	Climate	Set temperature	Confusing	English		set to 21.5 no make it 16	i=hvac.temp;k=ACTION;st=climate.driverTemp==16.0
+S0518	Climate	Set temperature	Confusing	English		set to 25 no make it 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0519	Climate	Set temperature	Confusing	English		set to 21.5 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0520	Climate	Set temperature	Confusing	English		set to 20 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0521	Climate	Set temperature	Confusing	English		set to 16 no make it 22.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+S0522	Climate	Set temperature	Confusing	English		set to 23.5 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0523	Climate	Set temperature	Confusing	English		set to 21 no make it 28	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+S0524	Climate	Set temperature	Confusing	English		set to 21.5 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0525	Climate	Set temperature	Confusing	English		set to 21 no make it 23	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+S0526	Climate	Set temperature	Confusing	English		set to 28 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0527	Climate	Set temperature	Confusing	English		set to 19 no make it 21	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+S0528	Climate	Set temperature	Confusing	English		set to 20.5 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0529	Climate	Set temperature	Confusing	English		set to 24 no make it 24.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+S0530	Climate	Set temperature	Confusing	English		set to 16 no make it 17	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+S0531	Climate	Set temperature	Confusing	English		set to 25.5 no make it 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0532	Climate	Set temperature	Confusing	English		set to 15 no make it 27	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+S0533	Climate	Set temperature	Confusing	English		set to 26 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0534	Climate	Set temperature	Confusing	English		set to 24 no make it 25.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.5
+S0535	Climate	Set temperature	Confusing	English		set to 26 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0536	Climate	Set temperature	Confusing	English		set to 20 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0537	Climate	Set temperature	Confusing	English		set to 18 no make it 20.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.5
+S0538	Climate	Set temperature	Confusing	English		set to 21 no make it 15	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+S0539	Climate	Set temperature	Confusing	English		set to 25.5 no make it 26.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.5
+S0540	Climate	Set temperature	Confusing	English		set to 19 no make it 27.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.5
+S0541	Climate	Set temperature	Confusing	English		set to 17 no make it 23.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+S0542	Climate	Set temperature	Confusing	English		set to 15 no make it 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+S0543	Climate	Set temperature	Confusing	English		set to 24 no make it 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+S0544	Climate	Set temperature	Confusing	English		set to 23 no make it 18.5	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.5
+S0545	Climate	Set temperature	Confusing	English		set to 15 no make it 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0

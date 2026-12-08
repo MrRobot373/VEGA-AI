@@ -102,10 +102,35 @@ object Normalizer {
     /** A recogniser sometimes hears "twenty four degrees" as "two four degrees". */
     private fun digitPairs(s: String) = PAIR.replace(s) { m -> (DIGIT.indexOf(m.groupValues[1]) * 10 + DIGIT.indexOf(m.groupValues[2])).toString() }
 
+    private val CORRECTION = Regex("(?:(?:\\b(?:wait|no|nahi|nahin|actually|sorry|rather|i mean|matlab|scratch that|correction|or maybe|or make it|make it|set it|set to|change it|change to|put it)\\b|नहीं|मतलब)[\\s,]*)+")
+    private val CORRECTION_WORDS = Regex("\\b(?:wait|no|nahi|nahin|actually|sorry|rather|i mean|matlab|scratch that|correction|or maybe)\\b|नहीं|मतलब")
+    private val NUM = Regex("\\d+(?:\\.\\d+)?")
+    private val CORRECTION_FILLER = setOf("make", "it", "set", "to", "be", "the", "temperature", "temp", "degrees", "degree", "please", "karo", "kar", "do", "put", "change", "at", "in", "me", "make")
+
+    /**
+     * "set it to 24, no, make it 21.5": the driver corrected themselves, so the last number wins. Only applied when a
+     * correction word sits between two numbers, so "no AC" or "don't set 22" are untouched.
+     */
+    private val VERB_CORRECTION = Regex("^(call|phone|ring|dial|text|message|navigate to|take me to|go to|play)\\s+.+?\\s+(?:wait no|no wait|wait|actually|sorry|i mean|nahi|no)\\s+(.+)$")
+
+    private fun selfCorrect(s: String): String {
+        // "call mom, wait no, priya": the name after the correction replaces the one before it
+        VERB_CORRECTION.find(s)?.let { m -> if (!NUM.containsMatchIn(s)) return m.groupValues[1] + " " + m.groupValues[2] }
+        val hit = CORRECTION.findAll(s).lastOrNull { m ->
+            CORRECTION_WORDS.containsMatchIn(m.value) && NUM.containsMatchIn(s.substring(0, m.range.first)) && NUM.containsMatchIn(s.substring(m.range.last + 1))
+        } ?: return s
+        val before = s.substring(0, hit.range.first).trim()
+        val after = s.substring(hit.range.last + 1).trim()
+        val extra = after.split(Regex("\\s+")).filter { it.isNotBlank() && !NUM.matches(it) && it !in CORRECTION_FILLER }
+        if (extra.isNotEmpty()) return after
+        val last = NUM.findAll(before).last()
+        return before.replaceRange(last.range, NUM.find(after)!!.value)
+    }
+
     fun normalize(raw: String): Normalized {
         // English spoken to a Hindi recogniser arrives in Devanagari ("ओपन द डोर"): turn the loanwords back into English
         // (a Hindi sentence keeps its own words for places, names and messages; the loanwords only help understanding)
-        val base = digitPairs(clean(Text.fold(stripWake(raw))))
+        val base = selfCorrect(digitPairs(clean(Text.fold(stripWake(raw)).replace(" + ", " and "))))
         val (latin, englishInDevanagari) = Loanwords.toLatin(base)
         val light = if (englishInDevanagari) latin else base
         val words = Lexicon.tokenize(latin)

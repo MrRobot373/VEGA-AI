@@ -101,8 +101,13 @@ internal object Grammar {
         if (say("decline the call", "decline", "reject the call", "reject call", "ignore the call")) return Hit("ivi.reject")
         if (say("answer the call", "answer", "pick up the call", "pick up", "call uthao", "uthao", "accept the call", "कॉल उठाओ", "फ़ोन उठाओ", "फोन उठाओ")) return Hit("ivi.answer")
         Regex(" (?:give|gimme) (\\w+(?: \\w+)?) a (?:call|ring) ").find(light)?.let { return Hit("ivi.call", slots = mapOf("contact" to it.groupValues[1])) }
-        Regex("^ (?:ring|dial|phone) (\\w+(?: \\w+)?) $").find(light)?.let { return Hit("ivi.call", slots = mapOf("contact" to it.groupValues[1])) }
+        Regex("^ (?:ring|dial|phone) (?!(?:lagao|karo|kar do|please|someone|somebody) ?$)(\\w+(?: \\w+)?) $").find(light)?.let { return Hit("ivi.call", slots = mapOf("contact" to it.groupValues[1])) }
         if (say("make a call", "make a phone call", "phone call karo", "call karna hai")) return Hit("ivi.call")
+        // Only when nothing else is said: "phone lagao" asks who, "mom ko phone lagao" names them
+        if (light.trim() in setOf("phone lagao", "call lagao", "call karo", "call kar do", "phone karo", "call someone", "call somebody", "kisi ko call karo", "kisi ko phone karo", "dial karo", "place a call", "call please", "please call", "call"))
+            return Hit("ivi.call")
+        // "call my friend": the contact is named by what they are; the brain says if it can't find them
+        Regex("^ (?:call|phone|ring|dial) my (\\w+) $").find(light)?.let { return Hit("ivi.call", slots = mapOf("contact" to it.groupValues[1])) }
 
         // ---------------------------------------------------------------- navigation
         if (has("navigate") && (off || say("cancel", "end", "exit"))) return Hit("ivi.stop")
@@ -151,7 +156,8 @@ internal object Grammar {
         if (has("sunroof") || say("see the sky", "open the roof")) return Hit(if (off) "body.sunroof.close" else "body.sunroof.open")
 
         // ---------------------------------------------------------------- windows
-        if (has("window") && !has("defrost", "lock", "child") && !(has("rear") && has("fog", "defrost"))) {
+        val glassIsWindow = has("glass") && say("शीशे", "शीशा", "शीशों", "शीशें") && !has("fog", "wipe", "dirty", "clean", "wash", "defrost", "wiper")
+        if ((has("window") || glassIsWindow) && !has("defrost", "lock", "child") && !(has("rear") && has("fog", "defrost"))) {
             val open = on || has("down", "crack", "lower", "vent") || say("roll down", "let some fresh air", "fresh air")
             val close = off || has("up", "raise") || say("roll up", "shut", "chadha", "chadhao", "chadha do", "चढ़ा", "चढ़ाओ", "चढ़ा दो")
             if (num != null && (numUnit == "percent" || has("percent")) && !close && !say("aur", "more", "और", "further")) return Hit("window.set", zone = windowZone(T, light, raw) ?: "driver")
@@ -251,15 +257,15 @@ internal object Grammar {
         if (has("temperature", "temp") && (up || has("warm", "heat"))) return Hit("hvac.relative.warmer")
         if (has("temperature", "temp") && (down || has("cool"))) return Hit("hvac.relative.cooler")
         // "Warmer" / "cooler" is a step from where it is now; "I'm cold" is a comfort request.
-        if (say("cooler", "a bit cooler", "less warm", "thoda thanda", "thoda aur thanda", "aur thanda", "थोड़ा ठंडा", "थोड़ा और ठंडा", "और ठंडा") && !has("seat"))
+        if (say("cooler", "zara thanda", "jara thanda", "halka thanda", "a bit cooler", "less warm", "thoda thanda", "thoda aur thanda", "aur thanda", "थोड़ा ठंडा", "थोड़ा और ठंडा", "और ठंडा") && !has("seat"))
             return Hit("hvac.relative.cooler")
-        if (say("warmer", "a bit warmer", "thoda garam", "thoda aur garam", "aur garam", "थोड़ा गरम", "थोड़ा और गरम", "और गरम") && !has("seat"))
+        if (say("warmer", "zara garam", "jara garam", "halka garam", "a bit warmer", "thoda garam", "thoda aur garam", "aur garam", "थोड़ा गरम", "थोड़ा और गरम", "और गरम") && !has("seat"))
             return Hit("hvac.relative.warmer")
         if (say("i'm cold", "im cold", "i am cold", "feeling cold", "feel cold", "freezing", "chilly", "it's cold", "its cold", "so cold", "too cold",
                 "brr", "thand", "ठंड", "sardi", "सर्दी", "warm up the car", "warm the car", "heat up the car", "heat the car", "warm it up", "garam karo", "car warm"))
             return Hit("comfort.cold")
         if (has("heat") && up && !has("seat", "steering", "wheel")) return Hit("hvac.relative.warmer")
-        if (say("i'm hot", "im hot", "boiling", "roasting", "baking", "sweltering", "melting", "i am hot", "feeling hot", "too hot", "too warm", "so hot", "stuffy", "sweating", "garmi", "गर्मी", "गरमी",
+        if (say("i'm hot", "im hot", "boiling", "roasting", "sauna", "like an oven", "an oven", "furnace", "like a furnace", "burning up", "baking", "sweltering", "melting", "i am hot", "feeling hot", "too hot", "too warm", "so hot", "stuffy", "sweating", "garmi", "गर्मी", "गरमी",
                 "cool the car", "cool it down", "cool down", "car cool", "thanda karo", "ठंडी करो", "ठंडा करो"))
             return Hit("comfort.hot")
         return null

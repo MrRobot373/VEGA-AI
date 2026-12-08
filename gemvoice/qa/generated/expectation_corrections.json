@@ -1,0 +1,59 @@
+[
+ [
+  "window open karo >> rear left",
+  "k=ACTION;st=windows.fr>0.0",
+  "k=ACTION;st=windows.rl>0.0"
+ ],
+ [
+  "unlock the doors",
+  "k=REFUSED|ASK;st=body.trunkOpen==false",
+  "k=ACTION|REFUSED|ASK;st=body.trunkOpen==false"
+ ],
+ [
+  "tell mom we'll be late",
+  "noact",
+  "i=ivi.send;k=ACTION;log=send:Mom"
+ ],
+ [
+  "call >> Aarav Sharma",
+  "k=ACTION;log=call:Priya",
+  "k=ACTION;log=call:Aarav"
+ ],
+ [
+  "call someone >> rahul ko",
+  "k=ACTION;log=call:Priya",
+  "k=ACTION;log=call:Rahul"
+ ],
+ [
+  "phone lagao >> mom",
+  "k=ACTION;log=call:Priya",
+  "k=ACTION;log=call:Mom"
+ ],
+ [
+  "yeh gaana chalao",
+  "k=ANSWER|CHAT;has=Mount Fuji;noact",
+  "k=ACTION;log=media:"
+ ],
+ [
+  "petrol kitna bacha hai",
+  "k=ACTION;log=nav:fuel",
+  "k=ANSWER;has=Fuel|fuel|litre|km;noact"
+ ],
+ [
+  "this car has no frunk right",
+  "k=ANSWER;has=Fuel|fuel|litre|km;noact",
+  "k=ANSWER|UNSUPPORTED;noact"
+ ],
+ [
+  "what's the range left",
+  "k=ACTION",
+  "k=ANSWER;has=km;noact"
+ ],
+ {
+  "id": "S0158",
+  "said": "open something >> front passenger",
+  "was": "k=ACTION;st=windows.fr>0.0",
+  "now": "k=ASK",
+  "why": "'open something' names no control; asking which one is correct"
+ }
+]
