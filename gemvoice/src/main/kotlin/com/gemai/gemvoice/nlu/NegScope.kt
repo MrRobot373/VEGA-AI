@@ -9,6 +9,7 @@ object NegScope {
     private val NEG = Regex("(?<![\\p{L}\\p{M}])(?:mat|don't|dont|do not|never|nahi|nahin|not|no|without|na karna)(?![\\p{L}\\p{M}])|मत|नहीं|नही")
     private val CORRW = Regex("(?<![\\p{L}\\p{M}])(?:actually|instead|wait)(?![\\p{L}\\p{M}])")
     private val CANC = Regex("(?<![\\p{L}\\p{M}])cancel(?![\\p{L}\\p{M}])|कैंसल|रद्द")
+    private val NUMCORR = Regex("\\d\\s*(?:nahi|nahin|no|not|नहीं|नही)\\s*\\d")
     private val NEG_START = Regex("^(?:nahi|nahin|no|nope|नहीं|नही|actually|wait|instead)(?![\\p{L}\\p{M}])[\\s,]*(?:nahi|nahin|no|नहीं|नही)?[\\s,]*")
     private val NEG_END = Regex("(?:nahi|nahin|not|नहीं|नही|mat|मत)\\s*$")
     private val SPLIT = Regex("(?<=[,;।.!?])\\s+|\\s*[,;।]\\s*|\\s+(?:but|lekin|magar|बट|लेकिन)\\s+")
@@ -30,7 +31,7 @@ object NegScope {
         // a correction: what follows "no / nahi" replaces what came before
         val corr = kept.indexOfLast { NEG_START.containsMatchIn(it.lowercase()) && NEG_START.replace(it.lowercase(), "").isNotBlank() }
         if (corr > 0) kept = listOf(NEG_START.replace(kept[corr], "").let { if (it.isBlank()) kept[corr] else restoreCase(kept[corr], it) }) + kept.drop(corr + 1)
-        kept = kept.filterNot { c -> val l = c.lowercase(); (NEG.containsMatchIn(l) || CANC.containsMatchIn(l)) && !NEG_START.containsMatchIn(l) || NEG_END.containsMatchIn(l) }
+        kept = kept.filterNot { c -> val l = c.lowercase(); if (NUMCORR.containsMatchIn(l)) return@filterNot false; (NEG.containsMatchIn(l) || CANC.containsMatchIn(l)) && !NEG_START.containsMatchIn(l) || NEG_END.containsMatchIn(l) }
         val words = kept.joinToString(" ").split(Regex("\\s+")).filter { it.isNotBlank() && it.lowercase() !in FILLER }
         if (kept.size == clauses.size || words.size < 2) return text
         var out = kept.joinToString(", ").replace(Regex("\\s+instead\\b", RegexOption.IGNORE_CASE), "")

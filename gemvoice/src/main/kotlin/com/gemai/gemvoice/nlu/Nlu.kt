@@ -269,7 +269,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
 
         // "close the windows, AC on, driver 21": commas between whole commands, each naming its own component
         if (',' in n.raw && ':' !in n.raw && '"' !in n.raw) {
-            val cp = n.raw.split(',').map { it.trim() }.filter { it.isNotBlank() }
+            val cp = n.raw.split(Regex("\\s*,\\s*|\\s+(?:and|aur|और)\\s+")).map { it.trim() }.filter { it.isNotBlank() }
             val cc = cp.map { p -> Normalizer.normalize(p).tokens.filter { it in COMPONENTS }.toSet() }
             if (cp.size >= 2 && cp.all { it.split(Regex("\\s+")).size >= 2 } && cc.all { it.isNotEmpty() } && cc.zipWithNext().all { (a, b) -> a != b }) {
                 val parsed = cp.map { parseSingle(Normalizer.normalize(it), it) }

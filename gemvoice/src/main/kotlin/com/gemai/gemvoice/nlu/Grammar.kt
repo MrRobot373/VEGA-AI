@@ -16,7 +16,7 @@ internal object Grammar {
         "paarking" to "parking", "gaadee" to "car", "gaadi" to "car", "gadi" to "car", "baahar" to "outside", "bahar" to "outside",
         "havaa" to "air", "hawa" to "air", "saamane" to "front", "saamne" to "front", "dhundh" to "fog", "dhund" to "fog",
         "headlamp" to "headlight", "headlamps" to "headlight", "headlights" to "headlight", "lamps" to "light", "lamp" to "light",
-        "lights" to "light", "wipers" to "wiper", "पोंछा" to "wiper", "poncha" to "wiper", "धीमी" to "slow", "dheemi" to "slow", "dhimi" to "slow", "windows" to "window", "khidkiyan" to "window", "seats" to "seat",
+        "lights" to "light", "wipers" to "wiper", "वाइप" to "wipe", "पोंछा" to "wiper", "poncha" to "wiper", "धीमी" to "slow", "dheemi" to "slow", "dhimi" to "slow", "windows" to "window", "khidkiyan" to "window", "seats" to "seat",
         "doors" to "door", "hazards" to "hazard", "flashers" to "hazard", "flasher" to "hazard", "tires" to "tyre", "tire" to "tyre",
         "windscreen" to "glass", "windshield" to "glass", "demist" to "defrost", "demister" to "defrost", "defog" to "defrost",
         "defogger" to "defrost", "defroster" to "defrost", "aircon" to "ac", "tez" to "fast", "dheere" to "slow", "dheema" to "slow",
@@ -47,7 +47,7 @@ internal object Grammar {
                    val confidence: Double = 0.95)
 
     /** Words that add nothing to which command was meant. */
-    val FILLER = setOf("please", "the", "a", "my", "it", "to", "kar", "karo", "do", "de", "dena", "zara", "jara", "thoda", "na", "ji", "now", "abhi", "can", "you", "could", "would", "will", "and", "of", "in", "#num")
+    val FILLER = setOf("itself", "anyway", "anyhow", "please", "the", "a", "my", "it", "to", "kar", "karo", "do", "de", "dena", "zara", "jara", "thoda", "na", "ji", "now", "abhi", "can", "you", "could", "would", "will", "and", "of", "in", "#num")
 
     /** "ghar tak route" is Home, "charging tak route" the nearest charger; anything else is a named place. */
     private fun placeHit(p: String): Hit {
@@ -93,6 +93,7 @@ internal object Grammar {
             return null
         }
         if (negated) return Hit("dialog.negated")
+        if (has("jawab", "answer", "जवाब") && say("dobara", "again", "repeat", "pichhla", "pichla", "previous", "last", "phir se", "दोबारा", "पिछला")) return Hit("assistant.repeat")
 
         // ---------------------------------------------------------------- reminders and notes
         Regex("(?:remind me (?:to |about )?|set (?:a )?reminder (?:to |for )?|reminder (?:to |for )?)(.+)").find(light)?.let { m ->
@@ -105,6 +106,10 @@ internal object Grammar {
         }
 
         // ---------------------------------------------------------------- apps by name
+        Regex("^ (ओनर मैनुअल|मैनुअल|कैलेंडर|नोट्स|सेटिंग्स|मैसेज|म्यूजिक|मैप्स?|कार मैनुअल) (?:ऐप|स्क्रीन)(?: पर)?(?: (?:दिखाओ|खोलो|ओपन|करो))* ").find(light + " ")?.let { m ->
+            val app = when (m.groupValues[1]) { "ओनर मैनुअल", "मैनुअल", "कार मैनुअल" -> "manual"; "कैलेंडर" -> "calendar"; "नोट्स" -> "notes"; "सेटिंग्स" -> "settings"; "मैसेज" -> "messages"; "म्यूजिक" -> "music"; else -> "maps" }
+            return Hit("app.open", slots = mapOf("app" to app))
+        }
         Regex("^ (?:the |my )?(notes|reminders|settings|phone|dialer|messages|calendar|manual|car manual|maps?|music|music player) (?:screen|app|page|section)(?: (?:kholo|dikhao|open|show|khol do|dikha do|karo))* $").find(light)?.let { m ->
             val app = when (m.groupValues[1]) { "music player" -> "music"; "dialer" -> "phone"; "car manual" -> "manual"; "reminders" -> "notes"; "map" -> "maps"; else -> m.groupValues[1] }
             return Hit("app.open", slots = mapOf("app" to app))
@@ -163,6 +168,10 @@ internal object Grammar {
             if (down || say("turn it down", "too loud", "quieter")) return Hit("media.volume_down")
             if (up || say("turn it up", "can't hear", "cannot hear", "cant hear", "louder")) return Hit("media.volume_up")
         }
+        if (say("go back one song", "one song back", "one track back", "ek song peeche", "ek gaana peeche", "ek track peeche", "ek song back", "ek gana peeche", "एक गीत पीछे", "एक सॉन्ग बैक", "एक गाना पीछे", "एक ट्रैक पीछे") && !say("restart")) return Hit("media.previous")
+        if (say("one track forward", "one song forward", "track forward", "ek track aage", "ek song aage", "ek gaana aage", "एक गीत आगे", "एक ट्रैक आगे", "एक गाना आगे")) return Hit("media.next")
+        if (say("continue audio", "audio continue", "audio jari rakho", "audio jaari rakho", "gaana jari rakho", "gaana jaari rakho", "resume audio", "continue music", "continue the music", "music continue", "music jari rakho", "ऑडियो जारी रखो", "गाना जारी रखो")) return Hit("media.resume")
+        if (say("music hold", "audio hold", "hold the music", "hold music", "gaana hold", "music hold karo")) return Hit("media.pause")
         if (has("next", "skip", "agla", "agle") && !has("meeting", "turn", "exit") || say("change the song", "change the music", "change music", "don't like this song", "dont like this song", "not this song", "another song"))
             return Hit("media.next")
         if (has("previous", "pichla", "pichhla") || say("go back a track", "last song again", "song again", "back a song", "previous track")) return Hit("media.previous")
@@ -174,23 +183,25 @@ internal object Grammar {
 
         // ---------------------------------------------------------------- body
         if (has("child") && (has("lock", "safety") || say("rear doors"))) return Hit(if (off || has("unlock")) "body.child_lock.off" else "body.child_lock.on")
+        if (say("release central lock", "release the central lock", "central lock hatao", "lock hatao", "ताला हटाओ", "केंद्रीय ताला हटाओ", "सेंट्रल लॉक हटाओ", "release the lock", "release lock")) return Hit("body.lock.unlock", zone = "all")
         if (has("unlock") || has("lock") && (say("khol", "kholo", "open the lock")) || say("let my friend in", "let him in", "let her in", "let them in"))
             return if (has("window")) null else Hit("body.lock.unlock", zone = "all")
         if ((has("lock") && !has("window", "screen", "child", "auto")) || say("secure the car", "lock up")) return Hit("body.lock.lock", zone = "all")
         if (has("frunk") || has("front") && has("trunk")) return Hit(if (off || has("down", "lower")) "body.frunk.close" else "body.frunk.open")
         if (has("trunk") || say("bags in the back", "luggage in the back", "pop the trunk")) return Hit(if (off || has("down", "lower")) "body.trunk.close" else "body.trunk.open")
+        if (has("door") && !has("lock", "unlock", "child", "charge", "window", "mirror", "pocket") && say("lift") && !off) return Hit("body.door.open")
         if (has("charge") && has("port", "flap", "lid", "door") || say("plug in the charger", "plug the charger", "plug in")) return Hit(if (off) "body.charge_flap.close" else "body.charge_flap.open")
         if (has("sunroof") || say("see the sky", "open the roof")) return Hit(if (off) "body.sunroof.close" else "body.sunroof.open")
 
         // ---------------------------------------------------------------- windows
         val glassIsWindow = has("glass") && say("शीशे", "शीशा", "शीशों", "शीशें") && !has("fog", "wipe", "dirty", "clean", "wash", "defrost", "wiper")
         if ((has("window") || glassIsWindow) && !has("defrost", "lock", "child") && !(has("rear") && has("fog", "defrost"))) {
-            val open = on || has("down", "crack", "lower", "vent") || say("roll down", "let some fresh air", "fresh air")
+            val open = on || has("down", "crack", "lower", "vent", "gap", "tiny", "slightly", "chhota") || say("roll down", "let some fresh air", "fresh air")
             val close = off || has("up", "raise") || say("roll up", "shut", "chadha", "chadhao", "chadha do", "चढ़ा", "चढ़ाओ", "चढ़ा दो")
             if (num != null && (numUnit == "percent" || has("percent")) && !close && !say("aur", "more", "और", "further")) return Hit("window.set", zone = windowZone(T, light, raw) ?: "driver")
             if (open != close) {
                 val zone = windowZone(T, light, raw)
-                val intent = if (close) "window.close" else if (has("crack", "little", "thoda", "bit") && !has("all")) "window.vent" else "window.open"
+                val intent = if (close) "window.close" else if (has("crack", "little", "thoda", "bit", "gap", "tiny", "slightly", "chhota") && !has("all")) "window.vent" else "window.open"
                 // No window named: closing means all of them; opening means the speaker's own (driver's) window.
                 if (zone == null && !close && say("side window", "a window", "any window", "some window", "one window", "one of the windows", "koi side", "koi sheesha", "koi khidki", "koi window", "ek window", "ek khidki", "ek sheesha")) return Hit(intent, needsZone = true)
                 return Hit(intent, zone = zone ?: if (close) "all" else "driver")
@@ -198,6 +209,7 @@ internal object Grammar {
         }
 
         // ---------------------------------------------------------------- lights & wipers
+        if (say("flash both", "both indicators", "both blinkers", "dono indicator", "dono blinker", "दोनों संकेतक", "चमकती चेतावनी", "चेतावनी बत्तियाँ", "चेतावनी बत्ती")) return Hit(if (off) "light.hazard.off" else "light.hazard.on")
         if (has("hazard") || say("emergency light", "emergency lights", "broken down", "blink karo", "parking light blink"))
             return Hit(if (off) "light.hazard.off" else "light.hazard.on")
         if (has("highbeam") || say("high beam", "full beam", "brighter light", "brighter lights", "main beam")) return Hit(if (off) "light.high_beam.off" else "light.high_beam.on")
@@ -210,12 +222,14 @@ internal object Grammar {
             return Hit(if (off) "cabin.light.ambient.off" else "cabin.light.ambient.on")
         }
         if (say("relaxing", "relax mode", "calm") && !has("music", "song", "songs", "play", "playlist", "gaana", "gaane")) return Hit("cabin.theme.relax")
+        if ((has("headlight") || say("आगे की बत्तियाँ", "आगे की बत्ती", "front lights")) && has("auto") || say("स्वचालित", "khud decide") && (has("headlight") || say("बत्तियाँ", "बत्ती"))) return Hit("light.auto_headlights.on")
         if ((has("headlight") || has("light") && !has("reading", "cabin", "door", "dash", "warning", "check", "brake", "yellow", "red", "parking")) && (on || off))
             return Hit(if (off) "light.headlights.off" else "light.headlights.on")
         if (say("getting dark", "can't see the road", "cant see the road", "too dark", "andhera")) return Hit("light.headlights.on")
         if (has("wiper") && say("paani", "pani", "water", "spray", "chhidko", "छिड़को", "पानी") && !has("rear")) return Hit("washer.front.spray")
         if (has("glass", "window") && has("wipe") && has("once", "single")) return Hit("wiper.front.single")
-        if (has("wipe") && has("front") && off) return Hit("wiper.front.off")
+        if (has("wipe") && has("front") && !has("rear") && (off || has("auto", "slow", "high", "low", "fast", "tez")))
+            return Hit(when { off -> "wiper.front.off"; has("auto") -> "wiper.front.auto"; has("high", "fast", "tez") -> "wiper.front.high"; has("slow", "low") -> "wiper.front.low"; else -> "wiper.front.on" })
         if (has("wiper") && !has("fluid")) return Hit(when {
             off -> "wiper.front.off"; has("auto") -> "wiper.front.auto"; up -> "wiper.front.high"; has("slow") -> "wiper.front.low"
             has("once", "single") -> "wiper.front.single"; else -> "wiper.front.on" })
@@ -282,6 +296,8 @@ internal object Grammar {
         if (num != null && num in 15.0..30.0 && t.all { it == "#num" || it in FILLER || it in setOf("set", "meri", "side", "my", "mera", "ok", "okay", "sets", "karna") })
             return Hit("hvac.temp.set", zone = if (has("meri", "my", "mera")) "driver" else "all")
         val tempWords = has("temperature", "temp", "degree") || numUnit == "degree" || ac || has("climate")
+        if (num != null && (num < 15.0 || num > 30.0) && num in 1.0..150.0 && (has("temperature", "temp") || numUnit == "degree") && say("set", "make", "put", "keep", "change", "can you", "could you") && !has("volume", "fan", "seat", "window", "level", "percent", "minute", "minutes", "vent", "direction", "steering"))
+            return Hit("hvac.temp.set", zone = if (has("passenger")) "passenger" else "all")
         if (num != null && num in 15.0..30.0 && (tempWords || say("make it", "set it", "keep it")) && !has("volume", "fan", "seat", "window", "level", "percent", "minute", "minutes", "vent", "direction")) {
             val z = if (has("passenger")) "passenger" else if (has("driver")) "driver" else "all"
             return Hit("hvac.temp.set", zone = z)

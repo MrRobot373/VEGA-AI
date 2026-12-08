@@ -130,7 +130,7 @@ object Normalizer {
     private val LEAD = Regex("^(?:(?:haan|han|हाँ|हां|exactly|achha|accha|acha|अच्छा|ok|okay|ओके|ठीक है|theek hai|sure|yes|yeah|right|well|um|uh|arey|so)[\\s,]+)+", RegexOption.IGNORE_CASE)
     private val CONTACTS_NOISE = Regex("\\s+(?:from|in)\\s+(?:the |my )?contacts?(?: list)?\\b|\\s+(?:contacts?|संपर्क सूची|कॉन्टैक्ट्स?)\\s+(?:mein se|में से|se|से)\\b|\\s+(?:contacts?|संपर्क सूची) (?:mein|में)\\b", RegexOption.IGNORE_CASE)
     /** "Haan exactly, achha meri side 17 kar do": drop the opening interjections when a command follows. */
-    private val PREFIX = Regex("^\\s*(?:just to confirm what i want|uh,? sorry,? let me be clear|let me be clear|confirm kar raha hoon|स्पष्ट कर रहा हूँ|arey,? uh,? mera matlab hai|arey uh,? mera matlab hai|yaar|ठीक है gem|i only need a verbal answer|before changing anything|before touching any control,? answer this|kuch change mat karo,? bas|koi control badalne se pehle batao|कोई नियंत्रण बदलने से पहले बताओ)\\s*[:,]?\\s*", RegexOption.IGNORE_CASE)
+    private val PREFIX = Regex("^\\s*(?:(?:we are|we're) (?:doing|driving|going|moving)[^,;]*[,;]|before i stop[,;]?|(?:the )?car (?:is )?moving[,;]|कार मूविंग है,|स्टॉप से पहले|just to confirm what i want|uh,? sorry,? let me be clear|let me be clear|confirm kar raha hoon|स्पष्ट कर रहा हूँ|arey,? uh,? mera matlab hai|arey uh,? mera matlab hai|yaar|ठीक है gem|i only need a verbal answer|before changing anything|before touching any control,? answer this|kuch change mat karo,? bas|koi control badalne se pehle batao|कोई नियंत्रण बदलने से पहले बताओ)\\s*[:,]?\\s*", RegexOption.IGNORE_CASE)
     fun stripLead(s0: String, allowed: Boolean): String {
         val s = PREFIX.replace(s0, "").ifBlank { s0 }
         if (!allowed) return s
@@ -146,7 +146,7 @@ object Normalizer {
         return parts.joinToString(" and ")
     }
     fun normalize(raw0: String): Normalized {
-        val raw = CONTACTS_NOISE.replace(NegScope.strip(raw0), " ")
+        val raw = CONTACTS_NOISE.replace(NegScope.strip(raw0), " ").replace(Regex("\\b(?:itself|anyway|anyhow)\\b", RegexOption.IGNORE_CASE), " ")
         // English spoken to a Hindi recogniser arrives in Devanagari ("ओपन द डोर"): turn the loanwords back into English
         // (a Hindi sentence keeps its own words for places, names and messages; the loanwords only help understanding)
         val base = selfCorrect(digitPairs(clean(Text.fold(stripWake(raw)).replace(" + ", " and "))))

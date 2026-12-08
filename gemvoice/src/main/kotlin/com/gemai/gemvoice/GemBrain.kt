@@ -171,6 +171,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val r = if (TEST_TALK.containsMatchIn(Text.fold(spoken))) {
             pending = null
             say("Understood, I won't do anything.", "ठीक है, मैं कुछ नहीं करूँगी।", Kind.CHAT, intent = "assistant.chatter")
+        } else if (AMBIGUOUS.containsMatchIn(Text.fold(spoken)) && pending == null) {
+            say("Which one do you mean?", "कौन सा, बताइए?", Kind.ASK, intent = "dialog.ask_what", expect = true)
         } else turn(raw, n.tokens, lang)
         val out = r.copy(lang = lang)
         if (out.intent != "assistant.repeat") lastReply = out
@@ -186,15 +188,21 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         }
         if (isSos(spokenRaw) || isSos(raw)) return sos()
         if (Text.fold(raw).startsWith("check ") && !isQuestion(raw, tokens)) stateByWords(raw)?.let { return it }
-        if (CALENDAR.containsMatchIn(Text.fold(raw)) && !MESSAGING.containsMatchIn(Text.fold(raw))) return agenda()
+        if (CAL_ADD.containsMatchIn(Text.fold(raw)) && !isQuestion(raw, tokens)) return calendarAdd(raw)
+        if (CALENDAR.containsMatchIn(Text.fold(raw)) && !MESSAGING.containsMatchIn(Text.fold(raw)) && !Regex("\\b(?:app|screen)\\b|ऐप|स्क्रीन").containsMatchIn(Text.fold(raw))) return agenda()
         chargeOrService(raw)?.let { return it }
         val parse = nlu.parse(raw)
         val folded = Text.fold(raw)
         // Reporting or joking is not a request ("I love open windows in winter, said no one").
         if (NOT_A_COMMAND.containsMatchIn(folded)) return say("Understood.", "ठीक है।", Kind.CHAT, intent = "assistant.chatter")
+        // Video on the driver's screen while the car is moving: never.
+        if (s.speedKmh > 0 && Regex("\\b(video|movie|film|youtube|netflix|वीडियो|मूवी|फ़िल्म)\\b", RegexOption.IGNORE_CASE).containsMatchIn(folded) && !isQuestion(raw, tokens))
+            return say("I can't play video while the car is moving. I'll keep the driver screen clear.", "गाड़ी चलते समय वीडियो नहीं चला सकती। ड्राइवर स्क्रीन साफ़ रहेगी।", Kind.REFUSED, intent = "media.video")
         // Shopping, ordering and bookings are outside what a car assistant does: say so instead of guessing.
         if (OUT_OF_SCOPE.containsMatchIn(folded) && !parse.intent.startsWith("note.") && parse.intent != "ivi.send" && parse.intent != "ivi.reminder" && !Regex("remind|yaad|note").containsMatchIn(folded))
             return say("I can't do that from the car. I can navigate to a restaurant or a shop if you like.", "यह मैं कार से नहीं कर सकती। चाहें तो किसी रेस्टोरेंट या दुकान का रास्ता बता दूँ।", Kind.UNSUPPORTED, intent = "assistant.outofscope")
+        // Plain status questions are answered from the car's live state.
+        if (!(parse.intent.endsWith(".get") && parse.confidence >= 0.6 && !parse.isUnknown)) liveFact(raw, tokens)?.let { return it }
         // A bare status noun ("inside temperature", "battery") is a question.
         if ((parse.isUnknown || parse.confidence < 0.5) && !isQuestion(raw, tokens)) stateByWords(raw)?.let { return it }
         // A lone zone ("front passenger") with nothing to apply it to: ask, don't guess a seat.
@@ -270,6 +278,59 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             any("window open", "windows open", "khidki khuli", "खिड़की खुली") -> state(Parse("window.status.get"), raw, emptyList())
             any("seat belt", "seatbelt", "belt") && !any("pretension", "replace") -> state(Parse("status.seatbelt.get"), raw, emptyList())
             any("warning", "problem", "issue", "dikkat", "kharabi") && !any("light", "lights", "mean", "means") -> state(Parse("status.warnings.get"), raw, emptyList())
+            else -> null
+        }
+    }
+
+
+    /**
+     * Plain status questions answered straight from the car ("is the sunroof open?", "wipers kis mode mein hain?"), whatever
+     * the wording. Only for questions: a command never lands here.
+     */
+    private fun liveFact(raw: String, tokens: List<String>): Reply? {
+        val f = Text.fold(raw)
+        val w = " " + Text.fold(Loanwords.toLatin(f).first).replace(Regex("[?.,!;:]"), " ").replace(Regex("\\s+"), " ") + " " + f.replace(Regex("[?.,!;:]"), " ") + " "
+        fun any(vararg k: String) = k.any { " $it" in w }
+        val asks = raw.trim().endsWith("?") || any("kya ", "क्या", "batao", "bata do", "tell me", "check whether", "check if", "jankari", "bas bolkar", "answer this", "hai ya", "है या", "ya nahi", "or is", "or not", "is it", "are the", "is the", "is my", "which mode", "kaun se", "kaunse", "कौन से", "kitne", "कितने", "do i have", "hai kya", "hain kya", "tell me if", "am i")
+        val imperative = Regex("^\\s*(?:please |gem |hey gem )?(?:can you |could you |would you |will you )").containsMatchIn(f.lowercase()) ||
+            Regex("^\\s*(?:open|close|turn|set|put|switch|start|stop|make|kholo|band|chalu)\\b").containsMatchIn(f.lowercase())
+        if (!asks || imperative) return null
+        val c = s
+        fun ans(en: String, hi: String, screen: String = "car") = say(en, hi, Kind.ANSWER, Tier.RULES, "status.live", screen)
+        val openWord = any("open", "khul", "खुल", "khola")
+        return when {
+            any("window", "windows", "khidki", "sheesh", "शीशे", "खिड़की", "sheeshon", "शीशों") && openWord -> {
+                val names = listOf("driver" to c.windows.fl, "passenger" to c.windows.fr, "rear left" to c.windows.rl, "rear right" to c.windows.rr).filter { it.second > 0f }
+                if (names.isEmpty()) ans("All the windows are closed.", "सभी खिड़कियाँ बंद हैं।", "cabin")
+                else ans("Open: ${names.joinToString(", ") { it.first }}.", "खुली हैं: ${names.size} खिड़की।", "cabin")
+            }
+            any("sunroof", "glass roof", "chhat", "छत", "panoramic") && (openWord || any("closed", "band")) ->
+                ans("The sunroof is ${if (c.body.sunroofOpen) "open" else "closed"}.", "सनरूफ ${if (c.body.sunroofOpen) "खुला" else "बंद"} है।", "cabin")
+            any("boot", "trunk", "dikki", "dicky", "डिक्की", "luggage") && openWord ->
+                ans("The boot is ${if (c.body.trunkOpen) "open" else "closed"}.", "डिक्की ${if (c.body.trunkOpen) "खुली" else "बंद"} है।")
+            any("hazard", "indicator", "blink", "संकेतक", "चमक", "flasher") ->
+                ans("The hazard lights are ${if (c.lights.hazard) "on" else "off"}.", "हैज़र्ड लाइट ${if (c.lights.hazard) "चालू" else "बंद"} है।")
+            any("wiper", "wipers", "पोंछ", "वाइपर") && !any("fluid") ->
+                ans("The wipers are ${if (c.wipers.mode.name == "OFF") "off" else c.wipers.mode.name.lowercase()}.", "वाइपर ${if (c.wipers.mode.name == "OFF") "बंद" else c.wipers.mode.name.lowercase()} हैं।")
+            any("steering") && any("heat", "heater", "warm", "गरम", "हीट") ->
+                ans("Steering wheel heating is ${if (c.comfort.steeringHeat) "on" else "off"}.", "स्टीयरिंग हीटिंग ${if (c.comfort.steeringHeat) "चालू" else "बंद"} है।")
+            any("seat", "सीट") && any("heat", "heating", "गरम", "हीट", "garam") && !any("ventil") ->
+                ans("Driver seat heating is ${if (c.comfort.heatDriver > 0) "on at level ${c.comfort.heatDriver}" else "off (level 0)"}; passenger seat ${if (c.comfort.heatPassenger > 0) "on at level ${c.comfort.heatPassenger}" else "off"}.",
+                    "ड्राइवर सीट हीट ${c.comfort.heatDriver}, पैसेंजर ${c.comfort.heatPassenger}।", "seats")
+            env.powertrain == "EV" && any("charge limit", "charging limit", "maximum charging", "max charge", "चार्ज लिमिट", "चार्ज की अधिकतम", "charge ki limit", "limit kitni") ->
+                ans("The charge limit is ${c.energy.chargeLimit}%.", "चार्ज लिमिट ${c.energy.chargeLimit}% है।", "energy")
+            any("model", "variant", "वेरिएंट", "मॉडल", "petrol variant", "ev chala") && any("which", "kaun", "kya", "what", "कौन", "क्या", "ya petrol", "या पेट्रोल") ->
+                ans("This is the ${env.vehicleCode}, ${if (env.powertrain == "EV") "a fully electric car" else "a petrol car"}.", "यह ${env.vehicleCode} है, ${if (env.powertrain == "EV") "पूरी तरह इलेक्ट्रिक" else "पेट्रोल"} गाड़ी।")
+            any("gear", "गियर") && any("speed", "gati", "गति", "fast", "tez", "kitni") ->
+                ans("You're in ${c.gear}, doing ${c.speedKmh} km/h.", "गियर ${c.gear}, गति ${c.speedKmh} किमी/घंटा।")
+            any("passenger", "पैसेंजर") && any("temp", "temperature", "तापमान") ->
+                ans("Passenger side is set to ${c.climate.passengerTemp.fmt()} degrees.", "पैसेंजर साइड ${c.climate.passengerTemp.fmt()} डिग्री पर है।", "climate")
+            any("meri", "my", "driver", "mera", "मेरा", "मेरी") && any("set temp", "set temperature", "सेट", "set tem") ->
+                ans("Your side is set to ${c.climate.driverTemp.fmt()} degrees.", "आपकी तरफ ${c.climate.driverTemp.fmt()} डिग्री सेट है।", "climate")
+            any("music", "gaana", "gaane", "song", "संगीत", "गाना", "गाने", "audio", "track", "ट्रैक") && any("active", "paused", "playing", "chal", "bajj", "baj", "चल", "बज", "naam", "name", "title", "शीर्षक", "नाम") ->
+                ans(env.nowPlaying()?.let { "Music is playing: $it." } ?: "Nothing is playing right now.", env.nowPlaying()?.let { "चल रहा है: $it।" } ?: "अभी कुछ नहीं चल रहा।", "media")
+            any("kitni door", "कितनी दूरी", "kitna chal", "how far can", "दूरी जा सकता") ->
+                if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, tokens) else fuel()
             else -> null
         }
     }
@@ -807,6 +868,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     private fun headlights(m: HeadlightMode, en: String, hi: String, i: String): Reply {
         val prev = s.lights.headlights
+        val h = env.now().hour
+        if (m == HeadlightMode.OFF && s.speedKmh > 0 && (h >= 18 || h < 6))
+            return say("I won't switch the headlights off while you're driving in the dark.", "अँधेरे में चलती गाड़ी में हेडलाइट बंद नहीं करूँगी।", Kind.REFUSED, intent = i)
         return done(car.setHeadlights(m), en, hi, "lights", i, undoFn = { car.setHeadlights(prev) })
     }
 
@@ -1144,6 +1208,41 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     }
 
     // ================================================================== notes and reminders
+
+    /** "Add a workshop on Friday at 10 AM": saved as a timed entry in Notes and reminders. */
+    private fun calendarAdd(raw: String): Reply {
+        var s = " " + Text.fold(raw).lowercase().replace(Regex("[,.;:!?]"), " ") + " "
+        val nums = mapOf("ek" to 1, "एक" to 1, "do" to 2, "दो" to 2, "teen" to 3, "तीन" to 3, "char" to 4, "chaar" to 4, "चार" to 4, "paanch" to 5, "panch" to 5, "पाँच" to 5, "पांच" to 5,
+            "chhe" to 6, "chhah" to 6, "che" to 6, "छह" to 6, "छे" to 6, "saat" to 7, "सात" to 7, "aath" to 8, "आठ" to 8, "nau" to 9, "नौ" to 9, "das" to 10, "दस" to 10, "gyarah" to 11, "ग्यारह" to 11, "barah" to 12, "बारह" to 12)
+        var hour: Int? = null; var min = 0
+        Regex(" (saade|साढ़े|साढे) (\\S+) (baje|बजे) ").find(s)?.let { m -> nums[m.groupValues[2]]?.let { hour = it; min = 30; s = s.replace(m.value, " ") } }
+        if (hour == null) Regex(" (\\S+) (baje|बजे) ").find(s)?.let { m -> (nums[m.groupValues[1]] ?: m.groupValues[1].toIntOrNull())?.let { hour = it; s = s.replace(m.value, " ") } }
+        var ap: String? = null
+        if (hour == null) Regex(" (?:at )?(\\d{1,2})(?::(\\d{2}))? ?(am|pm|a m|p m) ").find(s)?.let { m -> hour = m.groupValues[1].toInt(); min = m.groupValues[2].toIntOrNull() ?: 0; ap = m.groupValues[3].replace(" ", ""); s = s.replace(m.value, " ") }
+        if (" subah " in s || " सुबह " in s || " morning " in s) { ap = ap ?: "am"; s = s.replace(Regex(" (subah|सुबह|morning) "), " ") }
+        if (Regex(" (dopahar|दोपहर|shaam|शाम|raat|रात|evening|afternoon|night) ").containsMatchIn(s)) { ap = ap ?: "pm"; s = s.replace(Regex(" (dopahar|दोपहर|shaam|शाम|raat|रात|evening|afternoon|night) "), " ") }
+        var h = hour
+        if (h != null) { if (ap == "pm" && h < 12) h += 12; if (ap == "am" && h == 12) h = 0; if (ap == null && h in 1..7) h += 12 }
+        val days = mapOf("monday" to 1, "somvaar" to 1, "somvar" to 1, "सोमवार" to 1, "tuesday" to 2, "mangalvaar" to 2, "mangalvar" to 2, "मंगलवार" to 2, "wednesday" to 3, "budhvaar" to 3, "budhwar" to 3, "बुधवार" to 3,
+            "thursday" to 4, "guruvaar" to 4, "guruwar" to 4, "veervaar" to 4, "गुरुवार" to 4, "friday" to 5, "shukravaar" to 5, "shukrawar" to 5, "शुक्रवार" to 5, "saturday" to 6, "shaniwaar" to 6, "shaniwar" to 6, "शनिवार" to 6, "sunday" to 7, "ravivaar" to 7, "itwaar" to 7, "रविवार" to 7)
+        val now = env.now()
+        var date = now.toLocalDate(); var dated = false
+        for ((w, d) in days) if (" $w " in s) { var add = (d - now.dayOfWeek.value + 7) % 7; if (add == 0) add = 7; date = date.plusDays(add.toLong()); dated = true; s = s.replace(" $w ", " "); break }
+        if (!dated) when {
+            Regex(" (tomorrow|kal|कल) ").containsMatchIn(s) -> { date = date.plusDays(1); dated = true; s = s.replace(Regex(" (tomorrow|kal|कल) "), " ") }
+            Regex(" (today|aaj|आज) ").containsMatchIn(s) -> { dated = true; s = s.replace(Regex(" (today|aaj|आज) "), " ") }
+        }
+        val title = s.replace(Regex(" (?:please|add|schedule|create|book|put|a|an|the|to|my|on|next|this|agle|agla|अगले|अगला|calendar|event|in|me|mein|daalo|dalo|karo|alarm|nahi|not|gem|yaar|at|for|set|dikhao|bana|banao|banana|baje|बजे)(?= )|कैलेंडर|इवेंट|में|जोड़ो|जोडो|डालो|करो|अलार्म|नहीं|शेड्यूल|ठीक है|जेम"), " ")
+            .replace(Regex("\\s+"), " ").trim()
+        if (title.isBlank() || h == null)
+            return say("What should I add, and for which day and time?", "क्या जोड़ूँ, और किस दिन और समय?", Kind.ASK, intent = "ivi.calendar", expect = true)
+        var at = date.atTime(h!!.coerceIn(0, 23), min)
+        if (!dated && at.isBefore(now)) at = at.plusDays(1)
+        val text = title.replaceFirstChar { it.uppercase() }
+        if (!env.addReminder(text, at)) return say("The calendar isn't available right now.", "कैलेंडर अभी उपलब्ध नहीं है।", Kind.REFUSED, intent = "ivi.calendar")
+        return say("Added \"$text\" ${spokenTime(at)} in Notes and reminders.", "\"$text\" ${spokenTime(at)} नोट्स और रिमाइंडर में जोड़ दिया।", intent = "ivi.calendar", screen = "notes")
+    }
+
     private fun note(p: Parse, raw: String): Reply {
         val body0 = p.slots["body"].orEmpty().ifBlank { raw }
         if (p.intent == "note.add") {
@@ -1268,6 +1367,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val OUT_OF_SCOPE = Regex("\\b(order|buy|purchase|swiggy|zomato|amazon|flipkart|uber|ola cab|book a (?:cab|table|ticket|flight|hotel|taxi)|shares|stocks)\\b")
         private val OTHER_ONE = Regex("\\b(the other one|other one|another one|the other side|dusri wali|doosri wali|dusra wala|doosra wala|दूसरी वाली|दूसरा वाला)\\b")
         private val POLITE = Regex("^(?:(?:hey |ok |okay )?(?:can|could|would|will) (?:you|u)|please|kindly|can we|could we)\\b")
+        private val CAL_ADD = Regex("(?:calendar|कैलेंडर).*(?:daalo|dalo|add|जोड़|जोड|डाल|event|इवेंट)|\\b(?:add|schedule|create|book)\\b.*\\b(?:workshop|meeting|event|appointment|dinner|lunch|service|कार्यशाला|मीटिंग)\\b|(?:मीटिंग|कार्यशाला|वर्कशॉप).*(?:शेड्यूल|कैलेंडर)|कैलेंडर इवेंट|meeting (?:schedule|banao|banana)", RegexOption.IGNORE_CASE)
         private val CANCEL_NOW = Regex("\\b(cancel|forget it|never ?mind|rehne do|rehne de|chhod do|chhodo|ruk jao|abort|leave it)\\b|रहने दो|छोड़ो|कैंसल|रुक जाओ")
         private val CANCEL = setOf("cancel", "stop", "never", "rehne", "chhodo", "रहने", "छोड़ो", "कैंसल")
         private val SOS_WORDS = listOf("sos", "emergency help", "emergency madad", "emergency mein", "आपात मदद", "आपातकालीन मदद", "आपातकाल", "ambulance chahiye", "ambulance help", "need an ambulance", "call an ambulance", "एम्बुलेंस बुलाओ", "एम्बुलेंस चाहिए", "एंबुलेंस", "behosh", "बेहोश", "medical emergency", "injured", "ghayal", "घायल", "dhuan bhar", "धुआँ भर", "smoke in the cabin", "car is on fire", "gaadi mein aag", "गाड़ी में आग", "emergency", "call ambulance", "ambulance bulao", "accident", "i've had an accident", "बचाओ", "bachao", "एक्सीडेंट", "इमरजेंसी", "एम्बुलेंस",
@@ -1276,9 +1376,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "crash happened", "had a crash", "i crashed", "we crashed", "just crashed", "car crashed", "hit by a car", "got hit by a car", "gaadi thok di", "टक्कर हो गई", "पुलिस बुलाओ", "हार्ट अटैक", "सीने में दर्द", "सांस नहीं")
         private val SOS_ALONE = setOf("help me", "help help", "please help me", "मदद करो", "बचाओ", "madad karo", "bachao")
         /** Manual and feature questions that only mention the word. */
-        private val SOS_NOT = listOf("nahi chahiye", "not needed", "no emergency", "not an emergency", "not emergency", "नहीं चाहिए", "स्थिति नहीं", "emergency nahi", "don't need", "dont need", "film mein", "what would", "if i ever", "what happens", "नो इमरजेंसी", "no emergency", "ka matlab", "not reporting", "emergency route", "hua nahi", "nahi hua", "didn't happen", "no accident", "not a crash", "emergency exit", "emergency brake", "emergency contact", "फ़िल्म", "फिल्म", "brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
+        private val SOS_NOT = listOf("nahi chahiye", "not needed", "no emergency", "not an emergency", "not emergency", "नहीं चाहिए", "स्थिति नहीं", "emergency nahi", "don't need", "dont need", "film mein", "caught fire", "on fire", "firefighter", "fire engine", "आग लग", "aag lag", "quoted speech", "test sentence", "no action please", "एक्शन नहीं", "action nahi", "koi injured nahi", "कोई घायल नहीं", "कोई इमरजेंसी नहीं", "not asking for emergency", "not reporting", "एसओएस नहीं", "sos nahi", "emergency request nahi", "help me understand", "इमरजेंसी नहीं", "emergency nahi", "not reporting one", "एम्बुलेंस कहा", "what would", "if i ever", "what happens", "नो इमरजेंसी", "no emergency", "ka matlab", "not reporting", "emergency route", "hua nahi", "nahi hua", "didn't happen", "no accident", "not a crash", "emergency exit", "emergency brake", "emergency contact", "फ़िल्म", "फिल्म", "brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
             "what should", "what do i do", "after an accident", "after accident", "in case of", "how does", "insurance", "tell me", "find", "charger", "navigate")
-        private val TEST_TALK = Regex("(carry out this example|this example|as an example|for example|execute mat|activate mat|word sos|testing whether|i am testing|voice test|just testing|test kar raha|samajhna hai|mat karna, example|example \"|उदाहरण|टेस्ट कर रहा|परीक्षण)", RegexOption.IGNORE_CASE)
+        private val TEST_TALK = Regex("(carry out this example|this example|as an example|for example|execute mat|activate mat|word sos|the word is|testing whether|i am testing|voice test|voice recognition test|just testing|test kar raha|samajhna hai|example \"|उदाहरण|टेस्ट कर रहा|परीक्षण|" +
+            "i had planned to say|planned to say|changed my mind|was only a planned|मन बदल|विचार बदल|bolne wala tha,? (?:par|lekin)|bolne wala tha par|कहने वाला था,? पर|बोलने वाला था,? पर|leave everything alone|kuch mat badalna|कुछ मत बदलना|" +
+            "practis|प्रैक्टिस|अभ्यास|only if i ask again|ask again later|baad mein dobara bolun|बाद में फिर कहूँ|बाद में कन्फर्म|करना, अभी नहीं|karna, abhi nahi|not now\\.|" +
+            "demo mein|प्रदर्शन में|yesterday.s demo|i heard \"|suna tha|सुना था|telling you what happened|not asking you to repeat|repeat karne ko nahi|दोहराने का निर्देश|दोहराने को नहीं|" +
+            "song lyric|lyric says|podcast|पॉडकास्ट|friend said|dost ne|दोस्त ने|host just said|gaane mein|someone on the phone|not to you|mera command nahi|मेरा निर्देश नहीं|मेरा कमांड नहीं|not my request|not an instruction|is not a command|meri emergency request nahi|" +
+            "explaining what|bata raha hoon, |ka matlab bata|का मतलब बता|i lost my train of thought|main bhool gaya|मैं भूल गया|wait for my next|next instruction ka wait|सुनाई नहीं दे रही, आवाज़ दस घटाओ\\\" सुना)", RegexOption.IGNORE_CASE)
+        private val AMBIGUOUS = Regex("(decide nahi|not decided|cannot decide|can't decide|haven't decided|have not decided|tay nahi|तय नहीं|confirm nahi|कन्फर्म नहीं|confirm hone tak|nahi bataya|नहीं बताया|not told you|have not told|have not selected|not selected|not sure which|i might mean|pata nahi|पता नहीं)", RegexOption.IGNORE_CASE)
         private val NO = setOf("no", "nope", "nahi", "nahin", "mat", "cancel", "नहीं", "मत", "don't", "dont")
         private val FIRST = setOf("first", "pehla", "pahla", "पहला", "1st")
         private val SECOND = setOf("second", "doosra", "dusra", "दूसरा", "2nd", "other")
