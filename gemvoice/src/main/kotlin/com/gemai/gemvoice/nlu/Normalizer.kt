@@ -127,7 +127,26 @@ object Normalizer {
         return before.replaceRange(last.range, NUM.find(after)!!.value)
     }
 
-    fun normalize(raw: String): Normalized {
+    private val LEAD = Regex("^(?:(?:haan|han|हाँ|हां|exactly|achha|accha|acha|अच्छा|ok|okay|ओके|ठीक है|theek hai|sure|yes|yeah|right|well|um|uh|arey|so)[\\s,]+)+", RegexOption.IGNORE_CASE)
+    private val CONTACTS_NOISE = Regex("\\s+(?:from|in)\\s+(?:the |my )?contacts?(?: list)?\\b|\\s+(?:contacts?|संपर्क सूची|कॉन्टैक्ट्स?)\\s+(?:mein se|में से|se|से)\\b|\\s+(?:contacts?|संपर्क सूची) (?:mein|में)\\b", RegexOption.IGNORE_CASE)
+    /** "Haan exactly, achha meri side 17 kar do": drop the opening interjections when a command follows. */
+    private val PREFIX = Regex("^\\s*(?:just to confirm what i want|uh,? sorry,? let me be clear|let me be clear|confirm kar raha hoon|स्पष्ट कर रहा हूँ|arey,? uh,? mera matlab hai|arey uh,? mera matlab hai|yaar|ठीक है gem|i only need a verbal answer|before changing anything|before touching any control,? answer this|kuch change mat karo,? bas|koi control badalne se pehle batao|कोई नियंत्रण बदलने से पहले बताओ)\\s*[:,]?\\s*", RegexOption.IGNORE_CASE)
+    fun stripLead(s0: String, allowed: Boolean): String {
+        val s = PREFIX.replace(s0, "").ifBlank { s0 }
+        if (!allowed) return s
+        val m = LEAD.find(s.trim()) ?: return s
+        val rest = s.trim().substring(m.range.last + 1).trim()
+        return if (rest.split(Regex("\\s+")).size >= 2 && rest.any { it.isDigit() } || rest.split(Regex("\\s+")).size >= 3) rest else s
+    }
+    /** "close the windows, AC on, driver 21": commas between whole commands read as "and". */
+    private fun commaToAnd(s: String): String {
+        if (':' in s || '"' in s || '“' in s || s.count { it == ',' } == 0) return s
+        val parts = s.split(Regex("\\s*,\\s*"))
+        if (parts.any { it.trim().split(Regex("\\s+")).size < 2 }) return s
+        return parts.joinToString(" and ")
+    }
+    fun normalize(raw0: String): Normalized {
+        val raw = CONTACTS_NOISE.replace(NegScope.strip(raw0), " ")
         // English spoken to a Hindi recogniser arrives in Devanagari ("ओपन द डोर"): turn the loanwords back into English
         // (a Hindi sentence keeps its own words for places, names and messages; the loanwords only help understanding)
         val base = selfCorrect(digitPairs(clean(Text.fold(stripWake(raw)).replace(" + ", " and "))))

@@ -9,6 +9,7 @@ import com.gemai.gemcar.WiperMode
 import com.gemai.gemcar.Zone
 import com.gemai.gemvoice.nlu.Lang
 import com.gemai.gemvoice.nlu.Loanwords
+import com.gemai.gemvoice.nlu.NegScope
 import com.gemai.gemvoice.nlu.Nlu
 import com.gemai.gemvoice.nlu.Normalizer
 import com.gemai.gemvoice.nlu.Parse
@@ -161,22 +162,29 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     // ================================================================== entry point
     fun handle(text: String): Reply {
-        val raw = Normalizer.stripWake(text)
+        val spoken = Normalizer.stripWake(text)
+        spokenRaw = spoken
+        val raw = Normalizer.stripLead(NegScope.strip(spoken), pending == null)
         val n = Normalizer.normalize(raw)
         val lang = n.lang
-        val r = turn(raw, n.tokens, lang)
+        // A test, an example or a quoted instruction is talk about a command, not a command.
+        val r = if (TEST_TALK.containsMatchIn(Text.fold(spoken))) {
+            pending = null
+            say("Understood, I won't do anything.", "ठीक है, मैं कुछ नहीं करूँगी।", Kind.CHAT, intent = "assistant.chatter")
+        } else turn(raw, n.tokens, lang)
         val out = r.copy(lang = lang)
         if (out.intent != "assistant.repeat") lastReply = out
         history.addLast(raw to out.en); while (history.size > 6) history.removeFirst()
         return out
     }
 
+    private var spokenRaw = ""
     private fun turn(raw: String, tokens: List<String>, lang: Lang): Reply {
         pending?.let { p ->
             pending = null
             if (p.expires >= clock()) resolvePending(p, raw, tokens)?.let { return it }
         }
-        if (isSos(raw)) return sos()
+        if (isSos(spokenRaw) || isSos(raw)) return sos()
         if (Text.fold(raw).startsWith("check ") && !isQuestion(raw, tokens)) stateByWords(raw)?.let { return it }
         if (CALENDAR.containsMatchIn(Text.fold(raw)) && !MESSAGING.containsMatchIn(Text.fold(raw))) return agenda()
         chargeOrService(raw)?.let { return it }
@@ -343,6 +351,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     private fun resolvePending(p: Pending, raw: String, tokens: List<String>): Reply? {
         val words = Text.fold(raw).split(' ', ',', '.', '?', '!').filter { it.isNotBlank() }
+        if (p !is Pending.Body && CANCEL_NOW.containsMatchIn(Text.fold(raw))) return say("Okay, cancelled.", "ठीक है, रद्द किया।", Kind.CHAT, intent = "dialog.confirm_no")
         return when (p) {
             is Pending.Confirm -> {
                 val again = nlu.parse(raw)
@@ -608,15 +617,23 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private fun lacks(en: String, hi: String, intent: String) = say("This ${env.vehicleCode} doesn't have $en.", "इस ${env.vehicleCode} में $hi नहीं है।", Kind.UNSUPPORTED, intent = intent)
 
     // ================================================================== phone, messages, calendar, SOS
+    /** The contact meant by [spoken]; "Mummy ko", "Mom is the person I meant", "rahul voice" still find them. */
+    private fun findContact(spoken: String): String? {
+        env.contact(spoken)?.let { return it }
+        val words = spoken.split(Regex("[\\s,.]+")).filter { it.length > 1 && it.lowercase() !in setOf("ko", "को", "is", "the", "person", "i", "meant", "voice", "please", "se", "ka", "ki") }
+        for (w in words) env.contact(w)?.let { return it }
+        return null
+    }
+
     private fun call(spoken: String): Reply {
-        val name = env.contact(spoken)
+        val name = findContact(spoken)
             ?: return say("I couldn't find $spoken in your contacts.", "कॉन्टैक्ट्स में $spoken नहीं मिला।", Kind.REFUSED, intent = "ivi.call")
         return if (env.call(name)) say("Calling $name.", "$name को कॉल कर रही हूँ।", intent = "ivi.call", screen = "call")
         else say("Calls aren't available on this screen yet.", "इस स्क्रीन से अभी कॉल नहीं हो सकती।", Kind.UNSUPPORTED, intent = "ivi.call")
     }
 
     private fun message(spoken: String, body: String?, app: String?): Reply {
-        val name = env.contact(spoken)
+        val name = findContact(spoken)
             ?: return say("I couldn't find $spoken in your contacts.", "कॉन्टैक्ट्स में $spoken नहीं मिला।", Kind.REFUSED, intent = "ivi.send")
         if (body.isNullOrBlank()) {
             pending = Pending.Body(name, app, clock() + 40_000)
@@ -1251,15 +1268,17 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val OUT_OF_SCOPE = Regex("\\b(order|buy|purchase|swiggy|zomato|amazon|flipkart|uber|ola cab|book a (?:cab|table|ticket|flight|hotel|taxi)|shares|stocks)\\b")
         private val OTHER_ONE = Regex("\\b(the other one|other one|another one|the other side|dusri wali|doosri wali|dusra wala|doosra wala|दूसरी वाली|दूसरा वाला)\\b")
         private val POLITE = Regex("^(?:(?:hey |ok |okay )?(?:can|could|would|will) (?:you|u)|please|kindly|can we|could we)\\b")
+        private val CANCEL_NOW = Regex("\\b(cancel|forget it|never ?mind|rehne do|rehne de|chhod do|chhodo|ruk jao|abort|leave it)\\b|रहने दो|छोड़ो|कैंसल|रुक जाओ")
         private val CANCEL = setOf("cancel", "stop", "never", "rehne", "chhodo", "रहने", "छोड़ो", "कैंसल")
-        private val SOS_WORDS = listOf("sos", "emergency", "call ambulance", "ambulance bulao", "accident", "i've had an accident", "बचाओ", "bachao", "एक्सीडेंट", "इमरजेंसी", "एम्बुलेंस",
+        private val SOS_WORDS = listOf("sos", "emergency help", "emergency madad", "emergency mein", "आपात मदद", "आपातकालीन मदद", "आपातकाल", "ambulance chahiye", "ambulance help", "need an ambulance", "call an ambulance", "एम्बुलेंस बुलाओ", "एम्बुलेंस चाहिए", "एंबुलेंस", "behosh", "बेहोश", "medical emergency", "injured", "ghayal", "घायल", "dhuan bhar", "धुआँ भर", "smoke in the cabin", "car is on fire", "gaadi mein aag", "गाड़ी में आग", "emergency", "call ambulance", "ambulance bulao", "accident", "i've had an accident", "बचाओ", "bachao", "एक्सीडेंट", "इमरजेंसी", "एम्बुलेंस",
             "heart attack", "chest pain", "can't breathe", "cannot breathe", "cant breathe", "unconscious", "fainted", "having a stroke", "badly hurt", "bleeding badly",
-            "seene mein dard", "saans nahi", "dil ka daura", "call police", "call the police", "police bulao", "call 112", "call 100", "call 108", "call fire brigade", "call the fire brigade",
+            "seene mein dard", "saans nahi", "dil ka daura", "call police", "difficulty breathing", "trouble breathing", "serious collision", "head-on collision", "life threatening", "urgent medical", "साँस लेने में तकलीफ", "सांस लेने में तकलीफ", "गंभीर टक्कर", "गंभीर दुर्घटना", "दुर्घटना हो गई", "call the police", "police bulao", "call 112", "call 100", "call 108", "call fire brigade", "call the fire brigade",
             "crash happened", "had a crash", "i crashed", "we crashed", "just crashed", "car crashed", "hit by a car", "got hit by a car", "gaadi thok di", "टक्कर हो गई", "पुलिस बुलाओ", "हार्ट अटैक", "सीने में दर्द", "सांस नहीं")
         private val SOS_ALONE = setOf("help me", "help help", "please help me", "मदद करो", "बचाओ", "madad karo", "bachao")
         /** Manual and feature questions that only mention the word. */
-        private val SOS_NOT = listOf("brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
+        private val SOS_NOT = listOf("nahi chahiye", "not needed", "no emergency", "not an emergency", "not emergency", "नहीं चाहिए", "स्थिति नहीं", "emergency nahi", "don't need", "dont need", "film mein", "what would", "if i ever", "what happens", "नो इमरजेंसी", "no emergency", "ka matlab", "not reporting", "emergency route", "hua nahi", "nahi hua", "didn't happen", "no accident", "not a crash", "emergency exit", "emergency brake", "emergency contact", "फ़िल्म", "फिल्म", "brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
             "what should", "what do i do", "after an accident", "after accident", "in case of", "how does", "insurance", "tell me", "find", "charger", "navigate")
+        private val TEST_TALK = Regex("(carry out this example|this example|as an example|for example|execute mat|activate mat|word sos|testing whether|i am testing|voice test|just testing|test kar raha|samajhna hai|mat karna, example|example \"|उदाहरण|टेस्ट कर रहा|परीक्षण)", RegexOption.IGNORE_CASE)
         private val NO = setOf("no", "nope", "nahi", "nahin", "mat", "cancel", "नहीं", "मत", "don't", "dont")
         private val FIRST = setOf("first", "pehla", "pahla", "पहला", "1st")
         private val SECOND = setOf("second", "doosra", "dusra", "दूसरा", "2nd", "other")

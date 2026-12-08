@@ -109,7 +109,10 @@ object Rules {
         r("(?:please )?tell $NAME (?:that )?$ANY"),
         r("(?:please )?send $ANY to $NAME(?: on (?:whatsapp|telegram|sms))?"),
         r("$NAME (?:ko|को) (?:(?:whatsapp|telegram|sms|व्हाट्सएप|टेलीग्राम) (?:par |pe |पर )?)?(?:$MSGW )?(?:bhejo|भेजो|karo|करो|kar do|कर दो|likho|लिखो)? ?(?:ki|कि) $ANY"),
+        r("$NAME (?:ko|को) $ANY (?:ka |का )?(?:message|msg|text|मैसेज) (?:bhejo|भेजो|karo|करो|bhej do|भेज दो|bhejna|भेजना)"),
         r("$NAME (?:ko|को) $ANY (?:bhejo|भेजो|bol do|बोल दो|keh do|कह दो|message karo|मैसेज करो)"),
+        r("$NAME (?:ko|को) (?:(?:whatsapp|telegram|sms|व्हाट्सएप|टेलीग्राम) (?:par |pe |पर )?)?$MSGW (?:bhejna|bhejo|karna|karo|likhna|likho|bhej do|kar do|भेजना|भेजो|करना|करो|लिखना|लिखो|भेज दो|कर दो) $ANY"),
+        r("(?:please )?(?:send |write )?(?:an? )?$MSGW(?: message)? $NAME (?:exactly this|this exactly|the following|exactly|this message|the words|the text) $ANY"),
         r("$NAME (?:ko|को) (?:bolo|bol do|batao|bata do|keh do|बोलो|बोल दो|बताओ|कह दो) (?:ki |कि )?$ANY"),
     )
     private val SEND_NO_BODY = listOf(

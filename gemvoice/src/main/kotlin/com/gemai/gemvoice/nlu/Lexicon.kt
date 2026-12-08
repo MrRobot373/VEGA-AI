@@ -28,9 +28,9 @@ object Lexicon {
         window = window | windows | khidki | khidkiyan | khidkiyaan | खिडकी | खिडकियां | खिडकियाँ | खिडकियों | sheesha | shisha | शीशा
         glass = glass | shisha | sheesha | शीशा | शीशे
         mirror = mirror | mirrors | मिरर | orvm | side mirror | side mirrors
-        trunk = trunk | boot | dicky | dikki | diggi | dickey | डिक्की | डिग्गी | rear trunk
+        trunk = trunk | rear luggage access | luggage access | rear luggage lid | luggage lid | rear luggage | luggage compartment | peeche samaan | boot | dicky | dikki | diggi | dickey | डिक्की | डिग्गी | rear trunk
         tailgate = tailgate | टेलगेट
-        frunk = frunk | front trunk
+        frunk = frunk | front trunk | front storage compartment | front storage lid | front storage | front luggage | front boot
         hood = bonnet | बोनट | hood
         fuel = fuel | ईंधन | indhan
         petrol = petrol | पेट्रोल | gasoline

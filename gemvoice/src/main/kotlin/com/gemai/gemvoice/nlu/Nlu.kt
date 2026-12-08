@@ -243,6 +243,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         // Finer words the grammar's own command never uses ("rear" in "rear wiper", "connector" in "unlock the connector").
         val extra = n.tokens.filter { it !in vocab(g.intent) && it !in Grammar.FILLER }
         val b = base(n, text)
+        // a number said with a setter is a setting, not a question about the current value
+        if (g.intent.endsWith(".set") && b.intent.endsWith(".get") && n.quantities.isNotEmpty()) return g
         if (b.isUnknown || b.isCompound || b.intent == g.intent || b.confirm || g.intent.startsWith("note.")) return g
         if (ZONE_LIKE[b.intent] == g.intent || setOf(b.intent, g.intent) in SAME_ACTION) return g
         val strong = 0.9
@@ -265,6 +267,16 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
             return withOriginalText(rule, text).copy(lang = n.lang, text = text, quantities = n.quantities, color = n.color)
         }
 
+        // "close the windows, AC on, driver 21": commas between whole commands, each naming its own component
+        if (',' in n.raw && ':' !in n.raw && '"' !in n.raw) {
+            val cp = n.raw.split(',').map { it.trim() }.filter { it.isNotBlank() }
+            val cc = cp.map { p -> Normalizer.normalize(p).tokens.filter { it in COMPONENTS }.toSet() }
+            if (cp.size >= 2 && cp.all { it.split(Regex("\\s+")).size >= 2 } && cc.all { it.isNotEmpty() } && cc.zipWithNext().all { (a, b) -> a != b }) {
+                val parsed = cp.map { parseSingle(Normalizer.normalize(it), it) }
+                if (parsed.all { !it.isUnknown && !it.confirm && it.confidence >= THRESHOLD })
+                    return Parse("compound", parts = parsed, confidence = parsed.minOf { it.confidence }, source = "compound", lang = n.lang, text = text)
+            }
+        }
         // compound: "close the windows and turn on the AC" (only when each piece names its own component)
         if ("and" in n.tokens) {
             val pieces = n.light.split(Regex("\\s+(?:and|aur|और|then|also)\\s+")).filter { it.isNotBlank() }
