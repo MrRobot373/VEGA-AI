@@ -60,13 +60,19 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         // Locking from the screen or by voice also closes windows and sunroof, like comfort-close.
         if (locked) flow.update { it.copy(windows = Windows(), body = it.body.copy(sunroofOpen = false)) }
         bus.tryEmit(if (locked) CarEvent.LOCKED else CarEvent.UNLOCKED)
-        return body { it.copy(locked = locked, doorsOpen = if (locked) false else it.doorsOpen, lockEvents = it.lockEvents + 1) }
+        return body { it.copy(locked = locked, openDoors = if (locked) emptySet() else it.openDoors, lockEvents = it.lockEvents + 1) }
     }
 
     override fun setDoorsOpen(open: Boolean): Outcome {
         needsPark(open, "doors")?.let { return it }
         if (open && now.body.locked) setLocked(false)
-        return body { it.copy(doorsOpen = open) }
+        return body { it.copy(openDoors = if (open) WindowPos.entries.toSet() else emptySet()) }
+    }
+
+    override fun setDoorOpen(door: WindowPos, open: Boolean): Outcome {
+        needsPark(open, "door")?.let { return it }
+        if (open && now.body.locked) setLocked(false)
+        return body { it.copy(openDoors = if (open) it.openDoors + door else it.openDoors - door) }
     }
 
     override fun setFrunkOpen(open: Boolean) = if (open && !spec.has("frunk")) lacks("front trunk") else needsPark(open, "front trunk") ?: body { it.copy(frunkOpen = open) }

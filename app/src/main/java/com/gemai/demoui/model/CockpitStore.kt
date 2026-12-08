@@ -31,7 +31,7 @@ class CockpitStore(context: Context) {
 
         fun carToJson(c: CarState) = JSONObject().apply {
             put("body", JSONObject().apply {
-                put("locked", c.body.locked); put("doorsOpen", c.body.doorsOpen); put("frunkOpen", c.body.frunkOpen)
+                put("locked", c.body.locked); put("doors", JSONArray(c.body.openDoors.map { it.name })); put("frunkOpen", c.body.frunkOpen)
                 put("trunkOpen", c.body.trunkOpen); put("chargePortOpen", c.body.chargePortOpen); put("sunroofOpen", c.body.sunroofOpen)
             })
             put("climate", JSONObject().apply {
@@ -63,7 +63,9 @@ class CockpitStore(context: Context) {
             fun f(a: JSONArray?, i: Int, def: Float) = a?.optDouble(i, def.toDouble())?.toFloat() ?: def
             return d.copy(
                 body = if (b == null) d.body else Body(
-                    locked = b.optBoolean("locked", true), doorsOpen = b.optBoolean("doorsOpen"), frunkOpen = b.optBoolean("frunkOpen"),
+                    locked = b.optBoolean("locked", true),
+                    openDoors = b.optJSONArray("doors")?.let { a -> (0 until a.length()).mapNotNull { i -> com.gemai.gemcar.WindowPos.entries.find { it.name == a.optString(i) } }.toSet() }
+                        ?: if (b.optBoolean("doorsOpen")) com.gemai.gemcar.WindowPos.entries.toSet() else emptySet(), frunkOpen = b.optBoolean("frunkOpen"),
                     trunkOpen = b.optBoolean("trunkOpen"), chargePortOpen = b.optBoolean("chargePortOpen"), sunroofOpen = b.optBoolean("sunroofOpen"),
                 ),
                 climate = if (c == null) d.climate else Climate(

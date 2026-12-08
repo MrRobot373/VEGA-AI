@@ -21,7 +21,10 @@ interface GemCar {
 
     // Body
     fun setLocked(locked: Boolean): Outcome
+    /** Opens or closes all four doors. */
     fun setDoorsOpen(open: Boolean): Outcome
+    /** Opens or closes one door; [door] uses the same four places as the windows. */
+    fun setDoorOpen(door: WindowPos, open: Boolean): Outcome
     fun setFrunkOpen(open: Boolean): Outcome
     fun setTrunkOpen(open: Boolean): Outcome
     fun setChargePortOpen(open: Boolean): Outcome
@@ -82,6 +85,7 @@ interface GemCar {
 
 enum class HeadlightMode { OFF, PARKING, AUTO, ON }
 enum class WiperMode { OFF, AUTO, LOW, HIGH }
+/** The four corners of the cabin, for windows and doors (front left is the driver's side). */
 enum class WindowPos { FRONT_LEFT, FRONT_RIGHT, REAR_LEFT, REAR_RIGHT }
 
 enum class CarEvent { LOCKED, UNLOCKED, CHARGE_STARTED, CHARGE_DONE, WARNING, REFUSED, PLUGGED, UNPLUGGED }
@@ -184,14 +188,19 @@ data class CarState(
 
 data class Body(
     val locked: Boolean = true,
-    val doorsOpen: Boolean = false,
+    /** The doors standing open, each one on its own. */
+    val openDoors: Set<WindowPos> = emptySet(),
     val frunkOpen: Boolean = false,
     val trunkOpen: Boolean = false,
     val chargePortOpen: Boolean = false,
     val sunroofOpen: Boolean = false,
     /** Bumped on every lock or unlock so the screen can flash the lights. */
     val lockEvents: Int = 0,
-)
+) {
+    /** At least one door is open. */
+    val doorsOpen: Boolean get() = openDoors.isNotEmpty()
+    fun doorOpen(door: WindowPos): Boolean = door in openDoors
+}
 
 data class Climate(
     val on: Boolean = true,

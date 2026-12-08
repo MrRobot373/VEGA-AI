@@ -29,6 +29,20 @@ class BrainTest {
         check(b, "find a petrol pump", "charger")
     }
 
+    @Test fun singleDoors() {
+        val env = FakeEnv(); val b = brain(env)
+        val body = { env.car.state.value.body }
+        check(b, "open the driver door", "driver's door"); assertEquals(setOf(com.gemai.gemcar.WindowPos.FRONT_LEFT), body().openDoors)
+        check(b, "open the rear right door", "rear right door"); assertEquals(2, body().openDoors.size)
+        check(b, "which doors are open", "driver's door", "rear right door")
+        check(b, "close the driver door", "Closing the driver's door"); assertEquals(setOf(com.gemai.gemcar.WindowPos.REAR_RIGHT), body().openDoors)
+        check(b, "undo", "Undone"); assertEquals(2, body().openDoors.size)
+        check(b, "close all doors", "Closing the doors"); assertFalse(body().doorsOpen)
+        check(b, "open the door", "Which door")
+        check(b, "passenger", "passenger door"); assertEquals(setOf(com.gemai.gemcar.WindowPos.FRONT_RIGHT), body().openDoors)
+        check(b, "पीछे बायाँ दरवाज़ा खोलो"); assertTrue(body().doorOpen(com.gemai.gemcar.WindowPos.REAR_LEFT))
+    }
+
     @Test fun technicalAnswers() {
         val b = brain()
         check(b, "what brake fluid does my car need", "DOT 4")

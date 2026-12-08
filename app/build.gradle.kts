@@ -52,6 +52,10 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.core:core-ktx:1.15.0")
+    // Live 3D car in the sidebar.
+    implementation("com.google.android.filament:filament-android:1.69.5")
+    implementation("com.google.android.filament:gltfio-android:1.69.5")
+    implementation("com.google.android.filament:filament-utils-android:1.69.5")
     implementation(project(":gemcar"))
     implementation(project(":gemvoice"))
     debugImplementation("androidx.compose.ui:ui-tooling")

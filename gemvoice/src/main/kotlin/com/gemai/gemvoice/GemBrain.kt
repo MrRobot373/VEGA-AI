@@ -291,7 +291,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val f = Text.fold(raw)
         val w = " " + Text.fold(Loanwords.toLatin(f).first).replace(Regex("[?.,!;:]"), " ").replace(Regex("\\s+"), " ") + " " + f.replace(Regex("[?.,!;:]"), " ") + " "
         fun any(vararg k: String) = k.any { " $it" in w }
-        val asks = raw.trim().endsWith("?") || any("kya ", "क्या", "batao", "bata do", "tell me", "check whether", "check if", "jankari", "bas bolkar", "answer this", "hai ya", "है या", "ya nahi", "or is", "or not", "is it", "are the", "is the", "is my", "which mode", "kaun se", "kaunse", "कौन से", "kitne", "कितने", "do i have", "hai kya", "hain kya", "tell me if", "am i")
+        val asks = raw.trim().endsWith("?") || any("kya ", "क्या", "batao", "bata do", "tell me", "check whether", "check if", "jankari", "bas bolkar", "answer this", "hai ya", "है या", "ya nahi", "or is", "or not", "is it", "are the", "is the", "is my", "which mode", "kaun se", "kaunse", "कौन से", "kitne", "कितने", "do i have", "hai kya", "hain kya", "tell me if", "am i", "which ", "are any", "any door")
         val imperative = Regex("^\\s*(?:please |gem |hey gem )?(?:can you |could you |would you |will you )").containsMatchIn(f.lowercase()) ||
             Regex("^\\s*(?:open|close|turn|set|put|switch|start|stop|make|kholo|band|chalu)\\b").containsMatchIn(f.lowercase())
         if (!asks || imperative) return null
@@ -304,6 +304,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 if (names.isEmpty()) ans("All the windows are closed.", "सभी खिड़कियाँ बंद हैं।", "cabin")
                 else ans("Open: ${names.joinToString(", ") { it.first }}.", "खुली हैं: ${names.size} खिड़की।", "cabin")
             }
+            any("door", "doors", "darwaza", "darwaze", "दरवाज़", "दरवाज") && (openWord || any("closed", "band")) && !any("lock", "child", "window", "fuel", "charge") -> doorStatus()
             any("sunroof", "glass roof", "chhat", "छत", "panoramic") && (openWord || any("closed", "band")) ->
                 ans("The sunroof is ${if (c.body.sunroofOpen) "open" else "closed"}.", "सनरूफ ${if (c.body.sunroofOpen) "खुला" else "बंद"} है।", "cabin")
             any("boot", "trunk", "dikki", "dicky", "डिक्की", "luggage") && openWord ->
@@ -744,6 +745,44 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         else -> WindowPos.entries
     }
 
+    /** One door ("open the driver's door") or all of them; the screen shows the car with that door moving. */
+    private fun doors(p: Parse, open: Boolean): Reply {
+        val which = windowPositions(p.zone)
+        val i = p.intent
+        if (which.size == WindowPos.entries.size) {
+            val before = s.body.openDoors
+            return done(car.setDoorsOpen(open), if (open) "Opening the doors." else "Closing the doors.", if (open) "दरवाज़े खोल रही हूँ।" else "दरवाज़े बंद कर रही हूँ।", "car", i,
+                undoFn = { if (before.isEmpty() || before.size == 4) car.setDoorsOpen(!open) else { WindowPos.entries.forEach { car.setDoorOpen(it, it in before) }; Outcome.Done } })
+        }
+        val (en, hi) = doorName(p.zone)
+        val o = which.map { car.setDoorOpen(it, open) }.firstOrNull { it is Outcome.Refused } ?: Outcome.Done
+        return done(o, (if (open) "Opening the " else "Closing the ") + en + ".", hi + if (open) " खोल रही हूँ।" else " बंद कर रही हूँ।", "car", i,
+            undoFn = { which.forEach { car.setDoorOpen(it, !open) }; Outcome.Done })
+    }
+
+    /** Which doors stand open, by name. */
+    private fun doorStatus(): Reply {
+        val c = s
+        val open = WindowPos.entries.filter { c.body.doorOpen(it) }
+        val zoneOf = mapOf(WindowPos.FRONT_LEFT to "driver", WindowPos.FRONT_RIGHT to "front_passenger", WindowPos.REAR_LEFT to "rear_left", WindowPos.REAR_RIGHT to "rear_right")
+        val names = open.map { doorName(zoneOf[it]) }
+        fun join(l: List<String>, and: String) = if (l.size <= 1) l.joinToString() else l.dropLast(1).joinToString(", ") + " $and " + l.last()
+        return when {
+            open.size == 4 -> say("All four doors are open.", "चारों दरवाज़े खुले हैं।", Kind.ANSWER, Tier.RULES, "body.door.get", "car")
+            open.isNotEmpty() -> say("The " + join(names.map { it.first }, "and") + (if (open.size == 1) " is" else " are") + " open; the others are closed.",
+                join(names.map { it.second }, "और") + (if (open.size == 1) " खुला है" else " खुले हैं") + ", बाकी बंद हैं।", Kind.ANSWER, Tier.RULES, "body.door.get", "car")
+            else -> say("All doors are closed" + if (c.body.locked) " and locked." else ", but the car is unlocked.",
+                "सभी दरवाज़े बंद हैं" + if (c.body.locked) " और लॉक हैं।" else ", पर गाड़ी अनलॉक है।", Kind.ANSWER, Tier.RULES, "body.door.get", "car")
+        }
+    }
+
+    private fun doorName(zone: String?): Pair<String, String> = when (zone) {
+        "driver" -> "driver's door" to "ड्राइवर का दरवाज़ा"; "front_passenger" -> "passenger door" to "पैसेंजर का दरवाज़ा"
+        "rear_left" -> "rear left door" to "पीछे बायाँ दरवाज़ा"; "rear_right" -> "rear right door" to "पीछे दायाँ दरवाज़ा"
+        "rear", "rear_all" -> "rear doors" to "पीछे के दरवाज़े"; "front" -> "front doors" to "आगे के दरवाज़े"
+        else -> "doors" to "दरवाज़े"
+    }
+
     private fun windowName(zone: String?): Pair<String, String> = when (zone) {
         "driver" -> "driver's window" to "ड्राइवर की खिड़की"; "front_passenger" -> "passenger window" to "पैसेंजर की खिड़की"
         "rear_left" -> "rear left window" to "पीछे बाईं खिड़की"; "rear_right" -> "rear right window" to "पीछे दाईं खिड़की"
@@ -761,8 +800,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             // ---------------------------------------------------------- body & access
             i == "body.lock.lock" -> done(car.setLocked(true), "Locked.", "गाड़ी लॉक कर दी।", "car", i, undoFn = { car.setLocked(false) })
             i == "body.lock.unlock" -> done(car.setLocked(false), "Unlocked.", "गाड़ी अनलॉक कर दी।", "car", i, undoFn = { car.setLocked(true) })
-            i == "body.door.open" -> done(car.setDoorsOpen(true), "Opening the doors.", "दरवाज़े खोल रही हूँ।", "car", i, undoFn = { car.setDoorsOpen(false) })
-            i == "body.door.close" -> done(car.setDoorsOpen(false), "Closing the doors.", "दरवाज़े बंद कर रही हूँ।", "car", i, undoFn = { car.setDoorsOpen(true) })
+            i == "body.door.open" || i == "body.door.close" -> doors(p, i == "body.door.open")
             i == "body.trunk.open" || i == "body.tailgate_lower.open" -> if (!env.has("trunk")) lacks("a powered boot", "पावर बूट", i)
                 else done(car.setTrunkOpen(true), "Opening the boot.", "डिक्की खोल रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(false) })
             i == "body.trunk.close" || i == "body.tailgate_lower.close" -> done(car.setTrunkOpen(false), "Closing the boot.", "डिक्की बंद कर रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(true) })
@@ -1087,8 +1125,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 if (open.isEmpty()) ans("All windows are closed.", "सभी खिड़कियाँ बंद हैं।", "cabin")
                 else ans("Open: " + open.joinToString { "${WIN_EN[it]} ${(c.windows.of(it) * 100).roundToInt()}%" } + ".", "${open.size} खिड़की खुली है।", "cabin")
             }
-            "body.door.get" -> ans(if (c.body.doorsOpen) "The doors are open." else "All doors are closed" + if (c.body.locked) " and locked." else ", but the car is unlocked.",
-                if (c.body.doorsOpen) "दरवाज़े खुले हैं।" else "सभी दरवाज़े बंद हैं" + if (c.body.locked) " और लॉक हैं।" else ", पर गाड़ी अनलॉक है।", "car")
+            "body.door.get" -> doorStatus()
             "body.lock.get", "security.key.get" -> ans(if (c.body.locked) "The car is locked." else "The car is unlocked.", if (c.body.locked) "गाड़ी लॉक है।" else "गाड़ी अनलॉक है।", "car")
             "body.trunk.get" -> ans("The boot is ${if (c.body.trunkOpen) "open" else "closed"}" + if (env.has("frunk")) " and the front trunk is ${if (c.body.frunkOpen) "open" else "closed"}." else ".",
                 "डिक्की ${if (c.body.trunkOpen) "खुली" else "बंद"} है।", "car")

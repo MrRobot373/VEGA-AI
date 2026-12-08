@@ -32,6 +32,22 @@ class VehicleSim2Test {
         assertFalse(s.energy.charging)
     }
 
+    @Test fun singleDoorsOpenOnTheirOwn() {
+        assertEquals(Outcome.Done, car.setDoorOpen(WindowPos.FRONT_LEFT, true))
+        assertFalse(s.body.locked)
+        assertTrue(s.body.doorOpen(WindowPos.FRONT_LEFT)); assertFalse(s.body.doorOpen(WindowPos.REAR_RIGHT))
+        car.setDoorOpen(WindowPos.REAR_RIGHT, true)
+        assertEquals(setOf(WindowPos.FRONT_LEFT, WindowPos.REAR_RIGHT), s.body.openDoors)
+        car.setDoorOpen(WindowPos.FRONT_LEFT, false)
+        assertEquals(setOf(WindowPos.REAR_RIGHT), s.body.openDoors)
+        assertTrue(refused(car.drive(Gear.D, 10)))
+        car.setLocked(true)
+        assertFalse(s.body.doorsOpen)
+        car.drive(Gear.D, 20)
+        assertTrue(refused(car.setDoorOpen(WindowPos.REAR_LEFT, true)))
+        assertFalse(s.body.doorsOpen)
+    }
+
     @Test fun chargeLimitRoundsToFive() {
         car.setChargeLimit(83); assertEquals(85, s.energy.chargeLimit)
         car.setChargeLimit(10); assertEquals(50, s.energy.chargeLimit)

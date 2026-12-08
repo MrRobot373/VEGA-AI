@@ -303,6 +303,9 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun toggleLock() = changeSetting("doorsLocked", !locked)
     /** Tapping Open on locked doors unlocks them first, like the car does. */
     fun toggleDoors() { doorsOpen = !doorsOpen }
+    fun doorOpen(d: WindowPos) = car.body.doorOpen(d)
+    /** One door on its own (the live car's door labels and taps); unlocks first like the car does. */
+    fun toggleDoor(d: WindowPos) { act(vehicle.setDoorOpen(d, !doorOpen(d))) }
     fun toggleMood() { moodOn = !moodOn; if (moodOn) prefs["ambientLights"] = true }
     /** "Lock doors" shows the car's real lock state; everything else is a stored preference. */
     fun pref(id: String): Any? = if (id == "doorsLocked") locked else simPref(id) ?: prefs[id]

@@ -15,6 +15,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
@@ -260,11 +264,26 @@ internal val calloutTable = arrayOf(
 private val calloutLabels = arrayOf("Close" to "Open", "Close" to "Open", "Close" to "Open", "Close" to "Open", "Lock" to "Unlock", "Close" to "Open")
 
 /**
- * The 3D vehicle (B zone): one render of the prototype's own scene per frunk / trunk / charge port / doors / sunroof
- * state. Other GMS cars use their own renders from the same scene ([VehicleArtSet]); a part the car lacks has no label.
+ * The 3D vehicle (B zone). The live car ([LiveCar]) is the prototype's studio scene rendered in real time: drag to
+ * turn it, tap a door, lid or the roof to open it, each with its own label. Until it is ready (or where it can't run)
+ * the stills stand in: one render of the same scene per frunk / trunk / charge port / doors / sunroof state.
  */
 @Composable
 fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
+    val appCtx = androidx.compose.ui.platform.LocalContext.current
+    val liveOk = remember { LiveCar.available(appCtx) }
+    var ready by remember { mutableStateOf(false) }
+    var anchors by remember { mutableStateOf(emptyMap<String, LiveCar.Anchor>()) }
+    var car by remember { mutableStateOf<LiveCar?>(null) }
+    if (liveOk) LiveVehicle(m, viz, progress, { ready = it }, { anchors = it }) { car = it }
+    val stills by animateFloatAsState(if (ready) 0f else 1f, tween(450), label = "stills")
+    if (stills > 0f) Box(Modifier.fillMaxSize().alpha(stills)) { StillVehicle(m, viz, progress, labels = !ready) }
+    ExteriorFx(m, viz, progress)
+    if (ready) LiveCallouts(m, viz, progress, anchors, car)
+}
+
+@Composable
+private fun StillVehicle(m: Cockpit, viz: Float, progress: Float, labels: Boolean) {
     val art = VehicleArtSet.of(m.vehicleId)
     val mask = ((if (m.frunkOpen) 1 else 0) or (if (m.trunkOpen) 2 else 0) or (if (m.chargeOpen) 4 else 0) or
         (if (m.doorsOpen) 8 else 0) or (if (m.sunroofOpen) 16 else 0)) and (art?.parts ?: 31)
@@ -280,7 +299,7 @@ fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
         }
     }
     LockFlash(m, viz, progress, art)
-    ExteriorFx(m, viz, progress)
+    if (!labels) return
 
     val interactive = progress >= 0.9999f
     val open = booleanArrayOf(m.frunkOpen, m.trunkOpen, m.chargeOpen, m.doorsOpen, !m.locked, m.sunroofOpen)
@@ -296,6 +315,137 @@ fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
             if (open[i]) calloutLabels[i].first else calloutLabels[i].second,
             pos.copyOfRange(i * 6, i * 6 + 6), progress, right = i == 2 || i == 3 || i == 4,
         ) { if (progress <= 0f || interactive) toggles[i]() }
+    }
+}
+
+private val doorOf = mapOf(
+    "door_fl" to com.gemai.gemcar.WindowPos.FRONT_LEFT, "door_fr" to com.gemai.gemcar.WindowPos.FRONT_RIGHT,
+    "door_rl" to com.gemai.gemcar.WindowPos.REAR_LEFT, "door_rr" to com.gemai.gemcar.WindowPos.REAR_RIGHT,
+)
+
+/** Opens or closes a live-car part by its animation name. */
+private fun togglePart(m: Cockpit, part: String) {
+    when (part) {
+        "hood" -> m.frunkOpen = !m.frunkOpen
+        "trunk" -> m.trunkOpen = !m.trunkOpen
+        "charge" -> m.chargeOpen = !m.chargeOpen
+        "sunroof" -> m.sunroofOpen = !m.sunroofOpen
+        else -> doorOf[part]?.let { m.toggleDoor(it) }
+    }
+}
+
+/** The Filament view, a full stage wide and centred on the sidebar like the prototype's canvas. */
+@Composable
+private fun LiveVehicle(m: Cockpit, viz: Float, progress: Float, onReady: (Boolean) -> Unit, onAnchors: (Map<String, LiveCar.Anchor>) -> Unit, onCar: (LiveCar?) -> Unit) {
+    val st = LocalStage.current
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val car = remember { try { LiveCar(ctx) } catch (t: Throwable) { android.util.Log.w(LiveCar.TAG, "3D failed", t); null } }
+    androidx.compose.runtime.DisposableEffect(car) { onCar(car); onDispose { onCar(null); car?.destroy() } }
+    if (car == null) return
+    val readyNow = androidx.compose.runtime.rememberUpdatedState(onReady)
+    val anchorsNow = androidx.compose.runtime.rememberUpdatedState(onAnchors)
+    androidx.compose.runtime.SideEffect {
+        car.onReady = { readyNow.value(it) }
+        car.onAnchors = { anchorsNow.value(it) }
+        car.stageW = st.w; car.stageH = st.stageH; car.lift = st.dy / 2f
+        car.progress = progress
+        car.setTargets(mapOf(
+            "hood" to m.frunkOpen, "trunk" to m.trunkOpen, "charge" to m.chargeOpen, "sunroof" to m.sunroofOpen,
+        ) + doorOf.mapValues { (_, d) -> m.doorOpen(d) })
+    }
+    LaunchedEffect(m.vehicleId) { onReady(false); car.load(m.vehicleId) }
+    val firstPulse = remember { m.lockPulse }
+    LaunchedEffect(m.lockPulse) { if (m.lockPulse != firstPulse) car.flash() }
+    val p by androidx.compose.runtime.rememberUpdatedState(progress)
+    Abs((viz - st.w) / 2f, 0, st.w, st.stageH, Modifier.pointerInput(car) {
+        awaitEachGesture {
+            val down = awaitFirstDown(requireUnconsumed = false)
+            if (p < 0.9999f) return@awaitEachGesture
+            val slop = 6f * density
+            var moved = false
+            var last = down.position
+            while (true) {
+                val ev = awaitPointerEvent()
+                val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
+                if (!ch.pressed) break
+                if (!moved && (ch.position - down.position).getDistance() > slop) moved = true
+                if (moved) {
+                    car.dragBy((ch.position.x - last.x) / size.width, (ch.position.y - last.y) / size.height)
+                    ch.consume()
+                }
+                last = ch.position
+            }
+            if (moved) car.dragEnd() else car.pick(down.position.x, down.position.y) { togglePart(m, it) }
+        }
+    }) {
+        androidx.compose.ui.viewinterop.AndroidView(
+            factory = { c -> android.view.TextureView(c).also { car.attach(it) } },
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+/** The live car's labels: each rides its part's anchor; doors get one each in the open view. */
+@Composable
+private fun LiveCallouts(m: Cockpit, viz: Float, progress: Float, anchors: Map<String, LiveCar.Anchor>, car: LiveCar?) {
+    val st = LocalStage.current
+    val dx = (viz - st.w) / 2f
+    val interactive = progress >= 0.9999f
+    fun can(i: () -> Unit): () -> Unit = { if (progress <= 0f || interactive) i() }
+    class L(val a: LiveCar.Anchor, val text: String, val compactX: Float?, val alpha: Float, val toggle: () -> Unit) { var y = a.y; var extra = 0f }
+    val ls = mutableListOf<L>()
+    fun label(part: String, text: String, compactX: Float?, alpha: Float, toggle: () -> Unit) {
+        val a = anchors[part] ?: return
+        val fade = if (compactX == null) alpha * a.facing else alpha
+        if (fade > 0.01f) ls += L(a, text, compactX, fade, toggle)
+    }
+    fun oc(open: Boolean) = if (open) "Close" else "Open"
+    if (m.has("frunk")) label("hood", oc(m.frunkOpen), 470f, 1f) { m.frunkOpen = !m.frunkOpen }
+    if (m.has("trunk")) label("trunk", oc(m.trunkOpen), 470f, 1f) { m.trunkOpen = !m.trunkOpen }
+    if (m.has("charge_port")) label("charge", oc(m.chargeOpen), 110f, 1f) { m.chargeOpen = !m.chargeOpen }
+    if (m.has("sunroof") && car?.has("sunroof") == true) label("sunroof", oc(m.sunroofOpen), 470f, 1f) { m.sunroofOpen = !m.sunroofOpen }
+    // Compact: one label for all doors. Open view: one per door, on the side that faces the camera.
+    if (progress < 1f) label("door_fl", oc(m.doorsOpen), 110f, 1f - progress) { m.toggleDoors() }
+    if (progress > 0f) for ((part, d) in doorOf) label(part, oc(m.doorOpen(d)), null, progress) { m.toggleDoor(d) }
+    // The lock sits beside the car in the compact view; the open view keeps the lid and door labels clear of it
+    // (the status bar's lock icon stays).
+    if (progress < 1f) label("lock", if (m.locked) "Unlock" else "Lock", 110f, 1f - progress) { m.toggleLock() }
+    // Beside the car (compact view) labels in one column keep a readable gap; the gap eases out as the view opens.
+    for (col in ls.filter { it.compactX != null }.groupBy { it.compactX }.values) {
+        var last = Float.NEGATIVE_INFINITY
+        for (l in col.sortedBy { it.a.y }) { val y = kotlin.math.max(l.a.y, last + 64f); l.y = l.a.y + (y - l.a.y) * (1 - progress); last = y }
+    }
+    // In the open view a label that would cover another one rises on a longer leader.
+    val placed = mutableListOf<Pair<Float, Float>>() // label centre x, label top
+    for (l in ls.sortedBy { it.a.y - it.a.line }) {
+        fun top() = l.a.y - (l.a.line + l.extra) - 62
+        while (placed.any { (x, t) -> kotlin.math.abs(x - l.a.x) < 110 && kotlin.math.abs(t - top()) < 36 } && l.extra < 76) l.extra += 38
+        placed += l.a.x to top()
+    }
+    for (l in ls) LiveCallout(l.text, l.a.x + dx, l.y, l.a.line + l.extra * progress, l.compactX ?: (l.a.x + dx), progress, l.alpha, can(l.toggle))
+}
+
+/** The prototype's `.vehicle-cargo-callout`: a label over a vertical leader (open view) or a side leader (compact). */
+@Composable
+private fun LiveCallout(label: String, x: Float, y: Float, line: Float, compactX: Float, progress: Float, alpha: Float, toggle: () -> Unit) {
+    val left = compactX * (1 - progress) + x * progress
+    val bottom = y + 31 * (1 - progress)
+    val leader = line * progress
+    val top = bottom - leader - 62
+    if (leader > 0.5f) {
+        Abs(left - 0.5f, top + 62, 1, leader, Modifier.alpha(alpha * progress).background(Brush.verticalGradient(listOf(Color(0x94E8EEF6), Color(0x2EE8EEF6)))))
+        Abs(left - 2.5f, top + 62 + leader - 3, 5, 5, Modifier.alpha(alpha * progress).background(Color(0xB3EBF0F8), CircleShape))
+    }
+    val side = kotlin.math.max(0f, kotlin.math.abs(compactX - x) * (1 - progress) - 66)
+    if (progress < 1f && side > 0.5f) {
+        val right = x > compactX
+        val sx = if (right) left + 66 else left - 66 - side
+        val grad = if (right) listOf(Color(0x94E8EEF6), Color(0x40E8EEF6)) else listOf(Color(0x40E8EEF6), Color(0x94E8EEF6))
+        Abs(sx, top + 31, side, 1, Modifier.alpha(alpha * (1 - progress)).background(Brush.horizontalGradient(grad)))
+        Abs(if (right) sx + side - 3 else sx - 2, top + 29, 5, 5, Modifier.alpha(alpha * (1 - progress)).background(Color(0xB3EBF0F8), CircleShape))
+    }
+    Abs(left - 66, top, 132, 62, Modifier.alpha(alpha).tap(toggle)) {
+        Txt(label, 0, 16, ts(20f, Color(0xFFF1F2F4), lineHeight = 30f, align = TextAlign.Center).copy(shadow = Shadow(Color(0x8C000000), Offset(0f, 1f), 5f)), w = 132)
     }
 }
 
