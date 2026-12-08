@@ -33,9 +33,21 @@ class ManualIndex(val topics: List<ManualTopic>) {
     fun related(question: String, n: Int = 2): List<ManualTopic> {
         val ws = content(question)
         if (ws.isEmpty()) return emptyList()
-        return topics.indices.map { t ->
+        return topics.indices.filter { !topics[it].title.startsWith("Voice") }.map { t ->
             t to ws.sumOf { f -> (if (f.any { has(titleText[t], it) }) 2 else 0) + (if (f.any { has(bodyText[t], it) }) 1 else 0) as Int }
         }.filter { it.second >= 2 }.sortedByDescending { it.second }.take(n).map { topics[it.first] }
+    }
+
+    /**
+     * Lines anywhere in the manual that contain the question's most specific word (the one the manual uses least), with
+     * their section: a last resort when no section matches the whole question ("coolant level check" finds the coolant row).
+     */
+    fun lines(question: String, n: Int = 4): List<Pair<String, String>> {
+        val ws = content(question).flatten().filter { it.length > 3 }.distinct()
+        val counted = ws.map { w -> w to topics.indices.filter { !topics[it].title.startsWith("Voice") }.sumOf { t -> topics[t].body.lines().count { has(" " + flat(it) + " ", w) } } }
+            .filter { it.second > 0 }.sortedBy { it.second }
+        val w = counted.firstOrNull()?.first ?: return emptyList()
+        return topics.filter { !it.title.startsWith("Voice") }.flatMap { t -> t.body.lines().filter { has(" " + flat(it) + " ", w) }.map { t.title to it.removePrefix("- ").replace(" | ", ": ") } }.take(n)
     }
 
     /** True when some topic contains every content word of [question] and at least one of them is in its title. */
@@ -66,7 +78,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
             if (ws.isEmpty() || asked >= 3 && ws.size * 2 < asked) return null
             hits = ranked(ws, optional)
             if (hits.isEmpty()) {
-                val best = topics.indices.map { t -> t to ws.count { f -> f.any { has(titleText[t], it) || has(bodyText[t], it) } } }.maxByOrNull { it.second } ?: return null
+                val best = topics.indices.filter { !topics[it].title.startsWith("Voice") }.map { t -> t to ws.count { f -> f.any { has(titleText[t], it) || has(bodyText[t], it) } } }.maxByOrNull { it.second } ?: return null
                 if (best.second * 3 < ws.size * 2 || best.second == 0) return null
                 hits = listOf(best)
             }
@@ -90,11 +102,16 @@ class ManualIndex(val topics: List<ManualTopic>) {
             val label = " " + flat(if (" | " in l) l.substringBefore(" | ") else if (l.startsWith("## ")) l else "") + " "
             return inner.sumOf { f -> f.maxOf { w -> (if (has(label, w)) 6 else 0) + (if (has(low, w)) 3 else 0) } } +
                 cues.sumOf { c -> (if (has(label, c)) 4 else 0) + (if (has(low, c)) 2 else 0) } +
-                ws.count { f -> f.any { has(low, it) } } + (if (" | " in l) 1 else 0)
+                ws.count { f -> f.any { has(low, it) } } + (if (" | " in l) 1 else 0) +
+                // A sub-heading that names the whole question ("## Tyre pressure") brings the rows under it.
+                (if (l.startsWith("## ") && ws.size >= 2 && ws.all { f -> f.any { has(low, it) } }) 3 else 0)
         }
         val scored = lines.mapIndexed { i, l -> Triple(i, l, lineScore(l)) }
         val best = scored.filter { !it.second.startsWith("WARNING") && !it.second.startsWith("CAUTION") || it.third >= 6 }.maxByOrNull { it.third }
         val picked = when {
+            // "Charging time": every row that carries the kind of value asked for, when the words only name the section.
+            inner.isEmpty() && cues.isNotEmpty() && scored.count { r -> cues.any { has(" " + flat(r.second) + " ", it) } } in 1..4 ->
+                scored.filter { r -> !r.second.startsWith("## ") && cues.any { has(" " + flat(r.second) + " ", it) } }.map { it.second }
             // A question about the topic as a whole ("what gearbox does it have") gets the topic's opening line.
             best == null || best.third <= 1 || best.third < 6 && inner.none { f -> f.any { has(" " + flat(best.second) + " ", it) } } -> scored.filter { " | " in it.second || !it.second.startsWith("## ") }.take(2).map { it.second }
             best.second.startsWith("## ") -> lines.drop(best.first + 1).takeWhile { !it.startsWith("## ") }.take(3)
@@ -117,6 +134,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
     private fun ranked(words: List<List<String>>, optional: List<List<String>> = emptyList()): List<Pair<Int, Int>> {
         if (words.isEmpty()) return topics.indices.map { it to 0 }
         return topics.indices.mapNotNull { t ->
+            if (topics[t].title.startsWith("Voice")) return@mapNotNull null
             if (!words.all { f -> f.any { has(titleText[t], it) || has(bodyText[t], it) } }) return@mapNotNull null
             val score = words.sumOf { f ->
                 f.maxOf { w -> (if (has(titleText[t], w)) 100 else 0) + (if (has(headText[t], w)) 20 else 0) + (bodyText[t].split(" $w").size - 1).coerceAtMost(15) }
@@ -178,7 +196,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
             listOf("which", "what", "type", "kaunsa", "konsa", "kaun", "कौन", "कौनसा", "grade", "spec", "specification") to listOf("specification", "spec", "type", "fluid", "grade", "oil"),
             listOf("often", "interval", "when", "kab", "कब", "change", "replace", "service") to listOf("interval", "every", "change", "replace", "years"),
             listOf("much", "capacity", "litre", "liter", "kitna", "kitni", "कितना", "कितनी") to listOf("capacity", "litres", "l"),
-            listOf("long", "time", "minutes", "hours") to listOf("min", "hours", "time"),
+            listOf("long", "time", "times", "minutes", "hours") to listOf("min ", "hours", "time", "h "),
             listOf("where", "location", "kahan", "kidhar") to listOf("under", "located", "stamped", "inside", "behind"),
             listOf("torque", "tighten", "tightening") to listOf("torque", "nm"),
             listOf("pressure", "inflate") to listOf("normal", "bar", "pressure"),

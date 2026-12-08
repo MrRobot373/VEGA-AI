@@ -147,12 +147,13 @@ private fun Management(m: Cockpit) {
         }
     }
     Txt("GEM AI", 40, 124, ts(16f, Color(0xFF7FA8FF), 600, lineHeight = 20f, spacing = 1.2f))
-    Txt("Answers open questions Gem's rules and the manual can't, using NVIDIA's API. Car actions it suggests still go through Gem's safety rules.",
+    Txt("How Gem understands the driver. The AI model acts only through Gem's own tools, so every car action passes the same safety rules as offline.",
         40, 150, ts(17f, Color(0x99FFFFFF), lineHeight = 23f), w = 920, maxLines = 2)
 
-    Txt("Cloud AI", 40, 222, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
-    pill(250f, 208, 120, "On", ai.enabled) { ai.switchEnabled(true) }
-    pill(382f, 208, 120, "Off", !ai.enabled) { ai.switchEnabled(false) }
+    Txt("Mode", 40, 222, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    for ((k, md) in com.gemai.gemvoice.GemMode.entries.withIndex()) pill(250f + k * 168f, 208, 156, md.label, ai.mode == md) { ai.chooseMode(md) }
+    Txt(ai.mode.detail + if (ai.mode != com.gemai.gemvoice.GemMode.OFFLINE && !ai.hasKey) " Needs an API key (below); until then Gem runs offline." else "",
+        760, 204, ts(14f, Color(0x80FFFFFF), lineHeight = 19f), w = 220, maxLines = 4)
 
     Txt("Model", 40, 302, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
     for ((k, md) in CloudAi.NVIDIA_MODELS.withIndex()) pill(250f + k * 248f, 288, 236, md.label.substringBefore(" ·").removePrefix("Nemotron ").let { "Nemotron $it" }, ai.model == md.id) { ai.chooseModel(md.id) }

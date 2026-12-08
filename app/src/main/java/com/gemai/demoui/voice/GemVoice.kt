@@ -17,11 +17,14 @@ import com.gemai.demoui.model.mapPlaces
 import com.gemai.demoui.model.pageNames
 import com.gemai.gemcar.GemCar
 import com.gemai.demoui.platform.AiSettings
-import com.gemai.gemvoice.AiAnswerer
 import com.gemai.gemvoice.BrainEnv
 import com.gemai.gemvoice.CloudAi
 import com.gemai.gemvoice.GemBrain
-import com.gemai.gemvoice.Kind
+import com.gemai.gemvoice.ActionThread
+import com.gemai.gemvoice.GemAgent
+import com.gemai.gemvoice.GemAssistant
+import com.gemai.gemvoice.GemMode
+import com.gemai.gemvoice.ToolChat
 import com.gemai.gemvoice.ManualIndex
 import com.gemai.gemvoice.Reply
 import com.gemai.gemvoice.nlu.Lang
@@ -64,11 +67,9 @@ class GemVoice(private val m: Cockpit) {
     var wordTick by mutableIntStateOf(0); private set
     var wordSize by mutableIntStateOf(0); private set
     private var mutedJob: Job? = null
-    /** Optional AI model for questions nothing else can answer (cloud when online, on-device otherwise). */
     /** Cloud AI settings and client. The key comes from the encrypted store at request time. */
     val aiSettings by lazy { AiSettings(ctx) }
     val cloud by lazy { CloudAi(models = { aiSettings.models() }, key = { aiSettings.key() }) }
-    private val ai: AiAnswerer? get() = cloud.takeIf { aiSettings.enabled && aiSettings.hasKey }
 
     private val env = object : BrainEnv {
         override val car: GemCar get() = m.vehicle
@@ -190,6 +191,16 @@ class GemVoice(private val m: Cockpit) {
     private val brain: GemBrain by lazy {
         GemBrain(Nlu.load(GemBrain::class.java.getResourceAsStream("/nlu/catalogue.json")!!.bufferedReader().readText()), env)
     }
+    /** Car and app actions run on the main thread even when the AI model is answering on a worker thread. */
+    private val mainThread = object : ActionThread {
+        override fun <T> run(block: () -> T): T =
+            if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper()) block() else kotlinx.coroutines.runBlocking(Dispatchers.Main) { block() }
+    }
+    private val agent by lazy { GemAgent(brain, env, ToolChat { msgs, tools -> cloud.chat(msgs, tools) }, mainThread) }
+    /** Routes each request by the chosen mode (offline engine, hybrid, full AI). */
+    private val assistant by lazy { GemAssistant(brain, mainThread) { agent.takeIf { aiSettings.hasKey } } }
+    /** Who answered the last request, for the overlay: "engine" or "ai". */
+    var answeredBy by mutableStateOf(""); private set
     private val input by lazy { SpeechInput(ctx) }
     private val output by lazy { SpeechOutput(ctx) }
     private var returnJob: Job? = null
@@ -207,7 +218,13 @@ class GemVoice(private val m: Cockpit) {
         input.onError = { e ->
             when (e) {
                 "wake-restart" -> scheduleWake(400)
-                "nomatch" -> { if (phase == VoicePhase.LISTENING || phase == VoicePhase.THINKING) { heard = ""; say(Reply("I didn't catch that.", "सुन नहीं पाई, फिर से बोलिए।"), listenAfter = false) } }
+                "nomatch" -> if (phase == VoicePhase.LISTENING || phase == VoicePhase.THINKING) {
+                    heard = ""
+                    // Silence after Gem asked something (or after a tap): ask once more and keep listening, then stop quietly.
+                    misses++
+                    if (misses == 1) say(Reply(if (awaiting) "Sorry, I didn't hear you. Go ahead." else "I didn't catch that. Go ahead.", "सुन नहीं पाई, फिर से बोलिए।"), listenAfter = true)
+                    else { misses = 0; awaiting = false; phase = VoicePhase.IDLE; level = 0f; brain.cancelPending(); scheduleHide(1500); scheduleWake(800) }
+                }
                 "network" -> { lastError = "Speech recognition needs the offline language pack or a connection."; phase = VoicePhase.IDLE; scheduleHide(4000) }
                 else -> { phase = VoicePhase.IDLE; scheduleHide(2500); scheduleWake(1000) }
             }
@@ -223,14 +240,14 @@ class GemVoice(private val m: Cockpit) {
     fun tap() {
         when (phase) {
             VoicePhase.LISTENING, VoicePhase.SPEAKING, VoicePhase.THINKING -> stop()
-            else -> listen(greet = false)
+            else -> { misses = 0; awaiting = false; listen(greet = false) }
         }
     }
 
     /** Drops the conversation so far (another car is now active). */
     fun forget() {
         if (phase != VoicePhase.IDLE) stop()
-        brain.reset(); reply = null; heard = ""
+        assistant.reset(); reply = null; heard = ""
     }
 
     fun stop() {
@@ -255,32 +272,40 @@ class GemVoice(private val m: Cockpit) {
             visible = true; heard = text
             val r = Reply("SOS cancelled.", "SOS रद्द कर दिया।"); reply = r; say(r, listenAfter = false); return
         }
-        visible = true; heard = text; phase = VoicePhase.THINKING; hideJob?.cancel()
+        visible = true; heard = text; phase = VoicePhase.THINKING; hideJob?.cancel(); misses = 0
         m.viewModelScope.launch {
-            var r = brain.handle(text)
+            modeCommand(text)?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
+            assistant.mode = aiSettings.mode
+            // Offline the engine answers in milliseconds on this thread; the AI model's network round trip runs on a worker.
+            val r = if (aiSettings.mode == GemMode.OFFLINE || !aiSettings.hasKey) assistant.respond(text)
+                else withContext(Dispatchers.IO) { runCatching { assistant.respond(text) }.getOrElse { mainThread.run { brain.handle(text) }.copy(needsAi = false) } }
+            answeredBy = assistant.lastSource
             m.syncCar()
-            if (r.needsAi) r = askAi(text, r)
             show(r)
-            say(r, listenAfter = r.expectReply)
+            // A question back to the driver keeps the microphone open for the answer.
+            say(r, listenAfter = r.expectReply || r.text.trimEnd().endsWith("?"))
         }
     }
 
-    private suspend fun askAi(text: String, fallback: Reply): Reply {
-        // With no model (or no network) a reply the rules already had, such as a manual answer, still stands.
-        val keep = fallback.kind != Kind.UNKNOWN
-        val none = if (keep) fallback.copy(needsAi = false) else fallback.copy(
-            en = "I'm not sure about that one. I can control the car, answer questions from the ${env.vehicleCode} manual, play music or navigate.",
-            hi = "इसका जवाब मेरे पास नहीं है। मैं गाड़ी कंट्रोल कर सकती हूँ, मैनुअल से सवालों के जवाब दे सकती हूँ, म्यूज़िक या नेविगेशन चला सकती हूँ।", needsAi = false)
-        val a = ai ?: return none
-        val answer = withContext(Dispatchers.IO) {
-            runCatching { a.answer(brain.aiPrompt(fallback.lang), fallback.aiContext.orEmpty(), brain.history.toList().dropLast(1), text) }.getOrNull()
+    /** "Switch to offline mode", "use full AI", "which mode are you in". */
+    private fun modeCommand(text: String): Reply? {
+        val t = text.lowercase()
+        if (!Regex("\\bmode\\b|मोड").containsMatchIn(t)) return null
+        if (Regex("which|what|kaun|कौन|current").containsMatchIn(t)) {
+            val md = aiSettings.mode
+            return Reply("I'm in ${md.label} mode. ${md.detail}", "मैं अभी ${md.label} मोड में हूँ।")
         }
-        if (answer.isNullOrBlank()) return if (keep) none else none.copy(
-            en = "I couldn't reach my AI model just now. Ask me about the car and I'll answer from the manual.",
-            hi = "अभी एआई मॉडल से जुड़ नहीं पाई। गाड़ी के बारे में पूछिए, मैनुअल से बताऊँगी।")
-        val r = brain.aiReply(answer, fallback, a.tier)
-        m.syncCar()
-        return r
+        if (!Regex("switch|change|use|go|turn|set|enable|chalu|chalao|karo|लगाओ|करो|चालू").containsMatchIn(t)) return null
+        val md = when {
+            Regex("offline|ऑफलाइन").containsMatchIn(t) -> GemMode.OFFLINE
+            Regex("hybrid|हाइब्रिड").containsMatchIn(t) -> GemMode.HYBRID
+            Regex("\\b(full ai|ai|online)\\b|एआई").containsMatchIn(t) -> GemMode.AI
+            else -> return null
+        }
+        if (md != GemMode.OFFLINE && !aiSettings.hasKey)
+            return Reply("${md.label} mode needs an AI key. Add one in Management, Gem AI. I'll keep using the built-in engine.", "${md.label} मोड के लिए एआई की चाहिए। मैनेजमेंट में जोड़िए।")
+        aiSettings.chooseMode(md)
+        return Reply("Switched to ${md.label} mode.", "${md.label} मोड चालू कर दिया।")
     }
 
     /** A short round trip for the Management screen: (ok, message). */
@@ -292,6 +317,9 @@ class GemVoice(private val m: Cockpit) {
     }
 
     private var listenAfterSpeech = false
+    /** Missed answers in a row (silence), and whether Gem is waiting for an answer to its own question. */
+    private var misses = 0
+    private var awaiting = false
 
     private fun say(r: Reply, listenAfter: Boolean) {
         reply = r; listenAfterSpeech = listenAfter
@@ -338,7 +366,8 @@ class GemVoice(private val m: Cockpit) {
 
     private suspend fun afterSpeech() {
         input.markSpeaking(false)
-        if (listenAfterSpeech) { listenAfterSpeech = false; delay(250); listen(greet = true); return }
+        if (listenAfterSpeech) { listenAfterSpeech = false; awaiting = true; delay(250); listen(greet = true); return }
+        awaiting = false
         phase = VoicePhase.IDLE
         val s = reply?.screen.orEmpty()
         scheduleReturn(if (s.startsWith("manual:")) 8000 else if (s == "notes" || s.startsWith("messages")) 3500 else 1500)

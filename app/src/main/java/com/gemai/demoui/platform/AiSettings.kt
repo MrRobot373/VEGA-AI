@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.gemai.gemvoice.CloudAi
+import com.gemai.gemvoice.GemMode
 import java.security.KeyStore
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
@@ -27,6 +28,17 @@ class AiSettings(context: Context) {
     var hasKey by mutableStateOf(prefs.contains("key")); private set
     /** The last four characters, so the presenter can tell which key is in. */
     var keyHint by mutableStateOf(prefs.getString("hint", "") ?: ""); private set
+
+    /** How Gem understands the driver: built-in engine only, engine plus AI, or AI for everything. */
+    var mode by mutableStateOf(prefs.getString("mode", null)?.let { runCatching { GemMode.valueOf(it) }.getOrNull() }
+        ?: if (prefs.getBoolean("enabled", true)) GemMode.HYBRID else GemMode.OFFLINE); private set
+
+    init {
+        // The fast model with reliable tool use became the default; an earlier saved choice moves to it once.
+        if (!prefs.getBoolean("modelV2", false)) { model = CloudAi.NVIDIA_MODELS.first().id; prefs.edit().putString("model", model).putBoolean("modelV2", true).apply() }
+    }
+
+    fun chooseMode(m: GemMode) { mode = m; enabled = m != GemMode.OFFLINE; prefs.edit().putString("mode", m.name).putBoolean("enabled", enabled).apply() }
 
     fun switchEnabled(on: Boolean) { enabled = on; prefs.edit().putBoolean("enabled", on).apply() }
     fun chooseModel(id: String) { model = id; prefs.edit().putString("model", id).apply() }

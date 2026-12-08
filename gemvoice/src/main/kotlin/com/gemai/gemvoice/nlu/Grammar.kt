@@ -319,7 +319,8 @@ internal object Grammar {
                 "brr", "thand", "ठंड", "sardi", "सर्दी", "warm up the car", "warm the car", "heat up the car", "heat the car", "warm it up", "garam karo", "car warm"))
             return Hit("comfort.cold")
         if (has("heat") && up && !has("seat", "steering", "wheel")) return Hit("hvac.relative.warmer")
-        if (say("i'm hot", "im hot", "boiling", "roasting", "sauna", "like an oven", "an oven", "furnace", "like a furnace", "burning up", "baking", "sweltering", "melting", "i am hot", "feeling hot", "too hot", "too warm", "so hot", "stuffy", "sweating", "garmi", "गर्मी", "गरमी",
+        if (say("stuffy", "humid", "muggy", "suffocating", "ghutan", "घुटन")) return Hit("hvac.mode.fresh")
+        if (say("i'm hot", "im hot", "boiling", "roasting", "sauna", "like an oven", "an oven", "furnace", "like a furnace", "burning up", "baking", "sweltering", "melting", "i am hot", "feeling hot", "too hot", "too warm", "so hot", "sweating", "garmi", "गर्मी", "गरमी",
                 "cool the car", "cool it down", "cool down", "car cool", "thanda karo", "ठंडी करो", "ठंडा करो"))
             return Hit("comfort.hot")
         return null

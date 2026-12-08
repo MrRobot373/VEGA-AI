@@ -56,6 +56,43 @@ class CloudAi(
         return null
     }
 
+    /**
+     * One chat round with tools (OpenAI-compatible function calling). Returns the assistant message object, which holds
+     * either "content" or "tool_calls"; null when every model failed.
+     */
+    fun chat(messages: kotlinx.serialization.json.JsonArray, tools: kotlinx.serialization.json.JsonArray?, maxTokens: Int = 400, timeout: Int = 12000): JsonObject? {
+        val k = key()?.trim().orEmpty()
+        if (k.isEmpty()) { lastError = "No API key"; return null }
+        for (model in models()) {
+            val t0 = System.currentTimeMillis()
+            val body = buildJsonObject {
+                put("model", model); put("temperature", 0.2); put("max_tokens", maxTokens)
+                putJsonObject("chat_template_kwargs") { put("enable_thinking", false) }
+                put("messages", messages)
+                if (tools != null) { put("tools", tools); put("tool_choice", "auto") }
+            }
+            val msg = runCatching { post(k, body, timeout) }.onFailure { lastError = it.message ?: it.javaClass.simpleName }.getOrNull()
+            if (msg != null) { lastModel = model; lastMillis = System.currentTimeMillis() - t0; lastError = null; return msg }
+        }
+        return null
+    }
+
+    private fun post(key: String, body: JsonObject, timeout: Int): JsonObject? {
+        val c = URL(baseUrl.trimEnd('/') + "/chat/completions").openConnection() as HttpURLConnection
+        try {
+            c.requestMethod = "POST"; c.doOutput = true
+            c.connectTimeout = timeout; c.readTimeout = timeout
+            c.setRequestProperty("Authorization", "Bearer $key")
+            c.setRequestProperty("Content-Type", "application/json")
+            c.setRequestProperty("Accept", "application/json")
+            c.outputStream.use { it.write(body.toString().toByteArray()) }
+            val code = c.responseCode
+            if (code !in 200..299) error("HTTP $code " + runCatching { c.errorStream?.bufferedReader()?.readText()?.take(200) }.getOrNull().orEmpty())
+            val json = Json.parseToJsonElement(c.inputStream.bufferedReader().readText()).jsonObject
+            return json["choices"]?.jsonArray?.firstOrNull()?.jsonObject?.get("message") as? JsonObject
+        } finally { c.disconnect() }
+    }
+
     private fun call(key: String, model: String, system: String, context: String, history: List<Pair<String, String>>, question: String): String? {
         val body = buildJsonObject {
             put("model", model)
@@ -91,8 +128,8 @@ class CloudAi(
     companion object {
         const val NVIDIA_URL = "https://integrate.api.nvidia.com/v1"
         val NVIDIA_MODELS = listOf(
-            AiModel("nvidia/nemotron-3-ultra-550b-a55b", "Nemotron Ultra · best answers, about 1 s"),
-            AiModel("nvidia/nemotron-3.5-super-vl-120b-a12b", "Nemotron Super · balanced"),
+            AiModel("nvidia/nemotron-3.5-super-vl-120b-a12b", "Nemotron Super · best for Gem: smart tool use, about 1 s"),
+            AiModel("nvidia/nemotron-3-ultra-550b-a55b", "Nemotron Ultra · largest, slow (5–8 s)"),
             AiModel("nvidia/nemotron-3.5-lightning-30b-a3b", "Nemotron Lightning · fastest, also the automatic fallback"),
         )
 

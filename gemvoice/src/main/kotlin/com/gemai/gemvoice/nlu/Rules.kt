@@ -80,13 +80,15 @@ object Rules {
     }
 
     private val COLD = Regex("^(?:it's|it is|its|it feels|feels)(?: so| very| too| really| quite| a bit| freezing)? (?:cold|chilly|freezing)(?: in here| inside| in the car)?$|^(?:bahut |बहुत )?(?:thand|ठंड) (?:hai|है)$|\\b(?:i am|i'm|im|i feel|feeling)\\b.*\\b(?:cold|chilly|freezing)\\b|(?:mujhe |मुझे )?(?:thand|thandi|ठंड|सर्दी|sardi) (?:lag rahi|lag raha|लग रही|लग रहा)", opt)
-    private val HOT = Regex("^(?:it's|it is|its|it feels|feels)(?: so| very| too| really| quite| a bit| boiling)? (?:hot|warm|stuffy|humid|boiling)(?: in here| inside| in the car)?$|^(?:bahut |बहुत )?(?:garmi|गर्मी|गरमी) (?:hai|है)$|\\b(?:i am|i'm|im|i feel|feeling)\\b.*\\b(?:hot|warm|sweating)\\b|(?:mujhe |मुझे )?(?:garmi|गर्मी|गरमी) (?:lag rahi|lag raha|लग रही|लग रहा|ho rahi|हो रही)", opt)
+    private val STUFFY = Regex("^(?:it's|it is|its|it feels|feels)(?: so| very| too| really| quite| a bit| a little)? (?:stuffy|humid|muggy|suffocating)(?: in here| inside| in the car)?$|(?:ghutan|घुटन) (?:ho rahi|हो रही|lag rahi|लग रही)", opt)
+    private val HOT = Regex("^(?:it's|it is|its|it feels|feels)(?: so| very| too| really| quite| a bit| boiling)? (?:hot|warm|boiling)(?: in here| inside| in the car)?$|^(?:bahut |बहुत )?(?:garmi|गर्मी|गरमी) (?:hai|है)$|\\b(?:i am|i'm|im|i feel|feeling)\\b.*\\b(?:hot|warm|sweating)\\b|(?:mujhe |मुझे )?(?:garmi|गर्मी|गरमी) (?:lag rahi|lag raha|लग रही|लग रहा|ho rahi|हो रही)", opt)
     private val TIRED = Regex("^(?:i am|i'm|im|i feel|feeling|getting)(?: so| very| really| a bit| a little)? (?:tired|sleepy|drowsy|exhausted)\\b|^(?:mujhe |मुझे )?(?:neend|नींद) (?:aa rahi|आ रही)|^(?:i can't|i cannot|cant) keep my eyes open|^(?:main |मैं )?thak (?:gaya|gayi) (?:hoon|hu|hun)|^(?:मैं )?थक (?:गया|गई) (?:हूँ|हूं)", opt)
     private val NEED_STOP = Regex("^(?:i (?:need|want)|i'd like|i would like|let's get|get me)(?: a| some| an)? (coffee|tea|chai|restroom|toilet|washroom|bathroom|break|rest stop|atm|pharmacy|medicine|hospital|doctor)(?: please| now)?$|^(coffee|chai|tea|toilet|washroom) (?:chahiye|चाहिए|peena hai|jana hai)$", opt)
     private val EVERYTHING_OFF = Regex("^(?:please )?(?:turn|switch|shut) (?:off )?(?:everything|it all|all of it)(?: off)?$|^(?:sab|sab kuch|सब|सब कुछ) (?:band|बंद) (?:karo|kar do|करो|कर दो)$", opt)
     private val NOT_NOW = Regex("^(?:not now|later|maybe later|no thanks|no thank you|nothing|nothing else|that's all|thats all|that's it|abhi nahi|abhi nahin|अभी नहीं|baad mein|बाद में|kuch nahi|कुछ नहीं|bas|बस)$", opt)
     private fun comfort(s: String): Parse? = when {
         TIRED.containsMatchIn(s) -> Parse("comfort.tired")
+        STUFFY.containsMatchIn(s) -> Parse("hvac.mode.fresh")
         NOT_NOW.matches(s) -> Parse("dialog.confirm_no")
         EVERYTHING_OFF.matches(s) -> Parse("dialog.ask_off")
         NEED_STOP.matchEntire(s) != null -> NEED_STOP.matchEntire(s)!!.groupValues.drop(1).first { it.isNotBlank() }.lowercase().let { w ->
