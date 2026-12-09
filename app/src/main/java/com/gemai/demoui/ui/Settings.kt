@@ -684,7 +684,7 @@ private fun SettingsDialog(m: Cockpit) {
             id == "powerOff" -> poweredOff = true
             id == "cameraCalibration" -> m.saveSettings(mapOf("cameraCalibration" to true), "Calibration: waiting for a drive · Demo")
             id == "washMode" || id == "towing" -> m.saveSettings(mapOf(id to !m.flag(id)), "$title${if (m.flag(id)) " exited" else " on"} · Demo")
-            else -> m.saveSettings(emptyMap(), "Clear-data flow complete · Demo")
+            else -> m.saveSettings(emptyMap(), "Data cleared · Demo")
         }
     }
     val close = { m.settingsDialog = null }

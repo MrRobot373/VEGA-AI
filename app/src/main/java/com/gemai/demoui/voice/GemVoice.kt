@@ -34,6 +34,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
@@ -251,6 +252,7 @@ class GemVoice(private val m: Cockpit) {
     }
 
     fun stop() {
+        turnId++ // an answer still on its way is dropped
         mutedJob?.cancel()
         input.stop(); output.stop(); phase = VoicePhase.IDLE; level = 0f; scheduleHide(1500); scheduleWake(800)
     }
@@ -273,12 +275,16 @@ class GemVoice(private val m: Cockpit) {
             val r = Reply("SOS cancelled.", "SOS रद्द कर दिया।"); reply = r; say(r, listenAfter = false); return
         }
         visible = true; heard = text; phase = VoicePhase.THINKING; hideJob?.cancel(); misses = 0
+        val id = ++turnId
         m.viewModelScope.launch {
             modeCommand(text)?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
             assistant.mode = aiSettings.mode
             // Offline the engine answers in milliseconds on this thread; the AI model's network round trip runs on a worker.
             val r = if (aiSettings.mode == GemMode.OFFLINE || !aiSettings.hasKey) assistant.respond(text)
-                else withContext(Dispatchers.IO) { runCatching { assistant.respond(text) }.getOrElse { mainThread.run { brain.handle(text) }.copy(needsAi = false) } }
+                // One request at a time: the AI's memory and the car see turns in the order they were spoken.
+                else turnLock.withLock { withContext(Dispatchers.IO) { runCatching { assistant.respond(text) }.getOrElse { mainThread.run { brain.handle(text) }.copy(needsAi = false) } } }
+            // The driver stopped Gem, or spoke again, while this one was thinking: its actions stand, its words don't.
+            if (id != turnId) { m.syncCar(); return@launch }
             answeredBy = assistant.lastSource
             m.syncCar()
             show(r)
@@ -317,6 +323,9 @@ class GemVoice(private val m: Cockpit) {
     }
 
     private var listenAfterSpeech = false
+    /** Bumped for every new request and on stop, so a late answer to an earlier one is not spoken over the next. */
+    private var turnId = 0
+    private val turnLock = kotlinx.coroutines.sync.Mutex()
     /** Missed answers in a row (silence), and whether Gem is waiting for an answer to its own question. */
     private var misses = 0
     private var awaiting = false
@@ -326,7 +335,10 @@ class GemVoice(private val m: Cockpit) {
         phase = VoicePhase.SPEAKING
         input.markSpeaking(true)
         mutedJob?.cancel()
-        if (speakerOn) output.speak(spoken(r.text), r.lang)
+        // Without an installed Hindi voice, a Hindi reply would be read letter by letter by the English voice: speak the
+        // English version instead (the screen still shows the Hindi).
+        val hindiOk = r.lang != Lang.HI || output.hindiAvailable || r.en == r.hi || !Regex("[A-Za-z]{2}").containsMatchIn(r.en)
+        if (speakerOn) output.speak(spoken(if (hindiOk) r.text else r.en), if (hindiOk) r.lang else Lang.EN)
         else mutedJob = m.viewModelScope.launch { delay((1200L + r.text.length * 45L).coerceAtMost(7000L)); afterSpeech() }
     }
 

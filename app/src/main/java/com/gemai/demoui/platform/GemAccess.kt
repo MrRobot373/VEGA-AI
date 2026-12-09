@@ -31,6 +31,8 @@ class GemAccess : AccessibilityService() {
 
     private fun tryJob() {
         val job = pending ?: return
+        // Never act on a stale request: after the time is up, a chat the driver opens by hand is theirs.
+        if (System.currentTimeMillis() > job.until) { pending = null; return }
         val root = rootInActiveWindow ?: return
         if (root.packageName?.toString() != job.pkg) return
         if (job.text != null && !job.typed) {

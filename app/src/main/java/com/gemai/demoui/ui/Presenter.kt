@@ -153,29 +153,29 @@ private fun Management(m: Cockpit) {
     Txt("Mode", 40, 222, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
     for ((k, md) in com.gemai.gemvoice.GemMode.entries.withIndex()) pill(250f + k * 168f, 208, 156, md.label, ai.mode == md) { ai.chooseMode(md) }
     Txt(ai.mode.detail + if (ai.mode != com.gemai.gemvoice.GemMode.OFFLINE && !ai.hasKey) " Needs an API key (below); until then Gem runs offline." else "",
-        760, 204, ts(14f, Color(0x80FFFFFF), lineHeight = 19f), w = 220, maxLines = 4)
+        250, 270, ts(15f, Color(0x80FFFFFF), lineHeight = 20f), w = 710, maxLines = 2)
 
-    Txt("Model", 40, 302, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
-    for ((k, md) in CloudAi.NVIDIA_MODELS.withIndex()) pill(250f + k * 248f, 288, 236, md.label.substringBefore(" ·").removePrefix("Nemotron ").let { "Nemotron $it" }, ai.model == md.id) { ai.chooseModel(md.id) }
+    Txt("Model", 40, 346, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    for ((k, md) in CloudAi.NVIDIA_MODELS.withIndex()) pill(250f + k * 248f, 332, 236, md.label.substringBefore(" ·").removePrefix("Nemotron ").let { "Nemotron $it" }, ai.model == md.id) { ai.chooseModel(md.id) }
     Txt(CloudAi.NVIDIA_MODELS.first { it.id == ai.model }.label.substringAfter("· ", "").replaceFirstChar { it.uppercase() },
-        250, 350, ts(15f, Color(0x80FFFFFF), lineHeight = 20f), w = 700)
+        250, 394, ts(15f, Color(0x80FFFFFF), lineHeight = 20f), w = 700)
 
-    Txt("API key", 40, 406, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
-    Txt(if (ai.hasKey) "Saved on this tablet, ends in ••••${ai.keyHint}" else "No key saved", 250, 380, ts(15f, if (ai.hasKey) Color(0xFF7FD8A6) else Color(0xFFFFB347), lineHeight = 20f), w = 700)
-    Box(Modifier.at(250, 402, 480, 54).clip(RoundedCornerShape(14f.dpx)).background(css("#0e0f11")).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+    Txt("API key", 40, 466, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    Txt(if (ai.hasKey) "Saved on this tablet, ends in ••••${ai.keyHint}" else "No key saved", 250, 432, ts(15f, if (ai.hasKey) Color(0xFF7FD8A6) else Color(0xFFFFB347), lineHeight = 20f), w = 700)
+    Box(Modifier.at(250, 454, 480, 54).clip(RoundedCornerShape(14f.dpx)).background(css("#0e0f11")).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
         if (draft.isEmpty()) BasicText(if (ai.hasKey) "Paste a new key to replace it" else "Paste the NVIDIA API key", style = ts(18f, Color(0x59FFFFFF), lineHeight = 24f))
         BasicTextField(draft, { draft = it.trim() }, Modifier.fillMaxWidth(), textStyle = ts(18f, lineHeight = 24f), cursorBrush = SolidColor(Color.White),
             singleLine = true, visualTransformation = PasswordVisualTransformation())
     }
-    pill(742f, 402, 110, "Save") { if (draft.isNotBlank()) { ai.saveKey(draft); draft = ""; test = null } }
-    pill(864f, 402, 96, "Clear") { ai.clearKey(); draft = ""; test = null }
+    pill(742f, 454, 110, "Save") { if (draft.isNotBlank()) { ai.saveKey(draft); draft = ""; test = null } }
+    pill(864f, 454, 96, "Clear") { ai.clearKey(); draft = ""; test = null }
 
-    Txt("Check", 40, 500, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
-    pill(250f, 486, 200, if (testing) "Testing…" else "Test connection") {
+    Txt("Check", 40, 560, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
+    pill(250f, 546, 200, if (testing) "Testing…" else "Test connection") {
         if (!testing && ai.hasKey) { testing = true; test = null; scope.launch { test = m.voice.testAi(); testing = false } }
         else if (!ai.hasKey) test = false to "Save a key first."
     }
-    test?.let { (ok, msg) -> Txt(msg, 470, 490, ts(17f, if (ok) Color(0xFF7FD8A6) else Color(0xFFFFB4A0), lineHeight = 23f), w = 490, maxLines = 3) }
+    test?.let { (ok, msg) -> Txt(msg, 470, 550, ts(17f, if (ok) Color(0xFF7FD8A6) else Color(0xFFFFB4A0), lineHeight = 23f), w = 490, maxLines = 3) }
 
     Txt("The key is encrypted with the tablet's Android Keystore. It is not part of the app, the APK or the code repository, and is sent only to NVIDIA's API.",
         40, 700, ts(15f, Color(0x80FFFFFF), lineHeight = 21f), w = 920, maxLines = 2)

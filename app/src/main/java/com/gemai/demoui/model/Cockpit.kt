@@ -80,7 +80,9 @@ fun fitRoute(route: MapRoute, viewW: Float = MAP_WIDTH, viewH: Float = MAP_HEIGH
 }
 
 fun arrivalTime(minutes: Int): String {
-    val t = 22 * 60 + 21 + minutes
+    // Real time on a car; the prototype's fixed 22:21 in screenshot tests so the pictures stay comparable.
+    val start = if (android.os.Build.FINGERPRINT.contains("robolectric")) 22 * 60 + 21 else java.time.LocalTime.now().let { it.hour * 60 + it.minute }
+    val t = start + minutes
     return "${((t / 60) % 24).toString().padStart(2, '0')}:${(t % 60).toString().padStart(2, '0')}"
 }
 
@@ -433,7 +435,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         if (carAction(id)) return
         when (id) {
             "glovebox" -> { val open = flag("glovebox"); changeSetting("glovebox", !open); notify(if (open) "Glovebox closed · Demo" else "Glovebox open · Demo") }
-            "saveClip" -> notify(if (pref("dashcam") == "Off") "Turn on Dashcam first" else "Clip-saving flow complete")
+            "saveClip" -> notify(if (pref("dashcam") == "Off") "Turn on Dashcam first" else "Last 60 seconds saved to the dashcam")
             else -> settingsDialog = SettingsDialogState(id, title)
         }
     }
@@ -497,7 +499,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         val now = System.currentTimeMillis()
         reminders.toList().filter { !it.done && it.due <= now }.forEach { r ->
             reminders[reminders.indexOf(r)] = r.copy(done = true)
-            if (!system.fixed) flash("Reminder: ${r.text}")
+            if (!system.fixed) { flash("Reminder: ${r.text}"); if (voiceMade) voice.announce("Reminder: ${r.text}.", "रिमाइंडर: ${r.text}।") }
         }
     }
 

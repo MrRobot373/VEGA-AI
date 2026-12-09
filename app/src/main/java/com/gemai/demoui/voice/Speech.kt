@@ -81,7 +81,7 @@ class SpeechInput(private val context: Context) {
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
-        if (allowLanguageSwitch && android.os.Build.VERSION.SDK_INT >= 33) {
+        if (allowLanguageSwitch && android.os.Build.VERSION.SDK_INT >= 34) {
             // Official API (replaces an unofficial extra Google ignored): detect / switch between Indian English and Hindi
             val langs = arrayListOf("en-IN", "hi-IN")
             putExtra(RecognizerIntent.EXTRA_ENABLE_LANGUAGE_DETECTION, true)
@@ -266,9 +266,14 @@ class SpeechOutput(context: Context) {
     val audio = AssistantAudio(context)
     /** The utterance whose end means "Gem finished talking" (a Bluetooth lead-in is a separate, earlier utterance). */
     @Volatile private var current: String? = null
+    /** A reply asked for before the speech engine finished starting (the first reply after launch). */
+    private var waiting: Pair<String, Lang>? = null
+    private var failed = false
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { status ->
         ready = status == TextToSpeech.SUCCESS
+        failed = !ready
         if (ready) { hindiAvailable = probe(Locale("hi", "IN")); runCatching { tts.setAudioAttributes(audio.attributes) } }
+        waiting?.let { (t, l) -> waiting = null; if (ready) speak(t, l) else onDone() }
     }
 
     private fun probe(l: Locale) = runCatching { tts.isLanguageAvailable(l) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(false)
@@ -285,7 +290,8 @@ class SpeechOutput(context: Context) {
     private fun finished() { current = null; _speaking.value = false; audio.end(); onDone() }
 
     fun speak(text: String, lang: Lang) {
-        if (!ready || text.isBlank()) { onDone(); return }
+        if (text.isBlank() || failed) { onDone(); return }
+        if (!ready) { waiting = text to lang; return }
         tts.language = if (lang == Lang.HI && hindiAvailable) Locale("hi", "IN") else Locale("en", "IN")
         tts.setSpeechRate(rate)
         audio.begin()
@@ -297,6 +303,6 @@ class SpeechOutput(context: Context) {
         } else tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
     }
 
-    fun stop() { runCatching { tts.stop() }; current = null; _speaking.value = false; audio.end() }
+    fun stop() { waiting = null; runCatching { tts.stop() }; current = null; _speaking.value = false; audio.end() }
     fun shutdown() = runCatching { tts.shutdown(); audio.end() }
 }
