@@ -138,7 +138,7 @@ fun ControlBar(m: Cockpit) {
     val st = LocalStage.current
     Abs(0, st.stageH, st.w, 120, Modifier.background(Tok.ControlBar)) {
       Box(Modifier.pos(st.dx, 0)) {
-        DockIcon(R.drawable.ic_model3_icon, 84, m.settingsOpen) { m.toggleSettings() }
+        DockIcon(R.drawable.ic_car_icon, 84, m.settingsOpen) { m.toggleSettings() }
         DockIcon(R.drawable.ic_defrost, 232, m.frontDefrost, warm = true) { m.toggleFrontDefrost() }
         DockIcon(R.drawable.ic_heater, 380, m.rearDefrost, warm = true) { m.toggleRearDefrost() }
         DockIcon(R.drawable.ic_seat1, 528, m.seatOpen && m.selectedSeat == 0) { m.openSeat(0) }

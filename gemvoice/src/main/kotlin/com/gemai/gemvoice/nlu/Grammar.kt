@@ -105,8 +105,9 @@ internal object Grammar {
         Regex("(?:remind me (?:to |about )?|set (?:a )?reminder (?:to |for )?|reminder (?:to |for )?)(.+)").find(light)?.let { m ->
             return Hit("note.reminder", slots = mapOf("body" to m.groupValues[1].trim()))
         }
-        Regex("(?:yaad dila(?:na|o|do|dena)?)").find(light)?.let { return Hit("note.reminder", slots = mapOf("body" to light.trim())) }
-        Regex("(?:take a note|make a note|note down|add a note|write down|save a note(?: with the words)?|note karo|note kar lo|note mein likho|note me likho|note likho|नोट में लिखो|नोट मे लिखो|नोट करो|नोट लिखो|नोट कर लो)[: ]*(?:that )?(.*)").find(light)?.let { m ->
+        Regex("^ (?:please )?(?:set|add|create|make)(?: me)? (?:a |an )?(?:new )?reminder $|^ reminder (?:set|laga\\w*|lagao)(?: karo| kar do| do)? $|^ रिमाइंडर (?:सेट|लगा)\\S*(?: करो| कर दो| दो)? $").find(light)?.let { return Hit("note.reminder", slots = mapOf("body" to "")) }
+        Regex("(?:yaad dila(?:na|o|do|dena)?)|याद दिला|रिमाइंडर|^ i (?:need|have|want) to remember |^ don t let me forget ").find(light)?.let { return Hit("note.reminder", slots = mapOf("body" to light.trim())) }
+        Regex("(?:^ note(?= (?:to|that) )|take a note|make a note|note down|add a note|write down|save a note(?: with the words)?|note karo|note kar lo|note mein likho|note me likho|note likho|नोट में लिखो|नोट मे लिखो|नोट करो|नोट लिखो|नोट कर लो)[: ]*(?:that )?(.*)").find(light)?.let { m ->
             val body = m.groupValues[1].replace(Regex("[ .,;।]*(?:do not do the task now|dont do the task now|don't do it now|kaam abhi mat karna|abhi kaam mat karna|अभी काम मत करना|अभी मत करना)[ .]*$"), "").trim()
             return Hit("note.add", slots = mapOf("body" to body))
         }
@@ -178,9 +179,14 @@ internal object Grammar {
         if (say("one track forward", "one song forward", "track forward", "ek track aage", "ek song aage", "ek gaana aage", "एक गीत आगे", "एक ट्रैक आगे", "एक गाना आगे")) return Hit("media.next")
         if (say("continue audio", "audio continue", "audio jari rakho", "audio jaari rakho", "gaana jari rakho", "gaana jaari rakho", "resume audio", "continue music", "continue the music", "music continue", "music jari rakho", "ऑडियो जारी रखो", "गाना जारी रखो")) return Hit("media.resume")
         if (say("music hold", "audio hold", "hold the music", "hold music", "gaana hold", "music hold karo")) return Hit("media.pause")
-        if (has("next", "skip", "agla", "agle") && !has("meeting", "turn", "exit") || say("change the song", "change the music", "change music", "don't like this song", "dont like this song", "not this song", "another song"))
+        // "Next" and "previous" are about the music only when said as a short command or next to a music word: "my
+        // grandmother is visiting next week" is not a skip.
+        val mediaCtx = has("song", "songs", "track", "tracks", "gaana", "gaane", "gana", "music", "tune", "one", "play", "chalao", "bajao", "lagao", "please", "karo", "kar", "do", "gaana", "गाना", "गाने", "ट्रैक")
+        val shortCmd = t.size <= 3
+        if ((has("next", "agla", "agle") && (mediaCtx || shortCmd) || has("skip") && !has("lunch", "meal", "breakfast", "dinner", "class", "work", "office")) &&
+            !has("meeting", "turn", "exit", "week", "month", "year", "time", "day", "weekend", "station", "stop", "left", "right", "signal", "light", "petrol", "pump", "charger") || say("change the song", "change the music", "change music", "don't like this song", "dont like this song", "not this song", "another song"))
             return Hit("media.next")
-        if (has("previous", "pichla", "pichhla") || say("go back a track", "last song again", "song again", "back a song", "previous track")) return Hit("media.previous")
+        if (has("previous", "pichla", "pichhla") && (mediaCtx || shortCmd) || say("go back a track", "last song again", "song again", "back a song", "previous track")) return Hit("media.previous")
         val musicOnly = t.filter { it !in setOf("music", "play", "some", "the", "a", "please", "something", "on", "resume", "start", "chalao", "bajao", "put", "listen", "want", "to", "little", "kuch", "can", "you", "it's", "too", "quiet", "here", "in") }
         if (has("music") && (off || has("pause")) || say("stop playing", "pause the music", "music rok", "gaana rok")) return Hit("media.pause")
         if (first == "pause" && t.size <= 2) return Hit("media.pause")

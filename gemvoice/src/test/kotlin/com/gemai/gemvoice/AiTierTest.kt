@@ -24,7 +24,7 @@ class AiTierTest {
 
     @Test fun suggestedActionRunsThroughTheRules() {
         val env = FakeEnv(); val b = brain(env)
-        val r = ask(b, Scripted("Let me warm you up.\nACTION: driver seat heat 2"), "I'm shivering a bit")
+        val r = ask(b, Scripted("Let me warm you up.\nACTION: driver seat heat 2"), "my grandmother is visiting next week")
         assertEquals(2, env.car.state.value.comfort.heatDriver)
         assertEquals(Kind.ACTION, r.kind); assertEquals(Tier.CLOUD_AI, r.tier)
         assertTrue(r.text, r.text.startsWith("Let me warm you up.") && "2" in r.text)

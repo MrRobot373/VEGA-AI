@@ -125,6 +125,29 @@ class ManualIndex(val topics: List<ManualTopic>) {
         return ManualAnswer(topic, picked, topicScore)
     }
 
+    /**
+     * A looser [answer] for a sentence already known to be a manual question ("where is the AC cabin filter located",
+     * "wiper blade kaise badlein ghar par"): words the manual never uses are dropped first, then the usual answer is
+     * tried, then the single line that carries the most of the remaining words (the rarest one included).
+     */
+    fun loose(question: String): ManualAnswer? {
+        val all = content(question)
+        val ws = all.filter { f -> topics.indices.any { t -> !topics[t].title.startsWith("Voice") && f.any { has(titleText[t], it) || has(bodyText[t], it) } } }
+        // "Where is the fuse box": when the main thing asked about is not in the manual, a side word must not answer.
+        if (ws.isEmpty() || ws.size < 2 && all.size >= 2 && ws.none { f -> titleText.indices.any { t -> f.any { has(titleText[t], it) } } } || ws.size * 3 < all.size * 2 && ws.size < 2) return null
+        val cue = cueWords(question).joinToString(" ") { it.first() }
+        answer(ws.joinToString(" ") { it.first() } + " " + cue)?.let { return it }
+        if (ws.size >= 3) ws.indices.mapNotNull { d -> answer(ws.filterIndexed { i, _ -> i != d }.joinToString(" ") { it.first() } + " " + cue) }.maxByOrNull { it.score }?.let { return it }
+        val best = topics.indices.filter { !topics[it].title.startsWith("Voice") }.flatMap { t ->
+            topics[t].body.lines().filter { it.isNotBlank() && !it.startsWith("## ") }.map { l ->
+                val low = " " + flat(l) + " "
+                Triple(t, l, ws.count { f -> f.any { has(low, it) } })
+            }
+        }.maxByOrNull { it.third } ?: return null
+        if (best.third < maxOf(2, ws.size - 1)) return null
+        return ManualAnswer(topics[best.first], listOf(best.second), 0)
+    }
+
     private fun content(question: String) = words(question).filter { f -> f.none { it in STOP || it in CUE_WORDS } }
     private fun cueWords(question: String) = words(question).filter { f -> f.any { it in CUE_WORDS } && f.none { it in STOP } }
 
@@ -179,6 +202,9 @@ class ManualIndex(val topics: List<ManualTopic>) {
 
         /** Question and filler words that never help find a topic (English, Hinglish and Hindi). */
         val STOP = setOf(
+            "hona", "karein", "karen", "kahan", "kahaan", "ghar", "par", "pe", "ho", "jaye", "jaaye", "toh", "to", "badalne", "pehle", "baad",
+            "wala", "wali", "matlab", "ismein", "isme", "yourself", "myself", "steps", "step", "located", "inside", "own", "home", "hoga", "hogi",
+            "hai?", "karna", "lagaye", "lagaen", "lagayein", "daalein", "dalein", "dala", "dalna", "check", "kab", "tak", "ya", "aur",
             "what", "whats", "which", "who", "where", "when", "why", "how", "is", "are", "was", "the", "a", "an", "of", "my", "car",
             "vehicle", "im", "ive", "id", "dont", "cant", "whats", "its", "thats", "youre", "isnt", "bit", "little", "really", "very", "feel", "feeling", "does", "do", "did", "need", "needs", "i", "to", "should", "can", "could", "you", "tell", "me", "about", "please",
             "gem", "hey", "it", "its", "for", "in", "on", "this", "that", "there", "be", "any", "and", "or", "with", "if", "at", "by",

@@ -62,10 +62,12 @@ class QaMatrixTest {
         override fun sos(): Boolean { log += "sos"; return true }
         override fun addReminder(text: String, at: LocalDateTime?): Boolean { log += "remind:$text@${at ?: ""}"; return true }
         override fun addNote(text: String): Boolean { log += "note:$text"; return true }
+        override fun removeLastNote(): Boolean { val i = log.indexOfLast { it.startsWith("note:") }; if (i < 0) return false; log.removeAt(i); return true }
+        override fun removeLastReminder(): Boolean { val i = log.indexOfLast { it.startsWith("remind:") }; if (i < 0) return false; log.removeAt(i); return true }
         override fun now(): LocalDateTime = LocalDateTime.of(2026, 12, 7, 18, 30)
     }
 
-    private fun initial(setup: Set<String>): CarState {
+    internal fun initial(setup: Set<String>): CarState {
         var s = CarState()
         if ("unlocked" in setup || "windowsOpen" in setup || "trunkOpen" in setup || "sunroofOpen" in setup) s = s.copy(body = s.body.copy(locked = false))
         if ("windowsOpen" in setup) s = s.copy(windows = Windows(1f, 1f, 1f, 1f))
@@ -114,6 +116,9 @@ class QaMatrixTest {
     /** Phrasings written after the fixes and never tuned on (reported, not enforced). */
     @Test fun heldOut() { if (File("src/test/resources/qa/holdout.tsv").exists()) run("holdout", "holdout_results", "QA held-out", enforce = false) }
 
+    /** Blind set written by another model, never seen while tuning: the accuracy scorecard (reported, not enforced). */
+    @Test fun blind() { if (File("src/test/resources/qa/blind.tsv").exists()) run("blind", "blind_results", "QA blind", enforce = false, outcome = true) }
+
     /** Generated sets (qa/import.py writes them to src/test/resources/qa/external): reported, not enforced. */
     @Test fun external() {
         File("src/test/resources/qa/external").listFiles { f -> f.name.endsWith(".tsv") }?.sorted()?.forEach { f ->
@@ -121,7 +126,7 @@ class QaMatrixTest {
         }
     }
 
-    private fun run(set: String, outName: String, label: String, enforce: Boolean = true) {
+    private fun run(set: String, outName: String, label: String, enforce: Boolean = true, outcome: Boolean = false) {
         val nlu = Nlu.load(File("src/main/resources/nlu/catalogue.json").readText())
         val rows = File("src/test/resources/qa/$set.tsv").readLines().drop(1).filter { it.isNotBlank() }.map { it.split('\t') }
         val out = StringBuilder("id\tfeature\tcommand\tstyle\tlang\tsetup\tsaid\texpect\tresult\twhy\tintent\tkind\tscreen\treply_en\treply_hi\tchanged\tapps\n")
@@ -149,14 +154,15 @@ class QaMatrixTest {
             val bad = mutableListOf<String>()
             for (tok in expect.split(';').map { it.trim() }.filter { it.isNotEmpty() }) {
                 when {
-                    tok.startsWith("i=") -> if (!Regex("^(?:${tok.removePrefix("i=")})").containsMatchIn(rep.intent)) why += "understood as '${rep.intent.ifBlank { "nothing" }}', expected ${tok.removePrefix("i=")}"
+                    tok.startsWith("i=") -> if (!(outcome && expect.contains(Regex("(^|;)\\s*(st|log)="))) && !Regex("^(?:${tok.removePrefix("i=")})").containsMatchIn(rep.intent)) why += "understood as '${rep.intent.ifBlank { "nothing" }}', expected ${tok.removePrefix("i=")}"
                     tok.startsWith("k=") -> if (rep.kind.name !in tok.removePrefix("k=").split('|')) why += "reply was ${rep.kind}, expected ${tok.removePrefix("k=")}"
                     tok.startsWith("st=") -> {
-                        val m = Regex("([\\w.]+)\\s*(==|!=|>|<)\\s*(.+)").find(tok.removePrefix("st="))
-                        if (m == null) { bad += "bad st: $tok"; continue }
-                        val (p, op, v) = m.destructured
-                        if (after[p] == null) { bad += "no car field '$p'"; continue }
-                        if (!check(p, op, v.trim(), after)) why += "car $p is ${after[p] ?: "?"}, expected $op ${v.trim()}"
+                        // "a>20|b>0": any one alternative holding is enough.
+                        val alts = tok.removePrefix("st=").split('|').map { Regex("([\\w.]+)\\s*(==|!=|>|<)\\s*(.+)").find(it.trim()) }
+                        if (alts.any { it == null }) { bad += "bad st: $tok"; continue }
+                        if (alts.any { after[it!!.groupValues[1]] == null }) { bad += "no car field in '$tok'"; continue }
+                        if (alts.none { val (p, op, v) = it!!.destructured; check(p, op, v.trim(), after) })
+                            why += alts.joinToString(" or ") { val (p, op, v) = it!!.destructured; "car $p is ${after[p] ?: "?"}, expected $op ${v.trim()}" }
                     }
                     tok.startsWith("log=") -> if (env.log.none { it.contains(tok.removePrefix("log="), true) }) why += "app was not asked to '${tok.removePrefix("log=")}'"
                     tok.startsWith("has=") -> if (tok.removePrefix("has=").split('|').none { rep.en.contains(it, true) || rep.hi.contains(it, true) }) why += "reply doesn't mention ${tok.removePrefix("has=")}"

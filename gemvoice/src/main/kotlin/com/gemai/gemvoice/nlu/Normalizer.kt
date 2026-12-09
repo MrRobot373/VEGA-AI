@@ -62,7 +62,10 @@ object Normalizer {
     fun stripWake(s: String): String {
         val t = s.trim()
         val lower = t.lowercase()
-        return if (WAKE_NAMES.none { it in lower }) t else WAKE.replace(t, "").trim()
+        if (WAKE_NAMES.none { it in lower }) return t
+        // "…please gem": the name at the end is a vocative, not part of the request
+        val tail = Regex("[\\s,]+(?:gem|jem|जेम)[\\s.!?]*$", RegexOption.IGNORE_CASE)
+        return WAKE.replace(t, "").trim().let { u -> if (u.split(' ').size >= 3) tail.replace(u, "").trim() else u }
     }
 
     private const val PUNCT = "?!,;:\"()।|"
@@ -131,8 +134,14 @@ object Normalizer {
     private val CONTACTS_NOISE = Regex("\\s+(?:from|in)\\s+(?:the |my )?contacts?(?: list)?\\b|\\s+(?:contacts?|संपर्क सूची|कॉन्टैक्ट्स?)\\s+(?:mein se|में से|se|से)\\b|\\s+(?:contacts?|संपर्क सूची) (?:mein|में)\\b", RegexOption.IGNORE_CASE)
     /** "Haan exactly, achha meri side 17 kar do": drop the opening interjections when a command follows. */
     private val PREFIX = Regex("^\\s*(?:(?:we are|we're) (?:doing|driving|going|moving)[^,;]*[,;]|before i stop[,;]?|(?:the )?car (?:is )?moving[,;]|कार मूविंग है,|स्टॉप से पहले|just to confirm what i want|uh,? sorry,? let me be clear|let me be clear|confirm kar raha hoon|स्पष्ट कर रहा हूँ|arey,? uh,? mera matlab hai|arey uh,? mera matlab hai|yaar|ठीक है gem|i only need a verbal answer|before changing anything|before touching any control,? answer this|kuch change mat karo,? bas|koi control badalne se pehle batao|कोई नियंत्रण बदलने से पहले बताओ)\\s*[:,]?\\s*", RegexOption.IGNORE_CASE)
+    /** "Umm", "ok so", "well": hesitation before a command carries no meaning. */
+    private val FILLER_LEAD = Regex("^(?:(?:u+m+|u+h+|h+m+|e+r+|ok(?:ay)? so|so|well|listen|acha so|achha so|to|bhai|bhaiya|yaar|yar|arre|arey|अरे|भाई|यार)[\\s,.]+)+", RegexOption.IGNORE_CASE)
+    /** "Can you call mom", "could you please open the boot", "I want you to…": a polite request is a request. */
+    private val POLITE_LEAD = Regex("^(?:(?:can|could|would|will) you(?: please| kindly)?|(?:please )?kindly|i (?:want|need|would like|'d like) you to|i'd like you to)\\s+(?=\\S+\\s+\\S)", RegexOption.IGNORE_CASE)
     fun stripLead(s0: String, allowed: Boolean): String {
-        val s = PREFIX.replace(s0, "").ifBlank { s0 }
+        var s = PREFIX.replace(s0, "").ifBlank { s0 }
+        FILLER_LEAD.find(s.trim())?.let { m -> val rest = s.trim().substring(m.range.last + 1).trim(); if (rest.split(Regex("\\s+")).size >= 2) s = rest }
+        POLITE_LEAD.find(s.trim())?.let { m -> val rest = s.trim().substring(m.range.last + 1).trim(); if (!Regex("^(?:tell|hear|see|help|do|repeat|say|explain|show)\\b", RegexOption.IGNORE_CASE).containsMatchIn(rest)) s = rest }
         if (!allowed) return s
         val m = LEAD.find(s.trim()) ?: return s
         val rest = s.trim().substring(m.range.last + 1).trim()
@@ -163,14 +172,21 @@ object Normalizer {
             val next = words.getOrNull(i + 1)
             val nextUnit = next?.let { UNIT_WORDS[it] }
             val prevIsLevel = pre.lastOrNull() == "level" || pre.lastOrNull() == "स्तर"
-            val n: Double? = w.toDoubleOrNull()
+            val n0: Double? = w.toDoubleOrNull()
                 ?: EN_NUM[w]?.let { base ->
                     // "twenty two" -> 22
                     val units = next?.let { EN_NUM[it] }
                     if (base in 20..90 && base % 10 == 0 && units != null && units in 1..9) { i++; (base + units).toDouble() } else base.toDouble()
                 }
                 ?: HI_NUM[w]?.takeIf { nextUnit != null || prevIsLevel || (w.length > 3 && w != "saath" && w != "साठ") }?.toDouble()
-            if (n == null && Lexicon.singles[w]?.firstOrNull() == "half") quantities += Quantity(50.0, "percent")
+            if (n0 == null && Lexicon.singles[w]?.firstOrNull() == "half") quantities += Quantity(50.0, "percent")
+            // "twenty three point five", "22 point 5": one decimal place
+            var n1 = n0
+            if (n1 != null && words.getOrNull(i + 1) == "point") {
+                val d = words.getOrNull(i + 2)?.let { it.toIntOrNull() ?: EN_NUM[it] }
+                if (d != null && d in 0..9) { n1 += d / 10.0; i += 2 }
+            }
+            val n = n1
             if (n != null) {
                 val unit = words.getOrNull(i + 1)?.let { UNIT_WORDS[it] }
                 quantities += Quantity(n, unit)

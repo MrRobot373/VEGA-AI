@@ -230,7 +230,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     fun parse(text: String): Parse {
         val n = Normalizer.normalize(text)
         if (n.light.isBlank()) return Parse("assistant.greet", lang = n.lang, text = text, slots = mapOf("wakeOnly" to "true"))
-        if (!looksCompound(n)) grammar(n, text)?.let { return arbitrate(it, n, text) }
+        Rules.early(n)?.let { return it.copy(lang = n.lang, text = text, quantities = n.quantities, source = "rules", confidence = 0.9) }
+        if (!looksCompound(n)) grammar(n, text)?.takeIf { g -> !(g.intent.startsWith("media.") && CAR_NOUNS.containsMatchIn(n.light)) }?.let { return arbitrate(it, n, text) }
         return base(n, text)
     }
 
@@ -292,9 +293,9 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         if ("and" in n.tokens) {
             val pieces = n.light.split(Regex("\\s+(?:and|aur|और|then|also)\\s+")).filter { it.isNotBlank() }
             val comps = pieces.map { p -> Normalizer.normalize(p).tokens.filter { it in COMPONENTS }.toSet() }
-            val framed = pieces.map { Grammar.match(Normalizer.normalize(it)) }
+            val framed = pieces.map { val pn = Normalizer.normalize(it); Grammar.match(pn)?.intent ?: Rules.match(pn)?.intent }
             if (pieces.size >= 2 && (comps.all { it.isNotEmpty() } && comps.zipWithNext().all { (a, b) -> a != b } ||
-                    framed.all { it != null } && framed.map { it!!.intent }.distinct().size == framed.size)) {
+                    framed.all { it != null } && framed.distinct().size == framed.size)) {
                 val parsed = pieces.map { parseSingle(Normalizer.normalize(it), it) }
                 if (parsed.all { !it.isUnknown && !it.confirm && it.confidence >= THRESHOLD }) {
                     return Parse("compound", parts = parsed, confidence = parsed.minOf { it.confidence }, source = "compound", lang = n.lang, text = text)
@@ -329,12 +330,56 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     }
 
     private fun parseSingle(n: Normalized, text: String): Parse {
-        grammar(n, text)?.let { return it }
+        // "pichli glass ki fog hata do": "pichli" (previous) about the rear glass is not the previous track.
+        grammar(n, text)?.let { g -> if (!(g.intent.startsWith("media.") && CAR_NOUNS.containsMatchIn(n.light))) return g }
         Rules.match(n)?.let { return it.copy(lang = n.lang, text = text, quantities = n.quantities, color = n.color) }
         return retrieve(n, text)
     }
 
-    private fun retrieve(n: Normalized, text: String): Parse {
+    /** Gem's trained classifier; null when the model file isn't bundled. */
+    var model: IntentModel? = bundledModel
+
+    /** Intents that are only usable with a slot the rules pull out (a name, a place, a song, a message). */
+    private val needsSlot: Set<String> = entries.groupBy { it.intent }.filter { (_, es) -> es.all { e -> e.ex.values.flatten().all { '{' in it } } }.keys + RULE_SLOTTED + contactIntents
+
+    private fun retrieve(n: Normalized, text: String): Parse = consult(n, text, retrieveWords(n, text))
+
+    /**
+     * The word match ([retrieveWords]) knows the catalogue's phrasings; the trained model knows how people actually say
+     * things. A sure word match stands. Otherwise the model can firm up a weak match it agrees with, replace a weak or
+     * missing one, or say the sentence is a manual question, chatter or something no car can do.
+     */
+    private fun consult(n: Normalized, text: String, r: Parse): Parse {
+        val m = model ?: return r
+        if (n.tokens.isEmpty() || r.intent == "dialog.ask_seat") return r
+        if (!r.isUnknown && !r.confirm && r.confidence >= SURE) return r
+        val g = m.classify(n)
+        if (!r.isUnknown && g.label == r.intent) return if (g.p >= 0.5) r.copy(confirm = false, altId = null, confidence = maxOf(r.confidence, g.p), source = "retrieval+model") else r
+        if (g.label.startsWith("_")) {
+            return if (g.p >= 0.55 && (r.isUnknown || r.confirm || r.confidence < ACT + 0.1))
+                Parse(Parse.UNKNOWN, confidence = r.confidence, source = "model", lang = n.lang, text = text, quantities = n.quantities, color = n.color, slots = mapOf("kind" to g.label))
+            else r
+        }
+        val need = when { r.isUnknown -> 0.5; r.confirm -> 0.6; else -> 0.85 }
+        if (g.p < need || g.label in needsSlot) return r
+        return fromModel(g, n, text) ?: r
+    }
+
+    private fun fromModel(g: IntentModel.Guess, n: Normalized, text: String): Parse? {
+        val es = entries.filter { it.intent == g.label }
+        if (es.isEmpty()) return if (g.label in MODEL_ONLY) Parse(g.label, confidence = g.p, source = "model", lang = n.lang, text = text, quantities = n.quantities, color = n.color) else null
+        val mention = mentionOf(n.tokens)
+        val zone = resolveZone(g.label, mention) ?: es.firstOrNull { it.zone != null && zonesByIntent[g.label].isNullOrEmpty() }?.zone
+        val e = es.firstOrNull { it.zone == zone } ?: es.first()
+        val action = e.type == "Control" && !g.label.startsWith("assistant.")
+        val alt = g.second?.takeIf { action && g.p2 >= g.p * 0.6 && !it.startsWith("_") }?.let { a -> entries.firstOrNull { it.intent == a } }
+        return Parse(g.label, zone = zone ?: e.zone, needsZone = zonesByIntent[g.label]?.isNotEmpty() == true && zone == null && e.zone == null,
+            confidence = g.p, source = "model", catalogueId = e.id, lang = n.lang, text = text, quantities = n.quantities, color = n.color,
+            slots = if (mention != null) mapOf("mention" to mention.name) else emptyMap(),
+            confirm = action && (g.p < 0.7 || alt != null), altId = alt?.id)
+    }
+
+    private fun retrieveWords(n: Normalized, text: String): Parse {
         val mention = mentionOf(n.tokens)
         // "adjust my seat" / "driver seat theek karo": target known or defaulted, adjustment unknown -> ask
         if ("seat" in n.tokens && "change" in n.tokens && n.tokens.none { it in SEAT_AXES }) {
@@ -458,6 +503,11 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
 
     companion object {
         const val THRESHOLD = 0.36
+        /** Commands the rules handle that have no catalogue entry but need no slot, so the model may name them directly. */
+        private val CAR_NOUNS = Regex("\\b(?:glass|windows?|windshield|windscreen|shisha|sheesha|fog|mist|seat|door|darwaza|ac|temperature|temp|wiper|mirror|boot|trunk|dikki|sunroof|headlights?)\\b|शीशा|शीशे|खिडकी|दरवाजा|सीट|वाइपर")
+        val MODEL_ONLY = setOf("assistant.weather", "comfort.cold", "comfort.hot", "comfort.tired", "dialog.ask_help", "dialog.ask_off",
+            "ivi.call_back", "ivi.recent_calls", "ivi.where", "media.like", "media.now_playing")
+        val bundledModel: IntentModel? by lazy { Nlu::class.java.getResourceAsStream("/nlu/intent-model.bin")?.use { IntentModel.load(it) } }
         const val OOV_DF = 3.0
         /** Commands catalogued without per-window variants that still act on one window ("which window?"). */
         /** Slot commands that [Rules] extract themselves (place / contact). */

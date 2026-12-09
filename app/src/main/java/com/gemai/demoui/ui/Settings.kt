@@ -93,7 +93,7 @@ import kotlin.math.roundToInt
 private val Fg = css("#e7e9ed")
 private val navIcons = listOf(
     R.drawable.ic_quick_controls, R.drawable.ic_steering_wheel_small, R.drawable.ic_lights, R.drawable.ic_lock,
-    R.drawable.ic_display, R.drawable.ic_model3_icon_small, R.drawable.ic_safety_and_security, R.drawable.ic_service,
+    R.drawable.ic_display, R.drawable.ic_car_icon_small, R.drawable.ic_safety_and_security, R.drawable.ic_service,
     R.drawable.ic_seat1, R.drawable.ic_defrost, R.drawable.ic_power, R.drawable.ic_adjustments,
 )
 
