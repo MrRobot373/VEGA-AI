@@ -1,0 +1,14 @@
+{
+  "volume.set/hi/3": [
+    {"text": "वॉल्यूम सत्ताईस पर प्लीज़", "style": "stt", "slots": {"value": 27}},
+    {"text": "हम्म वॉल्यूम चौंसठ करो", "style": "stt", "slots": {"value": 64}},
+    {"text": "साउंड लेवल तीन करो", "style": "stt", "slots": {"value": 3}},
+    {"text": "ठीक छियालीस परसेन्ट करो", "style": "absolute", "slots": {"value": 46}},
+    {"text": "सीधा इक्कीस परसेन्ट रखो", "style": "absolute", "slots": {"value": 21}},
+    {"text": "सबसे तेज़ वॉल्यूम सौ", "style": "extreme", "slots": {"value": 100}},
+    {"text": "पूरी खामोश वॉल्यूम शून्य", "style": "extreme", "slots": {"value": 0}},
+    {"text": "वॉल्यूम सत्रह करो जेम", "style": "direct", "slots": {"value": 17}},
+    {"text": "आवाज़ उनतालीस पर रखो", "style": "direct", "slots": {"value": 39}},
+    {"text": "प्लीज़ वॉल्यूम बावन करो", "style": "polite", "slots": {"value": 52}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "media.play/hi/3": [
+    {"text": "गेरुआ गाना चलाओ", "style": "stt", "slots": {"query": "गेरुआ", "kind": "song"}},
+    {"text": "हम्म आतिफ असलम के गाने", "style": "stt", "slots": {"query": "आतिफ असलम", "kind": "artist"}},
+    {"text": "एक सूफी गाना सुनाओ प्लीज़", "style": "stt", "slots": {"query": "सूफी", "kind": "genre"}},
+    {"text": "ट्रैफिक में नाचने का मन है", "style": "feeling", "slots": {}},
+    {"text": "बच्चे के लिए लोरी चाहिए", "style": "feeling", "slots": {"query": "लोरी", "kind": "genre"}},
+    {"text": "कुन फया कुन अभी लगा दो", "style": "direct", "slots": {"query": "कुन फया कुन", "kind": "song"}},
+    {"text": "रॉक ऑन एल्बम चलाओ", "style": "direct", "slots": {"query": "रॉक ऑन", "kind": "album"}},
+    {"text": "मेरी फोकस प्लेलिस्ट शुरू करो", "style": "direct", "slots": {"query": "फोकस", "kind": "playlist"}},
+    {"text": "जेम प्लीज़ एक कव्वाली सुनाओ", "style": "polite", "slots": {"query": "कव्वाली", "kind": "genre"}},
+    {"text": "स्पॉटिफाई पर इंडि चलाओ हाँ", "style": "stt", "slots": {"query": "इंडि", "kind": "genre", "app": "spotify"}}
+  ]
+}
