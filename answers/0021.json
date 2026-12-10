@@ -1,0 +1,41 @@
+{
+  "hvac.defrost/hi/1": [
+    {"text": "आगे का डीफ़्रॉस्ट चालू करो", "style": "direct", "slots": {"target": "front", "state": "on"}},
+    {"text": "पीछे का डीमिस्ट बंद", "style": "direct", "slots": {"target": "rear", "state": "off"}},
+    {"text": "विंडस्क्रीन साफ़ करो", "style": "direct", "slots": {"target": "front", "state": "on"}},
+    {"text": "पिछला हीटर बंद करो", "style": "direct", "slots": {"target": "rear", "state": "off"}},
+    {"text": "सामने वाला डीमिस्टर चलाओ", "style": "direct", "slots": {"target": "front", "state": "on"}},
+    {"text": "पीछे के शीशे पर हीट चालू", "style": "direct", "slots": {"target": "rear", "state": "on"}},
+    {"text": "प्लीज़ आगे का शीशा डीफ़्रॉस्ट करो", "style": "polite", "slots": {"target": "front", "state": "on"}},
+    {"text": "ज़रा पीछे का डीमिस्ट बंद कर दो ना", "style": "polite", "slots": {"target": "rear", "state": "off"}},
+    {"text": "क्या आगे का काँच साफ़ कर दोगे", "style": "polite", "slots": {"target": "front", "state": "on"}},
+    {"text": "कृपया पिछला हीटर रोक दो", "style": "polite", "slots": {"target": "rear", "state": "off"}},
+    {"text": "प्लीज़ पीछे का डीमिस्टर चालू कर दो", "style": "polite", "slots": {"target": "rear", "state": "on"}},
+    {"text": "ज़रा आगे का डीफ़्रॉस्ट बंद कर दीजिए", "style": "polite", "slots": {"target": "front", "state": "off"}},
+    {"text": "सामने का डीफ़्रॉस्ट चालू उम्म", "style": "stt", "slots": {"target": "front", "state": "on"}},
+    {"text": "पीछे का डीमिस्ट बंद अच्छा यार", "style": "stt", "slots": {"target": "rear", "state": "off"}},
+    {"text": "विंडस्क्रीन साफ़ उम्म", "style": "stt", "slots": {"target": "front", "state": "on"}},
+    {"text": "पिछले काँच की हीट बंद अच्छा", "style": "stt", "slots": {"target": "rear", "state": "off"}},
+    {"text": "पीछे की खिड़की चालू उम्म", "style": "stt", "slots": {"target": "rear", "state": "on"}},
+    {"text": "सामने का डीमिस्टर बंद अच्छा", "style": "stt", "slots": {"target": "front", "state": "off"}},
+    {"text": "आगे के शीशे से सड़क दिख नहीं रही", "style": "feeling", "slots": {"target": "front", "state": "on"}},
+    {"text": "पिछला शीशा बिल्कुल सफ़ेद है", "style": "feeling", "slots": {"target": "rear", "state": "on"}},
+    {"text": "विंडस्क्रीन पर कोहरा जम गया", "style": "feeling", "slots": {"target": "front", "state": "on"}},
+    {"text": "पीछे का शीशा धुंधला है ट्रैफ़िक नहीं दिखता", "style": "feeling", "slots": {"target": "rear", "state": "on"}},
+    {"text": "आगे का काँच दूध जैसा हो गया", "style": "feeling", "slots": {"target": "front", "state": "on"}},
+    {"text": "बारिश में पिछली खिड़की पर धुंध", "style": "feeling", "slots": {"target": "rear", "state": "on"}},
+    {"text": "आगे का डीफ़्रॉस्ट बंद मत करना", "style": "negation", "slots": {"target": "front", "state": "on"}},
+    {"text": "पीछे का डीमिस्टर चालू मत करो", "style": "negation", "slots": {"target": "rear", "state": "off"}},
+    {"text": "विंडस्क्रीन का हीटर चालू ही रहने दो", "style": "negation", "slots": {"target": "front", "state": "on"}},
+    {"text": "पीछे का शीशा साफ़ मत करो", "style": "negation", "slots": {"target": "rear", "state": "off"}},
+    {"text": "आगे का डीमिस्ट चलता रहने दो", "style": "negation", "slots": {"target": "front", "state": "on"}},
+    {"text": "पिछले हीटर को हाथ मत लगाना", "style": "negation", "slots": {"target": "rear", "state": "off"}}
+  ],
+  "hvac.defrost/hi/2": [
+    {"text": "प्लीज़ पीछे के शीशे की हीट चालू करो", "style": "polite", "slots": {"target": "rear", "state": "on"}},
+    {"text": "विंडस्क्रीन डीमिस्ट बंद उम्म", "style": "stt", "slots": {"target": "front", "state": "off"}},
+    {"text": "आगे का काँच दूध है कुछ दिखता नहीं", "style": "feeling", "slots": {"target": "front", "state": "on"}},
+    {"text": "पीछे का डीमिस्टर बंद मत करना", "style": "negation", "slots": {"target": "rear", "state": "on"}},
+    {"text": "पिछली खिड़की का डीफ़्रॉस्ट बंद", "style": "direct", "slots": {"target": "rear", "state": "off"}}
+  ]
+}

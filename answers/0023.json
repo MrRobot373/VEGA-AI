@@ -1,0 +1,41 @@
+{
+  "hvac.auto/hi/1": [
+    {"text": "ऑटो क्लाइमेट चालू", "style": "direct", "slots": {"state": "on"}},
+    {"text": "ऑटोमैटिक मोड बंद", "style": "direct", "slots": {"state": "off"}},
+    {"text": "क्लाइमेट को खुद चलने दो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "ऑटो हटाओ मैं खुद करूँगा", "style": "direct", "slots": {"state": "off"}},
+    {"text": "ऑटो मोड चालू करो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "मैन्युअल पर ले जाओ", "style": "direct", "slots": {"state": "off"}},
+    {"text": "क्लाइमेट ऑटोमैटिक कर", "style": "direct", "slots": {"state": "on"}},
+    {"text": "ऑटो से बाहर निकल", "style": "direct", "slots": {"state": "off"}},
+    {"text": "प्लीज़ क्लाइमेट ऑटो पर रख दो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "ज़रा ऑटो बंद कर दो ना", "style": "polite", "slots": {"state": "off"}},
+    {"text": "क्या यह खुद संभाल लेगा", "style": "polite", "slots": {"state": "on"}},
+    {"text": "कृपया ऑटोमैटिक छोड़ दो", "style": "polite", "slots": {"state": "off"}},
+    {"text": "ज़रा ऑटो स्टार्ट कर दीजिए", "style": "polite", "slots": {"state": "on"}},
+    {"text": "प्लीज़ ऑटोमैटिक हटा दो", "style": "polite", "slots": {"state": "off"}},
+    {"text": "क्लाइमेट ऑटो को दे दो प्लीज़", "style": "polite", "slots": {"state": "on"}},
+    {"text": "ज़रा ऑटो मोड रोक दो यार", "style": "polite", "slots": {"state": "off"}},
+    {"text": "ऑटो क्लाइमेट चालू उम्म", "style": "stt", "slots": {"state": "on"}},
+    {"text": "ऑटोमैटिक बंद अच्छा यार", "style": "stt", "slots": {"state": "off"}},
+    {"text": "खुद चलने दो उम्म", "style": "stt", "slots": {"state": "on"}},
+    {"text": "ऑटो मोड छोड़ दो अच्छा", "style": "stt", "slots": {"state": "off"}},
+    {"text": "क्लाइमेट ऑटोमैटिक उम्म", "style": "stt", "slots": {"state": "on"}},
+    {"text": "मैन्युअल मोड अच्छा", "style": "stt", "slots": {"state": "off"}},
+    {"text": "ऑटो चालू उम्म", "style": "stt", "slots": {"state": "on"}},
+    {"text": "ऑटो बंद मत करना", "style": "negation", "slots": {"state": "on"}},
+    {"text": "ऑटोमैटिक स्टार्ट मत करो", "style": "negation", "slots": {"state": "off"}},
+    {"text": "ऑटो चलता रहने दो", "style": "negation", "slots": {"state": "on"}},
+    {"text": "ऑटो पर मत ले जाना", "style": "negation", "slots": {"state": "off"}},
+    {"text": "ऑटोमैटिक क्लाइमेट चलने दो", "style": "negation", "slots": {"state": "on"}},
+    {"text": "ऑटो नहीं चाहिए रहने दो", "style": "negation", "slots": {"state": "off"}},
+    {"text": "ऑटो को बंद मत होने देना", "style": "negation", "slots": {"state": "on"}}
+  ],
+  "hvac.auto/hi/2": [
+    {"text": "प्लीज़ ऑटो को संभालने दो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "ऑटो बंद उम्म", "style": "stt", "slots": {"state": "off"}},
+    {"text": "ऑटोमैटिक मोड बंद मत करना", "style": "negation", "slots": {"state": "on"}},
+    {"text": "ऑटो क्लाइमेट चलाओ", "style": "direct", "slots": {"state": "on"}},
+    {"text": "मैन्युअल क्लाइमेट करो", "style": "direct", "slots": {"state": "off"}}
+  ]
+}

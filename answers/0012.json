@@ -1,0 +1,14 @@
+{
+  "hvac.fan.set/hi/3": [
+    {"text": "पंखा चार पर उम्म", "style": "stt", "slots": {"level": 4, "zone": "unspecified"}},
+    {"text": "मेरी तरफ ब्लोअर शून्य अच्छा यार", "style": "stt", "slots": {"level": 0, "zone": "driver"}},
+    {"text": "पीछे पंखा ठीक पाँच", "style": "absolute", "slots": {"level": 5, "zone": "rear"}},
+    {"text": "बाईं तरफ स्तर दो", "style": "absolute", "slots": {"level": 2, "zone": "passenger"}},
+    {"text": "पंखा पूरे ज़ोर पर", "style": "extreme", "slots": {"level": 5, "zone": "unspecified"}},
+    {"text": "ब्लोअर पूरा रोक दो", "style": "extreme", "slots": {"level": 0, "zone": "unspecified"}},
+    {"text": "हवा तीन", "style": "unspecified_zone", "slots": {"level": 3, "zone": "unspecified"}},
+    {"text": "दाईं तरफ पंखा चार", "style": "direct", "slots": {"level": 4, "zone": "driver"}},
+    {"text": "प्लीज़ केबिन का ब्लोअर एक कर दो", "style": "polite", "slots": {"level": 1, "zone": "all"}},
+    {"text": "ज़रा पंखा दो पर रखना ना", "style": "polite", "slots": {"level": 2, "zone": "unspecified"}}
+  ]
+}

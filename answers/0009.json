@@ -1,0 +1,14 @@
+{
+  "hvac.temp.adjust/hi/3": [
+    {"text": "दो गर्म कर दो उम्म यार", "style": "stt", "slots": {"direction": "warmer", "amount": 2}},
+    {"text": "एक ठंडा और अच्छा", "style": "stt", "slots": {"direction": "cooler", "amount": 1}},
+    {"text": "थोड़ा ऊपर तापमान", "style": "relative", "slots": {"direction": "warmer", "amount": 1}},
+    {"text": "चार डिग्री गिराओ", "style": "relative", "slots": {"direction": "cooler", "amount": 4}},
+    {"text": "बालों की जड़ों में पसीना है", "style": "feeling", "slots": {"direction": "cooler"}},
+    {"text": "उँगलियाँ सुन्न हैं ठंड से", "style": "feeling", "slots": {"direction": "warmer"}},
+    {"text": "जितना गर्म हो सके कर दो", "style": "extreme", "slots": {"direction": "warmer"}},
+    {"text": "ठंडक पूरे तौर पर", "style": "extreme", "slots": {"direction": "cooler"}},
+    {"text": "तापमान दो चढ़ा दो", "style": "direct", "slots": {"direction": "warmer", "amount": 2}},
+    {"text": "ज़रा तीन डिग्री ठंडा कर दीजिए", "style": "polite", "slots": {"direction": "cooler", "amount": 3}}
+  ]
+}

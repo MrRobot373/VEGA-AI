@@ -1,0 +1,41 @@
+{
+  "hvac.mode/hi/1": [
+    {"text": "हवा चेहरे पर डालो", "style": "direct", "slots": {"mode": "face"}},
+    {"text": "हवा पैरों की तरफ करो", "style": "direct", "slots": {"mode": "feet"}},
+    {"text": "शीशे पर हवा मारो", "style": "direct", "slots": {"mode": "glass"}},
+    {"text": "चेहरा और पैर दोनों", "style": "direct", "slots": {"mode": "mixed"}},
+    {"text": "पूरी ठंडक वाला मोड", "style": "direct", "slots": {"mode": "max_cool"}},
+    {"text": "पूरी गर्मी वाला मोड", "style": "direct", "slots": {"mode": "max_heat"}},
+    {"text": "सिर्फ़ ऊपर के वेंट", "style": "direct", "slots": {"mode": "face"}},
+    {"text": "सिर्फ़ नीचे", "style": "direct", "slots": {"mode": "feet"}},
+    {"text": "ज़रा चेहरे पर हवा दीजिए", "style": "polite", "slots": {"mode": "face"}},
+    {"text": "प्लीज़ पैरों पर हवा कर दो ना", "style": "polite", "slots": {"mode": "feet"}},
+    {"text": "क्या शीशे की तरफ हवा करोगे", "style": "polite", "slots": {"mode": "glass"}},
+    {"text": "ज़रा चेहरा और पैर दोनों कर देना", "style": "polite", "slots": {"mode": "mixed"}},
+    {"text": "प्लीज़ सबसे ज़्यादा ठंडक चाहिए", "style": "polite", "slots": {"mode": "max_cool"}},
+    {"text": "कृपया सबसे ज़्यादा गर्म कर दो", "style": "polite", "slots": {"mode": "max_heat"}},
+    {"text": "ज़रा सिर्फ़ आगे के शीशे पर", "style": "polite", "slots": {"mode": "glass"}},
+    {"text": "प्लीज़ सिर्फ़ पैरों पर", "style": "polite", "slots": {"mode": "feet"}},
+    {"text": "चेहरे पर हवा उम्म", "style": "stt", "slots": {"mode": "face"}},
+    {"text": "पैरों पर अच्छा यार", "style": "stt", "slots": {"mode": "feet"}},
+    {"text": "शीशे पर उम्म", "style": "stt", "slots": {"mode": "glass"}},
+    {"text": "दोनों तरफ हवा अच्छा", "style": "stt", "slots": {"mode": "mixed"}},
+    {"text": "सबसे ठंडा उम्म", "style": "stt", "slots": {"mode": "max_cool"}},
+    {"text": "सबसे गर्म अच्छा", "style": "stt", "slots": {"mode": "max_heat"}},
+    {"text": "आगे के काँच पर हवा उम्म", "style": "stt", "slots": {"mode": "glass"}},
+    {"text": "चेहरा जल रहा है", "style": "feeling", "slots": {"mode": "face"}},
+    {"text": "पैर सुन्न हो गए ठंड से", "style": "feeling", "slots": {"mode": "feet"}},
+    {"text": "सामने का शीशा सफ़ेद पड़ गया", "style": "feeling", "slots": {"mode": "glass"}},
+    {"text": "ऊपर गर्मी है नीचे ठंड", "style": "feeling", "slots": {"mode": "mixed"}},
+    {"text": "पूरा बदन पिघल रहा है", "style": "feeling", "slots": {"mode": "max_cool"}},
+    {"text": "पूरा बदन काँप रहा है", "style": "feeling", "slots": {"mode": "max_heat"}},
+    {"text": "सामने धुंध सी छा गई", "style": "feeling", "slots": {"mode": "glass"}}
+  ],
+  "hvac.mode/hi/2": [
+    {"text": "ज़रा चेहरा और ज़मीन दोनों पर हवा", "style": "polite", "slots": {"mode": "mixed"}},
+    {"text": "शीशे पर हवा अच्छा", "style": "stt", "slots": {"mode": "glass"}},
+    {"text": "मुँह से पसीना टपक रहा है", "style": "feeling", "slots": {"mode": "max_cool"}},
+    {"text": "नीचे की हवा", "style": "direct", "slots": {"mode": "feet"}},
+    {"text": "सबसे गर्म मोड", "style": "direct", "slots": {"mode": "max_heat"}}
+  ]
+}
