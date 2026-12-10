@@ -17,15 +17,15 @@ object Lexicon {
         up = up | upar | ऊपर | raise | lift
         down = down | neeche | niche | नीचे | lower
         front = front | forward | forwards | aage | aagey | आगे | ahead
-        rear = rear | back | backward | backwards | peeche | piche | pichhe | पीछे
+        rear = rear | back | backward | backwards | peeche | piche | pichhe | पीछे | pichli | pichhli | पिछली
         left = left | baayan | bayan | baayein | baayi | bayi | baaye | बायाँ | बायां | बाईं | बाएँ | बाएं | बाई | बाएं
         right = right | daayan | dayan | daayein | daayi | dayi | daaye | दायाँ | दायां | दाईं | दाएँ | दाएं | दाई
         all = all | every | everything | sab | sabhi | saare | sare | saari | sari | सभी | सारे | सारी | सब | both | dono | दोनों | चारों | charon
         driver = driver | drivers | ड्राइवर | chalak | चालक | driver side
-        passenger = passenger | passengers | यात्री | yatri | co driver | codriver | co-driver
+        passenger = passenger | passengers | passey | passe | यात्री | yatri | co driver | codriver | co-driver
         my = my | mine | mera | meri | mere | मेरा | मेरी | मेरे
         door = door | doors | darwaza | darwaaza | darwaze | darwaje | दरवाजा | दरवाजे | दरवाजों
-        window = window | windows | khidki | khidkiyan | khidkiyaan | खिडकी | खिडकियां | खिडकियाँ | खिडकियों | sheesha | shisha | शीशा
+        window = window | windows | windoo | windo | विंडो | khidki | khidkiyan | khidkiyaan | खिडकी | खिडकियां | खिडकियाँ | खिडकियों | sheesha | shisha | शीशा
         glass = glass | shisha | sheesha | शीशा | शीशे
         mirror = mirror | mirrors | मिरर | orvm | side mirror | side mirrors
         trunk = trunk | rear luggage access | luggage access | rear luggage lid | luggage lid | rear luggage | luggage compartment | peeche samaan | boot | dicky | dikki | diggi | dickey | डिक्की | डिग्गी | rear trunk
@@ -39,7 +39,7 @@ object Lexicon {
         flap = flap | lid | cap | dhakkan | ढक्कन | port | पोर्ट | फ्लैप | flaap
         charge = charge | charging | चार्ज | चार्जिंग | charger
         glovebox = glovebox | glove box | glove compartment | ग्लव बॉक्स | ग्लवबॉक्स | dashboard box
-        sunroof = sunroof | सनरूफ | moonroof | panoramic roof
+        sunroof = sunroof | सनरूफ | सुनरूफ | सन रूफ | moonroof | panoramic roof
         roof = roof | छत | chhat
         seat = seat | seats | सीट | सीटें | seet
         steering = steering | स्टीयरिंग | steering wheel

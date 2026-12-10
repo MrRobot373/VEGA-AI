@@ -189,6 +189,7 @@ class GemVoice(private val m: Cockpit) {
             "${e.title} at ${t.format(java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH))}$day"
         }
         override fun sos(): Boolean { m.startSos(); return true }
+        override fun cancelSos(): Boolean = (m.sosAt != null).also { if (it) m.cancelSos() }
     }
 
     private val brain: GemBrain by lazy {

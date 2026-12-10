@@ -60,6 +60,7 @@ class QaMatrixTest {
         override fun messages(app: String?) = listOf("Priya Mehta" to "Running 10 minutes late", "Rahul Verma" to "Call me when free")
         override fun agenda() = listOf("Design review at 3:00 PM", "Dinner with Priya at 8:00 PM")
         override fun sos(): Boolean { log += "sos"; return true }
+        override fun cancelSos(): Boolean { log += "sos:cancel"; return true }
         override fun addReminder(text: String, at: LocalDateTime?): Boolean { log += "remind:$text@${at ?: ""}"; return true }
         override fun addNote(text: String): Boolean { log += "note:$text"; return true }
         override fun removeLastNote(): Boolean { val i = log.indexOfLast { it.startsWith("note:") }; if (i < 0) return false; log.removeAt(i); return true }
@@ -116,6 +117,8 @@ class QaMatrixTest {
     /** Phrasings written after the fixes and never tuned on (reported, not enforced). */
     @Test fun heldOut() { if (File("src/test/resources/qa/holdout.tsv").exists()) run("holdout", "holdout_results", "QA held-out", enforce = false) }
 
+    /** Second fresh set (1,012 cases, no overlap with training or the first blind set). Its first run, before any fix, scored 756 / 1012; later fixes used its failures. */
+    @Test fun blind2() { if (File("src/test/resources/qa/blind2.tsv").exists()) run("blind2", "blind2_results", "QA blind2", enforce = false, outcome = true) }
     /** Blind set written by another model, never seen while tuning: the accuracy scorecard (reported, not enforced). */
     @Test fun blind() { if (File("src/test/resources/qa/blind.tsv").exists()) run("blind", "blind_results", "QA blind", enforce = false, outcome = true) }
 

@@ -106,7 +106,14 @@ internal object Grammar {
             return Hit("note.reminder", slots = mapOf("body" to m.groupValues[1].trim()))
         }
         Regex("^ (?:please )?(?:set|add|create|make)(?: me)? (?:a |an )?(?:new )?reminder $|^ reminder (?:set|laga\\w*|lagao)(?: karo| kar do| do)? $|^ रिमाइंडर (?:सेट|लगा)\\S*(?: करो| कर दो| दो)? $").find(light)?.let { return Hit("note.reminder", slots = mapOf("body" to "")) }
-        Regex("(?:yaad dila(?:na|o|do|dena)?)|याद दिला|रिमाइंडर|^ i (?:need|have|want) to remember |^ don t let me forget ").find(light)?.let { return Hit("note.reminder", slots = mapOf("body" to light.trim())) }
+        Regex("(?:yaad (?:dila|kara|karana|karwa)\\w*)|याद (?:दिला|करा)|^ remind (?!me )|रिमाइंडर|^ i (?:need|have|want) to remember |^ don t let me forget ").find(light)?.let { return Hit("note.reminder", slots = mapOf("body" to light.trim())) }
+        // "प्लंबर को कॉल करना नोट कर लो", "sim recharge karna note kar lo kal": the note comes before the verb in Hindi.
+        Regex("^ (?:ye |yeh |ise |isko |ये |इसे )?(?!(?:ye|yeh|ये) )(.+?) (?:note|नोट) (?:kar lo|karo|kar do|kar lena|कर लो|करो|कर दो|कर लेना)(?: (.+?))? $").find(light)?.let { m ->
+            val body = (m.groupValues[1] + " " + m.groupValues[2]).trim()
+            if (body.split(' ').size >= 1 && !Regex("^(?:ek|एक|a|this|ye|yeh|ये)$").matches(body)) return Hit("note.add", slots = mapOf("body" to body))
+        }
+        Regex("^ (.+?) (?:yaad rakhna|yaad rakho|याद रखना|याद रखो)(?: (.+?))? $").find(light)?.let { m -> return Hit("note.add", slots = mapOf("body" to (m.groupValues[1] + " " + m.groupValues[2]).trim())) }
+        Regex("^ note (?!down|to |that |it |this |karo|kar )(.{3,}) $").find(light)?.let { m -> return Hit("note.add", slots = mapOf("body" to m.groupValues[1].trim())) }
         Regex("(?:^ note(?= (?:to|that) )|take a note|make a note|note down|add a note|write down|save a note(?: with the words)?|note karo|note kar lo|note mein likho|note me likho|note likho|नोट में लिखो|नोट मे लिखो|नोट करो|नोट लिखो|नोट कर लो)[: ]*(?:that )?(.*)").find(light)?.let { m ->
             val body = m.groupValues[1].replace(Regex("[ .,;।]*(?:do not do the task now|dont do the task now|don't do it now|kaam abhi mat karna|abhi kaam mat karna|अभी काम मत करना|अभी मत करना)[ .]*$"), "").trim()
             return Hit("note.add", slots = mapOf("body" to body))
@@ -120,6 +127,10 @@ internal object Grammar {
         Regex("^ (?:the |my )?(notes|reminders|settings|phone|dialer|messages|calendar|manual|car manual|maps?|music|music player) (?:screen|app|page|section)(?: (?:kholo|dikhao|open|show|khol do|dikha do|karo))* $").find(light)?.let { m ->
             val app = when (m.groupValues[1]) { "music player" -> "music"; "dialer" -> "phone"; "car manual" -> "manual"; "reminders" -> "notes"; "map" -> "maps"; else -> m.groupValues[1] }
             return Hit("app.open", slots = mapOf("app" to app))
+        }
+        Regex("^ (?:please |can you |pls )?(?:open|kholo|kholein|kholiye|show|launch|start) (?:the |my )?(notes|reminders|settings|calendar|manual|maps?|music|phone|messages)(?: app)? $|^ (?:सेटिंग्स|नोट्स|मैप्स|कैलेंडर) (?:खोलो|खोलें|दिखाओ) $").find(light)?.let { m ->
+            val a = m.groupValues[1].ifEmpty { when { "सेटिंग्स" in light -> "settings"; "नोट्स" in light -> "notes"; "मैप्स" in light -> "maps"; else -> "calendar" } }
+            return Hit("app.open", slots = mapOf("app" to (if (a == "reminders") "notes" else if (a == "map") "maps" else a)))
         }
         Regex("^ (notes|reminders|settings|calendar|manual|maps?) (?:kholo|dikhao|khol do|dikha do) $").find(light)?.let { m ->
             return Hit("app.open", slots = mapOf("app" to (if (m.groupValues[1] == "reminders") "notes" else if (m.groupValues[1] == "map") "maps" else m.groupValues[1])))
@@ -146,14 +157,16 @@ internal object Grammar {
         Regex("^ (?:call|phone|ring|dial) my (\\w+) $").find(light)?.let { return Hit("ivi.call", slots = mapOf("contact" to it.groupValues[1])) }
 
         // ---------------------------------------------------------------- navigation
-        if (has("navigate") && (off || say("cancel", "end", "exit"))) return Hit("ivi.stop")
+        if (has("navigate") && (off || say("cancel", "end", "exit")) || say("नैविगेशन बंद", "नेविगेशन बंद", "nav band", "navigation band karo")) return Hit("ivi.stop")
+        if (say("वर्क", "दफ्तर", "ऑफिस") && say("रूट", "ड्राइव", "चलो", "ले चलो", "रास्ता", "नेविगेट")) return Hit("ivi.work")
         if (say("cancel the route", "cancel route", "end the route", "stop the route", "end the trip guidance", "stop guidance", "stop directions", "navigation band")) return Hit("ivi.stop")
         Regex("^ (.+?) (?:tak|तक|ke liye|के लिए) (?:(?:actual|real|asli) )?(?:navigation|route|rasta|raasta|रास्ता|नेविगेशन|रूट)(?: (?:shuru|start|chalu|lagao|karo|chalao|शुरू|करो|लगाओ|कर दो|kar do))* $").find(light)?.let { return placeHit(it.groupValues[1]) }
         Regex(" route me (?:specifically )?to (.+?) $").find(light)?.let { return placeHit(it.groupValues[1]) }
         Regex(" (?:route|directions|way|rasta|raasta) to (.+?) $").find(light)?.let { return Hit("ivi.destination", slots = mapOf("place" to it.groupValues[1].removePrefix("the "))) }
-        if (has("home") && !has("screen", "button", "page") && (t.size <= 2 || has("go", "take", "navigate", "drive", "chalo", "want", "route", "le", "rasta", "back")))
+        if (say("skip navigation", "skip the navigation", "no navigation", "don t need navigation")) return Hit("dialog.confirm_no")
+        if (has("home") && !has("screen", "button", "page", "eta") && (t.size <= 2 || has("go", "take", "navigate", "drive", "chalo", "want", "route", "le", "rasta", "back")))
             return Hit("ivi.home")
-        if (has("work") && (has("go", "take", "navigate", "drive", "chalo", "late", "route", "le", "rasta") || say("to the office", "to office")))
+        if (has("work") && !has("eta") && (has("go", "take", "navigate", "drive", "chalo", "late", "route", "le", "rasta") || say("to the office", "to office")))
             return Hit("ivi.work")
         if (has("food") || say("something to eat", "kuch khana", "place to eat", "where to eat")) return Hit("ivi.food")
         if (has("parking") && (has("find", "show", "need", "where", "nearby", "nearest") || t.size == 1)) return Hit("ivi.parking")
@@ -186,7 +199,7 @@ internal object Grammar {
         if ((has("next", "agla", "agle") && (mediaCtx || shortCmd) || has("skip") && !has("lunch", "meal", "breakfast", "dinner", "class", "work", "office")) &&
             !has("meeting", "turn", "exit", "week", "month", "year", "time", "day", "weekend", "station", "stop", "left", "right", "signal", "light", "petrol", "pump", "charger") || say("change the song", "change the music", "change music", "don't like this song", "dont like this song", "not this song", "another song"))
             return Hit("media.next")
-        if (has("previous", "pichla", "pichhla") && (mediaCtx || shortCmd) || say("go back a track", "last song again", "song again", "back a song", "previous track")) return Hit("media.previous")
+        if (has("previous", "pichla", "pichhla") && !has("window", "door", "seat", "glass", "wiper", "light", "defrost") && (mediaCtx || shortCmd) || say("go back a track", "last song again", "song again", "back a song", "previous track")) return Hit("media.previous")
         val musicOnly = t.filter { it !in setOf("music", "play", "some", "the", "a", "please", "something", "on", "resume", "start", "chalao", "bajao", "put", "listen", "want", "to", "little", "kuch", "can", "you", "it's", "too", "quiet", "here", "in") }
         if (has("music") && (off || has("pause")) || say("stop playing", "pause the music", "music rok", "gaana rok")) return Hit("media.pause")
         if (first == "pause" && t.size <= 2) return Hit("media.pause")
@@ -194,19 +207,28 @@ internal object Grammar {
             return Hit(if (has("resume")) "media.resume" else "media.play")
 
         // ---------------------------------------------------------------- body
-        if (has("child") && (has("lock", "safety") || say("rear doors"))) return Hit(if (off || has("unlock")) "body.child_lock.off" else "body.child_lock.on")
+        if (has("child") && (has("lock", "safety") || say("rear doors")) || say("bacchon ke liye lock", "bachchon ke liye lock", "bachon ke liye lock", "बच्चों के लिए लॉक", "kids lock")) return Hit(if (off || has("unlock")) "body.child_lock.off" else "body.child_lock.on")
         if (say("release central lock", "release the central lock", "central lock hatao", "lock hatao", "ताला हटाओ", "केंद्रीय ताला हटाओ", "सेंट्रल लॉक हटाओ", "release the lock", "release lock")) return Hit("body.lock.unlock", zone = "all")
         if (has("unlock") || has("lock") && (say("khol", "kholo", "open the lock")) || say("let my friend in", "let him in", "let her in", "let them in"))
             return if (has("window")) null else Hit("body.lock.unlock", zone = "all")
         if ((has("lock") && !has("window", "screen", "child", "auto")) || say("secure the car", "lock up")) return Hit("body.lock.lock", zone = "all")
-        if (has("frunk") || has("front") && has("trunk")) return Hit(if (off || has("down", "lower")) "body.frunk.close" else "body.frunk.open")
-        if (has("trunk") || say("bags in the back", "luggage in the back", "pop the trunk")) return Hit(if (off || has("down", "lower")) "body.trunk.close" else "body.trunk.open")
+        if ((has("frunk") || has("front") && has("trunk")) && !say("cancel", "steam", "smoke", "smell", "leak", "coming from", "noise", "dhuan", "धुआँ", "भाप")) return Hit(if (off || has("down", "lower")) "body.frunk.close" else "body.frunk.open")
+        if (say("cancel") && has("frunk", "trunk", "sunroof")) return null
+        if (has("frunk", "bonnet", "hood") && say("steam", "smoke", "smell", "leak", "coming from", "noise", "dhuan", "धुआँ", "भाप")) return null
+        if (has("trunk") || say("groceries in the back", "shopping in the back", "put groceries", "bags in the boot", "luggage in the boot", "bags in the back", "luggage in the back", "pop the trunk")) return Hit(if (off || has("down", "lower")) "body.trunk.close" else "body.trunk.open")
         if (has("door") && !has("lock", "unlock", "child", "charge", "window", "mirror", "pocket") && say("lift") && !off) return Hit("body.door.open")
         if (has("charge") && has("port", "flap", "lid", "door") || say("plug in the charger", "plug the charger", "plug in")) return Hit(if (off) "body.charge_flap.close" else "body.charge_flap.open")
         if (has("sunroof") || say("see the sky", "open the roof")) return Hit(if (off) "body.sunroof.close" else "body.sunroof.open")
 
         // ---------------------------------------------------------------- windows
         val glassIsWindow = has("glass") && say("शीशे", "शीशा", "शीशों", "शीशें") && !has("fog", "wipe", "dirty", "clean", "wash", "defrost", "wiper")
+        // "rear right thoda sa kholo": a side and open/close with no other thing named is a window.
+        if (!has("window", "door", "seat", "light", "indicator", "camera", "mirror", "trunk", "frunk", "sunroof", "fog", "defrost", "wiper") && has("rear", "front") && has("left", "right") && (on || off || has("down", "up") || say("kholo", "khol", "band", "खोल", "बंद")))
+            return Hit(if (off || has("up") || say("band", "बंद")) "window.close" else if (has("thoda", "little", "bit", "crack")) "window.vent" else "window.open", zone = windowZone(T, light, raw) ?: "driver")
+        if (has("air") && say("chehre", "chehra", "face", "चेहरे", "मुँह", "munh")) return Hit("hvac.mode.face")
+        if (has("air") && say("pair", "pairon", "feet", "legs", "पैरों", "पैर")) return Hit("hvac.mode.feet")
+        if (has("window", "glass") && say("pighla", "pighlao", "pighla do", "पिघला", "पिघलाओ", "पिघला दो", "melt")) return Hit(if (has("rear")) "hvac.rear_defrost.on" else "hvac.front_defrost.on")
+        if (has("window") && say("too windy", "too much wind", "bahut hawa", "बहुत हवा", "too noisy", "too loud")) return Hit("window.close", zone = "all")
         if ((has("window") || glassIsWindow) && !has("defrost", "lock", "child") && !(has("rear") && has("fog", "defrost"))) {
             val open = on || has("down", "crack", "lower", "vent", "gap", "tiny", "slightly", "chhota") || say("roll down", "let some fresh air", "fresh air")
             val close = off || has("up", "raise") || say("roll up", "shut", "chadha", "chadhao", "chadha do", "चढ़ा", "चढ़ाओ", "चढ़ा दो")
@@ -229,6 +251,7 @@ internal object Grammar {
         if (has("fog") && has("outside") && !has("glass", "window")) return Hit("light.front_fog.on")
         val moodTalk = say("mood kharab", "mood kharaab", "bad mood", "mood off", "mood theek nahi", "mood thik nahi", "mood achha nahi", "mood acha nahi", "मूड खराब", "मूड ठीक नहीं")
         if (moodTalk) return null
+        if (say("dome light", "reading light", "roof light", "map light", "courtesy light")) return null
         if (has("ambient") || say("interior light", "interior lighting", "cabin light", "cabin lighting") ) {
             if (n.color != null) return Hit("cabin.color.ambient.set")
             return Hit(if (off) "cabin.light.ambient.off" else "cabin.light.ambient.on")
@@ -265,7 +288,10 @@ internal object Grammar {
         }
         // seats and steering before "cold"/"hot" words
         val seat = has("seat")
-        val herSeat = say("her seat", "his seat", "wife", "husband", "passenger")
+        val herSeat = say("her seat", "his seat", "wife", "husband", "passenger", "passey", "passe wali", "bagal wali", "bagal ki", "बगल वाली", "बगल की")
+        // "seat heat is too much": the heat goes off, not on.
+        if (seat && has("heat", "warm") && say("too much", "too hot", "bahut zyada", "zyada garam", "बहुत ज़्यादा", "too warm")) return Hit("seat.heat.off", zone = if (herSeat) "passenger" else "driver")
+        if (seat && has("ventilation", "vent", "cool") && say("too much", "too cold", "bahut zyada", "zyada thanda")) return Hit("seat.vent.off", zone = if (herSeat) "passenger" else "driver")
         if (seat && (has("heat", "warm") || say("seat heater")) && !has("ventilation", "cool")) {
             val z = if (herSeat || has("passenger")) "passenger" else if (has("rear") && has("left")) "rear_left" else if (has("rear") && has("right")) "rear_right" else "driver"
             return when {
@@ -292,6 +318,8 @@ internal object Grammar {
 
         // AC on / off
         if (!has("seat") && say("restart cooling", "resume cooling", "start cooling", "cooling on", "cooling chalu", "cooling shuru", "शीतलन चालू")) return Hit("hvac.ac.on")
+        if (ac && num == null && !off && say("thanda", "ठंडा", "ठंडी", "colder", "more cold", "cooler", "thandi")) return Hit("hvac.relative.cooler")
+        if (ac && num == null && !off && say("garam", "गर्म", "गरम", "warmer", "warm")) return Hit("hvac.relative.warmer")
         if (ac && !has("temperature") && num == null && !has("fan")) {
             if (off || say("no ac", "without ac")) return Hit("hvac.ac.off")
             if (on || t.size <= 2) return Hit("hvac.ac.on")
@@ -314,6 +342,7 @@ internal object Grammar {
             val z = if (has("passenger")) "passenger" else if (has("driver")) "driver" else "all"
             return Hit("hvac.temp.set", zone = z)
         }
+        if (has("temperature", "temp") && down) return Hit("hvac.relative.cooler")
         if (has("temperature", "temp") && (up || has("warm", "heat"))) return Hit("hvac.relative.warmer")
         if (has("temperature", "temp") && (down || has("cool"))) return Hit("hvac.relative.cooler")
         // "Warmer" / "cooler" is a step from where it is now; "I'm cold" is a comfort request.

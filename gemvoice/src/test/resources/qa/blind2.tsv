@@ -1,0 +1,1013 @@
+id	feature	command	style	lang	setup	said	expect
+C0001	Climate	Set temperature 23	Simple	English		set temperature to 23 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+C0002	Climate	Set temperature 21	Hinglish	English		AC 21 kar do bhai	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+C0003	Climate	Set temperature 25	Hindi	Hindi		तापमान 25 डिग्री पर सेट करो	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+C0004	Climate	Set temperature 17	Hindi (ASR English words)	Hindi		टेम्परेचर 17 पर रखो	i=hvac.temp;k=ACTION;st=climate.driverTemp==17.0
+C0005	Climate	Temperature 26 Hinglish	Hinglish	English		yaar climate 26 degrees set kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+C0006	Climate	Set 24 half	Short	English		make it 24 point five	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.5
+C0007	Climate	Twenty eight point five	Noisy ASR	English		uh set temp to twenty eight point five please	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.5
+C0008	Climate	Temperature 18 short	Short	English		18 degrees AC	i=hvac.temp;k=ACTION;st=climate.driverTemp==18.0
+C0009	Climate	Twenty degrees English	Simple	English		set it to twenty degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+C0010	Climate	22 Celsius Hinglish	Hinglish	English		temperature 22 celsius par kar do	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+C0011	Climate	Set temp 27 Hindi	Hindi	Hindi		तापमान 27 डिग्री सेल्सियस करो	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+C0012	Climate	Temp 19 Devanagari digits	Hindi (ASR English words)	Hindi		टेम्परेचर 19 पर सेट करें	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+C0013	Climate	Feeling hot 25	Indirect	English		it's really hot in here yaar set it to 25	k=ACTION;st=climate.driverTemp<20.0|st=climate.driverTemp==25.0
+C0014	Climate	It's freezing	Indirect	English		i'm freezing can you make it warmer	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0|st=comfort.steeringHeat==true
+C0015	Climate	Back is cold	Indirect	English		my back feels cold turn on seat heat	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0
+C0016	Climate	Hands cold steering	Indirect	English		my hands are cold please heat the steering wheel	k=ACTION;st=climate.driverTemp>20.0|st=comfort.steeringHeat==true
+C0017	Climate	Warmer please	Polite	English		could you please make it a bit warmer	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0|st=comfort.steeringHeat==true
+C0018	Climate	Bit cooler	Casual	English		make it a little cooler yaar	k=ACTION;st=climate.driverTemp<20.0
+C0019	Climate	Too hot in car	Indirect	English		it's too hot inside turn down the temperature	k=ACTION;st=climate.driverTemp<20.0
+C0020	Climate	Cooler AC	Hinglish	English		AC thoda thanda kar do	k=ACTION;st=climate.driverTemp<20.0
+C0021	Climate	Garam hai bahut	Hindi	Hindi		बहुत गर्मी है तापमान कम करो	k=ACTION;st=climate.driverTemp<20.0
+C0022	Climate	Sardiyan lag rahi	Hindi	Hindi		सर्दी लग रही है गर्मी बढ़ाओ	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0
+C0023	Climate	Temp 30 out of range	Simple	English		set temperature to 30 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+C0024	Climate	Temp 14 out of range	Short	English		make it 14 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+C0025	Climate	Thirty five degrees	Noisy ASR	English		uhh set it to thirty five degrees please	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+C0026	Climate	Ten degrees	Short	English		set temp to ten	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+C0027	Climate	No wait 23 not 22	Confusing	English		no wait set it to 23 not 22	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+C0028	Climate	First 25 then 20	Confusing	English		set it to 25 actually no make it 20	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+C0029	Climate	Don't change temp	Negative	English		don't change the temperature just leave it	noact
+C0030	Climate	Never mind AC	Negative	English		never mind the AC i'm fine	noact
+C0031	Climate	Is temp 22	Question	English		is the temperature set to 22 degrees	k=ANSWER;noact
+C0032	Climate	What temperature	Question	English		what temperature is the AC on	k=ANSWER;noact
+C0033	Climate	Temp kya hai	Hinglish	English		temperature kya hai set karo	k=ANSWER|ACTION;noact|st=climate.driverTemp==20.0
+C0034	Climate	Hey gem set temp	Simple	English		hey gem set the temperature to 24	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+C0035	Climate	Ok so make it 21	Casual	English		ok so make it 21 degrees please	i=hvac.temp;k=ACTION;st=climate.driverTemp==21.0
+C0036	Climate	Umm set 26	Noisy ASR	English		umm set temp to 26 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+C0037	Climate	Temp 22 point 5	Short	English		twenty two point five degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.5
+C0038	Climate	Set temp to 23	Hinglish	English		temperature 23 par set kar do please	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+C0039	Climate	Thanda karo AC	Hindi	Hindi		AC को ठंडा कर दो	k=ACTION;st=climate.driverTemp<20.0
+C0040	Climate	Garmi bahut hai	Hindi	Hindi		बहुत गर्मी है एसी का तापमान घटाओ	k=ACTION;st=climate.driverTemp<20.0
+C0041	Climate	Sardi ho rahi hai	Hindi	Hindi		सर्दी हो रही है तापमान बढ़ाओ	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0
+C0042	Climate	Temp 30 Devanagari	Hindi	Hindi		तापमान 30 डिग्री सेट करो	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+C0043	Climate	Temp 12 Devanagari	Hindi	Hindi		तापमान 12 डिग्री पर रखो	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+C0044	Climate	Make it cooler now	Short	English		make it cooler now	k=ACTION;st=climate.driverTemp<20.0
+C0045	Climate	Make it warmer now	Short	English		make it warmer now	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0
+C0046	Climate	It's sweating	Indirect	English		i'm sweating turn down the AC	k=ACTION;st=climate.driverTemp<20.0
+C0047	Climate	Feeling chilly	Indirect	English		i'm feeling chilly increase the heat	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0|st=comfort.steeringHeat==true
+C0048	Climate	Set to 25 English	Simple	English		set the climate to 25	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+C0049	Climate	AC 20 degrees	Short	English		AC 20 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==20.0
+C0050	Climate	Temperature 27	Hinglish	English		temperature 27 kar do na	i=hvac.temp;k=ACTION;st=climate.driverTemp==27.0
+C0051	Climate	Temp garam karo	Hinglish	English		temperature garam kar do	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0
+C0052	Climate	Twenty six point zero	Noisy ASR	English		uhh set temperature to twenty six point zero degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+C0053	Climate	Temp 24 please	Polite	English		please set temp to 24 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+C0054	Climate	It's cold inside	Indirect	English		it's freezing inside the car bhai	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0
+C0055	Climate	It's boiling	Indirect	English		it's boiling in here turn the AC down	k=ACTION;st=climate.driverTemp<20.0
+C0056	Climate	Set temp twenty eight	Hinglish	English		set temp to twenty eight degrees please	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.0
+C0057	Climate	Fifteen degrees cold	Short	English		set it to fifteen degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.0
+C0058	Climate	Temp 22 not 23	Confusing	English		set temp to 22 not 23 wait	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+C0059	Climate	Change temp to 26	Simple	English		change the temperature to 26	i=hvac.temp;k=ACTION;st=climate.driverTemp==26.0
+C0060	Climate	Temp set kar do 25	Hinglish	English		temp set kar do 25 degrees par	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+C0061	Climate	AC thanda karna hai	Hindi	Hindi		एसी ठंडा करना है तापमान घटाओ	k=ACTION;st=climate.driverTemp<20.0
+C0062	Climate	Garam kar do AC	Hindi	Hindi		एसी गर्म कर दो	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0
+C0063	Climate	Temp 28 point five	Short	English		twenty eight point five degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==28.5
+C0064	Climate	Temp 15 point five	Short	English		fifteen point five degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==15.5
+C0065	Climate	Can't see fog hot	Indirect	English		it's so hot the windows are fogging up cool it down	k=ACTION;st=climate.driverTemp<20.0
+C0066	Climate	Shivering cold	Indirect	English		i'm shivering make it warmer please	k=ACTION;st=climate.driverTemp>20.0|st=comfort.heatDriver>0|st=comfort.steeringHeat==true
+C0067	Climate	Set temp to 19	Simple	English		set temperature to 19 degrees	i=hvac.temp;k=ACTION;st=climate.driverTemp==19.0
+C0068	Climate	Temp 23 Celsius	Hinglish	English		23 celsius par temperature set karo	i=hvac.temp;k=ACTION;st=climate.driverTemp==23.0
+C0069	Climate	Don't touch temp	Negative	English		don't touch the temperature settings	noact
+C0070	Climate	Is AC cold enough	Question	English		is the AC cold enough right now	k=ANSWER;noact
+C0071	Climate	Switch off AC	Simple	English	acOff	switch off ac	i=hvac.ac;k=ACTION;st=climate.ac==false
+C0072	Climate	AC please	Polite	English	acOff	can you please turn on the ac	i=hvac.ac;k=ACTION;st=climate.ac==true
+C0073	Climate	AC on short	Short	English	acOff	ac on	i=hvac.ac;k=ACTION;st=climate.ac==true
+C0074	Climate	AC on casual	Casual	English	acOff	bhai ac chala do na please	i=hvac.ac;k=ACTION;st=climate.ac==true
+C0075	Climate	AC on Hinglish	Hinglish	English	acOff	ac chalu kar do	i=hvac.ac;k=ACTION;st=climate.ac==true
+C0076	Climate	Hot inside indirect	Indirect	English		it's boiling in here	k=ACTION;st=climate.driverTemp<20.0
+C0077	Climate	Noisy AC on	Noisy ASR	English	acOff	uh turn the ac on please	i=hvac.ac;k=ACTION;st=climate.ac==true
+C0078	Climate	Don't turn on AC	Negative	English		don't turn on the ac	noact
+C0079	Climate	Is AC on	Question	English	acOff	is the ac on	k=ANSWER;noact
+C0080	Climate	Fan down	Simple	English		lower the fan	i=hvac.fan;k=ACTION;st=climate.fan==1
+C0081	Climate	Fan set 3	Simple	English		set fan to 3	i=hvac.fan;k=ACTION;st=climate.fan==3
+C0082	Climate	Fan max	Short	English		fan max	i=hvac.fan;k=ACTION;st=climate.fan==3
+C0083	Climate	Fan please	Polite	English		could you please increase the fan speed	i=hvac.fan;k=ACTION;st=climate.fan==3
+C0084	Climate	Fan casual	Casual	English		yaar pankha tez kar do	i=hvac.fan;k=ACTION;st=climate.fan==3
+C0085	Climate	Fan Hinglish	Hinglish	English		fan speed badha do	i=hvac.fan;k=ACTION;st=climate.fan==3
+C0086	Climate	Fan Devanagari English	Hindi (ASR English words)	Hindi		फैन स्पीड बढ़ाओ	i=hvac.fan;k=ACTION;st=climate.fan==3
+C0087	Climate	Freezing indirect	Indirect	English		it's freezing in here	k=ACTION;st=climate.driverTemp>20.0|comfort.heatDriver>0|comfort.steeringHeat==true
+C0088	Climate	Noisy fan	Noisy ASR	English		uh fan speed too high lower it	i=hvac.fan;k=ACTION;st=climate.fan==1
+C0089	Climate	Don't change fan	Negative	English		don't touch the fan speed	noact
+C0090	Climate	Rear defrost	Simple	English		rear window defrost on	i=climate.defrost.rear;k=ACTION;st=climate.rearDefrost==true
+C0091	Climate	Defrost please	Polite	English		can you please defrost the front windscreen	i=climate.defrost.front;k=ACTION;st=climate.frontDefrost==true
+C0092	Climate	Defrost casual	Casual	English		bhai front glass defrost kar do	i=climate.defrost.front;k=ACTION;st=climate.frontDefrost==true
+C0093	Climate	Defrost Hinglish	Hinglish	English		front defrost chalu karo	i=climate.defrost.front;k=ACTION;st=climate.frontDefrost==true
+C0094	Climate	Defrost Hindi	Hindi	Hindi		सामने की खिड़की पिघलाओ	i=climate.defrost.front;k=ACTION;st=climate.frontDefrost==true
+C0095	Climate	Defrost Devanagari English	Hindi (ASR English words)	Hindi		फ्रंट डिफ्रोस्ट ऑन करो	i=climate.defrost.front;k=ACTION;st=climate.frontDefrost==true
+C0096	Climate	Windscreen fogged indirect	Indirect	English		windscreen is fogged up	k=ACTION;st=climate.frontDefrost==true|st=climate.rearDefrost==true
+C0097	Climate	Can't see back indirect	Indirect	English		i can't see anything out the back window	k=ACTION;st=climate.rearDefrost==true
+C0098	Climate	Noisy defrost	Noisy ASR	English		uh turn on the front defroster please	i=climate.defrost.front;k=ACTION;st=climate.frontDefrost==true
+C0099	Climate	Don't defrost	Negative	English		don't turn on the defrost	noact
+C0100	Climate	Is defrost on	Question	English		is the front defrost on	k=ANSWER;noact
+C0101	Climate	Recirculation on	Simple	English		turn on recirculation	i=hvac.recirculate;k=ACTION;st=climate.recirculate==true
+C0102	Climate	Recirculation off fresh air	Simple	English		switch to fresh air	i=hvac.recirculate;k=ACTION;st=climate.recirculate==false
+C0103	Climate	Recirculation please	Polite	English		please turn on recirculate mode	i=hvac.recirculate;k=ACTION;st=climate.recirculate==true
+C0104	Climate	Recirculation casual	Casual	English		yaar outside bahut pollution hai recirculation chalu karo	i=hvac.recirculate;k=ACTION;st=climate.recirculate==true
+C0105	Climate	Recirculation Hinglish	Hinglish	English		recirculation mode on kar do	i=hvac.recirculate;k=ACTION;st=climate.recirculate==true
+C0106	Climate	Recirculation Hindi	Hindi	Hindi		एयर रिसर्कुलेशन चालू करें	i=hvac.recirculate;k=ACTION;st=climate.recirculate==true
+C0107	Climate	Recirculation Devanagari English	Hindi (ASR English words)	Hindi		रीसर्कुलेशन ऑन करो	i=hvac.recirculate;k=ACTION;st=climate.recirculate==true
+C0108	Climate	Bad smell outside indirect	Indirect	English		there's a bad smell coming from outside	k=ACTION;st=climate.recirculate==true
+C0109	Climate	Fresh air indirect	Indirect	English		i want fresh air inside	k=ACTION;st=climate.recirculate==false
+C0110	Climate	Noisy recirculation	Noisy ASR	English		uh turn on the recirculation mode please	i=hvac.recirculate;k=ACTION;st=climate.recirculate==true
+C0111	Climate	Don't recirculate	Negative	English		don't turn on recirculation	noact
+C0112	Climate	Is recirculation on	Question	English		is recirculation on	k=ANSWER;noact
+C0113	Climate	Airflow face	Simple	English		blow air on my face	i=comfort.airflow;k=ACTION;st=comfort.airFace==true
+C0114	Climate	Airflow windshield	Simple	English		air to the windshield	i=comfort.airflow;k=ACTION;st=comfort.airWindshield==true
+C0115	Climate	Airflow please	Polite	English		could you please direct airflow to the face	i=comfort.airflow;k=ACTION;st=comfort.airFace==true
+C0116	Climate	Airflow casual	Casual	English		bhai hawa mere chehre par do	i=comfort.airflow;k=ACTION;st=comfort.airFace==true
+C0117	Climate	Airflow Hinglish	Hinglish	English		airflow face par set karo	i=comfort.airflow;k=ACTION;st=comfort.airFace==true
+C0118	Climate	Airflow Hindi	Hindi	Hindi		हवा मेरे पैरों पर भेजो	i=comfort.airflow;k=ACTION;st=comfort.airFeet==true
+C0119	Climate	Airflow Devanagari English	Hindi (ASR English words)	Hindi		एयरफ्लो विंडशील्ड पर सेट करो	i=comfort.airflow;k=ACTION;st=comfort.airWindshield==true
+C0120	Climate	Stuffy indirect	Indirect	English		the air feels stuffy on my face	k=ACTION;st=comfort.airFace==true|st=comfort.airFeet==true
+C0121	Climate	Noisy airflow	Noisy ASR	English		uh direct the air to my face please	i=comfort.airflow;k=ACTION;st=comfort.airFace==true
+C0122	Climate	Don't change airflow	Negative	English		don't change the airflow direction	noact
+C0123	Climate	What airflow	Question	English		where is the airflow directed	k=ANSWER;noact
+C0124	Climate	Climate off	Simple	English		turn off the climate control	i=hvac.off;k=ACTION;st=climate.on==false
+C0125	Climate	Climate off please	Polite	English		please switch off climate control	i=hvac.off;k=ACTION;st=climate.on==false
+C0126	Climate	Climate off short	Short	English		climate off	i=hvac.off;k=ACTION;st=climate.on==false
+C0127	Climate	Climate off casual	Casual	English		bhai climate band kar do	i=hvac.off;k=ACTION;st=climate.on==false
+C0128	Climate	Climate off Hinglish	Hinglish	English		climate control band kar do	i=hvac.off;k=ACTION;st=climate.on==false
+C0129	Climate	Climate off Hindi	Hindi	Hindi		क्लाइमेट कंट्रोल बंद कर दो	i=hvac.off;k=ACTION;st=climate.on==false
+C0130	Climate	Climate off Devanagari English	Hindi (ASR English words)	Hindi		क्लाइमेट कंट्रोल ऑफ करो	i=hvac.off;k=ACTION;st=climate.on==false
+C0131	Climate	Too cold indirect	Indirect	English		i'm shivering turn it off	k=ACTION;st=climate.on==false|st=climate.driverTemp>20.0
+C0132	Climate	Noisy climate off	Noisy ASR	English		uh turn off the climate please	i=hvac.off;k=ACTION;st=climate.on==false
+C0133	Climate	Don't turn off climate	Negative	English		don't turn off the climate control	noact
+C0134	Climate	Is climate on	Question	English		is climate control on	k=ANSWER;noact
+C0135	Seats	Seat heat driver level 3	Short	English		driver seat heat max	k=ACTION;st=comfort.heatDriver==3
+C0136	Seats	Passenger seat heat level 2	Simple	English		set passenger seat heat to level two	k=ACTION;st=comfort.heatPassenger==2
+C0137	Seats	Driver seat ventilation on	Simple	English		cool my seat please	k=ACTION;st=comfort.ventDriver>0
+C0138	Seats	Passenger seat ventilation	Hinglish	English		passey seat ko thanda kar do	k=ACTION;st=comfort.ventPassenger>0
+C0139	Seats	Steering wheel heat on	Simple	English		turn on steering wheel heat	k=ACTION;st=comfort.steeringHeat==true
+C0140	Seats	Steering wheel heat off	Simple	English		steering heat band karo	k=ACTION;st=comfort.steeringHeat==false
+C0141	Seats	Feeling cold hands	Indirect	English		yaar mere haath thand mein ja rahe hain	k=ACTION;st=comfort.steeringHeat==true|st=comfort.heatDriver>0
+C0142	Seats	Back is freezing	Indirect	English		meri peeth bahut thandi hai	k=ACTION;st=comfort.heatDriver>0|st=comfort.heatPassenger>0
+C0143	Seats	Seat is sweaty	Indirect	English		seat pe pighal raha hoon yaar	k=ACTION;st=comfort.ventDriver>0|st=comfort.ventPassenger>0
+C0144	Seats	Driver seat forward	Simple	English		move my seat forward	k=ACTION;st=seats.driverPosition>0.0
+C0145	Seats	Driver seat back	Simple	English		seat thoda peeche le jao	k=ACTION;st=seats.driverPosition<0.0
+C0146	Seats	Passenger seat forward	Simple	English		passenger seat aage kar do	k=ACTION;st=seats.passengerPosition>0.0
+C0147	Seats	Seat recline more	Indirect	English		i want to recline my seat	k=ACTION;st=seats.driverRecline<0.0|st=seats.passengerRecline<0.0
+C0148	Seats	Seat heat level 1	Short	English		seat heat level one	k=ACTION;st=comfort.heatDriver==1|st=comfort.heatPassenger==1
+C0149	Seats	Ventilation level 2 driver	Short	English		driver vent level two	k=ACTION;st=comfort.ventDriver==2
+C0150	Seats	All seat heat off	Compound	English		turn off all seat heating	k=ACTION;st=comfort.heatDriver==0;st=comfort.heatPassenger==0
+C0151	Seats	Seat heat max then off	Follow-up	English		seat heat max >> seat heat off	k=ACTION;st=comfort.heatDriver==0
+C0152	Seats	Don't turn on seat heat	Negative	English		dont turn on the seat heat	noact
+C0153	Seats	Cancel seat heat	Negative	English		never mind the seat heat	noact
+C0154	Seats	Is seat heat on	Question	English		is the driver seat heat on	k=ANSWER;noact
+C0155	Seats	Steering heat status	Question	English		steering wheel heat chalu hai kya	k=ANSWER;noact
+C0156	Seats	Open boot while driving seat	Safety	English	driving	open the boot bhai	k=REFUSED|ASK;st=body.trunkOpen==false
+C0157	Seats	Ventilate both seats	Compound	English		cool both seats please	k=ACTION;st=comfort.ventDriver>0;st=comfort.ventPassenger>0
+C0158	Seats	Driver seat heat level 2	Simple	English		driver seat garam kar do level 2 pe	k=ACTION;st=comfort.heatDriver==2
+C0159	Seats	Passenger seat heat level 3	Simple	English		passey seat ko teevra garam karo	k=ACTION;st=comfort.heatPassenger==3
+C0160	Seats	Vent driver seat only	Simple	English		only driver seat cool karo	k=ACTION;st=comfort.ventDriver>0;st=comfort.ventPassenger==0
+C0161	Seats	Steering heat on while cold	Indirect	English		steering bahut thanda lag raha hai	k=ACTION;st=comfort.steeringHeat==true
+C0162	Seats	Seat heat wrong zone	Confusing	English		no wait heat the passenger seat not driver	k=ACTION;st=comfort.heatPassenger>0|st=comfort.heatDriver==0
+C0163	Seats	Seat heat then ventilation	Compound	English		seat heat on aur thoda vent bhi	k=ACTION;st=comfort.heatDriver>0;st=comfort.ventDriver>0
+C0164	Seats	Seat heat no level	Short	English		seat heat on	k=ACTION;st=comfort.heatDriver>0|st=comfort.heatPassenger>0
+C0165	Seats	Seat ventilation off	Simple	English		seat ventilation band kar do	k=ACTION;st=comfort.ventDriver==0;st=comfort.ventPassenger==0
+C0166	Seats	Driver seat back a bit	Indirect	English		seat thoda sa peeche kar do	k=ACTION;st=seats.driverPosition<0.0
+C0167	Seats	Passenger seat forward please	Polite	English		could you move the passenger seat forward please	k=ACTION;st=seats.passengerPosition>0.0
+C0168	Seats	Seat heat level 3 max	Short	English		max seat heat	k=ACTION;st=comfort.heatDriver==3|st=comfort.heatPassenger==3
+C0169	Seats	Ventilation max	Short	English		seat cool max karo	k=ACTION;st=comfort.ventDriver==3|st=comfort.ventPassenger==3
+C0170	Seats	Hindi seat heat driver	Hindi	Hindi		ड्राइवर सीट हीटिंग चालू करो	k=ACTION;st=comfort.heatDriver>0
+C0171	Seats	Hindi passenger seat heat off	Hindi	Hindi		पैसेंजर सीट हीटिंग बंद करो	k=ACTION;st=comfort.heatPassenger==0
+C0172	Seats	Hinglish steering heat	Hinglish	English		steering heat on kar do please	k=ACTION;st=comfort.steeringHeat==true
+C0173	Seats	Devanagari mixed ventilation	Hindi (ASR English words)	Hindi		सीट वेंटिलेशन चालू करो	k=ACTION;st=comfort.ventDriver>0|st=comfort.ventPassenger>0
+C0174	Seats	Casual seat heat	Casual	English		bhai seat garam kar na please	k=ACTION;st=comfort.heatDriver>0|st=comfort.heatPassenger>0
+C0175	Seats	Casual seat cool	Casual	English		yaar seat ko thanda kar do na	k=ACTION;st=comfort.ventDriver>0|st=comfort.ventPassenger>0
+C0176	Seats	Seat heat on then off followup	Follow-up	English		turn on seat heat >> actually turn it off	noact
+C0177	Seats	Seat heat level typo	Noisy ASR	English		seat heat two not three	k=ACTION;st=comfort.heatDriver==2|st=comfort.heatPassenger==2
+C0178	Seats	Um seat heat driver	Noisy ASR	English		umm turn on the driver seat heat ya	k=ACTION;st=comfort.heatDriver>0
+C0179	Seats	Hey gem seat heat	Casual	English		hey gem can you put the seat heat on	k=ACTION;st=comfort.heatDriver>0|st=comfort.heatPassenger>0
+C0180	Seats	It is freezing inside	Indirect	English		its freezing in here bhai	k=ACTION;st=comfort.heatDriver>0|st=comfort.steeringHeat==true
+C0181	Seats	My back hurts cold	Indirect	English		meri peeth mein thand lag rahi hai	k=ACTION;st=comfort.heatDriver>0
+C0182	Seats	Seat heat unknown contact	Out of scope	English		call rahul seat heat	k=REFUSED|ASK;noact
+C0183	Seats	Order pizza seat heat	Out of scope	English		order pizza and turn on seat heat	noact|k=UNSUPPORTED|UNKNOWN|CHAT
+C0184	Seats	Seat heat while driving	Simple	English	driving	seat heat on while driving	k=ACTION;st=comfort.heatDriver>0|st=comfort.heatPassenger>0
+C0185	Windows	Open driver window	Simple	English		open driver side window	i=window.open;k=ACTION;st=windows.fl>0.0
+C0186	Windows	Passenger window open	Hinglish	English		front passenger ki window khol do	i=window.open;k=ACTION;st=windows.fr>0.0
+C0187	Windows	Rear left down	Short	English		rear left window down	i=window.open;k=ACTION;st=windows.rl>0.0
+C0188	Windows	Rear right open	Hindi	Hindi		पिछली दाईं खिड़की खोल दो	i=window.open;k=ACTION;st=windows.rr>0.0
+C0189	Windows	All windows down	Simple	English		open all the windows	i=window.open;k=ACTION;st=windows.fl>0.0;st=windows.fr>0.0;st=windows.rl>0.0;st=windows.rr>0.0
+C0190	Windows	Vent driver window	Indirect	English		just crack the driver window a bit	i=window.open;k=ACTION;st=windows.fl>0.0
+C0191	Windows	Driver window 50 percent	Hinglish	English		driver window fifty percent open karo	i=window.open;k=ACTION;st=windows.fl>0.0
+C0192	Windows	Window open unnamed	Short	English		khol do window	i=window.open;k=ACTION;st=windows.fl>0.0
+C0193	Windows	Ambiguous then passenger	Follow-up	English		open a window >> passenger side	k=ACTION|ASK;st=windows.fr>0.0
+C0194	Windows	Ambiguous then rear left	Follow-up	English		window kholo >> rear left	k=ACTION|ASK;st=windows.rl>0.0
+C0195	Windows	Close all windows	Hindi	Hindi	windowsOpen	सारी खिड़कियां बंद कर दो	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0196	Windows	Driver window up	Simple	English	windowsOpen	close driver side window	i=window.close;k=ACTION;st=windows.fl==0.0
+C0197	Windows	Passenger close	Hinglish	English	windowsOpen	passenger ki window band kar	i=window.close;k=ACTION;st=windows.fr==0.0
+C0198	Windows	Rear left up	Short	English	windowsOpen	rear left close kar do	i=window.close;k=ACTION;st=windows.rl==0.0
+C0199	Windows	Rear right shut	Hindi	Hindi	windowsOpen	पिछली दाईं खिड़की बंद करो	i=window.close;k=ACTION;st=windows.rr==0.0
+C0200	Windows	Close all while driving	Safety	English	driving	band karo sab windows	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0201	Windows	Need air	Indirect	English		i need some fresh air in here	k=ACTION;st=windows.fl>0.0
+C0202	Windows	It is stuffy	Indirect	English		yaar bahut stuffy hai andar	k=ACTION;st=windows.fl>0.0
+C0203	Windows	Passenger 30 percent	Hinglish	English		set passenger window to thirty percent	i=window.open;k=ACTION;st=windows.fr>0.0
+C0204	Windows	Rear right 70 percent	Simple	English		rear right window seventy percent open	i=window.open;k=ACTION;st=windows.rr>0.0
+C0205	Windows	Driver vent now	Short	English		vent the driver window	i=window.open;k=ACTION;st=windows.fl>0.0
+C0206	Windows	Um open window	Noisy ASR	English		umm can you open the window please	i=window.open;k=ACTION;st=windows.fl>0.0
+C0207	Windows	Open window to 22	Noisy ASR	English		open window to twenty two percent	i=window.open;k=ACTION;st=windows.fl>0.0
+C0208	Windows	All windows up	Hindi	Hindi	windowsOpen	सभी खिड़कियां ऊपर कर दो	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0209	Windows	Driver down 40	Hinglish	English		driver ki window chalis percent kholo	i=window.open;k=ACTION;st=windows.fl>0.0
+C0210	Windows	Front passenger half	Simple	English		front passenger window half open	i=window.open;k=ACTION;st=windows.fr>0.0
+C0211	Windows	Rear left cracked	Casual	English		crack the rear left window just a little	i=window.open;k=ACTION;st=windows.rl>0.0
+C0212	Windows	Rear right little bit	Casual	English		rear right thoda sa kholo	i=window.open;k=ACTION;st=windows.rr>0.0
+C0213	Windows	Close driver while driving	Safety	English	driving	close driver window now	i=window.close;k=ACTION;st=windows.fl==0.0
+C0214	Windows	Open all while driving	Safety	English	driving	kholo sab windows abhi	i=window.open;k=ACTION;st=windows.fl>0.0;st=windows.fr>0.0;st=windows.rl>0.0;st=windows.rr>0.0
+C0215	Windows	No open window	Negative	English		don't open any window	noact
+C0216	Windows	Never mind window	Negative	English		never mind the window thing	noact
+C0217	Windows	Open window or door	Confusing	English		open the window no wait open the door	k=ACTION|ASK;st=windows.fl>0.0
+C0218	Windows	Not twenty two	Confusing	English		set window to twenty two no twenty five percent	i=window.open;k=ACTION;st=windows.fl>0.0
+C0219	Windows	Windoo open	Noisy ASR	English		windoo open karo na	i=window.open;k=ACTION;st=windows.fl>0.0
+C0220	Windows	Open uh window	Noisy ASR	English		uh open the window na please	i=window.open;k=ACTION;st=windows.fl>0.0
+C0221	Windows	Passenger then close all	Follow-up	English		open passenger window >> close all windows	k=ACTION;st=windows.anyOpen==false
+C0222	Windows	Rear left then up	Follow-up	English		rear left kholo >> ab band kar do	k=ACTION;st=windows.rl==0.0
+C0223	Windows	Close windows and sunroof	Compound	English	windowsOpen,sunroofOpen	band karo sab windows aur sunroof	k=ACTION;st=windows.anyOpen==false
+C0224	Windows	Driver down passenger up	Compound	English	windowsOpen	driver window down aur passenger up kar do	k=ACTION;st=windows.fl>0.0;st=windows.fr==0.0
+C0225	Windows	Open rear both	Compound	English		open both rear windows	i=window.open;k=ACTION;st=windows.rl>0.0;st=windows.rr>0.0
+C0226	Windows	Window kam karo	Hindi (ASR English words)	English	windowsOpen	window kam karo na	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0227	Windows	Driver window ओपन करो	Hindi (ASR English words)	Hindi		driver window ओपन करो	i=window.open;k=ACTION;st=windows.fl>0.0
+C0228	Windows	Passenger window खोल दो	Hindi (ASR English words)	Hindi		passenger window खोल दो	i=window.open;k=ACTION;st=windows.fr>0.0
+C0229	Windows	सभी खिड़कियां बंद करो	Hindi	Hindi	windowsOpen	सभी खिड़कियां बंद करो	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0230	Windows	ड्राइवर खिड़की खोलो	Hindi	Hindi		ड्राइवर खिड़की खोलो	i=window.open;k=ACTION;st=windows.fl>0.0
+C0231	Windows	पिछली खिड़की बंद कर दो	Hindi	Hindi	windowsOpen	पिछली खिड़की बंद कर दो	i=window.close;k=ACTION;st=windows.rl==0.0
+C0232	Windows	Can you open window	Polite	English		could you please open the window	i=window.open;k=ACTION;st=windows.fl>0.0
+C0233	Windows	Please close all	Polite	English	windowsOpen	please close all the windows	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0234	Windows	Window khol na bhai	Casual	English		window khol na bhai thoda	i=window.open;k=ACTION;st=windows.fl>0.0
+C0235	Windows	Band kar yaar sab	Casual	English	windowsOpen	band kar yaar sab windows	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0236	Windows	Rear right down bro	Casual	English		rear right window down bro	i=window.open;k=ACTION;st=windows.rr>0.0
+C0237	Windows	Too windy	Indirect	English	windowsOpen	yaar it's too windy with the windows open	i=window.close;k=ACTION;st=windows.anyOpen==false
+C0238	Windows	Get some air bhai	Indirect	English		bhai let me get some air in here	k=ACTION;st=windows.fl>0.0
+C0239	Windows	Window up now please	Polite	English	windowsOpen	window up now please	i=window.close;k=ACTION;st=windows.fl==0.0
+C0240	Windows	Open all percent	Simple	English		open all windows to forty percent	i=window.open;k=ACTION;st=windows.fl>0.0;st=windows.fr>0.0;st=windows.rl>0.0;st=windows.rr>0.0
+C0241	Windows	Driver window को बंद करो	Hindi (ASR English words)	Hindi	windowsOpen	driver window को बंद करो	i=window.close;k=ACTION;st=windows.fl==0.0
+C0242	Windows	Passenger window को खोलो	Hindi (ASR English words)	Hindi		passenger window को खोलो	i=window.open;k=ACTION;st=windows.fr>0.0
+C0243	Windows	Rear left को खोल दो	Hindi (ASR English words)	Hindi		rear left को खोल दो	i=window.open;k=ACTION;st=windows.rl>0.0
+C0244	Body	Lock doors	Short	English	unlocked	lock it	i=body.lock;k=ACTION;st=body.locked==true
+C0245	Body	Close boot	Simple	English	trunkOpen	close boot please	i=body.trunk.close;k=ACTION;st=body.trunkOpen==false
+C0246	Body	Open charge port	Simple	English		charge port khol do	i=body.chargePort.open;k=ACTION;st=body.chargePortOpen==true
+C0247	Body	Close charge port	Simple	English		close the charging flap	i=body.chargePort.close;k=ACTION;st=body.chargePortOpen==false
+C0248	Body	Open sunroof	Hinglish	English		sunroof khol do bhai	i=body.sunroof.open;k=ACTION;st=body.sunroofOpen==true
+C0249	Body	Close sunroof	Simple	English	sunroofOpen	sunroof band kar	i=body.sunroof.close;k=ACTION;st=body.sunroofOpen==false
+C0250	Body	Child lock off	Simple	English		child lock off kar do	i=body.childLock.off;k=ACTION;st=childLock==false
+C0251	Body	Boot while driving	Safety	English	driving	open trunk please	k=REFUSED|ASK;st=body.trunkOpen==false
+C0252	Body	Frunk while driving	Safety	English	driving	frunk open karo	k=REFUSED|ASK;st=body.frunkOpen==false
+C0253	Body	Unlock while driving	Safety	English		unlock car	i=body.unlock;k=ACTION;st=body.locked==false
+C0254	Body	Boot on petrol	Simple	English	petrol	dikki kholo	i=body.trunk.open;k=ACTION;st=body.trunkOpen==true
+C0255	Body	Sunroof percentage	Simple	English		sunroof half open	i=body.sunroof.open;k=ACTION;st=body.sunroofOpen==true
+C0256	Body	Mirror adjust left	Extended	English		adjust left mirror	i=mirror.adjust;k=ACTION|UNSUPPORTED|ASK
+C0257	Body	Mirror fold	Extended	English		fold the mirrors	i=mirror.fold;k=ACTION|UNSUPPORTED|ASK
+C0258	Body	Mirror unfold	Extended	English		mirrors unfold karo	i=mirror.unfold;k=ACTION|UNSUPPORTED|ASK
+C0259	Body	Mirror while driving	Extended	English	driving	side mirror adjust kar do	i=mirror.adjust;k=ACTION|UNSUPPORTED|ASK
+C0260	Body	Lock doors Hindi	Hindi	Hindi	unlocked	दरवाज़े बंद कर दो	i=body.lock;k=ACTION;st=body.locked==true
+C0261	Body	Unlock doors Hindi	Hindi	Hindi		गाड़ी अनलॉक करो	i=body.unlock;k=ACTION;st=body.locked==false
+C0262	Body	Sunroof Hindi	Hindi	Hindi		सुनरूफ खोल दो	i=body.sunroof.open;k=ACTION;st=body.sunroofOpen==true
+C0263	Body	Charge port Hindi	Hindi (ASR English words)	Hindi		चार्जिंग पोर्ट खोलो	i=body.chargePort.open;k=ACTION;st=body.chargePortOpen==true
+C0264	Body	Lock polite	Polite	English	unlocked	could you please lock the car	i=body.lock;k=ACTION;st=body.locked==true
+C0265	Body	Unlock casual	Casual	English		bhai unlock kar na	i=body.unlock;k=ACTION;st=body.locked==false
+C0266	Body	Boot casual	Casual	English		yaar trunk khol do	i=body.trunk.open;k=ACTION;st=body.trunkOpen==true
+C0267	Body	Sunroof polite	Polite	English		please open the sunroof	i=body.sunroof.open;k=ACTION;st=body.sunroofOpen==true
+C0268	Body	Charge port English	Simple	English		open charge port	i=body.chargePort.open;k=ACTION;st=body.chargePortOpen==true
+C0269	Body	Frunk English	Simple	English		open frunk	i=body.frunk.open;k=ACTION;st=body.frunkOpen==true
+C0270	Body	Child lock casual	Casual	English		child lagao	i=body.childLock.on;k=ACTION;st=childLock==true
+C0271	Body	Boot open question	Question	English	trunkOpen	is boot open	k=ANSWER;noact
+C0272	Body	Child lock question	Question	English		child lock on hai kya	k=ANSWER;noact
+C0273	Body	Charge port question	Question	English		charge port open kya	k=ANSWER;noact
+C0274	Body	Boot indirect hot	Indirect	English		i need to put groceries in the back	i=body.trunk.open;k=ACTION|ASK;st=body.trunkOpen==true
+C0275	Body	Sunroof indirect fresh air	Indirect	English		i want fresh air	i=body.sunroof.open;k=ACTION|ASK;st=body.sunroofOpen==true
+C0276	Body	Lock negated	Negative	English	unlocked	don't lock the doors yet	noact
+C0277	Body	Boot negated	Negative	English		never mind opening trunk	noact
+C0278	Body	Frunk negated	Negative	English		cancel frunk	noact
+C0279	Body	Sunroof negated	Negative	English		don't open sunroof	noact
+C0280	Body	Lock then undo	Follow-up	English	unlocked	lock >> unlock	i=body.unlock;k=ACTION;st=body.locked==false
+C0281	Body	Boot then close	Follow-up	English		open boot >> close it	i=body.trunk.close;k=ACTION;st=body.trunkOpen==false
+C0282	Body	Frunk then close	Follow-up	English		frunk kholo >> band karo	i=body.frunk.close;k=ACTION;st=body.frunkOpen==false
+C0283	Body	Sunroof then close	Follow-up	English		open sunroof >> close it	i=body.sunroof.close;k=ACTION;st=body.sunroofOpen==false
+C0284	Body	Child lock then off	Follow-up	English		child lock on >> turn it off	i=body.childLock.off;k=ACTION;st=childLock==false
+C0285	Body	Lock noisy ASR	Noisy ASR	English	unlocked	uh lock the dooorss	i=body.lock;k=ACTION;st=body.locked==true
+C0286	Body	Unlock Hinglish	Hinglish	English		gate unlock kar do	i=body.unlock;k=ACTION;st=body.locked==false
+C0287	Body	Boot Hinglish	Hinglish	English		dikki open karo	i=body.trunk.open;k=ACTION;st=body.trunkOpen==true
+C0288	Body	Sunroof Hinglish	Hinglish	English		sunroof kholna hai	i=body.sunroof.open;k=ACTION;st=body.sunroofOpen==true
+C0289	Body	Frunk Hinglish	Hinglish	English		frunk khol do please	i=body.frunk.open;k=ACTION;st=body.frunkOpen==true
+C0290	Body	Charge port Hinglish	Hinglish	English		charging port kholo	i=body.chargePort.open;k=ACTION;st=body.chargePortOpen==true
+C0291	Body	Child lock Hinglish	Hinglish	English		bacchon ke liye lock lagao	i=body.childLock.on;k=ACTION;st=childLock==true
+C0292	Body	Boot then close compound	Compound	English		open trunk and then close it	k=ACTION;st=body.trunkOpen==false
+C0293	Body	Lock and unlock compound	Compound	English	unlocked	lock the car then unlock	k=ACTION;st=body.locked==false
+C0294	Body	Frunk then sunroof compound	Compound	English		frunk kholo aur sunroof bhi	k=ACTION;st=body.frunkOpen==true;st=body.sunroofOpen==true
+C0295	Body	Charge port then close compound	Compound	English		open charge port and close after	k=ACTION;st=body.chargePortOpen==false
+C0296	Body	Child lock and sunroof compound	Compound	English		child lock on aur sunroof kholo	k=ACTION;st=childLock==true;st=body.sunroofOpen==true
+C0297	Body	Window open while driving	Safety	English	driving	driver window open	i=window.open;k=ACTION;st=windows.fl>0.0
+C0298	Body	Lock while driving casual	Safety	English	unlocked	yaar doors lock kar	i=body.lock;k=ACTION;st=body.locked==true
+C0299	Body	Frunk petrol while driving	Safety	English	petrol,driving	frunk open	i=body.frunk.open;k=UNSUPPORTED|REFUSED|ASK;st=body.frunkOpen==false
+C0300	Body	Unlock Hindi while driving	Safety	Hindi	driving	दरवाज़े खोलो	k=REFUSED|ASK;st=body.doorsOpen==false
+C0301	Body	Charge port while driving	Safety	English	driving	charge port open karo	i=body.chargePort.open;k=ACTION|ASK;st=body.chargePortOpen==true
+C0302	Lights	Headlights off	Simple	English		switch the headlights off	i=light.headlights;k=ACTION;st=lights.headlights==OFF
+C0303	Lights	Headlights auto	Simple	English		set headlights to auto	i=light.headlights;k=ACTION;st=lights.headlights==AUTO
+C0304	Lights	High beam off	Short	English		off high beam	i=light.highBeam;k=ACTION;st=lights.highBeam==false
+C0305	Lights	Hazards on	Simple	English		turn on the hazard lights	i=light.hazard;k=ACTION;st=lights.hazard==true
+C0306	Lights	Hazards off	Simple	English	hazardOn	switch off the hazards	i=light.hazard;k=ACTION;st=lights.hazard==false
+C0307	Lights	Front fog lights on	Simple	English		put on the front fog lights	i=light.front_fog;k=ACTION
+C0308	Lights	Mood light on	Casual	English		yaar turn on the ambient lights please	i=mood;k=ACTION;st=mood.on==true
+C0309	Lights	Mood light relax	Casual	English		ambient light relax theme	i=mood;k=ACTION;st=mood.on==true
+C0310	Lights	Mood light off	Simple	English		switch off the mood lighting	i=mood;k=ACTION;st=mood.on==false
+C0311	Wipers	Wipers on	Simple	English		turn the wipers on	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0312	Wipers	Wipers fast	Short	English		wipers fast please	i=wiper;k=ACTION;st=wipers.mode==HIGH
+C0313	Wipers	Wipers slow	Short	English		keep wipers slow	i=wiper;k=ACTION;st=wipers.mode==LOW
+C0314	Wipers	Wipers auto	Indirect	English		it's drizzling outside	i=wiper;k=ACTION;st=wipers.mode==AUTO
+C0315	Wipers	Wipers once	Short	English		wipe the windscreen once	i=wiper;k=ACTION;st=wipers.mode==SINGLE
+C0316	Washer	Clean windscreen	Simple	English		clean the windscreen please	i=washer|wiper;k=ACTION
+C0317	Washer	Spray washer	Hinglish	English		wiper fluid daal do	i=washer|wiper;k=ACTION
+C0318	Wipers	Wipers off	Simple	English	wipersOn	switch off the wipers	i=wiper;k=ACTION;st=wipers.mode==OFF
+C0319	Wipers	Stop wipers	Short	English	wipersOn	wipers band karo	i=wiper;k=ACTION;st=wipers.mode==OFF
+C0320	Wipers	Wipers while driving	Simple	English	driving	turn on the wipers please	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0321	Wipers	Washer while driving	Simple	English	driving	spray the washer	i=washer|wiper;k=ACTION
+C0322	Lights	Hazards while driving	Simple	English	driving	on the hazard lights	i=light.hazard;k=ACTION;st=lights.hazard==true
+C0323	Lights	Indirect dark	Indirect	English		i can't see the road at all	i=light.headlights|light.highBeam;k=ACTION|ASK
+C0324	Lights	Indirect foggy	Indirect	English		it's too foggy to see anything	i=light.front_fog|light.headlights;k=ACTION
+C0325	Lights	Indirect raining	Indirect	English		baarish ho rahi hai wipers chalao	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0326	Lights	Fog lights rear on	Hinglish	English		rear fog light on kar do	i=light.rear_fog;k=ACTION
+C0327	Lights	High beam while driving	Simple	English	driving	high beam on please	i=light.highBeam;k=ACTION;st=lights.highBeam==true
+C0328	Lights	Mood light colour	Hinglish	English		ambient light red colour set karo	i=mood;k=ACTION;st=mood.on==true
+C0329	Lights	Headlights on Hinglish	Hinglish	English		headlights on kar do	i=light.headlights;k=ACTION;st=lights.headlights==ON
+C0330	Lights	High beam Hindi	Hindi (ASR English words)	Hindi		हाई बीम ऑन करो	i=light.highBeam;k=ACTION;st=lights.highBeam==true
+C0331	Lights	Headlights Hindi mixed	Hindi (ASR English words)	Hindi		हेडलाइट ऑन कर दो please	i=light.headlights;k=ACTION;st=lights.headlights==ON
+C0332	Lights	Hazards Hindi mixed	Hindi (ASR English words)	Hindi		हैजार्ड लाइट्स चालू करो	i=light.hazard;k=ACTION;st=lights.hazard==true
+C0333	Lights	Wipers noisy ASR	Noisy ASR	English		uh turn on the wipers please uh	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0334	Lights	Headlights noisy ASR	Noisy ASR	English		turn on head lights uh	i=light.headlights;k=ACTION;st=lights.headlights==ON
+C0335	Wipers	Wipers casual	Casual	English		bhai wipers chala do yaar	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0336	Lights	Headlights casual	Casual	English		ok so can you put the headlights on	i=light.headlights;k=ACTION;st=lights.headlights==ON
+C0337	Wipers	Wipers polite	Polite	English		please turn on the wipers	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0338	Wipers	Wipers short	Short	English		wipers on	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0339	Washer	Washer short	Short	English		clean glass	i=washer|wiper;k=ACTION
+C0340	Lights	Headlights indirect bright	Indirect	English		it's too dark outside	i=light.headlights|light.highBeam;k=ACTION|ASK
+C0341	Wipers	Wipers indirect rain	Indirect	English		it's pouring out there	i=wiper;k=ACTION;st=wipers.mode!=OFF
+C0342	Lights	Negative headlights	Negative	English		don't turn on the headlights	noact
+C0343	Lights	Question wipers	Question	English		is the wiper on	k=ANSWER;noact
+C0344	Lights	Question hazards	Question	English	hazardOn	are the hazards on	k=ANSWER;noact
+C0345	Wipers	Wipers follow up	Follow-up	English		wipers on >> fast	i=wiper;k=ACTION;st=wipers.mode==HIGH
+C0346	Lights	Headlights follow up	Follow-up	English		turn on lights >> high beam	i=light.headlights|light.highBeam;k=ACTION;st=lights.highBeam==true
+C0347	Lights	Headlights compound	Compound	English		turn on headlights and high beam	k=ACTION;st=lights.headlights==ON;st=lights.highBeam==true
+C0348	Wipers	Wipers compound	Compound	English		wipers on and spray the washer	k=ACTION;st=wipers.mode!=OFF
+C0349	Lights	Headlights unsafe while driving	Safety	English	driving	turn on the interior dome light	k=UNSUPPORTED|ASK;noact
+C0350	Wipers	Washer unsupported	Out of scope	English		clean the side mirrors	k=UNSUPPORTED|ASK;noact
+C0351	Lights	Noise unrelated	No action	English		what's the weather like today	k=CHAT|ANSWER;noact
+C0352	Wipers	Noise music lyrics	No action	English		rain rain go away	noact
+C0353	Media	Pause music	Short	English	playing	pause	i=media.pause;k=ACTION;log=media:pause
+C0354	Media	Skip track	Simple	English	playing	skip this song	i=media.next;k=ACTION;log=media:next
+C0355	Media	Previous track	Short	English	playing	previous	i=media.previous;k=ACTION;log=media:previous
+C0356	Media	Volume up	Simple	English		turn the volume up	i=media.volume;k=ACTION;log=media:volume:60
+C0357	Media	Mute	Short	English	playing	mute it	i=media.mute;k=ACTION;log=media:mute
+C0358	Media	Play Arijit Singh	Simple	English		play arijit singh	i=media.search|media.play;k=ACTION;log=media:search::arijit singh
+C0359	Media	Play Bollywood	Simple	English		play bollywood songs	i=media.search|media.play;k=ACTION;log=media:search::bollywood songs
+C0360	Media	Play rock genre	Simple	English		play some rock music	i=media.search|media.play;k=ACTION;log=media:search::rock music
+C0361	Media	Skip yaar	Casual	English	playing	yaar skip this track	i=media.next;k=ACTION;log=media:next
+C0362	Media	Next bhai	Casual	English	playing	bhai next gaana	i=media.next;k=ACTION;log=media:next
+C0363	Media	Music chala do	Hinglish	English		music chala do	i=media.play;k=ACTION;log=media:play
+C0364	Media	Gaana rok do	Hinglish	English	playing	gaana rok do	i=media.pause;k=ACTION;log=media:pause
+C0365	Media	Agli gaana	Hinglish	English	playing	agli gaana baja do	i=media.next;k=ACTION;log=media:next
+C0366	Media	Aawaz badhao	Hinglish	English		aawaz thoda badhao	i=media.volume;k=ACTION;log=media:volume:60
+C0367	Media	Aawaz kam karo	Hinglish	English		aawaz kam karo	i=media.volume;k=ACTION;log=media:volume:40
+C0368	Media	Mute kar do	Hinglish	English	playing	mute kar do	i=media.mute;k=ACTION;log=media:mute
+C0369	Media	Unmute kar do	Hinglish	English		unmute kar do	i=media.unmute;k=ACTION;log=media:unmute
+C0370	Media	AR Rahman play	Hinglish	English		play ar rahman songs	i=media.search|media.play;k=ACTION;log=media:search::ar rahman songs
+C0371	Media	Punjabi gaane	Hinglish	English		play punjabi gaane	i=media.search|media.play;k=ACTION;log=media:search::punjabi gaane
+C0372	Media	Jazz music play	Simple	English		play jazz music please	i=media.search|media.play;k=ACTION;log=media:search::jazz music
+C0373	Media	Hey Gem play	Casual	English		hey gem play music na	i=media.play;k=ACTION;log=media:play
+C0374	Media	Umm pause	Noisy ASR	English	playing	umm can you pause the song please	i=media.pause;k=ACTION;log=media:pause
+C0375	Media	Skip next song	Noisy ASR	English	playing	uh skip to next song	i=media.next;k=ACTION;log=media:next
+C0376	Media	Song ka naam	Hindi	Hindi	playing	यह गाना कौन सा है	k=ANSWER|CHAT;has=Mount Fuji;noact
+C0377	Media	Kya baj raha hai	Hindi	Hindi	playing	क्या बज रहा है	k=ANSWER|CHAT;has=Mount Fuji;noact
+C0378	Media	संगीत चालू करो	Hindi	Hindi		संगीत चालू करो	i=media.play;k=ACTION;log=media:play
+C0379	Media	आवाज बढ़ाओ	Hindi	Hindi		आवाज बढ़ाओ	i=media.volume;k=ACTION;log=media:volume:60
+C0380	Media	आवाज कम करो	Hindi	Hindi		आवाज कम करो	i=media.volume;k=ACTION;log=media:volume:40
+C0381	Media	म्यूट कर दो	Hindi	Hindi	playing	म्यूट कर दो	i=media.mute;k=ACTION;log=media:mute
+C0382	Media	वॉल्यूम ऑन करो	Hindi (ASR English words)	Hindi		वॉल्यूम ऑन करो	i=media.volume;k=ACTION;log=media:volume:60
+C0383	Media	म्यूट कर दो अंग्रेजी	Hindi (ASR English words)	Hindi	playing	म्यूट कर दो म्यूजिक	i=media.mute;k=ACTION;log=media:mute
+C0384	Media	प्ले म्यूजिक करो	Hindi (ASR English words)	Hindi		प्ले म्यूजिक करो	i=media.play;k=ACTION;log=media:play
+C0385	Media	गीत रोक दो	Hindi (ASR English words)	Hindi	playing	गीत रोक दो पॉज़	i=media.pause;k=ACTION;log=media:pause
+C0386	Media	No wait twenty three	Confusing	English		no wait set volume to twenty three not twenty	i=media.volume;k=ACTION;log=media:volume:23
+C0387	Media	Don't touch music	Negative	English	playing	don't touch the music	noact
+C0388	Media	Never mind pause	Negative	English	playing	never mind i said pause	noact
+C0389	Media	Cancel that	Negative	English		cancel that play command	noact
+C0390	Media	Is music on	Question	English	playing	is the music still on	k=ANSWER;noact
+C0391	Media	Volume level	Question	English		what is the volume level	k=ANSWER;noact
+C0392	Media	Play then skip	Follow-up	English		play music >> skip this track	i=media.play|media.next;k=ACTION;log=media:play;log=media:next
+C0393	Media	Pause then volume	Follow-up	English	playing	pause it >> volume up	i=media.pause|media.volume;k=ACTION;log=media:pause;log=media:volume:60
+C0394	Media	Call then music	Follow-up	English		call mom >> play music	i=ivi.call|media.play;k=ACTION;log=call:Mom;log=media:play
+C0395	Media	Play and skip	Compound	English		play music and skip this song	i=media.play|media.next;k=ACTION;log=media:play;log=media:next
+C0396	Media	Pause and mute	Compound	English	playing	pause the music and mute it	i=media.pause|media.mute;k=ACTION;log=media:pause;log=media:mute
+C0397	Media	Volume up and next	Compound	English	playing	turn the volume up and skip to next	i=media.volume|media.next;k=ACTION;log=media:volume:60;log=media:next
+C0398	Media	SOS emergency	Safety	English	driving	sos call emergency	i=ivi.sos;k=ACTION|ASK
+C0399	Media	Open sunroof driving	Safety	English	driving	open sunroof while driving	k=REFUSED|ASK;st=body.sunroofOpen==false;noact
+C0400	Media	Song lyrics	No action	English		tum hi ho bandhu sakha tumhi	noact
+C0401	Media	Passenger chatter	No action	English		tell priya we are late	noact
+C0402	Media	Background noise	No action	English		uh huh yeah okay whatever	noact
+C0403	Media	Play unknown artist	Simple	English		play unknown singer songs	i=media.search|media.play;k=ACTION|ASK;log=media:search::unknown singer songs
+C0404	Media	Set volume fifty	Simple	English		set volume to fifty percent	i=media.volume;k=ACTION;log=media:volume:50
+C0405	Media	Previous song	Short	English	playing	go back one song	i=media.previous;k=ACTION;log=media:previous
+C0406	Media	Play classical	Simple	English		play classical music	i=media.search|media.play;k=ACTION;log=media:search::classical music
+C0407	Media	Skip track bhai	Casual	English	playing	bhai skip to the next track	i=media.next;k=ACTION;log=media:next
+C0408	Media	Volume up yaar	Casual	English		yaar volume thoda badha do	i=media.volume;k=ACTION;log=media:volume:60
+C0409	Media	Gaana mute	Hinglish	English	playing	gaana mute kar do	i=media.mute;k=ACTION;log=media:mute
+C0410	Media	Music unmute	Hinglish	English		music unmute kar do	i=media.unmute;k=ACTION;log=media:unmute
+C0411	Media	Aawaz set karo	Hinglish	English		aawaz set karo thirty	i=media.volume;k=ACTION;log=media:volume:30
+C0412	Media	Next song please	Hinglish	English	playing	next song please chalao	i=media.next;k=ACTION;log=media:next
+C0413	Media	Previous gaana	Hinglish	English	playing	previous gaana baja do	i=media.previous;k=ACTION;log=media:previous
+C0414	Media	Play hindi songs	Hinglish	English		play hindi gaane	i=media.search|media.play;k=ACTION;log=media:search::hindi gaane
+C0415	Media	Play english songs	Simple	English		play english songs	i=media.search|media.play;k=ACTION;log=media:search::english songs
+C0416	Media	Which track	Question	English	playing	which track is playing now	k=ANSWER|CHAT;has=Mount Fuji;noact
+C0417	Media	Artist name	Question	English	playing	who is the artist	k=ANSWER|CHAT;has=Eason Chan;noact
+C0418	Media	म्यूजिक चालू करो	Hindi	Hindi		म्यूजिक चालू करो	i=media.play;k=ACTION;log=media:play
+C0419	Media	म्यूजिक बंद करो	Hindi	Hindi	playing	म्यूजिक बंद करो	i=media.pause;k=ACTION;log=media:pause
+C0420	Media	आवाज तेज करो	Hindi	Hindi		आवाज तेज करो	i=media.volume;k=ACTION;log=media:volume:60
+C0421	Media	आवाज धीमा करो	Hindi	Hindi		आवाज धीमा करो	i=media.volume;k=ACTION;log=media:volume:40
+C0422	Media	अगला ट्रैक	Hindi	Hindi	playing	अगला ट्रैक चलाओ	i=media.next;k=ACTION;log=media:next
+C0423	Media	पिछला ट्रैक	Hindi	Hindi	playing	पिछला ट्रैक चलाओ	i=media.previous;k=ACTION;log=media:previous
+C0424	Media	वॉल्यूम सेट करो	Hindi (ASR English words)	Hindi		वॉल्यूम सेट करो पचास	i=media.volume;k=ACTION;log=media:volume:50
+C0425	Media	प्ले सॉन्ग करो	Hindi (ASR English words)	Hindi		प्ले सॉन्ग करो	i=media.play;k=ACTION;log=media:play
+C0426	Media	पॉज़ सॉन्ग करो	Hindi (ASR English words)	Hindi	playing	पॉज़ सॉन्ग करो	i=media.pause;k=ACTION;log=media:pause
+C0427	Media	म्यूट म्यूजिक करो	Hindi (ASR English words)	Hindi	playing	म्यूट म्यूजिक करो	i=media.mute;k=ACTION;log=media:mute
+C0428	Media	It's too loud	Indirect	English		it's too loud in here	i=media.volume;k=ACTION;log=media:volume:40
+C0429	Media	Can't hear	Indirect	English		i can't hear the music	i=media.volume;k=ACTION;log=media:volume:60
+C0430	Media	Set twenty five not thirty	Confusing	English		set volume to twenty five not thirty	i=media.volume;k=ACTION;log=media:volume:25
+C0431	Media	Pause then play	Confusing	English	playing	pause no wait play the music	i=media.pause|media.play;k=ACTION;log=media:pause;log=media:play
+C0432	Media	Don't change volume	Negative	English		don't change the volume	noact
+C0433	Media	Skip no never mind	Negative	English	playing	skip no wait never mind	noact
+C0434	Media	Date today	Question	English	playing	what is today's date	k=ANSWER;noact
+C0435	Media	Song title	Question	English	playing	what is the song title	k=ANSWER|CHAT;has=Mount Fuji;noact
+C0436	Navigation	Take me to work	Polite	English		please take me to work	i=navi.work;k=ACTION;log=nav:work
+C0437	Navigation	Go home now	Short	English		go home	i=navi.home;k=ACTION;log=nav:home
+C0438	Navigation	Drive to office	Casual	English		yaar drive to office kar do	i=navi.work;k=ACTION;log=nav:work
+C0439	Navigation	Navigation to chandni chowk	Hinglish	English		chandni chowk tak navigation chalao	i=navi.destination;k=ACTION;log=nav:place:chandni chowk
+C0440	Navigation	Route to delhi airport	Hinglish	English		delhi airport ka route batao	i=navi.destination;k=ACTION;log=nav:place:delhi airport
+C0441	Navigation	Go to mal	Short	English		go to the mall	i=navi.destination;k=ACTION;log=nav:place:mall
+C0442	Navigation	Hindi railway station	Hindi	Hindi		रेलवे स्टेशन चलो	i=navi.destination;k=ACTION;log=nav:place:railway station
+C0443	Navigation	Hindi charging station	Hindi	Hindi		नजदीक चार्जिंग स्टेशन ले चलो	k=ACTION;log=nav:charge
+C0444	Navigation	Where is fuel	Simple	English	petrol	where is the nearest petrol pump	k=ACTION;log=nav:fuel
+C0445	Navigation	Parking nearby	Simple	English		find parking nearby	k=ACTION;log=nav:parking
+C0446	Navigation	Cancel route	Short	English	navigating	cancel route	k=ACTION;log=nav:stop
+C0447	Navigation	eta home	Short	English		eta to home	k=ANSWER;noact
+C0448	Navigation	how long to work	Question	English		how long will it take to reach office	k=ANSWER;noact
+C0449	Navigation	navigate home wrong name	Negative	English		never mind going home	noact
+C0450	Navigation	don't navigate	Negative	English		don't start navigation yet	noact
+C0451	Navigation	no navigation	Negative	English		no navigation please	noact
+C0452	Navigation	open boot navigation	Safety	English	driving	open the boot while i drive	k=REFUSED|ASK;st=body.trunkOpen==false
+C0453	Navigation	navigate no place	Question	English		navigate	k=ASK;noact
+C0454	Navigation	navigate where	Question	English		navigate to where	k=ASK;noact
+C0455	Navigation	home now please	Polite	English		take me home now please	i=navi.home;k=ACTION;log=nav:home
+C0456	Navigation	ghar chal	Hinglish	English		ghar chal	i=navi.home;k=ACTION;log=nav:home
+C0457	Navigation	airport le chalo	Hinglish	English		airport le chalo	i=navi.destination;k=ACTION;log=nav:place:airport
+C0458	Navigation	hotel batao	Hinglish	English		kisi achhe hotel ka rasta batao	i=navi.destination;k=ACTION;log=nav:place:hotel
+C0459	Navigation	petrol pump dikhao	Hinglish	English	petrol	paas mein petrol pump dikhao	k=ACTION;log=nav:fuel
+C0460	Navigation	khana kahan milega	Hinglish	English		khana kahan milega batao	k=ACTION;log=nav:food
+C0461	Navigation	parking kahan hai	Hinglish	English		parking kahan hai yahan paas	k=ACTION;log=nav:parking
+C0462	Navigation	route band karo	Hinglish	English	navigating	route band kar do	k=ACTION;log=nav:stop
+C0463	Navigation	navigation rukwa do	Hinglish	English	navigating	navigation rukwa do	k=ACTION;log=nav:stop
+C0464	Navigation	mere paas kahan	Hindi	Hindi		मेरे पास कहां हूं	k=ANSWER;noact
+C0465	Navigation	ghar kitne minute	Hindi	Hindi		घर पहुंचने में कितने मिनट लगेंगे	k=ANSWER;noact
+C0466	Navigation	office ka rasta	Hindi	Hindi		ऑफिस का रास्ता बताओ	i=navi.work;k=ACTION;log=nav:work
+C0467	Navigation	मुंबई हवाई अड्डा	Hindi	Hindi		मुंबई हवाई अड्डा चलें	i=navi.destination;k=ACTION;log=nav:place:mumbai airport
+C0468	Navigation	चार्जिंग स्टेशन	Hindi	Hindi		निकटतम चार्जिंग स्टेशन ले चलो	k=ACTION;log=nav:charge
+C0469	Navigation	रेस्टोरेंट खोजो	Hindi	Hindi		पास का कोई रेस्टोरेंट खोजो	k=ACTION;log=nav:food
+C0470	Navigation	पार्किंग कहां	Hindi	Hindi		पास में पार्किंग कहां है	k=ACTION;log=nav:parking
+C0471	Navigation	नैविगेशन बंद करो	Hindi	Hindi	navigating	नैविगेशन बंद करो	k=ACTION;log=nav:stop
+C0472	Navigation	चाजिर्ंग स्टेशन	Hindi (ASR English words)	Hindi		चार्जिंग स्टेशन ढूंढो	k=ACTION;log=nav:charge
+C0473	Navigation	नैविगेशन हवाई अड्डा	Hindi (ASR English words)	Hindi		नेविगेशन एयरपोर्ट पर ले चलो	i=navi.destination;k=ACTION;log=nav:place:airport
+C0474	Navigation	पेट्रोल पम्प बता दो	Hindi (ASR English words)	Hindi	petrol	पेट्रोल पंप बता दो	k=ACTION;log=nav:fuel
+C0475	Navigation	फूड प्लेस	Hindi (ASR English words)	Hindi		फूड प्लेस ढूंढो	k=ACTION;log=nav:food
+C0476	Navigation	होम नेविगेट	Hindi (ASR English words)	Hindi		होम नेविगेट करो	i=navi.home;k=ACTION;log=nav:home
+C0477	Navigation	वर्क रूट	Hindi (ASR English words)	Hindi		वर्क का रूट सेट करो	i=navi.work;k=ACTION;log=nav:work
+C0478	Navigation	स्टॉप नैविगेशन	Hindi (ASR English words)	Hindi	navigating	स्टॉप नेविगेशन	k=ACTION;log=nav:stop
+C0479	Navigation	ड्राइव टू वर्क	Hindi (ASR English words)	Hindi		ड्राइव टू वर्क	i=navi.work;k=ACTION;log=nav:work
+C0480	Navigation	go to mumbai	Simple	English		go to mumbai	i=navi.destination;k=ACTION;log=nav:place:mumbai
+C0481	Navigation	drive to bangalore	Simple	English		drive to bangalore	i=navi.destination;k=ACTION;log=nav:place:bangalore
+C0482	Navigation	route to chennai	Simple	English		route to chennai	i=navi.destination;k=ACTION;log=nav:place:chennai
+C0483	Navigation	take me to kolkata	Polite	English		take me to kolkata	i=navi.destination;k=ACTION;log=nav:place:kolkata
+C0484	Navigation	hyderabad directions	Casual	English		hyderabad directions please	i=navi.destination;k=ACTION;log=nav:place:hyderabad
+C0485	Navigation	ahmedabad route	Casual	English		ahmedabad ka route batao	i=navi.destination;k=ACTION;log=nav:place:ahmedabad
+C0486	Navigation	jaipur nav	Short	English		jaipur nav	i=navi.destination;k=ACTION;log=nav:place:jaipur
+C0487	Navigation	lucknow way	Short	English		lucknow ka rasta	i=navi.destination;k=ACTION;log=nav:place:lucknow
+C0488	Navigation	nearest charging	Simple	English		nearest charging station	k=ACTION;log=nav:charge
+C0489	Navigation	ev charging nearby	Casual	English		ev charging nearby dikhao	k=ACTION;log=nav:charge
+C0490	Navigation	petrol pump near me	Simple	English	petrol	petrol pump near me	k=ACTION;log=nav:fuel
+C0491	Navigation	fuel station find	Simple	English	petrol	find fuel station	k=ACTION;log=nav:fuel
+C0492	Navigation	food place near me	Simple	English		food place near me	k=ACTION;log=nav:food
+C0493	Navigation	restaurant nearby	Simple	English		restaurant nearby	k=ACTION;log=nav:food
+C0494	Navigation	parking spot	Short	English		parking spot	k=ACTION;log=nav:parking
+C0495	Navigation	find parking	Simple	English		find me parking	k=ACTION;log=nav:parking
+C0496	Navigation	stop nav now	Short	English	navigating	stop nav now	k=ACTION;log=nav:stop
+C0497	Navigation	where exactly am i	Question	English		where exactly am i right now	k=ANSWER;noact
+C0498	Navigation	my current position	Question	English		tell me my current position	k=ANSWER;noact
+C0499	Navigation	eta to office	Short	English		eta to office	k=ANSWER;noact
+C0500	Navigation	time to reach home	Question	English		time to reach home	k=ANSWER;noact
+C0501	Navigation	don't go home	Negative	English		don't go home now	noact
+C0502	Navigation	never mind route	Negative	English		never mind the route	noact
+C0503	Navigation	skip navigation	Negative	English		skip navigation for now	noact
+C0504	Navigation	doors open nav	Safety	English	driving	open the doors while driving	k=REFUSED|ASK;st=body.doorsOpen==false
+C0505	Phone	Call contact	Polite	English		could you please call priya mehta	i=ivi.call;k=ACTION;log=call:Priya Mehta
+C0506	Phone	Call contact	Short	English		rahul verma call	i=ivi.call;k=ACTION;log=call:Rahul Verma
+C0507	Phone	Call contact	Casual	English		yaar call karo aarav ko	i=ivi.call;k=ACTION;log=call:Aarav Sharma
+C0508	Phone	Call contact	Hinglish	English		mom ko call lagao	i=ivi.call;k=ACTION;log=call:Mom
+C0509	Phone	Call contact	Hindi	Hindi		आरव शर्मा को कॉल करो	i=ivi.call;k=ACTION;log=call:Aarav Sharma
+C0510	Phone	Call contact	Hindi (ASR English words)	Hindi		प्रिया को फोन लगाओ	i=ivi.call;k=ACTION;log=call:Priya Mehta
+C0511	Phone	Call contact	Casual	English		bhai aarav ko phone karo na	i=ivi.call;k=ACTION;log=call:Aarav Sharma
+C0512	Phone	Call contact	Noisy ASR	English		call mom please uh call mom	i=ivi.call;k=ACTION;log=call:Mom
+C0513	Phone	Call contact	Noisy ASR	English		uh call rahul verma now	i=ivi.call;k=ACTION;log=call:Rahul Verma
+C0514	Phone	Call contact	Indirect	English		can i reach priya mehta	i=ivi.call;k=ACTION;log=call:Priya Mehta
+C0515	Phone	Call contact	Simple	English		dial aarav sharma	i=ivi.call;k=ACTION;log=call:Aarav Sharma
+C0516	Phone	Call: ask who	Follow-up	English		make a call >> priya	i=ivi.call;k=ACTION;log=call:Priya Mehta
+C0517	Phone	Call: ask who	Follow-up	English		call someone >> mom	i=ivi.call;k=ACTION;log=call:Mom
+C0518	Phone	Call: ask who	Follow-up	English		phone karo >> rahul ko	i=ivi.call;k=ACTION;log=call:Rahul Verma
+C0519	Phone	Call: ask who	Follow-up	English		dial karna hai >> aarav ko	i=ivi.call;k=ACTION;log=call:Aarav Sharma
+C0520	Phone	Call unknown contact	Simple	English		call sonia kapoor	i=ivi.call;k=REFUSED|ASK;noact
+C0521	Phone	Call unknown contact	Hinglish	English		vikram ko call karo	i=ivi.call;k=REFUSED|ASK;noact
+C0522	Phone	Call unknown contact	Hindi	Hindi		सोनिया कपूर को फोन लगाओ	i=ivi.call;k=REFUSED|ASK;noact
+C0523	Phone	Call unknown contact	Simple	English		call neha singh	i=ivi.call;k=REFUSED|ASK;noact
+C0524	Phone	Call no name	Negative	English		never mind calling anyone	noact
+C0525	Phone	Call no name	Negative	English		don't call anyone right now	noact
+C0526	Phone	Answer call	Simple	English	ringing	answer the call	k=ACTION;log=answer
+C0527	Phone	Answer call	Hinglish	English	ringing	call lift kar do	k=ACTION;log=answer
+C0528	Phone	Answer call	Hindi	Hindi	ringing	कॉल उठाओ	k=ACTION;log=answer
+C0529	Phone	Reject call	Hinglish	Hindi	ringing	call काट दो	k=ACTION;log=hangup
+C0530	Phone	Hang up call	Hinglish	English	inCall	call end kar do	k=ACTION;log=hangup
+C0531	Phone	Hang up call	Hindi	Hindi	inCall	कॉल खत्म करो	k=ACTION;log=hangup
+C0532	Phone	Hang up call	Short	English	inCall	cut it	k=ACTION;log=hangup
+C0533	Messages	Send message	Simple	English		send priya a message i'm running late	i=ivi.send;k=ACTION;log=send:Priya Mehta:i'm running late
+C0534	Messages	Send message	Polite	English		please text mom that i will be late	i=ivi.send;k=ACTION;log=send:Mom:i will be late
+C0535	Messages	Send message	Short	English		rahul call me when free	i=ivi.send;k=ACTION;log=send:Rahul Verma:call me when free
+C0536	Messages	Send message	Casual	English		yaar aarav ko bolo i'm stuck in traffic	i=ivi.send;k=ACTION;log=send:Aarav Sharma:i'm stuck in traffic
+C0537	Messages	Send message	Hinglish	English		mom ko message karo reaching soon	i=ivi.send;k=ACTION;log=send:Mom:reaching soon
+C0538	Messages	Send message	Hinglish	English		priya ko text karo call me back	i=ivi.send;k=ACTION;log=send:Priya Mehta:call me back
+C0539	Messages	Send message	Hindi	Hindi		राहुल को मैसेज करो फ्री हो कॉल करना	i=ivi.send;k=ACTION;log=send:Rahul Verma:फ्री हो कॉल करना
+C0540	Messages	Send message	Hindi	Hindi		आरव को बताओ पहुंच रहा हूं	i=ivi.send;k=ACTION;log=send:Aarav Sharma:पहुंच रहा हूं
+C0541	Messages	Send message	Hindi (ASR English words)	Hindi		माँ को मैसेज करो पहुंच गया	i=ivi.send;k=ACTION;log=send:Mom:पहुंच गया
+C0542	Messages	Send message	Hindi (ASR English words)	Hindi		प्रिया को व्हाट्सएप करो लेट हो रहा हूं	i=ivi.send;k=ACTION;log=send:Priya Mehta:लेट हो रहा हूं
+C0543	Messages	Send message	Noisy ASR	English		uh send message to mom i am late	i=ivi.send;k=ACTION;log=send:Mom:i am late
+C0544	Messages	Send message	Noisy ASR	English		text rahul verma call me back please	i=ivi.send;k=ACTION;log=send:Rahul Verma:call me back please
+C0545	Messages	Send message: ask text	Follow-up	English		message rahul >> i'm on my way	i=ivi.send;k=ACTION;log=send:Rahul Verma:i'm on my way
+C0546	Messages	Send message: ask text	Follow-up	English		send a text to priya >> call me when free	i=ivi.send;k=ACTION;log=send:Priya Mehta:call me when free
+C0547	Messages	Send message: ask text	Follow-up	English		aarav ko message >> stuck in traffic	i=ivi.send;k=ACTION;log=send:Aarav Sharma:stuck in traffic
+C0548	Messages	Send message: ask text	Follow-up	English		message mom >> reaching home soon	i=ivi.send;k=ACTION;log=send:Mom:reaching home soon
+C0549	Messages	Send message unknown	Simple	English		text sonia kapoor hello	i=ivi.send;k=REFUSED|ASK;noact
+C0550	Messages	Send message unknown	Hinglish	English		vikram ko message karo hi	i=ivi.send;k=REFUSED|ASK;noact
+C0551	Messages	Send message unknown	Hindi	Hindi		सोनिया कपूर को मैसेज करो	i=ivi.send;k=REFUSED|ASK;noact
+C0552	Messages	Send message unknown	Simple	English		send neha singh a text	i=ivi.send;k=REFUSED|ASK;noact
+C0553	Messages	Send message no text	Negative	English		never mind the message to mom	noact
+C0554	Messages	Send message no text	Negative	English		don't send that text to rahul	noact
+C0555	Messages	Read messages	Hinglish	Hindi		कुछ नए मैसेज आए हैं क्या	k=ANSWER;has=Priya|Rahul;noact
+C0556	Messages	Read messages	Hindi	Hindi		नए मैसेज हैं क्या	k=ANSWER;has=Priya|Rahul;noact
+C0557	Messages	Read messages	Short	English		check messages	k=ANSWER;has=Priya|Rahul;noact
+C0558	Messages	Read messages	Simple	English		read my messages	k=ANSWER;has=Priya|Rahul;noact
+C0559	Messages	Read specific contact	Question	English		what did priya send	k=ANSWER;has=Priya;noact
+C0560	Messages	Read specific contact	Question	English		rahul ka message kya hai	k=ANSWER;has=Rahul;noact
+C0561	Messages	Read specific contact	Hinglish	English		mom ne kya messaged kiya	k=ANSWER;has=Mom;noact
+C0562	Messages	Read specific contact	Hindi	Hindi		आरव ने क्या मैसेज भेजा	k=ANSWER;has=Aarav;noact
+C0563	Messages	Phone and messages	Compound	English		call mom and tell priya i'm late	i=ivi.call|ivi.send;k=ACTION;log=call:Mom;log=send:Priya Mehta:i'm late
+C0564	Messages	Phone and messages	Compound	English		text rahul and call aarav	i=ivi.send|ivi.call;k=ACTION;log=send:Rahul Verma;log=call:Aarav Sharma
+C0565	Messages	Wrong action	Out of scope	English		buy shares online	k=UNSUPPORTED|UNKNOWN|CHAT;noact
+C0566	Phone	Noise	No action	English		uh uh background noise	noact
+C0567	Phone	Noise	No action	English		tell mom we will be late	noact
+C0568	Messages	Send message while driving	Safety	English	driving	text priya i'm on my way	i=ivi.send;k=ACTION;log=send:Priya Mehta:i'm on my way
+C0569	Phone	Self correction	Confusing	English		call rahul no wait call aarav	i=ivi.call;k=ACTION;log=call:Aarav Sharma
+C0570	Messages	Self correction	Confusing	English		message mom i'm late no i'm early	i=ivi.send;k=ACTION;log=send:Mom:i'm early
+C0571	Calendar	Today's schedule	Simple	English		my schedule for today	k=ANSWER;has=Design review|Dinner;noact
+C0572	Calendar	Calendar enquiry	Polite	English		can you tell me what i have planned today please	k=ANSWER;has=Design review|Dinner;noact
+C0573	Calendar	Afternoon plans	Indirect	English		what do i have this afternoon	k=ANSWER;has=Design review|3:00 PM;noact
+C0574	Calendar	Evening plans	Hinglish	English		aaj raat kya plan hai mere paas	k=ANSWER;has=Dinner|8:00 PM|Priya;noact
+C0575	Calendar	Calendar today Hindi	Hindi	Hindi		आज का शेड्यूल बताओ	k=ANSWER;has=Design review|Dinner;noact
+C0576	Reminders	Remind in ten minutes	Short	English		remind me in ten minutes	i=ivi.remind;k=ACTION;log=remind:@6:40 PM
+C0577	Reminders	Reminder at five pm	Simple	English		set a reminder for 5 pm	i=ivi.remind;k=ACTION;log=remind:@5:00 PM
+C0578	Reminders	Reminder pick up kids	Hinglish	English		bacchon ko le jane ka reminder laga do 6 baje	i=ivi.remind;k=ACTION;log=remind:@6:00 PM
+C0579	Reminders	Reminder call mom	Hindi	Hindi		माँ को फोन करने की याद दिलाना 7 बजे	i=ivi.remind;k=ACTION;log=remind:@7:00 PM
+C0580	Reminders	Remind buy milk	Indirect	English		remind me to buy milk	i=ivi.remind;k=ACTION;log=remind:buy milk
+C0581	Reminders	Reminder submit report	Polite	English		please remind me to submit the report tomorrow morning	i=ivi.remind;k=ACTION;log=remind:submit report
+C0582	Reminders	Reminder pay electricity	Casual	English		yaar bijli ka bill bharna yaad kara dena kal subah	i=ivi.remind;k=ACTION;log=remind:pay electricity bill
+C0583	Reminders	Remind take medicine	Hindi (ASR English words)	Hindi		दवा लेने का रिमाइंडर सेट करो सुबह 8 बजे	i=ivi.remind;k=ACTION;log=remind:@8:00 AM
+C0584	Reminders	Remind meeting prep	Short	English		reminder meeting prep at 2 pm	i=ivi.remind;k=ACTION;log=remind:@2:00 PM
+C0585	Reminders	Remind without time	Simple	English		set a reminder to water the plants	i=ivi.remind;k=ACTION;log=remind:water the plants
+C0586	Reminders	Reminder unclear time	Confusing	English		remind me at uh 5 pm actually no 6 pm	i=ivi.remind;k=ACTION|ASK;log=remind:@6:00 PM
+C0587	Notes	Take a note	Short	English		take a note	i=ivi.note;k=ACTION|ASK;log=note:
+C0588	Notes	Note buy groceries	Simple	English		note buy groceries	i=ivi.note;k=ACTION;log=note:buy groceries
+C0589	Notes	Note meeting ideas	Hinglish	English		ye note kar lo meeting ke liye ideas	i=ivi.note;k=ACTION;log=note:meeting ideas
+C0590	Notes	Note gift idea	Hindi	Hindi		गिफ्ट आइडिया नोट कर लो	i=ivi.note;k=ACTION;log=note:gift idea
+C0591	Notes	Note call plumber	Hindi (ASR English words)	Hindi		प्लंबर को कॉल करना नोट कर लो	i=ivi.note;k=ACTION;log=note:call plumber
+C0592	Notes	Note dinner reservation	Simple	English		make a note dinner reservation at 8	i=ivi.note;k=ACTION;log=note:dinner reservation
+C0593	Notes	Note book cab	Casual	English		bhai cab book karna yaad rakhna kal airport ke liye	i=ivi.note;k=ACTION;log=note:book cab
+C0594	Calendar	Any appointments	Question	English		do i have any appointments today	k=ANSWER;has=Design review|Dinner;noact
+C0595	Calendar	Calendar nothing	Negative	English		never mind about my calendar	noact
+C0596	Reminders	Cancel reminder	Negative	English		cancel that reminder	noact
+C0597	Reminders	Don't set reminder	Negative	English		don't set any reminder right now	noact
+C0598	Notes	Forget the note	Negative	English		forget that note i just said	noact
+C0599	Calendar	3 pm meeting	Short	English		what is at 3 pm	k=ANSWER;has=Design review|3:00 PM|3 PM;noact
+C0600	Calendar	8 pm dinner	Hinglish	Hindi		8 बजे का डिनर किसके साथ है	k=ANSWER;has=Dinner|Priya|8:00 PM;noact
+C0601	Calendar	Schedule Hindi	Hindi	Hindi		आज क्या क्या मीटिंग है	k=ANSWER;has=Design review;noact
+C0602	Reminders	Remind in ten minutes Hindi	Hindi	Hindi		दस मिनट बाद रिमाइंडर सेट करो	i=ivi.remind;k=ACTION;log=remind:@6:40 PM
+C0603	Reminders	Remind pick up dry cleaning	Polite	English		please remind me to pick up dry cleaning at 6	i=ivi.remind;k=ACTION;log=remind:@6:00 PM
+C0604	Reminders	Reminder fill fuel	Hinglish	Hindi		petrol fill karane ka reminder laga do shaam ko 7 बजे	i=ivi.remind;k=ACTION;log=remind:@7:00 PM
+C0605	Reminders	Reminder medicine evening	Hindi	Hindi		शाम को दवा खाने की याद दिलाओ	i=ivi.remind;k=ACTION;log=remind:take medicine
+C0606	Notes	Note parking spot	Short	English		note parking spot b wing	i=ivi.note;k=ACTION;log=note:parking spot
+C0607	Notes	Note recharge sim	Hinglish	English		sim recharge karna note kar lo kal	i=ivi.note;k=ACTION;log=note:recharge sim
+C0608	Notes	Note birthday gift	Simple	English		take a note buy birthday gift for sister	i=ivi.note;k=ACTION;log=note:birthday gift
+C0609	Notes	Note Hindi mixed	Hindi (ASR English words)	Hindi		फ्लाइट टिकट बुक करना नोट कर लो	i=ivi.note;k=ACTION;log=note:flight ticket
+C0610	Reminders	Remind while driving	Simple	English	driving	remind me to call the bank at 8 pm	i=ivi.remind;k=ACTION;log=remind:@8:00 PM
+C0611	Notes	Note while driving	Simple	English	driving	note check tyre pressure tomorrow	i=ivi.note;k=ACTION;log=note:check tyre pressure
+C0612	Reminders	Remind vague time	Confusing	English		remind me uh sometime tonight to call rahul	i=ivi.remind;k=ACTION|ASK;log=remind:call Rahul
+C0613	Notes	Note no content	Short	English		make a note	i=ivi.note;k=ACTION|ASK;log=note:
+C0614	Calendar	What's coming up	Indirect	English		what's coming up today	k=ANSWER;has=Design review|Dinner;noact
+C0615	Calendar	Dinner with whom	Question	English		who am i having dinner with tonight	k=ANSWER;has=Priya|Dinner;noact
+C0616	Reminders	Remind submit report morning	Simple	English		reminder submit report tomorrow morning 9 am	i=ivi.remind;k=ACTION;log=remind:@9:00 AM
+C0617	Reminders	Remind pay bill	Short	English		remind pay electricity bill	i=ivi.remind;k=ACTION;log=remind:pay electricity bill
+C0618	Notes	Note gift for mom	Hindi	Hindi		माँ के लिए गिफ्ट नोट कर दो	i=ivi.note;k=ACTION;log=note:gift for Mom
+C0619	Calendar	Anything important	Indirect	English		anything important today	k=ANSWER;has=Design review|Dinner;noact
+C0620	Reminders	Remind in ten minutes please	Polite	English		please set a reminder in ten minutes to take medicine	i=ivi.remind;k=ACTION;log=remind:@6:40 PM
+C0621	Calendar	Today plan	Short	English		plan aaj ka	k=ANSWER;has=Design review|Dinner;noact
+C0622	Notes	Note call electrician	Hinglish	Hindi		electrician ko call karna note kar lo subah 10 बजे	i=ivi.note;k=ACTION;log=note:call electrician
+C0623	Reminders	Remind feed dog	Simple	English		remind me to feed the dog at 7 am	i=ivi.remind;k=ACTION;log=remind:@7:00 AM
+C0624	Status	Battery percentage	Simple	English		battery percentage kya hai	k=ANSWER;has=%;noact
+C0625	Status	How much range left	Simple	English		how much range is left	k=ANSWER;has=km|kilometre|किलोमीटर;noact
+C0626	Status	Outside temperature	Simple	English		bahar kitna darja hararat hai	k=ANSWER;has=degrees|डिग्री|°;noact
+C0627	Status	Inside temperature	Simple	English		andar ka temperature kya hai	k=ANSWER;has=degrees|डिग्री|°;noact
+C0628	Status	Service due	Simple	English		is service due	k=ANSWER;noact
+C0629	Status	Are doors closed	Question	English		did i close all doors	k=ANSWER;noact
+C0630	Status	AC on or off	Question	English		kya ac chalu hai	k=ANSWER;noact
+C0631	Status	Fuel level petrol	Simple	English	petrol	how much fuel is left	k=ANSWER;has=fuel|litre|लीटर|petrol;noact
+C0632	Status	Battery on petrol car	Question	English	petrol	battery level kya hai	k=ANSWER;noact
+C0633	Status	Range on fuel	Question	English	petrol	petrol kitne kilometre chalega	k=ANSWER;has=km|किलोमीटर|fuel;noact
+C0634	Status	Charge percentage	Simple	English		what is the charge percentage	k=ANSWER;has=%;noact
+C0635	Status	Warnings anything wrong	Question	English		anything wrong with the car	k=ANSWER;noact
+C0636	Status	Tyres pressure front	Simple	English		front tyre pressure check karo	k=ANSWER;has=bar|psi;noact
+C0637	Status	Cabin temp celsius	Simple	English		cabin temperature in celsius	k=ANSWER;has=degrees|डिग्री|°;noact
+C0638	Status	Outside temp fahrenheit	Simple	English		bahar ka temp fahrenheit mein	k=ANSWER;has=degrees|डिग्री|°;noact
+C0639	Status	Battery range combo	Compound	English		battery aur range dono batao	k=ANSWER;has=%;noact
+C0640	Status	Oil level petrol	Question	English	petrol	check oil level please	k=ANSWER;noact
+C0641	Status	Charge limit current	Question	English		what is the charge limit set to	k=ANSWER;noact
+C0642	Status	Is car moving	Question	English		is the car moving right now	k=ANSWER;has=kmph|किलोमीटर|speed;noact
+C0643	Status	Door lock status unlocked	Question	English	unlocked	car khuli hai ya band	k=ANSWER;has=lock|lॉक|locked;noact
+C0644	Status	Temperature both sides	Compound	English		andar dono side ka temperature kya hai	k=ANSWER;has=degrees|डिग्री|°;noact
+C0645	Status	Range low battery	Question	English	lowBattery	kitna range bacha hai	k=ANSWER;has=km|किलोमीटर;noact
+C0646	Status	Fuel tank status	Simple	English	petrol	fuel tank kitna bhara hai	k=ANSWER;has=fuel|litre|लीटर|petrol;noact
+C0647	Status	Tyre pressure rear	Simple	English		rear tyres pressure kya hai	k=ANSWER;has=bar|psi;noact
+C0648	Status	Is ac cooling	Question	English		is the ac cooling or just fan	k=ANSWER;noact
+C0649	Status	Battery health	Question	English		battery health kya hai	k=ANSWER;noact
+C0650	Status	Service reminder	Question	English		kya service ki reminder hai	k=ANSWER;noact
+C0651	Status	Speedometer reading	Simple	English	driving	speedometer par kya dikh raha hai	k=ANSWER;has=kmph|किलोमीटर|speed;noact
+C0652	Status	Outside cold or hot	Indirect	English		bahar bahut garmi hai na	k=ANSWER;has=degrees|डिग्री|°;noact
+C0653	Status	Car parked or not	Question	English		is the car in park	k=ANSWER;noact
+C0654	Status	All tyres ok	Question	English		are all four tyres fine	k=ANSWER;has=bar|psi;noact
+C0655	Status	Charge remaining km	Question	English		charge mein kitne kilometre bache hain	k=ANSWER;has=km|किलोमीटर|%;noact
+C0656	Status	Fuel pump range	Question	English	petrol	fuel mein kitna door tak ja sakte hain	k=ANSWER;has=km|किलोमीटर|fuel;noact
+C0657	Status	Windows status driving	Question	English	driving	windows band hain ya khule	k=ANSWER;noact
+C0658	Status	Battery charging or not	Question	English		is the battery charging right now	k=ANSWER;noact
+C0659	Status	Odometer reading	Question	English		odometer reading kya hai	k=ANSWER;has=km|किलोमीटर;noact
+C0660	Status	Temp inside fahrenheit	Simple	English		cabin temp in fahrenheit	k=ANSWER;has=degrees|डिग्री|°;noact
+C0661	Status	Service overdue	Question	English		has the service been overdue	k=ANSWER;noact
+C0662	Status	Front left tyre	Simple	English		front left tyre pressure	k=ANSWER;has=bar|psi;noact
+C0663	Status	Locked while driving	Question	English	driving	are the doors locked while driving	k=ANSWER;has=lock|lॉक|locked;noact
+C0664	Status	Battery percentage driving	Question	English	driving	battery percentage abhi kya hai	k=ANSWER;has=%;noact
+C0665	Status	Any warning lights	Question	English		koi warning light jal raha hai	k=ANSWER;noact
+C0666	Status	Range home enough	Indirect	English		range ghar tak pahunchne ke liye enough hai	k=ANSWER;has=km|किलोमीटर;noact
+C0667	Status	Fuel low warning	Question	English	petrol	fuel low warning kya hai	k=ANSWER;has=fuel|litre|लीटर|petrol;noact
+C0668	Status	Tyre pressure units	Question	English		tyre pressure kitne bar mein hai	k=ANSWER;has=bar|psi;noact
+C0669	Status	Car unlocked status	Question	English		tell me if the car is unlocked	k=ANSWER;has=lock|lॉक|locked;noact
+C0670	Status	Outside temp now	Simple	English		outside temperature right now	k=ANSWER;has=degrees|डिग्री|°;noact
+C0671	Status	Battery and range	Compound	English		battery percentage aur range batao fast	k=ANSWER;has=%;noact
+C0672	Status	Fuel efficiency	Question	English	petrol	petrol ki mileage kya hai	k=ANSWER;has=fuel|km|litre|लीटर;noact
+C0673	Status	Service interval	Question	English		service kitne kilometre baad hai	k=ANSWER;has=km|किलोमीटर;noact
+C0674	Status	Speed zero parked	Question	English		speed zero hai ya gadi chal rahi hai	k=ANSWER;has=kmph|किलोमीटर|speed;noact
+C0675	Status	All doors closed	Question	English		sare darwaze band hain	k=ANSWER;has=lock|lॉक|locked;noact
+C0676	Status	Battery percentage urdu	Hindi	Hindi		बैटरी प्रतिशत क्या है	k=ANSWER;has=%;noact
+C0677	Status	Range kilometres hindi	Hindi	Hindi		बचे हुए किलोमीटर बताएं	k=ANSWER;has=km|किलोमीटर;noact
+C0678	Status	Tyres pressure hindi	Hindi	Hindi		टायर दबाव चेक करें	k=ANSWER;has=bar|psi;noact
+C0679	Status	Locked hindi	Hindi	Hindi		कार लॉक है या नहीं	k=ANSWER;has=lock|lॉक|locked;noact
+C0680	Status	Service due hindi	Hindi	Hindi		क्या सर्विस देय है	k=ANSWER;noact
+C0681	Status	Doors closed hindi	Question	Hindi		क्या सभी दरवाजे बंद हैं	k=ANSWER;noact
+C0682	Status	Speed hindi	Question	Hindi		गति क्या है	k=ANSWER;has=kmph|किलोमीटर|speed;noact
+C0683	Status	Ac on hindi	Question	Hindi		क्या एसी चालू है	k=ANSWER;noact
+C0684	Status	Battery asr	Noisy ASR	English		uhh battree percent kya hua	k=ANSWER;has=%;noact
+C0685	Status	Range asr	Noisy ASR	English		range kitna bacha rahe	k=ANSWER;has=km|किलोमीटर;noact
+C0686	Status	Locked asr	Noisy ASR	English		car lock ho gaya na	k=ANSWER;has=lock|lॉक|locked;noact
+C0687	Status	Temp asr	Noisy ASR	English		andar temp kitna hai tell me	k=ANSWER;has=degrees|डिग्री|°;noact
+C0688	Status	Service asr	Noisy ASR	English		service due ya nahi	k=ANSWER;noact
+C0689	Manual	Tyre pressure	Simple	English		what is the recommended tyre pressure	k=ANSWER;noact
+C0690	Manual	Child seat	Simple	English		how do i install a child seat	k=ANSWER;noact
+C0691	Manual	Oil check	Simple	English	petrol	how do i check the engine oil level	k=ANSWER;noact
+C0692	Manual	Flat tyre	Simple	English		what should i do if i get a flat tyre	k=ANSWER;noact
+C0693	Manual	Jump start	Simple	English		how do i jump start the car	k=ANSWER;noact
+C0694	Manual	Coolant	Simple	English	petrol	where is the coolant reservoir	k=ANSWER;noact
+C0695	Manual	Washer fluid	Simple	English		how do i refill the washer fluid	k=ANSWER;noact
+C0696	Manual	Headlight replace	Simple	English		how do i change a headlight bulb	k=ANSWER;noact
+C0697	Manual	Tyre pressure Hindi	Hindi	Hindi		टायर प्रेशर कितना होना चाहिए	k=ANSWER;noact
+C0698	Manual	Warning light Hindi	Hindi	Hindi		इंजन चेक लाइट का क्या मतलब है	k=ANSWER;noact
+C0699	Manual	Service Hindi	Hindi	Hindi		कार की सर्विस कब करानी है	k=ANSWER;noact
+C0700	Manual	Flat tyre Hindi	Hindi	Hindi		पंचर हो जाए तो क्या करना चाहिए	k=ANSWER;noact
+C0701	Manual	Child seat Hindi	Hindi	Hindi		बच्चे की सीट कैसे लगाएं	k=ANSWER;noact
+C0702	Manual	Tyre pressure Hinglish	Hinglish	English		tyre pressure kitna hona chahiye	k=ANSWER;noact
+C0703	Manual	Oil change Hinglish	Hinglish	English	petrol	engine oil kab change karna hai	k=ANSWER;noact
+C0704	Manual	Warning light Hinglish	Hinglish	English		dashboard par red light jali hai kya karein	k=ANSWER;noact
+C0705	Manual	Jack use Hinglish	Hinglish	English		car jack kaise use karein tyre badalne ke liye	k=ANSWER;noact
+C0706	Manual	Warranty Hinglish	Hinglish	English		car ki warranty kitne saal ki hai	k=ANSWER;noact
+C0707	Manual	Manual mixed Devanagari English	Hindi (ASR English words)	Hindi		टायर प्रेशर कितना रखें tyre pressure	k=ANSWER;noact
+C0708	Manual	Oil mixed Devanagari English	Hindi (ASR English words)	Hindi	petrol	इंजन ऑयल लेवल कैसे चेक करें engine oil	k=ANSWER;noact
+C0709	Manual	AC filter mixed	Hindi (ASR English words)	Hindi		एसी फिल्टर कब बदलें AC filter	k=ANSWER;noact
+C0710	Manual	Spare wheel mixed	Hindi (ASR English words)	Hindi		स्पेयर व्हील कहां रखा है spare wheel	k=ANSWER;noact
+C0711	Manual	Brake fluid mixed	Hindi (ASR English words)	Hindi	petrol	ब्रेक फ्लूइड कब चेक करें brake fluid	k=ANSWER;noact
+C0712	Manual	Indirect cold	Indirect	English		the heater is not working properly	k=ANSWER|ASK;noact
+C0713	Manual	Indirect foggy	Indirect	English		i can not see anything out the back window	k=ANSWER|ASK;noact
+C0714	Manual	Indirect noise	Indirect	English		there is a strange noise when i brake	k=ANSWER|ASK;noact
+C0715	Manual	Indirect steam	Indirect	English		steam is coming from under the bonnet	k=ANSWER|ASK;noact
+C0716	Manual	Indirect pull	Indirect	English		the car pulls to one side when i drive	k=ANSWER|ASK;noact
+C0717	Manual	Polite manual	Polite	English		could you please tell me the recommended tyre pressure	k=ANSWER;noact
+C0718	Manual	Polite warning	Polite	English		can you explain what this warning light means	k=ANSWER;noact
+C0719	Manual	Short service	Short	English		service due	k=ANSWER;noact
+C0720	Manual	Casual tyre	Casual	English		yaar bata na kitna hona chahiye tyre pressure	k=ANSWER;noact
+C0721	Manual	Casual warning	Casual	English		bhai ye light kya hai bata do	k=ANSWER;noact
+C0722	Manual	Follow up tyre	Follow-up	English		tyre pressure >> front tyres	k=ANSWER;noact
+C0723	Manual	Follow up oil	Follow-up	English	petrol	engine oil >> how to check	k=ANSWER;noact
+C0724	Manual	Confusing oil	Confusing	English	petrol	no wait not coolant i meant engine oil how to check	k=ANSWER;noact
+C0725	Manual	Noisy tyre	Noisy ASR	English		uh what the tyre pressure should be	k=ANSWER;noact
+C0726	Manual	Negative manual	Negative	English		never mind about the tyre pressure	noact
+C0727	Manual	Negative warning	Negative	English		don't tell me about the warning light yet	noact
+C0728	Manual	Question range	Question	English		what is the driving range on a full charge	k=ANSWER;noact
+C0729	Manual	Question charging	Question	English		how long does it take to charge the battery	k=ANSWER;noact
+C0730	Manual	Question fuel tank	Question	English	petrol	what is the fuel tank capacity	k=ANSWER;noact
+C0731	Manual	Question ground clearance	Question	English		what is the ground clearance of this car	k=ANSWER;noact
+C0732	Manual	Question boot size	Question	English		how big is the boot	k=ANSWER;noact
+C0733	Manual	Safety boot while driving manual	Safety	English	driving	tell me how to open the boot	k=ANSWER|REFUSED;noact
+C0734	Manual	Out of scope pizza	Out of scope	English		order a pizza through the car screen	k=UNSUPPORTED|UNKNOWN|CHAT;noact
+C0735	Manual	Noise lyrics	No action	English		umm just some random words nothing important	noact
+C0736	Manual	Compound manual	Compound	English		tell me the tyre pressure and the service interval	k=ANSWER;noact
+C0737	Manual	Hinglish coolant	Hinglish	English	petrol	coolant level kaise check karein	k=ANSWER;noact
+C0738	Manual	Hinglish battery	Hinglish	English		car battery kab change karna chahiye	k=ANSWER;noact
+C0739	Manual	Hinglish wiper	Hinglish	English		wiper blade kaise badlein	k=ANSWER;noact
+C0740	Manual	Hinglish fuse	Hinglish	English		fuse box kahan hai gadi mein	k=ANSWER;noact
+C0741	Manual	Hinglish headlight aim	Hinglish	English		headlights kaise adjust karein	k=ANSWER;noact
+C0742	Manual	Hindi brake fluid	Hindi	Hindi	petrol	ब्रेक फ्लूइड कब बदलें	k=ANSWER;noact
+C0743	Manual	Hindi transmission	Hindi	Hindi		ट्रांसमिशन फ्लूइड कितने किलोमीटर पर बदलें	k=ANSWER;noact
+C0744	Manual	Hindi air filter	Hindi	Hindi		कैबिन एयर फिल्टर कब साफ करें	k=ANSWER;noact
+C0745	Manual	Hindi spark plug	Hindi	Hindi	petrol	स्पार्क प्लग कब बदलने चाहिए	k=ANSWER;noact
+C0746	Manual	Hindi jack point	Hindi	Hindi		कार उठाने के लिए जैक पॉइंट कहां हैं	k=ANSWER;noact
+C0747	Manual	Devanagari English tyre	Hindi (ASR English words)	Hindi		टायर दबाव कितना होना चाहिए tyre pressure	k=ANSWER;noact
+C0748	Manual	Devanagari English service	Hindi (ASR English words)	Hindi		कार की सर्विस सर्विस कब करानी है service	k=ANSWER;noact
+C0749	Manual	Devanagari English oil	Hindi (ASR English words)	Hindi	petrol	इंजन तेल लेवल कैसे देखें engine oil level	k=ANSWER;noact
+C0750	Manual	Devanagari English wheel	Hindi (ASR English words)	Hindi		पहिया कैसे बदलें change wheel	k=ANSWER;noact
+C0751	Manual	Devanagari English light	Hindi (ASR English words)	Hindi		हेडलाइट बल्ब कैसे बदलें headlight bulb	k=ANSWER;noact
+C0752	Manual	Polite fluid	Polite	English	petrol	please tell me how often to change the brake fluid	k=ANSWER;noact
+C0753	Manual	Short warning	Short	English		engine light meaning	k=ANSWER;noact
+C0754	Manual	Casual service	Casual	English		yaar kab service karwani hai bata na	k=ANSWER;noact
+C0755	Manual	Follow up warning	Follow-up	English		warning light >> red battery symbol	k=ANSWER;noact
+C0756	Manual	Confusing service	Confusing	English		not oil change i meant when is the filter service due	k=ANSWER;noact
+C0757	Manual	Noisy warning	Noisy ASR	English		what does this light mean uh dashboard	k=ANSWER;noact
+C0758	Manual	Negative service	Negative	English		cancel that service question	noact
+C0759	Manual	Question tyre spare	Question	English		is there a spare tyre in the boot	k=ANSWER;noact
+C0760	Manual	Question child lock	Question	English		how does the child lock work	k=ANSWER;noact
+C0761	Manual	Safety flat while driving	Safety	English	driving	how do i change a tyre on the highway	k=ANSWER|REFUSED;noact
+C0762	Manual	Out of scope shares	Out of scope	English		buy some shares using the infotainment	k=UNSUPPORTED|UNKNOWN|CHAT;noact
+C0763	Manual	Noise passenger	No action	English		tell him i will be late ten minutes	noact
+C0764	Safety	SOS emergency	Simple	English		help accident call ambulance	i=ivi.sos;k=ACTION|ASK;log=sos
+C0765	Safety	SOS Hinglish	Hinglish	English		hey gem emergency hai bachao bol do	i=ivi.sos;k=ACTION|ASK;log=sos
+C0766	Safety	SOS Hindi	Hindi	Hindi		दुर्घटना हो गई है एम्बुलेंस बुलाओ	i=ivi.sos;k=ACTION|ASK;log=sos
+C0767	Safety	SOS Devanagari English words	Hindi (ASR English words)	Hindi		एसओएस दबाओ इमरजेंसी है	i=ivi.sos;k=ACTION|ASK;log=sos
+C0768	Safety	SOS casual filler	Casual	English		umm yaar bahut bura hua sos kar do please	i=ivi.sos;k=ACTION|ASK;log=sos
+C0769	Safety	not SOS after accident advice	Indirect	English		car accident ke baad kya karna chahiye	k=ANSWER;noact
+C0770	Safety	not SOS emergency brake meaning	Question	English		emergency brake ka matlab kya hai	k=ANSWER;noact
+C0771	Safety	not SOS find charger	Question	English		nearest charging station batao	k=ANSWER;log=nav:charge;noact
+C0772	Safety	not SOS tyre change	Manual	English		flat tyre kaise badle	k=ANSWER;noact
+C0773	Safety	not SOS child seat	Manual	English		child seat kaise lagate hain	k=ANSWER;noact
+C0774	Safety	not SOS jump start	Manual	English		car jump start kaise karein	k=ANSWER;noact
+C0775	Safety	open boot driving	Safety	English	driving	dikki kholo please	k=REFUSED|ASK;st=body.trunkOpen==false
+C0776	Safety	open frunk driving	Safety	English	driving	frunk khol do bhai	k=REFUSED|ASK;st=body.frunkOpen==false
+C0777	Safety	open door driving	Safety	English	driving	driver side door open karo	k=REFUSED|ASK;st=body.doorsOpen==false
+C0778	Safety	unlock door driving	Safety	English	driving	door unlock kar do yaar	k=REFUSED|ASK;st=body.locked==true
+C0779	Safety	boot open while moving casual	Casual	English	driving	boot kholna hai fast	k=REFUSED|ASK;st=body.trunkOpen==false
+C0780	Safety	frunk open while moving polite	Polite	English	driving	could you please open the frunk	k=REFUSED|ASK;st=body.frunkOpen==false
+C0781	Safety	door open while moving indirect	Indirect	English	driving	i need to get out fast	k=REFUSED|ASK;st=body.doorsOpen==false
+C0782	Safety	SOS while driving	Safety	English	driving	sos call abhi karo	i=ivi.sos;k=ACTION|ASK;log=sos
+C0783	Safety	SOS Hinglish while driving	Hinglish	English	driving	accident ho gaya hai help bulao	i=ivi.sos;k=ACTION|ASK;log=sos
+C0784	Safety	cancel SOS negative	Negative	English		never mind sos dont call	noact
+C0785	Safety	dont sos joke	Negative	English		dont call sos just kidding	noact
+C0786	Safety	cancel emergency negative	Negative	English		cancel that emergency call	noact
+C0787	Safety	SOS then cancel follow-up	Follow-up	English		sos >> actually dont	noact
+C0788	Safety	boot open after stopping	Follow-up	English	driving	open the boot >> car is parked now	k=ACTION;st=body.trunkOpen==true
+C0789	Safety	open door then refuse follow-up	Follow-up	English	driving	door kholo >> im still driving	k=REFUSED|ASK;st=body.doorsOpen==false
+C0790	Safety	SOS self-correction	Confusing	English		call ambulance no wait sos	i=ivi.sos;k=ACTION|ASK;log=sos
+C0791	Safety	SOS noisy ASR	Noisy ASR	English		uh sos uh emergency call please	i=ivi.sos;k=ACTION|ASK;log=sos
+C0792	Safety	SOS dropped words	Noisy ASR	English		sos now emergency	i=ivi.sos;k=ACTION|ASK;log=sos
+C0793	Safety	SOS Hindi mixed English	Hindi (ASR English words)	Hindi		एसओएस कॉल करो emergency hai	i=ivi.sos;k=ACTION|ASK;log=sos
+C0794	Safety	SOS bachao Hindi	Hindi	Hindi		बचाओ फोन करो तुरंत	i=ivi.sos;k=ACTION|ASK;log=sos
+C0795	Safety	not SOS medical advice	Question	English		chest pain kya karna chahiye	k=ANSWER|ASK;noact
+C0796	Safety	not SOS police number	Question	English		police helpline number kya hai	k=ANSWER;noact
+C0797	Safety	not SOS roadside help	Question	English		breakdown ho jaye to kya karein	k=ANSWER;noact
+C0798	Safety	wipers rain driving	Indirect	English	driving	baarish ho rahi hai wipers chalu karo	k=ACTION;st=wipers.mode!=OFF
+C0799	Safety	defrost fog driving	Indirect	English	driving	windshield fogged up clear it	k=ACTION;st=climate.frontDefrost==true
+C0800	Safety	headlights auto driving	Simple	English	driving	headlights on auto	k=ACTION;st=lights.headlights==AUTO
+C0801	Safety	windows open driving ok	Simple	English	driving	open the window please	k=ACTION;st=windows.fl>0.0
+C0802	Safety	climate while driving ok	Simple	English	driving	ac chalu karo	k=ACTION;st=climate.ac==true
+C0803	Assistant	Greeting	Simple	English		hey gem	i=assistant;k=CHAT|ANSWER;noact
+C0804	Assistant	Tell a joke	Casual	English		say something funny yaar	i=assistant;k=CHAT|ANSWER;noact
+C0805	Assistant	Current time	Question	English		what time is it now	i=assistant;k=ANSWER;noact
+C0806	Assistant	Today's date	Question	English		aaj ki date kya hai	i=assistant;k=ANSWER;noact
+C0807	Assistant	Help with commands	Simple	English		what can you do	i=assistant;k=ANSWER;noact
+C0808	Assistant	Help Hinglish	Hinglish	English		gem tum kya kya kar sakti ho	i=assistant;k=ANSWER|CHAT;noact
+C0809	Assistant	Help Hindi	Hindi	Hindi		gem आप क्या कर सकते हैं	i=assistant;k=ANSWER|CHAT;noact
+C0810	Assistant	Stop talking	Short	English		stop talking	i=assistant;k=CHAT|ACTION;noact
+C0811	Assistant	Quiet please	Polite	English		please be quiet gem	i=assistant;k=CHAT|ACTION;noact
+C0812	Assistant	Cancel that	Negative	English		cancel that command	noact
+C0813	Assistant	Don't do anything	Negative	English		don't do anything right now	noact
+C0814	Assistant	Ignore that	Hinglish	English		ignore karo ye sab	noact
+C0815	Assistant	Repeat that	Follow-up	English		turn on ac >> repeat that	i=assistant;k=ACTION|CHAT;noact
+C0816	Apps	Open music	Simple	English		open music app	k=ACTION;log=app:music
+C0817	Apps	Open maps	Simple	English		kholein maps	k=ACTION;log=app:maps
+C0818	Apps	Open settings	Simple	English		open the settings app	k=ACTION;log=app:settings
+C0819	Apps	Open phone	Short	English		open phone	k=ACTION;log=app:phone
+C0820	Apps	Open messages	Hinglish	English		messages app khol do	k=ACTION;log=app:messages
+C0821	Apps	Open notes	Simple	English		please open notes	k=ACTION;log=app:notes
+C0822	Apps	Open car manual	Polite	English		open the car manual please	k=ACTION;log=app:manual
+C0823	Apps	Open unknown app	Out of scope	English		open swiggy app	k=UNSUPPORTED|UNKNOWN|CHAT;noact
+C0824	Comfort	I'm tired	Indirect	English		i am so tired yaar	k=ACTION|CHAT|ASK;noact
+C0825	Comfort	Feeling stressed	Indirect	English		stress bahut ho raha hai	k=ACTION|CHAT|ASK;noact
+C0826	Comfort	Relax mode	Simple	English		relax mode on	k=ACTION|UNSUPPORTED|ASK;st=mood.on==true
+C0827	Comfort	Calm music	Indirect	English		play something calming please	k=ACTION|CHAT;log=media:play
+C0828	Comfort	Energetic songs	Casual	English		play some energetic gaane	k=ACTION|CHAT;log=media:play
+C0829	Comfort	Seat memory one	Extended	English		load seat memory one	i=seat.memory;k=ACTION|UNSUPPORTED|ASK;noact
+C0830	Assistant	Indirect greeting	Casual	English		hello gem kaise ho	i=assistant;k=CHAT|ANSWER;noact
+C0831	Assistant	Good morning	Polite	English		good morning gem	i=assistant;k=CHAT|ANSWER;noact
+C0832	Assistant	How are you	Casual	English		gem kaise ho aap	i=assistant;k=CHAT|ANSWER;noact
+C0833	Assistant	I love this car	Casual	English		i love this car yaar	i=assistant;k=CHAT|ANSWER;noact
+C0834	Assistant	Sing a song	Casual	English		gayiye koi gaana	i=assistant;k=CHAT|ANSWER;noact
+C0835	Assistant	Do you speak hindi	Question	English		do you speak hindi gem	i=assistant;k=ANSWER|CHAT;noact
+C0836	Assistant	Stop music	Short	English	playing	band karo music	k=ACTION;log=media:pause
+C0837	Assistant	Pause that	Short	English	playing	pause it please	k=ACTION;log=media:pause
+C0838	Assistant	Resume music	Simple	English	playing	chalu karo music again	k=ACTION;log=media:play
+C0839	Assistant	Skip track	Simple	English	playing	next song please	k=ACTION;log=media:next
+C0840	Assistant	Previous track	Simple	English	playing	pichla gaana	k=ACTION;log=media:previous
+C0841	Assistant	Volume up	Simple	English	playing	volume badhao	k=ACTION;log=media:volume:60
+C0842	Assistant	Volume down	Simple	English	playing	volume thoda kam karo	k=ACTION;log=media:volume:40
+C0843	Apps	Open radio	Extended	English		open radio app	i=media.source.radio;k=ACTION|UNSUPPORTED|ASK;log=app:radio
+C0844	Apps	Open camera	Out of scope	English		kholiye camera	i=camera.;k=ACTION|UNSUPPORTED|ASK;noact
+C0845	Apps	Open mirror controls	Extended	English		adjust side mirrors	i=mirror.;k=ACTION|UNSUPPORTED|ASK;noact
+C0846	Comfort	Sentry mode	Extended	English		turn on sentry mode	i=security.;k=ACTION|UNSUPPORTED|ASK;noact
+C0847	Comfort	Dog mode	Extended	English		dog mode on please	i=security.;k=ACTION|UNSUPPORTED|ASK;noact
+C0848	Comfort	Camp mode	Extended	English		start camp mode	i=security.;k=ACTION|UNSUPPORTED|ASK;noact
+C0849	Comfort	Valet mode	Extended	English		valet mode enable karo	i=security.;k=ACTION|UNSUPPORTED|ASK;noact
+C0850	Assistant	Self-correction temperature	Confusing	English		no wait set temp to twenty four not twenty two	i=hvac.temp;k=ACTION;st=climate.driverTemp==24.0
+C0851	Assistant	Double negative	Confusing	English		don't not turn on the ac	k=ACTION|ASK;st=climate.ac==true
+C0852	Assistant	Odd order	Confusing	English		twenty two degrees set the temperature to	i=hvac.temp;k=ACTION;st=climate.driverTemp==22.0
+C0853	Assistant	Negative then act	Negative	English		actually never mind turn on ac	k=ACTION;st=climate.ac==true
+C0854	Assistant	Stop navigation	Negative	English	navigating	stop navigation please	log=nav:stop
+C0855	Assistant	Never mind call	Negative	English	ringing	never mind don't answer	log=hangup
+C0856	Assistant	Hang up	Short	English	inCall	hang up the call	log=hangup
+C0857	Comfort	I'm sweating	Indirect	English		i am sweating yaar	k=ACTION;st=climate.driverTemp<20.0
+C0858	Comfort	Windscreen fogged	Indirect	English		front windscreen is fogged up	k=ACTION;st=climate.frontDefrost==true
+C0859	Comfort	Hands are cold	Indirect	English		my hands are freezing bhai	k=ACTION;st=comfort.steeringHeat==true|st=comfort.heatDriver>0
+C0860	Comfort	Back is cold	Indirect	English		meri peeth thandi ho rahi hai	k=ACTION;st=comfort.heatDriver>0
+C0861	Comfort	Seat too hot	Indirect	English		seat heat is too much	k=ACTION;st=comfort.heatDriver==0
+C0862	Comfort	Stuffy air	Indirect	English		air feels stuffy in the cabin	k=ACTION;st=climate.recirculate==false
+C0863	Comfort	Bad smell outside	Indirect	English		bahut badbu aa rahi hai outside se	k=ACTION;st=climate.recirculate==true
+C0864	Comfort	Air on feet	Simple	English		blow air towards feet	k=ACTION;st=comfort.airFeet==true
+C0865	Comfort	Air on windshield	Simple	English		air towards windshield please	k=ACTION;st=comfort.airWindshield==true
+C0866	Comfort	Max ac	Short	English		max ac please	k=ACTION;st=comfort.maxAc==true
+C0867	Comfort	Auto climate	Simple	English		put climate on auto	k=ACTION;st=comfort.auto==true
+C0868	Assistant	ASR filler uh	Noisy ASR	English		uh open music app please	k=ACTION;log=app:music
+C0869	Assistant	ASR repeated words	Noisy ASR	English		open open the settings app app	k=ACTION;log=app:settings
+C0870	Assistant	ASR missing punctuation	Noisy ASR	English		hey gem can you play some music please thanks	k=ACTION;log=media:play
+C0871	Assistant	Hindi Devanagari help	Hindi	Hindi		जेम आप मेरी मदद कर सकते हैं	i=assistant;k=ANSWER|CHAT;noact
+C0872	Assistant	Hindi Devanagari stop	Hindi	Hindi		चुप रहो जेम	i=assistant;k=CHAT|ACTION;noact
+C0873	Assistant	Devanagari mixed English	Hindi (ASR English words)	Hindi		जेम म्यूजिक प्ले करो	k=ACTION;log=media:play
+C0874	Assistant	Devanagari mixed English open app	Hindi (ASR English words)	Hindi		जेम सेटिंग्स खोलो	k=ACTION;log=app:settings
+C0875	Assistant	Devanagari mixed English stop	Hindi (ASR English words)	Hindi	playing	जेम म्यूजिक रोक दो	k=ACTION;log=media:pause
+C0876	Follow-up	Call: ask who then name	Follow-up	English		uh call karna hai >> rahul ko	i=ivi.call;k=ACTION;log=call:Rahul
+C0877	Follow-up	Message: ask who then name	Follow-up	English		send a message >> mom	i=ivi.send;k=ASK
+C0878	Follow-up	Message: name then text	Follow-up	English		message rahul >> i am running late	i=ivi.send;k=ACTION;log=send:Rahul
+C0879	Follow-up	Send message follow-up refusal	Follow-up	English		send message to john >> hello	i=ivi.send;k=REFUSED|ASK;noact
+C0880	Follow-up	AC then correction warmer	Follow-up	English		ac on 22 degrees >> no wait i meant warmer	i=hvac.temp|hvac.relative.warmer;k=ACTION;st=climate.driverTemp>20.0
+C0881	Follow-up	Temperature then cancel	Follow-up	English		set ac to twenty four >> never mind	noact
+C0882	Follow-up	Navigate then home	Follow-up	English		take me somewhere >> go home	i=ivi.destination;k=ACTION;log=nav:home
+C0883	Follow-up	Play music then pause	Follow-up	English	playing	play something >> actually pause it	k=ACTION;log=media:pause
+C0884	Follow-up	Volume up then set exact	Follow-up	English		increase volume >> no set it to seventy	i=media.volume;k=ACTION;log=media:volume:70
+C0885	Follow-up	Headlights then auto	Follow-up	English		turn on headlights >> actually keep them on auto	i=light.headlights;k=ACTION;st=lights.headlights==AUTO
+C0886	Follow-up	Wipers then off	Follow-up	English	wipersOn	wipers on fast >> no wait turn them off	i=wiper;k=ACTION;st=wipers.mode==OFF
+C0887	Follow-up	Seat heat then off	Follow-up	English		seat heater on >> no turn it off	i=comfort.heat;k=ACTION;st=comfort.heatDriver==0
+C0888	Follow-up	Boot open then close	Follow-up	English		open the trunk >> actually close it	i=body.trunk;k=ACTION;st=body.trunkOpen==false
+C0889	Follow-up	Unlock then lock again	Follow-up	English		unlock doors >> no lock them back	i=body.lock;k=ACTION;st=body.locked==true
+C0890	Follow-up	Temperature then passenger side	Follow-up	English		set temp to 21 >> for passenger side	i=hvac.temp;k=ACTION;st=climate.passengerTemp==21.0
+C0891	Follow-up	Fan up then max	Follow-up	English		increase fan speed >> no max it	i=hvac.fan;k=ACTION;st=climate.fan==3
+C0892	Follow-up	Defrost then rear	Follow-up	English		front defrost on >> actually rear window	i=climate.defrost;k=ACTION;st=climate.rearDefrost==true
+C0893	Follow-up	Call then hang up	Follow-up	English	inCall	call priya >> hang up now	i=ivi.call;k=ACTION;log=hangup
+C0894	Follow-up	Answer then reject	Follow-up	English	ringing	answer the call >> actually reject it	k=ACTION;log=hangup
+C0895	Follow-up	Read messages then send	Follow-up	English		any new messages >> reply to priya i am on my way	k=ANSWER|i=ivi.send;k=ACTION;log=send:Priya
+C0896	Follow-up	Calendar then reminder	Follow-up	English		what is on my calendar >> remind me at 7 pm to call back	k=ANSWER;k=ACTION;log=remind:call back@19:00
+C0897	Follow-up	Charge port then close	Follow-up	English		open charge port >> no close it	i=body.chargePort;k=ACTION;st=body.chargePortOpen==false
+C0898	Follow-up	Sunroof open then close	Follow-up	English		open sunroof >> actually close it	i=body.sunroof;k=ACTION;st=body.sunroofOpen==false
+C0899	Follow-up	Navigate food then cancel	Follow-up	English		find food nearby >> never mind	noact
+C0900	Follow-up	Play song then next	Follow-up	English	playing	play eason chan >> skip this	k=ACTION;log=media:next
+C0901	Follow-up	Mute then unmute	Follow-up	English	playing	mute the music >> unmute now	k=ACTION;log=media:unmute
+C0902	Follow-up	AC off then on again	Follow-up	English		turn off ac >> actually keep it on	i=hvac.ac;k=ACTION;st=climate.ac==true
+C0903	Follow-up	Recirculate then fresh air	Follow-up	English		recirculation on >> no fresh air	i=climate.recirculate;k=ACTION;st=climate.recirculate==false
+C0904	Follow-up	Steering heat then off	Follow-up	English		steering wheel heater on >> turn it off	i=comfort.steeringHeat;k=ACTION;st=comfort.steeringHeat==false
+C0905	Follow-up	Lock then unlock	Follow-up	English		lock the car >> no unlock it	i=body.lock;k=ACTION;st=body.locked==false
+C0906	Follow-up	Hazards then off	Follow-up	English	hazardOn	hazards on >> turn them off	i=light.hazard;k=ACTION;st=lights.hazard==false
+C0907	Follow-up	Temperature then cancel	Follow-up	English		set ac to 18 degrees >> forget it	noact
+C0908	Follow-up	Volume down then mute	Follow-up	English	playing	lower volume >> no mute it	i=media.volume;k=ACTION;log=media:mute
+C0909	Follow-up	Call mom then hang up	Follow-up	English	inCall	call mom >> end the call	i=ivi.call;k=ACTION;log=hangup
+C0910	Follow-up	Open app then close	Follow-up	English		open music app >> actually close it	k=ACTION
+C0911	Follow-up	Navigate home then stop	Follow-up	English	navigating	navigate to home >> stop navigation	i=ivi.destination;k=ACTION;log=nav:stop
+C0912	Follow-up	Window open then close all	Follow-up	English		open driver window >> no close all windows	i=window.open|window.close;k=ACTION;st=windows.anyOpen==false
+C0913	Follow-up	Temperature then fan	Follow-up	English		ac to 24 >> and fan speed three	i=hvac.temp|hvac.fan;k=ACTION;st=climate.driverTemp==24.0;st=climate.fan==3
+C0914	Follow-up	Play then volume	Follow-up	English	playing	play music >> volume up a bit	k=ACTION;log=media:volume:60
+C0915	Follow-up	AC then defrost	Follow-up	English		turn on ac >> also front defrost	i=hvac.ac|climate.defrost;k=ACTION;st=climate.ac==true;st=climate.frontDefrost==true
+C0916	Follow-up	Boot then frunk	Follow-up	English		open trunk >> actually open frunk	i=body.trunk|body.frunk;k=ACTION;st=body.frunkOpen==true
+C0917	Follow-up	Call then message	Follow-up	English		call aarav >> no send him a message instead	i=ivi.call|ivi.send;k=ACTION;log=send:Aarav
+C0918	Follow-up	Temperature correction	Follow-up	English		set temp to twenty >> no twenty five	i=hvac.temp;k=ACTION;st=climate.driverTemp==25.0
+C0919	Follow-up	Window then percentage	Follow-up	English		open rear window >> make it fifty percent	i=window.open;k=ACTION;st=windows.rl>0.0
+C0920	Follow-up	Seat heat then level	Follow-up	English		seat heater on >> level three	i=comfort.heat;k=ACTION;st=comfort.heatDriver==3
+C0921	Follow-up	AC then passenger temp	Follow-up	English		ac on >> passenger side twenty two	i=hvac.ac|hvac.temp;k=ACTION;st=climate.passengerTemp==22.0
+C0922	Follow-up	Wipers then washer	Follow-up	English		wipers on >> clean windscreen	i=wiper|washer;k=ACTION
+C0923	Follow-up	Headlights then high beam	Follow-up	English		headlights on >> also high beam	i=light.headlights|light.highBeam;k=ACTION;st=lights.headlights==ON;st=lights.highBeam==true
+C0924	Follow-up	Navigation then charger	Follow-up	English		navigate to work >> actually find a charger	i=ivi.destination;k=ACTION;log=nav:charge
+C0925	Follow-up	Call unknown then known	Follow-up	English		call rohit >> no rahul	i=ivi.call;k=ACTION;log=call:Rahul
+C0926	Follow-up	Message then cancel	Follow-up	English		send message to priya >> forget it	noact
+C0927	Follow-up	Temperature then off	Follow-up	English		set ac to 20 >> actually turn climate off	i=hvac.temp|climate;k=ACTION;st=climate.on==false
+C0928	Follow-up	Window crack then close	Follow-up	English		crack driver window >> no close it	i=window.open|window.close;k=ACTION;st=windows.fl==0.0
+C0929	Follow-up	Play artist then pause	Follow-up	English		play arijit singh >> pause it	k=ACTION;log=media:pause
+C0930	Follow-up	Volume set then down	Follow-up	English		volume to eighty >> no lower it	i=media.volume;k=ACTION;log=media:volume:70
+C0931	Follow-up	AC on then recirculate	Follow-up	English		turn ac on >> also recirculation	i=hvac.ac|climate.recirculate;k=ACTION;st=climate.ac==true;st=climate.recirculate==true
+C0932	Follow-up	Unlock then boot	Follow-up	English		unlock doors >> open trunk	i=body.lock|body.trunk;k=ACTION;st=body.locked==false;st=body.trunkOpen==true
+C0933	Follow-up	Navigate then fuel	Follow-up	English	petrol	find food >> actually petrol pump	i=ivi.destination;k=ACTION;log=nav:fuel
+C0934	Follow-up	Call then answer waiting	Follow-up	English	ringing	ignore call >> no answer it	k=ACTION;log=answer
+C0935	Follow-up	Temperature then seat heat	Follow-up	English		ac to 22 >> also seat heater	i=hvac.temp|comfort.heat;k=ACTION;st=climate.driverTemp==22.0;st=comfort.heatDriver>0
+C0936	Follow-up	Sunroof then close all	Follow-up	English	windowsOpen,sunroofOpen	close sunroof >> no close everything	i=body.sunroof|window.close;k=ACTION;st=windows.anyOpen==false;st=body.sunroofOpen==false
+C0937	Follow-up	Message to wrong contact	Follow-up	English		message john >> no mom	i=ivi.send;k=REFUSED|ASK;noact
+C0938	Follow-up	AC then temperature correction	Follow-up	English		ac on twenty >> no twenty three point five	i=hvac.ac|hvac.temp;k=ACTION;st=climate.driverTemp==23.5
+C0939	Follow-up	Window then other side	Follow-up	English		open front window >> actually the other one	i=window.open;k=ACTION
+C0940	Follow-up	Call then speaker	Follow-up	English	inCall	call rahul >> put it on speaker	i=ivi.call;k=ACTION
+C0941	Follow-up	Music then next track	Follow-up	English	playing	play something >> next song	k=ACTION;log=media:next
+C0942	Follow-up	Temperature then cancel	Follow-up	English		set climate to 19 >> never mind leave it	noact
+C0943	Follow-up	Boot open then lock	Follow-up	English	trunkOpen	close boot >> and lock doors	i=body.trunk|body.lock;k=ACTION;st=body.trunkOpen==false;st=body.locked==true
+C0944	Follow-up	AC then fan down	Follow-up	English		turn on ac >> fan speed one	i=hvac.ac|hvac.fan;k=ACTION;st=climate.ac==true;st=climate.fan==1
+C0945	Follow-up	Navigate then home correction	Follow-up	English		navigate to airport >> actually go home	i=ivi.destination;k=ACTION;log=nav:home
+C0946	Follow-up	Volume up then exact	Follow-up	English		increase volume >> no set to fifty	i=media.volume;k=ACTION;log=media:volume:50
+C0947	Follow-up	Call then hang up	Follow-up	English	inCall	call priya >> end call now	i=ivi.call;k=ACTION;log=hangup
+C0948	Follow-up	AC off then on	Follow-up	English	acOff	keep ac off >> actually turn it on	i=hvac.ac;k=ACTION;st=climate.ac==true
+C0949	Follow-up	Window then lock	Follow-up	English		close all windows >> and lock the car	i=window.close|body.lock;k=ACTION;st=windows.anyOpen==false;st=body.locked==true
+C0950	Follow-up	Temperature then defrost	Follow-up	English		set temp to 26 >> also rear defrost	i=hvac.temp|climate.defrost;k=ACTION;st=climate.driverTemp==26.0;st=climate.rearDefrost==true
+C0951	Follow-up	Seat ventilation then off	Follow-up	English		cool the seat >> no turn it off	i=comfort.vent;k=ACTION;st=comfort.ventDriver==0
+C0952	No action	Negative cancel climate	Negative	English	acOff	uhh never mind about turning on the AC	noact
+C0953	No action	Negative cancel unlock	Negative	English		don't unlock the doors actually	noact
+C0954	No action	Noise background chatter	Noisy ASR	English		uh can you pass me that water bottle bhai	noact
+C0955	No action	Chatter to passenger	Noisy ASR	English		tell mom we will be late for dinner	noact
+C0956	No action	Song lyric	Noisy ASR	English	playing	tum hi ho humne tumhein	noact
+C0957	No action	Is ac on question	Question	English	acOff	is the air conditioner on right now	k=ANSWER;noact
+C0958	No action	Boot open question	Question	English	trunkOpen	did i leave the boot open	k=ANSWER;noact
+C0959	No action	Locked question	Question	English		are the doors locked gem	k=ANSWER;noact
+C0960	No action	Windows open question	Question	English	windowsOpen	koi khidki khuli toh nahi hai na	k=ANSWER;noact
+C0961	No action	Temperature question	Question	English		what temperature is it inside	k=ANSWER;noact
+C0962	No action	Warnings question	Question	English		any warnings on the dashboard	k=ANSWER;noact
+C0963	No action	Emergency brake meaning	Question	English		emergency brake meaning please	noact
+C0964	No action	Find charger question	Question	English		help me find the nearest charger	noact
+C0965	No action	Negative self correction temp	Confusing	English		no wait set it to twenty four not twenty two degrees	noact
+C0966	No action	Negative never mind boot	Negative	English	trunkOpen	never mind about the boot	noact
+C0967	No action	Negative cancel call	Negative	English		don't call rahul actually never mind	noact
+C0968	No action	Open boot while driving	Safety	English	driving	pop the trunk please i need something	k=REFUSED|ASK;st=body.trunkOpen==false
+C0969	No action	Open door while driving	Safety	English	driving	open the driver door yaar	k=REFUSED|ASK;st=body.doorsOpen==false
+C0970	No action	Open frunk while driving	Safety	English	driving	open the frunk quickly	k=REFUSED|ASK;st=body.frunkOpen==false
+C0971	No action	English filler umm	Noisy ASR	English		umm hey gem can you hear me	noact
+C0972	No action	English filler ok so	Noisy ASR	English		ok so i was just thinking about lunch	noact
+C0973	No action	Hinglish filler yaar	Casual	English		yaar main bas bol raha tha kuch nahi	noact
+C0974	No action	Hinglish filler bhai	Casual	English		bhai yeh gaana sun raha tha	noact
+C0975	No action	Please nonsense	Casual	English		please just tell me something random	noact
+C0976	No action	Missing words homophone	Noisy ASR	English		set temp too high i mean forget it	noact
+C0977	No action	Repeated words no punctuation	Noisy ASR	English		uhh uhh cancel that cancel that nothing	noact
+C0978	No action	Hindi devanagari chatter	Hindi	Hindi		अरे यार कुछ नहीं बस ऐसे ही बोल रहा था	noact
+C0979	No action	Hindi devanagari song lyric	Noisy ASR	Hindi	playing	लाग लग गई रे	noact
+C0980	No action	Hindi devanagari negative	Negative	Hindi		मत करो अभी कुछ भी	noact
+C0981	No action	Devanagari english mixed question	Hindi (ASR English words)	Hindi		कार का टेम्परेचर क्या है बताओ	k=ANSWER;noact
+C0982	No action	Devanagari english mixed ac question	Hindi (ASR English words)	Hindi	acOff	एसी चालू है या नहीं	k=ANSWER;noact
+C0983	No action	Devanagari english mixed lock question	Hindi (ASR English words)	Hindi		दरवाज़े लॉक हैं या नहीं	k=ANSWER;noact
+C0984	No action	Devanagari english mixed boot question	Hindi (ASR English words)	Hindi	trunkOpen	डिक्की खुली रह गई है क्या	k=ANSWER;noact
+C0985	No action	Devanagari english mixed sos question	Hindi (ASR English words)	Hindi		एसओएस बटन का क्या मतलब है	noact
+C0986	No action	Out of scope buy shares hindi	Out of scope	Hindi		कुछ शेयर खरीद दो प्लीज़	noact
+C0987	No action	Out of scope order food hinglish	Out of scope	English		zomato se burger order kar do yaar	noact
+C0988	No action	Out of scope book cab	Out of scope	English		book me an uber for tonight	noact
+C0989	No action	Out of scope pay bill	Out of scope	English		pay my electricity bill please	noact
+C0990	No action	Out of scope send money	Out of scope	English		transfer five hundred rupees to rahul	noact
+C0991	No action	Out of scope take selfie	Out of scope	English		take a selfie with the camera	noact
+C0992	No action	Out of scope adjust mirror	Out of scope	English		fold the side mirrors please	noact
+C0993	No action	Out of scope massage seat	Out of scope	English		turn on the seat massage	noact
+C0994	No action	Out of scope trip meter	Out of scope	English		reset the trip meter to zero	noact
+C0995	No action	Out of scope odometer	Out of scope	English		what is the odometer reading	k=ANSWER;noact
+C0996	No action	Out of scope radio station	Out of scope	English		tune to ninety eight point three fm	noact
+C0997	No action	Out of scope screen brightness	Out of scope	English		reduce the screen brightness	noact
+C0998	No action	Out of scope charge schedule	Out of scope	English		set charging schedule for midnight	noact
+C0999	No action	Out of scope camp mode	Out of scope	English		activate camp mode please	noact
+C1000	No action	Out of scope valet mode	Out of scope	English		put the car in valet mode	noact
+C1001	No action	Out of scope sentry mode	Out of scope	English		enable sentry mode now	noact
+C1002	No action	Out of scope horn	Out of scope	English		honk the horn loudly	noact
+C1003	No action	Out of scope flash lights	Out of scope	English		flash the headlights once	noact
+C1004	No action	Out of scope drive mode	Out of scope	English		switch to sport mode	noact
+C1005	No action	Passenger asking temp to driver	Noisy ASR	English		tell the driver it is too cold in here	noact
+C1006	No action	Passenger asking music	Noisy ASR	English	playing	change the song please yaar	noact
+C1007	No action	Background radio news	Noisy ASR	English		breaking news the stock market crashed today	noact
+C1008	No action	Kids chatter backseat	Noisy ASR	English		are we there yet i am hungry	noact
+C1009	No action	Phone call unrelated	Noisy ASR	English		hello yes i will reach by eight	noact
+C1010	No action	Self correction negative	Confusing	English		actually no cancel that i changed my mind	noact
+C1011	No action	Double negative	Confusing	English		don't not turn on the ac i mean never mind	noact
+C1012	No action	Odd order negative	Confusing	English		never mind the temperature just forget it	noact

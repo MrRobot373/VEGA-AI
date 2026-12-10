@@ -18,7 +18,7 @@ data class Normalized(
 enum class Lang { EN, HI }
 
 object Normalizer {
-    private val WAKE = Regex("^(?:(?:(?:hey|hi|ok|okay|a|हे|हाय|ओके)\\s+)?(?:gem|jem|gemm|जेम|जैम)|(?:hey|hi|ok|okay|हे|हाय|ओके)\\s+(?:gym|jim|jam|जिम))\\b[\\s,]*", RegexOption.IGNORE_CASE)
+    private val WAKE = Regex("^(?:(?:(?:hey|hi|ok|okay|a|हे|हाय|ओके)\\s+)?(?:gem|jem|gemm|जेम|जैम)|(?:hey|hi|ok|okay|हे|हाय|ओके)\\s+(?:gym|jim|jam|जिम))(?=[\\s,.!?]|$)[\\s,]*", RegexOption.IGNORE_CASE)
 
     private val EN_NUM = mapOf(
         "zero" to 0, "one" to 1, "two" to 2, "three" to 3, "four" to 4, "five" to 5, "six" to 6, "seven" to 7,
