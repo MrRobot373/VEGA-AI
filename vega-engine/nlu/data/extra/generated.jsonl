@@ -1,0 +1,410 @@
+{"text": "Start the AC", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Put the air conditioning on", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Fire up the cooler", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "AC off now", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Shut the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Could you please start the AC", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Kindly switch the cooler off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Zara turn the air conditioning on na", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Please kill the AC yaar", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Can you get the AC running please", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "umm start the ac", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "achha switch off the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "umm put the cooler on yaar", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "achha turn the ac off now", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "umm can you start the aircon", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Don't start the AC", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Don't switch the cooler off", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Leave the AC off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Don't turn that AC off", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "No need to start the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Is the AC on", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Is the air conditioning off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "AC running or not", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Did the cooler stay off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Is the AC switched on right now", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "I'm boiling in here", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "It's freezing yaar", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Sweat is dripping down my back", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "My hands are going numb from the cold", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Can't breathe, this air is so stuffy", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Would you mind turning the AC on", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Please shut the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Can you kindly start the cooler", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Zara please turn the AC off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Could you switch the aircon on na", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "umm ac on please", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "achha shut the cooler down", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "umm get the air conditioning started yaar", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "achha leave the ac off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "umm switch that aircon off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Don't put the AC on", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Don't let the AC stop", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Keep the air conditioning off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Don't kill the cooler", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "No, don't start the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "AC on or what", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Is the cooler running", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Has the air conditioning been switched off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "You left the AC on?", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Is the aircon off already", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Yaar it's so hot I can't sit", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "I'm shivering in this cabin", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Back of my shirt is soaked", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Too much chill, I'm freezing", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "The air in here is thick and hot", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "AC on", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Cooler off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Turn the aircon on", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Stop the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Get the AC going", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "umm turn the cooler on", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "achha stop the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Don't bother starting the AC", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Don't you switch that cooler off", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Is the AC actually on", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Has the cooler been left off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "I'm melting in this heat", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "So cold my teeth are chattering", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Bring the AC on", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Could you please stop the cooler", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "AC start karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "cooler chalu kar de", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "air conditioning band kar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "yaar AC chalao", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "cooler off kar de", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "zara AC chalu kar dijiye", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "please cooler band kar dijiye", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC on kar dena na", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "kya aap AC band kar sakte ho", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "zara air conditioning chala do please", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "umm ac start kar do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "achha cooler band karo yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "umm air conditioning on kar de", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "achha ac ko off kar do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "umm zara cooler chalu karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC mat chalu karna", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "cooler band mat karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC on mat karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "air conditioning band mat hone dena", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC ko band hi rehne do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC on hai kya", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "cooler chal raha hai kya", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "air conditioning band hai kya", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC chalu hai ya nahi", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "kya cooler off pada hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "bhai garmi se pagal ho raha hoon", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "itni thand lag rahi hai yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "pasina bahut aa raha hai", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "thand se kaan dukh raha hai", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "garmi mein dum ghut raha hai", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "please AC start kar dijiye", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "zara cooler off kar dijiye na", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "kya AC chala doge please", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "air conditioning band kar dena zara", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "kindly AC on kar do yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "umm cooler on kar do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "achha ac band kar dena", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "umm air conditioning chalu karo yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "achha please ac ko chalu kar de", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "umm cooler ko off karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC start mat karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "cooler ko mat band karna", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "air conditioning mat chalao", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC band hone mat do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "chhod do AC band hi rehne do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC chalu hai kya abhi", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "cooler on hai ya off", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "kya air conditioning band padi hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC chal rahi hai na", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "cooler band to nahi hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "yaar maut aa rahi hai garmi se", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "kapkapi ho rahi hai thand se", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "shirt geeli ho gayi hai paseene se", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "bahut zyada thand ho rahi hai", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "saans lene mein takleef ho rahi hai garmi se", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "cooler on kar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC band kar na", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "air conditioning chalu kar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "cooler rok do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC laga do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "umm ac laga do yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "achha cooler band kar de", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "AC chalu mat karna yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "air conditioning band mat karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "AC on hai abhi", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "kya cooler band hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "garmi se behosh ho jaunga", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "thand mein jakad gaya hoon", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "cooler chalu karo abhi", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "zara AC band kar dijiye", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "कूलर चालू करो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एयर कंडीशनिंग बंद कर", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी चला दो यार", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "कूलर रोक दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी ऑन कर दे", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "ज़रा एसी चला दीजिए", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "प्लीज़ कूलर बंद कर दीजिए", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी चालू कर देना ना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "कृपया एयर कंडीशनिंग बंद कर दें", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "ज़रा एसी ऑन कर दो प्लीज़", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "उम्म एसी चालू कर दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "अच्छा कूलर बंद करो यार", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "उम्म एयर कंडीशनिंग ऑन कर दे", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "अच्छा एसी को ऑफ कर दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "उम्म ज़रा कूलर चलाओ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी मत चलाना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "कूलर बंद मत करो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एयर कंडीशनिंग ऑन मत करना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी को बंद मत होने देना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "बंद ही रहने दो एसी को", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी चालू है क्या", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "कूलर चल रहा है क्या", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एयर कंडीशनिंग बंद है क्या", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी ऑन है या नहीं", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "क्या कूलर ऑफ है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "गर्मी से बुरा हाल है", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "ठंड लग रही है बहुत", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "पसीना टपक रहा है", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "ठंड से काँप रहा हूँ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "अंदर साँस नहीं आ रही गर्मी से", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "प्लीज़ एसी स्टार्ट कर दीजिए", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "ज़रा कूलर ऑफ कर दीजिए ना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "क्या एसी चला देंगे प्लीज़", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एयर कंडीशनिंग बंद कर देना ज़रा", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कृपया एसी ऑन कर दो यार", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "polite", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "उम्म कूलर ऑन कर दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "अच्छा एसी बंद कर देना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "उम्म एयर कंडीशनिंग चालू करो यार", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "अच्छा प्लीज़ कूलर चला दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "उम्म एसी को ऑफ करो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी स्टार्ट मत करो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कूलर को मत बंद करना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एयर कंडीशनिंग मत चलाओ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी बंद होने मत दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "छोड़ दो बंद रहने दो एसी", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी चालू है क्या अभी", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कूलर ऑन है या ऑफ", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "क्या एयर कंडीशनिंग बंद पड़ी है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी चल रही है ना", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कूलर बंद तो नहीं है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "यार गर्मी से हाल बेहाल है", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "ठंड से सिकुड़ गया हूँ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कमीज पसीने से भीग गई", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "बहुत ज़्यादा ठंड हो रही है", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "गर्मी की वजह से चक्कर आ रहे हैं", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कूलर ऑन कर", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी बंद कर ना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एयर कंडीशनिंग चालू कर", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कूलर हटा दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "direct", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी लगा दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "उम्म कूलर लगा दो यार", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "stt", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "अच्छा एसी रोक दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "एसी चालू मत करना यार", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "एयर कंडीशनिंग बंद मत करो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "एसी ऑन है अभी", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "क्या कूलर बंद है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "गर्मी से बेहोश हो जाऊँगा", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "ठंड में जकड़ गया हूँ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "कूलर चालू करो अभी", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "ज़रा एसी बंद कर दीजिए", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "polite", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "Set the temperature to 24", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Make it 19 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Put the cabin temp at 21", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "all"}, "style": "direct", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Driver side, 26 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "driver"}, "style": "direct", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Rear temperature to 23", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "rear"}, "style": "direct", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Could you please set it to 20 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Kindly make the cabin 25 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Please set my side to twenty seven", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "driver"}, "style": "polite", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Zara set the passenger side to 18 na", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "passenger"}, "style": "polite", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Can you please put the back seat at 22 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "rear"}, "style": "polite", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "umm set temperature to twenty four", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "achha make the cabin eighteen degrees yaar", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "all"}, "style": "stt", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "umm driver side twenty one degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "achha left side twenty six please", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "passenger"}, "style": "stt", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Twenty three degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Exactly 28 degrees in the cabin", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "all"}, "style": "absolute", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "17 degrees on the right side", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "driver"}, "style": "absolute", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Passenger temperature exactly twenty nine", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Left seat at 20 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Rear row to 24 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "rear"}, "style": "zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Both sides twenty five degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "all"}, "style": "zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "My side, set it to 16 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "driver"}, "style": "zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Temperature 27 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Put it on nineteen", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Make the temp thirty", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Set it to twenty two", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Drop it to the lowest", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Crank the cabin temperature to the max", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "extreme", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Driver side as cold as it goes", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "driver"}, "style": "extreme", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Rear temperature, highest it'll go", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "rear"}, "style": "extreme", "batch": "hvac.temp.set/en/1", "src": "llm"}
+{"text": "Would you mind setting the temp to 23", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Please make it twenty six degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Kindly set the whole car to 19", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Could you put the left side on 24 please", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "passenger"}, "style": "polite", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Zara set the back to twenty degrees na", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "rear"}, "style": "polite", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "umm temperature twenty eight degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "achha set cabin to seventeen yaar", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "all"}, "style": "stt", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "umm right side twenty two degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "achha rear seats twenty five", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "rear"}, "style": "stt", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Exactly twenty one degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "30 degrees everywhere", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "absolute", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Passenger side 16 degrees exactly", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "18 on the driver side", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "driver"}, "style": "absolute", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Back seat twenty seven degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "rear"}, "style": "zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Right side to 29", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "driver"}, "style": "zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "All seats at 22 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "all"}, "style": "zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Co-driver side 23 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Set temperature to nineteen", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Make it twenty four degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Temp at 26", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Put the temperature on 20", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Give me the minimum temperature", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Hottest the cabin can go", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "extreme", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Left side full cold", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "passenger"}, "style": "extreme", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "My side, maximum heat", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "driver"}, "style": "extreme", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Cabin to 27 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "all"}, "style": "direct", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Set the driver temp to 21", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "direct", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Passenger, 28 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "passenger"}, "style": "direct", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Rear temperature 17", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "rear"}, "style": "direct", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "Temperature to twenty three", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/en/2", "src": "llm"}
+{"text": "umm set it to twenty nine degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "Exactly 25 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "Left side 27 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "Temperature twenty two", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "As hot as it gets", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "Set temp to 18", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "Please set the cabin to 24", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "achha driver side twenty one yaar", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "Passenger exactly 26 degrees", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "Rear as cold as possible", "lang": "en", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "rear"}, "style": "extreme", "batch": "hvac.temp.set/en/3", "src": "llm"}
+{"text": "temperature 24 pe rakh do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "cabin ko 21 degree kar", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "all"}, "style": "direct", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "meri side 26 degree kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "driver"}, "style": "direct", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "peeche 23 degree set kar", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "rear"}, "style": "direct", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "left side 19 degree karo", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "passenger"}, "style": "direct", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "zara temperature 20 kar dijiye", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "please poori gaadi 25 degree kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "kya meri taraf twenty seven kar doge", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "driver"}, "style": "polite", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "zara passenger side 18 kar dena na", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "passenger"}, "style": "polite", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "please pichli seat 22 degree rakh do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "rear"}, "style": "polite", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "umm temp ko twenty four pe le jao", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "achha cabin eighteen degree karo yaar", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "all"}, "style": "stt", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "umm driver side twenty one degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "achha left side twenty six kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "passenger"}, "style": "stt", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "twenty three degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "cabin mein exactly 28 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "all"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "right side pe 17 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "driver"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "passenger ka temperature twenty nine", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "left seat 20 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "rear row 24 degree karo", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "rear"}, "style": "zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "dono side twenty five degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "all"}, "style": "zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "meri seat 16 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "driver"}, "style": "zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "temperature 27 degree kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "ise nineteen pe rakh", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "temp thirty kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "twenty two degree pe set karna", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "temp minimum kar de", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "cabin maximum garam karo", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "driver side jitna thanda ho sake", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "driver"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "peeche sabse zyada temperature", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "rear"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/1", "src": "llm"}
+{"text": "zara temp 23 pe rakh dijiye", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "please twenty six degree kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "kya poori car 19 degree kar doge", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "left side 24 kar dena please", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "passenger"}, "style": "polite", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "zara peeche twenty degree kar do na", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "rear"}, "style": "polite", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "umm temperature twenty eight degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "achha cabin seventeen karo yaar", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "all"}, "style": "stt", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "umm right side twenty two degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "achha pichli seat twenty five kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "rear"}, "style": "stt", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "exactly twenty one degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "har jagah 30 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "passenger side exactly 16 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "driver side pe 18 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "driver"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "back seat twenty seven degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "rear"}, "style": "zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "right side 29 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "driver"}, "style": "zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "saari seats 22 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "all"}, "style": "zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "co driver side 23 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "temperature nineteen karo", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "twenty four degree kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "temp 26 pe rakh", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "20 degree set karna", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "minimum temperature rakhna", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "cabin jitni garam ho sake", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "left side full thanda", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "passenger"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "meri side maximum garam", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "driver"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "cabin 27 degree karo", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "all"}, "style": "direct", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "driver temp 21 kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "direct", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "passenger 28 degree", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "passenger"}, "style": "direct", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "rear temperature 17 karo", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "rear"}, "style": "direct", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "temperature twenty three kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/hinglish/2", "src": "llm"}
+{"text": "umm yaar temp ko twenty nine kar de", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "pakka 25 degree chahiye", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "bayein taraf 27 kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "bas twenty two pe set karna", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "jitna garam ho sake utna kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "temperature 18 rakh abhi", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "zara poori gaadi 24 degree kar dijiye", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "achha meri taraf twenty one kar de", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "jo passenger baitha hai uske liye 26", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "pichli seat ko sabse thanda kar do", "lang": "hinglish", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "rear"}, "style": "extreme", "batch": "hvac.temp.set/hinglish/3", "src": "llm"}
+{"text": "तापमान चौबीस कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "केबिन इक्कीस डिग्री करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "all"}, "style": "direct", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "मेरी तरफ छब्बीस डिग्री रखो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "driver"}, "style": "direct", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "पीछे तेईस डिग्री सेट करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "rear"}, "style": "direct", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "बाईं तरफ उन्नीस डिग्री करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "passenger"}, "style": "direct", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "ज़रा तापमान बीस कर दीजिए", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ पूरी गाड़ी पच्चीस डिग्री कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "क्या मेरी तरफ सत्ताईस कर दोगे", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "driver"}, "style": "polite", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "ज़रा पैसेंजर साइड अठारह कर देना ना", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "passenger"}, "style": "polite", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ पिछली सीट बाईस डिग्री रख दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "rear"}, "style": "polite", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "उम्म तापमान चौबीस डिग्री कर दो यार", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "अच्छा केबिन अठारह डिग्री करो यार", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "all"}, "style": "stt", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "उम्म ड्राइवर साइड इक्कीस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "अच्छा बाईं तरफ छब्बीस कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "passenger"}, "style": "stt", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "तेईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "केबिन में ठीक अट्ठाईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "all"}, "style": "absolute", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "दाईं तरफ सत्रह डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "driver"}, "style": "absolute", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "पैसेंजर का तापमान उनतीस", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "बाईं सीट बीस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "पीछे वाली सीटें चौबीस डिग्री करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "rear"}, "style": "zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "दोनों तरफ पच्चीस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "all"}, "style": "zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "मेरी सीट सोलह डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "driver"}, "style": "zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "तापमान सत्ताईस डिग्री कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "इसे उन्नीस पर रखो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "तापमान तीस कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "बाईस डिग्री पर रखना", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "तापमान एकदम नीचे कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "केबिन सबसे ज़्यादा गर्म करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "extreme", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "ड्राइवर साइड जितना ठंडा हो सके", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "driver"}, "style": "extreme", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "पीछे सबसे ज़्यादा तापमान", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "rear"}, "style": "extreme", "batch": "hvac.temp.set/hi/1", "src": "llm"}
+{"text": "ज़रा तापमान तेईस पर रख दीजिए", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "प्लीज़ छब्बीस डिग्री कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "unspecified"}, "style": "polite", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "क्या पूरी कार उन्नीस डिग्री कर दोगे", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "all"}, "style": "polite", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "बाईं तरफ चौबीस कर देना प्लीज़", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "passenger"}, "style": "polite", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "ज़रा पीछे बीस डिग्री कर दो ना", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "rear"}, "style": "polite", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "उम्म तापमान अट्ठाईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "unspecified"}, "style": "stt", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "अच्छा केबिन सत्रह करो यार", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "all"}, "style": "stt", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "उम्म दाईं तरफ बाईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "driver"}, "style": "stt", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "अच्छा पिछली सीट पच्चीस कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 25, "zone": "rear"}, "style": "stt", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "ठीक इक्कीस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "unspecified"}, "style": "absolute", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "हर जगह तीस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "absolute", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "पैसेंजर साइड ठीक सोलह डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "passenger"}, "style": "absolute", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "ड्राइवर साइड पर अठारह डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 18, "zone": "driver"}, "style": "absolute", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "पिछली सीट सत्ताईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "rear"}, "style": "zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "दाईं तरफ उनतीस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 29, "zone": "driver"}, "style": "zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "सारी सीटें बाईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 22, "zone": "all"}, "style": "zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "सहचालक की तरफ तेईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "passenger"}, "style": "zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "तापमान उन्नीस करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 19, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "चौबीस डिग्री कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 24, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "तापमान छब्बीस पर रखो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 26, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "बीस डिग्री सेट करना", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 20, "zone": "unspecified"}, "style": "unspecified_zone", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "न्यूनतम तापमान रखो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "unspecified"}, "style": "extreme", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "केबिन जितना गर्म हो सके", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "all"}, "style": "extreme", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "बाईं तरफ एकदम ठंडा", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 16, "zone": "passenger"}, "style": "extreme", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "मेरी तरफ अधिकतम गर्म", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 30, "zone": "driver"}, "style": "extreme", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "केबिन सत्ताईस डिग्री करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 27, "zone": "all"}, "style": "direct", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "ड्राइवर का तापमान इक्कीस कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 21, "zone": "driver"}, "style": "direct", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "पैसेंजर अट्ठाईस डिग्री", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 28, "zone": "passenger"}, "style": "direct", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "पीछे का तापमान सत्रह करो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 17, "zone": "rear"}, "style": "direct", "batch": "hvac.temp.set/hi/2", "src": "llm"}
+{"text": "तापमान तेईस कर दो", "lang": "hi", "intent": "hvac.temp.set", "slots": {"value": 23, "zone": "unspecified"}, "style": "direct", "batch": "hvac.temp.set/hi/2", "src": "llm"}
