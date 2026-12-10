@@ -25,9 +25,12 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import yaml
+import sys
 
 from textnorm import normalize
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scope"))
+import scope as scope_tool  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ENGINE = HERE.parent
@@ -168,7 +171,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    styles = yaml.safe_load((ENGINE / "scope/scope.yaml").read_text(encoding="utf-8"))["styles"]
+    styles = scope_tool.load_scope()["styles"]
     plan = [json.loads(l) for l in Path(args.plan).read_text(encoding="utf-8").splitlines() if l.strip()]
     out = Path(args.out)
     done, seen = set(), set()

@@ -729,3 +729,153 @@ styles:
   zone:             "Names the place: driver, passenger, peeche, left/right. India: the driver sits on the right, so 'left window' is the passenger side."
   unspecified_zone: "Leaves the place out: 'window kholo' (the app will ask which one)."
   followup:         "A short answer that only makes sense after a question from Gem: 'sirf meri', 'doosra wala', 'haan bhej do'."
+
+# ─────────────────────────────────────────────────────────────────────────────
+# What THIS car has. Shown to the installer in the PIN-protected setup menu; the voice assistant checks
+# these before acting. The model is still trained on everything: a driver who asks for seat heating in a
+# car without it gets "this car doesn't have seat heating", not a wrong action.
+#
+# id         stable name, stored in the car's profile
+# label      what the menu shows, and the reply uses ("This car doesn't have <label>")
+# default    value for a new car profile
+# blocks     what becomes unavailable when the switch is OFF:
+#              an action name                         the whole action
+#              {action: A, when: {slot: [values]}}    only requests with those details
+# vega       the matching switch in VEGA's existing Studio profile (kept in step)
+#            add "partial: true" when the request still runs for the parts the car has
+#            ("open all windows" with manual rear windows opens the front ones and says so)
+# ranges     numbers the car limits (min..max); requests outside are clamped and the driver is told
+capabilities:
+- group: Climate
+  items:
+  - {id: climate.ac, label: {en: "air conditioning control", hinglish: "AC control", hi: "एसी कंट्रोल"}, default: true,
+     blocks: [hvac.power, hvac.temp.set, hvac.temp.adjust, hvac.fan.set, hvac.fan.adjust, hvac.mode, hvac.air_source,
+              hvac.auto, hvac.defrost, hvac.extras, {action: hvac.status, when: {what: [ac_state, fan, cabin_temp]}}]}
+  - {id: climate.dual_zone, label: {en: "separate driver and passenger temperature", hinglish: "driver aur passenger ka alag temperature", hi: "ड्राइवर और पैसेंजर का अलग तापमान"}, default: false,
+     blocks: [{action: hvac.temp.set, when: {zone: [driver, passenger]}}, {action: hvac.fan.set, when: {zone: [driver, passenger]}},
+              {action: hvac.extras, when: {feature: [sync]}}]}
+  - {id: climate.rear_zone, vega: REAR_CLIMATE, label: {en: "rear climate control", hinglish: "peeche ka climate control", hi: "पीछे का क्लाइमेट कंट्रोल"}, default: false,
+     blocks: [{action: hvac.temp.set, when: {zone: [rear]}}, {action: hvac.fan.set, when: {zone: [rear]}}, {action: hvac.extras, when: {feature: [rear_climate]}}]}
+  - {id: climate.auto_mode, label: {en: "automatic climate mode", hinglish: "auto AC mode", hi: "ऑटो एसी मोड"}, default: true, blocks: [hvac.auto]}
+  - {id: climate.air_direction, label: {en: "air direction control", hinglish: "hawa ki direction badalna", hi: "हवा की दिशा बदलना"}, default: true, blocks: [hvac.mode]}
+  - {id: climate.recirculation, label: {en: "recirculation control", hinglish: "recirculation control", hi: "रीसर्कुलेशन कंट्रोल"}, default: true, blocks: [hvac.air_source]}
+  - {id: climate.front_defrost, label: {en: "front demister", hinglish: "aage ka demister", hi: "आगे का डिमिस्टर"}, default: true, blocks: [{action: hvac.defrost, when: {target: [front]}}]}
+  - {id: climate.rear_defrost, label: {en: "rear demister", hinglish: "peeche ka demister", hi: "पीछे का डिमिस्टर"}, default: true, blocks: [{action: hvac.defrost, when: {target: [rear]}}]}
+  - {id: climate.air_purifier, vega: AIR_PURIFIER, label: {en: "air purifier", hinglish: "air purifier", hi: "एयर प्यूरीफायर"}, default: false,
+     blocks: [{action: hvac.extras, when: {feature: [air_purifier]}}, {action: hvac.status, when: {what: [air_quality]}}]}
+  - {id: climate.outside_temp, label: {en: "outside temperature sensor", hinglish: "bahar ka temperature sensor", hi: "बाहर का तापमान सेंसर"}, default: true,
+     blocks: [{action: hvac.status, when: {what: [outside_temp]}}]}
+  ranges:
+  - {id: climate.temp_range, label: {en: "temperature range", hinglish: "temperature range", hi: "तापमान सीमा"}, action: hvac.temp.set, slot: value, default: [16, 30]}
+  - {id: climate.fan_levels, label: {en: "fan speeds", hinglish: "fan speed", hi: "पंखे की स्पीड"}, action: hvac.fan.set, slot: level, default: [0, 5]}
+
+- group: Windows and mirrors
+  items:
+  - {id: windows.front_power, label: {en: "power front windows", hinglish: "aage ki power window", hi: "आगे की पावर विंडो"}, default: true,
+     blocks: [{action: win.set, when: {pos: [driver, passenger, front, all]}}, {action: win.adjust, when: {pos: [driver, passenger, all]}}, win.stop]}
+  - {id: windows.rear_power, label: {en: "power rear windows", hinglish: "peeche ki power window", hi: "पीछे की पावर विंडो"}, default: true,
+     blocks: [{action: win.set, when: {pos: [rear_left, rear_right, rear]}}, {action: win.adjust, when: {pos: [rear_left, rear_right]}},
+              {action: win.set, when: {pos: [all]}, partial: true}, {action: win.adjust, when: {pos: [all]}, partial: true}]}
+  - {id: windows.sunroof, vega: SUNROOF, label: {en: "a sunroof", hinglish: "sunroof", hi: "सनरूफ"}, default: false, blocks: [{action: sunroof.set, when: {target: [sunroof]}}]}
+  - {id: windows.sunshade, label: {en: "a powered sunshade", hinglish: "powered sunshade", hi: "पावर सनशेड"}, default: false, blocks: [{action: sunroof.set, when: {target: [sunshade]}}]}
+  - {id: mirrors.power_fold, vega: POWER_FOLD_MIRRORS, label: {en: "power-folding mirrors", hinglish: "power fold mirror", hi: "पावर फ़ोल्ड मिरर"}, default: true, blocks: [mirror.fold]}
+  - {id: mirrors.heat, label: {en: "heated mirrors", hinglish: "heated mirror", hi: "हीटेड मिरर"}, default: false, blocks: [{action: mirror.extras, when: {feature: [heat]}}]}
+  - {id: mirrors.auto_dim, label: {en: "auto-dimming mirror", hinglish: "auto dim mirror", hi: "ऑटो डिम मिरर"}, default: false, blocks: [{action: mirror.extras, when: {feature: [auto_dim]}}]}
+
+- group: Doors, locks and boot
+  items:
+  - {id: doors.central_lock, label: {en: "central locking by voice", hinglish: "central locking", hi: "सेंट्रल लॉकिंग"}, default: true, blocks: [door.lock]}
+  - {id: doors.power_doors, label: {en: "powered doors", hinglish: "power doors", hi: "पावर दरवाज़े"}, default: false, blocks: [door.open, door.extras]}
+  - {id: doors.boot_release, label: {en: "electric boot release", hinglish: "dikki ka electric release", hi: "डिक्की का इलेक्ट्रिक रिलीज़"}, default: true,
+     blocks: [{action: boot.set, when: {target: [boot], state: [open]}}]}
+  - {id: doors.power_tailgate, vega: POWER_TAILGATE, label: {en: "a powered tailgate", hinglish: "power tailgate", hi: "पावर टेलगेट"}, default: false,
+     blocks: [{action: boot.set, when: {target: [boot], state: [close]}}]}
+  - {id: doors.frunk, vega: FRUNK, label: {en: "a front trunk", hinglish: "aage ki dikki", hi: "आगे की डिक्की"}, default: false, blocks: [{action: boot.set, when: {target: [frunk]}}]}
+  - {id: doors.hood_release, label: {en: "electric bonnet release", hinglish: "bonnet ka electric release", hi: "बोनट का इलेक्ट्रिक रिलीज़"}, default: false, blocks: [{action: boot.set, when: {target: [hood]}}]}
+  - {id: doors.fuel_flap, label: {en: "electric fuel flap", hinglish: "electric fuel flap", hi: "इलेक्ट्रिक फ्यूल ढक्कन"}, default: true, blocks: [{action: boot.set, when: {target: [fuel_flap]}}]}
+  - {id: doors.charge_flap, label: {en: "a charging flap", hinglish: "charging flap", hi: "चार्जिंग फ़्लैप"}, default: false, blocks: [{action: boot.set, when: {target: [charge_flap]}}]}
+  - {id: doors.glovebox, vega: POWERED_GLOVEBOX, label: {en: "a powered glovebox", hinglish: "power glovebox", hi: "पावर ग्लवबॉक्स"}, default: false, blocks: [{action: boot.set, when: {target: [glovebox]}}]}
+  - {id: doors.child_lock, label: {en: "electric child lock", hinglish: "electric child lock", hi: "इलेक्ट्रिक चाइल्ड लॉक"}, default: false, blocks: [{action: door.safety, when: {feature: [child_lock]}}]}
+  - {id: doors.window_lock, label: {en: "window lock", hinglish: "window lock", hi: "विंडो लॉक"}, default: true, blocks: [{action: door.safety, when: {feature: [window_lock]}}]}
+  - {id: doors.auto_lock, label: {en: "auto lock while driving", hinglish: "auto lock", hi: "ऑटो लॉक"}, default: true, blocks: [{action: door.safety, when: {feature: [auto_lock]}}]}
+
+- group: Seats and steering
+  items:
+  - {id: seats.driver_power, label: {en: "a powered driver seat", hinglish: "driver ki power seat", hi: "ड्राइवर की पावर सीट"}, default: false,
+     blocks: [{action: seat.move, when: {seat: [driver]}}, {action: seat.recline, when: {seat: [driver]}}, {action: seat.fine_adjust, when: {seat: [driver]}}]}
+  - {id: seats.passenger_power, label: {en: "a powered passenger seat", hinglish: "passenger ki power seat", hi: "पैसेंजर की पावर सीट"}, default: false,
+     blocks: [{action: seat.move, when: {seat: [passenger]}}, {action: seat.recline, when: {seat: [passenger]}}, {action: seat.fine_adjust, when: {seat: [passenger]}}]}
+  - {id: seats.memory, label: {en: "seat memory", hinglish: "seat memory", hi: "सीट मेमोरी"}, default: false, blocks: [seat.memory]}
+  - {id: seats.heat_front, label: {en: "heated front seats", hinglish: "aage ki heated seat", hi: "आगे की हीटेड सीट"}, default: false,
+     blocks: [{action: seat.heat, when: {seat: [driver, passenger]}}]}
+  - {id: seats.heat_rear, vega: REAR_SEAT_HEAT, label: {en: "heated rear seats", hinglish: "peeche ki heated seat", hi: "पीछे की हीटेड सीट"}, default: false,
+     blocks: [{action: seat.heat, when: {seat: [rear_left, rear_right]}}]}
+  - {id: seats.vent_front, vega: SEAT_VENT, label: {en: "ventilated front seats", hinglish: "aage ki cooled seat", hi: "आगे की वेंटिलेटेड सीट"}, default: false,
+     blocks: [{action: seat.vent, when: {seat: [driver, passenger]}}]}
+  - {id: seats.vent_rear, label: {en: "ventilated rear seats", hinglish: "peeche ki cooled seat", hi: "पीछे की वेंटिलेटेड सीट"}, default: false,
+     blocks: [{action: seat.vent, when: {seat: [rear_left, rear_right]}}]}
+  - {id: seats.massage, vega: SEAT_MASSAGE, label: {en: "massage seats", hinglish: "massage seat", hi: "मसाज सीट"}, default: false, blocks: [seat.massage]}
+  - {id: seats.rear_fold, label: {en: "power-folding rear seats", hinglish: "power fold peeche ki seat", hi: "पावर फ़ोल्ड पीछे की सीट"}, default: false, blocks: [seat.fold]}
+  - {id: steering.heat, vega: HEATED_STEERING, label: {en: "a heated steering wheel", hinglish: "heated steering", hi: "हीटेड स्टीयरिंग"}, default: false, blocks: [steering.heat]}
+  - {id: steering.power_adjust, label: {en: "power steering adjustment", hinglish: "steering ka power adjustment", hi: "स्टीयरिंग का पावर एडजस्टमेंट"}, default: false, blocks: [steering.adjust]}
+  ranges:
+  - {id: seats.heat_levels, label: {en: "seat heating levels", hinglish: "seat heating level", hi: "सीट हीटिंग लेवल"}, action: seat.heat, slot: level, default: [1, 3]}
+  - {id: seats.vent_levels, label: {en: "seat cooling levels", hinglish: "seat cooling level", hi: "सीट कूलिंग लेवल"}, action: seat.vent, slot: level, default: [1, 3]}
+
+- group: Lights and wipers
+  items:
+  - {id: lights.ambient, vega: AMBIENT, label: {en: "ambient lighting", hinglish: "ambient light", hi: "एम्बिएंट लाइट"}, default: true,
+     blocks: [light.ambient.color, light.ambient.power, light.ambient.brightness, cabin.theme, light.extras]}
+  - {id: lights.ambient_colour, label: {en: "colour-changing ambient light", hinglish: "rang badalne wali ambient light", hi: "रंग बदलने वाली एम्बिएंट लाइट"}, default: true, blocks: [light.ambient.color, cabin.theme]}
+  - {id: lights.cabin_control, label: {en: "cabin lights by voice", hinglish: "andar ki lights ka control", hi: "अंदर की लाइटों का कंट्रोल"}, default: true, blocks: [light.cabin]}
+  - {id: lights.headlights_control, label: {en: "headlight control by voice", hinglish: "headlight control", hi: "हेडलाइट कंट्रोल"}, default: false,
+     blocks: [{action: light.exterior, when: {target: [headlights, high_beam, low_beam, parking, drl, hazard]}}]}
+  - {id: lights.auto_headlights, label: {en: "automatic headlights", hinglish: "auto headlight", hi: "ऑटो हेडलाइट"}, default: false,
+     blocks: [{action: light.exterior, when: {target: [auto_headlights, auto_high_beam]}}]}
+  - {id: lights.front_fog, label: {en: "front fog lights", hinglish: "aage ki fog light", hi: "आगे की फ़ॉग लाइट"}, default: true, blocks: [{action: light.exterior, when: {target: [front_fog]}}]}
+  - {id: lights.rear_fog, label: {en: "rear fog light", hinglish: "peeche ki fog light", hi: "पीछे की फ़ॉग लाइट"}, default: false, blocks: [{action: light.exterior, when: {target: [rear_fog]}}]}
+  - {id: wipers.front_control, label: {en: "wiper control by voice", hinglish: "wiper control", hi: "वाइपर कंट्रोल"}, default: true,
+     blocks: [{action: wiper.set, when: {target: [front]}}, {action: washer.spray, when: {target: [front]}}]}
+  - {id: wipers.auto, label: {en: "rain-sensing wipers", hinglish: "auto wiper", hi: "ऑटो वाइपर"}, default: false, blocks: [{action: wiper.set, when: {mode: [auto]}}]}
+  - {id: wipers.rear, vega: REAR_WIPER, label: {en: "a rear wiper", hinglish: "peeche ka wiper", hi: "पीछे का वाइपर"}, default: true,
+     blocks: [{action: wiper.set, when: {target: [rear]}}, {action: washer.spray, when: {target: [rear]}}]}
+
+- group: Media, phone and apps
+  items:
+  - {id: media.radio, label: {en: "an FM radio", hinglish: "FM radio", hi: "एफएम रेडियो"}, default: true, blocks: [{action: media.source, when: {source: [fm, dab]}}]}
+  - {id: media.bluetooth_audio, label: {en: "Bluetooth audio", hinglish: "Bluetooth audio", hi: "ब्लूटूथ ऑडियो"}, default: true, blocks: [{action: media.source, when: {source: [bluetooth]}}]}
+  - {id: media.usb, label: {en: "USB music", hinglish: "USB music", hi: "यूएसबी म्यूज़िक"}, default: true, blocks: [{action: media.source, when: {source: [usb]}}]}
+  - {id: apps.youtube, label: {en: "YouTube", hinglish: "YouTube", hi: "यूट्यूब"}, default: true, blocks: [{action: media.play, when: {app: [youtube]}}]}
+  - {id: apps.spotify, label: {en: "Spotify", hinglish: "Spotify", hi: "स्पॉटिफ़ाई"}, default: true, blocks: [{action: media.play, when: {app: [spotify]}}]}
+  - {id: phone.calls, label: {en: "calling", hinglish: "calling", hi: "कॉलिंग"}, default: true, blocks: [call.place, call.dial, call.control]}
+  - {id: phone.sms, label: {en: "SMS", hinglish: "SMS", hi: "एसएमएस"}, default: true, blocks: [{action: msg.draft, when: {channel: [sms]}}]}
+  - {id: apps.whatsapp, label: {en: "WhatsApp", hinglish: "WhatsApp", hi: "व्हाट्सएप"}, default: true,
+     blocks: [{action: msg.draft, when: {channel: [whatsapp]}}, {action: call.place, when: {app: [whatsapp]}}]}
+  - {id: apps.telegram, label: {en: "Telegram", hinglish: "Telegram", hi: "टेलीग्राम"}, default: true, blocks: [{action: msg.draft, when: {channel: [telegram]}}]}
+  - {id: apps.instagram, label: {en: "Instagram", hinglish: "Instagram", hi: "इंस्टाग्राम"}, default: true, blocks: [{action: msg.draft, when: {channel: [instagram]}}]}
+  - {id: nav.maps, label: {en: "a maps app", hinglish: "maps app", hi: "मैप्स ऐप"}, default: true, blocks: [nav.to, nav.saved, nav.nearby, nav.select, nav.stop, nav.info, nav.route]}
+
+- group: Cameras and security
+  items:
+  - {id: cameras.rear, label: {en: "a rear camera", hinglish: "peeche ka camera", hi: "पीछे का कैमरा"}, default: true, blocks: [{action: camera.view, when: {view: [rear, parking]}}]}
+  - {id: cameras.surround, label: {en: "360-degree cameras", hinglish: "360 camera", hi: "360 कैमरा"}, default: false,
+     blocks: [{action: camera.view, when: {view: [front, left, right, surround]}}]}
+  - {id: security.dashcam, label: {en: "a dashcam", hinglish: "dashcam", hi: "डैशकैम"}, default: false,
+     blocks: [{action: camera.view, when: {view: [dashcam_clip]}}, {action: security.mode, when: {mode: [dashcam]}}]}
+  - {id: security.sentry, vega: SENTRY, label: {en: "sentry mode", hinglish: "sentry mode", hi: "सेंट्री मोड"}, default: false, blocks: [{action: security.mode, when: {mode: [sentry]}}]}
+
+- group: Vehicle data
+  items:
+  - {id: data.vehicle, label: {en: "live vehicle data", hinglish: "gaadi ka live data", hi: "गाड़ी का लाइव डेटा"}, default: true,
+     blocks: [{action: car.status, when: {what: [fuel, range, speed, doors, windows, locks, boot, odometer, trip, battery_12v, oil, coolant, washer_fluid, service_due, warnings]}}]}
+  - {id: data.tpms, label: {en: "tyre pressure sensors", hinglish: "tyre pressure sensor", hi: "टायर प्रेशर सेंसर"}, default: false,
+     blocks: [{action: car.status, when: {what: [tyre_pressure]}}, {action: car.status.more, when: {what: [tpms_fl, tpms_fr, tpms_rl, tpms_rr]}}]}
+  - {id: data.extended, label: {en: "detailed vehicle data", hinglish: "gaadi ka detailed data", hi: "गाड़ी का विस्तृत डेटा"}, default: false, blocks: [car.status.more, trip.reset]}
+
+- group: Powertrain
+  items:
+  - {id: powertrain.cng, label: {en: "CNG", hinglish: "CNG", hi: "सीएनजी"}, default: false, blocks: [fuel.cng]}
+  - {id: powertrain.ev, label: {en: "an electric battery", hinglish: "electric battery", hi: "इलेक्ट्रिक बैटरी"}, default: false, blocks: [ev]}
+  - {id: powertrain.hybrid, label: {en: "a hybrid system", hinglish: "hybrid system", hi: "हाइब्रिड सिस्टम"}, default: false, blocks: [hybrid]}
+  - {id: powertrain.diesel, label: {en: "a diesel engine", hinglish: "diesel engine", hi: "डीज़ल इंजन"}, default: false, blocks: [diesel]}
+  - {id: powertrain.engine, label: {en: "an engine", hinglish: "engine", hi: "इंजन"}, default: true, blocks: [engine.details]}

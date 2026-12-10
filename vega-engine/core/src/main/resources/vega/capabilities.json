@@ -1,0 +1,6477 @@
+{
+ "version": 1,
+ "generatedBy": "vega-engine/scope/scope.py from scope.yaml; do not edit by hand",
+ "actions": {
+  "hvac.power": {
+   "feature": "climate",
+   "status": "now",
+   "gem": "hvac.power on=true|false",
+   "slots": {
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "hvac.temp.set": {
+   "feature": "climate",
+   "status": "now",
+   "gem": "hvac.temp val=N",
+   "slots": {
+    "value": {
+     "range": [
+      16,
+      30
+     ],
+     "words": []
+    },
+    "zone": [
+     "driver",
+     "passenger",
+     "rear",
+     "all",
+     "unspecified"
+    ]
+   }
+  },
+  "hvac.temp.adjust": {
+   "feature": "climate",
+   "status": "now",
+   "gem": "hvac.temp delta=±N",
+   "slots": {
+    "direction": [
+     "warmer",
+     "cooler"
+    ],
+    "amount": {
+     "range": [
+      1,
+      5
+     ],
+     "words": []
+    }
+   }
+  },
+  "hvac.fan.set": {
+   "feature": "climate",
+   "status": "now",
+   "gem": "hvac.fan level=N",
+   "slots": {
+    "level": {
+     "range": [
+      0,
+      5
+     ],
+     "words": []
+    },
+    "zone": [
+     "driver",
+     "passenger",
+     "rear",
+     "all",
+     "unspecified"
+    ]
+   }
+  },
+  "hvac.fan.adjust": {
+   "feature": "climate",
+   "status": "now",
+   "gem": "hvac.fan level=current±1",
+   "slots": {
+    "direction": [
+     "up",
+     "down"
+    ]
+   }
+  },
+  "hvac.mode": {
+   "feature": "climate",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "mode": [
+     "face",
+     "feet",
+     "glass",
+     "mixed",
+     "max_cool",
+     "max_heat"
+    ]
+   }
+  },
+  "hvac.air_source": {
+   "feature": "climate",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "source": [
+     "recirculate",
+     "fresh"
+    ]
+   }
+  },
+  "hvac.defrost": {
+   "feature": "climate",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "target": [
+     "front",
+     "rear"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "hvac.auto": {
+   "feature": "climate",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "hvac.status": {
+   "feature": "climate",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "what": [
+     "cabin_temp",
+     "outside_temp",
+     "fan",
+     "ac_state",
+     "air_quality"
+    ]
+   }
+  },
+  "hvac.extras": {
+   "feature": "climate",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "feature": [
+     "sync",
+     "eco",
+     "rear_climate",
+     "air_purifier",
+     "heater",
+     "precondition"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "win.set": {
+   "feature": "windows",
+   "status": "now",
+   "gem": "win.set pos=driver|passenger|rear_left|rear_right|all pct=0..100",
+   "slots": {
+    "pos": [
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right",
+     "rear",
+     "front",
+     "all",
+     "unspecified"
+    ],
+    "state": [
+     "open",
+     "close"
+    ],
+    "amount": {
+     "range": [
+      0,
+      100
+     ],
+     "words": [
+      "half",
+      "little",
+      "full"
+     ]
+    }
+   }
+  },
+  "win.adjust": {
+   "feature": "windows",
+   "status": "now",
+   "gem": "win.adjust",
+   "slots": {
+    "direction": [
+     "more_open",
+     "more_closed"
+    ],
+    "pos": [
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right",
+     "all",
+     "unspecified"
+    ]
+   }
+  },
+  "win.correct": {
+   "feature": "windows",
+   "status": "now",
+   "gem": "win.correct / win.clarify",
+   "slots": {
+    "pos": [
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right",
+     "front",
+     "rear"
+    ]
+   }
+  },
+  "win.stop": {
+   "feature": "windows",
+   "status": "next",
+   "gem": null,
+   "slots": {}
+  },
+  "sunroof.set": {
+   "feature": "windows",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "target": [
+     "sunroof",
+     "sunshade"
+    ],
+    "state": [
+     "open",
+     "close"
+    ],
+    "amount": {
+     "range": [
+      0,
+      100
+     ],
+     "words": []
+    }
+   }
+  },
+  "mirror.fold": {
+   "feature": "windows",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "side": [
+     "left",
+     "right",
+     "both"
+    ],
+    "state": [
+     "fold",
+     "unfold"
+    ]
+   }
+  },
+  "mirror.extras": {
+   "feature": "windows",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "feature": [
+     "heat",
+     "auto_dim"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "door.lock": {
+   "feature": "doors",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "state": [
+     "lock",
+     "unlock"
+    ],
+    "zone": [
+     "all",
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right",
+     "unspecified"
+    ]
+   }
+  },
+  "door.open": {
+   "feature": "doors",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "state": [
+     "open",
+     "close"
+    ],
+    "zone": [
+     "all",
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right",
+     "unspecified"
+    ]
+   }
+  },
+  "boot.set": {
+   "feature": "doors",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "target": [
+     "boot",
+     "frunk",
+     "hood",
+     "fuel_flap",
+     "charge_flap",
+     "glovebox"
+    ],
+    "state": [
+     "open",
+     "close"
+    ]
+   }
+  },
+  "door.safety": {
+   "feature": "doors",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "feature": [
+     "child_lock",
+     "window_lock",
+     "auto_lock"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "door.extras": {
+   "feature": "doors",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "feature": [
+     "approach_unlock",
+     "walkaway_lock",
+     "handle_present",
+     "rear_shade",
+     "cargo_cover",
+     "sliding_left",
+     "sliding_right",
+     "tailgate_lower"
+    ]
+   }
+  },
+  "seat.move": {
+   "feature": "seats",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "seat": [
+     "driver",
+     "passenger",
+     "unspecified"
+    ],
+    "direction": [
+     "forward",
+     "back",
+     "up",
+     "down"
+    ]
+   }
+  },
+  "seat.recline": {
+   "feature": "seats",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "seat": [
+     "driver",
+     "passenger",
+     "unspecified"
+    ],
+    "direction": [
+     "recline_more",
+     "upright"
+    ]
+   }
+  },
+  "seat.heat": {
+   "feature": "seats",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "seat": [
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right",
+     "unspecified"
+    ],
+    "state": [
+     "on",
+     "off"
+    ],
+    "level": {
+     "range": [
+      1,
+      3
+     ],
+     "words": []
+    }
+   }
+  },
+  "seat.vent": {
+   "feature": "seats",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "seat": [
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right",
+     "unspecified"
+    ],
+    "state": [
+     "on",
+     "off"
+    ],
+    "level": {
+     "range": [
+      1,
+      3
+     ],
+     "words": []
+    }
+   }
+  },
+  "seat.memory": {
+   "feature": "seats",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "op": [
+     "recall",
+     "save",
+     "easy_entry"
+    ],
+    "profile": {
+     "range": [
+      1,
+      3
+     ],
+     "words": []
+    }
+   }
+  },
+  "seat.fine_adjust": {
+   "feature": "seats",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "seat": [
+     "driver",
+     "passenger"
+    ],
+    "part": [
+     "slide",
+     "height",
+     "tilt",
+     "lumbar",
+     "headrest",
+     "recline"
+    ],
+    "value": {
+     "range": [
+      0,
+      100
+     ],
+     "words": []
+    }
+   }
+  },
+  "seat.massage": {
+   "feature": "seats",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "seat": [
+     "driver",
+     "passenger",
+     "rear_left",
+     "rear_right"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "seat.fold": {
+   "feature": "seats",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "seat": [
+     "rear_left",
+     "rear_right",
+     "rear_all"
+    ],
+    "state": [
+     "fold",
+     "unfold"
+    ]
+   }
+  },
+  "steering.heat": {
+   "feature": "seats",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "steering.adjust": {
+   "feature": "seats",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "part": [
+     "tilt",
+     "reach"
+    ]
+   }
+  },
+  "light.ambient.color": {
+   "feature": "lights",
+   "status": "now",
+   "gem": "light.ambient color=C",
+   "slots": {
+    "color": [
+     "red",
+     "blue",
+     "green",
+     "purple",
+     "white",
+     "yellow",
+     "orange",
+     "pink",
+     "cyan"
+    ]
+   }
+  },
+  "light.ambient.power": {
+   "feature": "lights",
+   "status": "now",
+   "gem": "light.ambient",
+   "slots": {
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "light.ambient.brightness": {
+   "feature": "lights",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "value": {
+     "range": [
+      0,
+      100
+     ],
+     "words": []
+    },
+    "direction": [
+     "up",
+     "down",
+     "unspecified"
+    ]
+   }
+  },
+  "light.cabin": {
+   "feature": "lights",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "target": [
+     "roof",
+     "driver_reading",
+     "passenger_reading",
+     "footwell",
+     "door",
+     "dash",
+     "rear",
+     "cargo"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "light.exterior": {
+   "feature": "lights",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "target": [
+     "headlights",
+     "auto_headlights",
+     "auto_high_beam",
+     "high_beam",
+     "low_beam",
+     "front_fog",
+     "rear_fog",
+     "hazard",
+     "parking",
+     "drl"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "wiper.set": {
+   "feature": "lights",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "target": [
+     "front",
+     "rear"
+    ],
+    "mode": [
+     "off",
+     "on",
+     "low",
+     "high",
+     "auto",
+     "intermittent",
+     "single"
+    ]
+   }
+  },
+  "washer.spray": {
+   "feature": "lights",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "target": [
+     "front",
+     "rear"
+    ]
+   }
+  },
+  "cabin.theme": {
+   "feature": "lights",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "theme": [
+     "ocean",
+     "relax",
+     "sunset",
+     "custom"
+    ]
+   }
+  },
+  "light.extras": {
+   "feature": "lights",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "feature": [
+     "welcome",
+     "follow_home",
+     "puddle",
+     "light_show",
+     "music_sync",
+     "voice_sync"
+    ]
+   }
+  },
+  "media.play": {
+   "feature": "media",
+   "status": "now",
+   "gem": "media.search app=auto|youtube|spotify query=...",
+   "slots": {
+    "query": "text",
+    "kind": [
+     "song",
+     "artist",
+     "album",
+     "playlist",
+     "genre",
+     "unspecified"
+    ],
+    "app": [
+     "youtube",
+     "spotify",
+     "local",
+     "auto"
+    ]
+   }
+  },
+  "media.control": {
+   "feature": "media",
+   "status": "now",
+   "gem": "media.ctrl action=play|pause|next|previous|stop",
+   "slots": {
+    "op": [
+     "play",
+     "pause",
+     "resume",
+     "next",
+     "previous",
+     "stop"
+    ]
+   }
+  },
+  "media.select": {
+   "feature": "media",
+   "status": "now",
+   "gem": "media.select index=N",
+   "slots": {
+    "index": {
+     "range": [
+      1,
+      10
+     ],
+     "words": [
+      "first",
+      "second",
+      "third",
+      "last"
+     ]
+    }
+   }
+  },
+  "media.info": {
+   "feature": "media",
+   "status": "now",
+   "gem": "media.info",
+   "slots": {}
+  },
+  "volume.set": {
+   "feature": "media",
+   "status": "now",
+   "gem": "volume.set pct=N",
+   "slots": {
+    "value": {
+     "range": [
+      0,
+      100
+     ],
+     "words": []
+    }
+   }
+  },
+  "volume.adjust": {
+   "feature": "media",
+   "status": "now",
+   "gem": "volume.set delta=±N",
+   "slots": {
+    "direction": [
+     "up",
+     "down"
+    ],
+    "amount": {
+     "range": [
+      1,
+      30
+     ],
+     "words": []
+    }
+   }
+  },
+  "volume.mute": {
+   "feature": "media",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "state": [
+     "mute",
+     "unmute"
+    ]
+   }
+  },
+  "media.source": {
+   "feature": "media",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "source": [
+     "fm",
+     "bluetooth",
+     "usb",
+     "dab",
+     "podcast",
+     "stream"
+    ],
+    "frequency": {
+     "range": [
+      88,
+      108
+     ],
+     "words": []
+    }
+   }
+  },
+  "media.favorite": {
+   "feature": "media",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "op": [
+     "add",
+     "remove"
+    ]
+   }
+  },
+  "media.audio_settings": {
+   "feature": "media",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "setting": [
+     "bass",
+     "treble",
+     "balance",
+     "fader"
+    ],
+    "value": {
+     "range": [
+      -10,
+      10
+     ],
+     "words": []
+    }
+   }
+  },
+  "nav.to": {
+   "feature": "navigation",
+   "status": "now",
+   "gem": "nav.to dest=...",
+   "slots": {
+    "dest": "text"
+   }
+  },
+  "nav.saved": {
+   "feature": "navigation",
+   "status": "now",
+   "gem": "nav.saved place=home|office",
+   "slots": {
+    "place": [
+     "home",
+     "office"
+    ]
+   }
+  },
+  "nav.nearby": {
+   "feature": "navigation",
+   "status": "now",
+   "gem": "nav.nearby what=...",
+   "slots": {
+    "what": [
+     "petrol_pump",
+     "cng_station",
+     "ev_charger",
+     "parking",
+     "hospital",
+     "atm",
+     "restaurant",
+     "toilet",
+     "service_centre",
+     "tyre_shop",
+     "medical_store"
+    ]
+   }
+  },
+  "nav.select": {
+   "feature": "navigation",
+   "status": "now",
+   "gem": "nav.select index=N",
+   "slots": {
+    "index": {
+     "range": [
+      1,
+      10
+     ],
+     "words": [
+      "first",
+      "second",
+      "third",
+      "nearest"
+     ]
+    }
+   }
+  },
+  "nav.stop": {
+   "feature": "navigation",
+   "status": "now",
+   "gem": "nav.stop",
+   "slots": {}
+  },
+  "nav.info": {
+   "feature": "navigation",
+   "status": "now",
+   "gem": "nav.traffic",
+   "slots": {
+    "what": [
+     "traffic",
+     "eta",
+     "distance"
+    ]
+   }
+  },
+  "nav.route": {
+   "feature": "navigation",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "op": [
+     "avoid_tolls",
+     "alternate",
+     "add_stop",
+     "overview"
+    ]
+   }
+  },
+  "call.place": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "call.place name=...",
+   "slots": {
+    "contact": "text",
+    "app": [
+     "phone",
+     "whatsapp",
+     "telegram",
+     "auto"
+    ]
+   }
+  },
+  "call.dial": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "call.dial number=...",
+   "slots": {
+    "number": "text"
+   }
+  },
+  "call.control": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "call.answer / call.reject / call.end",
+   "slots": {
+    "op": [
+     "answer",
+     "reject",
+     "end"
+    ]
+   }
+  },
+  "contact.select": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "contact.select index=N",
+   "slots": {
+    "index": {
+     "range": [
+      1,
+      5
+     ],
+     "words": [
+      "first",
+      "second",
+      "the_other"
+     ]
+    }
+   }
+  },
+  "msg.draft": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "msg.draft name=... body=... channel=sms|whatsapp|telegram|instagram",
+   "slots": {
+    "contact": "text",
+    "body": "text",
+    "channel": [
+     "sms",
+     "whatsapp",
+     "telegram",
+     "instagram",
+     "unspecified"
+    ]
+   }
+  },
+  "msg.followup": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "msg.send / msg.cancel / msg.edit / msg.channel",
+   "slots": {
+    "op": [
+     "send",
+     "cancel",
+     "edit",
+     "change_channel",
+     "read_back"
+    ],
+    "channel": [
+     "sms",
+     "whatsapp",
+     "telegram",
+     "instagram",
+     "unspecified"
+    ]
+   }
+  },
+  "msg.read": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "msg.read",
+   "slots": {
+    "app": [
+     "any",
+     "whatsapp",
+     "sms",
+     "telegram"
+    ]
+   }
+  },
+  "privacy.set": {
+   "feature": "phone",
+   "status": "now",
+   "gem": "privacy.set mode=on|off|ask",
+   "slots": {
+    "mode": [
+     "on",
+     "off",
+     "ask"
+    ]
+   }
+  },
+  "app.open": {
+   "feature": "system",
+   "status": "now",
+   "gem": "app.open name=...",
+   "slots": {
+    "app": [
+     "youtube",
+     "spotify",
+     "whatsapp",
+     "maps",
+     "telegram",
+     "instagram",
+     "settings",
+     "phone",
+     "messages",
+     "gallery",
+     "other"
+    ]
+   }
+  },
+  "app.close": {
+   "feature": "system",
+   "status": "now",
+   "gem": "app.close name=...",
+   "slots": {
+    "app": [
+     "youtube",
+     "spotify",
+     "whatsapp",
+     "maps",
+     "other"
+    ]
+   }
+  },
+  "screen.brightness": {
+   "feature": "system",
+   "status": "now",
+   "gem": "set.brightness",
+   "slots": {
+    "value": {
+     "range": [
+      0,
+      100
+     ],
+     "words": []
+    },
+    "direction": [
+     "up",
+     "down",
+     "unspecified"
+    ]
+   }
+  },
+  "settings.open": {
+   "feature": "system",
+   "status": "now",
+   "gem": "set.page page=...",
+   "slots": {
+    "page": [
+     "wifi",
+     "bluetooth",
+     "display",
+     "sound",
+     "apps",
+     "general"
+    ]
+   }
+  },
+  "home.screen": {
+   "feature": "system",
+   "status": "now",
+   "gem": "nav.ui",
+   "slots": {}
+  },
+  "display.mode": {
+   "feature": "system",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "mode": [
+     "dark",
+     "light",
+     "demo",
+     "interior",
+     "exterior",
+     "xray",
+     "top",
+     "rear",
+     "relax"
+    ]
+   }
+  },
+  "display.view": {
+   "feature": "system",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "op": [
+     "zoom",
+     "rotate",
+     "reset_camera"
+    ]
+   }
+  },
+  "assistant.settings": {
+   "feature": "system",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "op": [
+     "speech_rate",
+     "speech_volume",
+     "language",
+     "save_profile",
+     "select_profile",
+     "history"
+    ]
+   }
+  },
+  "media.app": {
+   "feature": "system",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "app": [
+     "arcade",
+     "browser",
+     "karaoke",
+     "rear_screen",
+     "video"
+    ]
+   }
+  },
+  "camera.view": {
+   "feature": "system",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "view": [
+     "front",
+     "rear",
+     "left",
+     "right",
+     "surround",
+     "parking",
+     "dashcam_clip"
+    ]
+   }
+  },
+  "security.mode": {
+   "feature": "system",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "mode": [
+     "sentry",
+     "camp",
+     "valet",
+     "pet",
+     "carwash",
+     "guest",
+     "dashcam",
+     "alarm",
+     "keep_climate"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "car.status": {
+   "feature": "car_info",
+   "status": "now",
+   "gem": "car.status what=fuel|range|speed|doors",
+   "slots": {
+    "what": [
+     "fuel",
+     "range",
+     "speed",
+     "doors",
+     "windows",
+     "washer_fluid",
+     "locks",
+     "boot",
+     "tyre_pressure",
+     "odometer",
+     "service_due",
+     "warnings",
+     "battery_12v",
+     "oil",
+     "coolant",
+     "trip"
+    ]
+   }
+  },
+  "car.status.more": {
+   "feature": "car_info",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "what": [
+     "tpms_fl",
+     "tpms_fr",
+     "tpms_rl",
+     "tpms_rr",
+     "gear",
+     "parking_brake",
+     "seatbelt",
+     "health",
+     "abs",
+     "esc",
+     "airbag",
+     "brake_fluid",
+     "brake_pad",
+     "drive_mode",
+     "dtc",
+     "trip_b",
+     "trip_time",
+     "software",
+     "ota",
+     "vin",
+     "occupancy",
+     "trailer"
+    ]
+   }
+  },
+  "trip.reset": {
+   "feature": "car_info",
+   "status": "demo",
+   "gem": null,
+   "slots": {
+    "trip": [
+     "a",
+     "b"
+    ]
+   }
+  },
+  "manual.ask": {
+   "feature": "car_info",
+   "status": "now",
+   "gem": "(manual search, then server)",
+   "slots": {
+    "topic": [
+     "tyre_pressure",
+     "flat_tyre",
+     "jack",
+     "stepney",
+     "warning_light",
+     "engine_oil",
+     "coolant",
+     "battery",
+     "fuse",
+     "ac_problem",
+     "overheating",
+     "wont_start",
+     "brakes",
+     "noise",
+     "service",
+     "feature_howto"
+    ]
+   }
+  },
+  "weather.get": {
+   "feature": "assistant",
+   "status": "now",
+   "gem": "weather.get",
+   "slots": {
+    "place": "text",
+    "day": [
+     "today",
+     "tomorrow",
+     "now",
+     "unspecified"
+    ]
+   }
+  },
+  "assistant.smalltalk": {
+   "feature": "assistant",
+   "status": "now",
+   "gem": "(fixed replies)",
+   "slots": {
+    "kind": [
+     "greet",
+     "howareyou",
+     "identity",
+     "thanks",
+     "bye",
+     "joke",
+     "time",
+     "date"
+    ]
+   }
+  },
+  "assistant.control": {
+   "feature": "assistant",
+   "status": "now",
+   "gem": "help",
+   "slots": {
+    "op": [
+     "help",
+     "cancel",
+     "stop_speaking",
+     "repeat",
+     "undo"
+    ]
+   }
+  },
+  "dialog.answer": {
+   "feature": "assistant",
+   "status": "now",
+   "gem": "(dialogue manager)",
+   "slots": {
+    "answer": [
+     "yes",
+     "no"
+    ]
+   }
+  },
+  "fuel.cng": {
+   "feature": "powertrain",
+   "status": "later",
+   "gem": null,
+   "slots": {}
+  },
+  "ev": {
+   "feature": "powertrain",
+   "status": "later",
+   "gem": null,
+   "slots": {}
+  },
+  "hybrid": {
+   "feature": "powertrain",
+   "status": "later",
+   "gem": null,
+   "slots": {}
+  },
+  "diesel": {
+   "feature": "powertrain",
+   "status": "later",
+   "gem": null,
+   "slots": {}
+  },
+  "engine.details": {
+   "feature": "powertrain",
+   "status": "later",
+   "gem": null,
+   "slots": {}
+  }
+ },
+ "groups": [
+  {
+   "group": "Climate",
+   "items": [
+    {
+     "id": "climate.ac",
+     "label": {
+      "en": "air conditioning control",
+      "hinglish": "AC control",
+      "hi": "एसी कंट्रोल"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.power"
+      },
+      {
+       "action": "hvac.temp.set"
+      },
+      {
+       "action": "hvac.temp.adjust"
+      },
+      {
+       "action": "hvac.fan.set"
+      },
+      {
+       "action": "hvac.fan.adjust"
+      },
+      {
+       "action": "hvac.mode"
+      },
+      {
+       "action": "hvac.air_source"
+      },
+      {
+       "action": "hvac.auto"
+      },
+      {
+       "action": "hvac.defrost"
+      },
+      {
+       "action": "hvac.extras"
+      },
+      {
+       "action": "hvac.status",
+       "when": {
+        "what": [
+         "ac_state",
+         "fan",
+         "cabin_temp"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "climate.dual_zone",
+     "label": {
+      "en": "separate driver and passenger temperature",
+      "hinglish": "driver aur passenger ka alag temperature",
+      "hi": "ड्राइवर और पैसेंजर का अलग तापमान"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.temp.set",
+       "when": {
+        "zone": [
+         "driver",
+         "passenger"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "hvac.fan.set",
+       "when": {
+        "zone": [
+         "driver",
+         "passenger"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "hvac.extras",
+       "when": {
+        "feature": [
+         "sync"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "climate.rear_zone",
+     "label": {
+      "en": "rear climate control",
+      "hinglish": "peeche ka climate control",
+      "hi": "पीछे का क्लाइमेट कंट्रोल"
+     },
+     "default": false,
+     "vega": "REAR_CLIMATE",
+     "blocks": [
+      {
+       "action": "hvac.temp.set",
+       "when": {
+        "zone": [
+         "rear"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "hvac.fan.set",
+       "when": {
+        "zone": [
+         "rear"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "hvac.extras",
+       "when": {
+        "feature": [
+         "rear_climate"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "climate.auto_mode",
+     "label": {
+      "en": "automatic climate mode",
+      "hinglish": "auto AC mode",
+      "hi": "ऑटो एसी मोड"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.auto"
+      }
+     ]
+    },
+    {
+     "id": "climate.air_direction",
+     "label": {
+      "en": "air direction control",
+      "hinglish": "hawa ki direction badalna",
+      "hi": "हवा की दिशा बदलना"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.mode"
+      }
+     ]
+    },
+    {
+     "id": "climate.recirculation",
+     "label": {
+      "en": "recirculation control",
+      "hinglish": "recirculation control",
+      "hi": "रीसर्कुलेशन कंट्रोल"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.air_source"
+      }
+     ]
+    },
+    {
+     "id": "climate.front_defrost",
+     "label": {
+      "en": "front demister",
+      "hinglish": "aage ka demister",
+      "hi": "आगे का डिमिस्टर"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.defrost",
+       "when": {
+        "target": [
+         "front"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "climate.rear_defrost",
+     "label": {
+      "en": "rear demister",
+      "hinglish": "peeche ka demister",
+      "hi": "पीछे का डिमिस्टर"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.defrost",
+       "when": {
+        "target": [
+         "rear"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "climate.air_purifier",
+     "label": {
+      "en": "air purifier",
+      "hinglish": "air purifier",
+      "hi": "एयर प्यूरीफायर"
+     },
+     "default": false,
+     "vega": "AIR_PURIFIER",
+     "blocks": [
+      {
+       "action": "hvac.extras",
+       "when": {
+        "feature": [
+         "air_purifier"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "hvac.status",
+       "when": {
+        "what": [
+         "air_quality"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "climate.outside_temp",
+     "label": {
+      "en": "outside temperature sensor",
+      "hinglish": "bahar ka temperature sensor",
+      "hi": "बाहर का तापमान सेंसर"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hvac.status",
+       "when": {
+        "what": [
+         "outside_temp"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    }
+   ],
+   "ranges": [
+    {
+     "id": "climate.temp_range",
+     "label": {
+      "en": "temperature range",
+      "hinglish": "temperature range",
+      "hi": "तापमान सीमा"
+     },
+     "action": "hvac.temp.set",
+     "slot": "value",
+     "default": [
+      16,
+      30
+     ]
+    },
+    {
+     "id": "climate.fan_levels",
+     "label": {
+      "en": "fan speeds",
+      "hinglish": "fan speed",
+      "hi": "पंखे की स्पीड"
+     },
+     "action": "hvac.fan.set",
+     "slot": "level",
+     "default": [
+      0,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Windows and mirrors",
+   "items": [
+    {
+     "id": "windows.front_power",
+     "label": {
+      "en": "power front windows",
+      "hinglish": "aage ki power window",
+      "hi": "आगे की पावर विंडो"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "win.set",
+       "when": {
+        "pos": [
+         "driver",
+         "passenger",
+         "front",
+         "all"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "win.adjust",
+       "when": {
+        "pos": [
+         "driver",
+         "passenger",
+         "all"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "win.stop"
+      }
+     ]
+    },
+    {
+     "id": "windows.rear_power",
+     "label": {
+      "en": "power rear windows",
+      "hinglish": "peeche ki power window",
+      "hi": "पीछे की पावर विंडो"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "win.set",
+       "when": {
+        "pos": [
+         "rear_left",
+         "rear_right",
+         "rear"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "win.adjust",
+       "when": {
+        "pos": [
+         "rear_left",
+         "rear_right"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "win.set",
+       "when": {
+        "pos": [
+         "all"
+        ]
+       },
+       "partial": true
+      },
+      {
+       "action": "win.adjust",
+       "when": {
+        "pos": [
+         "all"
+        ]
+       },
+       "partial": true
+      }
+     ]
+    },
+    {
+     "id": "windows.sunroof",
+     "label": {
+      "en": "a sunroof",
+      "hinglish": "sunroof",
+      "hi": "सनरूफ"
+     },
+     "default": false,
+     "vega": "SUNROOF",
+     "blocks": [
+      {
+       "action": "sunroof.set",
+       "when": {
+        "target": [
+         "sunroof"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "windows.sunshade",
+     "label": {
+      "en": "a powered sunshade",
+      "hinglish": "powered sunshade",
+      "hi": "पावर सनशेड"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "sunroof.set",
+       "when": {
+        "target": [
+         "sunshade"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "mirrors.power_fold",
+     "label": {
+      "en": "power-folding mirrors",
+      "hinglish": "power fold mirror",
+      "hi": "पावर फ़ोल्ड मिरर"
+     },
+     "default": true,
+     "vega": "POWER_FOLD_MIRRORS",
+     "blocks": [
+      {
+       "action": "mirror.fold"
+      }
+     ]
+    },
+    {
+     "id": "mirrors.heat",
+     "label": {
+      "en": "heated mirrors",
+      "hinglish": "heated mirror",
+      "hi": "हीटेड मिरर"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "mirror.extras",
+       "when": {
+        "feature": [
+         "heat"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "mirrors.auto_dim",
+     "label": {
+      "en": "auto-dimming mirror",
+      "hinglish": "auto dim mirror",
+      "hi": "ऑटो डिम मिरर"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "mirror.extras",
+       "when": {
+        "feature": [
+         "auto_dim"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    }
+   ],
+   "ranges": []
+  },
+  {
+   "group": "Doors, locks and boot",
+   "items": [
+    {
+     "id": "doors.central_lock",
+     "label": {
+      "en": "central locking by voice",
+      "hinglish": "central locking",
+      "hi": "सेंट्रल लॉकिंग"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "door.lock"
+      }
+     ]
+    },
+    {
+     "id": "doors.power_doors",
+     "label": {
+      "en": "powered doors",
+      "hinglish": "power doors",
+      "hi": "पावर दरवाज़े"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "door.open"
+      },
+      {
+       "action": "door.extras"
+      }
+     ]
+    },
+    {
+     "id": "doors.boot_release",
+     "label": {
+      "en": "electric boot release",
+      "hinglish": "dikki ka electric release",
+      "hi": "डिक्की का इलेक्ट्रिक रिलीज़"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "boot.set",
+       "when": {
+        "target": [
+         "boot"
+        ],
+        "state": [
+         "open"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.power_tailgate",
+     "label": {
+      "en": "a powered tailgate",
+      "hinglish": "power tailgate",
+      "hi": "पावर टेलगेट"
+     },
+     "default": false,
+     "vega": "POWER_TAILGATE",
+     "blocks": [
+      {
+       "action": "boot.set",
+       "when": {
+        "target": [
+         "boot"
+        ],
+        "state": [
+         "close"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.frunk",
+     "label": {
+      "en": "a front trunk",
+      "hinglish": "aage ki dikki",
+      "hi": "आगे की डिक्की"
+     },
+     "default": false,
+     "vega": "FRUNK",
+     "blocks": [
+      {
+       "action": "boot.set",
+       "when": {
+        "target": [
+         "frunk"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.hood_release",
+     "label": {
+      "en": "electric bonnet release",
+      "hinglish": "bonnet ka electric release",
+      "hi": "बोनट का इलेक्ट्रिक रिलीज़"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "boot.set",
+       "when": {
+        "target": [
+         "hood"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.fuel_flap",
+     "label": {
+      "en": "electric fuel flap",
+      "hinglish": "electric fuel flap",
+      "hi": "इलेक्ट्रिक फ्यूल ढक्कन"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "boot.set",
+       "when": {
+        "target": [
+         "fuel_flap"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.charge_flap",
+     "label": {
+      "en": "a charging flap",
+      "hinglish": "charging flap",
+      "hi": "चार्जिंग फ़्लैप"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "boot.set",
+       "when": {
+        "target": [
+         "charge_flap"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.glovebox",
+     "label": {
+      "en": "a powered glovebox",
+      "hinglish": "power glovebox",
+      "hi": "पावर ग्लवबॉक्स"
+     },
+     "default": false,
+     "vega": "POWERED_GLOVEBOX",
+     "blocks": [
+      {
+       "action": "boot.set",
+       "when": {
+        "target": [
+         "glovebox"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.child_lock",
+     "label": {
+      "en": "electric child lock",
+      "hinglish": "electric child lock",
+      "hi": "इलेक्ट्रिक चाइल्ड लॉक"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "door.safety",
+       "when": {
+        "feature": [
+         "child_lock"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.window_lock",
+     "label": {
+      "en": "window lock",
+      "hinglish": "window lock",
+      "hi": "विंडो लॉक"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "door.safety",
+       "when": {
+        "feature": [
+         "window_lock"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "doors.auto_lock",
+     "label": {
+      "en": "auto lock while driving",
+      "hinglish": "auto lock",
+      "hi": "ऑटो लॉक"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "door.safety",
+       "when": {
+        "feature": [
+         "auto_lock"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    }
+   ],
+   "ranges": []
+  },
+  {
+   "group": "Seats and steering",
+   "items": [
+    {
+     "id": "seats.driver_power",
+     "label": {
+      "en": "a powered driver seat",
+      "hinglish": "driver ki power seat",
+      "hi": "ड्राइवर की पावर सीट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "seat.move",
+       "when": {
+        "seat": [
+         "driver"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "seat.recline",
+       "when": {
+        "seat": [
+         "driver"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "seat.fine_adjust",
+       "when": {
+        "seat": [
+         "driver"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "seats.passenger_power",
+     "label": {
+      "en": "a powered passenger seat",
+      "hinglish": "passenger ki power seat",
+      "hi": "पैसेंजर की पावर सीट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "seat.move",
+       "when": {
+        "seat": [
+         "passenger"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "seat.recline",
+       "when": {
+        "seat": [
+         "passenger"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "seat.fine_adjust",
+       "when": {
+        "seat": [
+         "passenger"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "seats.memory",
+     "label": {
+      "en": "seat memory",
+      "hinglish": "seat memory",
+      "hi": "सीट मेमोरी"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "seat.memory"
+      }
+     ]
+    },
+    {
+     "id": "seats.heat_front",
+     "label": {
+      "en": "heated front seats",
+      "hinglish": "aage ki heated seat",
+      "hi": "आगे की हीटेड सीट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "seat.heat",
+       "when": {
+        "seat": [
+         "driver",
+         "passenger"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "seats.heat_rear",
+     "label": {
+      "en": "heated rear seats",
+      "hinglish": "peeche ki heated seat",
+      "hi": "पीछे की हीटेड सीट"
+     },
+     "default": false,
+     "vega": "REAR_SEAT_HEAT",
+     "blocks": [
+      {
+       "action": "seat.heat",
+       "when": {
+        "seat": [
+         "rear_left",
+         "rear_right"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "seats.vent_front",
+     "label": {
+      "en": "ventilated front seats",
+      "hinglish": "aage ki cooled seat",
+      "hi": "आगे की वेंटिलेटेड सीट"
+     },
+     "default": false,
+     "vega": "SEAT_VENT",
+     "blocks": [
+      {
+       "action": "seat.vent",
+       "when": {
+        "seat": [
+         "driver",
+         "passenger"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "seats.vent_rear",
+     "label": {
+      "en": "ventilated rear seats",
+      "hinglish": "peeche ki cooled seat",
+      "hi": "पीछे की वेंटिलेटेड सीट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "seat.vent",
+       "when": {
+        "seat": [
+         "rear_left",
+         "rear_right"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "seats.massage",
+     "label": {
+      "en": "massage seats",
+      "hinglish": "massage seat",
+      "hi": "मसाज सीट"
+     },
+     "default": false,
+     "vega": "SEAT_MASSAGE",
+     "blocks": [
+      {
+       "action": "seat.massage"
+      }
+     ]
+    },
+    {
+     "id": "seats.rear_fold",
+     "label": {
+      "en": "power-folding rear seats",
+      "hinglish": "power fold peeche ki seat",
+      "hi": "पावर फ़ोल्ड पीछे की सीट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "seat.fold"
+      }
+     ]
+    },
+    {
+     "id": "steering.heat",
+     "label": {
+      "en": "a heated steering wheel",
+      "hinglish": "heated steering",
+      "hi": "हीटेड स्टीयरिंग"
+     },
+     "default": false,
+     "vega": "HEATED_STEERING",
+     "blocks": [
+      {
+       "action": "steering.heat"
+      }
+     ]
+    },
+    {
+     "id": "steering.power_adjust",
+     "label": {
+      "en": "power steering adjustment",
+      "hinglish": "steering ka power adjustment",
+      "hi": "स्टीयरिंग का पावर एडजस्टमेंट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "steering.adjust"
+      }
+     ]
+    }
+   ],
+   "ranges": [
+    {
+     "id": "seats.heat_levels",
+     "label": {
+      "en": "seat heating levels",
+      "hinglish": "seat heating level",
+      "hi": "सीट हीटिंग लेवल"
+     },
+     "action": "seat.heat",
+     "slot": "level",
+     "default": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "seats.vent_levels",
+     "label": {
+      "en": "seat cooling levels",
+      "hinglish": "seat cooling level",
+      "hi": "सीट कूलिंग लेवल"
+     },
+     "action": "seat.vent",
+     "slot": "level",
+     "default": [
+      1,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "group": "Lights and wipers",
+   "items": [
+    {
+     "id": "lights.ambient",
+     "label": {
+      "en": "ambient lighting",
+      "hinglish": "ambient light",
+      "hi": "एम्बिएंट लाइट"
+     },
+     "default": true,
+     "vega": "AMBIENT",
+     "blocks": [
+      {
+       "action": "light.ambient.color"
+      },
+      {
+       "action": "light.ambient.power"
+      },
+      {
+       "action": "light.ambient.brightness"
+      },
+      {
+       "action": "cabin.theme"
+      },
+      {
+       "action": "light.extras"
+      }
+     ]
+    },
+    {
+     "id": "lights.ambient_colour",
+     "label": {
+      "en": "colour-changing ambient light",
+      "hinglish": "rang badalne wali ambient light",
+      "hi": "रंग बदलने वाली एम्बिएंट लाइट"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "light.ambient.color"
+      },
+      {
+       "action": "cabin.theme"
+      }
+     ]
+    },
+    {
+     "id": "lights.cabin_control",
+     "label": {
+      "en": "cabin lights by voice",
+      "hinglish": "andar ki lights ka control",
+      "hi": "अंदर की लाइटों का कंट्रोल"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "light.cabin"
+      }
+     ]
+    },
+    {
+     "id": "lights.headlights_control",
+     "label": {
+      "en": "headlight control by voice",
+      "hinglish": "headlight control",
+      "hi": "हेडलाइट कंट्रोल"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "light.exterior",
+       "when": {
+        "target": [
+         "headlights",
+         "high_beam",
+         "low_beam",
+         "parking",
+         "drl",
+         "hazard"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "lights.auto_headlights",
+     "label": {
+      "en": "automatic headlights",
+      "hinglish": "auto headlight",
+      "hi": "ऑटो हेडलाइट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "light.exterior",
+       "when": {
+        "target": [
+         "auto_headlights",
+         "auto_high_beam"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "lights.front_fog",
+     "label": {
+      "en": "front fog lights",
+      "hinglish": "aage ki fog light",
+      "hi": "आगे की फ़ॉग लाइट"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "light.exterior",
+       "when": {
+        "target": [
+         "front_fog"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "lights.rear_fog",
+     "label": {
+      "en": "rear fog light",
+      "hinglish": "peeche ki fog light",
+      "hi": "पीछे की फ़ॉग लाइट"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "light.exterior",
+       "when": {
+        "target": [
+         "rear_fog"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "wipers.front_control",
+     "label": {
+      "en": "wiper control by voice",
+      "hinglish": "wiper control",
+      "hi": "वाइपर कंट्रोल"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "wiper.set",
+       "when": {
+        "target": [
+         "front"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "washer.spray",
+       "when": {
+        "target": [
+         "front"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "wipers.auto",
+     "label": {
+      "en": "rain-sensing wipers",
+      "hinglish": "auto wiper",
+      "hi": "ऑटो वाइपर"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "wiper.set",
+       "when": {
+        "mode": [
+         "auto"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "wipers.rear",
+     "label": {
+      "en": "a rear wiper",
+      "hinglish": "peeche ka wiper",
+      "hi": "पीछे का वाइपर"
+     },
+     "default": true,
+     "vega": "REAR_WIPER",
+     "blocks": [
+      {
+       "action": "wiper.set",
+       "when": {
+        "target": [
+         "rear"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "washer.spray",
+       "when": {
+        "target": [
+         "rear"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    }
+   ],
+   "ranges": []
+  },
+  {
+   "group": "Media, phone and apps",
+   "items": [
+    {
+     "id": "media.radio",
+     "label": {
+      "en": "an FM radio",
+      "hinglish": "FM radio",
+      "hi": "एफएम रेडियो"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "media.source",
+       "when": {
+        "source": [
+         "fm",
+         "dab"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "media.bluetooth_audio",
+     "label": {
+      "en": "Bluetooth audio",
+      "hinglish": "Bluetooth audio",
+      "hi": "ब्लूटूथ ऑडियो"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "media.source",
+       "when": {
+        "source": [
+         "bluetooth"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "media.usb",
+     "label": {
+      "en": "USB music",
+      "hinglish": "USB music",
+      "hi": "यूएसबी म्यूज़िक"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "media.source",
+       "when": {
+        "source": [
+         "usb"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "apps.youtube",
+     "label": {
+      "en": "YouTube",
+      "hinglish": "YouTube",
+      "hi": "यूट्यूब"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "media.play",
+       "when": {
+        "app": [
+         "youtube"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "apps.spotify",
+     "label": {
+      "en": "Spotify",
+      "hinglish": "Spotify",
+      "hi": "स्पॉटिफ़ाई"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "media.play",
+       "when": {
+        "app": [
+         "spotify"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "phone.calls",
+     "label": {
+      "en": "calling",
+      "hinglish": "calling",
+      "hi": "कॉलिंग"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "call.place"
+      },
+      {
+       "action": "call.dial"
+      },
+      {
+       "action": "call.control"
+      }
+     ]
+    },
+    {
+     "id": "phone.sms",
+     "label": {
+      "en": "SMS",
+      "hinglish": "SMS",
+      "hi": "एसएमएस"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "msg.draft",
+       "when": {
+        "channel": [
+         "sms"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "apps.whatsapp",
+     "label": {
+      "en": "WhatsApp",
+      "hinglish": "WhatsApp",
+      "hi": "व्हाट्सएप"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "msg.draft",
+       "when": {
+        "channel": [
+         "whatsapp"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "call.place",
+       "when": {
+        "app": [
+         "whatsapp"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "apps.telegram",
+     "label": {
+      "en": "Telegram",
+      "hinglish": "Telegram",
+      "hi": "टेलीग्राम"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "msg.draft",
+       "when": {
+        "channel": [
+         "telegram"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "apps.instagram",
+     "label": {
+      "en": "Instagram",
+      "hinglish": "Instagram",
+      "hi": "इंस्टाग्राम"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "msg.draft",
+       "when": {
+        "channel": [
+         "instagram"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "nav.maps",
+     "label": {
+      "en": "a maps app",
+      "hinglish": "maps app",
+      "hi": "मैप्स ऐप"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "nav.to"
+      },
+      {
+       "action": "nav.saved"
+      },
+      {
+       "action": "nav.nearby"
+      },
+      {
+       "action": "nav.select"
+      },
+      {
+       "action": "nav.stop"
+      },
+      {
+       "action": "nav.info"
+      },
+      {
+       "action": "nav.route"
+      }
+     ]
+    }
+   ],
+   "ranges": []
+  },
+  {
+   "group": "Cameras and security",
+   "items": [
+    {
+     "id": "cameras.rear",
+     "label": {
+      "en": "a rear camera",
+      "hinglish": "peeche ka camera",
+      "hi": "पीछे का कैमरा"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "camera.view",
+       "when": {
+        "view": [
+         "rear",
+         "parking"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "cameras.surround",
+     "label": {
+      "en": "360-degree cameras",
+      "hinglish": "360 camera",
+      "hi": "360 कैमरा"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "camera.view",
+       "when": {
+        "view": [
+         "front",
+         "left",
+         "right",
+         "surround"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "security.dashcam",
+     "label": {
+      "en": "a dashcam",
+      "hinglish": "dashcam",
+      "hi": "डैशकैम"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "camera.view",
+       "when": {
+        "view": [
+         "dashcam_clip"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "security.mode",
+       "when": {
+        "mode": [
+         "dashcam"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "security.sentry",
+     "label": {
+      "en": "sentry mode",
+      "hinglish": "sentry mode",
+      "hi": "सेंट्री मोड"
+     },
+     "default": false,
+     "vega": "SENTRY",
+     "blocks": [
+      {
+       "action": "security.mode",
+       "when": {
+        "mode": [
+         "sentry"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    }
+   ],
+   "ranges": []
+  },
+  {
+   "group": "Vehicle data",
+   "items": [
+    {
+     "id": "data.vehicle",
+     "label": {
+      "en": "live vehicle data",
+      "hinglish": "gaadi ka live data",
+      "hi": "गाड़ी का लाइव डेटा"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "car.status",
+       "when": {
+        "what": [
+         "fuel",
+         "range",
+         "speed",
+         "doors",
+         "windows",
+         "locks",
+         "boot",
+         "odometer",
+         "trip",
+         "battery_12v",
+         "oil",
+         "coolant",
+         "washer_fluid",
+         "service_due",
+         "warnings"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "data.tpms",
+     "label": {
+      "en": "tyre pressure sensors",
+      "hinglish": "tyre pressure sensor",
+      "hi": "टायर प्रेशर सेंसर"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "car.status",
+       "when": {
+        "what": [
+         "tyre_pressure"
+        ]
+       },
+       "partial": false
+      },
+      {
+       "action": "car.status.more",
+       "when": {
+        "what": [
+         "tpms_fl",
+         "tpms_fr",
+         "tpms_rl",
+         "tpms_rr"
+        ]
+       },
+       "partial": false
+      }
+     ]
+    },
+    {
+     "id": "data.extended",
+     "label": {
+      "en": "detailed vehicle data",
+      "hinglish": "gaadi ka detailed data",
+      "hi": "गाड़ी का विस्तृत डेटा"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "car.status.more"
+      },
+      {
+       "action": "trip.reset"
+      }
+     ]
+    }
+   ],
+   "ranges": []
+  },
+  {
+   "group": "Powertrain",
+   "items": [
+    {
+     "id": "powertrain.cng",
+     "label": {
+      "en": "CNG",
+      "hinglish": "CNG",
+      "hi": "सीएनजी"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "fuel.cng"
+      }
+     ]
+    },
+    {
+     "id": "powertrain.ev",
+     "label": {
+      "en": "an electric battery",
+      "hinglish": "electric battery",
+      "hi": "इलेक्ट्रिक बैटरी"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "ev"
+      }
+     ]
+    },
+    {
+     "id": "powertrain.hybrid",
+     "label": {
+      "en": "a hybrid system",
+      "hinglish": "hybrid system",
+      "hi": "हाइब्रिड सिस्टम"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "hybrid"
+      }
+     ]
+    },
+    {
+     "id": "powertrain.diesel",
+     "label": {
+      "en": "a diesel engine",
+      "hinglish": "diesel engine",
+      "hi": "डीज़ल इंजन"
+     },
+     "default": false,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "diesel"
+      }
+     ]
+    },
+    {
+     "id": "powertrain.engine",
+     "label": {
+      "en": "an engine",
+      "hinglish": "engine",
+      "hi": "इंजन"
+     },
+     "default": true,
+     "vega": null,
+     "blocks": [
+      {
+       "action": "engine.details"
+      }
+     ]
+    }
+   ],
+   "ranges": []
+  }
+ ],
+ "catalogue": {
+  "app.open": {
+   "action": "app.open",
+   "slots": {}
+  },
+  "assistant.bye": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "bye"
+   }
+  },
+  "assistant.cancel": {
+   "action": "assistant.control",
+   "slots": {
+    "op": "cancel"
+   }
+  },
+  "assistant.date": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "date"
+   }
+  },
+  "assistant.greet": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "greet"
+   }
+  },
+  "assistant.help": {
+   "action": "assistant.control",
+   "slots": {
+    "op": "help"
+   }
+  },
+  "assistant.history": {
+   "action": "assistant.settings",
+   "slots": {
+    "op": "history"
+   }
+  },
+  "assistant.howareyou": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "howareyou"
+   }
+  },
+  "assistant.identity": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "identity"
+   }
+  },
+  "assistant.joke": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "joke"
+   }
+  },
+  "assistant.repeat": {
+   "action": "assistant.control",
+   "slots": {
+    "op": "repeat"
+   }
+  },
+  "assistant.save_profile": {
+   "action": "assistant.settings",
+   "slots": {
+    "op": "save_profile"
+   }
+  },
+  "assistant.select_profile": {
+   "action": "assistant.settings",
+   "slots": {
+    "op": "select_profile"
+   }
+  },
+  "assistant.stop_speaking": {
+   "action": "assistant.control",
+   "slots": {
+    "op": "stop_speaking"
+   }
+  },
+  "assistant.thanks": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "thanks"
+   }
+  },
+  "assistant.time": {
+   "action": "assistant.smalltalk",
+   "slots": {
+    "kind": "time"
+   }
+  },
+  "assistant.undo": {
+   "action": "assistant.control",
+   "slots": {
+    "op": "undo"
+   }
+  },
+  "body.approach_unlock.off": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "approach_unlock"
+   }
+  },
+  "body.approach_unlock.on": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "approach_unlock"
+   }
+  },
+  "body.auto_lock.off": {
+   "action": "door.safety",
+   "slots": {
+    "feature": "auto_lock",
+    "state": "off"
+   }
+  },
+  "body.auto_lock.on": {
+   "action": "door.safety",
+   "slots": {
+    "feature": "auto_lock",
+    "state": "on"
+   }
+  },
+  "body.cargo_cover.close": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "cargo_cover"
+   }
+  },
+  "body.cargo_cover.open": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "cargo_cover"
+   }
+  },
+  "body.charge_flap.close": {
+   "action": "boot.set",
+   "slots": {
+    "target": "charge_flap",
+    "state": "close"
+   }
+  },
+  "body.charge_flap.open": {
+   "action": "boot.set",
+   "slots": {
+    "target": "charge_flap",
+    "state": "open"
+   }
+  },
+  "body.child_lock.off": {
+   "action": "door.safety",
+   "slots": {
+    "feature": "child_lock",
+    "state": "off"
+   }
+  },
+  "body.child_lock.on": {
+   "action": "door.safety",
+   "slots": {
+    "feature": "child_lock",
+    "state": "on"
+   }
+  },
+  "body.door.all.close": {
+   "action": "door.open",
+   "slots": {
+    "zone": "all",
+    "state": "close"
+   }
+  },
+  "body.door.all.open": {
+   "action": "door.open",
+   "slots": {
+    "zone": "all",
+    "state": "open"
+   }
+  },
+  "body.door.driver.close": {
+   "action": "door.open",
+   "slots": {
+    "zone": "driver",
+    "state": "close"
+   }
+  },
+  "body.door.driver.open": {
+   "action": "door.open",
+   "slots": {
+    "zone": "driver",
+    "state": "open"
+   }
+  },
+  "body.door.front_passenger.close": {
+   "action": "door.open",
+   "slots": {
+    "zone": "passenger",
+    "state": "close"
+   }
+  },
+  "body.door.front_passenger.open": {
+   "action": "door.open",
+   "slots": {
+    "zone": "passenger",
+    "state": "open"
+   }
+  },
+  "body.door.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "doors"
+   }
+  },
+  "body.door.rear_left.close": {
+   "action": "door.open",
+   "slots": {
+    "zone": "rear_left",
+    "state": "close"
+   }
+  },
+  "body.door.rear_left.open": {
+   "action": "door.open",
+   "slots": {
+    "zone": "rear_left",
+    "state": "open"
+   }
+  },
+  "body.door.rear_right.close": {
+   "action": "door.open",
+   "slots": {
+    "zone": "rear_right",
+    "state": "close"
+   }
+  },
+  "body.door.rear_right.open": {
+   "action": "door.open",
+   "slots": {
+    "zone": "rear_right",
+    "state": "open"
+   }
+  },
+  "body.frunk.close": {
+   "action": "boot.set",
+   "slots": {
+    "target": "frunk",
+    "state": "close"
+   }
+  },
+  "body.frunk.open": {
+   "action": "boot.set",
+   "slots": {
+    "target": "frunk",
+    "state": "open"
+   }
+  },
+  "body.fuel_flap.close": {
+   "action": "boot.set",
+   "slots": {
+    "target": "fuel_flap",
+    "state": "close"
+   }
+  },
+  "body.fuel_flap.open": {
+   "action": "boot.set",
+   "slots": {
+    "target": "fuel_flap",
+    "state": "open"
+   }
+  },
+  "body.glovebox.close": {
+   "action": "boot.set",
+   "slots": {
+    "target": "glovebox",
+    "state": "close"
+   }
+  },
+  "body.glovebox.open": {
+   "action": "boot.set",
+   "slots": {
+    "target": "glovebox",
+    "state": "open"
+   }
+  },
+  "body.handle_present.off": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "handle_present"
+   }
+  },
+  "body.handle_present.on": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "handle_present"
+   }
+  },
+  "body.hood.close": {
+   "action": "boot.set",
+   "slots": {
+    "target": "hood",
+    "state": "close"
+   }
+  },
+  "body.hood.open": {
+   "action": "boot.set",
+   "slots": {
+    "target": "hood",
+    "state": "open"
+   }
+  },
+  "body.lock.all.lock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "all",
+    "state": "lock"
+   }
+  },
+  "body.lock.all.unlock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "all",
+    "state": "unlock"
+   }
+  },
+  "body.lock.driver.lock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "driver",
+    "state": "lock"
+   }
+  },
+  "body.lock.driver.unlock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "driver",
+    "state": "unlock"
+   }
+  },
+  "body.lock.front_passenger.lock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "passenger",
+    "state": "lock"
+   }
+  },
+  "body.lock.front_passenger.unlock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "passenger",
+    "state": "unlock"
+   }
+  },
+  "body.lock.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "locks"
+   }
+  },
+  "body.lock.lock": {
+   "action": "door.lock",
+   "slots": {
+    "state": "lock",
+    "zone": "all"
+   }
+  },
+  "body.lock.rear_left.lock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "rear_left",
+    "state": "lock"
+   }
+  },
+  "body.lock.rear_left.unlock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "rear_left",
+    "state": "unlock"
+   }
+  },
+  "body.lock.rear_right.lock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "rear_right",
+    "state": "lock"
+   }
+  },
+  "body.lock.rear_right.unlock": {
+   "action": "door.lock",
+   "slots": {
+    "zone": "rear_right",
+    "state": "unlock"
+   }
+  },
+  "body.rear_shade.close": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "rear_shade"
+   }
+  },
+  "body.rear_shade.open": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "rear_shade"
+   }
+  },
+  "body.sliding_left.close": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "sliding_left"
+   }
+  },
+  "body.sliding_left.open": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "sliding_left"
+   }
+  },
+  "body.sliding_right.close": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "sliding_right"
+   }
+  },
+  "body.sliding_right.open": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "sliding_right"
+   }
+  },
+  "body.sunroof.close": {
+   "action": "sunroof.set",
+   "slots": {
+    "target": "sunroof",
+    "state": "close"
+   }
+  },
+  "body.sunroof.open": {
+   "action": "sunroof.set",
+   "slots": {
+    "target": "sunroof",
+    "state": "open"
+   }
+  },
+  "body.sunshade.close": {
+   "action": "sunroof.set",
+   "slots": {
+    "target": "sunshade",
+    "state": "close"
+   }
+  },
+  "body.sunshade.open": {
+   "action": "sunroof.set",
+   "slots": {
+    "target": "sunshade",
+    "state": "open"
+   }
+  },
+  "body.tailgate_lower.close": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "tailgate_lower"
+   }
+  },
+  "body.tailgate_lower.open": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "tailgate_lower"
+   }
+  },
+  "body.trunk.close": {
+   "action": "boot.set",
+   "slots": {
+    "target": "boot",
+    "state": "close"
+   }
+  },
+  "body.trunk.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "boot"
+   }
+  },
+  "body.trunk.open": {
+   "action": "boot.set",
+   "slots": {
+    "target": "boot",
+    "state": "open"
+   }
+  },
+  "body.walkaway_lock.off": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "walkaway_lock"
+   }
+  },
+  "body.walkaway_lock.on": {
+   "action": "door.extras",
+   "slots": {
+    "feature": "walkaway_lock"
+   }
+  },
+  "body.window_lock.off": {
+   "action": "door.safety",
+   "slots": {
+    "feature": "window_lock",
+    "state": "off"
+   }
+  },
+  "body.window_lock.on": {
+   "action": "door.safety",
+   "slots": {
+    "feature": "window_lock",
+    "state": "on"
+   }
+  },
+  "cabin.brightness.ambient.set": {
+   "action": "light.ambient.brightness",
+   "slots": {}
+  },
+  "cabin.color.ambient.set": {
+   "action": "light.ambient.color",
+   "slots": {}
+  },
+  "cabin.light.ambient.off": {
+   "action": "light.ambient.power",
+   "slots": {
+    "state": "off"
+   }
+  },
+  "cabin.light.ambient.on": {
+   "action": "light.ambient.power",
+   "slots": {
+    "state": "on"
+   }
+  },
+  "cabin.light.cargo.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "cargo",
+    "state": "off"
+   }
+  },
+  "cabin.light.cargo.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "cargo",
+    "state": "on"
+   }
+  },
+  "cabin.light.dash.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "dash",
+    "state": "off"
+   }
+  },
+  "cabin.light.dash.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "dash",
+    "state": "on"
+   }
+  },
+  "cabin.light.door.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "door",
+    "state": "off"
+   }
+  },
+  "cabin.light.door.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "door",
+    "state": "on"
+   }
+  },
+  "cabin.light.driver_read.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "driver_reading",
+    "state": "off"
+   }
+  },
+  "cabin.light.driver_read.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "driver_reading",
+    "state": "on"
+   }
+  },
+  "cabin.light.footwell.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "footwell",
+    "state": "off"
+   }
+  },
+  "cabin.light.footwell.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "footwell",
+    "state": "on"
+   }
+  },
+  "cabin.light.music_sync.off": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "music_sync"
+   }
+  },
+  "cabin.light.music_sync.on": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "music_sync"
+   }
+  },
+  "cabin.light.pass_read.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "passenger_reading",
+    "state": "off"
+   }
+  },
+  "cabin.light.pass_read.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "passenger_reading",
+    "state": "on"
+   }
+  },
+  "cabin.light.rear.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "rear",
+    "state": "off"
+   }
+  },
+  "cabin.light.rear.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "rear",
+    "state": "on"
+   }
+  },
+  "cabin.light.roof.off": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "roof",
+    "state": "off"
+   }
+  },
+  "cabin.light.roof.on": {
+   "action": "light.cabin",
+   "slots": {
+    "target": "roof",
+    "state": "on"
+   }
+  },
+  "cabin.light.voice_sync.off": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "voice_sync"
+   }
+  },
+  "cabin.light.voice_sync.on": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "voice_sync"
+   }
+  },
+  "cabin.theme.custom": {
+   "action": "cabin.theme",
+   "slots": {
+    "theme": "custom"
+   }
+  },
+  "cabin.theme.ocean": {
+   "action": "cabin.theme",
+   "slots": {
+    "theme": "ocean"
+   }
+  },
+  "cabin.theme.relax": {
+   "action": "cabin.theme",
+   "slots": {
+    "theme": "relax"
+   }
+  },
+  "cabin.theme.sunset": {
+   "action": "cabin.theme",
+   "slots": {
+    "theme": "sunset"
+   }
+  },
+  "camera.view.dashcam_clip": {
+   "action": "camera.view",
+   "slots": {
+    "view": "dashcam_clip"
+   }
+  },
+  "camera.view.front": {
+   "action": "camera.view",
+   "slots": {
+    "view": "front"
+   }
+  },
+  "camera.view.left": {
+   "action": "camera.view",
+   "slots": {
+    "view": "left"
+   }
+  },
+  "camera.view.parking": {
+   "action": "camera.view",
+   "slots": {
+    "view": "parking"
+   }
+  },
+  "camera.view.rear": {
+   "action": "camera.view",
+   "slots": {
+    "view": "rear"
+   }
+  },
+  "camera.view.right": {
+   "action": "camera.view",
+   "slots": {
+    "view": "right"
+   }
+  },
+  "camera.view.surround": {
+   "action": "camera.view",
+   "slots": {
+    "view": "surround"
+   }
+  },
+  "cng.fill_flap.close": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "cng.fill_flap.open": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "cng.pressure.get": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "cng.quantity.get": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "cng.range.get": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "cng.source.cng": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "cng.source.get": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "cng.source.petrol": {
+   "action": "fuel.cng",
+   "slots": {}
+  },
+  "dialog.confirm_no": {
+   "action": "dialog.answer",
+   "slots": {
+    "answer": "no"
+   }
+  },
+  "dialog.confirm_yes": {
+   "action": "dialog.answer",
+   "slots": {
+    "answer": "yes"
+   }
+  },
+  "diesel.def.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.def_quality.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.def_range.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.dpf_demo": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.dpf_soot.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.dpf_state.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.dpf_temp.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.fuel_filter.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.glow.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.regen_history.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.scr.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "diesel.water.get": {
+   "action": "diesel",
+   "slots": {}
+  },
+  "ev.12v.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.amps.set": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.capacity.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.charge_current.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.charge_power.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.charge_voltage.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.charging.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.charging.off": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.charging.on": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.connector.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.connector_lock.lock": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.connector_lock.unlock": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.cost.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.current.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.departure.set": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.energy.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.eta.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.inverter_temp.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.limit.set": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.motor_temp.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.precondition.off": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.precondition.on": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.range.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.regen.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.schedule.off": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.schedule.on": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.soc.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.soh.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.temperature.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.time.set": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.v2l.off": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.v2l.on": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.view.battery_view": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.view.energy_flow": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.view.regen_view": {
+   "action": "ev",
+   "slots": {}
+  },
+  "ev.voltage.get": {
+   "action": "ev",
+   "slots": {}
+  },
+  "hvac.ac.off": {
+   "action": "hvac.power",
+   "slots": {
+    "state": "off"
+   }
+  },
+  "hvac.ac.on": {
+   "action": "hvac.power",
+   "slots": {
+    "state": "on"
+   }
+  },
+  "hvac.actual_temp.get": {
+   "action": "hvac.status",
+   "slots": {
+    "what": "cabin_temp"
+   }
+  },
+  "hvac.air_purifier.off": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "air_purifier",
+    "state": "off"
+   }
+  },
+  "hvac.air_purifier.on": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "air_purifier",
+    "state": "on"
+   }
+  },
+  "hvac.air_quality.get": {
+   "action": "hvac.status",
+   "slots": {
+    "what": "air_quality"
+   }
+  },
+  "hvac.auto.off": {
+   "action": "hvac.auto",
+   "slots": {
+    "state": "off"
+   }
+  },
+  "hvac.auto.on": {
+   "action": "hvac.auto",
+   "slots": {
+    "state": "on"
+   }
+  },
+  "hvac.climate.off": {
+   "action": "hvac.power",
+   "slots": {
+    "state": "off"
+   }
+  },
+  "hvac.climate.on": {
+   "action": "hvac.power",
+   "slots": {
+    "state": "on"
+   }
+  },
+  "hvac.eco_climate.off": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "eco",
+    "state": "off"
+   }
+  },
+  "hvac.eco_climate.on": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "eco",
+    "state": "on"
+   }
+  },
+  "hvac.fan.all.set": {
+   "action": "hvac.fan.set",
+   "slots": {
+    "zone": "all"
+   }
+  },
+  "hvac.fan.driver.set": {
+   "action": "hvac.fan.set",
+   "slots": {
+    "zone": "driver"
+   }
+  },
+  "hvac.fan.get": {
+   "action": "hvac.status",
+   "slots": {
+    "what": "fan"
+   }
+  },
+  "hvac.fan.passenger.set": {
+   "action": "hvac.fan.set",
+   "slots": {
+    "zone": "passenger"
+   }
+  },
+  "hvac.fan.rear.set": {
+   "action": "hvac.fan.set",
+   "slots": {
+    "zone": "rear"
+   }
+  },
+  "hvac.front_defrost.off": {
+   "action": "hvac.defrost",
+   "slots": {
+    "target": "front",
+    "state": "off"
+   }
+  },
+  "hvac.front_defrost.on": {
+   "action": "hvac.defrost",
+   "slots": {
+    "target": "front",
+    "state": "on"
+   }
+  },
+  "hvac.heater.off": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "heater",
+    "state": "off"
+   }
+  },
+  "hvac.heater.on": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "heater",
+    "state": "on"
+   }
+  },
+  "hvac.mode.face": {
+   "action": "hvac.mode",
+   "slots": {
+    "mode": "face"
+   }
+  },
+  "hvac.mode.feet": {
+   "action": "hvac.mode",
+   "slots": {
+    "mode": "feet"
+   }
+  },
+  "hvac.mode.fresh": {
+   "action": "hvac.air_source",
+   "slots": {
+    "source": "fresh"
+   }
+  },
+  "hvac.mode.glass": {
+   "action": "hvac.mode",
+   "slots": {
+    "mode": "glass"
+   }
+  },
+  "hvac.mode.max_cool": {
+   "action": "hvac.mode",
+   "slots": {
+    "mode": "max_cool"
+   }
+  },
+  "hvac.mode.max_heat": {
+   "action": "hvac.mode",
+   "slots": {
+    "mode": "max_heat"
+   }
+  },
+  "hvac.mode.mixed": {
+   "action": "hvac.mode",
+   "slots": {
+    "mode": "mixed"
+   }
+  },
+  "hvac.outside_temp.get": {
+   "action": "hvac.status",
+   "slots": {
+    "what": "outside_temp"
+   }
+  },
+  "hvac.precondition.off": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "precondition",
+    "state": "off"
+   }
+  },
+  "hvac.precondition.on": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "precondition",
+    "state": "on"
+   }
+  },
+  "hvac.rear_climate.off": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "rear_climate",
+    "state": "off"
+   }
+  },
+  "hvac.rear_climate.on": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "rear_climate",
+    "state": "on"
+   }
+  },
+  "hvac.rear_defrost.off": {
+   "action": "hvac.defrost",
+   "slots": {
+    "target": "rear",
+    "state": "off"
+   }
+  },
+  "hvac.rear_defrost.on": {
+   "action": "hvac.defrost",
+   "slots": {
+    "target": "rear",
+    "state": "on"
+   }
+  },
+  "hvac.recirc.off": {
+   "action": "hvac.air_source",
+   "slots": {
+    "source": "fresh"
+   }
+  },
+  "hvac.recirc.on": {
+   "action": "hvac.air_source",
+   "slots": {
+    "source": "recirculate"
+   }
+  },
+  "hvac.relative.cooler": {
+   "action": "hvac.temp.adjust",
+   "slots": {
+    "direction": "cooler"
+   }
+  },
+  "hvac.relative.fan_down": {
+   "action": "hvac.fan.adjust",
+   "slots": {
+    "direction": "down"
+   }
+  },
+  "hvac.relative.fan_up": {
+   "action": "hvac.fan.adjust",
+   "slots": {
+    "direction": "up"
+   }
+  },
+  "hvac.relative.warmer": {
+   "action": "hvac.temp.adjust",
+   "slots": {
+    "direction": "warmer"
+   }
+  },
+  "hvac.sync.off": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "sync",
+    "state": "off"
+   }
+  },
+  "hvac.sync.on": {
+   "action": "hvac.extras",
+   "slots": {
+    "feature": "sync",
+    "state": "on"
+   }
+  },
+  "hvac.temp.all.set": {
+   "action": "hvac.temp.set",
+   "slots": {
+    "zone": "all"
+   }
+  },
+  "hvac.temp.driver.set": {
+   "action": "hvac.temp.set",
+   "slots": {
+    "zone": "driver"
+   }
+  },
+  "hvac.temp.passenger.set": {
+   "action": "hvac.temp.set",
+   "slots": {
+    "zone": "passenger"
+   }
+  },
+  "hvac.temp.rear.set": {
+   "action": "hvac.temp.set",
+   "slots": {
+    "zone": "rear"
+   }
+  },
+  "hvac.temp.set": {
+   "action": "hvac.temp.set",
+   "slots": {}
+  },
+  "hybrid.battery_hold.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.combined_range.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.engine_power.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.engine_state.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.ev_available.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.ev_distance.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.ev_share.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.hybrid_warning.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.mode.auto": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.mode.charge": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.mode.eco": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.mode.ev": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.mode.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.mode.hold": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.mode.hybrid": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.motor_power.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.motor_state.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.ready.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.regen_power.get": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.view.flow": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "hybrid.view.history": {
+   "action": "hybrid",
+   "slots": {}
+  },
+  "ice.auto_stop.off": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.auto_stop.on": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.check_engine.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.coolant.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "coolant"
+   }
+  },
+  "ice.diesel_level.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.economy.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.engine_hours.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.engine_load.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.engine_start": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.engine_status.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.engine_stop": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.fuel_cap.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.fuel_capacity.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.fuel_level.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "fuel"
+   }
+  },
+  "ice.fuel_pressure.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.fuel_range.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "range"
+   }
+  },
+  "ice.fuel_type.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.fuel_used.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.instant_economy.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.oil_level.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "oil"
+   }
+  },
+  "ice.oil_life.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.oil_pressure.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.oil_temp.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.petrol_level.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "fuel"
+   }
+  },
+  "ice.remote_start": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.remote_stop": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.rpm.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.trans_temp.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.turbo.get": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.view.engine_view": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.view.exhaust_view": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ice.view.fuel_flow": {
+   "action": "engine.details",
+   "slots": {}
+  },
+  "ivi.add_stop": {
+   "action": "nav.route",
+   "slots": {
+    "op": "add_stop"
+   }
+  },
+  "ivi.alternate": {
+   "action": "nav.route",
+   "slots": {
+    "op": "alternate"
+   }
+  },
+  "ivi.answer": {
+   "action": "call.control",
+   "slots": {
+    "op": "answer"
+   }
+  },
+  "ivi.avoid_tolls": {
+   "action": "nav.route",
+   "slots": {
+    "op": "avoid_tolls"
+   }
+  },
+  "ivi.call": {
+   "action": "call.place",
+   "slots": {}
+  },
+  "ivi.charge": {
+   "action": "nav.nearby",
+   "slots": {
+    "what": "ev_charger"
+   }
+  },
+  "ivi.cng_station": {
+   "action": "nav.nearby",
+   "slots": {
+    "what": "cng_station"
+   }
+  },
+  "ivi.destination": {
+   "action": "nav.to",
+   "slots": {}
+  },
+  "ivi.distance": {
+   "action": "nav.info",
+   "slots": {
+    "what": "distance"
+   }
+  },
+  "ivi.eta": {
+   "action": "nav.info",
+   "slots": {
+    "what": "eta"
+   }
+  },
+  "ivi.food": {
+   "action": "nav.nearby",
+   "slots": {
+    "what": "restaurant"
+   }
+  },
+  "ivi.fuel": {
+   "action": "nav.nearby",
+   "slots": {
+    "what": "petrol_pump"
+   }
+  },
+  "ivi.hangup": {
+   "action": "call.control",
+   "slots": {
+    "op": "end"
+   }
+  },
+  "ivi.home": {
+   "action": "nav.saved",
+   "slots": {
+    "place": "home"
+   }
+  },
+  "ivi.overview": {
+   "action": "nav.route",
+   "slots": {
+    "op": "overview"
+   }
+  },
+  "ivi.parking": {
+   "action": "nav.nearby",
+   "slots": {
+    "what": "parking"
+   }
+  },
+  "ivi.read": {
+   "action": "msg.read",
+   "slots": {}
+  },
+  "ivi.reject": {
+   "action": "call.control",
+   "slots": {
+    "op": "reject"
+   }
+  },
+  "ivi.send": {
+   "action": "msg.draft",
+   "slots": {}
+  },
+  "ivi.service": {
+   "action": "nav.nearby",
+   "slots": {
+    "what": "service_centre"
+   }
+  },
+  "ivi.stop": {
+   "action": "nav.stop",
+   "slots": {}
+  },
+  "ivi.traffic": {
+   "action": "nav.info",
+   "slots": {
+    "what": "traffic"
+   }
+  },
+  "ivi.work": {
+   "action": "nav.saved",
+   "slots": {
+    "place": "office"
+   }
+  },
+  "light.auto_headlights.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "auto_headlights",
+    "state": "off"
+   }
+  },
+  "light.auto_headlights.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "auto_headlights",
+    "state": "on"
+   }
+  },
+  "light.auto_high.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "auto_high",
+    "state": "off"
+   }
+  },
+  "light.auto_high.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "auto_high",
+    "state": "on"
+   }
+  },
+  "light.drl.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "drl",
+    "state": "off"
+   }
+  },
+  "light.drl.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "drl",
+    "state": "on"
+   }
+  },
+  "light.follow_home.off": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "follow_home"
+   }
+  },
+  "light.follow_home.on": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "follow_home"
+   }
+  },
+  "light.front_fog.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "front_fog",
+    "state": "off"
+   }
+  },
+  "light.front_fog.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "front_fog",
+    "state": "on"
+   }
+  },
+  "light.hazard.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "hazard",
+    "state": "off"
+   }
+  },
+  "light.hazard.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "hazard",
+    "state": "on"
+   }
+  },
+  "light.headlights.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "headlights",
+    "state": "off"
+   }
+  },
+  "light.headlights.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "headlights",
+    "state": "on"
+   }
+  },
+  "light.high_beam.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "high_beam",
+    "state": "off"
+   }
+  },
+  "light.high_beam.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "high_beam",
+    "state": "on"
+   }
+  },
+  "light.light_show.off": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "light_show"
+   }
+  },
+  "light.light_show.on": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "light_show"
+   }
+  },
+  "light.low_beam.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "low_beam",
+    "state": "off"
+   }
+  },
+  "light.low_beam.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "low_beam",
+    "state": "on"
+   }
+  },
+  "light.parking.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "parking",
+    "state": "off"
+   }
+  },
+  "light.parking.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "parking",
+    "state": "on"
+   }
+  },
+  "light.puddle.off": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "puddle"
+   }
+  },
+  "light.puddle.on": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "puddle"
+   }
+  },
+  "light.rear_fog.off": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "rear_fog",
+    "state": "off"
+   }
+  },
+  "light.rear_fog.on": {
+   "action": "light.exterior",
+   "slots": {
+    "target": "rear_fog",
+    "state": "on"
+   }
+  },
+  "light.welcome.off": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "welcome"
+   }
+  },
+  "light.welcome.on": {
+   "action": "light.extras",
+   "slots": {
+    "feature": "welcome"
+   }
+  },
+  "media.app.arcade": {
+   "action": "media.app",
+   "slots": {
+    "app": "arcade"
+   }
+  },
+  "media.app.browser": {
+   "action": "media.app",
+   "slots": {
+    "app": "browser"
+   }
+  },
+  "media.app.karaoke": {
+   "action": "media.app",
+   "slots": {
+    "app": "karaoke"
+   }
+  },
+  "media.app.rear_screen": {
+   "action": "media.app",
+   "slots": {
+    "app": "rear_screen"
+   }
+  },
+  "media.app.video": {
+   "action": "media.app",
+   "slots": {
+    "app": "video"
+   }
+  },
+  "media.balance.set": {
+   "action": "media.audio_settings",
+   "slots": {
+    "setting": "balance"
+   }
+  },
+  "media.bass.set": {
+   "action": "media.audio_settings",
+   "slots": {
+    "setting": "bass"
+   }
+  },
+  "media.content.album": {
+   "action": "media.play",
+   "slots": {
+    "kind": "album"
+   }
+  },
+  "media.content.artist": {
+   "action": "media.play",
+   "slots": {
+    "kind": "artist"
+   }
+  },
+  "media.content.playlist": {
+   "action": "media.play",
+   "slots": {
+    "kind": "playlist"
+   }
+  },
+  "media.content.search": {
+   "action": "media.play",
+   "slots": {
+    "kind": "search"
+   }
+  },
+  "media.content.song": {
+   "action": "media.play",
+   "slots": {
+    "kind": "song"
+   }
+  },
+  "media.fader.set": {
+   "action": "media.audio_settings",
+   "slots": {
+    "setting": "fader"
+   }
+  },
+  "media.favorite": {
+   "action": "media.favorite",
+   "slots": {
+    "op": "add"
+   }
+  },
+  "media.local.play": {
+   "action": "media.play",
+   "slots": {}
+  },
+  "media.mute": {
+   "action": "volume.mute",
+   "slots": {
+    "state": "mute"
+   }
+  },
+  "media.next": {
+   "action": "media.control",
+   "slots": {
+    "op": "next"
+   }
+  },
+  "media.pause": {
+   "action": "media.control",
+   "slots": {
+    "op": "pause"
+   }
+  },
+  "media.play": {
+   "action": "media.control",
+   "slots": {
+    "op": "play"
+   }
+  },
+  "media.previous": {
+   "action": "media.control",
+   "slots": {
+    "op": "previous"
+   }
+  },
+  "media.provider.play": {
+   "action": "media.play",
+   "slots": {}
+  },
+  "media.radio.set": {
+   "action": "media.source",
+   "slots": {}
+  },
+  "media.remove_favorite": {
+   "action": "media.favorite",
+   "slots": {
+    "op": "remove"
+   }
+  },
+  "media.resume": {
+   "action": "media.control",
+   "slots": {
+    "op": "resume"
+   }
+  },
+  "media.source.bluetooth": {
+   "action": "media.source",
+   "slots": {
+    "source": "bluetooth"
+   }
+  },
+  "media.source.dab": {
+   "action": "media.source",
+   "slots": {
+    "source": "dab"
+   }
+  },
+  "media.source.fm": {
+   "action": "media.source",
+   "slots": {
+    "source": "fm"
+   }
+  },
+  "media.source.podcast": {
+   "action": "media.source",
+   "slots": {
+    "source": "podcast"
+   }
+  },
+  "media.source.stream": {
+   "action": "media.source",
+   "slots": {
+    "source": "stream"
+   }
+  },
+  "media.source.usb": {
+   "action": "media.source",
+   "slots": {
+    "source": "usb"
+   }
+  },
+  "media.treble.set": {
+   "action": "media.audio_settings",
+   "slots": {
+    "setting": "treble"
+   }
+  },
+  "media.unmute": {
+   "action": "volume.mute",
+   "slots": {
+    "state": "unmute"
+   }
+  },
+  "media.volume.set": {
+   "action": "volume.set",
+   "slots": {}
+  },
+  "media.volume_down": {
+   "action": "volume.adjust",
+   "slots": {
+    "direction": "down"
+   }
+  },
+  "media.volume_up": {
+   "action": "volume.adjust",
+   "slots": {
+    "direction": "up"
+   }
+  },
+  "mirror.auto_dim.off": {
+   "action": "mirror.extras",
+   "slots": {
+    "feature": "auto_dim",
+    "state": "off"
+   }
+  },
+  "mirror.auto_dim.on": {
+   "action": "mirror.extras",
+   "slots": {
+    "feature": "auto_dim",
+    "state": "on"
+   }
+  },
+  "mirror.both.fold": {
+   "action": "mirror.fold",
+   "slots": {
+    "side": "both",
+    "state": "fold"
+   }
+  },
+  "mirror.both.unfold": {
+   "action": "mirror.fold",
+   "slots": {
+    "side": "both",
+    "state": "unfold"
+   }
+  },
+  "mirror.heat.off": {
+   "action": "mirror.extras",
+   "slots": {
+    "feature": "heat",
+    "state": "off"
+   }
+  },
+  "mirror.heat.on": {
+   "action": "mirror.extras",
+   "slots": {
+    "feature": "heat",
+    "state": "on"
+   }
+  },
+  "mirror.left.fold": {
+   "action": "mirror.fold",
+   "slots": {
+    "side": "left",
+    "state": "fold"
+   }
+  },
+  "mirror.left.unfold": {
+   "action": "mirror.fold",
+   "slots": {
+    "side": "left",
+    "state": "unfold"
+   }
+  },
+  "mirror.right.fold": {
+   "action": "mirror.fold",
+   "slots": {
+    "side": "right",
+    "state": "fold"
+   }
+  },
+  "mirror.right.unfold": {
+   "action": "mirror.fold",
+   "slots": {
+    "side": "right",
+    "state": "unfold"
+   }
+  },
+  "seat.driver.back": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "driver",
+    "direction": "back"
+   }
+  },
+  "seat.driver.forward": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "driver",
+    "direction": "forward"
+   }
+  },
+  "seat.driver.headrest.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "driver",
+    "part": "headrest"
+   }
+  },
+  "seat.driver.heat.off": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "driver",
+    "state": "off"
+   }
+  },
+  "seat.driver.heat.on": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "driver",
+    "state": "on"
+   }
+  },
+  "seat.driver.heat.set": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "driver"
+   }
+  },
+  "seat.driver.height.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "driver",
+    "part": "height"
+   }
+  },
+  "seat.driver.lower": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "driver",
+    "direction": "down"
+   }
+  },
+  "seat.driver.lumbar.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "driver",
+    "part": "lumbar"
+   }
+  },
+  "seat.driver.massage.off": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "driver",
+    "state": "off"
+   }
+  },
+  "seat.driver.massage.on": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "driver",
+    "state": "on"
+   }
+  },
+  "seat.driver.raise": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "driver",
+    "direction": "up"
+   }
+  },
+  "seat.driver.recline.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "driver",
+    "part": "recline"
+   }
+  },
+  "seat.driver.recline_more": {
+   "action": "seat.recline",
+   "slots": {
+    "seat": "driver",
+    "direction": "recline_more"
+   }
+  },
+  "seat.driver.slide.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "driver",
+    "part": "slide"
+   }
+  },
+  "seat.driver.tilt.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "driver",
+    "part": "tilt"
+   }
+  },
+  "seat.driver.upright": {
+   "action": "seat.recline",
+   "slots": {
+    "seat": "driver",
+    "direction": "upright"
+   }
+  },
+  "seat.driver.vent.off": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "driver",
+    "state": "off"
+   }
+  },
+  "seat.driver.vent.on": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "driver",
+    "state": "on"
+   }
+  },
+  "seat.driver.vent.set": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "driver"
+   }
+  },
+  "seat.memory.easy_entry": {
+   "action": "seat.memory",
+   "slots": {
+    "op": "easy_entry"
+   }
+  },
+  "seat.memory.recall": {
+   "action": "seat.memory",
+   "slots": {
+    "op": "recall"
+   }
+  },
+  "seat.memory.save": {
+   "action": "seat.memory",
+   "slots": {
+    "op": "save"
+   }
+  },
+  "seat.passenger.back": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "passenger",
+    "direction": "back"
+   }
+  },
+  "seat.passenger.forward": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "passenger",
+    "direction": "forward"
+   }
+  },
+  "seat.passenger.headrest.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "passenger",
+    "part": "headrest"
+   }
+  },
+  "seat.passenger.heat.off": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "passenger",
+    "state": "off"
+   }
+  },
+  "seat.passenger.heat.on": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "passenger",
+    "state": "on"
+   }
+  },
+  "seat.passenger.heat.set": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "passenger"
+   }
+  },
+  "seat.passenger.height.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "passenger",
+    "part": "height"
+   }
+  },
+  "seat.passenger.lower": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "passenger",
+    "direction": "down"
+   }
+  },
+  "seat.passenger.lumbar.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "passenger",
+    "part": "lumbar"
+   }
+  },
+  "seat.passenger.massage.off": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "passenger",
+    "state": "off"
+   }
+  },
+  "seat.passenger.massage.on": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "passenger",
+    "state": "on"
+   }
+  },
+  "seat.passenger.raise": {
+   "action": "seat.move",
+   "slots": {
+    "seat": "passenger",
+    "direction": "up"
+   }
+  },
+  "seat.passenger.recline.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "passenger",
+    "part": "recline"
+   }
+  },
+  "seat.passenger.recline_more": {
+   "action": "seat.recline",
+   "slots": {
+    "seat": "passenger",
+    "direction": "recline_more"
+   }
+  },
+  "seat.passenger.slide.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "passenger",
+    "part": "slide"
+   }
+  },
+  "seat.passenger.tilt.set": {
+   "action": "seat.fine_adjust",
+   "slots": {
+    "seat": "passenger",
+    "part": "tilt"
+   }
+  },
+  "seat.passenger.upright": {
+   "action": "seat.recline",
+   "slots": {
+    "seat": "passenger",
+    "direction": "upright"
+   }
+  },
+  "seat.passenger.vent.off": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "passenger",
+    "state": "off"
+   }
+  },
+  "seat.passenger.vent.on": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "passenger",
+    "state": "on"
+   }
+  },
+  "seat.passenger.vent.set": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "passenger"
+   }
+  },
+  "seat.rear_all.fold": {
+   "action": "seat.fold",
+   "slots": {
+    "seat": "rear_all",
+    "state": "fold"
+   }
+  },
+  "seat.rear_all.unfold": {
+   "action": "seat.fold",
+   "slots": {
+    "seat": "rear_all",
+    "state": "unfold"
+   }
+  },
+  "seat.rear_left.fold": {
+   "action": "seat.fold",
+   "slots": {
+    "seat": "rear_left",
+    "state": "fold"
+   }
+  },
+  "seat.rear_left.heat.off": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "rear_left",
+    "state": "off"
+   }
+  },
+  "seat.rear_left.heat.on": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "rear_left",
+    "state": "on"
+   }
+  },
+  "seat.rear_left.heat.set": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "rear_left"
+   }
+  },
+  "seat.rear_left.massage.off": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "rear_left",
+    "state": "off"
+   }
+  },
+  "seat.rear_left.massage.on": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "rear_left",
+    "state": "on"
+   }
+  },
+  "seat.rear_left.unfold": {
+   "action": "seat.fold",
+   "slots": {
+    "seat": "rear_left",
+    "state": "unfold"
+   }
+  },
+  "seat.rear_left.vent.off": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "rear_left",
+    "state": "off"
+   }
+  },
+  "seat.rear_left.vent.on": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "rear_left",
+    "state": "on"
+   }
+  },
+  "seat.rear_left.vent.set": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "rear_left"
+   }
+  },
+  "seat.rear_right.fold": {
+   "action": "seat.fold",
+   "slots": {
+    "seat": "rear_right",
+    "state": "fold"
+   }
+  },
+  "seat.rear_right.heat.off": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "rear_right",
+    "state": "off"
+   }
+  },
+  "seat.rear_right.heat.on": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "rear_right",
+    "state": "on"
+   }
+  },
+  "seat.rear_right.heat.set": {
+   "action": "seat.heat",
+   "slots": {
+    "seat": "rear_right"
+   }
+  },
+  "seat.rear_right.massage.off": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "rear_right",
+    "state": "off"
+   }
+  },
+  "seat.rear_right.massage.on": {
+   "action": "seat.massage",
+   "slots": {
+    "seat": "rear_right",
+    "state": "on"
+   }
+  },
+  "seat.rear_right.unfold": {
+   "action": "seat.fold",
+   "slots": {
+    "seat": "rear_right",
+    "state": "unfold"
+   }
+  },
+  "seat.rear_right.vent.off": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "rear_right",
+    "state": "off"
+   }
+  },
+  "seat.rear_right.vent.on": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "rear_right",
+    "state": "on"
+   }
+  },
+  "seat.rear_right.vent.set": {
+   "action": "seat.vent",
+   "slots": {
+    "seat": "rear_right"
+   }
+  },
+  "security.alarm.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "alarm",
+    "state": "off"
+   }
+  },
+  "security.alarm.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "alarm",
+    "state": "on"
+   }
+  },
+  "security.camp.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "camp",
+    "state": "off"
+   }
+  },
+  "security.camp.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "camp",
+    "state": "on"
+   }
+  },
+  "security.carwash.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "carwash",
+    "state": "off"
+   }
+  },
+  "security.carwash.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "carwash",
+    "state": "on"
+   }
+  },
+  "security.dashcam.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "dashcam",
+    "state": "off"
+   }
+  },
+  "security.dashcam.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "dashcam",
+    "state": "on"
+   }
+  },
+  "security.guest.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "guest",
+    "state": "off"
+   }
+  },
+  "security.guest.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "guest",
+    "state": "on"
+   }
+  },
+  "security.keep_climate.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "keep_climate",
+    "state": "off"
+   }
+  },
+  "security.keep_climate.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "keep_climate",
+    "state": "on"
+   }
+  },
+  "security.pet.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "pet",
+    "state": "off"
+   }
+  },
+  "security.pet.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "pet",
+    "state": "on"
+   }
+  },
+  "security.sentry.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "sentry",
+    "state": "off"
+   }
+  },
+  "security.sentry.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "sentry",
+    "state": "on"
+   }
+  },
+  "security.valet.off": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "valet",
+    "state": "off"
+   }
+  },
+  "security.valet.on": {
+   "action": "security.mode",
+   "slots": {
+    "mode": "valet",
+    "state": "on"
+   }
+  },
+  "status.abs.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "abs"
+   }
+  },
+  "status.airbag.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "airbag"
+   }
+  },
+  "status.battery12.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "battery_12v"
+   }
+  },
+  "status.brake_fluid.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "brake_fluid"
+   }
+  },
+  "status.brake_pad.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "brake_pad"
+   }
+  },
+  "status.drive_mode.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "drive_mode"
+   }
+  },
+  "status.dtc.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "dtc"
+   }
+  },
+  "status.esc.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "esc"
+   }
+  },
+  "status.gear.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "gear"
+   }
+  },
+  "status.health.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "health"
+   }
+  },
+  "status.manual.get": {
+   "action": "manual.ask",
+   "slots": {}
+  },
+  "status.occupancy.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "occupancy"
+   }
+  },
+  "status.odometer.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "odometer"
+   }
+  },
+  "status.ota.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "ota"
+   }
+  },
+  "status.parking_brake.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "parking_brake"
+   }
+  },
+  "status.seatbelt.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "seatbelt"
+   }
+  },
+  "status.service_due.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "service_due"
+   }
+  },
+  "status.software.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "software"
+   }
+  },
+  "status.speed.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "speed"
+   }
+  },
+  "status.tpms.all.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "tyre_pressure"
+   }
+  },
+  "status.tpms.fl.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "tpms.fl"
+   }
+  },
+  "status.tpms.fr.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "tpms.fr"
+   }
+  },
+  "status.tpms.rl.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "tpms.rl"
+   }
+  },
+  "status.tpms.rr.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "tpms.rr"
+   }
+  },
+  "status.trailer.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "trailer"
+   }
+  },
+  "status.trip_a.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "trip"
+   }
+  },
+  "status.trip_b.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "trip_b"
+   }
+  },
+  "status.trip_time.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "trip_time"
+   }
+  },
+  "status.vin.get": {
+   "action": "car.status.more",
+   "slots": {
+    "what": "vin"
+   }
+  },
+  "status.warnings.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "warnings"
+   }
+  },
+  "steering.heat.off": {
+   "action": "steering.heat",
+   "slots": {
+    "state": "off"
+   }
+  },
+  "steering.heat.on": {
+   "action": "steering.heat",
+   "slots": {
+    "state": "on"
+   }
+  },
+  "steering.reach.set": {
+   "action": "steering.adjust",
+   "slots": {
+    "part": "reach"
+   }
+  },
+  "steering.tilt.set": {
+   "action": "steering.adjust",
+   "slots": {
+    "part": "tilt"
+   }
+  },
+  "trip.reset.a": {
+   "action": "trip.reset",
+   "slots": {
+    "trip": "a"
+   }
+  },
+  "trip.reset.b": {
+   "action": "trip.reset",
+   "slots": {
+    "trip": "b"
+   }
+  },
+  "ui.brightness.set": {
+   "action": "screen.brightness",
+   "slots": {}
+  },
+  "ui.dark": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "dark"
+   }
+  },
+  "ui.demo": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "demo"
+   }
+  },
+  "ui.exterior": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "exterior"
+   }
+  },
+  "ui.interior": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "interior"
+   }
+  },
+  "ui.language.set": {
+   "action": "assistant.settings",
+   "slots": {
+    "op": "language"
+   }
+  },
+  "ui.light": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "light"
+   }
+  },
+  "ui.rear": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "rear"
+   }
+  },
+  "ui.relax": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "relax"
+   }
+  },
+  "ui.reset_camera": {
+   "action": "display.view",
+   "slots": {
+    "op": "reset_camera"
+   }
+  },
+  "ui.rotation.set": {
+   "action": "display.view",
+   "slots": {
+    "op": "rotate"
+   }
+  },
+  "ui.speech_rate.set": {
+   "action": "assistant.settings",
+   "slots": {
+    "op": "speech_rate"
+   }
+  },
+  "ui.speech_volume.set": {
+   "action": "assistant.settings",
+   "slots": {
+    "op": "speech_volume"
+   }
+  },
+  "ui.top": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "top"
+   }
+  },
+  "ui.xray": {
+   "action": "display.mode",
+   "slots": {
+    "mode": "xray"
+   }
+  },
+  "ui.zoom.set": {
+   "action": "display.view",
+   "slots": {
+    "op": "zoom"
+   }
+  },
+  "washer.front.spray": {
+   "action": "washer.spray",
+   "slots": {
+    "target": "front"
+   }
+  },
+  "washer.level.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "washer_fluid"
+   }
+  },
+  "washer.rear.spray": {
+   "action": "washer.spray",
+   "slots": {
+    "target": "rear"
+   }
+  },
+  "window.all.close": {
+   "action": "win.set",
+   "slots": {
+    "pos": "all",
+    "state": "close"
+   }
+  },
+  "window.all.open": {
+   "action": "win.set",
+   "slots": {
+    "pos": "all",
+    "state": "open"
+   }
+  },
+  "window.all.set": {
+   "action": "win.set",
+   "slots": {
+    "pos": "all"
+   }
+  },
+  "window.driver.close": {
+   "action": "win.set",
+   "slots": {
+    "pos": "driver",
+    "state": "close"
+   }
+  },
+  "window.driver.open": {
+   "action": "win.set",
+   "slots": {
+    "pos": "driver",
+    "state": "open"
+   }
+  },
+  "window.driver.set": {
+   "action": "win.set",
+   "slots": {
+    "pos": "driver"
+   }
+  },
+  "window.front_passenger.close": {
+   "action": "win.set",
+   "slots": {
+    "pos": "passenger",
+    "state": "close"
+   }
+  },
+  "window.front_passenger.open": {
+   "action": "win.set",
+   "slots": {
+    "pos": "passenger",
+    "state": "open"
+   }
+  },
+  "window.front_passenger.set": {
+   "action": "win.set",
+   "slots": {
+    "pos": "passenger"
+   }
+  },
+  "window.generic.lower": {
+   "action": "win.adjust",
+   "slots": {
+    "direction": "down"
+   }
+  },
+  "window.generic.raise": {
+   "action": "win.adjust",
+   "slots": {
+    "direction": "up"
+   }
+  },
+  "window.generic.relative": {
+   "action": "win.adjust",
+   "slots": {
+    "direction": "relative"
+   }
+  },
+  "window.generic.stop": {
+   "action": "win.stop",
+   "slots": {}
+  },
+  "window.generic.vent": {
+   "action": "win.set",
+   "slots": {
+    "state": "open",
+    "amount": "little"
+   }
+  },
+  "window.lower": {
+   "action": "win.adjust",
+   "slots": {
+    "direction": "down"
+   }
+  },
+  "window.raise": {
+   "action": "win.adjust",
+   "slots": {
+    "direction": "up"
+   }
+  },
+  "window.rear_left.close": {
+   "action": "win.set",
+   "slots": {
+    "pos": "rear_left",
+    "state": "close"
+   }
+  },
+  "window.rear_left.open": {
+   "action": "win.set",
+   "slots": {
+    "pos": "rear_left",
+    "state": "open"
+   }
+  },
+  "window.rear_left.set": {
+   "action": "win.set",
+   "slots": {
+    "pos": "rear_left"
+   }
+  },
+  "window.rear_right.close": {
+   "action": "win.set",
+   "slots": {
+    "pos": "rear_right",
+    "state": "close"
+   }
+  },
+  "window.rear_right.open": {
+   "action": "win.set",
+   "slots": {
+    "pos": "rear_right",
+    "state": "open"
+   }
+  },
+  "window.rear_right.set": {
+   "action": "win.set",
+   "slots": {
+    "pos": "rear_right"
+   }
+  },
+  "window.set": {
+   "action": "win.set",
+   "slots": {}
+  },
+  "window.status.get": {
+   "action": "car.status",
+   "slots": {
+    "what": "windows"
+   }
+  },
+  "wiper.front.auto": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "auto"
+   }
+  },
+  "wiper.front.high": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "high"
+   }
+  },
+  "wiper.front.intermittent": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "intermittent"
+   }
+  },
+  "wiper.front.low": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "low"
+   }
+  },
+  "wiper.front.off": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "off"
+   }
+  },
+  "wiper.front.on": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "on"
+   }
+  },
+  "wiper.front.single": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "single"
+   }
+  },
+  "wiper.interval.set": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "front",
+    "mode": "intermittent"
+   }
+  },
+  "wiper.rear.auto": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "rear",
+    "mode": "auto"
+   }
+  },
+  "wiper.rear.high": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "rear",
+    "mode": "high"
+   }
+  },
+  "wiper.rear.intermittent": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "rear",
+    "mode": "intermittent"
+   }
+  },
+  "wiper.rear.low": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "rear",
+    "mode": "low"
+   }
+  },
+  "wiper.rear.off": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "rear",
+    "mode": "off"
+   }
+  },
+  "wiper.rear.on": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "rear",
+    "mode": "on"
+   }
+  },
+  "wiper.rear.single": {
+   "action": "wiper.set",
+   "slots": {
+    "target": "rear",
+    "mode": "single"
+   }
+  }
+ }
+}

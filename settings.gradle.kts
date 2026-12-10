@@ -7,3 +7,6 @@ dependencyResolutionManagement {
 }
 rootProject.name = "VEGA"
 include(":app")
+// Shared voice-engine library (also used by Gem): vega-engine/core
+include(":vega-engine-core")
+project(":vega-engine-core").projectDir = file("vega-engine/core")

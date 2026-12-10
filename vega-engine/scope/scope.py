@@ -1,6 +1,6 @@
 """Read scope.yaml, check it against the VEGA catalogue, and write the generation plan.
 
-  python scope.py            # check + write SCOPE.md and ../out/scope/plan.jsonl
+  python scope.py            # check + write SCOPE.md, capabilities.json and ../out/scope/plan.jsonl
 
 Checks: every catalogue pattern compiles and matches something; no catalogue command is claimed by two
 actions; every catalogue command is either mapped to an action or listed as unmapped in SCOPE.md.
@@ -19,8 +19,19 @@ LANGS = ("en", "hinglish", "hi")
 BATCH = 30  # sentences per LLM request: small enough that the model stays careful
 
 
-def load_scope():
-    return yaml.safe_load((HERE / "scope.yaml").read_text(encoding="utf-8"))
+class ScopeLoader(yaml.SafeLoader):
+    """YAML 1.1 reads on/off/yes/no as booleans; in the scope they are slot values. Only true/false are booleans."""
+
+
+ScopeLoader.yaml_implicit_resolvers = {
+    k: [(tag, rx) for tag, rx in v if tag != "tag:yaml.org,2002:bool"]
+    for k, v in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
+ScopeLoader.add_implicit_resolver("tag:yaml.org,2002:bool", re.compile(r"^(?:true|false)$"), list("tf"))
+
+
+def load_scope(path=None):
+    return yaml.load(((path or HERE / "scope.yaml")).read_text(encoding="utf-8"), Loader=ScopeLoader)
 
 
 def actions(scope):
@@ -71,6 +82,68 @@ def _canon(slots):
         if v is not None:
             out[k] = v
     return out
+
+
+def check_capabilities(scope):
+    """Problems in the capabilities section: unknown actions, slots or values; duplicate ids."""
+    acts = {a["action"]: a for _, a in actions(scope)}
+    problems, ids = [], set()
+    for g in scope.get("capabilities", []):
+        for item in g.get("items", []) + g.get("ranges", []):
+            if item["id"] in ids:
+                problems.append(f"capability {item['id']} listed twice")
+            ids.add(item["id"])
+            for lang in ("en", "hinglish", "hi"):
+                if not item.get("label", {}).get(lang):
+                    problems.append(f"capability {item['id']}: no {lang} label")
+        for item in g.get("items", []):
+            for rule in item.get("blocks", []):
+                rule = {"action": rule} if isinstance(rule, str) else rule
+                a = acts.get(rule["action"])
+                if not a:
+                    problems.append(f"capability {item['id']}: unknown action {rule['action']}")
+                    continue
+                for slot, values in (rule.get("when") or {}).items():
+                    spec = (a.get("slots") or {}).get(slot)
+                    if not isinstance(spec, list):
+                        problems.append(f"capability {item['id']}: {rule['action']} has no listed slot {slot}")
+                    else:
+                        bad = [v for v in values if v not in spec]
+                        if bad:
+                            problems.append(f"capability {item['id']}: {rule['action']}.{slot} has no value {bad}")
+        for r in g.get("ranges", []):
+            spec = (acts.get(r["action"], {}).get("slots") or {}).get(r["slot"])
+            if not isinstance(spec, dict) or "range" not in spec:
+                problems.append(f"range {r['id']}: {r['action']}.{r['slot']} is not a number slot")
+    return problems
+
+
+def write_capabilities(scope, mapping):
+    """capabilities.json: everything the apps need at run time (bundled as an asset; no YAML on the device)."""
+    acts = {}
+    for feature, a in actions(scope):
+        slots = {}
+        for k, v in (a.get("slots") or {}).items():
+            slots[k] = v if isinstance(v, list) else ({"range": v.get("range"), "words": v.get("words", [])}
+                                                       if isinstance(v, dict) else "text")
+        acts[a["action"]] = {"feature": feature, "status": a["status"], "gem": a.get("gem"), "slots": slots}
+    groups = []
+    for g in scope.get("capabilities", []):
+        items = []
+        for item in g.get("items", []):
+            blocks = [{"action": r} if isinstance(r, str) else
+                      {"action": r["action"], "when": r.get("when") or {}, "partial": bool(r.get("partial"))}
+                      for r in item.get("blocks", [])]
+            items.append({"id": item["id"], "label": item["label"], "default": bool(item.get("default")),
+                          "vega": item.get("vega"), "blocks": blocks})
+        groups.append({"group": g["group"], "items": items, "ranges": g.get("ranges", [])})
+    doc = {"version": 1, "generatedBy": "vega-engine/scope/scope.py from scope.yaml; do not edit by hand",
+           "actions": acts, "groups": groups,
+           "catalogue": {k: {"action": a, "slots": s} for k, (a, s) in sorted(mapping.items())}}
+    text = json.dumps(doc, ensure_ascii=False, indent=1)
+    target = HERE.parent / "core/src/main/resources/vega/capabilities.json"
+    target.write_text(text + "\n", encoding="utf-8")
+    return sum(len(g["items"]) for g in groups), sum(len(g["ranges"]) for g in groups)
 
 
 def styles_for(scope, a):
@@ -182,6 +255,7 @@ def main():
     scope = load_scope()
     entries = catalogue()
     mapping, problems, unmapped = map_catalogue(scope, entries)
+    problems += check_capabilities(scope)
     rows, seeds = plan(scope, mapping, entries)
     out = HERE.parent / "out/scope"
     out.mkdir(parents=True, exist_ok=True)
@@ -192,7 +266,9 @@ def main():
         json.dumps({k: {"action": a, "slots": s} for k, (a, s) in sorted(mapping.items())}, ensure_ascii=False, indent=1),
         encoding="utf-8")
     total = write_summary(scope, rows, seeds, unmapped, problems)
+    n_switches, n_ranges = write_capabilities(scope, mapping)
     n_actions = sum(1 for _ in actions(scope))
+    print(f"capabilities.json: {n_switches} switches and {n_ranges} ranges")
     print(f"{n_actions} actions; {len(mapping)} catalogue commands mapped, {len(unmapped)} unmapped; "
           f"{total} sentences planned in {len(rows)} batches")
     for p in problems:

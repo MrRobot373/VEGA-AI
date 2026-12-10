@@ -8,17 +8,17 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 
 | Action | Status | Gem command | Details (slots) | Ways of saying it | Seeds | To generate |
 |---|---|---|---|---|---|---|
-| `hvac.power` | now | `hvac.power on=true|false` | state: True / False | direct, polite, stt, negation, question, feeling | 24 | 210 |
+| `hvac.power` | now | `hvac.power on=true|false` | state: on / off | direct, polite, stt, negation, question, feeling | 24 | 210 |
 | `hvac.temp.set` | now | `hvac.temp val=N` | value: 16–30 degree; zone: driver / passenger / rear / all / unspecified | direct, polite, stt, absolute, zone, unspecified_zone, extreme | 33 | 210 |
 | `hvac.temp.adjust` | now | `hvac.temp delta=±N` | direction: warmer / cooler; amount: 1–5 degree (optional) | direct, polite, stt, relative, feeling, extreme | 12 | 210 |
 | `hvac.fan.set` | now | `hvac.fan level=N` | level: 0–5; zone: driver / passenger / rear / all / unspecified | direct, polite, stt, absolute, extreme, unspecified_zone | 24 | 210 |
 | `hvac.fan.adjust` | now | `hvac.fan level=current±1` | direction: up / down | direct, polite, stt, relative, feeling | 12 | 210 |
 | `hvac.mode` | next | — | mode: face / feet / glass / mixed / max_cool / max_heat | direct, polite, stt, feeling | 36 | 105 |
 | `hvac.air_source` | next | — | source: recirculate / fresh | direct, polite, stt, feeling | 18 | 105 |
-| `hvac.defrost` | next | — | target: front / rear; state: True / False | direct, polite, stt, feeling, negation | 24 | 105 |
-| `hvac.auto` | next | — | state: True / False | direct, polite, stt, negation | 12 | 105 |
+| `hvac.defrost` | next | — | target: front / rear; state: on / off | direct, polite, stt, feeling, negation | 24 | 105 |
+| `hvac.auto` | next | — | state: on / off | direct, polite, stt, negation | 12 | 105 |
 | `hvac.status` | next | — | what: cabin_temp / outside_temp / fan / ac_state / air_quality | direct, polite, stt, question | 24 | 105 |
-| `hvac.extras` | demo | — | feature: sync / eco / rear_climate / air_purifier / heater / precondition; state: True / False | direct, polite, stt | 72 | 36 |
+| `hvac.extras` | demo | — | feature: sync / eco / rear_climate / air_purifier / heater / precondition; state: on / off | direct, polite, stt | 72 | 36 |
 | _not a command, but about climate_ | — | — | — | hard negatives | — | 60 |
 
 ## Windows
@@ -31,7 +31,7 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 | `win.stop` | next | — | — | direct, polite, stt | 6 | 105 |
 | `sunroof.set` | next | — | target: sunroof / sunshade; state: open / close; amount: 0–100 (optional) | direct, polite, stt, feeling, negation | 24 | 105 |
 | `mirror.fold` | next | — | side: left / right / both; state: fold / unfold | direct, polite, stt | 36 | 105 |
-| `mirror.extras` | demo | — | feature: heat / auto_dim; state: True / False | direct, polite, stt | 24 | 36 |
+| `mirror.extras` | demo | — | feature: heat / auto_dim; state: on / off | direct, polite, stt | 24 | 36 |
 | _not a command, but about windows_ | — | — | — | hard negatives | — | 60 |
 
 ## Doors
@@ -41,7 +41,7 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 | `door.lock` | next | — | state: lock / unlock; zone: all / driver / passenger / rear_left / rear_right / unspecified | direct, polite, stt, negation, unspecified_zone | 69 | 105 |
 | `door.open` | next | — | state: open / close; zone: all / driver / passenger / rear_left / rear_right / unspecified | direct, polite, stt, zone, unspecified_zone | 60 | 105 |
 | `boot.set` | next | — | target: boot / frunk / hood / fuel_flap / charge_flap / glovebox; state: open / close | direct, polite, stt, negation | 72 | 105 |
-| `door.safety` | next | — | feature: child_lock / window_lock / auto_lock; state: True / False | direct, polite, stt | 36 | 105 |
+| `door.safety` | next | — | feature: child_lock / window_lock / auto_lock; state: on / off | direct, polite, stt | 36 | 105 |
 | `door.extras` | demo | — | feature: approach_unlock / walkaway_lock / handle_present / rear_shade / cargo_cover / sliding_left / sliding_right / tailgate_lower | direct, polite, stt | 96 | 36 |
 | _not a command, but about doors_ | — | — | — | hard negatives | — | 60 |
 
@@ -51,13 +51,13 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 |---|---|---|---|---|---|---|
 | `seat.move` | next | — | seat: driver / passenger / unspecified; direction: forward / back / up / down | direct, polite, stt, relative, zone, unspecified_zone, feeling | 48 | 105 |
 | `seat.recline` | next | — | seat: driver / passenger / unspecified; direction: recline_more / upright | direct, polite, stt, relative, feeling | 24 | 105 |
-| `seat.heat` | next | — | seat: driver / passenger / rear_left / rear_right / unspecified; state: True / False; level: 1–3 (optional) | direct, polite, stt, feeling, absolute, negation | 72 | 105 |
-| `seat.vent` | next | — | seat: driver / passenger / rear_left / rear_right / unspecified; state: True / False; level: 1–3 (optional) | direct, polite, stt, feeling, absolute, negation | 72 | 105 |
+| `seat.heat` | next | — | seat: driver / passenger / rear_left / rear_right / unspecified; state: on / off; level: 1–3 (optional) | direct, polite, stt, feeling, absolute, negation | 72 | 105 |
+| `seat.vent` | next | — | seat: driver / passenger / rear_left / rear_right / unspecified; state: on / off; level: 1–3 (optional) | direct, polite, stt, feeling, absolute, negation | 72 | 105 |
 | `seat.memory` | next | — | op: recall / save / easy_entry; profile: 1–3 (optional) | direct, polite, stt | 18 | 105 |
 | `seat.fine_adjust` | demo | — | seat: driver / passenger; part: slide / height / tilt / lumbar / headrest / recline; value: 0–100 | direct, polite, stt | 72 | 36 |
-| `seat.massage` | demo | — | seat: driver / passenger / rear_left / rear_right; state: True / False | direct, polite, stt | 48 | 36 |
+| `seat.massage` | demo | — | seat: driver / passenger / rear_left / rear_right; state: on / off | direct, polite, stt | 48 | 36 |
 | `seat.fold` | demo | — | seat: rear_left / rear_right / rear_all; state: fold / unfold | direct, polite, stt | 36 | 36 |
-| `steering.heat` | next | — | state: True / False | direct, polite, stt, feeling | 12 | 105 |
+| `steering.heat` | next | — | state: on / off | direct, polite, stt, feeling | 12 | 105 |
 | `steering.adjust` | demo | — | part: tilt / reach | direct, polite, stt | 12 | 36 |
 | _not a command, but about seats_ | — | — | — | hard negatives | — | 60 |
 
@@ -66,11 +66,11 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 | Action | Status | Gem command | Details (slots) | Ways of saying it | Seeds | To generate |
 |---|---|---|---|---|---|---|
 | `light.ambient.color` | now | `light.ambient color=C` | color: red / blue / green / purple / white / yellow / orange / pink / cyan | direct, polite, stt, feeling | 15 | 210 |
-| `light.ambient.power` | now | `light.ambient` | state: True / False | direct, polite, stt, negation, feeling | 12 | 210 |
+| `light.ambient.power` | now | `light.ambient` | state: on / off | direct, polite, stt, negation, feeling | 12 | 210 |
 | `light.ambient.brightness` | next | — | value: 0–100 (optional); direction: up / down / unspecified | direct, polite, stt, absolute, relative | 6 | 105 |
-| `light.cabin` | next | — | target: roof / driver_reading / passenger_reading / footwell / door / dash / rear / cargo; state: True / False | direct, polite, stt, feeling, negation | 96 | 105 |
-| `light.exterior` | next | — | target: headlights / auto_headlights / auto_high_beam / high_beam / low_beam / front_fog / rear_fog / hazard / parking / drl; state: True / False | direct, polite, stt, negation, feeling | 120 | 105 |
-| `wiper.set` | next | — | target: front / rear; mode: False / True / low / high / auto / intermittent / single | direct, polite, stt, feeling, negation | 90 | 105 |
+| `light.cabin` | next | — | target: roof / driver_reading / passenger_reading / footwell / door / dash / rear / cargo; state: on / off | direct, polite, stt, feeling, negation | 96 | 105 |
+| `light.exterior` | next | — | target: headlights / auto_headlights / auto_high_beam / high_beam / low_beam / front_fog / rear_fog / hazard / parking / drl; state: on / off | direct, polite, stt, negation, feeling | 120 | 105 |
+| `wiper.set` | next | — | target: front / rear; mode: off / on / low / high / auto / intermittent / single | direct, polite, stt, feeling, negation | 90 | 105 |
 | `washer.spray` | next | — | target: front / rear | direct, polite, stt | 12 | 105 |
 | `cabin.theme` | demo | — | theme: ocean / relax / sunset / custom | direct, polite, stt | 24 | 36 |
 | `light.extras` | demo | — | feature: welcome / follow_home / puddle / light_show / music_sync / voice_sync | direct, polite, stt | 72 | 36 |
@@ -116,7 +116,7 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 | `msg.draft` | now | `msg.draft name=... body=... channel=sms|whatsapp|telegram|instagram` | contact: free text; body: free text; channel: sms / whatsapp / telegram / instagram / unspecified | direct, polite, stt | 12 | 210 |
 | `msg.followup` | now | `msg.send / msg.cancel / msg.edit / msg.channel` | op: send / cancel / edit / change_channel / read_back; channel: sms / whatsapp / telegram / instagram / unspecified | direct, polite, stt, followup, negation | 0 | 210 |
 | `msg.read` | now | `msg.read` | app: any / whatsapp / sms / telegram | direct, polite, stt, question | 12 | 210 |
-| `privacy.set` | now | `privacy.set mode=on|off|ask` | mode: True / False / ask | direct, polite, stt | 0 | 210 |
+| `privacy.set` | now | `privacy.set mode=on|off|ask` | mode: on / off / ask | direct, polite, stt | 0 | 210 |
 | _not a command, but about phone_ | — | — | — | hard negatives | — | 60 |
 
 ## System
@@ -133,7 +133,7 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 | `assistant.settings` | demo | — | op: speech_rate / speech_volume / language / save_profile / select_profile / history | direct, polite, stt | 36 | 36 |
 | `media.app` | demo | — | app: arcade / browser / karaoke / rear_screen / video | direct, polite, stt | 30 | 36 |
 | `camera.view` | next | — | view: front / rear / left / right / surround / parking / dashcam_clip | direct, polite, stt | 42 | 105 |
-| `security.mode` | demo | — | mode: sentry / camp / valet / pet / carwash / guest / dashcam / alarm / keep_climate; state: True / False | direct, polite, stt | 108 | 36 |
+| `security.mode` | demo | — | mode: sentry / camp / valet / pet / carwash / guest / dashcam / alarm / keep_climate; state: on / off | direct, polite, stt | 108 | 36 |
 | _not a command, but about system_ | — | — | — | hard negatives | — | 60 |
 
 ## Car Info
@@ -153,7 +153,7 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 | `weather.get` | now | `weather.get` | place: free text; day: today / tomorrow / now / unspecified | direct, polite, stt, question | 0 | 210 |
 | `assistant.smalltalk` | now | `(fixed replies)` | kind: greet / howareyou / identity / thanks / bye / joke / time / date | direct, polite, stt | 48 | 210 |
 | `assistant.control` | now | `help` | op: help / cancel / stop_speaking / repeat / undo | direct, polite, stt, followup | 30 | 210 |
-| `dialog.answer` | now | `(dialogue manager)` | answer: True / False | direct, polite, stt, followup | 12 | 210 |
+| `dialog.answer` | now | `(dialogue manager)` | answer: yes / no | direct, polite, stt, followup | 12 | 210 |
 | _not a command, but about assistant_ | — | — | — | hard negatives | — | 60 |
 
 ## Powertrain
