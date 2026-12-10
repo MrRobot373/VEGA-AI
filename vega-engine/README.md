@@ -154,3 +154,25 @@ The device must clean text exactly like `nlu/textnorm.py` before the model sees 
 4. Tokenise with `vega_nlu.model` (SentencePiece), put token 2 (start) first, cut at 32 tokens.
 5. Inputs `input_ids` and `attention_mask` (int64, shape [1, T]); output `logits` [1, labels];
    `labels.json` gives the command name for each position.
+
+## Installer equipment menu (capabilities)
+
+The model is trained on every feature. Each car then says what it actually has, and the engine checks that before any command runs.
+
+- **Where the list lives:** `scope/scope.yaml`, section `capabilities:`. It has 73 on/off switches in 9 groups, plus 4 ranges (temperature, fan, seat heat levels, seat vent levels). `python scope/scope.py` writes it to `core/src/main/resources/vega/capabilities.json`.
+- **The check:** `core` (`:vega-engine-core`, plain Kotlin, no Android) contains `CapabilityGate`. For each command it does one of four things:
+  - refuses it ("This car doesn't have a sunroof." / "Is gaadi mein sunroof nahi hai." / "इस गाड़ी में सनरूफ़ नहीं है।");
+  - fills a missing choice when the car leaves only one (for example "seat heating on" with only the driver seat heated);
+  - clamps numbers to the car's range;
+  - acts on what the car has and says what it skipped (for example rear windows without power).
+  
+  `decide()` also drops unsupported guesses when the model is unsure, so the next-best supported command wins.
+- **The PIN:** `InstallerPin` stores PBKDF2-SHA256 hashes with a salt. `PinAttempts` locks out after 5 wrong tries (30 s, doubling, at most 15 min).
+- **In VEGA:** Settings → Master Studio → PIN → Equipment. Switches are grouped; the powertrain sets its own switches. `vehicle/CarSetup.kt` links the older equipment chips to the matching switches. A switch the installer never touched stays on in VEGA, so the demo profiles behave as before.
+- **In Gem:**
+  1. Include `vega-engine/core` as a module, the same way as `settings.gradle.kts` here.
+  2. Keep a `CarCapabilities` per car. It is serialisable and stores only the switches that were changed.
+  3. Show the same grouped list behind `InstallerPin`.
+  4. Call `CapabilityGate(catalogue, caps).check(action, slots)` (or `checkCatalogue(intentKey)`) before `CarActions`.
+  
+  Gem starts from the YAML defaults, which describe a basic car.

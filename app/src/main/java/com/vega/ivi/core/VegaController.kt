@@ -311,6 +311,7 @@ class VegaController(val context: Context) : AssistantEnv {
     override val settings get() = store.user.value
     override val profile get() = sim.profile
     override fun vehicle(cmd: VehicleCommand): Outcome = sim.dispatch(cmd)
+    override fun capabilityCheck(catalogueKey: String?, zone: String?) = com.vega.ivi.vehicle.CarSetup.check(profile, catalogueKey, zone)
     override fun contacts(spoken: String) = contactsBook.match(spoken, settings.showDemoContacts)
     override fun unread() = NotificationHub.unread()
     override fun markRead(keys: Collection<String>) = NotificationHub.markRead(keys)

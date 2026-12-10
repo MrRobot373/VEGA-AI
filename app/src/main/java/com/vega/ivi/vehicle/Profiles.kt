@@ -1,5 +1,6 @@
 package com.vega.ivi.vehicle
 
+import com.vega.engine.CarCapabilities
 import com.vega.ivi.voice.nlu.SteeringSide
 import kotlinx.serialization.Serializable
 
@@ -56,6 +57,8 @@ data class VehicleProfile(
     /** "placeholder", "reference" (owner GLB bundled locally) or "imported" (GLB in app storage). */
     val model: String = "reference",
     val provenance: String = "demo",
+    /** Installer switches beyond the equipment chips (see vehicle/CarSetup.kt); only changes from defaults are stored. */
+    val capabilities: CarCapabilities = CarCapabilities(),
 ) {
     fun has(f: Feature) = f in features
 }

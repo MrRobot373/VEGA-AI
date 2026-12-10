@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
-import java.security.MessageDigest
 
 @Serializable enum class ThemeMode { DARK, LIGHT, AUTO }
 /**
@@ -110,10 +109,4 @@ class SettingsStore(private val context: Context) {
 
     fun resetUser() = updateUser { UserSettings() }
 
-    companion object {
-        fun hashPin(pin: String): String {
-            val md = MessageDigest.getInstance("SHA-256")
-            return md.digest(("vega-studio:" + pin).toByteArray()).joinToString("") { "%02x".format(it) }
-        }
-    }
 }

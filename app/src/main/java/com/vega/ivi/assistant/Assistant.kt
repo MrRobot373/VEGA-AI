@@ -20,6 +20,7 @@ import com.vega.ivi.voice.nlu.Parse
 import com.vega.ivi.voice.nlu.Quantity
 import com.vega.ivi.voice.nlu.Text
 import com.vega.ivi.voice.nlu.ZoneMention
+import com.vega.engine.CapabilityGate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -47,6 +48,8 @@ interface AssistantEnv {
     fun now(): LocalDateTime = LocalDateTime.now()
     fun calendar(): List<CalEvent>
     fun addEvent(title: String, at: LocalDateTime)
+    /** What this car has, from the installer setup: null = no opinion, VEGA's own handling decides. */
+    fun capabilityCheck(catalogueKey: String?, zone: String?): CapabilityGate.Result? = null
 }
 
 /** Something the UI shows and may act on (countdown call, message preview). */
@@ -286,6 +289,10 @@ class Assistant(private val nlu: Nlu, private val env: AssistantEnv, private val
 
     private fun vehicle(p: Parse): Reply {
         val entry = nlu.entry(p.catalogueId)
+        // The car's installer setup comes first: a car without the part never tries the action.
+        (env.capabilityCheck(entry?.key, p.zone) as? CapabilityGate.Result.Unsupported)?.let {
+            return say(it.reply(com.vega.engine.Lang.EN), it.reply(com.vega.engine.Lang.HI), Status.UNSUPPORTED, intent = p.intent)
+        }
         val o = env.vehicle(VehicleCommand(p.intent, p.zone, p.quantities, p.color, entry, "voice"))
         if (o.status == Status.NEEDS_INFO) {
             when {

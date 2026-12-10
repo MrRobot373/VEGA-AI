@@ -65,6 +65,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.vega.engine.InstallerPin
+import com.vega.engine.PinAttempts
 import com.vega.ivi.BuildConfig
 import com.vega.ivi.apps.Providers
 import com.vega.ivi.comms.NotificationHub
@@ -93,6 +95,7 @@ import com.vega.ivi.ui.isOnline
 import com.vega.ivi.ui.theme.Inter
 import com.vega.ivi.ui.theme.V
 import com.vega.ivi.vehicle.BodyType
+import com.vega.ivi.vehicle.CarSetup
 import com.vega.ivi.vehicle.Feature
 import com.vega.ivi.vehicle.Powertrain
 import com.vega.ivi.vehicle.VehicleCommand
@@ -291,6 +294,9 @@ fun SettingsScreen(vm: VegaController, open: (String) -> Unit) {
 }
 
 // ------------------------------------------------------------------ Master Studio
+/** Wrong-PIN lockout shared by every visit to the Studio while the app runs. */
+private object StudioPin { val attempts = PinAttempts() }
+
 @Composable
 fun StudioScreen(vm: VegaController) {
     val studio by vm.store.studio.collectAsState()
@@ -306,9 +312,18 @@ fun StudioScreen(vm: VegaController) {
                 if (studio.pinHash == null) { Spacer(Modifier.height(10.dp)); TextInput(pin2, "Repeat PIN", { pin2 = it.filter(Char::isDigit).take(8) }, password = true, number = true) }
                 Spacer(Modifier.height(16.dp))
                 Button(if (studio.pinHash == null) "Create PIN" else "Unlock", Modifier.fillMaxWidth(), primary = true) {
-                    if (studio.pinHash == null) {
-                        if (pin.length >= 4 && pin == pin2) { vm.store.updateStudio { it.copy(pinHash = SettingsStore.hashPin(pin)) }; unlocked = true } else vm.toast("The PINs must match and have at least 4 digits.")
-                    } else if (SettingsStore.hashPin(pin) == studio.pinHash) unlocked = true else { vm.toast("Wrong PIN"); pin = "" }
+                    val stored = studio.pinHash
+                    if (stored == null) {
+                        if (InstallerPin.isValid(pin) && pin == pin2) { vm.store.updateStudio { it.copy(pinHash = InstallerPin.hash(pin)) }; unlocked = true } else vm.toast("The PINs must match and have 4 to 8 digits.")
+                    } else {
+                        val wait = StudioPin.attempts.waitMs()
+                        if (wait > 0) vm.toast("Too many wrong PINs. Try again in ${(wait + 999) / 1000} s.")
+                        else if (InstallerPin.verify(pin, stored)) {
+                            StudioPin.attempts.record(true)
+                            if (InstallerPin.needsUpgrade(stored)) vm.store.updateStudio { it.copy(pinHash = InstallerPin.hash(pin)) }
+                            unlocked = true
+                        } else { StudioPin.attempts.record(false); vm.toast("Wrong PIN"); pin = "" }
+                    }
                 }
             }
             if (!vm.sim.state.value.parked) Text("Studio changes are only allowed while parked.", color = V.c.warning, fontSize = 14.sp, modifier = Modifier.padding(top = 14.dp))
@@ -401,8 +416,33 @@ private fun StudioContent(vm: VegaController) {
                 Segmented(listOf(4 to "4", 5 to "5", 7 to "7 seats"), p.seats, Modifier.weight(1f)) { save(p.copy(seats = it)) }
             }
             Section("Equipment")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Feature.entries.forEach { f -> Chip(f.label, p.has(f)) { save(p.copy(features = if (p.has(f)) p.features - f else p.features + f)) } }
+            Text("Switch off what this car doesn't have. Voice commands for switched-off equipment are refused politely instead of tried.",
+                color = V.c.text2, fontSize = 14.sp, modifier = Modifier.padding(bottom = 6.dp))
+            val caps = CarSetup.capabilities(p)
+            CarSetup.catalogue.groups.forEach { g ->
+                Text(g.group, color = V.c.text, fontSize = 16.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    g.items.forEach { sw ->
+                        val on = caps.isOn(CarSetup.catalogue, sw.id)
+                        val name = sw.label.en.removePrefix("a ").removePrefix("an ").replaceFirstChar(Char::uppercase)
+                        if (CarSetup.fromPowertrain(sw.id)) Chip("$name · set by powertrain", on) { vm.toast("Change the powertrain above to change this.") }
+                        else Chip(name, on) { save(CarSetup.set(p, sw.id, !on)) }
+                    }
+                }
+                g.ranges.forEach { r ->
+                    val cur = caps.range(CarSetup.catalogue, r.id) ?: (r.default[0]..r.default[1])
+                    val lim = r.default[0].toFloat()..r.default[1].toFloat()
+                    val name = r.label.en.replaceFirstChar(Char::uppercase)
+                    SliderRow("$name, lowest", cur.first.toFloat(), lim, "${cur.first}") { save(CarSetup.setRange(p, r.id, it.toInt(), cur.last)) }
+                    SliderRow("$name, highest", cur.last.toFloat(), lim, "${cur.last}") { save(CarSetup.setRange(p, r.id, cur.first, it.toInt())) }
+                }
+            }
+            val unlinked = Feature.entries.filter { f -> CarSetup.catalogue.switches.none { it.vega == f.name } }
+            if (unlinked.isNotEmpty()) {
+                Text("Other equipment", color = V.c.text, fontSize = 16.sp, fontWeight = FontWeight.Medium, modifier = Modifier.padding(top = 12.dp, bottom = 6.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    unlinked.forEach { f -> Chip(f.label, p.has(f)) { save(p.copy(features = if (p.has(f)) p.features - f else p.features + f)) } }
+                }
             }
             Section("Specifications")
             SliderRow("Rated range", p.ratedRangeKm.toFloat(), 150f..1200f, "${p.ratedRangeKm} km") { save(p.copy(ratedRangeKm = it.toInt())) }
