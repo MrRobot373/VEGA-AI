@@ -194,33 +194,39 @@ def make_pack(batches, styles):
     return PACK_HEAD.format(k=len(batches), example=example) + "\n\n".join(parts) + "\n"
 
 
-HOW_TO = """# Making the training sentences with ChatGPT or Cursor
+HOW_TO = """# Vega training sentences: what to do
 
-{n_prompts} prompt files in `prompts/`, {n_batches} batches, {n_sent} sentences asked for.
+This folder is all you need; no code or setup. {n_prompts} prompt files in `prompts/`, about {n_sent} sentences.
+Each prompt asks for about 120 sentences a driver might say to the car, in English, Hinglish or Hindi.
+Every answer is saved as a file in `answers/` with the SAME number as its prompt:
+`prompts/0001.txt` -> `answers/0001.json`.
 
-## ChatGPT (browser)
-1. Open a new chat (a strong model; turn memory off if you can). Paste the whole of `prompts/0001.txt`.
-2. Copy the answer (the JSON object) into `answers/0001.json`. Same number as the prompt.
-3. Every 10 to 20 prompts, start a new chat so it doesn't drift or repeat itself.
-4. If an answer stops in the middle, say "continue" and paste both parts into the file, or export again
-   with `--pack 2` for smaller prompts.
+The answer must be the JSON object the prompt asks for, nothing else. Every sentence must be written by the AI
+itself, one by one. Never let it write a program or template that produces sentences: those come out repetitive
+and are useless for training.
 
-## Cursor (agent)
-Open this repository in Cursor and give the agent this task:
+## Option A: Cursor (easiest)
+1. Unzip, then in Cursor: File > Open Folder > this folder.
+2. Open the agent chat and paste:
 
-> For each file in vega-engine/out/llm/prompts/ that has no answer yet in vega-engine/out/llm/answers/, follow the
-> prompt exactly and write only the JSON object it asks for to answers/<same number>.json. Do not write any
-> script or code to make the sentences: write every sentence yourself. Do 10 files, then stop and tell me.
+   > Read HOW_TO.md. Then for each file in prompts/ that has no answer yet in answers/, follow the prompt
+   > exactly and save only the JSON object it asks for as answers/<same number>.json. Write every sentence
+   > yourself; do not write or run any script, code or template to make sentences. Do 5 files, then stop.
 
-Then check those 10 (step below) before asking for more.
+3. Send the 5 answers for checking first. If they are good, ask for the rest in rounds:
+   "continue with the next 20 files, same rules".
 
-## Check and keep
-    cd vega-engine/nlu
-    python generate.py --import ../out/llm/answers
+## Option B: ChatGPT in the browser
+1. New chat. Open `prompts/0001.txt`, copy all of it, paste it, send.
+2. Copy the answer (the JSON object) into a new text file `answers/0001.json`.
+3. Next prompt. Start a new chat every 10 to 20 prompts so it doesn't start repeating itself.
+4. If the answer stops in the middle, type "continue" and paste both parts into the same file.
+Do not upload the zip to ChatGPT and ask for a zip back: it then writes a program to make the sentences.
 
-Bad sentences (wrong script, unknown values, numbers out of range) are dropped and counted; the good ones go
-to `nlu/data/extra/generated.jsonl`. You can import as often as you like; batches already kept are skipped.
-To get prompts for only what is still missing, run `--export` again.
+## Sending back
+Zip the `answers` folder and send it back (or put the files in vega-engine/out/llm/answers/ in the repository).
+They are checked automatically: bad sentences are dropped, and any prompt with too many bad sentences is sent
+again in the next round.
 """
 
 
