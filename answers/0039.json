@@ -1,0 +1,41 @@
+{
+  "sunroof.set/hi/1": [
+    {"text": "छत का शीशा खोल", "style": "direct", "slots": {"target": "sunroof", "state": "open"}},
+    {"text": "ऊपर का शीशा बंद", "style": "direct", "slots": {"target": "sunroof", "state": "close"}},
+    {"text": "शेड खींच के बंद", "style": "direct", "slots": {"target": "sunshade", "state": "close"}},
+    {"text": "शेड हटा दे", "style": "direct", "slots": {"target": "sunshade", "state": "open"}},
+    {"text": "छत चालीस पर", "style": "direct", "slots": {"target": "sunroof", "amount": 40}},
+    {"text": "सनशेड बीस पर", "style": "direct", "slots": {"target": "sunshade", "amount": 20}},
+    {"text": "प्लीज़ छत का पैनल खोल दो", "style": "polite", "slots": {"target": "sunroof", "state": "open"}},
+    {"text": "ज़रा सनशेड बंद कर दो ना", "style": "polite", "slots": {"target": "sunshade", "state": "close"}},
+    {"text": "क्या छत बंद कर दोगे", "style": "polite", "slots": {"target": "sunroof", "state": "close"}},
+    {"text": "ज़रा शेड खोल दीजिए", "style": "polite", "slots": {"target": "sunshade", "state": "open"}},
+    {"text": "प्लीज़ छत साठ कर दो", "style": "polite", "slots": {"target": "sunroof", "amount": 60}},
+    {"text": "ज़रा शेड तीस पर खोल दो", "style": "polite", "slots": {"target": "sunshade", "state": "open", "amount": 30}},
+    {"text": "छत खुली उम्म", "style": "stt", "slots": {"target": "sunroof", "state": "open"}},
+    {"text": "सनशेड बंद अच्छा यार", "style": "stt", "slots": {"target": "sunshade", "state": "close"}},
+    {"text": "छत पचास उम्म", "style": "stt", "slots": {"target": "sunroof", "amount": 50}},
+    {"text": "शेड खोल अच्छा", "style": "stt", "slots": {"target": "sunshade", "state": "open"}},
+    {"text": "छत का शीशा बंद उम्म", "style": "stt", "slots": {"target": "sunroof", "state": "close"}},
+    {"text": "शेड सत्तर अच्छा यार", "style": "stt", "slots": {"target": "sunshade", "amount": 70}},
+    {"text": "धूप आँखों में है", "style": "feeling", "slots": {}},
+    {"text": "केबिन भुन रही है", "style": "feeling", "slots": {}},
+    {"text": "आसमान देखना है", "style": "feeling", "slots": {}},
+    {"text": "सर पर पानी आ रहा है", "style": "feeling", "slots": {}},
+    {"text": "ऊपर से बहुत तेज़ रोशनी", "style": "feeling", "slots": {}},
+    {"text": "बंद सा लग रहा है", "style": "feeling", "slots": {}},
+    {"text": "छत मत खोलना", "style": "negation", "slots": {"target": "sunroof", "state": "close"}},
+    {"text": "शेड बंद मत करना", "style": "negation", "slots": {"target": "sunshade", "state": "open"}},
+    {"text": "छत बंद ही रहने दो", "style": "negation", "slots": {"target": "sunroof", "state": "close"}},
+    {"text": "शेड को बीच में मत खींचना", "style": "negation", "slots": {"target": "sunshade", "state": "open"}},
+    {"text": "छत को बंद रहने दो", "style": "negation", "slots": {"target": "sunroof", "state": "close"}},
+    {"text": "काँच की छत बंद मत करो", "style": "negation", "slots": {"target": "sunroof", "state": "open"}}
+  ],
+  "sunroof.set/hi/2": [
+    {"text": "प्लीज़ शेड खींच के बंद करो", "style": "polite", "slots": {"target": "sunshade", "state": "close"}},
+    {"text": "छत का शीशा बंद रखो उम्म", "style": "stt", "slots": {"target": "sunroof", "state": "close"}},
+    {"text": "चमक से आँख दुख रही है", "style": "feeling", "slots": {}},
+    {"text": "शेड मत खोलना", "style": "negation", "slots": {"target": "sunshade", "state": "close"}},
+    {"text": "छत का पैनल खोल", "style": "direct", "slots": {"target": "sunroof", "state": "open"}}
+  ]
+}

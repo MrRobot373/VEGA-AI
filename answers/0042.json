@@ -1,0 +1,44 @@
+{
+  "mirror.extras/en/1": [
+    {"text": "Mirror heater on", "style": "direct", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "Mirror heat off", "style": "direct", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "Auto dim on", "style": "direct", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "Auto dim off", "style": "direct", "slots": {"feature": "auto_dim", "state": "off"}},
+    {"text": "Please warm the mirrors", "style": "polite", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "Zara stop the mirror heater na", "style": "polite", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "Kindly turn auto dimming on", "style": "polite", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "Please switch auto dim off", "style": "polite", "slots": {"feature": "auto_dim", "state": "off"}},
+    {"text": "heat the mirrors umm", "style": "stt", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "mirror heater off achha yaar", "style": "stt", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "auto dim on umm", "style": "stt", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "auto dimming off achha", "style": "stt", "slots": {"feature": "auto_dim", "state": "off"}}
+  ],
+  "mirror.extras/hinglish/1": [
+    {"text": "mirror heater on karo", "style": "direct", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "mirror ki heat band", "style": "direct", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "auto dim on kar", "style": "direct", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "auto dim band", "style": "direct", "slots": {"feature": "auto_dim", "state": "off"}},
+    {"text": "please mirror garam kar do", "style": "polite", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "zara mirror heater band kar do na", "style": "polite", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "kya auto dim chalu kar doge", "style": "polite", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "please auto dim hata do", "style": "polite", "slots": {"feature": "auto_dim", "state": "off"}},
+    {"text": "mirror heat on umm", "style": "stt", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "heater band achha yaar", "style": "stt", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "auto dim chalu umm", "style": "stt", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "auto dim off achha", "style": "stt", "slots": {"feature": "auto_dim", "state": "off"}}
+  ],
+  "mirror.extras/hi/1": [
+    {"text": "शीशे का हीटर चालू", "style": "direct", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "शीशे की हीट बंद", "style": "direct", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "ऑटो डिम चालू", "style": "direct", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "ऑटो डिम बंद", "style": "direct", "slots": {"feature": "auto_dim", "state": "off"}},
+    {"text": "प्लीज़ शीशे गर्म कर दो", "style": "polite", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "ज़रा शीशे का हीटर बंद कर दो ना", "style": "polite", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "क्या ऑटो डिम चालू कर दोगे", "style": "polite", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "प्लीज़ ऑटो डिम हटा दो", "style": "polite", "slots": {"feature": "auto_dim", "state": "off"}},
+    {"text": "शीशे की हीट चालू उम्म", "style": "stt", "slots": {"feature": "heat", "state": "on"}},
+    {"text": "हीटर बंद अच्छा यार", "style": "stt", "slots": {"feature": "heat", "state": "off"}},
+    {"text": "ऑटो डिम चालू उम्म", "style": "stt", "slots": {"feature": "auto_dim", "state": "on"}},
+    {"text": "ऑटो डिम बंद अच्छा", "style": "stt", "slots": {"feature": "auto_dim", "state": "off"}}
+  ]
+}

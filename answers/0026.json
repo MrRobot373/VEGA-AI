@@ -1,0 +1,44 @@
+{
+  "hvac.extras/en/1": [
+    {"text": "Sync both sides on", "style": "direct", "slots": {"feature": "sync", "state": "on"}},
+    {"text": "Eco climate off", "style": "direct", "slots": {"feature": "eco", "state": "off"}},
+    {"text": "Rear climate on", "style": "direct", "slots": {"feature": "rear_climate", "state": "on"}},
+    {"text": "Air purifier off", "style": "direct", "slots": {"feature": "air_purifier", "state": "off"}},
+    {"text": "Please start the heater", "style": "polite", "slots": {"feature": "heater", "state": "on"}},
+    {"text": "Kindly precondition the cabin", "style": "polite", "slots": {"feature": "precondition", "state": "on"}},
+    {"text": "Zara turn sync off na", "style": "polite", "slots": {"feature": "sync", "state": "off"}},
+    {"text": "Please stop the rear AC", "style": "polite", "slots": {"feature": "rear_climate", "state": "off"}},
+    {"text": "eco mode on umm", "style": "stt", "slots": {"feature": "eco", "state": "on"}},
+    {"text": "purifier on achha yaar", "style": "stt", "slots": {"feature": "air_purifier", "state": "on"}},
+    {"text": "heater off umm", "style": "stt", "slots": {"feature": "heater", "state": "off"}},
+    {"text": "precondition off achha", "style": "stt", "slots": {"feature": "precondition", "state": "off"}}
+  ],
+  "hvac.extras/hinglish/1": [
+    {"text": "sync on karo", "style": "direct", "slots": {"feature": "sync", "state": "on"}},
+    {"text": "eco band karo", "style": "direct", "slots": {"feature": "eco", "state": "off"}},
+    {"text": "peeche ki climate chalu karo", "style": "direct", "slots": {"feature": "rear_climate", "state": "on"}},
+    {"text": "air purifier band", "style": "direct", "slots": {"feature": "air_purifier", "state": "off"}},
+    {"text": "please heater chalu kar do", "style": "polite", "slots": {"feature": "heater", "state": "on"}},
+    {"text": "zara precondition laga do", "style": "polite", "slots": {"feature": "precondition", "state": "on"}},
+    {"text": "sync hata do na please", "style": "polite", "slots": {"feature": "sync", "state": "off"}},
+    {"text": "kya rear climate band kar doge", "style": "polite", "slots": {"feature": "rear_climate", "state": "off"}},
+    {"text": "eco on umm", "style": "stt", "slots": {"feature": "eco", "state": "on"}},
+    {"text": "purifier chalu achha yaar", "style": "stt", "slots": {"feature": "air_purifier", "state": "on"}},
+    {"text": "heater band umm", "style": "stt", "slots": {"feature": "heater", "state": "off"}},
+    {"text": "precondition rok do achha", "style": "stt", "slots": {"feature": "precondition", "state": "off"}}
+  ],
+  "hvac.extras/hi/1": [
+    {"text": "सिंक चालू करो", "style": "direct", "slots": {"feature": "sync", "state": "on"}},
+    {"text": "ईको बंद करो", "style": "direct", "slots": {"feature": "eco", "state": "off"}},
+    {"text": "पीछे की क्लाइमेट चालू", "style": "direct", "slots": {"feature": "rear_climate", "state": "on"}},
+    {"text": "एयर प्यूरिफायर बंद", "style": "direct", "slots": {"feature": "air_purifier", "state": "off"}},
+    {"text": "प्लीज़ हीटर चालू कर दो", "style": "polite", "slots": {"feature": "heater", "state": "on"}},
+    {"text": "ज़रा प्रीकंडीशन लगा दो", "style": "polite", "slots": {"feature": "precondition", "state": "on"}},
+    {"text": "सिंक हटा दो ना", "style": "polite", "slots": {"feature": "sync", "state": "off"}},
+    {"text": "क्या पीछे का एसी बंद कर दोगे", "style": "polite", "slots": {"feature": "rear_climate", "state": "off"}},
+    {"text": "ईको चालू उम्म", "style": "stt", "slots": {"feature": "eco", "state": "on"}},
+    {"text": "प्यूरिफायर चालू अच्छा यार", "style": "stt", "slots": {"feature": "air_purifier", "state": "on"}},
+    {"text": "हीटर बंद उम्म", "style": "stt", "slots": {"feature": "heater", "state": "off"}},
+    {"text": "प्रीकंडीशन रोक दो अच्छा", "style": "stt", "slots": {"feature": "precondition", "state": "off"}}
+  ]
+}

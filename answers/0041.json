@@ -1,0 +1,41 @@
+{
+  "mirror.fold/hi/1": [
+    {"text": "दोनों शीशे अंदर कर", "style": "direct", "slots": {"side": "both", "state": "fold"}},
+    {"text": "दायाँ शीशा मोड़ दो", "style": "direct", "slots": {"side": "right", "state": "fold"}},
+    {"text": "बायाँ शीशा बाहर निकाल", "style": "direct", "slots": {"side": "left", "state": "unfold"}},
+    {"text": "दोनों खोल दो", "style": "direct", "slots": {"side": "both", "state": "unfold"}},
+    {"text": "शीशा मोड़", "style": "direct", "slots": {"state": "fold"}},
+    {"text": "शीशा बाहर कर", "style": "direct", "slots": {"state": "unfold"}},
+    {"text": "दायाँ वाला मोड़", "style": "direct", "slots": {"side": "right", "state": "fold"}},
+    {"text": "बायाँ वाला बाहर", "style": "direct", "slots": {"side": "left", "state": "unfold"}},
+    {"text": "दोनों अंदर", "style": "direct", "slots": {"side": "both", "state": "fold"}},
+    {"text": "दायाँ वाला खोल", "style": "direct", "slots": {"side": "right", "state": "unfold"}},
+    {"text": "प्लीज़ दोनों शीशे मोड़ दो", "style": "polite", "slots": {"side": "both", "state": "fold"}},
+    {"text": "ज़रा बायाँ वाला खोल दो ना", "style": "polite", "slots": {"side": "left", "state": "unfold"}},
+    {"text": "क्या दायाँ शीशा अंदर कर दोगे", "style": "polite", "slots": {"side": "right", "state": "fold"}},
+    {"text": "ज़रा दोनों बाहर कर दीजिए", "style": "polite", "slots": {"side": "both", "state": "unfold"}},
+    {"text": "प्लीज़ शीशा मोड़ दो", "style": "polite", "slots": {"state": "fold"}},
+    {"text": "ज़रा बायाँ शीशा अंदर", "style": "polite", "slots": {"side": "left", "state": "fold"}},
+    {"text": "प्लीज़ दायाँ शीशा खोल दो", "style": "polite", "slots": {"side": "right", "state": "unfold"}},
+    {"text": "ज़रा दोनों बाहर निकालो ना", "style": "polite", "slots": {"side": "both", "state": "unfold"}},
+    {"text": "कृपया सिर्फ़ बायाँ मोड़ो", "style": "polite", "slots": {"side": "left", "state": "fold"}},
+    {"text": "ज़रा दायाँ शीशा खोल यार", "style": "polite", "slots": {"side": "right", "state": "unfold"}},
+    {"text": "दोनों शीशे मोड़ उम्म", "style": "stt", "slots": {"side": "both", "state": "fold"}},
+    {"text": "बायाँ शीशा बाहर अच्छा यार", "style": "stt", "slots": {"side": "left", "state": "unfold"}},
+    {"text": "दायाँ शीशा मोड़ उम्म", "style": "stt", "slots": {"side": "right", "state": "fold"}},
+    {"text": "दोनों खुले अच्छा", "style": "stt", "slots": {"side": "both", "state": "unfold"}},
+    {"text": "शीशा मोड़ उम्म", "style": "stt", "slots": {"state": "fold"}},
+    {"text": "बायाँ वाला अंदर अच्छा", "style": "stt", "slots": {"side": "left", "state": "fold"}},
+    {"text": "दायाँ वाला खुला उम्म", "style": "stt", "slots": {"side": "right", "state": "unfold"}},
+    {"text": "शीशा अंदर अच्छा", "style": "stt", "slots": {"state": "fold"}},
+    {"text": "दोनों खोल उम्म यार", "style": "stt", "slots": {"side": "both", "state": "unfold"}},
+    {"text": "बायाँ वाला मोड़ अच्छा", "style": "stt", "slots": {"side": "left", "state": "fold"}}
+  ],
+  "mirror.fold/hi/2": [
+    {"text": "प्लीज़ दायाँ वाला मोड़ दो", "style": "polite", "slots": {"side": "right", "state": "fold"}},
+    {"text": "ज़रा दोनों शीशे बाहर", "style": "polite", "slots": {"side": "both", "state": "unfold"}},
+    {"text": "बायाँ शीशा मोड़ उम्म", "style": "stt", "slots": {"side": "left", "state": "fold"}},
+    {"text": "दोनों शीशे खुले अच्छा", "style": "stt", "slots": {"side": "both", "state": "unfold"}},
+    {"text": "दायाँ शीशा अंदर", "style": "direct", "slots": {"side": "right", "state": "fold"}}
+  ]
+}

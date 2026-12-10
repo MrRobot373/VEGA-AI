@@ -1,0 +1,41 @@
+{
+  "door.lock/hi/1": [
+    {"text": "मेरा दरवाज़ा लॉक कर", "style": "direct", "slots": {"zone": "driver", "state": "lock"}},
+    {"text": "बायाँ दरवाज़ा अनलॉक करो", "style": "direct", "slots": {"zone": "passenger", "state": "unlock"}},
+    {"text": "सारे दरवाज़े लॉक", "style": "direct", "slots": {"zone": "all", "state": "lock"}},
+    {"text": "पीछे दायाँ अनलॉक", "style": "direct", "slots": {"zone": "rear_right", "state": "unlock"}},
+    {"text": "पीछे बायाँ दरवाज़ा लॉक करो", "style": "direct", "slots": {"zone": "rear_left", "state": "lock"}},
+    {"text": "दाएँ दरवाज़े का लॉक खोल", "style": "direct", "slots": {"zone": "driver", "state": "unlock"}},
+    {"text": "प्लीज़ हर दरवाज़ा लॉक कर दो", "style": "polite", "slots": {"zone": "all", "state": "lock"}},
+    {"text": "ज़रा मेरा अनलॉक कर दो ना", "style": "polite", "slots": {"zone": "driver", "state": "unlock"}},
+    {"text": "क्या पैसेंजर का दरवाज़ा लॉक कर दोगे", "style": "polite", "slots": {"zone": "passenger", "state": "lock"}},
+    {"text": "ज़रा पीछे बायाँ अनलॉक कर दीजिए", "style": "polite", "slots": {"zone": "rear_left", "state": "unlock"}},
+    {"text": "प्लीज़ पीछे दायाँ लॉक कर दो", "style": "polite", "slots": {"zone": "rear_right", "state": "lock"}},
+    {"text": "ज़रा सबका लॉक खोल दो यार", "style": "polite", "slots": {"zone": "all", "state": "unlock"}},
+    {"text": "मेरा दरवाज़ा लॉक उम्म", "style": "stt", "slots": {"zone": "driver", "state": "lock"}},
+    {"text": "बायाँ दरवाज़ा अनलॉक अच्छा यार", "style": "stt", "slots": {"zone": "passenger", "state": "unlock"}},
+    {"text": "सारे लॉक उम्म", "style": "stt", "slots": {"zone": "all", "state": "lock"}},
+    {"text": "पीछे दायाँ अनलॉक अच्छा", "style": "stt", "slots": {"zone": "rear_right", "state": "unlock"}},
+    {"text": "पीछे बायाँ लॉक उम्म", "style": "stt", "slots": {"zone": "rear_left", "state": "lock"}},
+    {"text": "दायाँ दरवाज़ा अनलॉक अच्छा", "style": "stt", "slots": {"zone": "driver", "state": "unlock"}},
+    {"text": "मेरा दरवाज़ा लॉक मत करना", "style": "negation", "slots": {"zone": "driver", "state": "unlock"}},
+    {"text": "बायाँ वाला अनलॉक मत करो", "style": "negation", "slots": {"zone": "passenger", "state": "lock"}},
+    {"text": "सारे लॉक ही रहने दो", "style": "negation", "slots": {"zone": "all", "state": "lock"}},
+    {"text": "पीछे दायाँ लॉक मत कर", "style": "negation", "slots": {"zone": "rear_right", "state": "unlock"}},
+    {"text": "पीछे बायाँ अनलॉक ही रहे", "style": "negation", "slots": {"zone": "rear_left", "state": "unlock"}},
+    {"text": "मेरा अनलॉक मत करना", "style": "negation", "slots": {"zone": "driver", "state": "lock"}},
+    {"text": "लॉक कर", "style": "unspecified_zone", "slots": {"state": "lock"}},
+    {"text": "दरवाज़े का लॉक खोल", "style": "unspecified_zone", "slots": {"state": "unlock"}},
+    {"text": "दरवाज़े लॉक", "style": "unspecified_zone", "slots": {"state": "lock"}},
+    {"text": "अनलॉक कर दे", "style": "unspecified_zone", "slots": {"state": "unlock"}},
+    {"text": "कुंडी लगा", "style": "unspecified_zone", "slots": {"state": "lock"}},
+    {"text": "कुंडी खोल", "style": "unspecified_zone", "slots": {"state": "unlock"}}
+  ],
+  "door.lock/hi/2": [
+    {"text": "प्लीज़ पीछे दायाँ अनलॉक कर दो", "style": "polite", "slots": {"zone": "rear_right", "state": "unlock"}},
+    {"text": "बायाँ दरवाज़ा लॉक उम्म", "style": "stt", "slots": {"zone": "passenger", "state": "lock"}},
+    {"text": "सारे लॉक मत करना", "style": "negation", "slots": {"zone": "all", "state": "unlock"}},
+    {"text": "बस लॉक", "style": "unspecified_zone", "slots": {"state": "lock"}},
+    {"text": "मेरा दरवाज़ा अनलॉक", "style": "direct", "slots": {"zone": "driver", "state": "unlock"}}
+  ]
+}
