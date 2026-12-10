@@ -1,0 +1,100 @@
+{
+  "_note": "Sample values for {placeholders} in seed phrases. Real contact names come from the phone at run time; these only teach the model where a name or place sits in a sentence.",
+  "contact": [
+    "Rohan",
+    "Yash",
+    "Priya",
+    "Amit",
+    "Neha",
+    "Mom",
+    "Papa",
+    "Rahul Sharma",
+    "Sneha",
+    "Vikram",
+    "Anjali",
+    "Suresh bhai",
+    "रोहन",
+    "प्रिया",
+    "मम्मी"
+  ],
+  "place": [
+    "Pune railway station",
+    "Hinjewadi",
+    "the airport",
+    "Shivaji Nagar",
+    "office",
+    "home",
+    "Mumbai",
+    "nearest hospital",
+    "Phoenix mall",
+    "पुणे स्टेशन",
+    "हिंजवडी",
+    "airport"
+  ],
+  "song": [
+    "Kesariya",
+    "Hanuman Chalisa",
+    "Tum Hi Ho",
+    "Shape of You",
+    "Chaiyya Chaiyya",
+    "Lag Ja Gale",
+    "केसरिया",
+    "हनुमान चालीसा"
+  ],
+  "artist": [
+    "Arijit Singh",
+    "Badshah",
+    "Kishore Kumar",
+    "Lata Mangeshkar",
+    "AR Rahman",
+    "Mohammed Rafi",
+    "Shreya Ghoshal",
+    "अरिजीत सिंह"
+  ],
+  "time": [
+    "7 am",
+    "6 pm",
+    "tomorrow morning",
+    "8 baje",
+    "शाम 5 बजे",
+    "half an hour"
+  ],
+  "समय": [
+    "सुबह 7 बजे",
+    "शाम 6 बजे",
+    "कल सुबह",
+    "आधे घंटे में"
+  ],
+  "album": [
+    "Rockstar",
+    "Aashiqui 2",
+    "Divide",
+    "Kabir Singh"
+  ],
+  "playlist": [
+    "road trip",
+    "morning",
+    "workout",
+    "old songs",
+    "devotional"
+  ],
+  "message": [
+    "I am on my way",
+    "I will be late",
+    "main 10 minute mein pahunch raha hoon",
+    "मैं रास्ते में हूँ",
+    "call me back"
+  ],
+  "task": [
+    "buy milk",
+    "pay the electricity bill",
+    "call the mechanic",
+    "दूध लाना"
+  ],
+  "name": [
+    "Rohan",
+    "Priya",
+    "guest",
+    "driver one"
+  ]
+}

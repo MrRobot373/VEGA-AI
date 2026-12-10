@@ -1,0 +1,5 @@
+# Training runs on a PC (the RTX 3060 laptop) or any CPU; nothing here goes into the APK.
+torch>=2.3
+onnx>=1.16
+onnxruntime>=1.18
+sentencepiece>=0.2

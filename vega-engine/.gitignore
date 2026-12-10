@@ -1,0 +1,5 @@
+# Built datasets and models are made by the scripts; keep them out of git.
+out/
+__pycache__/
+*.pyc
+.venv/
