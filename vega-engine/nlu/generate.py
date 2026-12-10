@@ -5,13 +5,19 @@ language, covering the listed ways of saying it, and returns them with their slo
 checked (script, slot names, allowed values, numbers in range, free-text slots present in the sentence)
 before it is kept. Output: data/extra/generated.jsonl (training only; build_dataset.py never tests on it).
 
-The scope's example phrases and hints are sent to the LLM endpoint you choose: use one your organisation
-is happy to send them to.
+The scope's example phrases and hints go to whichever LLM you use: use one your organisation is happy with.
 
-  python ../scope/scope.py                                  # make the plan first
-  python generate.py --dry-run                              # show batch counts and one full prompt
-  export LLM_BASE_URL=https://integrate.api.nvidia.com/v1   # or the Vega server, or http://localhost:11434/v1
-  export LLM_API_KEY=...                                    # not needed for a local server
+  python ../scope/scope.py                  # make the plan first
+  python generate.py --dry-run              # show batch counts and one full prompt
+
+Without an API (ChatGPT in the browser, or Cursor's agent): prompts go out as files, answers come back as files.
+  python generate.py --export ../out/llm --pack 4     # writes prompts/0001.txt ... and HOW_TO.md
+  ... paste each prompt into ChatGPT, save its answer as answers/0001.json (Cursor's agent can do this itself)
+  python generate.py --import ../out/llm/answers      # checks every sentence, keeps the good ones; safe to rerun
+  python generate.py --export ../out/llm --pack 4     # again: only what is still missing
+
+With an OpenAI-compatible API (OpenAI, NVIDIA, the Vega server, a local Ollama):
+  export LLM_BASE_URL=https://api.openai.com/v1 LLM_API_KEY=...
   python generate.py --model <model name> --only hvac. --limit 6    # small trial; read the output
   python generate.py --model <model name> --workers 4               # everything; safe to stop and rerun
 """
@@ -149,6 +155,75 @@ def valid(row, b):
             "style": row.get("style", ""), "batch": b["batch"], "src": "llm"}, None
 
 
+def accept(rows, b, seen, stats, reasons):
+    """Check one batch's answer; return the rows to keep and update the counters."""
+    kept = []
+    for r in rows if isinstance(rows, list) else []:
+        row, why = valid(r, b)
+        if not row:
+            stats["rejected"] += 1
+            reasons[why] = reasons.get(why, 0) + 1
+            continue
+        n = normalize(row["text"])
+        if n in seen:
+            stats["duplicate"] += 1
+            continue
+        seen.add(n)
+        kept.append(row)
+    stats["kept"] += len(kept)
+    return kept
+
+
+PACK_HEAD = """Below are {k} separate tasks. Do each one fully and separately, following its own rules.
+
+Answer with ONE JSON object and nothing else (no explanation, no code fence). Its keys are the task ids, \
+exactly as written; each value is that task's list of sentences:
+{{{example}}}
+
+"""
+
+
+def make_pack(batches, styles):
+    parts = []
+    for b in batches:
+        body = make_prompt(b, styles).rsplit("\n\nAnswer with JSON only", 1)[0]
+        parts.append(f"===== TASK {b['batch']} =====\n{body}")
+    example = ", ".join(f'"{b["batch"]}": [{{"text": "...", "style": "...", "slots": {{}}}}, ...]' for b in batches[:2])
+    if len(batches) > 2:
+        example += ", ..."
+    return PACK_HEAD.format(k=len(batches), example=example) + "\n\n".join(parts) + "\n"
+
+
+HOW_TO = """# Making the training sentences with ChatGPT or Cursor
+
+{n_prompts} prompt files in `prompts/`, {n_batches} batches, {n_sent} sentences asked for.
+
+## ChatGPT (browser)
+1. Open a new chat (a strong model; turn memory off if you can). Paste the whole of `prompts/0001.txt`.
+2. Copy the answer (the JSON object) into `answers/0001.json`. Same number as the prompt.
+3. Every 10 to 20 prompts, start a new chat so it doesn't drift or repeat itself.
+4. If an answer stops in the middle, say "continue" and paste both parts into the file, or export again
+   with `--pack 2` for smaller prompts.
+
+## Cursor (agent)
+Open this repository in Cursor and give the agent this task:
+
+> For each file in vega-engine/out/llm/prompts/ that has no answer yet in vega-engine/out/llm/answers/, follow the
+> prompt exactly and write only the JSON object it asks for to answers/<same number>.json. Do not write any
+> script or code to make the sentences: write every sentence yourself. Do 10 files, then stop and tell me.
+
+Then check those 10 (step below) before asking for more.
+
+## Check and keep
+    cd vega-engine/nlu
+    python generate.py --import ../out/llm/answers
+
+Bad sentences (wrong script, unknown values, numbers out of range) are dropped and counted; the good ones go
+to `nlu/data/extra/generated.jsonl`. You can import as often as you like; batches already kept are skipped.
+To get prompts for only what is still missing, run `--export` again.
+"""
+
+
 def chat(base, key, model, prompt, temperature):
     body = {"model": model, "temperature": temperature, "max_tokens": 4000,
             "messages": [{"role": "user", "content": prompt}]}
@@ -169,23 +244,34 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--temperature", type=float, default=0.9)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--export", metavar="DIR", help="write prompt files for ChatGPT / Cursor instead of calling an API")
+    ap.add_argument("--pack", type=int, default=4, help="batches per prompt file with --export (4 = about 120 sentences)")
+    ap.add_argument("--import", dest="import_", metavar="PATH", help="check and keep answers: a .json file or a folder")
     args = ap.parse_args()
 
     styles = scope_tool.load_scope()["styles"]
     plan = [json.loads(l) for l in Path(args.plan).read_text(encoding="utf-8").splitlines() if l.strip()]
     out = Path(args.out)
-    done, seen = set(), set()
+    seen, have = set(), {}
     if out.exists():
         for l in out.read_text(encoding="utf-8").splitlines():
             if l.strip():
                 r = json.loads(l)
-                done.add(r["batch"])
+                have[r["batch"]] = have.get(r["batch"], 0) + 1
                 seen.add(normalize(r["text"]))
+    # A batch is finished once at least half its sentences passed the checks; weaker answers are asked again.
+    done = {b["batch"] for b in plan if have.get(b["batch"], 0) * 2 >= b["n"]}
     todo = [b for b in plan if b["batch"] not in done and b["action"].startswith(args.only)]
     if args.limit:
         todo = todo[: args.limit]
     print(f"{len(plan)} batches in plan, {len(done)} done, {len(todo)} to run, "
           f"{sum(b['n'] for b in todo)} sentences asked for")
+    if args.export:
+        export(Path(args.export), todo, styles, args.pack)
+        return
+    if args.import_:
+        import_answers(Path(args.import_), {b["batch"]: b for b in plan}, have, seen, out)
+        return
     if args.dry_run:
         if todo:
             print("\n--- first prompt ---\n" + make_prompt(todo[0], styles))
@@ -212,24 +298,11 @@ def main():
                     print(f"failed {b['batch']}: {ex}")
                     return
                 time.sleep(3 * (attempt + 1))
-        kept = []
         with lock:
-            for r in rows:
-                row, why = valid(r, b)
-                if not row:
-                    stats["rejected"] += 1
-                    reasons[why] = reasons.get(why, 0) + 1
-                    continue
-                n = normalize(row["text"])
-                if n in seen:
-                    stats["duplicate"] += 1
-                    continue
-                seen.add(n)
-                kept.append(row)
+            kept = accept(rows, b, seen, stats, reasons)
             with open(out, "a", encoding="utf-8") as f:
                 for row in kept:
                     f.write(json.dumps(row, ensure_ascii=False) + "\n")
-            stats["kept"] += len(kept)
             print(f"{b['batch']:40s} kept {len(kept):2d}/{b['n']}")
 
     with ThreadPoolExecutor(args.workers) as pool:
@@ -237,6 +310,76 @@ def main():
     print("done:", stats)
     if reasons:
         print("rejected because:", dict(sorted(reasons.items(), key=lambda x: -x[1])))
+
+
+def export(folder, todo, styles, pack):
+    prompts, answers = folder / "prompts", folder / "answers"
+    prompts.mkdir(parents=True, exist_ok=True)
+    answers.mkdir(parents=True, exist_ok=True)
+    for old in prompts.glob("*.txt"):
+        old.unlink()
+    # Keep one action's batches together in a file, so the model sees its own earlier sentences and varies them.
+    files, cur = [], []
+    for b in todo:
+        if cur and (len(cur) == pack or cur[0]["action"] != b["action"]):
+            files.append(cur)
+            cur = []
+        cur.append(b)
+    if cur:
+        files.append(cur)
+    taken = {int(p.stem) for p in answers.glob("*.json") if p.stem.isdigit()}
+    num = max(taken, default=0)
+    for group in files:
+        num += 1
+        (prompts / f"{num:04d}.txt").write_text(make_pack(group, styles), encoding="utf-8")
+    (folder / "HOW_TO.md").write_text(HOW_TO.format(n_prompts=len(files), n_batches=len(todo),
+                                                    n_sent=sum(b["n"] for b in todo)), encoding="utf-8")
+    print(f"wrote {len(files)} prompt files to {prompts} (answers go to {answers}); see {folder / 'HOW_TO.md'}")
+
+
+def parse_answer(text):
+    """The JSON object from an answer, tolerating code fences and text around it."""
+    text = re.sub(r"```(?:json)?", "", text)
+    a, z = text.find("{"), text.rfind("}")
+    if a < 0 or z < a:
+        raise ValueError("no JSON object")
+    return json.loads(text[a: z + 1])
+
+
+def import_answers(path, by_batch, have, seen, out):
+    files = sorted(path.glob("*.json")) if path.is_dir() else [path]
+    stats = {"kept": 0, "rejected": 0, "duplicate": 0, "failed": 0}
+    reasons, skipped, unknown = {}, 0, []
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "a", encoding="utf-8") as f:
+        for p in files:
+            try:
+                answer = parse_answer(p.read_text(encoding="utf-8"))
+            except Exception as ex:
+                stats["failed"] += 1
+                print(f"{p.name}: could not read the JSON ({ex}); fix the file or ask again")
+                continue
+            for batch_id, rows in answer.items():
+                b = by_batch.get(batch_id)
+                if b is None:
+                    unknown.append(f"{p.name}:{batch_id}")
+                    continue
+                if have.get(batch_id, 0) * 2 >= b["n"]:
+                    skipped += 1
+                    continue
+                kept = accept(rows, b, seen, stats, reasons)
+                for row in kept:
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                have[batch_id] = have.get(batch_id, 0) + len(kept)
+                low = "  <- under half, will be asked again" if have[batch_id] * 2 < b["n"] else ""
+                print(f"{p.name} {batch_id:40s} kept {len(kept):2d}/{b['n']}{low}")
+    print("done:", stats, f"| batches already finished before: {skipped}")
+    if unknown:
+        print("task ids not in the plan (typo by the model, or an old plan):", ", ".join(unknown[:10]))
+    if reasons:
+        print("rejected because:", dict(sorted(reasons.items(), key=lambda x: -x[1])))
+    finished = sum(1 for k, b in by_batch.items() if have.get(k, 0) * 2 >= b["n"])
+    print(f"{finished} of {len(by_batch)} batches finished; run --export again for prompts covering the rest")
 
 
 if __name__ == "__main__":

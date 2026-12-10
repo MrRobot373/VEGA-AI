@@ -99,10 +99,15 @@ The first version learned from only 6 phrases per command. It gets much better w
 
 1. **Agree the scope.** Read `scope/SCOPE.md`; change `scope/scope.yaml` (status, details, hints) and run
    `python scope/scope.py`. Every action is labelled now / next / demo / later.
-2. **Generate sentences for the whole scope.** `nlu/generate.py` sends the plan (about 12,800 sentences in
-   about 620 batches of up to 30, one action and one language per batch) to a big LLM, checks each sentence
-   and its details, and keeps the good ones. Needs an LLM endpoint you approve (the NVIDIA API you already
-   use, or the Vega server). Run `--only hvac. --limit 6` first, read the output, then run everything.
+2. **Generate sentences for the whole scope.** About 15,000 sentences in 729 batches of up to 30 (one action, one
+   language per batch), covering every powertrain: EV now, CNG, hybrid, diesel and engine next.
+   With ChatGPT or Cursor (no API needed):
+   `cd nlu && python generate.py --export ../out/llm --pack 4` writes 240 prompt files and `out/llm/HOW_TO.md`.
+   Paste each prompt into ChatGPT, or let Cursor's agent work through them, and save each answer as
+   `out/llm/answers/NNNN.json`. Then run `python generate.py --import ../out/llm/answers`. It checks every
+   sentence and its details, keeps the good ones and tells you why the others were dropped. Batches with less
+   than half kept come back in the next `--export`. Try 5 files first and read the result before doing them all.
+   With an API (OpenAI, NVIDIA, the Vega server): `--model` and `LLM_BASE_URL`, see the top of `generate.py`.
    **Read 100 random lines** and delete wrong ones before training.
 3. **Real speech.** Record 300–500 commands from 5+ people in the car (quiet, AC on, music on). This is the
    same recording the Shruti report asks for, so it is done once. Run the clips through Shruti and put its

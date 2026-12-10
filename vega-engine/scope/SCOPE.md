@@ -40,7 +40,7 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 |---|---|---|---|---|---|---|
 | `door.lock` | next | — | state: lock / unlock; zone: all / driver / passenger / rear_left / rear_right / unspecified | direct, polite, stt, negation, unspecified_zone | 69 | 105 |
 | `door.open` | next | — | state: open / close; zone: all / driver / passenger / rear_left / rear_right / unspecified | direct, polite, stt, zone, unspecified_zone | 60 | 105 |
-| `boot.set` | next | — | target: boot / frunk / hood / fuel_flap / charge_flap / glovebox; state: open / close | direct, polite, stt, negation | 72 | 105 |
+| `boot.set` | next | — | target: boot / frunk / hood / fuel_flap / charge_flap / glovebox; state: open / close | direct, polite, stt, negation | 96 | 105 |
 | `door.safety` | next | — | feature: child_lock / window_lock / auto_lock; state: on / off | direct, polite, stt | 36 | 105 |
 | `door.extras` | demo | — | feature: approach_unlock / walkaway_lock / handle_present / rear_shade / cargo_cover / sliding_left / sliding_right / tailgate_lower | direct, polite, stt | 96 | 36 |
 | _not a command, but about doors_ | — | — | — | hard negatives | — | 60 |
@@ -158,24 +158,33 @@ Status: **now** = Gem does it today; **next** = Gem should do it (needs code or 
 
 ## Powertrain
 
-_Set status to next for the custom car's powertrain only (petrol, CNG, EV, hybrid or diesel)._
-
 | Action | Status | Gem command | Details (slots) | Ways of saying it | Seeds | To generate |
 |---|---|---|---|---|---|---|
-| `fuel.cng` | later | — | — | — | 96 | 0 |
-| `ev` | later | — | — | — | 216 | 0 |
-| `hybrid` | later | — | — | — | 126 | 0 |
-| `diesel` | later | — | — | — | 72 | 0 |
-| `engine.details` | later | — | — | — | 162 | 0 |
+| `ev.status` | now | — | what: soc / range / charging / charge_power / charge_current / charge_voltage / eta / soh / temperature / energy / cost / 12v / regen / connector / voltage / current / capacity / motor_temp / inverter_temp | direct, polite, stt, question, feeling | 114 | 210 |
+| `ev.charge` | now | — | state: on / off | direct, polite, stt, negation | 12 | 210 |
+| `ev.charge_limit` | now | — | value: 50–100 percent | direct, polite, stt, absolute, relative, extreme | 6 | 210 |
+| `ev.charge_current` | next | — | value: 6–32 amp | direct, polite, stt, absolute, relative, extreme | 6 | 105 |
+| `ev.schedule` | now | — | kind: charge / departure; state: on / off; time: free text | direct, polite, stt, negation | 24 | 210 |
+| `ev.feature` | now | — | feature: precondition / v2l / connector_lock; state: on / off | direct, polite, stt, negation, feeling | 36 | 210 |
+| `powertrain.view` | next | — | view: battery / energy_flow / regen / hybrid_flow / hybrid_history / engine / exhaust / fuel_flow | direct, polite, stt | 48 | 105 |
+| `cng.status` | next | — | what: quantity / pressure / range / source | direct, polite, stt, question, feeling | 48 | 105 |
+| `cng.source` | next | — | source: cng / petrol | direct, polite, stt, negation | 24 | 105 |
+| `hybrid.mode` | next | — | mode: auto / charge / eco / ev / hold / hybrid | direct, polite, stt, feeling | 36 | 105 |
+| `hybrid.status` | next | — | what: mode / battery_hold / combined_range / engine_power / engine_state / ev_available / ev_distance / ev_share / hybrid_warning / motor_power / motor_state / ready / regen_power | direct, polite, stt, question | 78 | 105 |
+| `diesel.status` | next | — | what: def / def_quality / def_range / dpf_soot / dpf_state / dpf_temp / fuel_filter / glow / regen_history / scr / water | direct, polite, stt, question, feeling | 66 | 105 |
+| `engine.status` | next | — | what: check_engine / diesel_level / economy / engine_hours / engine_load / engine_status / fuel_cap / fuel_capacity / fuel_pressure / fuel_type / fuel_used / instant_economy / oil_life / oil_pressure / oil_temp / rpm / trans_temp / turbo | direct, polite, stt, question, feeling | 108 | 105 |
+| `engine.control` | next | — | op: start / stop / remote_start / remote_stop | direct, polite, stt, negation | 24 | 105 |
+| `engine.auto_stop` | next | — | state: on / off | direct, polite, stt, negation, feeling | 12 | 105 |
+| _not a command, but about powertrain_ | — | — | — | hard negatives | — | 60 |
 
 ## Totals
 
-- Actions: 91 (41 now, 28 next, 17 demo, 5 later)
-- Sentences to generate: **12822** in 621 batches of up to 30, split equally over English, Hinglish and Hindi
-- By status: now 8610, next 2940, demo 612, none 660, later 0
+- Actions: 101 (46 now, 38 next, 17 demo)
+- Sentences to generate: **14982** in 729 batches of up to 30, split equally over English, Hinglish and Hindi
+- By status: now 9660, next 3990, demo 612, none 720
 
 ## Catalogue commands not mapped to any action
 
 These keep no training label until an action claims them (mostly simulation test commands, 3D-view controls and routines).
 
-`body.flash`, `body.horn`, `body.locate`, `cabin.brightness.dash.set`, `cabin.brightness.door.set`, `cabin.brightness.footwell.set`, `cabin.color.dash.set`, `cabin.color.door.set`, `cabin.color.footwell.set`, `dialog.ask_cap`, `dialog.ask_door`, `dialog.ask_fan`, `dialog.ask_lighting`, `dialog.ask_seat`, `dialog.ask_temperature`, `dialog.ask_window`, `hvac.filter.get`, `hvac.humidity.get`, `hvac.vent.set`, `ivi.calendar`, `ivi.reminder`, `light.left_indicator.off`, `light.left_indicator.on`, `light.right_indicator.off`, `light.right_indicator.on`, `light.status.get`, `media.content.seek`, `mirror.left.horizontal.set`, `mirror.left.vertical.set`, `mirror.right.horizontal.set`, `mirror.right.vertical.set`, `mirror.status.get`, `routine.all_windows_ac`, `routine.blue_cool`, `routine.conditional`, `routine.entry`, `routine.exit`, `routine.followup`, `routine.night`, `routine.relative`, `routine.stop`, `routine.timer`, `seat.memory.stop`, `security.key.get`, `security.privacy.off`, `security.privacy.on`, `sim.accel`, `sim.adas`, `sim.airbag`, `sim.auth`, `sim.brake`, `sim.clear_faults`, `sim.comm_loss`, `sim.door_block`, `sim.low_fuel`, `sim.low_soc`, `sim.moving`, `sim.overheat`, `sim.park`, `sim.reset_vehicle`, `sim.seat_block`, `sim.shift`, `sim.speed`, `sim.steer`, `sim.tpms`, `sim.window_block`
+`body.flash`, `body.horn`, `body.locate`, `cabin.brightness.dash.set`, `cabin.brightness.door.set`, `cabin.brightness.footwell.set`, `cabin.color.dash.set`, `cabin.color.door.set`, `cabin.color.footwell.set`, `dialog.ask_cap`, `dialog.ask_door`, `dialog.ask_fan`, `dialog.ask_lighting`, `dialog.ask_seat`, `dialog.ask_temperature`, `dialog.ask_window`, `diesel.dpf_demo`, `hvac.filter.get`, `hvac.humidity.get`, `hvac.vent.set`, `ivi.calendar`, `ivi.reminder`, `light.left_indicator.off`, `light.left_indicator.on`, `light.right_indicator.off`, `light.right_indicator.on`, `light.status.get`, `media.content.seek`, `mirror.left.horizontal.set`, `mirror.left.vertical.set`, `mirror.right.horizontal.set`, `mirror.right.vertical.set`, `mirror.status.get`, `routine.all_windows_ac`, `routine.blue_cool`, `routine.conditional`, `routine.entry`, `routine.exit`, `routine.followup`, `routine.night`, `routine.relative`, `routine.stop`, `routine.timer`, `seat.memory.stop`, `security.key.get`, `security.privacy.off`, `security.privacy.on`, `sim.accel`, `sim.adas`, `sim.airbag`, `sim.auth`, `sim.brake`, `sim.clear_faults`, `sim.comm_loss`, `sim.door_block`, `sim.low_fuel`, `sim.low_soc`, `sim.moving`, `sim.overheat`, `sim.park`, `sim.reset_vehicle`, `sim.seat_block`, `sim.shift`, `sim.speed`, `sim.steer`, `sim.tpms`, `sim.window_block`

@@ -1399,35 +1399,253 @@
     ]
    }
   },
-  "fuel.cng": {
+  "ev.status": {
    "feature": "powertrain",
-   "status": "later",
+   "status": "now",
    "gem": null,
-   "slots": {}
+   "slots": {
+    "what": [
+     "soc",
+     "range",
+     "charging",
+     "charge_power",
+     "charge_current",
+     "charge_voltage",
+     "eta",
+     "soh",
+     "temperature",
+     "energy",
+     "cost",
+     "12v",
+     "regen",
+     "connector",
+     "voltage",
+     "current",
+     "capacity",
+     "motor_temp",
+     "inverter_temp"
+    ]
+   }
   },
-  "ev": {
+  "ev.charge": {
    "feature": "powertrain",
-   "status": "later",
+   "status": "now",
    "gem": null,
-   "slots": {}
+   "slots": {
+    "state": [
+     "on",
+     "off"
+    ]
+   }
   },
-  "hybrid": {
+  "ev.charge_limit": {
    "feature": "powertrain",
-   "status": "later",
+   "status": "now",
    "gem": null,
-   "slots": {}
+   "slots": {
+    "value": {
+     "range": [
+      50,
+      100
+     ],
+     "words": []
+    }
+   }
   },
-  "diesel": {
+  "ev.charge_current": {
    "feature": "powertrain",
-   "status": "later",
+   "status": "next",
    "gem": null,
-   "slots": {}
+   "slots": {
+    "value": {
+     "range": [
+      6,
+      32
+     ],
+     "words": []
+    }
+   }
   },
-  "engine.details": {
+  "ev.schedule": {
    "feature": "powertrain",
-   "status": "later",
+   "status": "now",
    "gem": null,
-   "slots": {}
+   "slots": {
+    "kind": [
+     "charge",
+     "departure"
+    ],
+    "state": [
+     "on",
+     "off"
+    ],
+    "time": "text"
+   }
+  },
+  "ev.feature": {
+   "feature": "powertrain",
+   "status": "now",
+   "gem": null,
+   "slots": {
+    "feature": [
+     "precondition",
+     "v2l",
+     "connector_lock"
+    ],
+    "state": [
+     "on",
+     "off"
+    ]
+   }
+  },
+  "powertrain.view": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "view": [
+     "battery",
+     "energy_flow",
+     "regen",
+     "hybrid_flow",
+     "hybrid_history",
+     "engine",
+     "exhaust",
+     "fuel_flow"
+    ]
+   }
+  },
+  "cng.status": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "what": [
+     "quantity",
+     "pressure",
+     "range",
+     "source"
+    ]
+   }
+  },
+  "cng.source": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "source": [
+     "cng",
+     "petrol"
+    ]
+   }
+  },
+  "hybrid.mode": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "mode": [
+     "auto",
+     "charge",
+     "eco",
+     "ev",
+     "hold",
+     "hybrid"
+    ]
+   }
+  },
+  "hybrid.status": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "what": [
+     "mode",
+     "battery_hold",
+     "combined_range",
+     "engine_power",
+     "engine_state",
+     "ev_available",
+     "ev_distance",
+     "ev_share",
+     "hybrid_warning",
+     "motor_power",
+     "motor_state",
+     "ready",
+     "regen_power"
+    ]
+   }
+  },
+  "diesel.status": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "what": [
+     "def",
+     "def_quality",
+     "def_range",
+     "dpf_soot",
+     "dpf_state",
+     "dpf_temp",
+     "fuel_filter",
+     "glow",
+     "regen_history",
+     "scr",
+     "water"
+    ]
+   }
+  },
+  "engine.status": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "what": [
+     "check_engine",
+     "diesel_level",
+     "economy",
+     "engine_hours",
+     "engine_load",
+     "engine_status",
+     "fuel_cap",
+     "fuel_capacity",
+     "fuel_pressure",
+     "fuel_type",
+     "fuel_used",
+     "instant_economy",
+     "oil_life",
+     "oil_pressure",
+     "oil_temp",
+     "rpm",
+     "trans_temp",
+     "turbo"
+    ]
+   }
+  },
+  "engine.control": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "op": [
+     "start",
+     "stop",
+     "remote_start",
+     "remote_stop"
+    ]
+   }
+  },
+  "engine.auto_stop": {
+   "feature": "powertrain",
+   "status": "next",
+   "gem": null,
+   "slots": {
+    "state": [
+     "on",
+     "off"
+    ]
+   }
   }
  },
  "groups": [
@@ -3167,22 +3385,51 @@
      "vega": null,
      "blocks": [
       {
-       "action": "fuel.cng"
+       "action": "cng.status"
+      },
+      {
+       "action": "cng.source"
       }
      ]
     },
     {
      "id": "powertrain.ev",
      "label": {
-      "en": "an electric battery",
-      "hinglish": "electric battery",
-      "hi": "इलेक्ट्रिक बैटरी"
+      "en": "EV charging",
+      "hinglish": "EV charging",
+      "hi": "ईवी चार्जिंग"
      },
      "default": false,
      "vega": null,
      "blocks": [
       {
-       "action": "ev"
+       "action": "ev.status"
+      },
+      {
+       "action": "ev.charge"
+      },
+      {
+       "action": "ev.charge_limit"
+      },
+      {
+       "action": "ev.charge_current"
+      },
+      {
+       "action": "ev.schedule"
+      },
+      {
+       "action": "ev.feature"
+      },
+      {
+       "action": "powertrain.view",
+       "when": {
+        "view": [
+         "battery",
+         "energy_flow",
+         "regen"
+        ]
+       },
+       "partial": false
       }
      ]
     },
@@ -3197,7 +3444,20 @@
      "vega": null,
      "blocks": [
       {
-       "action": "hybrid"
+       "action": "hybrid.mode"
+      },
+      {
+       "action": "hybrid.status"
+      },
+      {
+       "action": "powertrain.view",
+       "when": {
+        "view": [
+         "hybrid_flow",
+         "hybrid_history"
+        ]
+       },
+       "partial": false
       }
      ]
     },
@@ -3212,7 +3472,7 @@
      "vega": null,
      "blocks": [
       {
-       "action": "diesel"
+       "action": "diesel.status"
       }
      ]
     },
@@ -3227,7 +3487,24 @@
      "vega": null,
      "blocks": [
       {
-       "action": "engine.details"
+       "action": "engine.status"
+      },
+      {
+       "action": "engine.control"
+      },
+      {
+       "action": "engine.auto_stop"
+      },
+      {
+       "action": "powertrain.view",
+       "when": {
+        "view": [
+         "engine",
+         "exhaust",
+         "fuel_flow"
+        ]
+       },
+       "partial": false
       }
      ]
     }
@@ -3974,36 +4251,54 @@
    }
   },
   "cng.fill_flap.close": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "boot.set",
+   "slots": {
+    "target": "fuel_flap",
+    "state": "close"
+   }
   },
   "cng.fill_flap.open": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "boot.set",
+   "slots": {
+    "target": "fuel_flap",
+    "state": "open"
+   }
   },
   "cng.pressure.get": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "cng.status",
+   "slots": {
+    "what": "pressure"
+   }
   },
   "cng.quantity.get": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "cng.status",
+   "slots": {
+    "what": "quantity"
+   }
   },
   "cng.range.get": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "cng.status",
+   "slots": {
+    "what": "range"
+   }
   },
   "cng.source.cng": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "cng.source",
+   "slots": {
+    "source": "cng"
+   }
   },
   "cng.source.get": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "cng.status",
+   "slots": {
+    "what": "source"
+   }
   },
   "cng.source.petrol": {
-   "action": "fuel.cng",
-   "slots": {}
+   "action": "cng.source",
+   "slots": {
+    "source": "petrol"
+   }
   },
   "dialog.confirm_no": {
    "action": "dialog.answer",
@@ -4018,196 +4313,290 @@
    }
   },
   "diesel.def.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "def"
+   }
   },
   "diesel.def_quality.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "def_quality"
+   }
   },
   "diesel.def_range.get": {
-   "action": "diesel",
-   "slots": {}
-  },
-  "diesel.dpf_demo": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "def_range"
+   }
   },
   "diesel.dpf_soot.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "dpf_soot"
+   }
   },
   "diesel.dpf_state.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "dpf_state"
+   }
   },
   "diesel.dpf_temp.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "dpf_temp"
+   }
   },
   "diesel.fuel_filter.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "fuel_filter"
+   }
   },
   "diesel.glow.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "glow"
+   }
   },
   "diesel.regen_history.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "regen_history"
+   }
   },
   "diesel.scr.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "scr"
+   }
   },
   "diesel.water.get": {
-   "action": "diesel",
-   "slots": {}
+   "action": "diesel.status",
+   "slots": {
+    "what": "water"
+   }
   },
   "ev.12v.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "12v"
+   }
   },
   "ev.amps.set": {
-   "action": "ev",
+   "action": "ev.charge_current",
    "slots": {}
   },
   "ev.capacity.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "capacity"
+   }
   },
   "ev.charge_current.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "charge_current"
+   }
   },
   "ev.charge_power.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "charge_power"
+   }
   },
   "ev.charge_voltage.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "charge_voltage"
+   }
   },
   "ev.charging.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "charging"
+   }
   },
   "ev.charging.off": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.charge",
+   "slots": {
+    "state": "off"
+   }
   },
   "ev.charging.on": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.charge",
+   "slots": {
+    "state": "on"
+   }
   },
   "ev.connector.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "connector"
+   }
   },
   "ev.connector_lock.lock": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.feature",
+   "slots": {
+    "feature": "connector_lock",
+    "state": "on"
+   }
   },
   "ev.connector_lock.unlock": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.feature",
+   "slots": {
+    "feature": "connector_lock",
+    "state": "off"
+   }
   },
   "ev.cost.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "cost"
+   }
   },
   "ev.current.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "current"
+   }
   },
   "ev.departure.set": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.schedule",
+   "slots": {
+    "kind": "departure"
+   }
   },
   "ev.energy.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "energy"
+   }
   },
   "ev.eta.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "eta"
+   }
   },
   "ev.inverter_temp.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "inverter_temp"
+   }
   },
   "ev.limit.set": {
-   "action": "ev",
+   "action": "ev.charge_limit",
    "slots": {}
   },
   "ev.motor_temp.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "motor_temp"
+   }
   },
   "ev.precondition.off": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.feature",
+   "slots": {
+    "feature": "precondition",
+    "state": "off"
+   }
   },
   "ev.precondition.on": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.feature",
+   "slots": {
+    "feature": "precondition",
+    "state": "on"
+   }
   },
   "ev.range.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "range"
+   }
   },
   "ev.regen.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "regen"
+   }
   },
   "ev.schedule.off": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.schedule",
+   "slots": {
+    "kind": "charge",
+    "state": "off"
+   }
   },
   "ev.schedule.on": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.schedule",
+   "slots": {
+    "kind": "charge",
+    "state": "on"
+   }
   },
   "ev.soc.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "soc"
+   }
   },
   "ev.soh.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "soh"
+   }
   },
   "ev.temperature.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "temperature"
+   }
   },
   "ev.time.set": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.schedule",
+   "slots": {
+    "kind": "charge"
+   }
   },
   "ev.v2l.off": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.feature",
+   "slots": {
+    "feature": "v2l",
+    "state": "off"
+   }
   },
   "ev.v2l.on": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.feature",
+   "slots": {
+    "feature": "v2l",
+    "state": "on"
+   }
   },
   "ev.view.battery_view": {
-   "action": "ev",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "battery"
+   }
   },
   "ev.view.energy_flow": {
-   "action": "ev",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "energy_flow"
+   }
   },
   "ev.view.regen_view": {
-   "action": "ev",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "regen"
+   }
   },
   "ev.voltage.get": {
-   "action": "ev",
-   "slots": {}
+   "action": "ev.status",
+   "slots": {
+    "what": "voltage"
+   }
   },
   "hvac.ac.off": {
    "action": "hvac.power",
@@ -4512,100 +4901,148 @@
    "slots": {}
   },
   "hybrid.battery_hold.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "battery_hold"
+   }
   },
   "hybrid.combined_range.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "combined_range"
+   }
   },
   "hybrid.engine_power.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "engine_power"
+   }
   },
   "hybrid.engine_state.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "engine_state"
+   }
   },
   "hybrid.ev_available.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "ev_available"
+   }
   },
   "hybrid.ev_distance.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "ev_distance"
+   }
   },
   "hybrid.ev_share.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "ev_share"
+   }
   },
   "hybrid.hybrid_warning.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "hybrid_warning"
+   }
   },
   "hybrid.mode.auto": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.mode",
+   "slots": {
+    "mode": "auto"
+   }
   },
   "hybrid.mode.charge": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.mode",
+   "slots": {
+    "mode": "charge"
+   }
   },
   "hybrid.mode.eco": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.mode",
+   "slots": {
+    "mode": "eco"
+   }
   },
   "hybrid.mode.ev": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.mode",
+   "slots": {
+    "mode": "ev"
+   }
   },
   "hybrid.mode.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "mode"
+   }
   },
   "hybrid.mode.hold": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.mode",
+   "slots": {
+    "mode": "hold"
+   }
   },
   "hybrid.mode.hybrid": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.mode",
+   "slots": {
+    "mode": "hybrid"
+   }
   },
   "hybrid.motor_power.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "motor_power"
+   }
   },
   "hybrid.motor_state.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "motor_state"
+   }
   },
   "hybrid.ready.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "ready"
+   }
   },
   "hybrid.regen_power.get": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "hybrid.status",
+   "slots": {
+    "what": "regen_power"
+   }
   },
   "hybrid.view.flow": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "hybrid_flow"
+   }
   },
   "hybrid.view.history": {
-   "action": "hybrid",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "hybrid_history"
+   }
   },
   "ice.auto_stop.off": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.auto_stop",
+   "slots": {
+    "state": "off"
+   }
   },
   "ice.auto_stop.on": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.auto_stop",
+   "slots": {
+    "state": "on"
+   }
   },
   "ice.check_engine.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "check_engine"
+   }
   },
   "ice.coolant.get": {
    "action": "car.status",
@@ -4614,40 +5051,58 @@
    }
   },
   "ice.diesel_level.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "diesel_level"
+   }
   },
   "ice.economy.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "economy"
+   }
   },
   "ice.engine_hours.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "engine_hours"
+   }
   },
   "ice.engine_load.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "engine_load"
+   }
   },
   "ice.engine_start": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.control",
+   "slots": {
+    "op": "start"
+   }
   },
   "ice.engine_status.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "engine_status"
+   }
   },
   "ice.engine_stop": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.control",
+   "slots": {
+    "op": "stop"
+   }
   },
   "ice.fuel_cap.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "fuel_cap"
+   }
   },
   "ice.fuel_capacity.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "fuel_capacity"
+   }
   },
   "ice.fuel_level.get": {
    "action": "car.status",
@@ -4656,8 +5111,10 @@
    }
   },
   "ice.fuel_pressure.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "fuel_pressure"
+   }
   },
   "ice.fuel_range.get": {
    "action": "car.status",
@@ -4666,16 +5123,22 @@
    }
   },
   "ice.fuel_type.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "fuel_type"
+   }
   },
   "ice.fuel_used.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "fuel_used"
+   }
   },
   "ice.instant_economy.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "instant_economy"
+   }
   },
   "ice.oil_level.get": {
    "action": "car.status",
@@ -4684,16 +5147,22 @@
    }
   },
   "ice.oil_life.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "oil_life"
+   }
   },
   "ice.oil_pressure.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "oil_pressure"
+   }
   },
   "ice.oil_temp.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "oil_temp"
+   }
   },
   "ice.petrol_level.get": {
    "action": "car.status",
@@ -4702,36 +5171,52 @@
    }
   },
   "ice.remote_start": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.control",
+   "slots": {
+    "op": "remote_start"
+   }
   },
   "ice.remote_stop": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.control",
+   "slots": {
+    "op": "remote_stop"
+   }
   },
   "ice.rpm.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "rpm"
+   }
   },
   "ice.trans_temp.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "trans_temp"
+   }
   },
   "ice.turbo.get": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "engine.status",
+   "slots": {
+    "what": "turbo"
+   }
   },
   "ice.view.engine_view": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "engine"
+   }
   },
   "ice.view.exhaust_view": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "exhaust"
+   }
   },
   "ice.view.fuel_flow": {
-   "action": "engine.details",
-   "slots": {}
+   "action": "powertrain.view",
+   "slots": {
+    "view": "fuel_flow"
+   }
   },
   "ivi.add_stop": {
    "action": "nav.route",

@@ -200,7 +200,8 @@ features:
     slots: {target: [boot, frunk, hood, fuel_flap, charge_flap, glovebox], state: [open, close]}
     styles: [negation]
     catalogue: 'body\.(?P<target>trunk|frunk|hood|fuel_flap|charge_flap|glovebox)\.(?P<state>open|close)'
-    hints: ["dikki kholo", "boot band karo", "bonnet kholo", "petrol ka dhakkan kholo", "डिक्की खोलो"]
+    fixed: {cng.fill_flap.open: {target: fuel_flap, state: open}, cng.fill_flap.close: {target: fuel_flap, state: close}}
+    hints: ["dikki kholo", "boot band karo", "bonnet kholo", "petrol ka dhakkan kholo", "CNG ka dhakkan kholo", "charging flap kholo", "डिक्की खोलो"]
 
   - action: door.safety
     gem: null
@@ -704,15 +705,140 @@ features:
     fixed: {dialog.confirm_yes: {answer: yes}, dialog.confirm_no: {answer: no}}
     hints: ["haan", "haan bilkul", "nahi rehne do", "yes go ahead", "no don't"]
 
-# ───────────────────────────── Decided per car (not generated until set) ─────────────────────────────
+# ───────────────────────────── Powertrain ─────────────────────────────
+# Gem serves every kind of car, so every powertrain is trained. EV is "now" (the custom car is electric);
+# the rest are "next". The installer menu's powertrain switches turn off what a car doesn't have.
 - feature: powertrain
-  note: "Set status to next for the custom car's powertrain only (petrol, CNG, EV, hybrid or diesel)."
   actions:
-  - {action: fuel.cng, gem: null, status: later, slots: {}, catalogue: 'cng\.'}
-  - {action: ev, gem: null, status: later, slots: {}, catalogue: 'ev\.'}
-  - {action: hybrid, gem: null, status: later, slots: {}, catalogue: 'hybrid\.'}
-  - {action: diesel, gem: null, status: later, slots: {}, catalogue: 'diesel\.'}
-  - {action: engine.details, gem: null, status: later, slots: {}, catalogue: 'ice\.(rpm|turbo|engine_|oil_(life|pressure|temp)|fuel_pressure|trans_temp|view|economy|instant_economy|fuel_used|auto_stop|remote_|engine_start|engine_stop|check_engine|fuel_type|fuel_capacity|fuel_cap|diesel_level)'}
+  - action: ev.status
+    gem: null
+    status: now
+    slots: {what: [soc, range, charging, charge_power, charge_current, charge_voltage, eta, soh, temperature, energy,
+                   cost, 12v, regen, connector, voltage, current, capacity, motor_temp, inverter_temp]}
+    styles: [question, feeling]
+    catalogue: 'ev\.(?P<what>soc|range|charging|charge_power|charge_current|charge_voltage|eta|soh|temperature|energy|cost|12v|regen|connector|voltage|current|capacity|motor_temp|inverter_temp)\.get'
+    hints: ["battery kitni bachi hai", "kitne percent charge hai", "full charge hone mein kitna time lagega", "kitni range bachi hai",
+            "charging ho rahi hai kya", "बैटरी कितनी है", "ghar tak pahunch jayenge na", "battery garam toh nahi hai"]
+
+  - action: ev.charge
+    gem: null
+    status: now
+    slots: {state: [on, off]}
+    styles: [negation]
+    catalogue: 'ev\.charging\.(?P<state>on|off)'
+    hints: ["charging shuru karo", "charging band kar do", "चार्जिंग रोको", "start charging", "abhi charge mat karo"]
+
+  - action: ev.charge_limit
+    gem: null
+    status: now
+    slots: {value: {range: [50, 100], unit: percent}}
+    styles: [absolute, relative, extreme]
+    fixed: {ev.limit.set: {}}
+    hints: ["80 percent tak hi charge karna", "charge limit full kar do", "चार्ज लिमिट नब्बे करो", "set charge limit to 90"]
+
+  - action: ev.charge_current
+    gem: null
+    status: next
+    slots: {value: {range: [6, 32], unit: amp}}
+    styles: [absolute, relative, extreme]
+    fixed: {ev.amps.set: {}}
+    hints: ["charging current 16 amp kar do", "dheere charge karo", "maximum current pe charge karo"]
+
+  - action: ev.schedule
+    gem: null
+    status: now
+    slots: {kind: [charge, departure], state: [on, off], time: text}
+    styles: [negation]
+    fixed: {ev.departure.set: {kind: departure}, ev.time.set: {kind: charge}, ev.schedule.on: {kind: charge, state: "on"},
+            ev.schedule.off: {kind: charge, state: "off"}}
+    hints: ["raat 11 baje se charging shuru karna", "subah 8 baje nikalna hai car ready rakhna", "scheduled charging band karo",
+            "सुबह सात बजे तक चार्ज कर देना"]
+
+  - action: ev.feature
+    gem: null
+    status: now
+    slots: {feature: [precondition, v2l, connector_lock], state: [on, off]}
+    styles: [negation, feeling]
+    catalogue: 'ev\.(?P<feature>precondition|v2l)\.(?P<state>on|off)'
+    fixed: {ev.connector_lock.lock: {feature: connector_lock, state: "on"}, ev.connector_lock.unlock: {feature: connector_lock, state: "off"}}
+    hints: ["battery pehle se garam kar do", "car se bijli bahar nikalni hai laptop ke liye", "charger ka lock khol do",
+            "precondition on karo", "V2L band kar do"]
+
+  - action: powertrain.view
+    gem: null
+    status: next
+    slots: {view: [battery, energy_flow, regen, hybrid_flow, hybrid_history, engine, exhaust, fuel_flow]}
+    styles: []
+    fixed: {ev.view.battery_view: {view: battery}, ev.view.energy_flow: {view: energy_flow}, ev.view.regen_view: {view: regen},
+            hybrid.view.flow: {view: hybrid_flow}, hybrid.view.history: {view: hybrid_history},
+            ice.view.engine_view: {view: engine}, ice.view.exhaust_view: {view: exhaust}, ice.view.fuel_flow: {view: fuel_flow}}
+    hints: ["battery wali screen dikhao", "energy flow dikhao", "इंजन की स्क्रीन खोलो"]
+
+  - action: cng.status
+    gem: null
+    status: next
+    slots: {what: [quantity, pressure, range, source]}
+    styles: [question, feeling]
+    catalogue: 'cng\.(?P<what>quantity|pressure|range|source)\.get'
+    hints: ["CNG kitni bachi hai", "gas pe kitna chalegi", "abhi CNG pe chal rahi hai ya petrol pe", "सीएनजी कितनी है"]
+
+  - action: cng.source
+    gem: null
+    status: next
+    slots: {source: [cng, petrol]}
+    styles: [negation]
+    catalogue: 'cng\.source\.(?P<source>cng|petrol)'
+    hints: ["CNG pe daal do", "petrol pe switch karo", "gas pe chalao", "पेट्रोल पे कर दो"]
+
+  - action: hybrid.mode
+    gem: null
+    status: next
+    slots: {mode: [auto, charge, eco, ev, hold, hybrid]}
+    styles: [feeling]
+    catalogue: 'hybrid\.mode\.(?P<mode>auto|charge|eco|ev|hold|hybrid)'
+    hints: ["EV mode mein daalo", "battery bacha ke rakho", "battery charge karte chalo", "इलेक्ट्रिक मोड पे करो"]
+
+  - action: hybrid.status
+    gem: null
+    status: next
+    slots: {what: [mode, battery_hold, combined_range, engine_power, engine_state, ev_available, ev_distance, ev_share,
+                   hybrid_warning, motor_power, motor_state, ready, regen_power]}
+    styles: [question]
+    catalogue: 'hybrid\.(?P<what>mode|battery_hold|combined_range|engine_power|engine_state|ev_available|ev_distance|ev_share|hybrid_warning|motor_power|motor_state|ready|regen_power)\.get'
+    hints: ["abhi engine chal raha hai ya motor", "kitna electric pe chali aaj", "kaun sa mode laga hai"]
+
+  - action: diesel.status
+    gem: null
+    status: next
+    slots: {what: [def, def_quality, def_range, dpf_soot, dpf_state, dpf_temp, fuel_filter, glow, regen_history, scr, water]}
+    styles: [question, feeling]
+    catalogue: 'diesel\.(?P<what>def|def_quality|def_range|dpf_soot|dpf_state|dpf_temp|fuel_filter|glow|regen_history|scr|water)\.get'
+    hints: ["AdBlue kitna bacha hai", "DPF bhara hua hai kya", "diesel filter mein paani toh nahi", "एडब्लू कितना है"]
+
+  - action: engine.status
+    gem: null
+    status: next
+    slots: {what: [check_engine, diesel_level, economy, engine_hours, engine_load, engine_status, fuel_cap, fuel_capacity,
+                   fuel_pressure, fuel_type, fuel_used, instant_economy, oil_life, oil_pressure, oil_temp, rpm, trans_temp, turbo]}
+    styles: [question, feeling]
+    catalogue: 'ice\.(?P<what>check_engine|diesel_level|economy|engine_hours|engine_load|engine_status|fuel_cap|fuel_capacity|fuel_pressure|fuel_type|fuel_used|instant_economy|oil_life|oil_pressure|oil_temp|rpm|trans_temp|turbo)\.get'
+    hints: ["mileage kitna de rahi hai", "engine ki light kyun jal rahi hai", "oil kab badalna hai", "इंजन गरम तो नहीं"]
+
+  - action: engine.control
+    gem: null
+    status: next
+    slots: {op: [start, stop, remote_start, remote_stop]}
+    styles: [negation]
+    fixed: {ice.engine_start: {op: start}, ice.engine_stop: {op: stop}, ice.remote_start: {op: remote_start}, ice.remote_stop: {op: remote_stop}}
+    hints: ["engine band kar do", "gaadi start karo", "इंजन बंद करो"]
+
+  - action: engine.auto_stop
+    gem: null
+    status: next
+    slots: {state: [on, off]}
+    styles: [negation, feeling]
+    catalogue: 'ice\.auto_stop\.(?P<state>on|off)'
+    hints: ["auto start stop band karo", "signal pe engine band mat karna", "idle stop on kar do"]
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Ways of saying things. Every action gets common_styles plus its own styles.
@@ -874,8 +1000,12 @@ capabilities:
 
 - group: Powertrain
   items:
-  - {id: powertrain.cng, label: {en: "CNG", hinglish: "CNG", hi: "सीएनजी"}, default: false, blocks: [fuel.cng]}
-  - {id: powertrain.ev, label: {en: "an electric battery", hinglish: "electric battery", hi: "इलेक्ट्रिक बैटरी"}, default: false, blocks: [ev]}
-  - {id: powertrain.hybrid, label: {en: "a hybrid system", hinglish: "hybrid system", hi: "हाइब्रिड सिस्टम"}, default: false, blocks: [hybrid]}
-  - {id: powertrain.diesel, label: {en: "a diesel engine", hinglish: "diesel engine", hi: "डीज़ल इंजन"}, default: false, blocks: [diesel]}
-  - {id: powertrain.engine, label: {en: "an engine", hinglish: "engine", hi: "इंजन"}, default: true, blocks: [engine.details]}
+  - {id: powertrain.cng, label: {en: "CNG", hinglish: "CNG", hi: "सीएनजी"}, default: false, blocks: [cng.status, cng.source]}
+  - {id: powertrain.ev, label: {en: "EV charging", hinglish: "EV charging", hi: "ईवी चार्जिंग"}, default: false,
+     blocks: [ev.status, ev.charge, ev.charge_limit, ev.charge_current, ev.schedule, ev.feature,
+              {action: powertrain.view, when: {view: [battery, energy_flow, regen]}}]}
+  - {id: powertrain.hybrid, label: {en: "a hybrid system", hinglish: "hybrid system", hi: "हाइब्रिड सिस्टम"}, default: false,
+     blocks: [hybrid.mode, hybrid.status, {action: powertrain.view, when: {view: [hybrid_flow, hybrid_history]}}]}
+  - {id: powertrain.diesel, label: {en: "a diesel engine", hinglish: "diesel engine", hi: "डीज़ल इंजन"}, default: false, blocks: [diesel.status]}
+  - {id: powertrain.engine, label: {en: "an engine", hinglish: "engine", hi: "इंजन"}, default: true,
+     blocks: [engine.status, engine.control, engine.auto_stop, {action: powertrain.view, when: {view: [engine, exhaust, fuel_flow]}}]}

@@ -30,7 +30,7 @@ object CarSetup {
         }
         val pt = p.powertrain
         return c.with("powertrain.cng", pt.hasCng)
-            .with("powertrain.ev", pt.hasHvBattery)
+            .with("powertrain.ev", pt.plugIn)
             .with("powertrain.hybrid", pt == Powertrain.HEV || pt == Powertrain.PHEV)
             .with("powertrain.diesel", pt == Powertrain.DIESEL)
             .with("powertrain.engine", pt.hasEngine)
