@@ -2765,3 +2765,987 @@
 {"text": "right door, khol de", "lang": "hinglish", "intent": "door.open", "slots": {"zone": "driver", "state": "open"}, "style": "zone", "batch": "door.open/hinglish/2", "src": "llm"}
 {"text": "bas darwaza", "lang": "hinglish", "intent": "door.open", "slots": {}, "style": "unspecified_zone", "batch": "door.open/hinglish/2", "src": "llm"}
 {"text": "woh darwaza band kar", "lang": "hinglish", "intent": "door.open", "slots": {"state": "close"}, "style": "direct", "batch": "door.open/hinglish/2", "src": "llm"}
+{"text": "मेरा दरवाज़ा खोलो", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "open"}, "style": "direct", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "बायाँ दरवाज़ा बंद करो", "lang": "hi", "intent": "door.open", "slots": {"zone": "passenger", "state": "close"}, "style": "direct", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "सारे दरवाज़े बंद", "lang": "hi", "intent": "door.open", "slots": {"zone": "all", "state": "close"}, "style": "direct", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "पीछे दायाँ दरवाज़ा खोलो", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_right", "state": "open"}, "style": "direct", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "पीछे बायाँ बंद कर", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_left", "state": "close"}, "style": "direct", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "दायाँ दरवाज़ा खोल", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "open"}, "style": "direct", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "प्लीज़ सारे दरवाज़े खोल दो", "lang": "hi", "intent": "door.open", "slots": {"zone": "all", "state": "open"}, "style": "polite", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "ज़रा मेरा बंद कर दो ना", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "close"}, "style": "polite", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "क्या पैसेंजर का दरवाज़ा खोल दोगे", "lang": "hi", "intent": "door.open", "slots": {"zone": "passenger", "state": "open"}, "style": "polite", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे बायाँ बंद कर दीजिए", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_left", "state": "close"}, "style": "polite", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे दायाँ खोल दो", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_right", "state": "open"}, "style": "polite", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "ज़रा सब बंद कर दो यार", "lang": "hi", "intent": "door.open", "slots": {"zone": "all", "state": "close"}, "style": "polite", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "मेरा वाला खोलो", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "open"}, "style": "stt", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "हम्म बायाँ दरवाज़ा बंद करो", "lang": "hi", "intent": "door.open", "slots": {"zone": "passenger", "state": "close"}, "style": "stt", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "सारे दरवाज़े खोलो", "lang": "hi", "intent": "door.open", "slots": {"zone": "all", "state": "open"}, "style": "stt", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "पीछे दायाँ अरे दरवाज़ा खोलो", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_right", "state": "open"}, "style": "stt", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "पीछे बायाँ बंद करो", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_left", "state": "close"}, "style": "stt", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "दाहिना दरवाज़ा खोलो मतलब", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "open"}, "style": "stt", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "मेरा दरवाज़ा खोल दे", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "open"}, "style": "zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "बायाँ वाला बंद कर", "lang": "hi", "intent": "door.open", "slots": {"zone": "passenger", "state": "close"}, "style": "zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "पीछे दाईं तरफ दरवाज़ा खोलो", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_right", "state": "open"}, "style": "zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "पीछे बाईं तरफ बंद", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_left", "state": "close"}, "style": "zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "हर दरवाज़ा खुला", "lang": "hi", "intent": "door.open", "slots": {"zone": "all", "state": "open"}, "style": "zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "पैसेंजर का दरवाज़ा बंद", "lang": "hi", "intent": "door.open", "slots": {"zone": "passenger", "state": "close"}, "style": "zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "दरवाज़ा खोलो", "lang": "hi", "intent": "door.open", "slots": {"state": "open"}, "style": "unspecified_zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "दरवाज़ा बंद करो", "lang": "hi", "intent": "door.open", "slots": {"state": "close"}, "style": "unspecified_zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "इसे खोल दे", "lang": "hi", "intent": "door.open", "slots": {"state": "open"}, "style": "unspecified_zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "इसे बंद कर", "lang": "hi", "intent": "door.open", "slots": {"state": "close"}, "style": "unspecified_zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "दरवाज़ा खुला रख", "lang": "hi", "intent": "door.open", "slots": {"state": "open"}, "style": "unspecified_zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "दरवाज़ा लगा दो", "lang": "hi", "intent": "door.open", "slots": {"state": "close"}, "style": "unspecified_zone", "batch": "door.open/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे बायाँ दरवाज़ा खोल दो", "lang": "hi", "intent": "door.open", "slots": {"zone": "rear_left", "state": "open"}, "style": "polite", "batch": "door.open/hi/2", "src": "llm"}
+{"text": "मेरा दरवाज़ा हाँ बंद करो", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "close"}, "style": "stt", "batch": "door.open/hi/2", "src": "llm"}
+{"text": "दायाँ दरवाज़ा खोल दे", "lang": "hi", "intent": "door.open", "slots": {"zone": "driver", "state": "open"}, "style": "zone", "batch": "door.open/hi/2", "src": "llm"}
+{"text": "बस दरवाज़ा", "lang": "hi", "intent": "door.open", "slots": {}, "style": "unspecified_zone", "batch": "door.open/hi/2", "src": "llm"}
+{"text": "वह दरवाज़ा बंद कर", "lang": "hi", "intent": "door.open", "slots": {"state": "close"}, "style": "direct", "batch": "door.open/hi/2", "src": "llm"}
+{"text": "Pop the boot", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Shut the tailgate", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Open the frunk", "lang": "en", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Close the bonnet", "lang": "en", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Lift the hood", "lang": "en", "intent": "boot.set", "slots": {"target": "hood", "state": "open"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Open the fuel flap", "lang": "en", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "open"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Shut the charge door", "lang": "en", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "close"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Open the glovebox", "lang": "en", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "direct", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Please open the boot", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "polite", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Zara close the frunk na", "lang": "en", "intent": "boot.set", "slots": {"target": "frunk", "state": "close"}, "style": "polite", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Kindly shut the bonnet", "lang": "en", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "polite", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Would you open the petrol flap", "lang": "en", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "open"}, "style": "polite", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Please open the charging flap", "lang": "en", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "open"}, "style": "polite", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Zara close the glovebox yaar", "lang": "en", "intent": "boot.set", "slots": {"target": "glovebox", "state": "close"}, "style": "polite", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Can you shut the boot", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "polite", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "open the dikki", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "stt", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "hmm close the frunk", "lang": "en", "intent": "boot.set", "slots": {"target": "frunk", "state": "close"}, "style": "stt", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "bonnet open", "lang": "en", "intent": "boot.set", "slots": {"target": "hood", "state": "open"}, "style": "stt", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "fuel flap uh shut it", "lang": "en", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "stt", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "charge door open", "lang": "en", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "open"}, "style": "stt", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "glovebox shut arre", "lang": "en", "intent": "boot.set", "slots": {"target": "glovebox", "state": "close"}, "style": "stt", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "close the tailgate", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "stt", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Don't open the boot", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Don't shut the frunk", "lang": "en", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Leave the bonnet down", "lang": "en", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Don't open the fuel flap", "lang": "en", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Keep the charge door shut", "lang": "en", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "close"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Don't close the glovebox", "lang": "en", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Leave the boot open", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Don't lift the hood", "lang": "en", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "negation", "batch": "boot.set/en/1", "src": "llm"}
+{"text": "Please open the glovebox", "lang": "en", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "polite", "batch": "boot.set/en/2", "src": "llm"}
+{"text": "frunk open haan", "lang": "en", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "stt", "batch": "boot.set/en/2", "src": "llm"}
+{"text": "Don't close the boot", "lang": "en", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "negation", "batch": "boot.set/en/2", "src": "llm"}
+{"text": "Shut the fuel lid", "lang": "en", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "direct", "batch": "boot.set/en/2", "src": "llm"}
+{"text": "Hood down", "lang": "en", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "direct", "batch": "boot.set/en/2", "src": "llm"}
+{"text": "dikki khol de", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "tailgate band kar", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "frunk khol", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "bonnet neeche kar", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "bonnet utha", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "hood", "state": "open"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "petrol ka flap khol", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "open"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "charge wala dhakkan band", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "close"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "glovebox khol", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "direct", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "please dikki khol dijiye", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "polite", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "zara frunk band kar do na", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "frunk", "state": "close"}, "style": "polite", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "kya bonnet band kar doge", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "polite", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "zara petrol flap khol dijiye", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "open"}, "style": "polite", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "charging ka dhakkan khol do please", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "open"}, "style": "polite", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "zara glovebox band kar do yaar", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "glovebox", "state": "close"}, "style": "polite", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "please boot band kar dijiye", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "polite", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "pichli dikki khol", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "stt", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "hmm frunk band", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "frunk", "state": "close"}, "style": "stt", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "bonnet khula", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "hood", "state": "open"}, "style": "stt", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "petrol flap uh band", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "stt", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "charge door khol", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "open"}, "style": "stt", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "glovebox band arre", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "glovebox", "state": "close"}, "style": "stt", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "tailgate band", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "stt", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "dikki mat kholna", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "frunk band mat karna", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "bonnet neeche hi rehne do", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "petrol flap mat kholna", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "charge door band rehne do", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "close"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "glovebox band mat karo", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "dikki khuli rehne do", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "bonnet mat uthaana", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "negation", "batch": "boot.set/hinglish/1", "src": "llm"}
+{"text": "please glovebox khol do", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "polite", "batch": "boot.set/hinglish/2", "src": "llm"}
+{"text": "frunk khol haan", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "stt", "batch": "boot.set/hinglish/2", "src": "llm"}
+{"text": "dikki band mat karna", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "negation", "batch": "boot.set/hinglish/2", "src": "llm"}
+{"text": "petrol ka dhakkan band", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "direct", "batch": "boot.set/hinglish/2", "src": "llm"}
+{"text": "bonnet neeche", "lang": "hinglish", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "direct", "batch": "boot.set/hinglish/2", "src": "llm"}
+{"text": "डिक्की खोल दे", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "टेलगेट बंद कर", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "फ्रंक खोल", "lang": "hi", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "बोनट नीचे कर", "lang": "hi", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "बोनट उठा", "lang": "hi", "intent": "boot.set", "slots": {"target": "hood", "state": "open"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "पेट्रोल का फ्लैप खोल", "lang": "hi", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "open"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "चार्ज वाला ढक्कन बंद", "lang": "hi", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "close"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "ग्लवबॉक्स खोल", "lang": "hi", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "direct", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ डिक्की खोल दीजिए", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "polite", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "ज़रा फ्रंक बंद कर दो ना", "lang": "hi", "intent": "boot.set", "slots": {"target": "frunk", "state": "close"}, "style": "polite", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "क्या बोनट बंद कर दोगे", "lang": "hi", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "polite", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "ज़रा पेट्रोल फ्लैप खोल दीजिए", "lang": "hi", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "open"}, "style": "polite", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "चार्जिंग का ढक्कन खोल दो प्लीज़", "lang": "hi", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "open"}, "style": "polite", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "ज़रा ग्लवबॉक्स बंद कर दो यार", "lang": "hi", "intent": "boot.set", "slots": {"target": "glovebox", "state": "close"}, "style": "polite", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ बूट बंद कर दीजिए", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "polite", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "पिछली डिक्की खोल", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "stt", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "हम्म फ्रंक बंद", "lang": "hi", "intent": "boot.set", "slots": {"target": "frunk", "state": "close"}, "style": "stt", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "बोनट खुला", "lang": "hi", "intent": "boot.set", "slots": {"target": "hood", "state": "open"}, "style": "stt", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "पेट्रोल फ्लैप अरे बंद", "lang": "hi", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "stt", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "चार्ज डोर खोल", "lang": "hi", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "open"}, "style": "stt", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "ग्लवबॉक्स बंद हाँ", "lang": "hi", "intent": "boot.set", "slots": {"target": "glovebox", "state": "close"}, "style": "stt", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "टेलगेट बंद", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "stt", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "डिक्की मत खोलना", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "close"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "फ्रंक बंद मत करना", "lang": "hi", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "बोनट नीचे ही रहने दो", "lang": "hi", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "पेट्रोल फ्लैप मत खोलना", "lang": "hi", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "चार्ज डोर बंद रहने दो", "lang": "hi", "intent": "boot.set", "slots": {"target": "charge_flap", "state": "close"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "ग्लवबॉक्स बंद मत करो", "lang": "hi", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "डिक्की खुली रहने दो", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "बोनट मत उठाना", "lang": "hi", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "negation", "batch": "boot.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ ग्लवबॉक्स खोल दो", "lang": "hi", "intent": "boot.set", "slots": {"target": "glovebox", "state": "open"}, "style": "polite", "batch": "boot.set/hi/2", "src": "llm"}
+{"text": "फ्रंक खोल हाँ", "lang": "hi", "intent": "boot.set", "slots": {"target": "frunk", "state": "open"}, "style": "stt", "batch": "boot.set/hi/2", "src": "llm"}
+{"text": "डिक्की बंद मत करना", "lang": "hi", "intent": "boot.set", "slots": {"target": "boot", "state": "open"}, "style": "negation", "batch": "boot.set/hi/2", "src": "llm"}
+{"text": "पेट्रोल का ढक्कन बंद", "lang": "hi", "intent": "boot.set", "slots": {"target": "fuel_flap", "state": "close"}, "style": "direct", "batch": "boot.set/hi/2", "src": "llm"}
+{"text": "बोनट नीचे", "lang": "hi", "intent": "boot.set", "slots": {"target": "hood", "state": "close"}, "style": "direct", "batch": "boot.set/hi/2", "src": "llm"}
+{"text": "Kids lock on", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Child lock off", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Lock the window switches", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Window lock off", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Auto lock on", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Auto lock off", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Rear door child lock on", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Unlock the window buttons", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Doors should lock themselves", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Stop auto locking", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "direct", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Please put the child lock on", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Zara take the child lock off na", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Kindly lock the windows", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Please free the window switches", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Would you turn auto lock on", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Zara disable auto lock yaar", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Can you set the kids lock", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Please unlock window control", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Kindly let the doors lock on their own", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Please drop the child lock", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "polite", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "child lock on", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "hmm window lock off", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "doors lock themselves", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "kids lock uh off", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "window switches locked", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "auto lock off haan", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "kids lock is off", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "window lock like on", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "drive lock on matlab", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "rear window lock off", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "stt", "batch": "door.safety/en/1", "src": "llm"}
+{"text": "Please switch auto lock off", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "polite", "batch": "door.safety/en/2", "src": "llm"}
+{"text": "child lock on er", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "stt", "batch": "door.safety/en/2", "src": "llm"}
+{"text": "window lock on", "lang": "en", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/en/2", "src": "llm"}
+{"text": "Auto lock, go", "lang": "en", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/en/2", "src": "llm"}
+{"text": "Kids lock off", "lang": "en", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "direct", "batch": "door.safety/en/2", "src": "llm"}
+{"text": "bachchon ka lock laga", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "child lock hata", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "window switch lock kar", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "window lock hata do", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "auto lock laga", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "auto lock hata", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "pichle darwaze ka bachcha lock", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "window button khol do", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "gaadi chalte hi lock ho", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "auto lock band kar de", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "please bachcha lock laga do", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "zara child lock utar do na", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "kya window lock laga doge", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "please window switch khol do", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "zara auto lock on kar dijiye", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "please auto lock band kar do yaar", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "kindly bachchon wala laga do", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "zara window lock hata dijiye", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "please chalte waqt lock ho jaye", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "zara child lock band na", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "bachchon lock on", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "hmm window lock band", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "gaadi auto lock on", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "bachcha lock uh hata", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "window switch lock", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "auto lock band haan", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "child lock hatao", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "khidki lock like on", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "drive pe lock matlab", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "pichli window lock off", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hinglish/1", "src": "llm"}
+{"text": "please auto lock hata do", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hinglish/2", "src": "llm"}
+{"text": "bachcha lock on er", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hinglish/2", "src": "llm"}
+{"text": "window lock chalu", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hinglish/2", "src": "llm"}
+{"text": "auto lock laga do", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hinglish/2", "src": "llm"}
+{"text": "bachcha lock band", "lang": "hinglish", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hinglish/2", "src": "llm"}
+{"text": "बच्चों का लॉक लगा", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "चाइल्ड लॉक हटा", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "खिड़की का स्विच लॉक कर", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "विंडो लॉक हटा दो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ऑटो लॉक लगा", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ऑटो लॉक हटा", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "पिछले दरवाज़े का बच्चा लॉक", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "खिड़की का बटन खोल दो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "गाड़ी चलते ही लॉक हो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ऑटो लॉक बंद कर दे", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "प्लीज़ बच्चा लॉक लगा दो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ज़रा चाइल्ड लॉक उतार दो ना", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "क्या विंडो लॉक लगा दोगे", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "प्लीज़ खिड़की का स्विच खोल दो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ज़रा ऑटो लॉक चालू कर दीजिए", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "प्लीज़ ऑटो लॉक बंद कर दो यार", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "कृपया बच्चों वाला लगा दो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ज़रा विंडो लॉक हटा दीजिए", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "प्लीज़ चलते वक्त लॉक हो जाए", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ज़रा चाइल्ड लॉक बंद ना", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "बच्चों का लॉक चालू", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "हम्म विंडो लॉक बंद", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ऑटो लॉक चालू", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "बच्चा लॉक अरे हटा", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "खिड़की स्विच लॉक", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "ऑटो लॉक बंद हाँ", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "चाइल्ड लॉक बंद", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "विंडो लॉक मतलब चालू", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "चलते लॉक हाँ", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "पिछली खिड़की लॉक बंद", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "off"}, "style": "stt", "batch": "door.safety/hi/1", "src": "llm"}
+{"text": "प्लीज़ ऑटो लॉक हटा दो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "off"}, "style": "polite", "batch": "door.safety/hi/2", "src": "llm"}
+{"text": "बच्चा लॉक चालू ओह", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hi/2", "src": "llm"}
+{"text": "विंडो लॉक चालू", "lang": "hi", "intent": "door.safety", "slots": {"feature": "window_lock", "state": "on"}, "style": "stt", "batch": "door.safety/hi/2", "src": "llm"}
+{"text": "ऑटो लॉक लगा दो", "lang": "hi", "intent": "door.safety", "slots": {"feature": "auto_lock", "state": "on"}, "style": "direct", "batch": "door.safety/hi/2", "src": "llm"}
+{"text": "बच्चा लॉक बंद", "lang": "hi", "intent": "door.safety", "slots": {"feature": "child_lock", "state": "off"}, "style": "direct", "batch": "door.safety/hi/2", "src": "llm"}
+{"text": "Unlock when I walk up", "lang": "en", "intent": "door.extras", "slots": {"feature": "approach_unlock"}, "style": "direct", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "Lock when I walk away", "lang": "en", "intent": "door.extras", "slots": {"feature": "walkaway_lock"}, "style": "direct", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "Pop the door handles out", "lang": "en", "intent": "door.extras", "slots": {"feature": "handle_present"}, "style": "direct", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "Rear sunshade down", "lang": "en", "intent": "door.extras", "slots": {"feature": "rear_shade"}, "style": "direct", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "Please pull the cargo cover", "lang": "en", "intent": "door.extras", "slots": {"feature": "cargo_cover"}, "style": "polite", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "Zara open the left sliding door na", "lang": "en", "intent": "door.extras", "slots": {"feature": "sliding_left"}, "style": "polite", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "Kindly shut the right slider", "lang": "en", "intent": "door.extras", "slots": {"feature": "sliding_right"}, "style": "polite", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "Please drop the lower tailgate", "lang": "en", "intent": "door.extras", "slots": {"feature": "tailgate_lower"}, "style": "polite", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "approach unlock", "lang": "en", "intent": "door.extras", "slots": {"feature": "approach_unlock"}, "style": "stt", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "hmm handles out", "lang": "en", "intent": "door.extras", "slots": {"feature": "handle_present"}, "style": "stt", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "rear shade up", "lang": "en", "intent": "door.extras", "slots": {"feature": "rear_shade"}, "style": "stt", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "cargo cover uh across", "lang": "en", "intent": "door.extras", "slots": {"feature": "cargo_cover"}, "style": "stt", "batch": "door.extras/en/1", "src": "llm"}
+{"text": "paas aate hi unlock", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "approach_unlock"}, "style": "direct", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "door jaate hi lock", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "walkaway_lock"}, "style": "direct", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "handle bahar nikaal", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "handle_present"}, "style": "direct", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "pichla parda neeche", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "rear_shade"}, "style": "direct", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "please cargo cover khinch do", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "cargo_cover"}, "style": "polite", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "zara left sliding door khol do na", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "sliding_left"}, "style": "polite", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "kya right slider band kar doge", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "sliding_right"}, "style": "polite", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "please neeche wala tailgate gira do", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "tailgate_lower"}, "style": "polite", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "approach pe unlock", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "approach_unlock"}, "style": "stt", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "hmm handle bahar", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "handle_present"}, "style": "stt", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "pichla shade upar", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "rear_shade"}, "style": "stt", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "cargo cover uh kheench", "lang": "hinglish", "intent": "door.extras", "slots": {"feature": "cargo_cover"}, "style": "stt", "batch": "door.extras/hinglish/1", "src": "llm"}
+{"text": "पास आते ही अनलॉक", "lang": "hi", "intent": "door.extras", "slots": {"feature": "approach_unlock"}, "style": "direct", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "दूर जाते ही लॉक", "lang": "hi", "intent": "door.extras", "slots": {"feature": "walkaway_lock"}, "style": "direct", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "हैंडल बाहर निकाल", "lang": "hi", "intent": "door.extras", "slots": {"feature": "handle_present"}, "style": "direct", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "पिछला परदा नीचे", "lang": "hi", "intent": "door.extras", "slots": {"feature": "rear_shade"}, "style": "direct", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "प्लीज़ सामान का कवर खींच दो", "lang": "hi", "intent": "door.extras", "slots": {"feature": "cargo_cover"}, "style": "polite", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "ज़रा बायाँ स्लाइडिंग दरवाज़ा खोल दो ना", "lang": "hi", "intent": "door.extras", "slots": {"feature": "sliding_left"}, "style": "polite", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "क्या दायाँ स्लाइडर बंद कर दोगे", "lang": "hi", "intent": "door.extras", "slots": {"feature": "sliding_right"}, "style": "polite", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "प्लीज़ नीचे वाला टेलगेट गिरा दो", "lang": "hi", "intent": "door.extras", "slots": {"feature": "tailgate_lower"}, "style": "polite", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "पास आने पर अनलॉक", "lang": "hi", "intent": "door.extras", "slots": {"feature": "approach_unlock"}, "style": "stt", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "हम्म हैंडल बाहर", "lang": "hi", "intent": "door.extras", "slots": {"feature": "handle_present"}, "style": "stt", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "पिछला शेड ऊपर", "lang": "hi", "intent": "door.extras", "slots": {"feature": "rear_shade"}, "style": "stt", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "कार्गो कवर अरे खींच", "lang": "hi", "intent": "door.extras", "slots": {"feature": "cargo_cover"}, "style": "stt", "batch": "door.extras/hi/1", "src": "llm"}
+{"text": "Slide my seat forward", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "direct", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Move the passenger seat back", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "direct", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Raise my seat", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "up"}, "style": "direct", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Drop the left seat", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "direct", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Seat back", "lang": "en", "intent": "seat.move", "slots": {"direction": "back"}, "style": "direct", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Please slide me forward", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "polite", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Zara move the passenger seat up na", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "polite", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Kindly lower my seat", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "down"}, "style": "polite", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Would you shift the left seat back", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "polite", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Please bring the seat down", "lang": "en", "intent": "seat.move", "slots": {"direction": "down"}, "style": "polite", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "my seat forward", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "stt", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "hmm passenger seat back", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "stt", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "seat up", "lang": "en", "intent": "seat.move", "slots": {"direction": "up"}, "style": "stt", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "left seat uh down", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "stt", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "A bit further forward, mine", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "relative", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "More back for the passenger", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "relative", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Higher, my seat", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "up"}, "style": "relative", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Lower than this", "lang": "en", "intent": "seat.move", "slots": {"direction": "down"}, "style": "relative", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Driver seat, forward", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Passenger seat up", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "My side, back", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "back"}, "style": "zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "The left seat, down", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Forward", "lang": "en", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "unspecified_zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Back", "lang": "en", "intent": "seat.move", "slots": {"direction": "back"}, "style": "unspecified_zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Up", "lang": "en", "intent": "seat.move", "slots": {"direction": "up"}, "style": "unspecified_zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Down", "lang": "en", "intent": "seat.move", "slots": {"direction": "down"}, "style": "unspecified_zone", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "My feet don't reach the pedals", "lang": "en", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "The wheel feels miles away", "lang": "en", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Knees are in the dashboard", "lang": "en", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "I'm sitting too high", "lang": "en", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/en/1", "src": "llm"}
+{"text": "Please raise the passenger seat", "lang": "en", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "polite", "batch": "seat.move/en/2", "src": "llm"}
+{"text": "seat back haan", "lang": "en", "intent": "seat.move", "slots": {"direction": "back"}, "style": "stt", "batch": "seat.move/en/2", "src": "llm"}
+{"text": "Further forward", "lang": "en", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "relative", "batch": "seat.move/en/2", "src": "llm"}
+{"text": "My seat, down", "lang": "en", "intent": "seat.move", "slots": {"seat": "driver", "direction": "down"}, "style": "zone", "batch": "seat.move/en/2", "src": "llm"}
+{"text": "Just forward", "lang": "en", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "unspecified_zone", "batch": "seat.move/en/2", "src": "llm"}
+{"text": "meri seat aage sarka", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "direct", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "passenger seat peeche kar", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "direct", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "meri seat upar utha", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "up"}, "style": "direct", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "left seat neeche kar", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "direct", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "seat peeche", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "back"}, "style": "direct", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "please mujhe aage sarka do", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "polite", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "zara passenger seat upar kar do na", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "polite", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "kya meri seat neeche kar doge", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "down"}, "style": "polite", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "zara left seat peeche kar dijiye", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "polite", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "please seat neeche le jao", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "down"}, "style": "polite", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "meri seat aage", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "stt", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "hmm passenger peeche", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "stt", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "seat upar", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "up"}, "style": "stt", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "left seat uh neeche", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "stt", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "meri aur aage", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "relative", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "passenger aur peeche", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "relative", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "meri seat aur oonchi", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "up"}, "style": "relative", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "is se neeche", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "down"}, "style": "relative", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "driver seat aage ki taraf", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "passenger seat upar", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "meri side peeche", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "back"}, "style": "zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "bayi seat neeche", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "aage", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "unspecified_zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "peeche", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "back"}, "style": "unspecified_zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "upar", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "up"}, "style": "unspecified_zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "neeche", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "down"}, "style": "unspecified_zone", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "pair pedal tak nahi ja rahe", "lang": "hinglish", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "steering bahut door lag raha hai", "lang": "hinglish", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "ghutne dashboard mein ghus rahe", "lang": "hinglish", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "bahut ooncha baitha hoon", "lang": "hinglish", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hinglish/1", "src": "llm"}
+{"text": "please passenger seat upar karo", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "polite", "batch": "seat.move/hinglish/2", "src": "llm"}
+{"text": "seat peeche haan", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "back"}, "style": "stt", "batch": "seat.move/hinglish/2", "src": "llm"}
+{"text": "aur aage", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "relative", "batch": "seat.move/hinglish/2", "src": "llm"}
+{"text": "meri seat neeche", "lang": "hinglish", "intent": "seat.move", "slots": {"seat": "driver", "direction": "down"}, "style": "zone", "batch": "seat.move/hinglish/2", "src": "llm"}
+{"text": "bas aage", "lang": "hinglish", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "unspecified_zone", "batch": "seat.move/hinglish/2", "src": "llm"}
+{"text": "मेरी सीट आगे सरका", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "direct", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "पैसेंजर की सीट पीछे कर", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "direct", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "मेरी सीट ऊपर उठा", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "up"}, "style": "direct", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "बाईं सीट नीचे कर", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "direct", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "सीट पीछे", "lang": "hi", "intent": "seat.move", "slots": {"direction": "back"}, "style": "direct", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "प्लीज़ मुझे आगे सरका दो", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "polite", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "ज़रा पैसेंजर की सीट ऊपर कर दो ना", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "polite", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "क्या मेरी सीट नीचे कर दोगे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "down"}, "style": "polite", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "ज़रा बाईं सीट पीछे कर दीजिए", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "polite", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "प्लीज़ सीट नीचे ले जाओ", "lang": "hi", "intent": "seat.move", "slots": {"direction": "down"}, "style": "polite", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "मेरी सीट आगे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "stt", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "हम्म पैसेंजर पीछे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "stt", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "सीट ऊपर", "lang": "hi", "intent": "seat.move", "slots": {"direction": "up"}, "style": "stt", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "बाईं सीट अरे नीचे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "stt", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "मेरी और आगे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "relative", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "पैसेंजर और पीछे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "back"}, "style": "relative", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "मेरी सीट और ऊँची", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "up"}, "style": "relative", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "इससे नीचे", "lang": "hi", "intent": "seat.move", "slots": {"direction": "down"}, "style": "relative", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "ड्राइवर सीट आगे की तरफ", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "forward"}, "style": "zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "पैसेंजर सीट ऊपर", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "मेरी तरफ पीछे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "back"}, "style": "zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "बाईं सीट नीचे की तरफ", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "down"}, "style": "zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "आगे", "lang": "hi", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "unspecified_zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "पीछे", "lang": "hi", "intent": "seat.move", "slots": {"direction": "back"}, "style": "unspecified_zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "ऊपर", "lang": "hi", "intent": "seat.move", "slots": {"direction": "up"}, "style": "unspecified_zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "नीचे", "lang": "hi", "intent": "seat.move", "slots": {"direction": "down"}, "style": "unspecified_zone", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "पैर पैडल तक नहीं जा रहे", "lang": "hi", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "स्टीयरिंग बहुत दूर लग रहा है", "lang": "hi", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "घुटने डैशबोर्ड में घुस रहे", "lang": "hi", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "बहुत ऊँचा बैठा हूँ", "lang": "hi", "intent": "seat.move", "slots": {}, "style": "feeling", "batch": "seat.move/hi/1", "src": "llm"}
+{"text": "प्लीज़ पैसेंजर की सीट ऊपर करो", "lang": "hi", "intent": "seat.move", "slots": {"seat": "passenger", "direction": "up"}, "style": "polite", "batch": "seat.move/hi/2", "src": "llm"}
+{"text": "सीट पीछे हाँ", "lang": "hi", "intent": "seat.move", "slots": {"direction": "back"}, "style": "stt", "batch": "seat.move/hi/2", "src": "llm"}
+{"text": "और आगे", "lang": "hi", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "relative", "batch": "seat.move/hi/2", "src": "llm"}
+{"text": "मेरी सीट नीचे", "lang": "hi", "intent": "seat.move", "slots": {"seat": "driver", "direction": "down"}, "style": "zone", "batch": "seat.move/hi/2", "src": "llm"}
+{"text": "बस आगे", "lang": "hi", "intent": "seat.move", "slots": {"direction": "forward"}, "style": "unspecified_zone", "batch": "seat.move/hi/2", "src": "llm"}
+{"text": "Recline my seat", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "direct", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Sit the passenger upright", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "direct", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Tip my backrest back", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "direct", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Straighten the left seat", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "direct", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Recline", "lang": "en", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "direct", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Sit up", "lang": "en", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "direct", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Please recline my seat", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "polite", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Zara make the passenger seat upright na", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "polite", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Kindly lean me back", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "polite", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Would you straighten the left backrest", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "polite", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Please sit the seat up", "lang": "en", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "polite", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Zara recline a bit yaar", "lang": "en", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "polite", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "my seat recline", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "stt", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "hmm passenger upright", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "stt", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "lean back", "lang": "en", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "stt", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "left seat uh straight", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "stt", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "sit upright", "lang": "en", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "stt", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "recline haan", "lang": "en", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "stt", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "More reclined, mine", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "relative", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "More upright for the passenger", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "relative", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Further back on the backrest", "lang": "en", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "relative", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Straighter than this", "lang": "en", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "relative", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Lean further, my seat", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "relative", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Sit more upright", "lang": "en", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "relative", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "My back is aching", "lang": "en", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "I want a rest", "lang": "en", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Lumbar is killing me", "lang": "en", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Too slumped to see the road", "lang": "en", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "My neck is craning", "lang": "en", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "This angle is tiring", "lang": "en", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/en/1", "src": "llm"}
+{"text": "Please straighten my backrest", "lang": "en", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "upright"}, "style": "polite", "batch": "seat.recline/en/2", "src": "llm"}
+{"text": "passenger lean back matlab", "lang": "en", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "recline_more"}, "style": "stt", "batch": "seat.recline/en/2", "src": "llm"}
+{"text": "A bit more reclined", "lang": "en", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "relative", "batch": "seat.recline/en/2", "src": "llm"}
+{"text": "Back feels locked up", "lang": "en", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/en/2", "src": "llm"}
+{"text": "Sit the seat upright", "lang": "en", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "direct", "batch": "seat.recline/en/2", "src": "llm"}
+{"text": "meri seat jhuka", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "direct", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "passenger ko seedha bitha", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "direct", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "meri backrest peeche jhuka de", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "direct", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "left seat seedhi kar", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "direct", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "jhuka de", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "direct", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "seedha ho ja", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "direct", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "please meri seat jhuka do", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "polite", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "zara passenger seedha kar do na", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "polite", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "kya mujhe peeche jhuka doge", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "polite", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "zara left backrest seedha kar dijiye", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "polite", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "please backrest seedhi kar lo", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "polite", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "zara thoda jhuka do yaar", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "polite", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "meri seat jhuki", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "hmm passenger seedha", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "stt", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "peeche jhuk", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "left seat uh seedhi", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "stt", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "seedha baith", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "stt", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "jhuka haan", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "meri aur jhuki", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "passenger aur seedha", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "relative", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "backrest aur peeche", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "is se zyada seedha", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "relative", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "meri seat aur let", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "aur upright", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "relative", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "kamar mein dard hai", "lang": "hinglish", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "aaram chahiye", "lang": "hinglish", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "peeth akdi hui hai", "lang": "hinglish", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "sadak dekhne ko gardan jhuki hai", "lang": "hinglish", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "gardan thak gayi", "lang": "hinglish", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "yeh angle thaka raha hai", "lang": "hinglish", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hinglish/1", "src": "llm"}
+{"text": "please meri backrest seedhi kar do", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "upright"}, "style": "polite", "batch": "seat.recline/hinglish/2", "src": "llm"}
+{"text": "passenger peeche jhuk matlab", "lang": "hinglish", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hinglish/2", "src": "llm"}
+{"text": "aur jhuka hua", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hinglish/2", "src": "llm"}
+{"text": "peeth jam si hai", "lang": "hinglish", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hinglish/2", "src": "llm"}
+{"text": "seat seedha kar", "lang": "hinglish", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "direct", "batch": "seat.recline/hinglish/2", "src": "llm"}
+{"text": "मेरी सीट झुका", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "direct", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "पैसेंजर को सीधा बिठा", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "direct", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "मेरी बैकरेस्ट पीछे झुका दे", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "direct", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "बाईं सीट सीधी कर", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "direct", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "झुका दे", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "direct", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "सीधा हो जा", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "direct", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरी सीट झुका दो", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "polite", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "ज़रा पैसेंजर सीधा कर दो ना", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "polite", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "क्या मुझे पीछे झुका दोगे", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "polite", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "ज़रा बाईं बैकरेस्ट सीधी कर दीजिए", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "polite", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "प्लीज़ बैकरेस्ट सीधी कर लो", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "polite", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "ज़रा थोड़ा झुका दो यार", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "polite", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "मेरी सीट झुकी", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "हम्म पैसेंजर सीधा", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "stt", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "पीछे झुक", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "बाईं सीट अरे सीधी", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "stt", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "सीधा बैठ", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "stt", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "झुका हाँ", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "मेरी और झुकी", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "पैसेंजर और सीधा", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "upright"}, "style": "relative", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "बैकरेस्ट और पीछे", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "इससे ज़्यादा सीधा", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "relative", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "मेरी सीट और लेट", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "और सीधा", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "relative", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "कमर में दर्द है", "lang": "hi", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "आराम चाहिए", "lang": "hi", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "पीठ अकड़ी हुई है", "lang": "hi", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "सड़क देखने को गरदन झुकी है", "lang": "hi", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "गरदन थक गई", "lang": "hi", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "यह कोण थका रहा है", "lang": "hi", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरी बैकरेस्ट सीधी कर दो", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "driver", "direction": "upright"}, "style": "polite", "batch": "seat.recline/hi/2", "src": "llm"}
+{"text": "पैसेंजर पीछे झुक मतलब", "lang": "hi", "intent": "seat.recline", "slots": {"seat": "passenger", "direction": "recline_more"}, "style": "stt", "batch": "seat.recline/hi/2", "src": "llm"}
+{"text": "और झुका हुआ", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "recline_more"}, "style": "relative", "batch": "seat.recline/hi/2", "src": "llm"}
+{"text": "पीठ जमी सी है", "lang": "hi", "intent": "seat.recline", "slots": {}, "style": "feeling", "batch": "seat.recline/hi/2", "src": "llm"}
+{"text": "सीट सीधा कर", "lang": "hi", "intent": "seat.recline", "slots": {"direction": "upright"}, "style": "direct", "batch": "seat.recline/hi/2", "src": "llm"}
+{"text": "Heat my seat", "lang": "en", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Seat heater off", "lang": "en", "intent": "seat.heat", "slots": {"state": "off"}, "style": "direct", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Passenger seat heat on", "lang": "en", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Warm the rear left seat", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "direct", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Rear right heater off", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "direct", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Please heat my seat", "lang": "en", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "polite", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Zara turn the passenger heater off na", "lang": "en", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "polite", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Kindly warm the back left seat", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "polite", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Please set my seat heat to 2", "lang": "en", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on", "level": 2}, "style": "polite", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Zara stop the rear right heater yaar", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "polite", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "my seat heat on", "lang": "en", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "stt", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "hmm passenger heater off", "lang": "en", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "rear left warm", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "stt", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "seat heat two", "lang": "en", "intent": "seat.heat", "slots": {"state": "on", "level": 2}, "style": "stt", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "back right heater off", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "stt", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "My seat heat level 3", "lang": "en", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Passenger seat heater at one", "lang": "en", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on", "level": 1}, "style": "absolute", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Rear left on level two", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on", "level": 2}, "style": "absolute", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Heat level 1", "lang": "en", "intent": "seat.heat", "slots": {"state": "on", "level": 1}, "style": "absolute", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Rear right heater level 3", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Don't heat my seat", "lang": "en", "intent": "seat.heat", "slots": {"seat": "driver", "state": "off"}, "style": "negation", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Don't turn the passenger heater off", "lang": "en", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on"}, "style": "negation", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Leave the rear left cold", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "off"}, "style": "negation", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Don't kill the seat heater", "lang": "en", "intent": "seat.heat", "slots": {"state": "on"}, "style": "negation", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Keep the rear right heater off", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "negation", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "The cushion is icy", "lang": "en", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "My back is sweating into the seat", "lang": "en", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Seat feels like stone", "lang": "en", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Too hot under me", "lang": "en", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Legs are cold on the seat", "lang": "en", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/en/1", "src": "llm"}
+{"text": "Please heat the rear right to 1", "lang": "en", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "on", "level": 1}, "style": "polite", "batch": "seat.heat/en/2", "src": "llm"}
+{"text": "seat heat three haan", "lang": "en", "intent": "seat.heat", "slots": {"state": "on", "level": 3}, "style": "stt", "batch": "seat.heat/en/2", "src": "llm"}
+{"text": "Cushion is freezing", "lang": "en", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/en/2", "src": "llm"}
+{"text": "Level two on mine", "lang": "en", "intent": "seat.heat", "slots": {"seat": "driver", "level": 2}, "style": "absolute", "batch": "seat.heat/en/2", "src": "llm"}
+{"text": "Passenger seat heat off", "lang": "en", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "direct", "batch": "seat.heat/en/2", "src": "llm"}
+{"text": "meri seat garam kar", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "seat ki heater band kar", "lang": "hinglish", "intent": "seat.heat", "slots": {"state": "off"}, "style": "direct", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "passenger seat heat on kar", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche left seat garam", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "direct", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche right heater band", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "direct", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "please meri seat garam kar do", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "polite", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "zara passenger heater band kar do na", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "polite", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "kya peeche left garam kar doge", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "polite", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "please meri heat 2 pe rakh do", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on", "level": 2}, "style": "polite", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "zara peeche right heater rok do yaar", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "polite", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "meri seat heat on", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "stt", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "hmm passenger heater band", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche left garam", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "stt", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "garmi level two", "lang": "hinglish", "intent": "seat.heat", "slots": {"state": "on", "level": 2}, "style": "stt", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche right heater band hai", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "stt", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "meri heat level teen", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "passenger heater ek pe", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on", "level": 1}, "style": "absolute", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche left level do", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_left", "level": 2}, "style": "absolute", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "heat level ek", "lang": "hinglish", "intent": "seat.heat", "slots": {"state": "on", "level": 1}, "style": "absolute", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche right level teen", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_right", "level": 3}, "style": "absolute", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "meri seat garam mat kar", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "driver", "state": "off"}, "style": "negation", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "passenger heater band mat karna", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on"}, "style": "negation", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche left thandi rehne do", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "off"}, "style": "negation", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "seat heater band mat karo", "lang": "hinglish", "intent": "seat.heat", "slots": {"state": "on"}, "style": "negation", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeche right heater band hi rahe", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "negation", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "gaadi ki seat barf hai", "lang": "hinglish", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "peeth pasine se geeli hai", "lang": "hinglish", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "seat paththar jaisi hai", "lang": "hinglish", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "neeche se bahut garmi", "lang": "hinglish", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "pair seat pe thande hain", "lang": "hinglish", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hinglish/1", "src": "llm"}
+{"text": "please peeche right heat ek pe", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "on", "level": 1}, "style": "polite", "batch": "seat.heat/hinglish/2", "src": "llm"}
+{"text": "seat heat teen haan", "lang": "hinglish", "intent": "seat.heat", "slots": {"state": "on", "level": 3}, "style": "stt", "batch": "seat.heat/hinglish/2", "src": "llm"}
+{"text": "cushion jam gaya hai", "lang": "hinglish", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hinglish/2", "src": "llm"}
+{"text": "meri pe level do", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "driver", "level": 2}, "style": "absolute", "batch": "seat.heat/hinglish/2", "src": "llm"}
+{"text": "passenger heat band", "lang": "hinglish", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "direct", "batch": "seat.heat/hinglish/2", "src": "llm"}
+{"text": "मेरी सीट गर्म कर", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "सीट की हीटर बंद कर", "lang": "hi", "intent": "seat.heat", "slots": {"state": "off"}, "style": "direct", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पैसेंजर की सीट हीट चालू", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे बाईं सीट गर्म", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "direct", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे दाईं हीटर बंद", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "direct", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरी सीट गर्म कर दो", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "polite", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "ज़रा पैसेंजर हीटर बंद कर दो ना", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "polite", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "क्या पीछे बाईं गर्म कर दोगे", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "polite", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरी हीट दो पर रख दो", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on", "level": 2}, "style": "polite", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे दाईं हीटर रोक दो यार", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "polite", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "मेरी सीट हीट चालू", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on"}, "style": "stt", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "हम्म पैसेंजर हीटर बंद", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे बाईं गर्म", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "on"}, "style": "stt", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "सीट की हीट लेवल दो", "lang": "hi", "intent": "seat.heat", "slots": {"state": "on", "level": 2}, "style": "stt", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे दाईं हीटर बंद है", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "stt", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "मेरी हीट स्तर तीन", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "driver", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पैसेंजर हीटर एक पर", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on", "level": 1}, "style": "absolute", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे बाईं स्तर दो", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_left", "level": 2}, "style": "absolute", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "हीट स्तर एक", "lang": "hi", "intent": "seat.heat", "slots": {"state": "on", "level": 1}, "style": "absolute", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे दाईं स्तर तीन", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_right", "level": 3}, "style": "absolute", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "मेरी सीट गर्म मत कर", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "driver", "state": "off"}, "style": "negation", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पैसेंजर हीटर बंद मत करना", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "on"}, "style": "negation", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे बाईं ठंडी रहने दो", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_left", "state": "off"}, "style": "negation", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "सीट हीटर बंद मत करो", "lang": "hi", "intent": "seat.heat", "slots": {"state": "on"}, "style": "negation", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीछे दाईं हीटर बंद ही रहे", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "off"}, "style": "negation", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "सीट बर्फ जैसी है", "lang": "hi", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पीठ पसीने से गीली है", "lang": "hi", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "सीट पत्थर जैसी है", "lang": "hi", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "नीचे से बहुत गर्मी", "lang": "hi", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "पैर सीट पर ठंडे हैं", "lang": "hi", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे दाईं हीट एक पर", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "rear_right", "state": "on", "level": 1}, "style": "polite", "batch": "seat.heat/hi/2", "src": "llm"}
+{"text": "सीट हीट तीन हाँ", "lang": "hi", "intent": "seat.heat", "slots": {"state": "on", "level": 3}, "style": "stt", "batch": "seat.heat/hi/2", "src": "llm"}
+{"text": "कुशन जम गया है", "lang": "hi", "intent": "seat.heat", "slots": {}, "style": "feeling", "batch": "seat.heat/hi/2", "src": "llm"}
+{"text": "मेरी पर स्तर दो", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "driver", "level": 2}, "style": "absolute", "batch": "seat.heat/hi/2", "src": "llm"}
+{"text": "पैसेंजर हीट बंद", "lang": "hi", "intent": "seat.heat", "slots": {"seat": "passenger", "state": "off"}, "style": "direct", "batch": "seat.heat/hi/2", "src": "llm"}
+{"text": "Vent my seat", "lang": "en", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Seat fan off", "lang": "en", "intent": "seat.vent", "slots": {"state": "off"}, "style": "direct", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Passenger seat vent on", "lang": "en", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Cool the rear left seat", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "direct", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Rear right vent off", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "direct", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Please vent my seat", "lang": "en", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "polite", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Zara turn the passenger vent off na", "lang": "en", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "polite", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Kindly air the back left seat", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "polite", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Please set my seat vent to 2", "lang": "en", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on", "level": 2}, "style": "polite", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Zara stop the rear right vent yaar", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "polite", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "my seat vent on", "lang": "en", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "stt", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "hmm passenger vent off", "lang": "en", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "rear left air", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "stt", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "seat vent two", "lang": "en", "intent": "seat.vent", "slots": {"state": "on", "level": 2}, "style": "stt", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "back right vent off", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "stt", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "My seat vent level 3", "lang": "en", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Passenger vent at one", "lang": "en", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on", "level": 1}, "style": "absolute", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Rear left vent level two", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on", "level": 2}, "style": "absolute", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Vent level 1", "lang": "en", "intent": "seat.vent", "slots": {"state": "on", "level": 1}, "style": "absolute", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Rear right vent level 3", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Don't vent my seat", "lang": "en", "intent": "seat.vent", "slots": {"seat": "driver", "state": "off"}, "style": "negation", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Don't turn the passenger vent off", "lang": "en", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on"}, "style": "negation", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Leave the rear left still", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "off"}, "style": "negation", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Don't kill the seat fan", "lang": "en", "intent": "seat.vent", "slots": {"state": "on"}, "style": "negation", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Keep the rear right vent off", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "negation", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "My back is soaked", "lang": "en", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "The seat is clammy", "lang": "en", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Shirt stuck to the cushion", "lang": "en", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Air on my back is too much", "lang": "en", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Sweat on the seat", "lang": "en", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/en/1", "src": "llm"}
+{"text": "Please vent the rear right at 1", "lang": "en", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "on", "level": 1}, "style": "polite", "batch": "seat.vent/en/2", "src": "llm"}
+{"text": "seat vent three haan", "lang": "en", "intent": "seat.vent", "slots": {"state": "on", "level": 3}, "style": "stt", "batch": "seat.vent/en/2", "src": "llm"}
+{"text": "Back is dripping", "lang": "en", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/en/2", "src": "llm"}
+{"text": "Level two vent on mine", "lang": "en", "intent": "seat.vent", "slots": {"seat": "driver", "level": 2}, "style": "absolute", "batch": "seat.vent/en/2", "src": "llm"}
+{"text": "Passenger vent off", "lang": "en", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "direct", "batch": "seat.vent/en/2", "src": "llm"}
+{"text": "meri seat ki hawa chalu", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "seat fan band kar", "lang": "hinglish", "intent": "seat.vent", "slots": {"state": "off"}, "style": "direct", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "passenger seat vent on kar", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche left seat hawa", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "direct", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche right vent band", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "direct", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "please meri seat vent on kar do", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "polite", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "zara passenger vent band kar do na", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "polite", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "kya peeche left hawa kar doge", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "polite", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "please meri vent 2 pe rakh do", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on", "level": 2}, "style": "polite", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "zara peeche right vent rok do yaar", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "polite", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "meri seat vent on", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "stt", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "hmm passenger vent band", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche left hawa", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "stt", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "seat ki hawa two", "lang": "hinglish", "intent": "seat.vent", "slots": {"state": "on", "level": 2}, "style": "stt", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche right vent band hai", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "stt", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "meri vent level teen", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "passenger vent ek pe", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on", "level": 1}, "style": "absolute", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche left vent do", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_left", "level": 2}, "style": "absolute", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "vent level ek", "lang": "hinglish", "intent": "seat.vent", "slots": {"state": "on", "level": 1}, "style": "absolute", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche right vent teen", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_right", "level": 3}, "style": "absolute", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "meri seat hawa mat chala", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "driver", "state": "off"}, "style": "negation", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "passenger vent band mat karna", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on"}, "style": "negation", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche left hawa band rehne do", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "off"}, "style": "negation", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "seat fan band mat karo", "lang": "hinglish", "intent": "seat.vent", "slots": {"state": "on"}, "style": "negation", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeche right vent band hi rahe", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "negation", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeth geeli ho gayi hai", "lang": "hinglish", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "seat chipchipi hai", "lang": "hinglish", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "shirt cushion se chipki hai", "lang": "hinglish", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "peeth pe hawa zyada hai", "lang": "hinglish", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "seat pe pasina hai", "lang": "hinglish", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hinglish/1", "src": "llm"}
+{"text": "please peeche right vent ek pe", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "on", "level": 1}, "style": "polite", "batch": "seat.vent/hinglish/2", "src": "llm"}
+{"text": "seat vent teen haan", "lang": "hinglish", "intent": "seat.vent", "slots": {"state": "on", "level": 3}, "style": "stt", "batch": "seat.vent/hinglish/2", "src": "llm"}
+{"text": "peeth tapak rahi hai", "lang": "hinglish", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hinglish/2", "src": "llm"}
+{"text": "meri vent level do", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "driver", "level": 2}, "style": "absolute", "batch": "seat.vent/hinglish/2", "src": "llm"}
+{"text": "passenger vent band", "lang": "hinglish", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "direct", "batch": "seat.vent/hinglish/2", "src": "llm"}
+{"text": "मेरी सीट की हवा चालू", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "सीट का पंखा बंद कर", "lang": "hi", "intent": "seat.vent", "slots": {"state": "off"}, "style": "direct", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पैसेंजर की सीट वेंट चालू", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे बाईं सीट हवा", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "direct", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे दाईं वेंट बंद", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "direct", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरी सीट वेंट चालू कर दो", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "polite", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "ज़रा पैसेंजर वेंट बंद कर दो ना", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "polite", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "क्या पीछे बाईं हवा कर दोगे", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "polite", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरी वेंट दो पर रख दो", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on", "level": 2}, "style": "polite", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे दाईं वेंट रोक दो यार", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "polite", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "मेरी सीट वेंट चालू", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on"}, "style": "stt", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "हम्म पैसेंजर वेंट बंद", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे बाईं हवा", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "on"}, "style": "stt", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "सीट की हवा लेवल दो", "lang": "hi", "intent": "seat.vent", "slots": {"state": "on", "level": 2}, "style": "stt", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे दाईं वेंट बंद है", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "stt", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "मेरी वेंट स्तर तीन", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "driver", "state": "on", "level": 3}, "style": "absolute", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पैसेंजर वेंट एक पर", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on", "level": 1}, "style": "absolute", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे बाईं वेंट लेवल दो", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_left", "level": 2}, "style": "absolute", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "वेंट स्तर एक", "lang": "hi", "intent": "seat.vent", "slots": {"state": "on", "level": 1}, "style": "absolute", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे दाईं वेंट तीन", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_right", "level": 3}, "style": "absolute", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "मेरी सीट हवा मत चला", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "driver", "state": "off"}, "style": "negation", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पैसेंजर वेंट बंद मत करना", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "on"}, "style": "negation", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे बाईं हवा बंद रहने दो", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_left", "state": "off"}, "style": "negation", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "सीट पंखा बंद मत करो", "lang": "hi", "intent": "seat.vent", "slots": {"state": "on"}, "style": "negation", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीछे दाईं वेंट बंद ही रहे", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "off"}, "style": "negation", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीठ गीली हो गई है", "lang": "hi", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "सीट चिपचिपी है", "lang": "hi", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "कमीज़ कुशन से चिपकी है", "lang": "hi", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "पीठ पर हवा ज़्यादा है", "lang": "hi", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "सीट पर पसीना है", "lang": "hi", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे दाईं वेंट एक पर", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "rear_right", "state": "on", "level": 1}, "style": "polite", "batch": "seat.vent/hi/2", "src": "llm"}
+{"text": "सीट वेंट तीन हाँ", "lang": "hi", "intent": "seat.vent", "slots": {"state": "on", "level": 3}, "style": "stt", "batch": "seat.vent/hi/2", "src": "llm"}
+{"text": "पीठ टपक रही है", "lang": "hi", "intent": "seat.vent", "slots": {}, "style": "feeling", "batch": "seat.vent/hi/2", "src": "llm"}
+{"text": "मेरी वेंट स्तर दो", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "driver", "level": 2}, "style": "absolute", "batch": "seat.vent/hi/2", "src": "llm"}
+{"text": "पैसेंजर वेंट बंद", "lang": "hi", "intent": "seat.vent", "slots": {"seat": "passenger", "state": "off"}, "style": "direct", "batch": "seat.vent/hi/2", "src": "llm"}
+{"text": "Recall memory 1", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Load position two", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Go to seat 3", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Save this position", "lang": "en", "intent": "seat.memory", "slots": {"op": "save"}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Store it as memory 2", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Save as one", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 1}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Easy entry", "lang": "en", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Exit position", "lang": "en", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Remember this as 3", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Bring back my seat", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall"}, "style": "direct", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Please recall memory two", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Zara load position 1 na", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Kindly save this as memory 3", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Please store the seat", "lang": "en", "intent": "seat.memory", "slots": {"op": "save"}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Would you set easy entry", "lang": "en", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Zara go to seat three yaar", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Can you save it as two", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Please move for me to get out", "lang": "en", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Kindly recall position one", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Please keep this pose", "lang": "en", "intent": "seat.memory", "slots": {"op": "save"}, "style": "polite", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "memory one", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "hmm save as two", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "entry pose", "lang": "en", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "load seat uh three", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "store position", "lang": "en", "intent": "seat.memory", "slots": {"op": "save"}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "recall two haan", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "store as one", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 1}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "get out position", "lang": "en", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "memory three matlab", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "keep this seat", "lang": "en", "intent": "seat.memory", "slots": {"op": "save"}, "style": "stt", "batch": "seat.memory/en/1", "src": "llm"}
+{"text": "Please recall seat 2", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "polite", "batch": "seat.memory/en/2", "src": "llm"}
+{"text": "easy entry on er", "lang": "en", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/en/2", "src": "llm"}
+{"text": "save memory three", "lang": "en", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "stt", "batch": "seat.memory/en/2", "src": "llm"}
+{"text": "Load one", "lang": "en", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "direct", "batch": "seat.memory/en/2", "src": "llm"}
+{"text": "Save it", "lang": "en", "intent": "seat.memory", "slots": {"op": "save"}, "style": "direct", "batch": "seat.memory/en/2", "src": "llm"}
+{"text": "memory ek lao", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "position do load kar", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "seat teen pe ja", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "yeh position save kar", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save"}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "memory do mein rakh", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "ek pe save kar", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 1}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "easy entry laga", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "bahar nikalne wali position", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "teen pe yaad rakh", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "meri seat wapas la", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall"}, "style": "direct", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "please memory do recall karo", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "zara position 1 load kar do na", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "kya isko memory 3 pe save kar doge", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "please seat store kar do", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save"}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "zara easy entry laga dijiye", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "please seat teen pe le jao yaar", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "zara do pe save kar do", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "please nikalne ka position bana do", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "kindly position one wapas lao", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "please yeh pose rakh lo", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save"}, "style": "polite", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "memory ek", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "hmm do pe save", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "nikalne ka pose", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "seat teen uh load", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "position store", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save"}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "recall do haan", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "ek pe save", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 1}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "bahar nikalne do", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "memory teen matlab", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "yeh seat rakh", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save"}, "style": "stt", "batch": "seat.memory/hinglish/1", "src": "llm"}
+{"text": "please seat 2 recall karo", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "polite", "batch": "seat.memory/hinglish/2", "src": "llm"}
+{"text": "aasan entry on er", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/hinglish/2", "src": "llm"}
+{"text": "memory teen save", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "stt", "batch": "seat.memory/hinglish/2", "src": "llm"}
+{"text": "ek load kar", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "direct", "batch": "seat.memory/hinglish/2", "src": "llm"}
+{"text": "save kar de", "lang": "hinglish", "intent": "seat.memory", "slots": {"op": "save"}, "style": "direct", "batch": "seat.memory/hinglish/2", "src": "llm"}
+{"text": "मेमोरी एक लाओ", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "पोज़िशन दो लोड कर", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "सीट तीन पर जा", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "यह पोज़िशन सेव कर", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save"}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "मेमोरी दो में रख", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "एक पर सेव कर", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 1}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "ईज़ी एंट्री लगा", "lang": "hi", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "बाहर निकलने वाली पोज़िशन", "lang": "hi", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "तीन पर याद रख", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "मेरी सीट वापस ला", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall"}, "style": "direct", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेमोरी दो रिकॉल करो", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "ज़रा पोज़िशन एक लोड कर दो ना", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "क्या इसे मेमोरी तीन पर सेव कर दोगे", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "प्लीज़ सीट स्टोर कर दो", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save"}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "ज़रा ईज़ी एंट्री लगा दीजिए", "lang": "hi", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "प्लीज़ सीट तीन पर ले जाओ यार", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "ज़रा दो पर सेव कर दो", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "प्लीज़ निकलने की पोज़िशन बना दो", "lang": "hi", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "कृपया पोज़िशन एक वापस लाओ", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "प्लीज़ यह पोज़ रख लो", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save"}, "style": "polite", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "मेमोरी एक", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "हम्म दो पर सेव", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 2}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "निकलने का पोज़", "lang": "hi", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "सीट तीन अरे लोड", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "पोज़िशन स्टोर", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save"}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "नंबर दो रिकॉल हाँ", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "एक पर सेव", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 1}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "बाहर निकलने दो", "lang": "hi", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "मेमोरी तीन मतलब", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 3}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "यह सीट रख", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save"}, "style": "stt", "batch": "seat.memory/hi/1", "src": "llm"}
+{"text": "प्लीज़ सीट दो रिकॉल करो", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 2}, "style": "polite", "batch": "seat.memory/hi/2", "src": "llm"}
+{"text": "आसान एंट्री चालू ओह", "lang": "hi", "intent": "seat.memory", "slots": {"op": "easy_entry"}, "style": "stt", "batch": "seat.memory/hi/2", "src": "llm"}
+{"text": "मेमोरी तीन सेव", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save", "profile": 3}, "style": "stt", "batch": "seat.memory/hi/2", "src": "llm"}
+{"text": "एक लोड कर", "lang": "hi", "intent": "seat.memory", "slots": {"op": "recall", "profile": 1}, "style": "direct", "batch": "seat.memory/hi/2", "src": "llm"}
+{"text": "सेव कर दे", "lang": "hi", "intent": "seat.memory", "slots": {"op": "save"}, "style": "direct", "batch": "seat.memory/hi/2", "src": "llm"}
+{"text": "Slide my seat to 40", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "slide", "value": 40}, "style": "direct", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "Passenger height 60", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "height", "value": 60}, "style": "direct", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "My lumbar at 30", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "lumbar", "value": 30}, "style": "direct", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "Headrest 20 on the left seat", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "headrest", "value": 20}, "style": "direct", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "Please set my tilt to 50", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "tilt", "value": 50}, "style": "polite", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "Zara put the passenger recline at 70 na", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "recline", "value": 70}, "style": "polite", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "Kindly set my slide to 10", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "slide", "value": 10}, "style": "polite", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "Please raise the left lumbar to 80", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "lumbar", "value": 80}, "style": "polite", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "my height 45", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "height", "value": 45}, "style": "stt", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "hmm passenger tilt 25", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "tilt", "value": 25}, "style": "stt", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "headrest 90", "lang": "en", "intent": "seat.fine_adjust", "slots": {"part": "headrest", "value": 90}, "style": "stt", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "recline uh 15 on mine", "lang": "en", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "recline", "value": 15}, "style": "stt", "batch": "seat.fine_adjust/en/1", "src": "llm"}
+{"text": "meri seat slide 40", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "slide", "value": 40}, "style": "direct", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "passenger height 55", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "height", "value": 55}, "style": "direct", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "meri lumbar 35", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "lumbar", "value": 35}, "style": "direct", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "left seat headrest 22", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "headrest", "value": 22}, "style": "direct", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "please meri tilt 48 kar do", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "tilt", "value": 48}, "style": "polite", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "zara passenger recline 65 pe rakh do na", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "recline", "value": 65}, "style": "polite", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "kya mera slide 12 kar doge", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "slide", "value": 12}, "style": "polite", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "please left lumbar 75 kar dijiye", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "lumbar", "value": 75}, "style": "polite", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "meri height 42", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "height", "value": 42}, "style": "stt", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "hmm passenger tilt 28", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "tilt", "value": 28}, "style": "stt", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "headrest 88", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"part": "headrest", "value": 88}, "style": "stt", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "recline uh 18 meri", "lang": "hinglish", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "recline", "value": 18}, "style": "stt", "batch": "seat.fine_adjust/hinglish/1", "src": "llm"}
+{"text": "मेरी सीट स्लाइड चालीस", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "slide", "value": 40}, "style": "direct", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "पैसेंजर हाइट पचपन", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "height", "value": 55}, "style": "direct", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "मेरी लम्बर पैंतीस", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "lumbar", "value": 35}, "style": "direct", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "बाईं सीट हेडरेस्ट बाईस", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "headrest", "value": 22}, "style": "direct", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरी टिल्ट अड़तालीस कर दो", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "tilt", "value": 48}, "style": "polite", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "ज़रा पैसेंजर रिक्लाइन पैंसठ पर रख दो ना", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "recline", "value": 65}, "style": "polite", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "क्या मेरा स्लाइड बारह कर दोगे", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "slide", "value": 12}, "style": "polite", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "प्लीज़ बाईं लम्बर पचहत्तर कर दीजिए", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "lumbar", "value": 75}, "style": "polite", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "मेरी हाइट बयालीस", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "height", "value": 42}, "style": "stt", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "हम्म पैसेंजर टिल्ट अट्ठाईस", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "passenger", "part": "tilt", "value": 28}, "style": "stt", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "हेडरेस्ट अट्ठासी", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"part": "headrest", "value": 88}, "style": "stt", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "रिक्लाइन अरे अठारह मेरी", "lang": "hi", "intent": "seat.fine_adjust", "slots": {"seat": "driver", "part": "recline", "value": 18}, "style": "stt", "batch": "seat.fine_adjust/hi/1", "src": "llm"}
+{"text": "Massage my seat", "lang": "en", "intent": "seat.massage", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "Seat massage off", "lang": "en", "intent": "seat.massage", "slots": {"state": "off"}, "style": "direct", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "Passenger massage on", "lang": "en", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "Rear left massage off", "lang": "en", "intent": "seat.massage", "slots": {"seat": "rear_left", "state": "off"}, "style": "direct", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "Please start the rear right massage", "lang": "en", "intent": "seat.massage", "slots": {"seat": "rear_right", "state": "on"}, "style": "polite", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "Zara stop my massage na", "lang": "en", "intent": "seat.massage", "slots": {"seat": "driver", "state": "off"}, "style": "polite", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "Kindly massage the left seat", "lang": "en", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "on"}, "style": "polite", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "Please end the back left massage", "lang": "en", "intent": "seat.massage", "slots": {"seat": "rear_left", "state": "off"}, "style": "polite", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "massage on", "lang": "en", "intent": "seat.massage", "slots": {"state": "on"}, "style": "stt", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "hmm passenger massage off", "lang": "en", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "rear right massage", "lang": "en", "intent": "seat.massage", "slots": {"seat": "rear_right", "state": "on"}, "style": "stt", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "my massage uh stop", "lang": "en", "intent": "seat.massage", "slots": {"seat": "driver", "state": "off"}, "style": "stt", "batch": "seat.massage/en/1", "src": "llm"}
+{"text": "meri seat malish chalu", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "massage band", "lang": "hinglish", "intent": "seat.massage", "slots": {"state": "off"}, "style": "direct", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "passenger malish on", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "peeche left malish band", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "rear_left", "state": "off"}, "style": "direct", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "please peeche right malish chalu kar do", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "rear_right", "state": "on"}, "style": "polite", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "zara meri malish band kar do na", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "driver", "state": "off"}, "style": "polite", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "kya left seat malish kar doge", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "on"}, "style": "polite", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "please peeche left malish hata do", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "rear_left", "state": "off"}, "style": "polite", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "malish on", "lang": "hinglish", "intent": "seat.massage", "slots": {"state": "on"}, "style": "stt", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "hmm passenger malish band", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "peeche right malish", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "rear_right", "state": "on"}, "style": "stt", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "meri malish uh rok", "lang": "hinglish", "intent": "seat.massage", "slots": {"seat": "driver", "state": "off"}, "style": "stt", "batch": "seat.massage/hinglish/1", "src": "llm"}
+{"text": "मेरी सीट मालिश चालू", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "driver", "state": "on"}, "style": "direct", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "मालिश बंद", "lang": "hi", "intent": "seat.massage", "slots": {"state": "off"}, "style": "direct", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "पैसेंजर मालिश चालू", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "on"}, "style": "direct", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "पीछे बाईं मालिश बंद", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "rear_left", "state": "off"}, "style": "direct", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे दाईं मालिश चालू कर दो", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "rear_right", "state": "on"}, "style": "polite", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "ज़रा मेरी मालिश बंद कर दो ना", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "driver", "state": "off"}, "style": "polite", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "क्या बाईं सीट मालिश कर दोगे", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "on"}, "style": "polite", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे बाईं मालिश हटा दो", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "rear_left", "state": "off"}, "style": "polite", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "मालिश चालू", "lang": "hi", "intent": "seat.massage", "slots": {"state": "on"}, "style": "stt", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "हम्म पैसेंजर मालिश बंद", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "passenger", "state": "off"}, "style": "stt", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "पीछे दाईं मालिश", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "rear_right", "state": "on"}, "style": "stt", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "मेरी मालिश अरे रोक", "lang": "hi", "intent": "seat.massage", "slots": {"seat": "driver", "state": "off"}, "style": "stt", "batch": "seat.massage/hi/1", "src": "llm"}
+{"text": "Fold the rear left seat", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "fold"}, "style": "direct", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "Unfold the rear right", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "unfold"}, "style": "direct", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "Fold both back seats", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "direct", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "Put the back seats up", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "direct", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "Please fold the back right seat", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "fold"}, "style": "polite", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "Zara lift the rear left seat na", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "unfold"}, "style": "polite", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "Kindly drop both rear seats", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "polite", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "Please raise the whole back row", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "polite", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "fold rear left", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "fold"}, "style": "stt", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "hmm rear right up", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "unfold"}, "style": "stt", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "both back seats down", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "stt", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "back row uh up", "lang": "en", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "stt", "batch": "seat.fold/en/1", "src": "llm"}
+{"text": "peeche left seat mod", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "fold"}, "style": "direct", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "peeche right seat khadi kar", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "unfold"}, "style": "direct", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "dono pichli seat gira", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "direct", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "pichli row utha", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "direct", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "please peeche right fold kar do", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "fold"}, "style": "polite", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "zara peeche left khadi kar do na", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "unfold"}, "style": "polite", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "kya dono pichli gira doge", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "polite", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "please poori back row utha do", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "polite", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "peeche left mod", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "fold"}, "style": "stt", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "hmm peeche right upar", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "unfold"}, "style": "stt", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "dono pichli neeche", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "stt", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "pichli row uh upar", "lang": "hinglish", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "stt", "batch": "seat.fold/hinglish/1", "src": "llm"}
+{"text": "पीछे बाईं सीट मोड़", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "fold"}, "style": "direct", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "पीछे दाईं सीट खड़ी कर", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "unfold"}, "style": "direct", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "दोनों पिछली सीट गिरा", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "direct", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "पिछली पंक्ति उठा", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "direct", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे दाईं मोड़ दो", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "fold"}, "style": "polite", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे बाईं खड़ी कर दो ना", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "unfold"}, "style": "polite", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "क्या दोनों पिछली गिरा दोगे", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "polite", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "प्लीज़ पूरी पिछली पंक्ति उठा दो", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "polite", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "पीछे बाईं मोड़", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_left", "state": "fold"}, "style": "stt", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "हम्म पीछे दाईं ऊपर", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_right", "state": "unfold"}, "style": "stt", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "दोनों पिछली नीचे", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "fold"}, "style": "stt", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "पिछली पंक्ति अरे ऊपर", "lang": "hi", "intent": "seat.fold", "slots": {"seat": "rear_all", "state": "unfold"}, "style": "stt", "batch": "seat.fold/hi/1", "src": "llm"}
+{"text": "Heat the wheel", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Steering heater off", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Warm the steering", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Wheel heat off", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Steering warmer on", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Kill the wheel heat", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Rim heater on", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Stop heating the wheel", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Please heat the steering wheel", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Zara turn the wheel heater off na", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Kindly warm the rim", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Please stop the steering heat", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Would you switch the wheel warmer on", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Zara wheel heat band kar do", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Can you heat my steering", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Please leave the rim cold", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "wheel heat on", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "hmm steering heater off", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "warm the rim", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "wheel uh cold", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "steering heat on", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "heater off haan", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "rim warmer on", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "My hands are numb", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Fingers are freezing on the wheel", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Palms are sweating on the rim", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "The wheel is icy", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Too warm in my grip", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Can't feel the rim", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Hands stuck to a cold wheel", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/1", "src": "llm"}
+{"text": "Please warm the steering", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/en/2", "src": "llm"}
+{"text": "wheel heat off matlab", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/en/2", "src": "llm"}
+{"text": "Knuckles are stiff", "lang": "en", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/en/2", "src": "llm"}
+{"text": "Rim heat on", "lang": "en", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/en/2", "src": "llm"}
+{"text": "Steering heat off", "lang": "en", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/en/2", "src": "llm"}
+{"text": "steering garam kar", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "wheel heater band", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "rim garam karo", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "steering heat band kar", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "wheel warmer on kar", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "wheel ki garmi hata", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "steering pe heat laga", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "rim thanda kar", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "please steering wheel garam kar do", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "zara wheel heater band kar do na", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "kya rim garam kar doge", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "please steering heat rok do", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "zara wheel warmer chalu kar dijiye", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "please rim ki heat hata do yaar", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "kindly mera steering garam karo", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "zara wheel thanda chhod do", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "steering wheel heat on", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "hmm wheel heater band", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "rim garam", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "wheel uh thanda", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "steering heat chalu", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "heater band haan", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "rim ka warmer on", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "haath sunn ho gaye", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "ungliyan wheel pe jam rahi hain", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "hatheliyon se pasina aa raha", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "steering barf hai", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "pakad bahut garam hai", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "rim mehsoos nahi ho raha", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "thande wheel se haath chipke hain", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/1", "src": "llm"}
+{"text": "please steering garam kar do", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hinglish/2", "src": "llm"}
+{"text": "wheel heat band matlab", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hinglish/2", "src": "llm"}
+{"text": "ungliyan akdi hain", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/2", "src": "llm"}
+{"text": "rim heat on kar", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hinglish/2", "src": "llm"}
+{"text": "steering ki heat band", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hinglish/2", "src": "llm"}
