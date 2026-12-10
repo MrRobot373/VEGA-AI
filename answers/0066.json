@@ -1,0 +1,41 @@
+{
+  "steering.heat/hi/1": [
+    {"text": "स्टीयरिंग गर्म कर", "style": "direct", "slots": {"state": "on"}},
+    {"text": "व्हील हीटर बंद", "style": "direct", "slots": {"state": "off"}},
+    {"text": "रिम गर्म करो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "स्टीयरिंग की गर्मी हटा", "style": "direct", "slots": {"state": "off"}},
+    {"text": "पहिए वाला हीटर चालू", "style": "direct", "slots": {"state": "on"}},
+    {"text": "रिम ठंडा कर", "style": "direct", "slots": {"state": "off"}},
+    {"text": "स्टीयरिंग पर हीट लगा", "style": "direct", "slots": {"state": "on"}},
+    {"text": "व्हील की हीट रोक", "style": "direct", "slots": {"state": "off"}},
+    {"text": "प्लीज़ स्टीयरिंग व्हील गर्म कर दो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "ज़रा व्हील हीटर बंद कर दो ना", "style": "polite", "slots": {"state": "off"}},
+    {"text": "क्या रिम गर्म कर दोगे", "style": "polite", "slots": {"state": "on"}},
+    {"text": "प्लीज़ स्टीयरिंग हीट रोक दो", "style": "polite", "slots": {"state": "off"}},
+    {"text": "ज़रा व्हील वार्मर चालू कर दीजिए", "style": "polite", "slots": {"state": "on"}},
+    {"text": "प्लीज़ रिम की हीट हटा दो यार", "style": "polite", "slots": {"state": "off"}},
+    {"text": "कृपया मेरा स्टीयरिंग गर्म करो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "ज़रा व्हील ठंडा छोड़ दो", "style": "polite", "slots": {"state": "off"}},
+    {"text": "व्हील हीट चालू", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हम्म स्टीयरिंग हीटर बंद", "style": "stt", "slots": {"state": "off"}},
+    {"text": "रिम गर्म", "style": "stt", "slots": {"state": "on"}},
+    {"text": "व्हील अरे ठंडा", "style": "stt", "slots": {"state": "off"}},
+    {"text": "स्टीयरिंग हीट चालू है करो", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हीटर बंद हाँ", "style": "stt", "slots": {"state": "off"}},
+    {"text": "रिम वार्मर चालू", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हाथ सुन्न हो गए", "style": "feeling", "slots": {}},
+    {"text": "उंगलियाँ व्हील पर जम रही हैं", "style": "feeling", "slots": {}},
+    {"text": "हथेलियों से पसीना आ रहा", "style": "feeling", "slots": {}},
+    {"text": "स्टीयरिंग बर्फ है", "style": "feeling", "slots": {}},
+    {"text": "पकड़ बहुत गर्म है", "style": "feeling", "slots": {}},
+    {"text": "रिम महसूस नहीं हो रहा", "style": "feeling", "slots": {}},
+    {"text": "ठंडे व्हील से हाथ चिपके हैं", "style": "feeling", "slots": {}}
+  ],
+  "steering.heat/hi/2": [
+    {"text": "प्लीज़ स्टीयरिंग गर्म कर दो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "व्हील हीट बंद मतलब", "style": "stt", "slots": {"state": "off"}},
+    {"text": "उंगलियाँ अकड़ी हैं", "style": "feeling", "slots": {}},
+    {"text": "रिम हीट चालू कर", "style": "direct", "slots": {"state": "on"}},
+    {"text": "स्टीयरिंग की गर्मी बंद", "style": "direct", "slots": {"state": "off"}}
+  ]
+}

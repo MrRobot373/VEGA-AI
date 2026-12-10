@@ -1,0 +1,41 @@
+{
+  "light.ambient.brightness/hi/1": [
+    {"text": "एम्बिएंट चालीस पर", "style": "direct", "slots": {"value": 40}},
+    {"text": "मूड वाली बीस प्रतिशत", "style": "direct", "slots": {"value": 20}},
+    {"text": "पट्टियाँ तेज़ कर", "style": "direct", "slots": {"direction": "up"}},
+    {"text": "ग्लो धीमी कर", "style": "direct", "slots": {"direction": "down"}},
+    {"text": "चमक सत्तर", "style": "direct", "slots": {"value": 70}},
+    {"text": "एम्बिएंट नीचे कर", "style": "direct", "slots": {"direction": "down"}},
+    {"text": "प्लीज़ ग्लो तीस कर दो", "style": "polite", "slots": {"value": 30}},
+    {"text": "ज़रा तेज़ कर दो ना", "style": "polite", "slots": {"direction": "up"}},
+    {"text": "क्या पंद्रह पर धीमा कर दोगे", "style": "polite", "slots": {"value": 15, "direction": "down"}},
+    {"text": "प्लीज़ थोड़ी तेज़", "style": "polite", "slots": {"direction": "up"}},
+    {"text": "ज़रा अस्सी पर ले जाओ", "style": "polite", "slots": {"value": 80}},
+    {"text": "प्लीज़ पट्टी कम कर दो यार", "style": "polite", "slots": {"direction": "down"}},
+    {"text": "रोशनी पच्चीस", "style": "stt", "slots": {"value": 25}},
+    {"text": "हम्म तेज़", "style": "stt", "slots": {"direction": "up"}},
+    {"text": "ग्लो साठ", "style": "stt", "slots": {"value": 60}},
+    {"text": "धीमी अरे लाइट", "style": "stt", "slots": {"direction": "down"}},
+    {"text": "एम्बिएंट दस", "style": "stt", "slots": {"value": 10}},
+    {"text": "तेज़ हाँ", "style": "stt", "slots": {"direction": "up"}},
+    {"text": "ठीक पैंतालीस प्रतिशत", "style": "absolute", "slots": {"value": 45}},
+    {"text": "पट्टी पर नब्बे", "style": "absolute", "slots": {"value": 90}},
+    {"text": "पाँच प्रतिशत ग्लो", "style": "absolute", "slots": {"value": 5}},
+    {"text": "सौ, पूरी चमक", "style": "absolute", "slots": {"value": 100}},
+    {"text": "पैंतीस", "style": "absolute", "slots": {"value": 35}},
+    {"text": "शून्य, ग्लो बंद स्तर", "style": "absolute", "slots": {"value": 0}},
+    {"text": "एक पायदान तेज़", "style": "relative", "slots": {"direction": "up"}},
+    {"text": "एक कदम धीमी", "style": "relative", "slots": {"direction": "down"}},
+    {"text": "और ग्लो", "style": "relative", "slots": {"direction": "up"}},
+    {"text": "कम ग्लो", "style": "relative", "slots": {"direction": "down"}},
+    {"text": "यहाँ से ऊपर", "style": "relative", "slots": {"direction": "up"}},
+    {"text": "यहाँ से नीचे", "style": "relative", "slots": {"direction": "down"}}
+  ],
+  "light.ambient.brightness/hi/2": [
+    {"text": "प्लीज़ तेज़ करो", "style": "polite", "slots": {"direction": "up"}},
+    {"text": "साठ प्रतिशत हम्म", "style": "stt", "slots": {"value": 60}},
+    {"text": "ठीक बारह", "style": "absolute", "slots": {"value": 12}},
+    {"text": "इस वक्त से धीमी", "style": "relative", "slots": {"direction": "down"}},
+    {"text": "ग्लो आठ पर", "style": "direct", "slots": {"value": 8}}
+  ]
+}

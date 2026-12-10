@@ -1,0 +1,44 @@
+{
+  "steering.adjust/en/1": [
+    {"text": "Tilt the wheel up", "style": "direct", "slots": {"part": "tilt"}},
+    {"text": "Tip the steering down", "style": "direct", "slots": {"part": "tilt"}},
+    {"text": "Change the wheel angle", "style": "direct", "slots": {"part": "tilt"}},
+    {"text": "Pull the wheel closer", "style": "direct", "slots": {"part": "reach"}},
+    {"text": "Please tilt the steering", "style": "polite", "slots": {"part": "tilt"}},
+    {"text": "Zara drop the wheel angle na", "style": "polite", "slots": {"part": "tilt"}},
+    {"text": "Kindly bring the wheel in", "style": "polite", "slots": {"part": "reach"}},
+    {"text": "Please push the steering out", "style": "polite", "slots": {"part": "reach"}},
+    {"text": "tilt the wheel", "style": "stt", "slots": {"part": "tilt"}},
+    {"text": "hmm wheel closer", "style": "stt", "slots": {"part": "reach"}},
+    {"text": "steering angle down", "style": "stt", "slots": {"part": "tilt"}},
+    {"text": "reach uh further", "style": "stt", "slots": {"part": "reach"}}
+  ],
+  "steering.adjust/hinglish/1": [
+    {"text": "wheel ka angle upar", "style": "direct", "slots": {"part": "tilt"}},
+    {"text": "steering neeche jhuka", "style": "direct", "slots": {"part": "tilt"}},
+    {"text": "wheel paas kheench", "style": "direct", "slots": {"part": "reach"}},
+    {"text": "steering door kar", "style": "direct", "slots": {"part": "reach"}},
+    {"text": "please wheel tilt kar do", "style": "polite", "slots": {"part": "tilt"}},
+    {"text": "zara angle neeche kar do na", "style": "polite", "slots": {"part": "tilt"}},
+    {"text": "kya wheel paas la doge", "style": "polite", "slots": {"part": "reach"}},
+    {"text": "please steering aage badha do", "style": "polite", "slots": {"part": "reach"}},
+    {"text": "wheel tilt", "style": "stt", "slots": {"part": "tilt"}},
+    {"text": "hmm steering paas", "style": "stt", "slots": {"part": "reach"}},
+    {"text": "angle upar", "style": "stt", "slots": {"part": "tilt"}},
+    {"text": "reach uh door", "style": "stt", "slots": {"part": "reach"}}
+  ],
+  "steering.adjust/hi/1": [
+    {"text": "व्हील का कोण ऊपर", "style": "direct", "slots": {"part": "tilt"}},
+    {"text": "स्टीयरिंग नीचे झुका", "style": "direct", "slots": {"part": "tilt"}},
+    {"text": "व्हील पास खींच", "style": "direct", "slots": {"part": "reach"}},
+    {"text": "स्टीयरिंग दूर कर", "style": "direct", "slots": {"part": "reach"}},
+    {"text": "प्लीज़ व्हील टिल्ट कर दो", "style": "polite", "slots": {"part": "tilt"}},
+    {"text": "ज़रा कोण नीचे कर दो ना", "style": "polite", "slots": {"part": "tilt"}},
+    {"text": "क्या व्हील पास ला दोगे", "style": "polite", "slots": {"part": "reach"}},
+    {"text": "प्लीज़ स्टीयरिंग आगे बढ़ा दो", "style": "polite", "slots": {"part": "reach"}},
+    {"text": "व्हील टिल्ट", "style": "stt", "slots": {"part": "tilt"}},
+    {"text": "हम्म स्टीयरिंग पास", "style": "stt", "slots": {"part": "reach"}},
+    {"text": "कोण ऊपर", "style": "stt", "slots": {"part": "tilt"}},
+    {"text": "रीच अरे दूर", "style": "stt", "slots": {"part": "reach"}}
+  ]
+}

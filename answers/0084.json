@@ -1,0 +1,44 @@
+{
+  "cabin.theme/en/1": [
+    {"text": "Ocean theme", "style": "direct", "slots": {"theme": "ocean"}},
+    {"text": "Put on relax", "style": "direct", "slots": {"theme": "relax"}},
+    {"text": "Sunset mode", "style": "direct", "slots": {"theme": "sunset"}},
+    {"text": "My custom theme", "style": "direct", "slots": {"theme": "custom"}},
+    {"text": "Please the ocean setting", "style": "polite", "slots": {"theme": "ocean"}},
+    {"text": "Zara relax theme na", "style": "polite", "slots": {"theme": "relax"}},
+    {"text": "Kindly switch to sunset", "style": "polite", "slots": {"theme": "sunset"}},
+    {"text": "Please load my custom one", "style": "polite", "slots": {"theme": "custom"}},
+    {"text": "sea theme", "style": "stt", "slots": {"theme": "ocean"}},
+    {"text": "hmm relax mode", "style": "stt", "slots": {"theme": "relax"}},
+    {"text": "sunset", "style": "stt", "slots": {"theme": "sunset"}},
+    {"text": "custom uh theme", "style": "stt", "slots": {"theme": "custom"}}
+  ],
+  "cabin.theme/hinglish/1": [
+    {"text": "ocean wala theme", "style": "direct", "slots": {"theme": "ocean"}},
+    {"text": "relax laga do", "style": "direct", "slots": {"theme": "relax"}},
+    {"text": "sunset mode chalu", "style": "direct", "slots": {"theme": "sunset"}},
+    {"text": "mera custom theme", "style": "direct", "slots": {"theme": "custom"}},
+    {"text": "please ocean setting kar do", "style": "polite", "slots": {"theme": "ocean"}},
+    {"text": "zara araam wala theme na", "style": "polite", "slots": {"theme": "relax"}},
+    {"text": "kya sunset pe le jaoge", "style": "polite", "slots": {"theme": "sunset"}},
+    {"text": "please mera custom load kar do", "style": "polite", "slots": {"theme": "custom"}},
+    {"text": "samundar wala theme", "style": "stt", "slots": {"theme": "ocean"}},
+    {"text": "hmm relax chalu", "style": "stt", "slots": {"theme": "relax"}},
+    {"text": "shaam wala", "style": "stt", "slots": {"theme": "sunset"}},
+    {"text": "apna uh theme", "style": "stt", "slots": {"theme": "custom"}}
+  ],
+  "cabin.theme/hi/1": [
+    {"text": "ओशन वाला थीम", "style": "direct", "slots": {"theme": "ocean"}},
+    {"text": "रिलैक्स लगा दो", "style": "direct", "slots": {"theme": "relax"}},
+    {"text": "सनसेट मोड चालू", "style": "direct", "slots": {"theme": "sunset"}},
+    {"text": "मेरा कस्टम थीम", "style": "direct", "slots": {"theme": "custom"}},
+    {"text": "प्लीज़ ओशन सेटिंग कर दो", "style": "polite", "slots": {"theme": "ocean"}},
+    {"text": "ज़रा रिलैक्स थीम ना", "style": "polite", "slots": {"theme": "relax"}},
+    {"text": "क्या सनसेट पर ले जाओगे", "style": "polite", "slots": {"theme": "sunset"}},
+    {"text": "प्लीज़ मेरा कस्टम लोड कर दो", "style": "polite", "slots": {"theme": "custom"}},
+    {"text": "ओशन थीम", "style": "stt", "slots": {"theme": "ocean"}},
+    {"text": "हम्म रिलैक्स चालू", "style": "stt", "slots": {"theme": "relax"}},
+    {"text": "सनसेट", "style": "stt", "slots": {"theme": "sunset"}},
+    {"text": "कस्टम अरे थीम", "style": "stt", "slots": {"theme": "custom"}}
+  ]
+}

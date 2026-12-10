@@ -1,0 +1,14 @@
+{
+  "light.ambient.color/hi/3": [
+    {"text": "गुलाबी केबिन", "style": "stt", "slots": {"color": "pink"}},
+    {"text": "हम्म सियान कर", "style": "stt", "slots": {"color": "cyan"}},
+    {"text": "नारंगी चमक", "style": "stt", "slots": {"color": "orange"}},
+    {"text": "यह सफेद अंधा कर रहा", "style": "feeling", "slots": {"color": "white"}},
+    {"text": "शांत केबिन चाहिए", "style": "feeling", "slots": {}},
+    {"text": "लाल पट्टी", "style": "direct", "slots": {"color": "red"}},
+    {"text": "नीली रेखा", "style": "direct", "slots": {"color": "blue"}},
+    {"text": "प्लीज़ हरी", "style": "polite", "slots": {"color": "green"}},
+    {"text": "ज़रा बैंगनी ना", "style": "polite", "slots": {"color": "purple"}},
+    {"text": "पीली अरे प्लीज़", "style": "stt", "slots": {"color": "yellow"}}
+  ]
+}

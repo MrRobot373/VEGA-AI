@@ -1,0 +1,14 @@
+{
+  "light.ambient.power/hi/3": [
+    {"text": "मूड चालू कर", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हम्म पट्टी बंद", "style": "stt", "slots": {"state": "off"}},
+    {"text": "अँधेरा मत कर", "style": "negation", "slots": {"state": "on"}},
+    {"text": "पट्टी मत जला", "style": "negation", "slots": {"state": "off"}},
+    {"text": "केबिन खाली लग रही", "style": "feeling", "slots": {}},
+    {"text": "ग्लो से आँख दुख रही", "style": "feeling", "slots": {}},
+    {"text": "एम्बिएंट अभी चालू", "style": "direct", "slots": {"state": "on"}},
+    {"text": "ग्लो बुझा", "style": "direct", "slots": {"state": "off"}},
+    {"text": "प्लीज़ थोड़ी ग्लो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "ज़रा अँधेरा ना", "style": "polite", "slots": {"state": "off"}}
+  ]
+}

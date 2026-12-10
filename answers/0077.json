@@ -1,0 +1,41 @@
+{
+  "light.cabin/hi/1": [
+    {"text": "छत की लाइट जला", "style": "direct", "slots": {"target": "roof", "state": "on"}},
+    {"text": "मेरी रीडिंग लाइट बंद", "style": "direct", "slots": {"target": "driver_reading", "state": "off"}},
+    {"text": "बाईं रीडिंग लैंप चालू", "style": "direct", "slots": {"target": "passenger_reading", "state": "on"}},
+    {"text": "फुटवेल लाइट बंद", "style": "direct", "slots": {"target": "footwell", "state": "off"}},
+    {"text": "दरवाज़े की लाइट चालू", "style": "direct", "slots": {"target": "door", "state": "on"}},
+    {"text": "डैश लाइट बंद", "style": "direct", "slots": {"target": "dash", "state": "off"}},
+    {"text": "प्लीज़ पीछे की लाइट जला दो", "style": "polite", "slots": {"target": "rear", "state": "on"}},
+    {"text": "ज़रा कार्गो लाइट बंद कर दो ना", "style": "polite", "slots": {"target": "cargo", "state": "off"}},
+    {"text": "क्या मेरी मैप लाइट चालू कर दोगे", "style": "polite", "slots": {"target": "driver_reading", "state": "on"}},
+    {"text": "प्लीज़ छत का लैंप बुझा दो", "style": "polite", "slots": {"target": "roof", "state": "off"}},
+    {"text": "ज़रा पैरों की लाइट जला दीजिए", "style": "polite", "slots": {"target": "footwell", "state": "on"}},
+    {"text": "प्लीज़ पैसेंजर रीडिंग बंद कर दो यार", "style": "polite", "slots": {"target": "passenger_reading", "state": "off"}},
+    {"text": "छत का लैंप चालू", "style": "stt", "slots": {"target": "roof", "state": "on"}},
+    {"text": "हम्म मेरी रीडिंग बंद", "style": "stt", "slots": {"target": "driver_reading", "state": "off"}},
+    {"text": "बाईं मैप लाइट जला", "style": "stt", "slots": {"target": "passenger_reading", "state": "on"}},
+    {"text": "फुटवेल अरे बंद", "style": "stt", "slots": {"target": "footwell", "state": "off"}},
+    {"text": "दरवाज़ा लैंप चालू", "style": "stt", "slots": {"target": "door", "state": "on"}},
+    {"text": "डैश बंद हाँ", "style": "stt", "slots": {"target": "dash", "state": "off"}},
+    {"text": "नक्शा दिख नहीं रहा", "style": "feeling", "slots": {}},
+    {"text": "डिक्की अँधेरी है", "style": "feeling", "slots": {}},
+    {"text": "सर के ऊपर बहुत तेज़", "style": "feeling", "slots": {}},
+    {"text": "पैर अँधेरे में हैं", "style": "feeling", "slots": {}},
+    {"text": "पीछे वाले पढ़ नहीं पा रहे", "style": "feeling", "slots": {}},
+    {"text": "डोम तेज़ है", "style": "feeling", "slots": {}},
+    {"text": "मेरी रीडिंग बंद मत करना", "style": "negation", "slots": {"target": "driver_reading", "state": "on"}},
+    {"text": "छत मत जलाना", "style": "negation", "slots": {"target": "roof", "state": "off"}},
+    {"text": "कार्गो लैंप जली रहने दो", "style": "negation", "slots": {"target": "cargo", "state": "on"}},
+    {"text": "दरवाज़े की लाइट बंद मत कर", "style": "negation", "slots": {"target": "door", "state": "on"}},
+    {"text": "डैश अँधेरा रहने दो", "style": "negation", "slots": {"target": "dash", "state": "off"}},
+    {"text": "पीछे का लैंप बंद मत करना", "style": "negation", "slots": {"target": "rear", "state": "on"}}
+  ],
+  "light.cabin/hi/2": [
+    {"text": "प्लीज़ पीछे की रीडिंग चालू कर दो", "style": "polite", "slots": {"target": "rear", "state": "on"}},
+    {"text": "कार्गो लाइट बंद मतलब", "style": "stt", "slots": {"target": "cargo", "state": "off"}},
+    {"text": "सीटबेल्ट ढूँढ नहीं रहा", "style": "feeling", "slots": {}},
+    {"text": "फुटवेल मत जलाना", "style": "negation", "slots": {"target": "footwell", "state": "off"}},
+    {"text": "मैप लाइट जला", "style": "direct", "slots": {"target": "driver_reading", "state": "on"}}
+  ]
+}
