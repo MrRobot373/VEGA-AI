@@ -47,6 +47,9 @@ LANG_NAME = {
     "hi": "Hindi in Devanagari script; English car words are written in Devanagari too, as people say them (एसी, विंडो, सीट)",
 }
 FREE_TEXT = {"query", "contact", "dest", "body", "place", "number"}
+# Details that change the car. A question ("AC on hai kya") asks about them, so they stay empty: Gem answers
+# with the current state instead of changing it.
+SETTERS = {"state", "value", "level", "amount", "direction", "mode", "color"}
 
 PROMPT = """You are writing training data for Gem, the voice assistant inside a car in India. The driver speaks; \
 speech-to-text turns it into text; a small model must learn what the driver wants.
@@ -66,6 +69,8 @@ Rules:
 - For free-text slots copy the exact words from the sentence.
 - India: the driver sits on the RIGHT, so "left window" or "left seat" means the passenger side.
 - Real people: short, casual, sometimes ungrammatical, sometimes with "yaar", "zara", "please", "na".
+- A question about the current state ("AC on hai kya", "is the window open") asks, it does not command:
+  leave out the slots that would change something (state, value, level, amount, direction, mode, color).
 - Do not repeat the example sentences. No two sentences the same.
 
 Answer with JSON only, a list: [{{"text": "...", "style": "...", "slots": {{...}}}}, ...]"""
@@ -151,6 +156,8 @@ def valid(row, b):
             if not isinstance(v, str) or normalize(v) not in normalize(text):
                 return None, f"{k} not in sentence"
         clean[k] = v
+    if row.get("style") == "question" and "what" not in b["slots"]:
+        clean = {k: v for k, v in clean.items() if k not in SETTERS}
     return {"text": text, "lang": b["lang"], "intent": b["action"], "slots": clean,
             "style": row.get("style", ""), "batch": b["batch"], "src": "llm"}, None
 
