@@ -1,0 +1,731 @@
+# Vega Engine: what the voice assistant must understand.
+#
+# One file for Gem (the real car) and VEGA (the client demo). The sentence generator reads it,
+# and the training data is built from it. Edit it here; nothing else holds this list.
+#
+# action      what the driver wants done; becomes the model's label
+# gem         the Gem command it runs today (null = Gem does not have it yet)
+# status      now   = Gem does it today (car parts are simulated until the CAN adapter exists)
+#             next  = Gem should do it; needs code and/or the CAN adapter
+#             demo  = VEGA cockpit demo only
+#             later = depends on the custom car's powertrain or hardware; not generated until decided
+# slots       the details inside the sentence, with every allowed value or range
+# styles      the ways of saying it the generator must cover (defined at the bottom of this file)
+# catalogue   regex over VEGA catalogue names: those hand-written phrases become seed examples,
+#             and the named groups give their slot values
+# fixed       catalogue names with slot values a regex cannot express
+# hints       real Indian phrasings the generator must include ideas from
+
+counts:            # sentences to generate per action, split equally over en / hinglish / hi
+  now: 210
+  next: 105
+  demo: 36
+  later: 0
+  hard_negative_per_feature: 60   # mentions the feature but is not a command -> label "none"
+
+common_styles: [direct, polite, stt]
+
+features:
+
+# ───────────────────────────── Climate ─────────────────────────────
+- feature: climate
+  actions:
+  - action: hvac.power
+    gem: "hvac.power on=true|false"
+    status: now
+    slots: {state: [on, off]}
+    styles: [negation, question, feeling]
+    catalogue: 'hvac\.(ac|climate)\.(?P<state>on|off)'
+    hints: ["AC chalu karo", "AC band kar do", "AC mat chalao", "एसी बंद करो", "turn off the AC"]
+
+  - action: hvac.temp.set
+    gem: "hvac.temp val=N"
+    status: now
+    slots: {value: {range: [16, 30], unit: degree}, zone: [driver, passenger, rear, all, unspecified]}
+    styles: [absolute, zone, unspecified_zone, extreme]
+    catalogue: 'hvac\.temp(\.(?P<zone>all|driver|passenger|rear))?\.set'
+    hints: ["AC 22 pe set karo", "temperature twenty four kar do", "तापमान बाईस डिग्री करो", "sabse kam temperature"]
+
+  - action: hvac.temp.adjust
+    gem: "hvac.temp delta=±N"
+    status: now
+    slots: {direction: [warmer, cooler], amount: {range: [1, 5], unit: degree, optional: true}}
+    styles: [relative, feeling, extreme]
+    catalogue: 'hvac\.relative\.(?P<direction>warmer|cooler)'
+    hints: ["thoda thanda karo", "2 degree badhao", "thand lag rahi hai", "pasina aa raha hai", "मुझे ठंड लग रही है",
+            "it's freezing in here", "too hot", "temperature thoda kam", "aur garam"]
+
+  - action: hvac.fan.set
+    gem: "hvac.fan level=N"
+    status: now
+    slots: {level: {range: [0, 5]}, zone: [driver, passenger, rear, all, unspecified]}
+    styles: [absolute, extreme, unspecified_zone]
+    catalogue: 'hvac\.fan\.(?P<zone>all|driver|passenger|rear)\.set'
+    hints: ["fan speed 3 karo", "blower full kar do", "पंखा दो पर करो"]
+
+  - action: hvac.fan.adjust
+    gem: "hvac.fan level=current±1"
+    status: now
+    slots: {direction: [up, down]}
+    styles: [relative, feeling]
+    catalogue: 'hvac\.relative\.fan_(?P<direction>up|down)'
+    hints: ["hawa tez karo", "fan thoda kam", "बहुत हवा आ रही है", "I can't feel the air"]
+
+  - action: hvac.mode
+    gem: null
+    status: next
+    slots: {mode: [face, feet, glass, mixed, max_cool, max_heat]}
+    styles: [feeling]
+    catalogue: 'hvac\.mode\.(?P<mode>face|feet|glass|mixed|max_cool|max_heat)'
+    hints: ["hawa pairon pe karo", "face pe hawa do", "full cooling chahiye"]
+
+  - action: hvac.air_source
+    gem: null
+    status: next
+    slots: {source: [recirculate, fresh]}
+    styles: [feeling]
+    catalogue: 'hvac\.recirc\.on'
+    fixed: {hvac.recirc.on: {source: recirculate}, hvac.recirc.off: {source: fresh}, hvac.mode.fresh: {source: fresh}}
+    hints: ["bahar dhool hai", "bahar se badbu aa rahi hai", "fresh air chahiye", "recirculation on karo"]
+
+  - action: hvac.defrost
+    gem: null
+    status: next
+    slots: {target: [front, rear], state: [on, off]}
+    styles: [feeling, negation]
+    catalogue: 'hvac\.(?P<target>front|rear)_defrost\.(?P<state>on|off)'
+    hints: ["shisha dhundhla ho gaya", "windscreen pe fog hai", "पीछे का शीशा साफ़ करो"]
+
+  - action: hvac.auto
+    gem: null
+    status: next
+    slots: {state: [on, off]}
+    styles: [negation]
+    catalogue: 'hvac\.auto\.(?P<state>on|off)'
+
+  - action: hvac.status
+    gem: null
+    status: next
+    slots: {what: [cabin_temp, outside_temp, fan, ac_state, air_quality]}
+    styles: [question]
+    fixed: {hvac.actual_temp.get: {what: cabin_temp}, hvac.outside_temp.get: {what: outside_temp},
+            hvac.fan.get: {what: fan}, hvac.air_quality.get: {what: air_quality}}
+    hints: ["AC on hai kya", "andar kitna temperature hai", "bahar kitni garmi hai"]
+
+  - action: hvac.extras
+    gem: null
+    status: demo
+    slots: {feature: [sync, eco, rear_climate, air_purifier, heater, precondition], state: [on, off]}
+    catalogue: 'hvac\.(?P<feature>sync|eco_climate|rear_climate|air_purifier|heater|precondition)\.(?P<state>on|off)'
+
+# ───────────────────────────── Windows, sunroof, mirrors ─────────────────────────────
+- feature: windows
+  actions:
+  - action: win.set
+    gem: "win.set pos=driver|passenger|rear_left|rear_right|all pct=0..100"
+    status: now
+    slots: {pos: [driver, passenger, rear_left, rear_right, rear, front, all, unspecified],
+            state: [open, close], amount: {range: [0, 100], unit: percent, optional: true, words: [half, little, full]}}
+    styles: [absolute, zone, unspecified_zone, negation, feeling]
+    catalogue: 'window\.(?P<pos>all|driver|front_passenger|rear_left|rear_right)\.(?P<state>open|close|set)'
+    fixed: {window.set: {}, window.generic.vent: {state: open, amount: little}}
+    hints: ["driver ki khidki aadhi kholo", "saari khidkiyan band karo", "peeche wali window kholo",
+            "left window thoda kholo (India: left = passenger)", "bahut ghutan ho rahi hai", "खिड़की 30 प्रतिशत खोलो"]
+
+  - action: win.adjust
+    gem: "win.adjust"
+    status: now
+    slots: {direction: [more_open, more_closed], pos: [driver, passenger, rear_left, rear_right, all, unspecified]}
+    styles: [relative]
+    catalogue: 'window\.(generic\.)?(?P<direction>lower|raise|relative)'
+    hints: ["thoda aur kholo", "thoda upar karo", "a bit more", "थोड़ा और नीचे करो"]
+
+  - action: win.correct
+    gem: "win.correct / win.clarify"
+    status: now
+    slots: {pos: [driver, passenger, rear_left, rear_right, front, rear]}
+    styles: [followup]
+    hints: ["nahi sirf meri", "only the passenger one", "not all", "sirf peeche wali", "सिर्फ़ ड्राइवर की"]
+
+  - action: win.stop
+    gem: null
+    status: next
+    slots: {}
+    catalogue: 'window\.generic\.stop'
+    hints: ["ruko ruko", "window rok do", "stop the window"]
+
+  - action: sunroof.set
+    gem: null
+    status: next
+    slots: {target: [sunroof, sunshade], state: [open, close], amount: {range: [0, 100], optional: true}}
+    styles: [feeling, negation]
+    catalogue: 'body\.(?P<target>sunroof|sunshade)\.(?P<state>open|close)'
+    hints: ["sunroof kholo", "upar wala shisha kholo", "dhoop aa rahi hai shade band karo"]
+
+  - action: mirror.fold
+    gem: null
+    status: next
+    slots: {side: [left, right, both], state: [fold, unfold]}
+    catalogue: 'mirror\.(?P<side>left|right|both)\.(?P<state>fold|unfold)'
+    hints: ["mirror band karo", "side mirror khol do"]
+
+  - action: mirror.extras
+    gem: null
+    status: demo
+    slots: {feature: [heat, auto_dim], state: [on, off]}
+    catalogue: 'mirror\.(?P<feature>heat|auto_dim)\.(?P<state>on|off)'
+
+# ───────────────────────────── Doors, locks, boot ─────────────────────────────
+- feature: doors
+  actions:
+  - action: door.lock
+    gem: null
+    status: next
+    slots: {state: [lock, unlock], zone: [all, driver, passenger, rear_left, rear_right, unspecified]}
+    styles: [negation, unspecified_zone]
+    catalogue: 'body\.lock\.(?P<zone>all|driver|front_passenger|rear_left|rear_right)\.(?P<state>lock|unlock)'
+    fixed: {body.lock.lock: {state: lock, zone: all}}
+    hints: ["gaadi lock karo", "darwaze khol do (unlock)", "सारे दरवाज़े लॉक करो"]
+
+  - action: door.open
+    gem: null
+    status: next
+    slots: {state: [open, close], zone: [all, driver, passenger, rear_left, rear_right, unspecified]}
+    styles: [zone, unspecified_zone]
+    catalogue: 'body\.door\.(?P<zone>all|driver|front_passenger|rear_left|rear_right)\.(?P<state>open|close)'
+
+  - action: boot.set
+    gem: null
+    status: next
+    slots: {target: [boot, frunk, hood, fuel_flap, charge_flap, glovebox], state: [open, close]}
+    styles: [negation]
+    catalogue: 'body\.(?P<target>trunk|frunk|hood|fuel_flap|charge_flap|glovebox)\.(?P<state>open|close)'
+    hints: ["dikki kholo", "boot band karo", "bonnet kholo", "petrol ka dhakkan kholo", "डिक्की खोलो"]
+
+  - action: door.safety
+    gem: null
+    status: next
+    slots: {feature: [child_lock, window_lock, auto_lock], state: [on, off]}
+    catalogue: 'body\.(?P<feature>child_lock|window_lock|auto_lock)\.(?P<state>on|off)'
+    hints: ["bachchon wala lock lagao", "child lock on karo"]
+
+  - action: door.extras
+    gem: null
+    status: demo
+    slots: {feature: [approach_unlock, walkaway_lock, handle_present, rear_shade, cargo_cover, sliding_left, sliding_right, tailgate_lower]}
+    catalogue: 'body\.(?P<feature>approach_unlock|walkaway_lock|handle_present|rear_shade|cargo_cover|sliding_left|sliding_right|tailgate_lower)\.'
+
+# ───────────────────────────── Seats and steering ─────────────────────────────
+- feature: seats
+  actions:
+  - action: seat.move
+    gem: null
+    status: next
+    slots: {seat: [driver, passenger, unspecified], direction: [forward, back, up, down]}
+    styles: [relative, zone, unspecified_zone, feeling]
+    catalogue: 'seat\.(?P<seat>driver|passenger)\.(?P<direction>forward|back|raise|lower)$'
+    hints: ["seat aage karo", "meri seat thodi peeche", "seat upar karo", "pair nahi pahunch rahe",
+            "steering bahut door hai", "सीट आगे करो"]
+
+  - action: seat.recline
+    gem: null
+    status: next
+    slots: {seat: [driver, passenger, unspecified], direction: [recline_more, upright]}
+    styles: [relative, feeling]
+    catalogue: 'seat\.(?P<seat>driver|passenger)\.(?P<direction>recline_more|upright)'
+    hints: ["seat peeche jhukao", "seat seedhi karo", "kamar dukh rahi hai", "thoda aaram karna hai"]
+
+  - action: seat.heat
+    gem: null
+    status: next
+    slots: {seat: [driver, passenger, rear_left, rear_right, unspecified], state: [on, off],
+            level: {range: [1, 3], optional: true}}
+    styles: [feeling, absolute, negation]
+    catalogue: 'seat\.(?P<seat>driver|passenger|rear_left|rear_right)\.heat\.(?P<state>on|off|set)'
+    hints: ["seat garam karo", "seat heater band", "seat thandi hai"]
+
+  - action: seat.vent
+    gem: null
+    status: next
+    slots: {seat: [driver, passenger, rear_left, rear_right, unspecified], state: [on, off],
+            level: {range: [1, 3], optional: true}}
+    styles: [feeling, absolute, negation]
+    catalogue: 'seat\.(?P<seat>driver|passenger|rear_left|rear_right)\.vent\.(?P<state>on|off|set)'
+    hints: ["seat cooling chalu karo", "peeth pe pasina aa raha hai"]
+
+  - action: seat.memory
+    gem: null
+    status: next
+    slots: {op: [recall, save, easy_entry], profile: {range: [1, 3], optional: true}}
+    catalogue: 'seat\.memory\.(?P<op>recall|save|easy_entry)'
+    hints: ["meri seat position lagao", "seat setting 2 save karo"]
+
+  - action: seat.fine_adjust
+    gem: null
+    status: demo
+    slots: {seat: [driver, passenger], part: [slide, height, tilt, lumbar, headrest, recline], value: {range: [0, 100]}}
+    catalogue: 'seat\.(?P<seat>driver|passenger)\.(?P<part>slide|height|tilt|lumbar|headrest|recline)\.set'
+
+  - action: seat.massage
+    gem: null
+    status: demo
+    slots: {seat: [driver, passenger, rear_left, rear_right], state: [on, off]}
+    catalogue: 'seat\.(?P<seat>driver|passenger|rear_left|rear_right)\.massage\.(?P<state>on|off)'
+
+  - action: seat.fold
+    gem: null
+    status: demo
+    slots: {seat: [rear_left, rear_right, rear_all], state: [fold, unfold]}
+    catalogue: 'seat\.(?P<seat>rear_left|rear_right|rear_all)\.(?P<state>fold|unfold)'
+
+  - action: steering.heat
+    gem: null
+    status: next
+    slots: {state: [on, off]}
+    styles: [feeling]
+    catalogue: 'steering\.heat\.(?P<state>on|off)'
+
+  - action: steering.adjust
+    gem: null
+    status: demo
+    slots: {part: [tilt, reach]}
+    catalogue: 'steering\.(?P<part>tilt|reach)\.set'
+
+# ───────────────────────────── Lights and wipers ─────────────────────────────
+- feature: lights
+  actions:
+  - action: light.ambient.color
+    gem: "light.ambient color=C"
+    status: now
+    slots: {color: [red, blue, green, purple, white, yellow, orange, pink, cyan]}
+    styles: [feeling]
+    catalogue: 'cabin\.color\.ambient\.set'
+    hints: ["ambient light blue karo", "mood light laal kar do", "romantic mood", "लाइट नीली करो"]
+
+  - action: light.ambient.power
+    gem: "light.ambient"
+    status: now
+    slots: {state: [on, off]}
+    styles: [negation, feeling]
+    catalogue: 'cabin\.light\.ambient\.(?P<state>on|off)'
+
+  - action: light.ambient.brightness
+    gem: null
+    status: next
+    slots: {value: {range: [0, 100], optional: true}, direction: [up, down, unspecified]}
+    styles: [absolute, relative]
+    catalogue: 'cabin\.brightness\.ambient\.set'
+
+  - action: light.cabin
+    gem: null
+    status: next
+    slots: {target: [roof, driver_reading, passenger_reading, footwell, door, dash, rear, cargo], state: [on, off]}
+    styles: [feeling, negation]
+    catalogue: 'cabin\.light\.(?P<target>roof|driver_read|pass_read|footwell|door|dash|rear|cargo)\.(?P<state>on|off)'
+    hints: ["andar ki light jalao", "kuch dikh nahi raha", "reading light on karo"]
+
+  - action: light.exterior
+    gem: null
+    status: next
+    slots: {target: [headlights, auto_headlights, auto_high_beam, high_beam, low_beam, front_fog, rear_fog, hazard, parking, drl], state: [on, off]}
+    styles: [negation, feeling]
+    catalogue: 'light\.(?P<target>headlights|auto_headlights|auto_high|high_beam|low_beam|front_fog|rear_fog|hazard|parking|drl)\.(?P<state>on|off)'
+    hints: ["headlight jalao", "fog light on karo", "aage kuch dikh nahi raha", "hazard on karo"]
+
+  - action: wiper.set
+    gem: null
+    status: next
+    slots: {target: [front, rear], mode: [off, on, low, high, auto, intermittent, single]}
+    styles: [feeling, negation]
+    catalogue: 'wiper\.(?P<target>front|rear)\.(?P<mode>off|on|low|high|auto|intermittent|single)'
+    fixed: {wiper.interval.set: {target: front, mode: intermittent}}
+    hints: ["wiper chalao", "baarish ho rahi hai", "wiper tez karo", "ek baar wiper"]
+
+  - action: washer.spray
+    gem: null
+    status: next
+    slots: {target: [front, rear]}
+    catalogue: 'washer\.(?P<target>front|rear)\.spray'
+    hints: ["shisha dho do", "paani maaro shishe pe"]
+
+  - action: cabin.theme
+    gem: null
+    status: demo
+    slots: {theme: [ocean, relax, sunset, custom]}
+    catalogue: 'cabin\.theme\.(?P<theme>ocean|relax|sunset|custom)'
+
+  - action: light.extras
+    gem: null
+    status: demo
+    slots: {feature: [welcome, follow_home, puddle, light_show, music_sync, voice_sync]}
+    catalogue: '(light|cabin\.light)\.(?P<feature>welcome|follow_home|puddle|light_show|music_sync|voice_sync)\.'
+
+# ───────────────────────────── Media and volume ─────────────────────────────
+- feature: media
+  actions:
+  - action: media.play
+    gem: "media.search app=auto|youtube|spotify query=..."
+    status: now
+    slots: {query: text, kind: [song, artist, album, playlist, genre, unspecified], app: [youtube, spotify, local, auto]}
+    styles: [feeling]
+    catalogue: 'media\.content\.(?P<kind>song|artist|album|playlist|search)|media\.(provider|local)\.play'
+    hints: ["Arijit ke gaane bajao", "spotify pe Badshah chalao", "kuch romantic sunao", "hanuman chalisa lagao",
+            "play Kesariya on YouTube", "neend aa rahi hai kuch fast gaana lagao"]
+
+  - action: media.control
+    gem: "media.ctrl action=play|pause|next|previous|stop"
+    status: now
+    slots: {op: [play, pause, resume, next, previous, stop]}
+    styles: [negation]
+    catalogue: 'media\.(?P<op>play|pause|resume|next|previous)$'
+    hints: ["gaana roko", "agla gaana", "pichla wala lagao", "ye gaana achha nahi hai"]
+
+  - action: media.select
+    gem: "media.select index=N"
+    status: now
+    slots: {index: {range: [1, 10], words: [first, second, third, last]}}
+    styles: [followup]
+    hints: ["pehla wala chalao", "the second one", "तीसरा वाला"]
+
+  - action: media.info
+    gem: "media.info"
+    status: now
+    slots: {}
+    styles: [question]
+    hints: ["ye kaunsa gaana hai", "what's playing", "kiska gaana hai ye"]
+
+  - action: volume.set
+    gem: "volume.set pct=N"
+    status: now
+    slots: {value: {range: [0, 100], unit: percent}}
+    styles: [absolute, extreme]
+    catalogue: 'media\.volume\.set'
+    hints: ["volume 40 karo", "awaaz full kar do", "volume aadha"]
+
+  - action: volume.adjust
+    gem: "volume.set delta=±N"
+    status: now
+    slots: {direction: [up, down], amount: {range: [1, 30], optional: true}}
+    styles: [relative, feeling]
+    catalogue: 'media\.volume_(?P<direction>up|down)'
+    hints: ["awaaz thodi kam karo", "kuch sunai nahi de raha", "bahut shor hai", "आवाज़ बढ़ाओ"]
+
+  - action: volume.mute
+    gem: null
+    status: next
+    slots: {state: [mute, unmute]}
+    styles: [feeling]
+    catalogue: 'media\.(?P<state>mute|unmute)'
+    hints: ["chup karo (music)", "awaaz band karo", "phone aa raha hai mute karo"]
+
+  - action: media.source
+    gem: null
+    status: next
+    slots: {source: [fm, bluetooth, usb, dab, podcast, stream], frequency: {range: [88, 108], optional: true}}
+    catalogue: 'media\.source\.(?P<source>fm|bluetooth|usb|dab|podcast|stream)|media\.radio\.set'
+    hints: ["radio lagao", "FM 98.3 lagao", "bluetooth pe gaane chalao"]
+
+  - action: media.favorite
+    gem: null
+    status: demo
+    slots: {op: [add, remove]}
+    fixed: {media.favorite: {op: add}, media.remove_favorite: {op: remove}}
+
+  - action: media.audio_settings
+    gem: null
+    status: demo
+    slots: {setting: [bass, treble, balance, fader], value: {range: [-10, 10]}}
+    catalogue: 'media\.(?P<setting>bass|treble|balance|fader)\.set'
+
+# ───────────────────────────── Navigation ─────────────────────────────
+- feature: navigation
+  actions:
+  - action: nav.to
+    gem: "nav.to dest=..."
+    status: now
+    slots: {dest: text}
+    catalogue: 'ivi\.destination'
+    hints: ["Pune station le chalo", "take me to Hinjewadi", "airport ka rasta dikhao", "पुणे स्टेशन चलो"]
+
+  - action: nav.saved
+    gem: "nav.saved place=home|office"
+    status: now
+    slots: {place: [home, office]}
+    fixed: {ivi.home: {place: home}, ivi.work: {place: office}}
+    hints: ["ghar le chalo", "office chalo", "take me home", "घर चलो"]
+
+  - action: nav.nearby
+    gem: "nav.nearby what=..."
+    status: now
+    slots: {what: [petrol_pump, cng_station, ev_charger, parking, hospital, atm, restaurant, toilet, service_centre, tyre_shop, medical_store]}
+    styles: [feeling, question]
+    fixed: {ivi.fuel: {what: petrol_pump}, ivi.cng_station: {what: cng_station}, ivi.charge: {what: ev_charger},
+            ivi.parking: {what: parking}, ivi.food: {what: restaurant}, ivi.service: {what: service_centre}}
+    hints: ["paas mein petrol pump", "bhookh lagi hai", "nearest hospital", "tyre puncture ho gaya", "washroom jaana hai"]
+
+  - action: nav.select
+    gem: "nav.select index=N"
+    status: now
+    slots: {index: {range: [1, 10], words: [first, second, third, nearest]}}
+    styles: [followup]
+    hints: ["pehle wale pe chalo", "doosra wala", "the nearest one"]
+
+  - action: nav.stop
+    gem: "nav.stop"
+    status: now
+    slots: {}
+    styles: [negation]
+    fixed: {ivi.stop: {}}
+    hints: ["navigation band karo", "rasta mat dikhao", "stop navigation"]
+
+  - action: nav.info
+    gem: "nav.traffic"
+    status: now
+    slots: {what: [traffic, eta, distance]}
+    styles: [question]
+    fixed: {ivi.traffic: {what: traffic}, ivi.eta: {what: eta}, ivi.distance: {what: distance}}
+    hints: ["kitni der lagegi", "aage traffic hai kya", "kitna door hai abhi"]
+
+  - action: nav.route
+    gem: null
+    status: next
+    slots: {op: [avoid_tolls, alternate, add_stop, overview]}
+    fixed: {ivi.avoid_tolls: {op: avoid_tolls}, ivi.alternate: {op: alternate}, ivi.add_stop: {op: add_stop}, ivi.overview: {op: overview}}
+    hints: ["toll wala rasta mat lo", "koi aur rasta batao", "beech mein petrol pump pe rukna hai"]
+
+# ───────────────────────────── Phone and messages ─────────────────────────────
+- feature: phone
+  actions:
+  - action: call.place
+    gem: "call.place name=..."
+    status: now
+    slots: {contact: text, app: [phone, whatsapp, telegram, auto]}
+    catalogue: 'ivi\.call'
+    hints: ["Rohan ko call karo", "mummy ko phone lagao", "call Yash on WhatsApp", "रोहन को फ़ोन लगाओ"]
+
+  - action: call.dial
+    gem: "call.dial number=..."
+    status: now
+    slots: {number: text}
+    hints: ["9876543210 pe call karo", "dial nine eight seven..."]
+
+  - action: call.control
+    gem: "call.answer / call.reject / call.end"
+    status: now
+    slots: {op: [answer, reject, end]}
+    fixed: {ivi.answer: {op: answer}, ivi.reject: {op: reject}, ivi.hangup: {op: end}}
+    hints: ["phone uthao", "call kaat do", "abhi baat nahi karni", "phone rakh do"]
+
+  - action: contact.select
+    gem: "contact.select index=N"
+    status: now
+    slots: {index: {range: [1, 5], words: [first, second, the_other]}}
+    styles: [followup]
+    hints: ["doosre wale Rohan ko", "the first one", "Rohan Sharma wala"]
+
+  - action: msg.draft
+    gem: "msg.draft name=... body=... channel=sms|whatsapp|telegram|instagram"
+    status: now
+    slots: {contact: text, body: text, channel: [sms, whatsapp, telegram, instagram, unspecified]}
+    catalogue: 'ivi\.send'
+    hints: ["Rohan ko message karo ki main late hoon", "WhatsApp pe Yash ko bolo pahunch gaya", "tell Priya I'm on my way"]
+
+  - action: msg.followup
+    gem: "msg.send / msg.cancel / msg.edit / msg.channel"
+    status: now
+    slots: {op: [send, cancel, edit, change_channel, read_back], channel: [sms, whatsapp, telegram, instagram, unspecified]}
+    styles: [followup, negation]
+    hints: ["haan bhej do", "mat bhejo", "ye bhi add karo ki", "WhatsApp pe bhejo", "padh ke sunao"]
+
+  - action: msg.read
+    gem: "msg.read"
+    status: now
+    slots: {app: [any, whatsapp, sms, telegram]}
+    styles: [question]
+    catalogue: 'ivi\.read'
+    hints: ["kya message aaya", "notification padho", "WhatsApp pe kisne bheja"]
+
+  - action: privacy.set
+    gem: "privacy.set mode=on|off|ask"
+    status: now
+    slots: {mode: [on, off, ask]}
+    hints: ["privacy mode on karo", "messages zor se mat padho"]
+
+# ───────────────────────────── Apps and system ─────────────────────────────
+- feature: system
+  actions:
+  - action: app.open
+    gem: "app.open name=..."
+    status: now
+    slots: {app: [youtube, spotify, whatsapp, maps, telegram, instagram, settings, phone, messages, gallery, other]}
+    catalogue: 'app\.open'
+    hints: ["YouTube kholo", "open maps", "व्हाट्सएप खोलो"]
+
+  - action: app.close
+    gem: "app.close name=..."
+    status: now
+    slots: {app: [youtube, spotify, whatsapp, maps, other]}
+    styles: [negation]
+    hints: ["YouTube band karo", "close spotify"]
+
+  - action: screen.brightness
+    gem: "set.brightness"
+    status: now
+    slots: {value: {range: [0, 100], optional: true}, direction: [up, down, unspecified]}
+    styles: [absolute, relative, feeling]
+    catalogue: 'ui\.brightness\.set'
+    hints: ["screen ki roshni kam karo", "aankhon mein chubh raha hai", "brightness full"]
+
+  - action: settings.open
+    gem: "set.page page=..."
+    status: now
+    slots: {page: [wifi, bluetooth, display, sound, apps, general]}
+    hints: ["wifi settings kholo", "bluetooth on karna hai"]
+
+  - action: home.screen
+    gem: "nav.ui"
+    status: now
+    slots: {}
+    hints: ["home screen pe jao", "go home (screen, not navigation)"]
+
+  - action: display.mode
+    gem: null
+    status: demo
+    slots: {mode: [dark, light, demo, interior, exterior, xray, top, rear, relax]}
+    fixed: {ui.dark: {mode: dark}, ui.light: {mode: light}, ui.demo: {mode: demo}, ui.interior: {mode: interior},
+            ui.exterior: {mode: exterior}, ui.xray: {mode: xray}, ui.top: {mode: top}, ui.rear: {mode: rear}, ui.relax: {mode: relax}}
+
+  - action: display.view
+    gem: null
+    status: demo
+    slots: {op: [zoom, rotate, reset_camera]}
+    fixed: {ui.zoom.set: {op: zoom}, ui.rotation.set: {op: rotate}, ui.reset_camera: {op: reset_camera}}
+
+  - action: assistant.settings
+    gem: null
+    status: demo
+    slots: {op: [speech_rate, speech_volume, language, save_profile, select_profile, history]}
+    fixed: {ui.speech_rate.set: {op: speech_rate}, ui.speech_volume.set: {op: speech_volume}, ui.language.set: {op: language},
+            assistant.save_profile: {op: save_profile}, assistant.select_profile: {op: select_profile}, assistant.history: {op: history}}
+
+  - action: media.app
+    gem: null
+    status: demo
+    slots: {app: [arcade, browser, karaoke, rear_screen, video]}
+    catalogue: 'media\.app\.(?P<app>arcade|browser|karaoke|rear_screen|video)'
+
+  - action: camera.view
+    gem: null
+    status: next
+    slots: {view: [front, rear, left, right, surround, parking, dashcam_clip]}
+    catalogue: 'camera\.view\.(?P<view>front|rear|left|right|surround|parking|dashcam_clip)'
+    hints: ["peeche ka camera dikhao", "parking camera on karo"]
+
+  - action: security.mode
+    gem: null
+    status: demo
+    slots: {mode: [sentry, camp, valet, pet, carwash, guest, dashcam, alarm, keep_climate], state: [on, off]}
+    catalogue: 'security\.(?P<mode>sentry|camp|valet|pet|carwash|guest|dashcam|alarm|keep_climate)\.(?P<state>on|off)'
+
+# ───────────────────────────── Car status and manual ─────────────────────────────
+- feature: car_info
+  actions:
+  - action: car.status
+    gem: "car.status what=fuel|range|speed|doors"
+    status: now
+    slots: {what: [fuel, range, speed, doors, windows, washer_fluid, locks, boot, tyre_pressure, odometer, service_due, warnings, battery_12v, oil, coolant, trip]}
+    styles: [question, feeling]
+    fixed: {ice.fuel_level.get: {what: fuel}, ice.petrol_level.get: {what: fuel}, ice.fuel_range.get: {what: range},
+            status.speed.get: {what: speed}, body.door.get: {what: doors}, body.lock.get: {what: locks},
+            body.trunk.get: {what: boot}, status.tpms.all.get: {what: tyre_pressure}, status.odometer.get: {what: odometer},
+            status.service_due.get: {what: service_due}, status.warnings.get: {what: warnings},
+            status.battery12.get: {what: battery_12v}, ice.oil_level.get: {what: oil}, ice.coolant.get: {what: coolant},
+            status.trip_a.get: {what: trip}, window.status.get: {what: windows}, washer.level.get: {what: washer_fluid}}
+    hints: ["kitna petrol bacha hai", "kitna aur chal sakti hai", "koi darwaza khula hai kya", "tyre mein hawa theek hai"]
+
+  - action: car.status.more
+    gem: null
+    status: next
+    slots: {what: [tpms_fl, tpms_fr, tpms_rl, tpms_rr, gear, parking_brake, seatbelt, health, abs, esc, airbag,
+                   brake_fluid, brake_pad, drive_mode, dtc, trip_b, trip_time, software, ota, vin, occupancy, trailer]}
+    styles: [question, feeling]
+    catalogue: 'status\.(?P<what>tpms\.(fl|fr|rl|rr)|gear|parking_brake|seatbelt|health|abs|esc|airbag|brake_fluid|brake_pad|drive_mode|dtc|trip_b|trip_time|software|ota|vin|occupancy|trailer)\.get'
+    hints: ["aage wale left tyre mein hawa kitni hai", "handbrake laga hai kya", "sabne belt lagayi hai", "gaadi theek hai na"]
+
+  - action: trip.reset
+    gem: null
+    status: demo
+    slots: {trip: [a, b]}
+    fixed: {trip.reset.a: {trip: a}, trip.reset.b: {trip: b}}
+
+  - action: manual.ask
+    gem: "(manual search, then server)"
+    status: now
+    slots: {topic: [tyre_pressure, flat_tyre, jack, stepney, warning_light, engine_oil, coolant, battery, fuse, ac_problem,
+                    overheating, wont_start, brakes, noise, service, feature_howto]}
+    styles: [question, feeling]
+    catalogue: 'status\.manual\.get'
+    hints: ["tyre mein kitni hawa rakhni hai", "stepney kahan hai", "jack kaise lagate hain", "engine garam ho raha hai",
+            "gaadi start nahi ho rahi", "ye laal light kya hai", "brake se awaaz aa rahi hai"]
+
+# ───────────────────────────── Assistant, dialogue, info ─────────────────────────────
+- feature: assistant
+  actions:
+  - action: weather.get
+    gem: "weather.get"
+    status: now
+    slots: {place: text, day: [today, tomorrow, now, unspecified]}
+    styles: [question]
+    hints: ["aaj baarish hogi kya", "Mumbai ka mausam", "kal kaisa mausam rahega"]
+
+  - action: assistant.smalltalk
+    gem: "(fixed replies)"
+    status: now
+    slots: {kind: [greet, howareyou, identity, thanks, bye, joke, time, date]}
+    fixed: {assistant.greet: {kind: greet}, assistant.howareyou: {kind: howareyou}, assistant.identity: {kind: identity},
+            assistant.thanks: {kind: thanks}, assistant.bye: {kind: bye}, assistant.joke: {kind: joke},
+            assistant.time: {kind: time}, assistant.date: {kind: date}}
+    hints: ["namaste", "kaise ho", "tum kaun ho", "shukriya", "ek joke sunao", "kitne baje hain"]
+
+  - action: assistant.control
+    gem: "help"
+    status: now
+    slots: {op: [help, cancel, stop_speaking, repeat, undo]}
+    styles: [followup]
+    fixed: {assistant.help: {op: help}, assistant.cancel: {op: cancel}, assistant.stop_speaking: {op: stop_speaking},
+            assistant.repeat: {op: repeat}, assistant.undo: {op: undo}}
+    hints: ["tum kya kya kar sakti ho", "chup ho jao", "phir se bolo", "jo kiya wapas karo", "rehne do"]
+
+  - action: dialog.answer
+    gem: "(dialogue manager)"
+    status: now
+    slots: {answer: [yes, no]}
+    styles: [followup]
+    fixed: {dialog.confirm_yes: {answer: yes}, dialog.confirm_no: {answer: no}}
+    hints: ["haan", "haan bilkul", "nahi rehne do", "yes go ahead", "no don't"]
+
+# ───────────────────────────── Decided per car (not generated until set) ─────────────────────────────
+- feature: powertrain
+  note: "Set status to next for the custom car's powertrain only (petrol, CNG, EV, hybrid or diesel)."
+  actions:
+  - {action: fuel.cng, gem: null, status: later, slots: {}, catalogue: 'cng\.'}
+  - {action: ev, gem: null, status: later, slots: {}, catalogue: 'ev\.'}
+  - {action: hybrid, gem: null, status: later, slots: {}, catalogue: 'hybrid\.'}
+  - {action: diesel, gem: null, status: later, slots: {}, catalogue: 'diesel\.'}
+  - {action: engine.details, gem: null, status: later, slots: {}, catalogue: 'ice\.(rpm|turbo|engine_|oil_(life|pressure|temp)|fuel_pressure|trans_temp|view|economy|instant_economy|fuel_used|auto_stop|remote_|engine_start|engine_stop|check_engine|fuel_type|fuel_capacity|fuel_cap|diesel_level)'}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Ways of saying things. Every action gets common_styles plus its own styles.
+styles:
+  direct:           "Plain command. 'AC on karo', 'turn on the AC', 'एसी चालू करो'."
+  polite:           "Request or politeness. 'zara AC chala dijiye', 'can you please…', 'कृपया…'."
+  stt:              "How speech-to-text writes it: no punctuation, numbers as words ('twenty two', 'बाईस'), English car words in Devanagari inside Hindi ('एसी', 'विंडो'), lower case, a filler word ('umm', 'achha')."
+  absolute:         "An exact value: '22 degree', 'fan 3', 'volume 40', '30 percent', 'aadha'."
+  relative:         "Up or down from now: 'thoda kam', '2 degree badhao', 'aur tez', 'a bit more'."
+  extreme:          "The limits: 'full', 'sabse kam', 'maximum', 'band karne tak'."
+  feeling:          "A feeling or problem that implies this action, without naming it: 'thand lag rahi hai', 'shisha dhundhla hai', 'neend aa rahi hai'."
+  question:         "Asking the state: 'AC on hai kya', 'kitna petrol hai'."
+  negation:         "Not doing, or stopping: 'AC mat chalao', 'don't open the window', 'band rehne do'. The slot value must be what the driver finally wants."
+  zone:             "Names the place: driver, passenger, peeche, left/right. India: the driver sits on the right, so 'left window' is the passenger side."
+  unspecified_zone: "Leaves the place out: 'window kholo' (the app will ask which one)."
+  followup:         "A short answer that only makes sense after a question from Gem: 'sirf meri', 'doosra wala', 'haan bhej do'."

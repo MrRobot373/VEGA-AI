@@ -6,8 +6,12 @@ Sources (all already in this repo):
   vega-engine/nlu/data/none_phrases.txt      sentences that are not commands (label "none")
   vega-engine/nlu/data/extra/*.jsonl         optional: paraphrases, real recordings' STT text (train only)
 
-Split rule: for every intent, one human-written phrase goes to test and one to validation; the rest
-are for training. Augmented variants are made from training phrases only, so the test set never
+Labels: by default the actions in scope/scope.yaml (what Gem runs, ~90), with catalogue phrases mapped
+to them through the scope's patterns; catalogue commands no action claims are left out. --labels catalogue
+uses the 613 raw catalogue names instead (the first model was trained that way).
+
+Split rule: for every label, about one sixth of the human-written phrases go to test and one sixth to
+validation (at least one each); the rest are for training. Augmented variants are made from training phrases only, so the test set never
 contains a sentence (or a variant of one) the model was trained on.
 
 Usage:
@@ -20,7 +24,12 @@ import random
 import re
 from pathlib import Path
 
+import sys
+
 from textnorm import normalize
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scope"))
+import scope as scope_tool  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -61,16 +70,25 @@ def en_words(n: int) -> str:
     return "one hundred" if n == 100 else str(n)
 
 
-def load_seeds(fill: dict, rng: random.Random) -> dict:
-    """intent -> list of (text, lang) seed phrases, placeholders filled."""
+def load_seeds(fill: dict, rng: random.Random, labels: str) -> dict:
+    """label -> list of (text, lang) seed phrases, placeholders filled."""
     seeds = collections.defaultdict(list)
-    files = [REPO / "data/generated/command-registry.v1.json", REPO / "data/nlu/vega-extensions.json"]
-    for f in files:
-        for e in json.loads(f.read_text(encoding="utf-8"))["entries"]:
-            for lang, phrases in e.get("examples", {}).items():
-                for p in phrases:
-                    p = re.sub(r"\{(\w+)\}", lambda m: rng.choice(fill[m.group(1)]), p)
-                    seeds[e["intentKey"]].append((p, lang))
+    entries = scope_tool.catalogue()
+    mapping = {}
+    if labels == "scope":
+        mapping, problems, unmapped = scope_tool.map_catalogue(scope_tool.load_scope(), entries)
+        if problems:
+            raise SystemExit("scope.yaml has problems; run scope/scope.py:\n" + "\n".join(problems))
+        print(f"scope labels: {len({a for a, _ in mapping.values()})} actions; "
+              f"{len(unmapped)} catalogue commands left out (see scope/SCOPE.md)")
+    for e in entries:
+        label = e["intentKey"] if labels == "catalogue" else mapping.get(e["intentKey"], (None,))[0]
+        if not label:
+            continue
+        for lang, phrases in e.get("examples", {}).items():
+            for p in phrases:
+                p = re.sub(r"\{(\w+)\}", lambda m: rng.choice(fill[m.group(1)]), p)
+                seeds[label].append((p, lang))
     return seeds
 
 
@@ -141,11 +159,12 @@ def main():
     ap.add_argument("--out", default=str(HERE.parent / "out/dataset"))
     ap.add_argument("--aug", type=int, default=6, help="augmented variants per training phrase")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--labels", choices=["scope", "catalogue"], default="scope")
     args = ap.parse_args()
     rng = random.Random(args.seed)
     fill = json.loads((HERE / "data/fill_values.json").read_text(encoding="utf-8"))
 
-    seeds = load_seeds(fill, rng)
+    seeds = load_seeds(fill, rng, args.labels)
     seeds[NONE] = load_none()
 
     split = {"train": [], "val": [], "test": []}
@@ -164,11 +183,9 @@ def main():
             seen[n] = intent
             phrases.append((n, lang))
         rng.shuffle(phrases)
-        if intent == NONE:
+        if len(phrases) >= 4:
             k = max(1, len(phrases) // 6)
             held_test, held_val, train = phrases[:k], phrases[k:2 * k], phrases[2 * k:]
-        elif len(phrases) >= 4:
-            held_test, held_val, train = phrases[:1], phrases[1:2], phrases[2:]
         else:
             held_test, held_val, train = [], [], phrases
         for name, rows in (("test", held_test), ("val", held_val)):
@@ -180,8 +197,13 @@ def main():
                     split["train"].append({"text": a, "lang": l, "intent": intent, "src": "aug"})
 
     held = {r["text"] for r in split["test"] + split["val"]}
+    known = set(seeds)
+    skipped = collections.Counter()
     for text, lang, intent in load_extra():
         n = normalize(text)
+        if args.labels == "scope" and intent not in known:
+            skipped[intent] += 1
+            continue
         if n and n not in held:
             split["train"].append({"text": n, "lang": lang, "intent": intent, "src": "extra"})
 
@@ -198,6 +220,8 @@ def main():
     print(f"intents: {len(labels)}  train: {len(split['train'])}  val: {len(split['val'])}  "
           f"test: {len(split['test'])}")
     print("train sources:", dict(collections.Counter(r["src"] for r in split["train"])))
+    if skipped:
+        print("extra rows skipped, label not in scope:", dict(skipped))
     if conflicts:
         print(f"{len(conflicts)} phrases appear under two intents (kept the first):")
         for n, a, b in conflicts[:15]:

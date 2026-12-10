@@ -36,12 +36,16 @@ Hindi (see `docs/llm/README.md`). A large LLM is used only on a PC, to write tra
 
 ```
 vega-engine/
+  scope/
+    scope.yaml              THE list: every action Gem has or wants, its details and ways of saying it
+    scope.py                checks scope.yaml against the catalogue, writes SCOPE.md and the batch plan
+    SCOPE.md                readable summary (generated; do not edit by hand)
   nlu/                      command-understanding model (Python, runs on a PC)
     textnorm.py             text cleanup; the device must do exactly the same
     build_dataset.py        catalogue + extensions + extra data → train / val / test
     train.py                trains, exports int8 ONNX, tests it, writes out/model/report.md
     predict.py              type a sentence, see the top 3 commands and time taken
-    paraphrase.py           asks a big LLM for more ways of saying each command (training data)
+    generate.py             asks a big LLM for sentences, batch by batch from the scope plan (training data)
     data/
       none_phrases.txt      sentences that are not commands
       fill_values.json      sample names, places and songs for {placeholders}
@@ -93,16 +97,20 @@ Results are in `out/model/report.md`. The test sentences are catalogue phrases t
 
 The first version learned from only 6 phrases per command. It gets much better with more real data:
 
-1. **More ways of saying each command.** `paraphrase.py` asks a big LLM for 8 new phrasings per
-   command and language (about 14,000 sentences). Needs an LLM endpoint you approve (the NVIDIA API you
-   already use, or the Vega server). Then **read 100 random lines** and delete wrong ones before training.
-2. **Real speech.** Record 300–500 commands from 5+ people in the car (quiet, AC on, music on). This is the
+1. **Agree the scope.** Read `scope/SCOPE.md`; change `scope/scope.yaml` (status, details, hints) and run
+   `python scope/scope.py`. Every action is labelled now / next / demo / later.
+2. **Generate sentences for the whole scope.** `nlu/generate.py` sends the plan (about 12,800 sentences in
+   about 620 batches of up to 30, one action and one language per batch) to a big LLM, checks each sentence
+   and its details, and keeps the good ones. Needs an LLM endpoint you approve (the NVIDIA API you already
+   use, or the Vega server). Run `--only hvac. --limit 6` first, read the output, then run everything.
+   **Read 100 random lines** and delete wrong ones before training.
+3. **Real speech.** Record 300–500 commands from 5+ people in the car (quiet, AC on, music on). This is the
    same recording the Shruti report asks for, so it is done once. Run the clips through Shruti and put its
    text, mistakes included, into `nlu/data/extra/stt.jsonl`, one line per clip:
    `{"text": "paas thodi kam karo", "intent": "media.volume_down", "lang": "hinglish"}`.
    The model then learns that "paas thodi kam karo" means volume down.
-3. **Real misses from test drives** go into the same files and `none_phrases.txt`.
-4. Retrain. Target before moving on: 95% or more on the test set, and the same in every language.
+4. **Real misses from test drives** go into the same files and `none_phrases.txt`.
+5. Retrain. Target before moving on: 95% or more on the test set, and the same in every language.
 
 ### Step 4. voice-core, the C++ audio engine (Claude writes, you test on the GT6, 2–3 weeks)
 
