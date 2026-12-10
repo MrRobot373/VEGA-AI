@@ -1,0 +1,44 @@
+{
+  "seat.fine_adjust/en/1": [
+    {"text": "Slide my seat to 40", "style": "direct", "slots": {"seat": "driver", "part": "slide", "value": 40}},
+    {"text": "Passenger height 60", "style": "direct", "slots": {"seat": "passenger", "part": "height", "value": 60}},
+    {"text": "My lumbar at 30", "style": "direct", "slots": {"seat": "driver", "part": "lumbar", "value": 30}},
+    {"text": "Headrest 20 on the left seat", "style": "direct", "slots": {"seat": "passenger", "part": "headrest", "value": 20}},
+    {"text": "Please set my tilt to 50", "style": "polite", "slots": {"seat": "driver", "part": "tilt", "value": 50}},
+    {"text": "Zara put the passenger recline at 70 na", "style": "polite", "slots": {"seat": "passenger", "part": "recline", "value": 70}},
+    {"text": "Kindly set my slide to 10", "style": "polite", "slots": {"seat": "driver", "part": "slide", "value": 10}},
+    {"text": "Please raise the left lumbar to 80", "style": "polite", "slots": {"seat": "passenger", "part": "lumbar", "value": 80}},
+    {"text": "my height 45", "style": "stt", "slots": {"seat": "driver", "part": "height", "value": 45}},
+    {"text": "hmm passenger tilt 25", "style": "stt", "slots": {"seat": "passenger", "part": "tilt", "value": 25}},
+    {"text": "headrest 90", "style": "stt", "slots": {"part": "headrest", "value": 90}},
+    {"text": "recline uh 15 on mine", "style": "stt", "slots": {"seat": "driver", "part": "recline", "value": 15}}
+  ],
+  "seat.fine_adjust/hinglish/1": [
+    {"text": "meri seat slide 40", "style": "direct", "slots": {"seat": "driver", "part": "slide", "value": 40}},
+    {"text": "passenger height 55", "style": "direct", "slots": {"seat": "passenger", "part": "height", "value": 55}},
+    {"text": "meri lumbar 35", "style": "direct", "slots": {"seat": "driver", "part": "lumbar", "value": 35}},
+    {"text": "left seat headrest 22", "style": "direct", "slots": {"seat": "passenger", "part": "headrest", "value": 22}},
+    {"text": "please meri tilt 48 kar do", "style": "polite", "slots": {"seat": "driver", "part": "tilt", "value": 48}},
+    {"text": "zara passenger recline 65 pe rakh do na", "style": "polite", "slots": {"seat": "passenger", "part": "recline", "value": 65}},
+    {"text": "kya mera slide 12 kar doge", "style": "polite", "slots": {"seat": "driver", "part": "slide", "value": 12}},
+    {"text": "please left lumbar 75 kar dijiye", "style": "polite", "slots": {"seat": "passenger", "part": "lumbar", "value": 75}},
+    {"text": "meri height 42", "style": "stt", "slots": {"seat": "driver", "part": "height", "value": 42}},
+    {"text": "hmm passenger tilt 28", "style": "stt", "slots": {"seat": "passenger", "part": "tilt", "value": 28}},
+    {"text": "headrest 88", "style": "stt", "slots": {"part": "headrest", "value": 88}},
+    {"text": "recline uh 18 meri", "style": "stt", "slots": {"seat": "driver", "part": "recline", "value": 18}}
+  ],
+  "seat.fine_adjust/hi/1": [
+    {"text": "मेरी सीट स्लाइड चालीस", "style": "direct", "slots": {"seat": "driver", "part": "slide", "value": 40}},
+    {"text": "पैसेंजर हाइट पचपन", "style": "direct", "slots": {"seat": "passenger", "part": "height", "value": 55}},
+    {"text": "मेरी लम्बर पैंतीस", "style": "direct", "slots": {"seat": "driver", "part": "lumbar", "value": 35}},
+    {"text": "बाईं सीट हेडरेस्ट बाईस", "style": "direct", "slots": {"seat": "passenger", "part": "headrest", "value": 22}},
+    {"text": "प्लीज़ मेरी टिल्ट अड़तालीस कर दो", "style": "polite", "slots": {"seat": "driver", "part": "tilt", "value": 48}},
+    {"text": "ज़रा पैसेंजर रिक्लाइन पैंसठ पर रख दो ना", "style": "polite", "slots": {"seat": "passenger", "part": "recline", "value": 65}},
+    {"text": "क्या मेरा स्लाइड बारह कर दोगे", "style": "polite", "slots": {"seat": "driver", "part": "slide", "value": 12}},
+    {"text": "प्लीज़ बाईं लम्बर पचहत्तर कर दीजिए", "style": "polite", "slots": {"seat": "passenger", "part": "lumbar", "value": 75}},
+    {"text": "मेरी हाइट बयालीस", "style": "stt", "slots": {"seat": "driver", "part": "height", "value": 42}},
+    {"text": "हम्म पैसेंजर टिल्ट अट्ठाईस", "style": "stt", "slots": {"seat": "passenger", "part": "tilt", "value": 28}},
+    {"text": "हेडरेस्ट अट्ठासी", "style": "stt", "slots": {"part": "headrest", "value": 88}},
+    {"text": "रिक्लाइन अरे अठारह मेरी", "style": "stt", "slots": {"seat": "driver", "part": "recline", "value": 18}}
+  ]
+}

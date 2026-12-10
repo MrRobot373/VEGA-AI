@@ -1,0 +1,41 @@
+{
+  "door.safety/hi/1": [
+    {"text": "बच्चों का लॉक लगा", "style": "direct", "slots": {"feature": "child_lock", "state": "on"}},
+    {"text": "चाइल्ड लॉक हटा", "style": "direct", "slots": {"feature": "child_lock", "state": "off"}},
+    {"text": "खिड़की का स्विच लॉक कर", "style": "direct", "slots": {"feature": "window_lock", "state": "on"}},
+    {"text": "विंडो लॉक हटा दो", "style": "direct", "slots": {"feature": "window_lock", "state": "off"}},
+    {"text": "ऑटो लॉक लगा", "style": "direct", "slots": {"feature": "auto_lock", "state": "on"}},
+    {"text": "ऑटो लॉक हटा", "style": "direct", "slots": {"feature": "auto_lock", "state": "off"}},
+    {"text": "पिछले दरवाज़े का बच्चा लॉक", "style": "direct", "slots": {"feature": "child_lock", "state": "on"}},
+    {"text": "खिड़की का बटन खोल दो", "style": "direct", "slots": {"feature": "window_lock", "state": "off"}},
+    {"text": "गाड़ी चलते ही लॉक हो", "style": "direct", "slots": {"feature": "auto_lock", "state": "on"}},
+    {"text": "ऑटो लॉक बंद कर दे", "style": "direct", "slots": {"feature": "auto_lock", "state": "off"}},
+    {"text": "प्लीज़ बच्चा लॉक लगा दो", "style": "polite", "slots": {"feature": "child_lock", "state": "on"}},
+    {"text": "ज़रा चाइल्ड लॉक उतार दो ना", "style": "polite", "slots": {"feature": "child_lock", "state": "off"}},
+    {"text": "क्या विंडो लॉक लगा दोगे", "style": "polite", "slots": {"feature": "window_lock", "state": "on"}},
+    {"text": "प्लीज़ खिड़की का स्विच खोल दो", "style": "polite", "slots": {"feature": "window_lock", "state": "off"}},
+    {"text": "ज़रा ऑटो लॉक चालू कर दीजिए", "style": "polite", "slots": {"feature": "auto_lock", "state": "on"}},
+    {"text": "प्लीज़ ऑटो लॉक बंद कर दो यार", "style": "polite", "slots": {"feature": "auto_lock", "state": "off"}},
+    {"text": "कृपया बच्चों वाला लगा दो", "style": "polite", "slots": {"feature": "child_lock", "state": "on"}},
+    {"text": "ज़रा विंडो लॉक हटा दीजिए", "style": "polite", "slots": {"feature": "window_lock", "state": "off"}},
+    {"text": "प्लीज़ चलते वक्त लॉक हो जाए", "style": "polite", "slots": {"feature": "auto_lock", "state": "on"}},
+    {"text": "ज़रा चाइल्ड लॉक बंद ना", "style": "polite", "slots": {"feature": "child_lock", "state": "off"}},
+    {"text": "बच्चों का लॉक चालू", "style": "stt", "slots": {"feature": "child_lock", "state": "on"}},
+    {"text": "हम्म विंडो लॉक बंद", "style": "stt", "slots": {"feature": "window_lock", "state": "off"}},
+    {"text": "ऑटो लॉक चालू", "style": "stt", "slots": {"feature": "auto_lock", "state": "on"}},
+    {"text": "बच्चा लॉक अरे हटा", "style": "stt", "slots": {"feature": "child_lock", "state": "off"}},
+    {"text": "खिड़की स्विच लॉक", "style": "stt", "slots": {"feature": "window_lock", "state": "on"}},
+    {"text": "ऑटो लॉक बंद हाँ", "style": "stt", "slots": {"feature": "auto_lock", "state": "off"}},
+    {"text": "चाइल्ड लॉक बंद", "style": "stt", "slots": {"feature": "child_lock", "state": "off"}},
+    {"text": "विंडो लॉक मतलब चालू", "style": "stt", "slots": {"feature": "window_lock", "state": "on"}},
+    {"text": "चलते लॉक हाँ", "style": "stt", "slots": {"feature": "auto_lock", "state": "on"}},
+    {"text": "पिछली खिड़की लॉक बंद", "style": "stt", "slots": {"feature": "window_lock", "state": "off"}}
+  ],
+  "door.safety/hi/2": [
+    {"text": "प्लीज़ ऑटो लॉक हटा दो", "style": "polite", "slots": {"feature": "auto_lock", "state": "off"}},
+    {"text": "बच्चा लॉक चालू ओह", "style": "stt", "slots": {"feature": "child_lock", "state": "on"}},
+    {"text": "विंडो लॉक चालू", "style": "stt", "slots": {"feature": "window_lock", "state": "on"}},
+    {"text": "ऑटो लॉक लगा दो", "style": "direct", "slots": {"feature": "auto_lock", "state": "on"}},
+    {"text": "बच्चा लॉक बंद", "style": "direct", "slots": {"feature": "child_lock", "state": "off"}}
+  ]
+}

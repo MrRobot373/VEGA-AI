@@ -1,0 +1,41 @@
+{
+  "seat.heat/hi/1": [
+    {"text": "मेरी सीट गर्म कर", "style": "direct", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "सीट की हीटर बंद कर", "style": "direct", "slots": {"state": "off"}},
+    {"text": "पैसेंजर की सीट हीट चालू", "style": "direct", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "पीछे बाईं सीट गर्म", "style": "direct", "slots": {"seat": "rear_left", "state": "on"}},
+    {"text": "पीछे दाईं हीटर बंद", "style": "direct", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "प्लीज़ मेरी सीट गर्म कर दो", "style": "polite", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "ज़रा पैसेंजर हीटर बंद कर दो ना", "style": "polite", "slots": {"seat": "passenger", "state": "off"}},
+    {"text": "क्या पीछे बाईं गर्म कर दोगे", "style": "polite", "slots": {"seat": "rear_left", "state": "on"}},
+    {"text": "प्लीज़ मेरी हीट दो पर रख दो", "style": "polite", "slots": {"seat": "driver", "state": "on", "level": 2}},
+    {"text": "ज़रा पीछे दाईं हीटर रोक दो यार", "style": "polite", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "मेरी सीट हीट चालू", "style": "stt", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "हम्म पैसेंजर हीटर बंद", "style": "stt", "slots": {"seat": "passenger", "state": "off"}},
+    {"text": "पीछे बाईं गर्म", "style": "stt", "slots": {"seat": "rear_left", "state": "on"}},
+    {"text": "सीट की हीट लेवल दो", "style": "stt", "slots": {"state": "on", "level": 2}},
+    {"text": "पीछे दाईं हीटर बंद है", "style": "stt", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "मेरी हीट स्तर तीन", "style": "absolute", "slots": {"seat": "driver", "state": "on", "level": 3}},
+    {"text": "पैसेंजर हीटर एक पर", "style": "absolute", "slots": {"seat": "passenger", "state": "on", "level": 1}},
+    {"text": "पीछे बाईं स्तर दो", "style": "absolute", "slots": {"seat": "rear_left", "level": 2}},
+    {"text": "हीट स्तर एक", "style": "absolute", "slots": {"state": "on", "level": 1}},
+    {"text": "पीछे दाईं स्तर तीन", "style": "absolute", "slots": {"seat": "rear_right", "level": 3}},
+    {"text": "मेरी सीट गर्म मत कर", "style": "negation", "slots": {"seat": "driver", "state": "off"}},
+    {"text": "पैसेंजर हीटर बंद मत करना", "style": "negation", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "पीछे बाईं ठंडी रहने दो", "style": "negation", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "सीट हीटर बंद मत करो", "style": "negation", "slots": {"state": "on"}},
+    {"text": "पीछे दाईं हीटर बंद ही रहे", "style": "negation", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "सीट बर्फ जैसी है", "style": "feeling", "slots": {}},
+    {"text": "पीठ पसीने से गीली है", "style": "feeling", "slots": {}},
+    {"text": "सीट पत्थर जैसी है", "style": "feeling", "slots": {}},
+    {"text": "नीचे से बहुत गर्मी", "style": "feeling", "slots": {}},
+    {"text": "पैर सीट पर ठंडे हैं", "style": "feeling", "slots": {}}
+  ],
+  "seat.heat/hi/2": [
+    {"text": "प्लीज़ पीछे दाईं हीट एक पर", "style": "polite", "slots": {"seat": "rear_right", "state": "on", "level": 1}},
+    {"text": "सीट हीट तीन हाँ", "style": "stt", "slots": {"state": "on", "level": 3}},
+    {"text": "कुशन जम गया है", "style": "feeling", "slots": {}},
+    {"text": "मेरी पर स्तर दो", "style": "absolute", "slots": {"seat": "driver", "level": 2}},
+    {"text": "पैसेंजर हीट बंद", "style": "direct", "slots": {"seat": "passenger", "state": "off"}}
+  ]
+}

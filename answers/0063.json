@@ -1,0 +1,44 @@
+{
+  "seat.massage/en/1": [
+    {"text": "Massage my seat", "style": "direct", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "Seat massage off", "style": "direct", "slots": {"state": "off"}},
+    {"text": "Passenger massage on", "style": "direct", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "Rear left massage off", "style": "direct", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "Please start the rear right massage", "style": "polite", "slots": {"seat": "rear_right", "state": "on"}},
+    {"text": "Zara stop my massage na", "style": "polite", "slots": {"seat": "driver", "state": "off"}},
+    {"text": "Kindly massage the left seat", "style": "polite", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "Please end the back left massage", "style": "polite", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "massage on", "style": "stt", "slots": {"state": "on"}},
+    {"text": "hmm passenger massage off", "style": "stt", "slots": {"seat": "passenger", "state": "off"}},
+    {"text": "rear right massage", "style": "stt", "slots": {"seat": "rear_right", "state": "on"}},
+    {"text": "my massage uh stop", "style": "stt", "slots": {"seat": "driver", "state": "off"}}
+  ],
+  "seat.massage/hinglish/1": [
+    {"text": "meri seat malish chalu", "style": "direct", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "massage band", "style": "direct", "slots": {"state": "off"}},
+    {"text": "passenger malish on", "style": "direct", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "peeche left malish band", "style": "direct", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "please peeche right malish chalu kar do", "style": "polite", "slots": {"seat": "rear_right", "state": "on"}},
+    {"text": "zara meri malish band kar do na", "style": "polite", "slots": {"seat": "driver", "state": "off"}},
+    {"text": "kya left seat malish kar doge", "style": "polite", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "please peeche left malish hata do", "style": "polite", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "malish on", "style": "stt", "slots": {"state": "on"}},
+    {"text": "hmm passenger malish band", "style": "stt", "slots": {"seat": "passenger", "state": "off"}},
+    {"text": "peeche right malish", "style": "stt", "slots": {"seat": "rear_right", "state": "on"}},
+    {"text": "meri malish uh rok", "style": "stt", "slots": {"seat": "driver", "state": "off"}}
+  ],
+  "seat.massage/hi/1": [
+    {"text": "मेरी सीट मालिश चालू", "style": "direct", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "मालिश बंद", "style": "direct", "slots": {"state": "off"}},
+    {"text": "पैसेंजर मालिश चालू", "style": "direct", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "पीछे बाईं मालिश बंद", "style": "direct", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "प्लीज़ पीछे दाईं मालिश चालू कर दो", "style": "polite", "slots": {"seat": "rear_right", "state": "on"}},
+    {"text": "ज़रा मेरी मालिश बंद कर दो ना", "style": "polite", "slots": {"seat": "driver", "state": "off"}},
+    {"text": "क्या बाईं सीट मालिश कर दोगे", "style": "polite", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "प्लीज़ पीछे बाईं मालिश हटा दो", "style": "polite", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "मालिश चालू", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हम्म पैसेंजर मालिश बंद", "style": "stt", "slots": {"seat": "passenger", "state": "off"}},
+    {"text": "पीछे दाईं मालिश", "style": "stt", "slots": {"seat": "rear_right", "state": "on"}},
+    {"text": "मेरी मालिश अरे रोक", "style": "stt", "slots": {"seat": "driver", "state": "off"}}
+  ]
+}

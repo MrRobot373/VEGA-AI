@@ -1,0 +1,41 @@
+{
+  "door.open/hi/1": [
+    {"text": "मेरा दरवाज़ा खोलो", "style": "direct", "slots": {"zone": "driver", "state": "open"}},
+    {"text": "बायाँ दरवाज़ा बंद करो", "style": "direct", "slots": {"zone": "passenger", "state": "close"}},
+    {"text": "सारे दरवाज़े बंद", "style": "direct", "slots": {"zone": "all", "state": "close"}},
+    {"text": "पीछे दायाँ दरवाज़ा खोलो", "style": "direct", "slots": {"zone": "rear_right", "state": "open"}},
+    {"text": "पीछे बायाँ बंद कर", "style": "direct", "slots": {"zone": "rear_left", "state": "close"}},
+    {"text": "दायाँ दरवाज़ा खोल", "style": "direct", "slots": {"zone": "driver", "state": "open"}},
+    {"text": "प्लीज़ सारे दरवाज़े खोल दो", "style": "polite", "slots": {"zone": "all", "state": "open"}},
+    {"text": "ज़रा मेरा बंद कर दो ना", "style": "polite", "slots": {"zone": "driver", "state": "close"}},
+    {"text": "क्या पैसेंजर का दरवाज़ा खोल दोगे", "style": "polite", "slots": {"zone": "passenger", "state": "open"}},
+    {"text": "ज़रा पीछे बायाँ बंद कर दीजिए", "style": "polite", "slots": {"zone": "rear_left", "state": "close"}},
+    {"text": "प्लीज़ पीछे दायाँ खोल दो", "style": "polite", "slots": {"zone": "rear_right", "state": "open"}},
+    {"text": "ज़रा सब बंद कर दो यार", "style": "polite", "slots": {"zone": "all", "state": "close"}},
+    {"text": "मेरा वाला खोलो", "style": "stt", "slots": {"zone": "driver", "state": "open"}},
+    {"text": "हम्म बायाँ दरवाज़ा बंद करो", "style": "stt", "slots": {"zone": "passenger", "state": "close"}},
+    {"text": "सारे दरवाज़े खोलो", "style": "stt", "slots": {"zone": "all", "state": "open"}},
+    {"text": "पीछे दायाँ अरे दरवाज़ा खोलो", "style": "stt", "slots": {"zone": "rear_right", "state": "open"}},
+    {"text": "पीछे बायाँ बंद करो", "style": "stt", "slots": {"zone": "rear_left", "state": "close"}},
+    {"text": "दाहिना दरवाज़ा खोलो मतलब", "style": "stt", "slots": {"zone": "driver", "state": "open"}},
+    {"text": "मेरा दरवाज़ा खोल दे", "style": "zone", "slots": {"zone": "driver", "state": "open"}},
+    {"text": "बायाँ वाला बंद कर", "style": "zone", "slots": {"zone": "passenger", "state": "close"}},
+    {"text": "पीछे दाईं तरफ दरवाज़ा खोलो", "style": "zone", "slots": {"zone": "rear_right", "state": "open"}},
+    {"text": "पीछे बाईं तरफ बंद", "style": "zone", "slots": {"zone": "rear_left", "state": "close"}},
+    {"text": "हर दरवाज़ा खुला", "style": "zone", "slots": {"zone": "all", "state": "open"}},
+    {"text": "पैसेंजर का दरवाज़ा बंद", "style": "zone", "slots": {"zone": "passenger", "state": "close"}},
+    {"text": "दरवाज़ा खोलो", "style": "unspecified_zone", "slots": {"state": "open"}},
+    {"text": "दरवाज़ा बंद करो", "style": "unspecified_zone", "slots": {"state": "close"}},
+    {"text": "इसे खोल दे", "style": "unspecified_zone", "slots": {"state": "open"}},
+    {"text": "इसे बंद कर", "style": "unspecified_zone", "slots": {"state": "close"}},
+    {"text": "दरवाज़ा खुला रख", "style": "unspecified_zone", "slots": {"state": "open"}},
+    {"text": "दरवाज़ा लगा दो", "style": "unspecified_zone", "slots": {"state": "close"}}
+  ],
+  "door.open/hi/2": [
+    {"text": "प्लीज़ पीछे बायाँ दरवाज़ा खोल दो", "style": "polite", "slots": {"zone": "rear_left", "state": "open"}},
+    {"text": "मेरा दरवाज़ा हाँ बंद करो", "style": "stt", "slots": {"zone": "driver", "state": "close"}},
+    {"text": "दायाँ दरवाज़ा खोल दे", "style": "zone", "slots": {"zone": "driver", "state": "open"}},
+    {"text": "बस दरवाज़ा", "style": "unspecified_zone", "slots": {}},
+    {"text": "वह दरवाज़ा बंद कर", "style": "direct", "slots": {"state": "close"}}
+  ]
+}
