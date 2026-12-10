@@ -1,0 +1,14 @@
+{
+  "hvac.power/hi/3": [
+    {"text": "उम्म कूलर लगा दो यार", "style": "stt", "slots": {"state": "on"}},
+    {"text": "अच्छा एसी रोक दो", "style": "stt", "slots": {"state": "off"}},
+    {"text": "एसी चालू मत करना यार", "style": "negation", "slots": {"state": "off"}},
+    {"text": "एयर कंडीशनिंग बंद मत करो", "style": "negation", "slots": {"state": "on"}},
+    {"text": "एसी ऑन है अभी", "style": "question", "slots": {"state": "on"}},
+    {"text": "क्या कूलर बंद है", "style": "question", "slots": {"state": "off"}},
+    {"text": "गर्मी से बेहोश हो जाऊँगा", "style": "feeling", "slots": {"state": "on"}},
+    {"text": "ठंड में जकड़ गया हूँ", "style": "feeling", "slots": {"state": "off"}},
+    {"text": "कूलर चालू करो अभी", "style": "direct", "slots": {"state": "on"}},
+    {"text": "ज़रा एसी बंद कर दीजिए", "style": "polite", "slots": {"state": "off"}}
+  ]
+}
