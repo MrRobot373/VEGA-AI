@@ -3749,3 +3749,1091 @@
 {"text": "ungliyan akdi hain", "lang": "hinglish", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hinglish/2", "src": "llm"}
 {"text": "rim heat on kar", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hinglish/2", "src": "llm"}
 {"text": "steering ki heat band", "lang": "hinglish", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hinglish/2", "src": "llm"}
+{"text": "स्टीयरिंग गर्म कर", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "व्हील हीटर बंद", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "रिम गर्म करो", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "स्टीयरिंग की गर्मी हटा", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "पहिए वाला हीटर चालू", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "रिम ठंडा कर", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "स्टीयरिंग पर हीट लगा", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "व्हील की हीट रोक", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "प्लीज़ स्टीयरिंग व्हील गर्म कर दो", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "ज़रा व्हील हीटर बंद कर दो ना", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "क्या रिम गर्म कर दोगे", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "प्लीज़ स्टीयरिंग हीट रोक दो", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "ज़रा व्हील वार्मर चालू कर दीजिए", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "प्लीज़ रिम की हीट हटा दो यार", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "कृपया मेरा स्टीयरिंग गर्म करो", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "ज़रा व्हील ठंडा छोड़ दो", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "polite", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "व्हील हीट चालू", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "हम्म स्टीयरिंग हीटर बंद", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "रिम गर्म", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "व्हील अरे ठंडा", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "स्टीयरिंग हीट चालू है करो", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "हीटर बंद हाँ", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "रिम वार्मर चालू", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "stt", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "हाथ सुन्न हो गए", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "उंगलियाँ व्हील पर जम रही हैं", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "हथेलियों से पसीना आ रहा", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "स्टीयरिंग बर्फ है", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "पकड़ बहुत गर्म है", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "रिम महसूस नहीं हो रहा", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "ठंडे व्हील से हाथ चिपके हैं", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/1", "src": "llm"}
+{"text": "प्लीज़ स्टीयरिंग गर्म कर दो", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "polite", "batch": "steering.heat/hi/2", "src": "llm"}
+{"text": "व्हील हीट बंद मतलब", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "stt", "batch": "steering.heat/hi/2", "src": "llm"}
+{"text": "उंगलियाँ अकड़ी हैं", "lang": "hi", "intent": "steering.heat", "slots": {}, "style": "feeling", "batch": "steering.heat/hi/2", "src": "llm"}
+{"text": "रिम हीट चालू कर", "lang": "hi", "intent": "steering.heat", "slots": {"state": "on"}, "style": "direct", "batch": "steering.heat/hi/2", "src": "llm"}
+{"text": "स्टीयरिंग की गर्मी बंद", "lang": "hi", "intent": "steering.heat", "slots": {"state": "off"}, "style": "direct", "batch": "steering.heat/hi/2", "src": "llm"}
+{"text": "Tilt the wheel up", "lang": "en", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "direct", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "Tip the steering down", "lang": "en", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "direct", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "Change the wheel angle", "lang": "en", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "direct", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "Pull the wheel closer", "lang": "en", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "direct", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "Please tilt the steering", "lang": "en", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "polite", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "Zara drop the wheel angle na", "lang": "en", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "polite", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "Kindly bring the wheel in", "lang": "en", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "polite", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "Please push the steering out", "lang": "en", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "polite", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "tilt the wheel", "lang": "en", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "stt", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "hmm wheel closer", "lang": "en", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "stt", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "steering angle down", "lang": "en", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "stt", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "reach uh further", "lang": "en", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "stt", "batch": "steering.adjust/en/1", "src": "llm"}
+{"text": "wheel ka angle upar", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "direct", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "steering neeche jhuka", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "direct", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "wheel paas kheench", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "direct", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "steering door kar", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "direct", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "please wheel tilt kar do", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "polite", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "zara angle neeche kar do na", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "polite", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "kya wheel paas la doge", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "polite", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "please steering aage badha do", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "polite", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "wheel tilt", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "stt", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "hmm steering paas", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "stt", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "angle upar", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "stt", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "reach uh door", "lang": "hinglish", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "stt", "batch": "steering.adjust/hinglish/1", "src": "llm"}
+{"text": "व्हील का कोण ऊपर", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "direct", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "स्टीयरिंग नीचे झुका", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "direct", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "व्हील पास खींच", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "direct", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "स्टीयरिंग दूर कर", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "direct", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "प्लीज़ व्हील टिल्ट कर दो", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "polite", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "ज़रा कोण नीचे कर दो ना", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "polite", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "क्या व्हील पास ला दोगे", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "polite", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "प्लीज़ स्टीयरिंग आगे बढ़ा दो", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "polite", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "व्हील टिल्ट", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "stt", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "हम्म स्टीयरिंग पास", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "stt", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "कोण ऊपर", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "tilt"}, "style": "stt", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "रीच अरे दूर", "lang": "hi", "intent": "steering.adjust", "slots": {"part": "reach"}, "style": "stt", "batch": "steering.adjust/hi/1", "src": "llm"}
+{"text": "Ambient to red", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Mood light green", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Make the cabin purple", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "White ambient", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Yellow glow", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Orange strips", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Pink cabin light", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Cyan ambient", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "direct", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Please put the mood light on blue", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Zara make it red na", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Kindly switch the ambient to green", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Would you set purple", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Please a white wash", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Zara yellow lights yaar", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Can you do orange", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Please pink in here", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "polite", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "blue ambient", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "stt", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "hmm red mood", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "stt", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "green light", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "stt", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "purple uh cabin", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "stt", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "white glow", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "stt", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "yellow haan", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "stt", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "cyan strips", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Something calmer in here", "lang": "en", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "The cabin feels harsh", "lang": "en", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "I want a date-night pink", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "feeling", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Too clinical, this white", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "feeling", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Feels like a club", "lang": "en", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Need a warmer orange", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "feeling", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "This red is angry", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "feeling", "batch": "light.ambient.color/en/1", "src": "llm"}
+{"text": "Please turn the strips blue", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Zara a soft green na", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Kindly purple tonight", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Would you make it white", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Please yellow instead", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Zara cyan yaar", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Can you do pink", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Please an orange cast", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "polite", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "blue please", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "stt", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "hmm green cabin", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "stt", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "red light", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "stt", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "orange uh glow", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "stt", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "pink mood", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "stt", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "white haan", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "stt", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "cyan line", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Feels cold and blue", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "I need quiet light", "lang": "en", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "This yellow is sickly", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Want it to feel like evening", "lang": "en", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Purple would suit the drive", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Too much pink", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "The green is restful", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Cabin looks dull", "lang": "en", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Go red", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Blue it", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "direct", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Green wash", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "direct", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Purple on", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "direct", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Plain white", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "direct", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Yellow bars", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "direct", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "Orange now", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "direct", "batch": "light.ambient.color/en/2", "src": "llm"}
+{"text": "pink cabin", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "stt", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "hmm cyan", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "orange glow", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "stt", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "This white is blinding", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "feeling", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "Want a calmer cabin", "lang": "en", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "Red strips", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "Blue line", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "direct", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "Please green", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "Zara purple na", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "yellow uh please", "lang": "en", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "stt", "batch": "light.ambient.color/en/3", "src": "llm"}
+{"text": "ambient laal kar", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "mood light hara", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "cabin purple kar de", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "safed ambient", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "peeli glow", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "narangi strips", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "gulabi light", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "cyan ambient laga", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "direct", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "please mood light neeli kar do", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "zara laal kar do na", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "kya hara kar doge", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "zara purple set kar dijiye", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "please safed wash", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "zara peeli lights yaar", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "narangi kar do please", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "please gulabi andar", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "polite", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "neeli ambient", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "stt", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "hmm laal mood", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "stt", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "hari light", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "stt", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "baingani uh cabin", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "stt", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "safed glow", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "stt", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "peeli haan", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "stt", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "cyan patti", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "andar shant light chahiye", "lang": "hinglish", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "cabin tez lag rahi hai", "lang": "hinglish", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "date night ke liye gulabi", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "feeling", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "yeh safed hospital jaisa hai", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "feeling", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "club jaisa lag raha", "lang": "hinglish", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "thodi garm narangi", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "feeling", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "yeh laal gussa lagta hai", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "feeling", "batch": "light.ambient.color/hinglish/1", "src": "llm"}
+{"text": "please pattiyan neeli kar do", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "zara narm hara na", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "aaj raat purple please", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "kya safed kar doge", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "please peela instead", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "zara neela hara yaar", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "gulabi kar do please", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "please narangi dhal", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "polite", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "neela chahiye", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "stt", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "hmm hari cabin", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "stt", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "lal light", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "stt", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "narangi uh glow", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "stt", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "gulabi mood", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "stt", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "safed haan", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "stt", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "cyan rekha", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "thandi neeli lag rahi", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "shant roshni chahiye", "lang": "hinglish", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "yeh peela beemar sa hai", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "shaam jaisa feel", "lang": "hinglish", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "drive pe purple achha lagega", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "gulabi zyada hai", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "hara aaram de raha", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "cabin feeki hai", "lang": "hinglish", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "laal kar de", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "neela kar", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "direct", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "hara wash", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "direct", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "purple on kar", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "direct", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "saada safed", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "direct", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "peeli patti", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "direct", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "ab narangi", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "direct", "batch": "light.ambient.color/hinglish/2", "src": "llm"}
+{"text": "gulabi cabin", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "stt", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "hmm cyan kar", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "narangi glow", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "stt", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "yeh safed andha kar raha", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "feeling", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "shant cabin chahiye", "lang": "hinglish", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "laal patti", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "neeli line", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "direct", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "please hara", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "zara baingani na", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "peela uh please", "lang": "hinglish", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "stt", "batch": "light.ambient.color/hinglish/3", "src": "llm"}
+{"text": "एम्बिएंट लाल कर", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "मूड लाइट हरी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "केबिन बैंगनी कर दे", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "सफेद एम्बिएंट", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "पीली चमक", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "नारंगी पट्टियाँ", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "गुलाबी लाइट", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "सियान एम्बिएंट लगा", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "direct", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "प्लीज़ मूड लाइट नीली कर दो", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "ज़रा लाल कर दो ना", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "क्या हरी कर दोगे", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "ज़रा बैंगनी सेट कर दीजिए", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "प्लीज़ सफेद धुलाई", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "ज़रा पीली लाइट यार", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "नारंगी कर दो प्लीज़", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "प्लीज़ गुलाबी अंदर", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "polite", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "नीली एम्बिएंट", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "stt", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "हम्म लाल मूड", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "stt", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "हरी लाइट", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "stt", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "बैंगनी अरे केबिन", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "stt", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "सफेद चमक", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "stt", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "पीली हाँ", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "stt", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "सियान पट्टी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "अंदर शांत लाइट चाहिए", "lang": "hi", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "केबिन तेज़ लग रही है", "lang": "hi", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "डेट के लिए गुलाबी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "feeling", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "यह सफेद अस्पताल जैसा है", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "feeling", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "क्लब जैसा लग रहा", "lang": "hi", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "थोड़ी गर्म नारंगी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "feeling", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "यह लाल गुस्सा लगता है", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "feeling", "batch": "light.ambient.color/hi/1", "src": "llm"}
+{"text": "प्लीज़ पट्टियाँ नीली कर दो", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "ज़रा नरम हरी ना", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "आज रात बैंगनी प्लीज़", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "क्या सफेद कर दोगे", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "प्लीज़ पीला करो", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "ज़रा सियान यार", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "गुलाबी कर दो प्लीज़", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "प्लीज़ नारंगी ढलान", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "polite", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "नीला चाहिए", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "stt", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "हम्म हरी केबिन", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "stt", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "लाल लाइट", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "stt", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "नारंगी अरे चमक", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "stt", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "गुलाबी मूड", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "stt", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "सफेद हाँ", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "stt", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "सियान रेखा", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "ठंडी नीली लग रही", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "शांत रोशनी चाहिए", "lang": "hi", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "यह पीला बीमार सा है", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "शाम जैसा फील", "lang": "hi", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "ड्राइव पर बैंगनी अच्छा लगेगा", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "गुलाबी ज़्यादा है", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "हरा आराम दे रहा", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "केबिन फीकी है", "lang": "hi", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "लाल कर दे", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "नीला कर", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "direct", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "हरा वॉश", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "direct", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "बैंगनी चालू कर", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "direct", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "सादा सफेद", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "direct", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "पीली पट्टी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "direct", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "अब नारंगी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "direct", "batch": "light.ambient.color/hi/2", "src": "llm"}
+{"text": "गुलाबी केबिन", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "pink"}, "style": "stt", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "हम्म सियान कर", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "cyan"}, "style": "stt", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "नारंगी चमक", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "orange"}, "style": "stt", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "यह सफेद अंधा कर रहा", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "white"}, "style": "feeling", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "शांत केबिन चाहिए", "lang": "hi", "intent": "light.ambient.color", "slots": {}, "style": "feeling", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "लाल पट्टी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "red"}, "style": "direct", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "नीली रेखा", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "blue"}, "style": "direct", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "प्लीज़ हरी", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "green"}, "style": "polite", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "ज़रा बैंगनी ना", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "purple"}, "style": "polite", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "पीली अरे प्लीज़", "lang": "hi", "intent": "light.ambient.color", "slots": {"color": "yellow"}, "style": "stt", "batch": "light.ambient.color/hi/3", "src": "llm"}
+{"text": "Mood lights on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Kill the ambient", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Cabin glow on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Strips off", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Light the footwell glow", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Ambient dark", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Please start the mood lighting", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Zara switch the ambient off na", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Kindly bring the glow up", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Please douse the strips", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Would you light the cabin", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Zara ambient band kar do", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "mood light on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "hmm ambient off", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "cabin glow", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "strips uh off", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "lights on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "glow off haan", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Don't kill the mood lights", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Don't turn the ambient on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Leave the glow running", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "No ambient, keep it dark", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Don't you switch the strips off", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Leave them unlit", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "The cabin feels dead", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "This glow is in my eyes", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Too plain in here", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "The strips are distracting", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Night drive feels bare", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "I want it dark for a bit", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/1", "src": "llm"}
+{"text": "Please light the door strips", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Zara shut the mood lights na", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Kindly ambient on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Would you darken the cabin", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Please a little glow", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Zara no more strips yaar", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "door light on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "hmm mood off", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "ambient chalu", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "strips dark uh", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "glow on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "lights off haan", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Don't leave it dark", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Don't start the glow", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Keep the strips lit", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "No glow tonight", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Don't switch the cabin dark", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Leave the ambient dead", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Feels like a cave", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "The colour is tiring my eyes", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Drive feels flat", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Too much theatre in here", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "I miss a bit of light", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Want the cabin black", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Glow up", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Strips dark", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Ambient, start", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Mood lighting, stop", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Cabin lights alive", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "Ambient down", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/en/2", "src": "llm"}
+{"text": "mood on", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "hmm strips off", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Don't darken it", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Don't light the strips", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Cabin looks empty", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Eyes hurt from the glow", "lang": "en", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Ambient on now", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Glow off", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Please a glow", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "Zara dark na", "lang": "en", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/en/3", "src": "llm"}
+{"text": "mood light jala", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "ambient bujha", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "cabin glow chalu", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "pattiyaan band", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "neeche ki glow jala", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "ambient andhera", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "please mood lighting chalu kar do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "zara ambient band kar do na", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "kya glow laga doge", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "please patti bujha do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "zara cabin jala dijiye", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "please ambient hata do yaar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "mood wali on", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "hmm ambient band", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "cabin ki glow", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "patti uh band", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "light jali", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "glow band haan", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "mood light mat bujhana", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "ambient mat jalana", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "glow chalti rehne do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "andhera hi rehne do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "patti band mat karna", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "bina light rehne do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "cabin murda lag rahi", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "glow aankh mein chubh rahi", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "andar bahut sada hai", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "patti distract kar rahi", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "raat ki drive feeki hai", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "thodi der andhera chahiye", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/1", "src": "llm"}
+{"text": "please door ki patti jala do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "zara mood light bujha do na", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "kya ambient on kar doge", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "please cabin andhera kar do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "zara thodi glow chahiye", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "please patti nahi chahiye yaar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "darwaza light on", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "hmm mood band", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "ambient chalu kar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "patti andheri uh", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "glow jala", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "light band haan", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "andhera mat chhodna", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "glow shuru mat kar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "patti jali rehne do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "aaj glow nahi", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "cabin andhera mat karna", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "ambient mari padi rehne do", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "guha jaisa lag raha", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "rang aankh thaka raha", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "drive feeki lag rahi", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "zyada drama ho raha andar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "thodi light ki kami hai", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "cabin kaali chahiye", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "glow chalu kar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "patti andheri", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "ambient shuru", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "mood lighting rok", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "cabin light zinda", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "ambient neeche", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hinglish/2", "src": "llm"}
+{"text": "mood on kar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "hmm patti band", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "andhera mat kar", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "patti mat jala", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "cabin khaali lag rahi", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "glow se aankh dukh rahi", "lang": "hinglish", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "ambient abhi on", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "glow bujha", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "please thodi glow", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "zara andhera na", "lang": "hinglish", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hinglish/3", "src": "llm"}
+{"text": "मूड लाइट जला", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "एम्बिएंट बुझा", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "केबिन ग्लो चालू", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "पट्टियाँ बंद", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "नीचे की ग्लो जला", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "एम्बिएंट अँधेरा", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "प्लीज़ मूड लाइटिंग चालू कर दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "ज़रा एम्बिएंट बंद कर दो ना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "क्या ग्लो लगा दोगे", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "प्लीज़ पट्टी बुझा दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "ज़रा केबिन जला दीजिए", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "प्लीज़ एम्बिएंट हटा दो यार", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "मूड वाली चालू", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "हम्म एम्बिएंट बंद", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "केबिन की ग्लो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "पट्टी अरे बंद", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "लाइट जली", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "ग्लो बंद हाँ", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "मूड लाइट मत बुझाना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "एम्बिएंट मत जलाना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "ग्लो चलती रहने दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "अँधेरा ही रहने दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "पट्टी बंद मत करना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "बिना लाइट रहने दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "केबिन मुर्दा लग रही", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "ग्लो आँख में चुभ रही", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "अंदर बहुत सादा है", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "पट्टी डिस्टर्ब कर रही", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "रात की ड्राइव फीकी है", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "थोड़ी देर अँधेरा चाहिए", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/1", "src": "llm"}
+{"text": "प्लीज़ दरवाज़े की पट्टी जला दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "ज़रा मूड लाइट बुझा दो ना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "क्या एम्बिएंट चालू कर दोगे", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "प्लीज़ केबिन अँधेरा कर दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "ज़रा थोड़ी ग्लो चाहिए", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "प्लीज़ पट्टी नहीं चाहिए यार", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "दरवाज़ा लाइट चालू", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "हम्म मूड बंद", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "एम्बिएंट चालू कर", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "पट्टी अँधेरी हाँ", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "ग्लो जला", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "लाइट बंद हाँ", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "अँधेरा मत छोड़ना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "ग्लो शुरू मत कर", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "पट्टी जली रहने दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "आज ग्लो नहीं", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "केबिन अँधेरा मत करना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "एम्बिएंट मरी पड़ी रहने दो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "गुफा जैसा लग रहा", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "रंग आँख थका रहा", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "ड्राइव फीकी लग रही", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "ज़्यादा ड्रामा हो रहा अंदर", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "थोड़ी लाइट की कमी है", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "केबिन काली चाहिए", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "ग्लो चालू कर", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "पट्टी अँधेरी", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "एम्बिएंट शुरू", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "मूड लाइटिंग रोक", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "केबिन लाइट ज़िंदा", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "एम्बिएंट नीचे", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hi/2", "src": "llm"}
+{"text": "मूड चालू कर", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "stt", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "हम्म पट्टी बंद", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "stt", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "अँधेरा मत कर", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "negation", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "पट्टी मत जला", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "negation", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "केबिन खाली लग रही", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "ग्लो से आँख दुख रही", "lang": "hi", "intent": "light.ambient.power", "slots": {}, "style": "feeling", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "एम्बिएंट अभी चालू", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "direct", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "ग्लो बुझा", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "direct", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "प्लीज़ थोड़ी ग्लो", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "on"}, "style": "polite", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "ज़रा अँधेरा ना", "lang": "hi", "intent": "light.ambient.power", "slots": {"state": "off"}, "style": "polite", "batch": "light.ambient.power/hi/3", "src": "llm"}
+{"text": "Ambient at 40", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 40}, "style": "direct", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Mood light 20 percent", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 20}, "style": "direct", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Brighter strips", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "direct", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Dim the glow", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "direct", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Brightness 70", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 70}, "style": "direct", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Turn the ambient down", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "direct", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Please set the glow to 30", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 30}, "style": "polite", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Zara brighter na", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Kindly dim it to 15", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 15, "direction": "down"}, "style": "polite", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Please a bit brighter", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Would you take it to 80", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 80}, "style": "polite", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Zara lower the strips yaar", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "polite", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "brightness 25", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 25}, "style": "stt", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "hmm brighter", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "stt", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "glow 60", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 60}, "style": "stt", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "dim uh the light", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "stt", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "ambient 10", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 10}, "style": "stt", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "brighter haan", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "stt", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Exactly 45 percent", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 45}, "style": "absolute", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Ninety on the strips", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 90}, "style": "absolute", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Five percent glow", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 5}, "style": "absolute", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "One hundred, full bright", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 100}, "style": "absolute", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Thirty five", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 35}, "style": "absolute", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Zero, lights out on the glow", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 0}, "style": "absolute", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "A notch brighter", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "A step dimmer", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "More glow", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Less glow", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Up from here", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Down from this", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/en/1", "src": "llm"}
+{"text": "Please brighter", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/en/2", "src": "llm"}
+{"text": "sixty percent hmm", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 60}, "style": "stt", "batch": "light.ambient.brightness/en/2", "src": "llm"}
+{"text": "Exactly 12", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 12}, "style": "absolute", "batch": "light.ambient.brightness/en/2", "src": "llm"}
+{"text": "Softer than now", "lang": "en", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/en/2", "src": "llm"}
+{"text": "Glow to 8", "lang": "en", "intent": "light.ambient.brightness", "slots": {"value": 8}, "style": "direct", "batch": "light.ambient.brightness/en/2", "src": "llm"}
+{"text": "ambient 40 pe", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 40}, "style": "direct", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "mood wali 20 percent", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 20}, "style": "direct", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "patti tez kar", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "direct", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "glow dheemi kar", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "direct", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "chamak 70", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 70}, "style": "direct", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "ambient neeche kar", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "direct", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "please glow 30 kar do", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 30}, "style": "polite", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "zara tez kar do na", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "kya 15 pe dheema kar doge", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 15, "direction": "down"}, "style": "polite", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "please thodi tez", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "zara 80 pe le jao", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 80}, "style": "polite", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "please patti kam kar do yaar", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "polite", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "roshni 25", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 25}, "style": "stt", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "hmm tez", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "stt", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "glow saath", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 60}, "style": "stt", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "dheema uh light", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "stt", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "ambient das", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 10}, "style": "stt", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "tez haan", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "stt", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "theek 45 percent", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 45}, "style": "absolute", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "patti pe ninety", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 90}, "style": "absolute", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "paanch percent glow", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 5}, "style": "absolute", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "sau, poori bright", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 100}, "style": "absolute", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "paintis", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 35}, "style": "absolute", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "zero, glow band level", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 0}, "style": "absolute", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "ek notch tez", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "ek step dheemi", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "aur glow", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "kam glow", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "yahan se upar", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "yahan se neeche", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hinglish/1", "src": "llm"}
+{"text": "please tez karo", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/hinglish/2", "src": "llm"}
+{"text": "saath percent hmm", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 60}, "style": "stt", "batch": "light.ambient.brightness/hinglish/2", "src": "llm"}
+{"text": "theek 12", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 12}, "style": "absolute", "batch": "light.ambient.brightness/hinglish/2", "src": "llm"}
+{"text": "is waqt se dheemi", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hinglish/2", "src": "llm"}
+{"text": "glow 8 pe", "lang": "hinglish", "intent": "light.ambient.brightness", "slots": {"value": 8}, "style": "direct", "batch": "light.ambient.brightness/hinglish/2", "src": "llm"}
+{"text": "एम्बिएंट चालीस पर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 40}, "style": "direct", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "मूड वाली बीस प्रतिशत", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 20}, "style": "direct", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "पट्टियाँ तेज़ कर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "direct", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "ग्लो धीमी कर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "direct", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "चमक सत्तर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 70}, "style": "direct", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "एम्बिएंट नीचे कर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "direct", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "प्लीज़ ग्लो तीस कर दो", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 30}, "style": "polite", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "ज़रा तेज़ कर दो ना", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "क्या पंद्रह पर धीमा कर दोगे", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 15, "direction": "down"}, "style": "polite", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "प्लीज़ थोड़ी तेज़", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "ज़रा अस्सी पर ले जाओ", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 80}, "style": "polite", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "प्लीज़ पट्टी कम कर दो यार", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "polite", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "रोशनी पच्चीस", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 25}, "style": "stt", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "हम्म तेज़", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "stt", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "ग्लो साठ", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 60}, "style": "stt", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "धीमी अरे लाइट", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "stt", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "एम्बिएंट दस", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 10}, "style": "stt", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "तेज़ हाँ", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "stt", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "ठीक पैंतालीस प्रतिशत", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 45}, "style": "absolute", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "पट्टी पर नब्बे", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 90}, "style": "absolute", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "पाँच प्रतिशत ग्लो", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 5}, "style": "absolute", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "सौ, पूरी चमक", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 100}, "style": "absolute", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "पैंतीस", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 35}, "style": "absolute", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "शून्य, ग्लो बंद स्तर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 0}, "style": "absolute", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "एक पायदान तेज़", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "एक कदम धीमी", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "और ग्लो", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "कम ग्लो", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "यहाँ से ऊपर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "relative", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "यहाँ से नीचे", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hi/1", "src": "llm"}
+{"text": "प्लीज़ तेज़ करो", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "up"}, "style": "polite", "batch": "light.ambient.brightness/hi/2", "src": "llm"}
+{"text": "साठ प्रतिशत हम्म", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 60}, "style": "stt", "batch": "light.ambient.brightness/hi/2", "src": "llm"}
+{"text": "ठीक बारह", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 12}, "style": "absolute", "batch": "light.ambient.brightness/hi/2", "src": "llm"}
+{"text": "इस वक्त से धीमी", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"direction": "down"}, "style": "relative", "batch": "light.ambient.brightness/hi/2", "src": "llm"}
+{"text": "ग्लो आठ पर", "lang": "hi", "intent": "light.ambient.brightness", "slots": {"value": 8}, "style": "direct", "batch": "light.ambient.brightness/hi/2", "src": "llm"}
+{"text": "Roof light on", "lang": "en", "intent": "light.cabin", "slots": {"target": "roof", "state": "on"}, "style": "direct", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "My reading light off", "lang": "en", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "off"}, "style": "direct", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Left reading lamp on", "lang": "en", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "on"}, "style": "direct", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Footwell lights off", "lang": "en", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "direct", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Door lamps on", "lang": "en", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "direct", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Dash light off", "lang": "en", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "direct", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Please light the rear cabin", "lang": "en", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "polite", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Zara cargo light off na", "lang": "en", "intent": "light.cabin", "slots": {"target": "cargo", "state": "off"}, "style": "polite", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Kindly switch my map light on", "lang": "en", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "polite", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Please kill the roof lamp", "lang": "en", "intent": "light.cabin", "slots": {"target": "roof", "state": "off"}, "style": "polite", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Would you light the footwells", "lang": "en", "intent": "light.cabin", "slots": {"target": "footwell", "state": "on"}, "style": "polite", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Zara passenger reading light off yaar", "lang": "en", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "off"}, "style": "polite", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "roof lamp on", "lang": "en", "intent": "light.cabin", "slots": {"target": "roof", "state": "on"}, "style": "stt", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "hmm my reading off", "lang": "en", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "off"}, "style": "stt", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "left map light on", "lang": "en", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "on"}, "style": "stt", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "footwell uh off", "lang": "en", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "stt", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "door lamps lit", "lang": "en", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "stt", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "dash off haan", "lang": "en", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "stt", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Can't see the map", "lang": "en", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Boot is a black hole", "lang": "en", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Too bright over my head", "lang": "en", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Feet are in the dark", "lang": "en", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Rear seat can't read", "lang": "en", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "The dome is glaring", "lang": "en", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Don't turn my reading light off", "lang": "en", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "negation", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Don't light the roof", "lang": "en", "intent": "light.cabin", "slots": {"target": "roof", "state": "off"}, "style": "negation", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Leave the cargo lamp on", "lang": "en", "intent": "light.cabin", "slots": {"target": "cargo", "state": "on"}, "style": "negation", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Don't kill the door lights", "lang": "en", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "negation", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Keep the dash dark", "lang": "en", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "negation", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Don't switch the rear lamps off", "lang": "en", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "negation", "batch": "light.cabin/en/1", "src": "llm"}
+{"text": "Please the rear reading lamps on", "lang": "en", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "polite", "batch": "light.cabin/en/2", "src": "llm"}
+{"text": "cargo light off matlab", "lang": "en", "intent": "light.cabin", "slots": {"target": "cargo", "state": "off"}, "style": "stt", "batch": "light.cabin/en/2", "src": "llm"}
+{"text": "I can't find the seatbelt", "lang": "en", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/en/2", "src": "llm"}
+{"text": "Don't open the footwells", "lang": "en", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "negation", "batch": "light.cabin/en/2", "src": "llm"}
+{"text": "Map light on", "lang": "en", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "direct", "batch": "light.cabin/en/2", "src": "llm"}
+{"text": "roof light jala", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "roof", "state": "on"}, "style": "direct", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "meri reading light band", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "off"}, "style": "direct", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "left reading lamp on kar", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "on"}, "style": "direct", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "footwell light band", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "direct", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "darwaze ki light on", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "direct", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "dash light band", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "direct", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "please peeche ki light jala do", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "polite", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "zara cargo light band kar do na", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "cargo", "state": "off"}, "style": "polite", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "kya meri map light on kar doge", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "polite", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "please roof lamp bujha do", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "roof", "state": "off"}, "style": "polite", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "zara pairon ki light jala dijiye", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "footwell", "state": "on"}, "style": "polite", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "please passenger reading band kar do yaar", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "off"}, "style": "polite", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "chhat ki lamp on", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "roof", "state": "on"}, "style": "stt", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "hmm meri reading band", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "off"}, "style": "stt", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "left map light jala", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "on"}, "style": "stt", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "footwell uh band", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "stt", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "door lamp on", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "stt", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "dash band haan", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "stt", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "naksha dikh nahi raha", "lang": "hinglish", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "dikki andheri hai", "lang": "hinglish", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "sar ke upar bahut tej", "lang": "hinglish", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "pair andhere mein hain", "lang": "hinglish", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "peeche wale padh nahi pa rahe", "lang": "hinglish", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "dome tez hai", "lang": "hinglish", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "meri reading band mat karna", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "negation", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "roof mat jalana", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "roof", "state": "off"}, "style": "negation", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "cargo lamp jali rehne do", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "cargo", "state": "on"}, "style": "negation", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "door light band mat kar", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "negation", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "dash andhera rehne do", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "negation", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "peeche ki lamp band mat karna", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "negation", "batch": "light.cabin/hinglish/1", "src": "llm"}
+{"text": "please peeche ki reading on kar do", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "polite", "batch": "light.cabin/hinglish/2", "src": "llm"}
+{"text": "cargo light band matlab", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "cargo", "state": "off"}, "style": "stt", "batch": "light.cabin/hinglish/2", "src": "llm"}
+{"text": "seatbelt dhoondh nahi raha", "lang": "hinglish", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hinglish/2", "src": "llm"}
+{"text": "footwell mat jalana", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "negation", "batch": "light.cabin/hinglish/2", "src": "llm"}
+{"text": "map light jala", "lang": "hinglish", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "direct", "batch": "light.cabin/hinglish/2", "src": "llm"}
+{"text": "छत की लाइट जला", "lang": "hi", "intent": "light.cabin", "slots": {"target": "roof", "state": "on"}, "style": "direct", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "मेरी रीडिंग लाइट बंद", "lang": "hi", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "off"}, "style": "direct", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "बाईं रीडिंग लैंप चालू", "lang": "hi", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "on"}, "style": "direct", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "फुटवेल लाइट बंद", "lang": "hi", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "direct", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "दरवाज़े की लाइट चालू", "lang": "hi", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "direct", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "डैश लाइट बंद", "lang": "hi", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "direct", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे की लाइट जला दो", "lang": "hi", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "polite", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "ज़रा कार्गो लाइट बंद कर दो ना", "lang": "hi", "intent": "light.cabin", "slots": {"target": "cargo", "state": "off"}, "style": "polite", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "क्या मेरी मैप लाइट चालू कर दोगे", "lang": "hi", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "polite", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "प्लीज़ छत का लैंप बुझा दो", "lang": "hi", "intent": "light.cabin", "slots": {"target": "roof", "state": "off"}, "style": "polite", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "ज़रा पैरों की लाइट जला दीजिए", "lang": "hi", "intent": "light.cabin", "slots": {"target": "footwell", "state": "on"}, "style": "polite", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "प्लीज़ पैसेंजर रीडिंग बंद कर दो यार", "lang": "hi", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "off"}, "style": "polite", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "छत का लैंप चालू", "lang": "hi", "intent": "light.cabin", "slots": {"target": "roof", "state": "on"}, "style": "stt", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "हम्म मेरी रीडिंग बंद", "lang": "hi", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "off"}, "style": "stt", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "बाईं मैप लाइट जला", "lang": "hi", "intent": "light.cabin", "slots": {"target": "passenger_reading", "state": "on"}, "style": "stt", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "फुटवेल अरे बंद", "lang": "hi", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "stt", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "दरवाज़ा लैंप चालू", "lang": "hi", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "stt", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "डैश बंद हाँ", "lang": "hi", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "stt", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "नक्शा दिख नहीं रहा", "lang": "hi", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "डिक्की अँधेरी है", "lang": "hi", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "सर के ऊपर बहुत तेज़", "lang": "hi", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "पैर अँधेरे में हैं", "lang": "hi", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "पीछे वाले पढ़ नहीं पा रहे", "lang": "hi", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "डोम तेज़ है", "lang": "hi", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "मेरी रीडिंग बंद मत करना", "lang": "hi", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "negation", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "छत मत जलाना", "lang": "hi", "intent": "light.cabin", "slots": {"target": "roof", "state": "off"}, "style": "negation", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "कार्गो लैंप जली रहने दो", "lang": "hi", "intent": "light.cabin", "slots": {"target": "cargo", "state": "on"}, "style": "negation", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "दरवाज़े की लाइट बंद मत कर", "lang": "hi", "intent": "light.cabin", "slots": {"target": "door", "state": "on"}, "style": "negation", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "डैश अँधेरा रहने दो", "lang": "hi", "intent": "light.cabin", "slots": {"target": "dash", "state": "off"}, "style": "negation", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "पीछे का लैंप बंद मत करना", "lang": "hi", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "negation", "batch": "light.cabin/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे की रीडिंग चालू कर दो", "lang": "hi", "intent": "light.cabin", "slots": {"target": "rear", "state": "on"}, "style": "polite", "batch": "light.cabin/hi/2", "src": "llm"}
+{"text": "कार्गो लाइट बंद मतलब", "lang": "hi", "intent": "light.cabin", "slots": {"target": "cargo", "state": "off"}, "style": "stt", "batch": "light.cabin/hi/2", "src": "llm"}
+{"text": "सीटबेल्ट ढूँढ नहीं रहा", "lang": "hi", "intent": "light.cabin", "slots": {}, "style": "feeling", "batch": "light.cabin/hi/2", "src": "llm"}
+{"text": "फुटवेल मत जलाना", "lang": "hi", "intent": "light.cabin", "slots": {"target": "footwell", "state": "off"}, "style": "negation", "batch": "light.cabin/hi/2", "src": "llm"}
+{"text": "मैप लाइट जला", "lang": "hi", "intent": "light.cabin", "slots": {"target": "driver_reading", "state": "on"}, "style": "direct", "batch": "light.cabin/hi/2", "src": "llm"}
+{"text": "Headlamps on", "lang": "en", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "direct", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Lights off", "lang": "en", "intent": "light.exterior", "slots": {"target": "headlights", "state": "off"}, "style": "direct", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "High beam on", "lang": "en", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "on"}, "style": "direct", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Dip the beam", "lang": "en", "intent": "light.exterior", "slots": {"target": "low_beam", "state": "on"}, "style": "direct", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Front fog on", "lang": "en", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "on"}, "style": "direct", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Hazards on", "lang": "en", "intent": "light.exterior", "slots": {"target": "hazard", "state": "on"}, "style": "direct", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Please auto headlights", "lang": "en", "intent": "light.exterior", "slots": {"target": "auto_headlights", "state": "on"}, "style": "polite", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Zara rear fog off na", "lang": "en", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "off"}, "style": "polite", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Kindly parking lights on", "lang": "en", "intent": "light.exterior", "slots": {"target": "parking", "state": "on"}, "style": "polite", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Please kill the DRLs", "lang": "en", "intent": "light.exterior", "slots": {"target": "drl", "state": "off"}, "style": "polite", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Would you enable auto high beam", "lang": "en", "intent": "light.exterior", "slots": {"target": "auto_high_beam", "state": "on"}, "style": "polite", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Zara hazards off yaar", "lang": "en", "intent": "light.exterior", "slots": {"target": "hazard", "state": "off"}, "style": "polite", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "front lamps on", "lang": "en", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "stt", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "hmm high beam off", "lang": "en", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "off"}, "style": "stt", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "low beam", "lang": "en", "intent": "light.exterior", "slots": {"target": "low_beam", "state": "on"}, "style": "stt", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "front fog uh on", "lang": "en", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "on"}, "style": "stt", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "parking lights", "lang": "en", "intent": "light.exterior", "slots": {"target": "parking", "state": "on"}, "style": "stt", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "drl off haan", "lang": "en", "intent": "light.exterior", "slots": {"target": "drl", "state": "off"}, "style": "stt", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Don't douse the headlamps", "lang": "en", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "negation", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Don't put the high beam on", "lang": "en", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "off"}, "style": "negation", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Leave the fogs off", "lang": "en", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "off"}, "style": "negation", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Don't cancel the hazards", "lang": "en", "intent": "light.exterior", "slots": {"target": "hazard", "state": "on"}, "style": "negation", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Keep auto lights off", "lang": "en", "intent": "light.exterior", "slots": {"target": "auto_headlights", "state": "off"}, "style": "negation", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Don't kill the rear fog", "lang": "en", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "on"}, "style": "negation", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Can't see the road", "lang": "en", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Fog is a wall", "lang": "en", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Oncoming traffic is blinding me", "lang": "en", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "The verge has vanished", "lang": "en", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "I'm broken down at the side", "lang": "en", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Daytime and the nose lights glare", "lang": "en", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/en/1", "src": "llm"}
+{"text": "Please rear fog on", "lang": "en", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "on"}, "style": "polite", "batch": "light.exterior/en/2", "src": "llm"}
+{"text": "auto high beam off matlab", "lang": "en", "intent": "light.exterior", "slots": {"target": "auto_high_beam", "state": "off"}, "style": "stt", "batch": "light.exterior/en/2", "src": "llm"}
+{"text": "Don't flash the hazards", "lang": "en", "intent": "light.exterior", "slots": {"target": "hazard", "state": "off"}, "style": "negation", "batch": "light.exterior/en/2", "src": "llm"}
+{"text": "The bend is invisible", "lang": "en", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/en/2", "src": "llm"}
+{"text": "DRLs on", "lang": "en", "intent": "light.exterior", "slots": {"target": "drl", "state": "on"}, "style": "direct", "batch": "light.exterior/en/2", "src": "llm"}
+{"text": "headlamp jala de", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "direct", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "light band kar de", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "headlights", "state": "off"}, "style": "direct", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "high beam chalu", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "on"}, "style": "direct", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "beam neeche kar", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "low_beam", "state": "on"}, "style": "direct", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "aage ka fog on", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "on"}, "style": "direct", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "hazard jala", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "hazard", "state": "on"}, "style": "direct", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "please auto headlight laga do", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "auto_headlights", "state": "on"}, "style": "polite", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "zara peeche ka fog band kar do na", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "off"}, "style": "polite", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "kya parking light on kar doge", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "parking", "state": "on"}, "style": "polite", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "please drl band kar do", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "drl", "state": "off"}, "style": "polite", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "zara auto high beam on kar dijiye", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "auto_high_beam", "state": "on"}, "style": "polite", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "please hazard band kar do yaar", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "hazard", "state": "off"}, "style": "polite", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "headlamp on", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "stt", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "hmm high beam band", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "off"}, "style": "stt", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "neeche wala beam", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "low_beam", "state": "on"}, "style": "stt", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "aage fog uh on", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "on"}, "style": "stt", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "parking light", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "parking", "state": "on"}, "style": "stt", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "drl band haan", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "drl", "state": "off"}, "style": "stt", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "headlamp mat bujhana", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "negation", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "high beam mat jalana", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "off"}, "style": "negation", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "fog band hi rehne do", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "off"}, "style": "negation", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "hazard band mat karna", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "hazard", "state": "on"}, "style": "negation", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "auto light band rehne do", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "auto_headlights", "state": "off"}, "style": "negation", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "peeche ka fog mat bujhana", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "on"}, "style": "negation", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "sadak dikh nahi rahi", "lang": "hinglish", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "kohra deewar hai", "lang": "hinglish", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "saamne wali gaadi andha kar rahi", "lang": "hinglish", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "kinara gayab hai", "lang": "hinglish", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "side pe kharab khadi hoon", "lang": "hinglish", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "din mein naak ki light tez hai", "lang": "hinglish", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hinglish/1", "src": "llm"}
+{"text": "please peeche ka fog on kar do", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "on"}, "style": "polite", "batch": "light.exterior/hinglish/2", "src": "llm"}
+{"text": "auto high beam band matlab", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "auto_high_beam", "state": "off"}, "style": "stt", "batch": "light.exterior/hinglish/2", "src": "llm"}
+{"text": "hazard mat jalana", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "hazard", "state": "off"}, "style": "negation", "batch": "light.exterior/hinglish/2", "src": "llm"}
+{"text": "mod dikh nahi raha", "lang": "hinglish", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hinglish/2", "src": "llm"}
+{"text": "drl jala", "lang": "hinglish", "intent": "light.exterior", "slots": {"target": "drl", "state": "on"}, "style": "direct", "batch": "light.exterior/hinglish/2", "src": "llm"}
+{"text": "हेडलैंप जला दे", "lang": "hi", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "direct", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "लाइट बंद कर दे", "lang": "hi", "intent": "light.exterior", "slots": {"target": "headlights", "state": "off"}, "style": "direct", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "हाई बीम चालू", "lang": "hi", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "on"}, "style": "direct", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "बीम नीचे कर", "lang": "hi", "intent": "light.exterior", "slots": {"target": "low_beam", "state": "on"}, "style": "direct", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "आगे का फ़ॉग चालू", "lang": "hi", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "on"}, "style": "direct", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "हैज़र्ड जला", "lang": "hi", "intent": "light.exterior", "slots": {"target": "hazard", "state": "on"}, "style": "direct", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "प्लीज़ ऑटो हेडलाइट लगा दो", "lang": "hi", "intent": "light.exterior", "slots": {"target": "auto_headlights", "state": "on"}, "style": "polite", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे का फ़ॉग बंद कर दो ना", "lang": "hi", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "off"}, "style": "polite", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "क्या पार्किंग लाइट चालू कर दोगे", "lang": "hi", "intent": "light.exterior", "slots": {"target": "parking", "state": "on"}, "style": "polite", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "प्लीज़ डीआरएल बंद कर दो", "lang": "hi", "intent": "light.exterior", "slots": {"target": "drl", "state": "off"}, "style": "polite", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "ज़रा ऑटो हाई बीम चालू कर दीजिए", "lang": "hi", "intent": "light.exterior", "slots": {"target": "auto_high_beam", "state": "on"}, "style": "polite", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "प्लीज़ हैज़र्ड बंद कर दो यार", "lang": "hi", "intent": "light.exterior", "slots": {"target": "hazard", "state": "off"}, "style": "polite", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "हेडलैंप चालू", "lang": "hi", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "stt", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "हम्म हाई बीम बंद", "lang": "hi", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "off"}, "style": "stt", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "लो बीम", "lang": "hi", "intent": "light.exterior", "slots": {"target": "low_beam", "state": "on"}, "style": "stt", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "आगे फ़ॉग अरे चालू", "lang": "hi", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "on"}, "style": "stt", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "पार्किंग लाइट", "lang": "hi", "intent": "light.exterior", "slots": {"target": "parking", "state": "on"}, "style": "stt", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "डीआरएल बंद हाँ", "lang": "hi", "intent": "light.exterior", "slots": {"target": "drl", "state": "off"}, "style": "stt", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "हेडलैंप मत बुझाना", "lang": "hi", "intent": "light.exterior", "slots": {"target": "headlights", "state": "on"}, "style": "negation", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "हाई बीम मत जलाना", "lang": "hi", "intent": "light.exterior", "slots": {"target": "high_beam", "state": "off"}, "style": "negation", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "फ़ॉग बंद ही रहने दो", "lang": "hi", "intent": "light.exterior", "slots": {"target": "front_fog", "state": "off"}, "style": "negation", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "हैज़र्ड बंद मत करना", "lang": "hi", "intent": "light.exterior", "slots": {"target": "hazard", "state": "on"}, "style": "negation", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "ऑटो लाइट बंद रहने दो", "lang": "hi", "intent": "light.exterior", "slots": {"target": "auto_headlights", "state": "off"}, "style": "negation", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "पीछे का फ़ॉग मत बुझाना", "lang": "hi", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "on"}, "style": "negation", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "सड़क दिख नहीं रही", "lang": "hi", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "कोहरा दीवार है", "lang": "hi", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "सामने वाली गाड़ी अंधा कर रही", "lang": "hi", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "किनारा गायब है", "lang": "hi", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "किनारे पर खराब खड़ी हूँ", "lang": "hi", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "दिन में नाक की लाइट तेज़ है", "lang": "hi", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे का फ़ॉग चालू कर दो", "lang": "hi", "intent": "light.exterior", "slots": {"target": "rear_fog", "state": "on"}, "style": "polite", "batch": "light.exterior/hi/2", "src": "llm"}
+{"text": "ऑटो हाई बीम बंद मतलब", "lang": "hi", "intent": "light.exterior", "slots": {"target": "auto_high_beam", "state": "off"}, "style": "stt", "batch": "light.exterior/hi/2", "src": "llm"}
+{"text": "हैज़र्ड मत जलाना", "lang": "hi", "intent": "light.exterior", "slots": {"target": "hazard", "state": "off"}, "style": "negation", "batch": "light.exterior/hi/2", "src": "llm"}
+{"text": "मोड़ दिख नहीं रहा", "lang": "hi", "intent": "light.exterior", "slots": {}, "style": "feeling", "batch": "light.exterior/hi/2", "src": "llm"}
+{"text": "डीआरएल जला", "lang": "hi", "intent": "light.exterior", "slots": {"target": "drl", "state": "on"}, "style": "direct", "batch": "light.exterior/hi/2", "src": "llm"}
+{"text": "Front wipers slow", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "direct", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Wipers fast", "lang": "en", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "direct", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Rear wiper on", "lang": "en", "intent": "wiper.set", "slots": {"target": "rear", "mode": "on"}, "style": "direct", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Front wipers off", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "off"}, "style": "direct", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Auto wipers", "lang": "en", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "direct", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "One wipe", "lang": "en", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "direct", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Please intermittent on the front", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "intermittent"}, "style": "polite", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Zara rear wiper off na", "lang": "en", "intent": "wiper.set", "slots": {"target": "rear", "mode": "off"}, "style": "polite", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Kindly high speed wipers", "lang": "en", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "polite", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Please a single sweep", "lang": "en", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "polite", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Would you set auto wipe", "lang": "en", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "polite", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Zara front on low yaar", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "polite", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "wipers on", "lang": "en", "intent": "wiper.set", "slots": {"mode": "on"}, "style": "stt", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "hmm rear wipe", "lang": "en", "intent": "wiper.set", "slots": {"target": "rear", "mode": "on"}, "style": "stt", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "front low", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "stt", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "fast uh wipers", "lang": "en", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "stt", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "auto wipe", "lang": "en", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "stt", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "one sweep haan", "lang": "en", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "stt", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Glass is streaming", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Just a drizzle", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Rear window is a blur", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "The blades are squeaking dry", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Can't see the lane", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Mist on the back glass", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Don't stop the front wipers", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "on"}, "style": "negation", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Don't run them fast", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Leave the rear wiper off", "lang": "en", "intent": "wiper.set", "slots": {"target": "rear", "mode": "off"}, "style": "negation", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "No auto, I'll do it", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Don't give just one wipe", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Keep the front intermittent", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "intermittent"}, "style": "negation", "batch": "wiper.set/en/1", "src": "llm"}
+{"text": "Please rear intermittent", "lang": "en", "intent": "wiper.set", "slots": {"target": "rear", "mode": "intermittent"}, "style": "polite", "batch": "wiper.set/en/2", "src": "llm"}
+{"text": "front high matlab", "lang": "en", "intent": "wiper.set", "slots": {"target": "front", "mode": "high"}, "style": "stt", "batch": "wiper.set/en/2", "src": "llm"}
+{"text": "Rain is sheeting", "lang": "en", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/en/2", "src": "llm"}
+{"text": "Don't start the wipers", "lang": "en", "intent": "wiper.set", "slots": {"mode": "off"}, "style": "negation", "batch": "wiper.set/en/2", "src": "llm"}
+{"text": "Slow wipe", "lang": "en", "intent": "wiper.set", "slots": {"mode": "low"}, "style": "direct", "batch": "wiper.set/en/2", "src": "llm"}
+{"text": "aage wiper dheere", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "direct", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "wiper tez chala", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "direct", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "peeche wiper on kar", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "rear", "mode": "on"}, "style": "direct", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "aage wiper band", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "off"}, "style": "direct", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "auto wiper laga", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "direct", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "ek jhatka", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "direct", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "please aage intermittent kar do", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "intermittent"}, "style": "polite", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "zara peeche wiper band kar do na", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "rear", "mode": "off"}, "style": "polite", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "kya tez wiper chala doge", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "polite", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "please ek baar jhaado", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "polite", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "zara auto wipe laga dijiye", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "polite", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "please aage slow pe yaar", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "polite", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "wiper chalu", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "on"}, "style": "stt", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "hmm peeche wipe", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "rear", "mode": "on"}, "style": "stt", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "aage low", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "stt", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "tez uh wiper", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "stt", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "automatic jhaadu", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "stt", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "ek sweep haan", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "stt", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "sheeshe pe dhaara hai", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "halki boondan hai", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "pichla sheesha dhundhla", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "blade sookhe chi khich kar rahe", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "lane dikh nahi rahi", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "peeche kohra hai", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "aage wiper band mat karna", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "on"}, "style": "negation", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "tez mat chalana", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "peeche wiper band hi rahe", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "rear", "mode": "off"}, "style": "negation", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "auto nahi main karunga", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "sirf ek baar mat", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "aage intermittent rehne do", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "intermittent"}, "style": "negation", "batch": "wiper.set/hinglish/1", "src": "llm"}
+{"text": "please peeche intermittent", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "rear", "mode": "intermittent"}, "style": "polite", "batch": "wiper.set/hinglish/2", "src": "llm"}
+{"text": "aage high matlab", "lang": "hinglish", "intent": "wiper.set", "slots": {"target": "front", "mode": "high"}, "style": "stt", "batch": "wiper.set/hinglish/2", "src": "llm"}
+{"text": "baarish ki chadar hai", "lang": "hinglish", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hinglish/2", "src": "llm"}
+{"text": "wiper shuru mat kar", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "off"}, "style": "negation", "batch": "wiper.set/hinglish/2", "src": "llm"}
+{"text": "dheere jhaado", "lang": "hinglish", "intent": "wiper.set", "slots": {"mode": "low"}, "style": "direct", "batch": "wiper.set/hinglish/2", "src": "llm"}
+{"text": "आगे वाइपर धीरे", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "direct", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "वाइपर तेज़ चला", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "direct", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "पीछे वाइपर चालू कर", "lang": "hi", "intent": "wiper.set", "slots": {"target": "rear", "mode": "on"}, "style": "direct", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "आगे वाइपर बंद", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "off"}, "style": "direct", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "ऑटो वाइपर लगा", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "direct", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "एक झटका", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "direct", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ आगे इंटरमिटेंट कर दो", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "intermittent"}, "style": "polite", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे वाइपर बंद कर दो ना", "lang": "hi", "intent": "wiper.set", "slots": {"target": "rear", "mode": "off"}, "style": "polite", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "क्या तेज़ वाइपर चला दोगे", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "polite", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ एक बार झाड़ो", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "polite", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "ज़रा ऑटो वाइप लगा दीजिए", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "polite", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ आगे स्लो पर यार", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "polite", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "वाइपर चालू", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "on"}, "style": "stt", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "हम्म पीछे वाइप", "lang": "hi", "intent": "wiper.set", "slots": {"target": "rear", "mode": "on"}, "style": "stt", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "आगे लो", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "low"}, "style": "stt", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "तेज़ अरे वाइपर", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "high"}, "style": "stt", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "ऑटोमैटिक झाड़ू", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "auto"}, "style": "stt", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "एक स्वीप हाँ", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "single"}, "style": "stt", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "शीशे पर धारा है", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "हल्की बूँदाबाँदी है", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "पिछला शीशा धुंधला", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "ब्लेड सूखे चीं चीं कर रहे", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "लेन दिख नहीं रही", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "पीछे कोहरा है", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "आगे वाइपर बंद मत करना", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "on"}, "style": "negation", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "तेज़ मत चलाना", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "पीछे वाइपर बंद ही रहे", "lang": "hi", "intent": "wiper.set", "slots": {"target": "rear", "mode": "off"}, "style": "negation", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "ऑटो नहीं मैं करूँगा", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "सिर्फ़ एक बार मत", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "negation", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "आगे इंटरमिटेंट रहने दो", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "intermittent"}, "style": "negation", "batch": "wiper.set/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे इंटरमिटेंट", "lang": "hi", "intent": "wiper.set", "slots": {"target": "rear", "mode": "intermittent"}, "style": "polite", "batch": "wiper.set/hi/2", "src": "llm"}
+{"text": "आगे हाई मतलब", "lang": "hi", "intent": "wiper.set", "slots": {"target": "front", "mode": "high"}, "style": "stt", "batch": "wiper.set/hi/2", "src": "llm"}
+{"text": "बारिश की चादर है", "lang": "hi", "intent": "wiper.set", "slots": {}, "style": "feeling", "batch": "wiper.set/hi/2", "src": "llm"}
+{"text": "वाइपर शुरू मत कर", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "off"}, "style": "negation", "batch": "wiper.set/hi/2", "src": "llm"}
+{"text": "धीरे झाड़ो", "lang": "hi", "intent": "wiper.set", "slots": {"mode": "low"}, "style": "direct", "batch": "wiper.set/hi/2", "src": "llm"}
+{"text": "Wash the windscreen", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Spray the rear glass", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Front washer", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Squirt the back window", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Clean the screen", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Washer fluid", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Jet the front", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Rinse the rear", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Give it a wash", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Back glass spray", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Please wash the front glass", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Zara spray the rear na", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Kindly a squirt on the windscreen", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Please rinse the back window", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Would you wash the screen", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Zara front washer yaar", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Can you spray the rear glass", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Please a jet on the front", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Kindly clean the back", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Please some water on the glass", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "polite", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "wash the front", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "hmm rear spray", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "windscreen wash", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "back glass uh water", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "washer", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "front jet haan", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "rear rinse", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "give the screen a clean", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "spray the back", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "water on the glass matlab", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/en/1", "src": "llm"}
+{"text": "Please a rear squirt", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/en/2", "src": "llm"}
+{"text": "front wash er", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/en/2", "src": "llm"}
+{"text": "screen wash", "lang": "en", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/en/2", "src": "llm"}
+{"text": "Spray the windscreen", "lang": "en", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/en/2", "src": "llm"}
+{"text": "Rear washer", "lang": "en", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/en/2", "src": "llm"}
+{"text": "windscreen dho", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "peeche ke sheeshe pe paani", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "aage washer", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "pichli khidki pe fawwara", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "sheesha saaf kar", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "washer ka paani", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "aage jet maaro", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "peeche dho do", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "ek baar dho", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "pichle glass pe spray", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "please aage ka sheesha dho do", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "zara peeche spray kar do na", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "kya windscreen pe paani maar doge", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "please pichli khidki dho do", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "zara screen dho dijiye", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "please aage washer yaar", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "kya peeche spray karoge", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "please aage jet", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "zara peeche saaf kar do", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "please sheeshe pe thoda paani", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "polite", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "aage dho", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "hmm peeche spray", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "samne ka wash", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "pichla glass uh paani", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "paani wala spray", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "aage jet haan", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "peeche rinse", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "screen saaf", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "peeche spray", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "sheeshe pe paani matlab", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hinglish/1", "src": "llm"}
+{"text": "please peeche ek fawwara", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hinglish/2", "src": "llm"}
+{"text": "aage wash er", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hinglish/2", "src": "llm"}
+{"text": "screen dho", "lang": "hinglish", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hinglish/2", "src": "llm"}
+{"text": "aage ke kaanch pe dhaar", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hinglish/2", "src": "llm"}
+{"text": "peeche washer", "lang": "hinglish", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hinglish/2", "src": "llm"}
+{"text": "विंडस्क्रीन धो", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पीछे के शीशे पर पानी", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "आगे वॉशर", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पिछली खिड़की पर फव्वारा", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "शीशा साफ कर", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "वॉशर का पानी", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "आगे जेट मारो", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पीछे धो दो", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "एक बार धो", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पिछले काँच पर स्प्रे", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "प्लीज़ आगे का शीशा धो दो", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे स्प्रे कर दो ना", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "क्या विंडस्क्रीन पर पानी मार दोगे", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "प्लीज़ पिछली खिड़की धो दो", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "ज़रा स्क्रीन धो दीजिए", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "प्लीज़ आगे वॉशर यार", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "क्या पीछे स्प्रे करोगे", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "प्लीज़ आगे जेट", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "ज़रा पीछे साफ कर दो", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "प्लीज़ शीशे पर थोड़ा पानी", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "polite", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "आगे धो", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "हम्म पीछे स्प्रे", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "सामने का वॉश", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पिछला काँच अरे पानी", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पानी वाला स्प्रे", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "आगे जेट हाँ", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पीछे रिंस", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "स्क्रीन साफ", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "पीछे स्प्रे", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "शीशे पर पानी मतलब", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hi/1", "src": "llm"}
+{"text": "प्लीज़ पीछे एक फव्वारा", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "polite", "batch": "washer.spray/hi/2", "src": "llm"}
+{"text": "आगे वॉश ओह", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "stt", "batch": "washer.spray/hi/2", "src": "llm"}
+{"text": "स्क्रीन धो", "lang": "hi", "intent": "washer.spray", "slots": {}, "style": "stt", "batch": "washer.spray/hi/2", "src": "llm"}
+{"text": "आगे के काँच पर धार", "lang": "hi", "intent": "washer.spray", "slots": {"target": "front"}, "style": "direct", "batch": "washer.spray/hi/2", "src": "llm"}
+{"text": "पीछे वॉशर", "lang": "hi", "intent": "washer.spray", "slots": {"target": "rear"}, "style": "direct", "batch": "washer.spray/hi/2", "src": "llm"}
+{"text": "Ocean theme", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "direct", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "Put on relax", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "direct", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "Sunset mode", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "direct", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "My custom theme", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "direct", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "Please the ocean setting", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "polite", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "Zara relax theme na", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "polite", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "Kindly switch to sunset", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "polite", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "Please load my custom one", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "polite", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "sea theme", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "stt", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "hmm relax mode", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "stt", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "sunset", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "stt", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "custom uh theme", "lang": "en", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "stt", "batch": "cabin.theme/en/1", "src": "llm"}
+{"text": "ocean wala theme", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "direct", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "relax laga do", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "direct", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "sunset mode chalu", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "direct", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "mera custom theme", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "direct", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "please ocean setting kar do", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "polite", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "zara araam wala theme na", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "polite", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "kya sunset pe le jaoge", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "polite", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "please mera custom load kar do", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "polite", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "samundar wala theme", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "stt", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "hmm relax chalu", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "stt", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "shaam wala", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "stt", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "apna uh theme", "lang": "hinglish", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "stt", "batch": "cabin.theme/hinglish/1", "src": "llm"}
+{"text": "ओशन वाला थीम", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "direct", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "रिलैक्स लगा दो", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "direct", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "सनसेट मोड चालू", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "direct", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "मेरा कस्टम थीम", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "direct", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "प्लीज़ ओशन सेटिंग कर दो", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "polite", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "ज़रा रिलैक्स थीम ना", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "polite", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "क्या सनसेट पर ले जाओगे", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "polite", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "प्लीज़ मेरा कस्टम लोड कर दो", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "polite", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "ओशन थीम", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "ocean"}, "style": "stt", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "हम्म रिलैक्स चालू", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "relax"}, "style": "stt", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "सनसेट", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "sunset"}, "style": "stt", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "कस्टम अरे थीम", "lang": "hi", "intent": "cabin.theme", "slots": {"theme": "custom"}, "style": "stt", "batch": "cabin.theme/hi/1", "src": "llm"}
+{"text": "Welcome lights", "lang": "en", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "direct", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "Follow me home", "lang": "en", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "direct", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "Puddle lamps", "lang": "en", "intent": "light.extras", "slots": {"feature": "puddle"}, "style": "direct", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "Light show", "lang": "en", "intent": "light.extras", "slots": {"feature": "light_show"}, "style": "direct", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "Please sync lights to the music", "lang": "en", "intent": "light.extras", "slots": {"feature": "music_sync"}, "style": "polite", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "Zara lights with my voice na", "lang": "en", "intent": "light.extras", "slots": {"feature": "voice_sync"}, "style": "polite", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "Kindly the welcome sequence", "lang": "en", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "polite", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "Please guide me home with the lamps", "lang": "en", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "polite", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "arrival lights", "lang": "en", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "stt", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "hmm follow home", "lang": "en", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "stt", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "ground puddle light", "lang": "en", "intent": "light.extras", "slots": {"feature": "puddle"}, "style": "stt", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "music uh lights", "lang": "en", "intent": "light.extras", "slots": {"feature": "music_sync"}, "style": "stt", "batch": "light.extras/en/1", "src": "llm"}
+{"text": "welcome light chalu", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "direct", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "ghar tak light saath", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "direct", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "puddle lamp", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "puddle"}, "style": "direct", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "light show dikha", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "light_show"}, "style": "direct", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "please music ke saath light", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "music_sync"}, "style": "polite", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "zara awaaz pe light na", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "voice_sync"}, "style": "polite", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "kya welcome sequence chala doge", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "polite", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "please ghar tak saath do lights", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "polite", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "welcome wali", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "stt", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "hmm ghar tak light", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "stt", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "puddle", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "puddle"}, "style": "stt", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "music uh light", "lang": "hinglish", "intent": "light.extras", "slots": {"feature": "music_sync"}, "style": "stt", "batch": "light.extras/hinglish/1", "src": "llm"}
+{"text": "वेलकम लाइट चालू", "lang": "hi", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "direct", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "घर तक लाइट साथ", "lang": "hi", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "direct", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "पडल लैंप", "lang": "hi", "intent": "light.extras", "slots": {"feature": "puddle"}, "style": "direct", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "लाइट शो दिखा", "lang": "hi", "intent": "light.extras", "slots": {"feature": "light_show"}, "style": "direct", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "प्लीज़ संगीत के साथ लाइट", "lang": "hi", "intent": "light.extras", "slots": {"feature": "music_sync"}, "style": "polite", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "ज़रा आवाज़ पर लाइट ना", "lang": "hi", "intent": "light.extras", "slots": {"feature": "voice_sync"}, "style": "polite", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "क्या वेलकम सीक्वेंस चला दोगे", "lang": "hi", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "polite", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "प्लीज़ घर तक साथ दो लाइट्स", "lang": "hi", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "polite", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "वेलकम वाली", "lang": "hi", "intent": "light.extras", "slots": {"feature": "welcome"}, "style": "stt", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "हम्म घर तक लाइट", "lang": "hi", "intent": "light.extras", "slots": {"feature": "follow_home"}, "style": "stt", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "पडल", "lang": "hi", "intent": "light.extras", "slots": {"feature": "puddle"}, "style": "stt", "batch": "light.extras/hi/1", "src": "llm"}
+{"text": "संगीत अरे लाइट", "lang": "hi", "intent": "light.extras", "slots": {"feature": "music_sync"}, "style": "stt", "batch": "light.extras/hi/1", "src": "llm"}
