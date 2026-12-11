@@ -198,6 +198,9 @@ def main():
 
     held = {r["text"] for r in split["test"] + split["val"]}
     known = set(seeds)
+    if args.labels == "scope":
+        # Actions with no catalogue phrase yet (weather, song or route choice, ...) learn from extra rows alone.
+        known |= {a["action"] for _, a in scope_tool.actions(scope_tool.load_scope())}
     skipped = collections.Counter()
     for text, lang, intent in load_extra():
         n = normalize(text)

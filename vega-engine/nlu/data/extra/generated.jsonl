@@ -18,11 +18,11 @@
 {"text": "Leave the AC off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
 {"text": "Don't turn that AC off", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
 {"text": "No need to start the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/1", "src": "llm"}
-{"text": "Is the AC on", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
-{"text": "Is the air conditioning off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
-{"text": "AC running or not", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
-{"text": "Did the cooler stay off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
-{"text": "Is the AC switched on right now", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Is the AC on", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Is the air conditioning off", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "AC running or not", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Did the cooler stay off", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
+{"text": "Is the AC switched on right now", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/1", "src": "llm"}
 {"text": "I'm boiling in here", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
 {"text": "It's freezing yaar", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
 {"text": "Sweat is dripping down my back", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/1", "src": "llm"}
@@ -43,11 +43,11 @@
 {"text": "Keep the air conditioning off", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
 {"text": "Don't kill the cooler", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
 {"text": "No, don't start the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/2", "src": "llm"}
-{"text": "AC on or what", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
-{"text": "Is the cooler running", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
-{"text": "Has the air conditioning been switched off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
-{"text": "You left the AC on?", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
-{"text": "Is the aircon off already", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "AC on or what", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Is the cooler running", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Has the air conditioning been switched off", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "You left the AC on?", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
+{"text": "Is the aircon off already", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/2", "src": "llm"}
 {"text": "Yaar it's so hot I can't sit", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
 {"text": "I'm shivering in this cabin", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
 {"text": "Back of my shirt is soaked", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/2", "src": "llm"}
@@ -62,8 +62,8 @@
 {"text": "achha stop the air conditioning", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/en/3", "src": "llm"}
 {"text": "Don't bother starting the AC", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/en/3", "src": "llm"}
 {"text": "Don't you switch that cooler off", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/en/3", "src": "llm"}
-{"text": "Is the AC actually on", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/3", "src": "llm"}
-{"text": "Has the cooler been left off", "lang": "en", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Is the AC actually on", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/3", "src": "llm"}
+{"text": "Has the cooler been left off", "lang": "en", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/en/3", "src": "llm"}
 {"text": "I'm melting in this heat", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/en/3", "src": "llm"}
 {"text": "So cold my teeth are chattering", "lang": "en", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/en/3", "src": "llm"}
 {"text": "Bring the AC on", "lang": "en", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/en/3", "src": "llm"}
@@ -88,11 +88,11 @@
 {"text": "AC on mat karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
 {"text": "air conditioning band mat hone dena", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
 {"text": "AC ko band hi rehne do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/1", "src": "llm"}
-{"text": "AC on hai kya", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
-{"text": "cooler chal raha hai kya", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
-{"text": "air conditioning band hai kya", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
-{"text": "AC chalu hai ya nahi", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
-{"text": "kya cooler off pada hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC on hai kya", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "cooler chal raha hai kya", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "air conditioning band hai kya", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "AC chalu hai ya nahi", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
+{"text": "kya cooler off pada hai", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/1", "src": "llm"}
 {"text": "bhai garmi se pagal ho raha hoon", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
 {"text": "itni thand lag rahi hai yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
 {"text": "pasina bahut aa raha hai", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/1", "src": "llm"}
@@ -113,11 +113,11 @@
 {"text": "air conditioning mat chalao", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
 {"text": "AC band hone mat do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
 {"text": "chhod do AC band hi rehne do", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/2", "src": "llm"}
-{"text": "AC chalu hai kya abhi", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
-{"text": "cooler on hai ya off", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
-{"text": "kya air conditioning band padi hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
-{"text": "AC chal rahi hai na", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
-{"text": "cooler band to nahi hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC chalu hai kya abhi", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "cooler on hai ya off", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "kya air conditioning band padi hai", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "AC chal rahi hai na", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
+{"text": "cooler band to nahi hai", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/2", "src": "llm"}
 {"text": "yaar maut aa rahi hai garmi se", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
 {"text": "kapkapi ho rahi hai thand se", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
 {"text": "shirt geeli ho gayi hai paseene se", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/2", "src": "llm"}
@@ -132,8 +132,8 @@
 {"text": "achha cooler band kar de", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hinglish/3", "src": "llm"}
 {"text": "AC chalu mat karna yaar", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hinglish/3", "src": "llm"}
 {"text": "air conditioning band mat karo", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hinglish/3", "src": "llm"}
-{"text": "AC on hai abhi", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/3", "src": "llm"}
-{"text": "kya cooler band hai", "lang": "hinglish", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "AC on hai abhi", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/3", "src": "llm"}
+{"text": "kya cooler band hai", "lang": "hinglish", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hinglish/3", "src": "llm"}
 {"text": "garmi se behosh ho jaunga", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hinglish/3", "src": "llm"}
 {"text": "thand mein jakad gaya hoon", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hinglish/3", "src": "llm"}
 {"text": "cooler chalu karo abhi", "lang": "hinglish", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hinglish/3", "src": "llm"}
@@ -158,11 +158,11 @@
 {"text": "एयर कंडीशनिंग ऑन मत करना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
 {"text": "एसी को बंद मत होने देना", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
 {"text": "बंद ही रहने दो एसी को", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/1", "src": "llm"}
-{"text": "एसी चालू है क्या", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
-{"text": "कूलर चल रहा है क्या", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
-{"text": "एयर कंडीशनिंग बंद है क्या", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
-{"text": "एसी ऑन है या नहीं", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
-{"text": "क्या कूलर ऑफ है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी चालू है क्या", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "कूलर चल रहा है क्या", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एयर कंडीशनिंग बंद है क्या", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "एसी ऑन है या नहीं", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
+{"text": "क्या कूलर ऑफ है", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/1", "src": "llm"}
 {"text": "गर्मी से बुरा हाल है", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
 {"text": "ठंड लग रही है बहुत", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
 {"text": "पसीना टपक रहा है", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/1", "src": "llm"}
@@ -183,11 +183,11 @@
 {"text": "एयर कंडीशनिंग मत चलाओ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
 {"text": "एसी बंद होने मत दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
 {"text": "छोड़ दो बंद रहने दो एसी", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/2", "src": "llm"}
-{"text": "एसी चालू है क्या अभी", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
-{"text": "कूलर ऑन है या ऑफ", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
-{"text": "क्या एयर कंडीशनिंग बंद पड़ी है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
-{"text": "एसी चल रही है ना", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
-{"text": "कूलर बंद तो नहीं है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी चालू है क्या अभी", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कूलर ऑन है या ऑफ", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "क्या एयर कंडीशनिंग बंद पड़ी है", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "एसी चल रही है ना", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
+{"text": "कूलर बंद तो नहीं है", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/2", "src": "llm"}
 {"text": "यार गर्मी से हाल बेहाल है", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
 {"text": "ठंड से सिकुड़ गया हूँ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
 {"text": "कमीज पसीने से भीग गई", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/2", "src": "llm"}
@@ -202,8 +202,8 @@
 {"text": "अच्छा एसी रोक दो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "stt", "batch": "hvac.power/hi/3", "src": "llm"}
 {"text": "एसी चालू मत करना यार", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "negation", "batch": "hvac.power/hi/3", "src": "llm"}
 {"text": "एयर कंडीशनिंग बंद मत करो", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "negation", "batch": "hvac.power/hi/3", "src": "llm"}
-{"text": "एसी ऑन है अभी", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/3", "src": "llm"}
-{"text": "क्या कूलर बंद है", "lang": "hi", "intent": "hvac.power", "slots": {}, "style": "question", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "एसी ऑन है अभी", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/3", "src": "llm"}
+{"text": "क्या कूलर बंद है", "lang": "hi", "intent": "hvac.status", "slots": {"what": "ac_state"}, "style": "question", "batch": "hvac.power/hi/3", "src": "llm"}
 {"text": "गर्मी से बेहोश हो जाऊँगा", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "feeling", "batch": "hvac.power/hi/3", "src": "llm"}
 {"text": "ठंड में जकड़ गया हूँ", "lang": "hi", "intent": "hvac.power", "slots": {"state": "off"}, "style": "feeling", "batch": "hvac.power/hi/3", "src": "llm"}
 {"text": "कूलर चालू करो अभी", "lang": "hi", "intent": "hvac.power", "slots": {"state": "on"}, "style": "direct", "batch": "hvac.power/hi/3", "src": "llm"}
@@ -13881,3 +13881,1038 @@
 {"text": "फिल्टर ने पानी तोड़ा क्या", "lang": "hi", "intent": "diesel.status", "slots": {"what": "water"}, "style": "question", "batch": "diesel.status/hi/2", "src": "llm"}
 {"text": "सुबह स्टार्ट सुस्त लगता है", "lang": "hi", "intent": "diesel.status", "slots": {}, "style": "feeling", "batch": "diesel.status/hi/2", "src": "llm"}
 {"text": "ग्लो प्लग चेक करो", "lang": "hi", "intent": "diesel.status", "slots": {"what": "glow"}, "style": "direct", "batch": "diesel.status/hi/2", "src": "llm"}
+{"text": "Tell me if the engine light is on", "lang": "en", "intent": "engine.status", "slots": {"what": "check_engine"}, "style": "direct", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Tell me how much diesel is left", "lang": "en", "intent": "engine.status", "slots": {"what": "diesel_level"}, "style": "direct", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Tell me the current mileage", "lang": "en", "intent": "engine.status", "slots": {"what": "economy"}, "style": "direct", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Tell me the engine hours", "lang": "en", "intent": "engine.status", "slots": {"what": "engine_hours"}, "style": "direct", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Tell me the engine load", "lang": "en", "intent": "engine.status", "slots": {"what": "engine_load"}, "style": "direct", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Tell me if the engine is running", "lang": "en", "intent": "engine.status", "slots": {"what": "engine_status"}, "style": "direct", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Gem, is the fuel cap shut", "lang": "en", "intent": "engine.status", "slots": {"what": "fuel_cap"}, "style": "polite", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Please tell me how big the fuel tank is", "lang": "en", "intent": "engine.status", "slots": {"what": "fuel_capacity"}, "style": "polite", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Could you read the fuel pressure", "lang": "en", "intent": "engine.status", "slots": {"what": "fuel_pressure"}, "style": "polite", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Zara, tell me what fuel this takes", "lang": "en", "intent": "engine.status", "slots": {"what": "fuel_type"}, "style": "polite", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Would you tell me how much fuel we used", "lang": "en", "intent": "engine.status", "slots": {"what": "fuel_used"}, "style": "polite", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Kindly read the mileage right now", "lang": "en", "intent": "engine.status", "slots": {"what": "instant_economy"}, "style": "polite", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "how much oil life is left", "lang": "en", "intent": "engine.status", "slots": {"what": "oil_life"}, "style": "stt", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "hmm what is the oil pressure", "lang": "en", "intent": "engine.status", "slots": {"what": "oil_pressure"}, "style": "stt", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "how hot is uh the oil", "lang": "en", "intent": "engine.status", "slots": {"what": "oil_temp"}, "style": "stt", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "what rpm are we doing", "lang": "en", "intent": "engine.status", "slots": {"what": "rpm"}, "style": "stt", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "how hot is the gearbox", "lang": "en", "intent": "engine.status", "slots": {"what": "trans_temp"}, "style": "stt", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "is the turbo on matlab", "lang": "en", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "stt", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Is the check engine lamp on", "lang": "en", "intent": "engine.status", "slots": {"what": "check_engine"}, "style": "question", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "How much diesel is in there", "lang": "en", "intent": "engine.status", "slots": {"what": "diesel_level"}, "style": "question", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "What mileage are we getting", "lang": "en", "intent": "engine.status", "slots": {"what": "economy"}, "style": "question", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "How many hours has the engine done", "lang": "en", "intent": "engine.status", "slots": {"what": "engine_hours"}, "style": "question", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Is the engine under load", "lang": "en", "intent": "engine.status", "slots": {"what": "engine_load"}, "style": "question", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Is the engine actually running", "lang": "en", "intent": "engine.status", "slots": {"what": "engine_status"}, "style": "question", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "The car feels down on power", "lang": "en", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Something smells of hot oil", "lang": "en", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "The pickup feels lazy", "lang": "en", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "A light I do not know just came on", "lang": "en", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "The engine sounds rough today", "lang": "en", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "We are drinking more fuel than usual", "lang": "en", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/en/1", "src": "llm"}
+{"text": "Gem please check the oil life", "lang": "en", "intent": "engine.status", "slots": {"what": "oil_life"}, "style": "polite", "batch": "engine.status/en/2", "src": "llm"}
+{"text": "is the turbo actually spinning", "lang": "en", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "stt", "batch": "engine.status/en/2", "src": "llm"}
+{"text": "Is the turbo boosting", "lang": "en", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "question", "batch": "engine.status/en/2", "src": "llm"}
+{"text": "The bonnet feels unusually hot", "lang": "en", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/en/2", "src": "llm"}
+{"text": "Read the engine rpm", "lang": "en", "intent": "engine.status", "slots": {"what": "rpm"}, "style": "direct", "batch": "engine.status/en/2", "src": "llm"}
+{"text": "engine light jal rahi hai kya batao", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "check_engine"}, "style": "direct", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "diesel kitna pada hai batao", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "diesel_level"}, "style": "direct", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "mileage kitni aa rahi hai batao", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "economy"}, "style": "direct", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "engine ke ghante batao", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "engine_hours"}, "style": "direct", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "engine pe load kitna hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "engine_load"}, "style": "direct", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "engine chal raha hai ya band", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "engine_status"}, "style": "direct", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Gem fuel cap band hai kya", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "fuel_cap"}, "style": "polite", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "tank kitna bada hai batao", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "fuel_capacity"}, "style": "polite", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "fuel pressure padh do", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "fuel_pressure"}, "style": "polite", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "yeh kaunsa fuel leti hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "fuel_type"}, "style": "polite", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "kitna fuel kharch hua", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "fuel_used"}, "style": "polite", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "abhi ki mileage bata do", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "instant_economy"}, "style": "polite", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "oil life kitni bachi hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "oil_life"}, "style": "stt", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "hmm oil ka pressure kya hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "oil_pressure"}, "style": "stt", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "oil uh kitna garam hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "oil_temp"}, "style": "stt", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "rpm abhi kitna hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "rpm"}, "style": "stt", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "gearbox ka temperature batao", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "trans_temp"}, "style": "stt", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "turbo boost ho raha hai matlab", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "stt", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Check engine light on hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "check_engine"}, "style": "question", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Diesel kitna bacha hai tank mein", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "diesel_level"}, "style": "question", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Mileage kaisi chal rahi", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "economy"}, "style": "question", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Engine ke kitne ghante ho gaye", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "engine_hours"}, "style": "question", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Engine load pe hai kya", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "engine_load"}, "style": "question", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Engine sach mein chal raha hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "engine_status"}, "style": "question", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Power kam lag rahi hai", "lang": "hinglish", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Garam tel ki smell aa rahi", "lang": "hinglish", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Pickup sust ho gaya", "lang": "hinglish", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Koi anjaan light jal gayi", "lang": "hinglish", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Engine aaj kharash wala lag raha", "lang": "hinglish", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Fuel zyada pee rahi hai", "lang": "hinglish", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hinglish/1", "src": "llm"}
+{"text": "Gem oil life dekh lo", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "oil_life"}, "style": "polite", "batch": "engine.status/hinglish/2", "src": "llm"}
+{"text": "turbo sach mein chal raha hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "stt", "batch": "engine.status/hinglish/2", "src": "llm"}
+{"text": "Turbo boost de raha hai", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "question", "batch": "engine.status/hinglish/2", "src": "llm"}
+{"text": "Bonnet bahut garam lag raha", "lang": "hinglish", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hinglish/2", "src": "llm"}
+{"text": "engine ka rpm padho", "lang": "hinglish", "intent": "engine.status", "slots": {"what": "rpm"}, "style": "direct", "batch": "engine.status/hinglish/2", "src": "llm"}
+{"text": "इंजन लाइट जल रही है क्या बताओ", "lang": "hi", "intent": "engine.status", "slots": {"what": "check_engine"}, "style": "direct", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "डीजल कितना पड़ा है बताओ", "lang": "hi", "intent": "engine.status", "slots": {"what": "diesel_level"}, "style": "direct", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "माइलेज कितनी आ रही है बताओ", "lang": "hi", "intent": "engine.status", "slots": {"what": "economy"}, "style": "direct", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "इंजन के घंटे बताओ", "lang": "hi", "intent": "engine.status", "slots": {"what": "engine_hours"}, "style": "direct", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "इंजन पर लोड कितना है", "lang": "hi", "intent": "engine.status", "slots": {"what": "engine_load"}, "style": "direct", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "इंजन चल रहा है या बंद", "lang": "hi", "intent": "engine.status", "slots": {"what": "engine_status"}, "style": "direct", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "जेम फ्यूल कैप बंद है क्या", "lang": "hi", "intent": "engine.status", "slots": {"what": "fuel_cap"}, "style": "polite", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "टंकी कितनी बड़ी है बताओ", "lang": "hi", "intent": "engine.status", "slots": {"what": "fuel_capacity"}, "style": "polite", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "फ्यूल प्रेशर पढ़ दो", "lang": "hi", "intent": "engine.status", "slots": {"what": "fuel_pressure"}, "style": "polite", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "यह कौन सा फ्यूल लेती है", "lang": "hi", "intent": "engine.status", "slots": {"what": "fuel_type"}, "style": "polite", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "कितना फ्यूल खर्च हुआ", "lang": "hi", "intent": "engine.status", "slots": {"what": "fuel_used"}, "style": "polite", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "अभी की माइलेज बता दो", "lang": "hi", "intent": "engine.status", "slots": {"what": "instant_economy"}, "style": "polite", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "ऑयल लाइफ कितनी बची है", "lang": "hi", "intent": "engine.status", "slots": {"what": "oil_life"}, "style": "stt", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "हम्म ऑयल का प्रेशर क्या है", "lang": "hi", "intent": "engine.status", "slots": {"what": "oil_pressure"}, "style": "stt", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "ऑयल ओह कितना गर्म है", "lang": "hi", "intent": "engine.status", "slots": {"what": "oil_temp"}, "style": "stt", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "आरपीएम अभी कितना है", "lang": "hi", "intent": "engine.status", "slots": {"what": "rpm"}, "style": "stt", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "गियरबॉक्स का तापमान बताओ", "lang": "hi", "intent": "engine.status", "slots": {"what": "trans_temp"}, "style": "stt", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "टर्बो बूस्ट हो रहा है मतलब", "lang": "hi", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "stt", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "चेक इंजन लाइट ऑन है", "lang": "hi", "intent": "engine.status", "slots": {"what": "check_engine"}, "style": "question", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "डीजल कितना बचा है टंकी में", "lang": "hi", "intent": "engine.status", "slots": {"what": "diesel_level"}, "style": "question", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "माइलेज कैसी चल रही", "lang": "hi", "intent": "engine.status", "slots": {"what": "economy"}, "style": "question", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "इंजन के कितने घंटे हो गए", "lang": "hi", "intent": "engine.status", "slots": {"what": "engine_hours"}, "style": "question", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "इंजन लोड पर है क्या", "lang": "hi", "intent": "engine.status", "slots": {"what": "engine_load"}, "style": "question", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "इंजन सच में चल रहा है", "lang": "hi", "intent": "engine.status", "slots": {"what": "engine_status"}, "style": "question", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "पावर कम लग रही है", "lang": "hi", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "गर्म तेल की महक आ रही", "lang": "hi", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "पिकअप सुस्त हो गया", "lang": "hi", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "कोई अनजान लाइट जल गई", "lang": "hi", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "इंजन आज खरखरा लग रहा", "lang": "hi", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "फ्यूल ज़्यादा पी रही है", "lang": "hi", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hi/1", "src": "llm"}
+{"text": "जेम ऑयल लाइफ देख लो", "lang": "hi", "intent": "engine.status", "slots": {"what": "oil_life"}, "style": "polite", "batch": "engine.status/hi/2", "src": "llm"}
+{"text": "टर्बो सच में चल रहा है", "lang": "hi", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "stt", "batch": "engine.status/hi/2", "src": "llm"}
+{"text": "टर्बो बूस्ट दे रहा है", "lang": "hi", "intent": "engine.status", "slots": {"what": "turbo"}, "style": "question", "batch": "engine.status/hi/2", "src": "llm"}
+{"text": "बोनट बहुत गर्म लग रहा", "lang": "hi", "intent": "engine.status", "slots": {}, "style": "feeling", "batch": "engine.status/hi/2", "src": "llm"}
+{"text": "इंजन का आरपीएम पढ़ो", "lang": "hi", "intent": "engine.status", "slots": {"what": "rpm"}, "style": "direct", "batch": "engine.status/hi/2", "src": "llm"}
+{"text": "Fire the engine up", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Kill the engine", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Start it from my phone", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Shut it down from outside", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Crank the motor", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Switch the motor off", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Remote start the car", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Remote stop the car", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "direct", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Gem please fire the engine", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Could you kill the motor", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Zara start it while I am upstairs", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Please shut it from the app", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Would you crank it now", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Kindly switch the engine off", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Gem start it before I reach", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Please stop it from the key fob", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "polite", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "start the engine now", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "stt", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "hmm shut the engine down", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "stt", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "start the car uh from the phone", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "stt", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "stop it from outside", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "stt", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "crank the engine er", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "stt", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "turn that motor off", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "stt", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "start it matlab from the remote", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "stt", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Do not fire the engine", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Do not kill the engine", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "negation", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Do not start it from the phone", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "negation", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Do not shut it from outside", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "negation", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Leave the engine off", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Keep the engine running", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "negation", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Do not remote start it", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "negation", "batch": "engine.control/en/1", "src": "llm"}
+{"text": "Gem can you crank it from the app", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/en/2", "src": "llm"}
+{"text": "shut it using the fob", "lang": "en", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "stt", "batch": "engine.control/en/2", "src": "llm"}
+{"text": "Do not leave it idling", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/en/2", "src": "llm"}
+{"text": "Start the motor now", "lang": "en", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/en/2", "src": "llm"}
+{"text": "Could you shut the motor down", "lang": "en", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/en/2", "src": "llm"}
+{"text": "engine chalu kar do abhi", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "engine ko band kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "phone se gaadi start karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "bahar se engine band karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "motor crank kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "motor off kar do ab", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "remote start kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "remote se band kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "direct", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "Gem engine chalu kar doge", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "engine band kar doge kya", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "zara upar se start kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "app se band kar doge", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "abhi crank kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "motor band kar dena", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "pahunchne se pehle start karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "key se door se band karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "polite", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "gaadi ka engine chalu karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "stt", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "hmm abhi engine band kar dena", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "stt", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "phone se uh gaadi on karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "stt", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "bahar khade hoke band kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "stt", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "engine crank karo haan", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "stt", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "motor poora off karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "stt", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "matlab remote se engine chalu karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "stt", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "engine mat chalu karna", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "engine band mat karna", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "negation", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "phone se mat start karna", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "negation", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "bahar se mat band karna", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "negation", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "engine off hi rehne do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "engine chalta rehne do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "negation", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "remote start mat karna", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "negation", "batch": "engine.control/hinglish/1", "src": "llm"}
+{"text": "Gem app se crank kar do", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/hinglish/2", "src": "llm"}
+{"text": "key fob se band karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "stt", "batch": "engine.control/hinglish/2", "src": "llm"}
+{"text": "idle mat chhodna", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/hinglish/2", "src": "llm"}
+{"text": "motor abhi start karo", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/hinglish/2", "src": "llm"}
+{"text": "motor band kar do please", "lang": "hinglish", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/hinglish/2", "src": "llm"}
+{"text": "इंजन चालू कर दो अभी", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "इंजन को बंद कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "फोन से गाड़ी स्टार्ट करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "बाहर से इंजन बंद करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "मोटर क्रैंक कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "मोटर ऑफ कर दो अब", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "रिमोट स्टार्ट कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "रिमोट से बंद कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "direct", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "जेम इंजन चालू कर दोगे", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "इंजन बंद कर दोगे क्या", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "ज़रा ऊपर से स्टार्ट कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "ऐप से बंद कर दोगे", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "अभी क्रैंक कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "मोटर बंद कर देना", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "पहुंचने से पहले स्टार्ट करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "चाबी से दूर से बंद करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "polite", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "गाड़ी का इंजन चालू करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "stt", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "हम्म अभी इंजन बंद कर देना", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "stt", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "फोन से ओह गाड़ी ऑन करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "stt", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "बाहर खड़े होके बंद कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "stt", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "इंजन क्रैंक करो हाँ", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "stt", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "मोटर पूरा ऑफ करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "stt", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "मतलब रिमोट से इंजन चालू करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "stt", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "इंजन मत चालू करना", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "इंजन बंद मत करना", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "negation", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "फोन से मत स्टार्ट करना", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "negation", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "बाहर से मत बंद करना", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "negation", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "इंजन ऑफ ही रहने दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "इंजन चलता रहने दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "negation", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "रिमोट स्टार्ट मत करना", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "negation", "batch": "engine.control/hi/1", "src": "llm"}
+{"text": "जेम ऐप से क्रैंक कर दो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_start"}, "style": "polite", "batch": "engine.control/hi/2", "src": "llm"}
+{"text": "की फोब से बंद करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "remote_stop"}, "style": "stt", "batch": "engine.control/hi/2", "src": "llm"}
+{"text": "आइडल मत छोड़ना", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "negation", "batch": "engine.control/hi/2", "src": "llm"}
+{"text": "मोटर अभी स्टार्ट करो", "lang": "hi", "intent": "engine.control", "slots": {"op": "start"}, "style": "direct", "batch": "engine.control/hi/2", "src": "llm"}
+{"text": "मोटर बंद कर दो प्लीज़", "lang": "hi", "intent": "engine.control", "slots": {"op": "stop"}, "style": "polite", "batch": "engine.control/hi/2", "src": "llm"}
+{"text": "Turn idle stop on", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Turn idle stop off", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Let the engine cut at lights", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Keep the engine alive at lights", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Enable start stop", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Disable start stop", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Gem, I want idle stop working", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Could you kill the idle cutoff", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Zara, let it shut off at signals", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Please leave the motor running in jams", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Would you switch the start stop feature on", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Kindly turn that cutoff feature off", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "switch idle stop on", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "hmm turn the idle cutoff off", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "let the engine uh stop at lights", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "keep the engine on at signals", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "i want start stop on", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "turn start stop off er", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Do not let it die at lights", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Do not keep it running at lights", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Do not disable start stop", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Do not enable start stop", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Leave idle stop switched off", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Keep idle stop switched on", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "It keeps dying at every light", "lang": "en", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "The restart makes me jump", "lang": "en", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Traffic lights feel jerky", "lang": "en", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "I hate the silence at signals", "lang": "en", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "The cabin gets hot when it cuts", "lang": "en", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "That cutout is saving me fuel", "lang": "en", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/en/1", "src": "llm"}
+{"text": "Gem please leave start stop on", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/en/2", "src": "llm"}
+{"text": "turn the auto cutoff off", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/en/2", "src": "llm"}
+{"text": "Do not cut the engine in traffic", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/en/2", "src": "llm"}
+{"text": "The stop start is annoying me", "lang": "en", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/en/2", "src": "llm"}
+{"text": "Switch idle stop off", "lang": "en", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/en/2", "src": "llm"}
+{"text": "idle stop ko on karo", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "idle stop band kar do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "signal pe engine band hone do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "signal pe engine chalta rehne do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "start stop chalu karo", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "start stop hata do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Gem idle stop on kar doge", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "idle stop band kar doge", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "zara signal pe band hone do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "signal pe chalta rehna chahiye", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "start stop on rakhna", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "start stop band rakhna", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "idle stop chalu kar do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "hmm idle cutoff band karo", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "signal pe uh engine cut hone do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "signal pe chalu rehne do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "mujhe start stop chahiye", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "start stop band kar dena matlab", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "signal pe engine mat marna", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "signal pe chalta mat rehne dena", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "start stop band mat karna", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "start stop on mat karna", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "idle stop off hi rehne do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "idle stop on hi rehne do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Har signal pe mar jaati hai", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Restart pe darr lagta hai", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Light pe jhatka lagta hai", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Signal ki khamoshi buri lagti", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Band hote hi garmi badhti hai", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Is cut se petrol bachta hai", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hinglish/1", "src": "llm"}
+{"text": "Gem start stop on rehne do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hinglish/2", "src": "llm"}
+{"text": "auto stop ko off karo", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hinglish/2", "src": "llm"}
+{"text": "traffic mein engine mat kaatna", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hinglish/2", "src": "llm"}
+{"text": "Yeh stop start tang kar raha", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hinglish/2", "src": "llm"}
+{"text": "idle stop off kar do", "lang": "hinglish", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hinglish/2", "src": "llm"}
+{"text": "आइडल स्टॉप ऑन कर दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "आइडल स्टॉप बंद कर दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल पर इंजन बंद होने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल पर इंजन चलता रहने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्टॉप चालू करो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "direct", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्टॉप हटा दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "जेम आइडल स्टॉप ऑन कर दोगे", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "आइडल स्टॉप बंद कर दोगे", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "ज़रा सिग्नल पर बंद होने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल पर चलता रहना चाहिए", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्टॉप ऑन रखना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्टॉप बंद रखना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "polite", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "आइडल स्टॉप चालू कर देना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "हम्म आइडल कटऑफ बंद करो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल पर ओह इंजन कट होने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल पर चालू रहने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "मुझे स्टार्ट स्टॉप चाहिए", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "stt", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्टॉप बंद कर देना मतलब", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल पर इंजन मत मारना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल पर चलता मत रहने देना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्टॉप बंद मत करना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्टॉप ऑन मत करना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "आइडल स्टॉप ऑफ ही रहने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "आइडल स्टॉप ऑन ही रहने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "negation", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "हर सिग्नल पर मर जाती है", "lang": "hi", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "रीस्टार्ट पर डर लगता है", "lang": "hi", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "लाइट पर झटका लगता है", "lang": "hi", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "सिग्नल की खामोशी बुरी लगती", "lang": "hi", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "बंद होते ही गर्मी बढ़ती है", "lang": "hi", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "इस कट से पेट्रोल बचता है", "lang": "hi", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hi/1", "src": "llm"}
+{"text": "जेम स्टार्ट स्टॉप ऑन रहने दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "on"}, "style": "polite", "batch": "engine.auto_stop/hi/2", "src": "llm"}
+{"text": "ऑटो स्टॉप को ऑफ करो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "stt", "batch": "engine.auto_stop/hi/2", "src": "llm"}
+{"text": "ट्रैफिक में इंजन मत काटना", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "negation", "batch": "engine.auto_stop/hi/2", "src": "llm"}
+{"text": "यह स्टॉप स्टार्ट तंग कर रहा", "lang": "hi", "intent": "engine.auto_stop", "slots": {}, "style": "feeling", "batch": "engine.auto_stop/hi/2", "src": "llm"}
+{"text": "आइडल स्टॉप ऑफ कर दो", "lang": "hi", "intent": "engine.auto_stop", "slots": {"state": "off"}, "style": "direct", "batch": "engine.auto_stop/hi/2", "src": "llm"}
+{"text": "The workshop guy said the AC service is due next week and the cabin filter smells so stale he wants that changed too", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "His cooler stays on full", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Last summer the fan belt gave up on the highway", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "I bought a cabin filter online and it was the wrong size", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Her car smells of perfume and old AC", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "We used to drive with the windows down and no aircon", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Dad says defrost is useless on his old van", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "The heater in that taxi was stuck on full", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Tomorrow I have to get the AC gas checked", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Auto climate in his new car is actually decent", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "She complains the vents only blow on her feet", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "I remember the fogged glass on the way to Manali", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "That showroom car had a lovely cool cabin", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "My cousin swears by recirculation in traffic", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "The service guy said the blower motor is weak", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "We laughed because the AC remote was in the glovebox", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Fresh air mode on his car whistles at speed", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "I still owe the garage for last month's AC repair", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Temperature set to twenty two felt perfect in April", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Their defroster cleared the screen in one minute", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/en", "src": "llm"}
+{"text": "Kal workshop mein AC service karwana hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Mere bhai ki gaadi ka cooler hamesha full pe rehta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Pichli garmi mein Agra highway pe fan belt toot gaya tha aur cabin batti ki tarah garam ho gaya tha bees minute mein", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "AC filter galat tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Uski car mein perfume aur purane AC ki smell hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Pehle hum bina aircon ke window khol ke chalte the", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Papa kehte hain unki van ka defrost bekar hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Us taxi ka heater full pe atka hua tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Kal AC ki gas check karani padegi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Uske naye car ka auto climate sach mein theek hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Woh kehti hai hawa sirf pairon pe aati hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Manali jaate waqt shisha dhundhla ho gaya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Showroom wali gaadi ka cabin bahut thanda tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Mera cousin traffic mein recirculation ki kasam khata hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Service wale ne kaha blower motor kamzor hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "AC ka remote glovebox mein pada tha aur hum has pade", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Uske car ka fresh air tez raftar pe seeti bajata hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Pichle mahine ki AC marammat ka bill abhi baki hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "April mein baais degree sabse sukoon wala laga tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "Unke defroster ne ek minute mein screen saaf kar di", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hinglish", "src": "llm"}
+{"text": "कल वर्कशॉप में एसी की सर्विस करवानी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "मेरे भाई की गाड़ी का कूलर हमेशा फुल पर रहता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "पिछली गर्मी में आगरा हाईवे पर फैन बेल्ट टूट गया था और केबिन बत्ती की तरह गर्म हो गया था बीस मिनट में", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "एसी फिल्टर गलत था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "उसकी कार में परफ्यूम और पुराने एसी की महक है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "पहले हम बिना एयरकॉन के खिड़की खोल के चलते थे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "पापा कहते हैं उनकी वैन का डिफ्रॉस्ट बेकार है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "उस टैक्सी का हीटर फुल पर अटका हुआ था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "कल एसी की गैस चेक करानी पड़ेगी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "उसके नए कार का ऑटो क्लाइमेट सच में ठीक है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "वह कहती है हवा सिर्फ पैरों पर आती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "मनाली जाते वक्त शीशा धुंधला हो गया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "शोरूम वाली गाड़ी का केबिन बहुत ठंडा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "मेरा कजिन ट्रैफिक में रीसर्कुलेशन की कसम खाता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "सर्विस वाले ने कहा ब्लोअर मोटर कमज़ोर है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "एसी का रिमोट ग्लवबॉक्स में पड़ा था और हम हंस पड़े", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "उसके कार का फ्रेश एयर तेज़ रफ्तार पर सीटी बजाता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "पिछले महीने की एसी मरम्मत का बिल अभी बाकी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "अप्रैल में बाईस डिग्री सबसे सुकून वाला लगा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "उनके डिफ्रॉस्टर ने एक मिनट में स्क्रीन साफ कर दी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/climate/hi", "src": "llm"}
+{"text": "My brother's car has a huge sunroof", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "The left window on his old car never seals", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "We bought a sunshade after the last trip to Jaipur", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "Her mirrors fold slowly", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "Last night the rear glass was stuck halfway", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "I still remember the wind noise at hundred", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "Tomorrow the glass guy is coming for the sunroof", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "That taxi driver kept the window cracked for paan", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "The passenger window motor died in my cousin's car", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "Sunroof drains clogged during the monsoon last year and the headliner stayed damp for weeks after every rainy drive to the office", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "She says the one touch window is the best feature", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "We argued about whether the mirrors were folded", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "His car window film peeled off in the heat", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "The showroom demo had the sunroof wide open", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "I paid extra for rain guards on the side glass", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "Dad's van has a window that rattles on bad roads", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "The child lock on her windows saved the trip", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "We got stuck because the sunroof would not close", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "That film shop near the market does a neat job", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "My friend's rear quarter glass cracked on a stone", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/en", "src": "llm"}
+{"text": "Mere bhai ki nayi gaadi mein bada sunroof hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Uske purane car ki left window kabhi seal nahi karti", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Jaipur ke trip ke baad humne sunshade kharida tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Uske mirrors itni dheere fold hote hain ki hasi aati hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Kal raat pichhla glass aadha atka reh gaya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Sau ki speed pe hawa ka shor yaad hai abhi bhi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Kal sunroof wala mistri ghar aa raha hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Taxi wale ne paan ke liye khidki thodi khuli rakhi thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Cousin ki gaadi ka passenger window motor mar gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Pichle saal monsoon mein sunroof ka drain band ho gaya tha aur headliner hafton tak geela raha har baarish ke baad", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Woh kehti hai one touch window sabse acchi cheez hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Hum mirrors fold hue ya nahi is pe lad pade the", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Garmi mein uske car ki window film ud gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Showroom demo mein sunroof poora khula hua tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Side glass pe rain guard lagwane ka extra paisa diya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Papa ki van ki khidki kharab sadak pe khadkadati hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Uske windows ke child lock ne poori trip bacha li", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Sunroof band nahi hua aur hum barish mein phans gaye", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Window film saaf lagi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "Mere dost ke quarter glass pe patthar laga aur crack aa gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hinglish", "src": "llm"}
+{"text": "मेरे भाई की नई गाड़ी में बड़ा सनरूफ है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "उसके पुराने कार की बाईं खिड़की कभी सील नहीं करती", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "जयपुर के ट्रिप के बाद हमने सनशेड खरीदा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "उसके मिरर इतने धीरे फोल्ड होते हैं कि हंसी आती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "कल रात पिछला शीशा आधा अटका रह गया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "सौ की स्पीड पर हवा का शोर अब भी याद है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "कल सनरूफ वाला मिस्त्री घर आ रहा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "टैक्सी वाले ने पान के लिए खिड़की थोड़ी खुली रखी थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "कजिन की गाड़ी का पैसेंजर विंडो मोटर मर गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "पिछले साल मानसून में सनरूफ का ड्रेन बंद हो गया था और हेडलाइनर हफ्तों तक गीला रहा हर बारिश के बाद", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "वह कहती है वन टच विंडो सबसे अच्छी चीज़ है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "हम मिरर फोल्ड हुए या नहीं इस पर लड़ पड़े थे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "गर्मी में उसके कार की विंडो फिल्म उड़ गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "शोरूम डेमो में सनरूफ पूरा खुला हुआ था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "साइड ग्लास पर रेन गार्ड लगवाने का एक्स्ट्रा पैसा दिया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "पापा की वैन की खिड़की खराब सड़क पर खड़खड़ाती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "उसके विंडो के चाइल्ड लॉक ने पूरी ट्रिप बचा ली", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "सनरूफ बंद नहीं हुआ और हम बारिश में फंस गए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "विंडो फिल्म साफ लगी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "मेरे दोस्त के क्वार्टर ग्लास पर पत्थर लगा और क्रैक आ गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/windows/hi", "src": "llm"}
+{"text": "His boot never shuts", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "We lost the spare key after the wedding", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "The child lock saved us on the highway last month when the kids kept pulling the handle in moving traffic near Panipat", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "My sister's car door creaks like an old gate", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "Tomorrow the locksmith is coming for the driver door", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "That taxi door slammed and the handle came off", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "I still have the boot full of wedding gifts", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "Her car beeps if you leave a door ajar", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "The soft close on his doors feels expensive", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "We bought a boot liner after the muddy picnic", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "Dad locked the keys in the car twice last year", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "The frunk on that electric car surprised everyone", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "A dent on the rear door happened in the market", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "She says the door pockets are too small for a bottle", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "Last winter the latch froze and we used warm water", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "The showroom car had puddle lamps under the doors", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "My neighbour's boot strut gave up last week", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "We argued about who left the door unlocked", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "That sliding door on the van is a blessing", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "The glovebox in his car sticks every monsoon", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/en", "src": "llm"}
+{"text": "Uske boot pehli koshish mein kabhi band nahi hota", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Spare key kho gayi thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Pichle mahine Panipat ke highway pe child lock ne bachaya tha jab bacche chalti gaadi mein handle kheenchte rahe", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Meri behen ki car ka darwaza purane gate jaisa charmarata hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Kal driver door ke liye locksmith aa raha hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Taxi ka darwaza zor se banda aur handle nikal gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Boot abhi bhi shaadi ke tohfon se bhara hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Uski gaadi beep karti hai agar darwaza khula chhoot jaye", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Uske darwazon ka soft close mehnga lagta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Kichad wale picnic ke baad boot liner kharida tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Papa ne pichle saal do baar chaabi andar band kar di", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Us electric car ke frunk ne sabko hairan kar diya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Market mein pichle darwaze pe dant lag gaya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Woh kehti hai door pocket bottle ke liye chhota hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Pichli sardi mein latch jam gaya aur garam paani lagana pada", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Showroom wali gaadi ke darwazon ke neeche puddle lamp the", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Padosi ke boot ka strut pichle hafte toot gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Darwaza kisne khula chhoda is pe hum lad pade the", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Us van ka sliding door sach mein rahat hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "Uske car ka glovebox har monsoon mein atak jata hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hinglish", "src": "llm"}
+{"text": "उसके बूट पहली कोशिश में कभी बंद नहीं होता", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "स्पेयर की चाबी खो गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "पिछले महीने पानीपत के हाईवे पर चाइल्ड लॉक ने बचाया था जब बच्चे चलती गाड़ी में हैंडल खींचते रहे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "मेरी बहन की कार का दरवाज़ा पुराने गेट जैसा चरमरता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "कल ड्राइवर डोर के लिए लॉकस्मिथ आ रहा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "टैक्सी का दरवाज़ा ज़ोर से बंद हुआ और हैंडल निकल गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "बूट अभी भी शादी के तोहफों से भरा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "उसकी गाड़ी बीप करती है अगर दरवाज़ा खुला छूट जाए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "उसके दरवाज़ों का सॉफ्ट क्लोज़ महंगा लगता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "कीचड़ वाले पिकनिक के बाद बूट लाइनर खरीदा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "पापा ने पिछले साल दो बार चाबी अंदर बंद कर दी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "उस इलेक्ट्रिक कार के फ्रंक ने सबको हैरान कर दिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "मार्केट में पिछले दरवाज़े पर डेंट लग गया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "वह कहती है डोर पॉकेट बोतल के लिए छोटा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "पिछली सर्दी में लैच जम गया और गर्म पानी लगाना पड़ा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "शोरूम वाली गाड़ी के दरवाज़ों के नीचे पडल लैंप थे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "पड़ोसी के बूट का स्ट्रट पिछले हफ्ते टूट गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "दरवाज़ा किसने खुला छोड़ा इस पर हम लड़ पड़े थे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "उस वैन का स्लाइडिंग डोर सच में राहत है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "उसके कार का ग्लवबॉक्स हर मानसून में अटक जाता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/doors/hi", "src": "llm"}
+{"text": "His seat memory never remembers my setting", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "The massage seat in that showroom car was silly", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "We folded the rear seats for the fridge last Diwali", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Her heated seat saved the Shimla drive", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Tomorrow I want the upholstery cleaned", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "The steering on his car is too low for me", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Dad's lumbar support gave up years ago", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Ventilated seats sound fancy until the fan rattles", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "I bought seat covers that did not fit the bolsters", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "She reclines so far the kids cannot see out", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "The memory button on her door is worn smooth", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Last trip the seat heater only worked on one side", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "My uncle's car has a bench seat in the front", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "We laughed at the eight way adjust in the brochure", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "That taxi had no headrest", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Steering wheel heat in his car is actually nice", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "I still owe her for the seat cover stitching", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Folding the rear seat for the fridge took two of us, a lot of noise, and a neighbour who finally came out to help", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "That leather cracked after one summer in Delhi", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "His driving position is miles from mine", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/en", "src": "llm"}
+{"text": "Uske seat memory ko meri setting kabhi yaad nahi rehti", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Showroom wali massage seat bilkul bekar lagi thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Pichli Diwali fridge ke liye pichli seat fold karni padi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Uske heated seat ne Shimla ki drive bacha li", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Kal upholstery ki safai karwani hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Uske car ka steering mere liye bahut neeche hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Papa ka lumbar support saalon pehle khatam ho gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Ventilated seat tab tak acchi hai jab tak fan na khadkadaye", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Seat cover kharide aur bolster pe fit hi nahi hue", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Woh itna recline karti hai ki bacche bahar dekh nahi paate", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Uske door ka memory button ghis ke plain ho gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Pichli trip pe seat heater sirf ek taraf chala", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Mere mama ki gaadi mein aage bench seat hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Brochure ke eight way adjust pe hum has pade the", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Us taxi ka headrest nahi tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Uske car ka steering heat sach mein accha hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Seat cover ki silai ka paisa abhi bhi dena hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Fridge ke liye pichli seat fold karne mein do log lage, bahut shor hua, aur padosi aakar madad karne laga", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Delhi ki ek garmi mein woh leather phat gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "Uski driving position meri se bilkul alag hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hinglish", "src": "llm"}
+{"text": "उसके सीट मेमोरी को मेरी सेटिंग कभी याद नहीं रहती", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "शोरूम वाली मसाज सीट बिल्कुल बेकार लगी थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "पिछली दिवाली फ्रिज के लिए पिछली सीट फोल्ड करनी पड़ी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "उसके हीटेड सीट ने शिमला की ड्राइव बचा ली", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "कल अपहोल्स्ट्री की सफाई करवानी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "उसके कार का स्टीयरिंग मेरे लिए बहुत नीचे है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "पापा का लम्बर सपोर्ट सालों पहले खत्म हो गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "वेंटिलेटेड सीट तब तक अच्छी है जब तक फैन न खड़खड़ाए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "सीट कवर खरीदे और बोल्स्टर पर फिट ही नहीं हुए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "वह इतना रिक्लाइन करती है कि बच्चे बाहर देख नहीं पाते", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "उसके डोर का मेमोरी बटन घिस के प्लेन हो गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "पिछली ट्रिप पर सीट हीटर सिर्फ एक तरफ चला", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "मेरे मामा की गाड़ी में आगे बेंच सीट है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "ब्रोशर के एट वे एडजस्ट पर हम हंस पड़े थे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "उस टैक्सी का हेडरेस्ट नहीं था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "उसके कार का स्टीयरिंग हीट सच में अच्छा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "सीट कवर की सिलाई का पैसा अभी भी देना है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "फ्रिज के लिए पिछली सीट फोल्ड करने में दो लोग लगे, बहुत शोर हुआ, और पड़ोसी आकर मदद करने लगा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "दिल्ली की एक गर्मी में वह लेदर फट गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "उसकी ड्राइविंग पोज़िशन मेरी से बिल्कुल अलग है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/seats/hi", "src": "llm"}
+{"text": "His high beam annoyed everyone", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "The fog lamps on her car are yellow and old", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "We changed both headlights after the stone hit", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Auto headlamp on his new car is actually smart", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Tomorrow the bulb shop near the market opens late", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "That taxi had one indicator blinking too fast", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Ambient light in the showroom looked like a disco", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Dad still drives with the cabin lamp on by mistake", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "The DRLs on her car stay on even in the garage", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "I bought LED bulbs that threw the beam too high", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Last night the hazard lights saved us in the jam", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "His welcome lights under the door look neat", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "The rear fog lamp on that van is blinding", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "We argued about whether the left indicator was dead", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Follow me home lights on his car run for a minute", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "A cracked tail lamp let rainwater in during the monsoon and the boot smelt damp for the rest of the season", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "She says the reading lamp is too dim for maps", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "The showroom guy left the headlights on all afternoon", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "My cousin's brake lights failed on the ring road", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Interior light delay on her car feels very calm", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/en", "src": "llm"}
+{"text": "Uske high beam ne tang kiya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Uske car ke fog lamp peele aur purane hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Patthar lagene ke baad dono headlight badalne pade", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Uske naye car ka auto headlamp sach mein smart hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Kal market ke paas wali bulb shop late khulegi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Us taxi ka ek indicator bahut tez blink kar raha tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Showroom ki ambient light disco jaisi lag rahi thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Papa abhi bhi galti se cabin lamp jala ke chalte hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Uske car ke DRL garage mein bhi jale rehte hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "LED bulb kharide aur beam bahut upar chali gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Kal raat jam mein hazard light ne kaam aaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Darwaze ke neeche uske welcome light acche lagte hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Us van ka rear fog lamp aankh chubhata hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Left indicator mara hai ya nahi is pe hum lad pade", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Uske car ki follow me home light ek minute chalti hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Tooti hui tail lamp se monsoon ka paani boot mein gaya aur poora season geeli si smell rahi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Woh kehti hai reading lamp map ke liye bahut mand hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Showroom wale ne poori dopahar headlight jala ke chhod diye", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Mere cousin ke brake light ring road pe fail ho gaye", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "Uske car ki interior light delay bahut shaant lagti hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hinglish", "src": "llm"}
+{"text": "उसके हाई बीम ने तंग किया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "उसके कार के फॉग लैंप पीले और पुराने हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "पत्थर लगने के बाद दोनों हेडलाइट बदलने पड़े", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "उसके नए कार का ऑटो हेडलैंप सच में स्मार्ट है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "कल मार्केट के पास वाली बल्ब शॉप लेट खुलेगी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "उस टैक्सी का एक इंडिकेटर बहुत तेज़ ब्लिंक कर रहा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "शोरूम की एम्बिएंट लाइट डिस्को जैसी लग रही थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "पापा अभी भी गलती से केबिन लैंप जला के चलते हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "उसके कार के डीआरएल गैरेज में भी जले रहते हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "एलईडी बल्ब खरीदे और बीम बहुत ऊपर चली गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "कल रात जाम में हैज़र्ड लाइट ने काम आया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "दरवाज़े के नीचे उसके वेलकम लाइट अच्छे लगते हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "उस वैन का रियर फॉग लैंप आँख चुभाता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "बायां इंडिकेटर मरा है या नहीं इस पर हम लड़ पड़े", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "उसके कार की फॉलो मी होम लाइट एक मिनट चलती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "टूटी हुई टेल लैंप से मानसून का पानी बूट में गया और पूरा सीजन गीली सी महक रही", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "वह कहती है रीडिंग लैंप मैप के लिए बहुत मंद है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "शोरूम वाले ने पूरी दोपहर हेडलाइट जला के छोड़ दिए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "मेरे कजिन के ब्रेक लाइट रिंग रोड पर फेल हो गए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "उसके कार की इंटीरियर लाइट डिले बहुत शांत लगती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/lights/hi", "src": "llm"}
+{"text": "His car playlist is old", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "The radio in that taxi was stuck on one station", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "We lost the aux cable somewhere in the boot", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Her Bluetooth name is still the showroom default", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Tomorrow I want a new speaker for the rear shelf", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Spotify in his car skips every tunnel", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Dad hums louder than the music on long drives", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "The subwoofer in her boot rattles the number plate so badly that people at signals turn around to look", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "I bought a USB with songs and forgot it at home", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Last trip we argued about whose song came next", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "YouTube on the rear screen kept the kids quiet", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "The volume knob on his old stereo is loose", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "She says FM still beats any app in the hills", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Karaoke in that van was a terrible idea", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "The bass on his equaliser is always too high", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "We found a cassette in the glovebox from ninety eight", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Her car remembers the last podcast somehow", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "The showroom demo played the same jingle all day", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "My brother muted the music for a phone call", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "That cracked speaker has been there since college", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/en", "src": "llm"}
+{"text": "Uski playlist purani hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Us taxi ka radio ek hi station pe atka hua tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Aux cable kahin boot mein kho gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Uska Bluetooth naam abhi bhi showroom wala default hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Kal rear shelf ke liye naya speaker lena hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Uske car mein Spotify har tunnel mein skip karta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Lambi drive pe Papa gaane se bhi tez gunagunate hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Uske boot ka subwoofer number plate itna hilata hai ki signal pe log mud ke dekhte hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Gaane wali USB kharidi aur ghar pe bhool aaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Pichli trip pe agla gaana kiska hai is pe ladayi hui", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Rear screen pe YouTube ne bacchon ko shaant rakha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Uske purane stereo ka volume knob dhila hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Woh kehti hai pahadon mein FM kisi app se behtar hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Us van mein karaoke bilkul galat idea tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Uske equaliser ka bass hamesha bahut zyada rehta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Glovebox mein ninety eight ki cassette mili thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Uski gaadi kisi tarah last podcast yaad rakhti hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Showroom demo mein poora din wahi jingle bajta raha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Mere bhai ne phone ke liye music mute kar diya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "Woh phata hua speaker college se pada hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hinglish", "src": "llm"}
+{"text": "उसकी प्लेलिस्ट पुरानी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उस टैक्सी का रेडियो एक ही स्टेशन पर अटका हुआ था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "ऑक्स केबल कहीं बूट में खो गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उसका ब्लूटूथ नाम अभी भी शोरूम वाला डिफॉल्ट है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "कल रियर शेल्फ के लिए नया स्पीकर लेना है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उसके कार में स्पॉटिफाई हर टनल में स्किप करता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "लंबी ड्राइव पर पापा गाने से भी तेज़ गुनगुनाते हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उसके बूट का सबवूफर नंबर प्लेट इतना हिलाता है कि सिग्नल पर लोग मुड़ के देखते हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "गाने वाली यूएसबी खरीदी और घर पर भूल आया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "पिछली ट्रिप पर अगला गाना किसका है इस पर लड़ाई हुई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "रियर स्क्रीन पर यूट्यूब ने बच्चों को शांत रखा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उसके पुराने स्टीरियो का वॉल्यूम नॉब ढीला है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "वह कहती है पहाड़ों में एफएम किसी ऐप से बेहतर है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उस वैन में कराओके बिल्कुल गलत आइडिया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उसके इक्वलाइज़र का बास हमेशा बहुत ज़्यादा रहता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "ग्लवबॉक्स में नब्बे आठ की कैसेट मिली थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "उसकी गाड़ी किसी तरह लास्ट पॉडकास्ट याद रखती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "शोरूम डेमो में पूरा दिन वही जिंगल बजता रहा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "मेरे भाई ने फोन के लिए म्यूज़िक म्यूट कर दिया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "वह फटा हुआ स्पीकर कॉलेज से पड़ा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/media/hi", "src": "llm"}
+{"text": "His maps took a village road", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "The old GPS in dad's car still says the wrong city", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "We missed the flyover because the voice was late", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "Her saved home pin is actually her office", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "Tomorrow the drive to Pune should take four hours", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "That taxi driver ignored the map and knew a shortcut", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "Traffic on the ring road was awful last evening", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "I bought a phone holder that blocks the screen", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "The voice guidance in his car sounds like a robot", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "We argued about which route avoids the toll", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "Last trip the map showed a road that was not there", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "She keeps the north up view and I hate it", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "The showroom demo zoomed all the way into the mall", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "My brother cancelled the route halfway to the wedding", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "Satellite view on her phone ate the whole battery", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "A wrong turn near the station cost us twenty minutes", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "His favourite place is a dhaba outside the city", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "We found the parking only after asking three people, and even then it was a tight lane behind the old market", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "The ETA kept jumping during the rain", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "Dad still prefers a paper map in the door pocket", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/en", "src": "llm"}
+{"text": "Maps ne galat rasta liya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Papa ki gaadi ka purana GPS abhi bhi galat shehar bolta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Awaaz late thi isliye flyover miss ho gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Uska saved home pin asal mein office ka hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Kal Pune ki drive mein char ghante lagenge", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Taxi wale ne map ignore karke shortcut nikal liya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Kal shaam ring road pe traffic bahut bura tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Phone holder kharida aur screen dhak gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Uske car ki voice guidance robot jaisi hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Toll se bachne wala rasta kaunsa hai is pe ladayi hui", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Pichli trip pe map ne aisi sadak dikhayi jo thi hi nahi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Woh north up view rakhti hai aur mujhe pasand nahi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Showroom demo mall ke andar tak zoom ho gaya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Mere bhai ne shaadi ke beech mein route cancel kar diya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Uske phone ki satellite view ne poori battery kha li", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Station ke paas galat mod se bees minute waste ho gaye", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Uski favourite jagah shehar ke bahar ek dhaba hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Teen logon se poochne ke baad parking mili aur woh bhi purane market ke peeche ek patli gali mein thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Barish mein ETA baar baar badalta raha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "Papa abhi bhi door pocket ka paper map pasand karte hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hinglish", "src": "llm"}
+{"text": "मैप्स ने गलत रास्ता लिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "पापा की गाड़ी का पुराना जीपीएस अभी भी गलत शहर बोलता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "आवाज़ लेट थी इसलिए फ्लाईओवर मिस हो गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "उसका सेव्ड होम पिन असल में ऑफिस का है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "कल पुणे की ड्राइव में चार घंटे लगेंगे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "टैक्सी वाले ने मैप इग्नोर करके शॉर्टकट निकाल लिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "कल शाम रिंग रोड पर ट्रैफिक बहुत बुरा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "फोन होल्डर खरीदा और स्क्रीन ढक गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "उसके कार की वॉइस गाइडेंस रोबोट जैसी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "टोल से बचने वाला रास्ता कौन सा है इस पर लड़ाई हुई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "पिछली ट्रिप पर मैप ने ऐसी सड़क दिखाई जो थी ही नहीं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "वह नॉर्थ अप व्यू रखती है और मुझे पसंद नहीं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "शोरूम डेमो मॉल के अंदर तक ज़ूम हो गया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "मेरे भाई ने शादी के बीच में रूट कैंसल कर दिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "उसके फोन की सैटेलाइट व्यू ने पूरी बैटरी खा ली", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "स्टेशन के पास गलत मोड़ से बीस मिनट वेस्ट हो गए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "उसकी फेवरेट जगह शहर के बाहर एक ढाबा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "तीन लोगों से पूछने के बाद पार्किंग मिली और वह भी पुराने मार्केट के पीछे एक पतली गली में थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "बारिश में ईटीए बार बार बदलता रहा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "पापा अभी भी डोर पॉकेट का पेपर मैप पसंद करते हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/navigation/hi", "src": "llm"}
+{"text": "The car call dropped", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Her WhatsApp pings nonstop on the highway", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "We drafted a message and never sent it", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "The last number he dialled was the garage", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Tomorrow I have to return Priya's missed call", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "That taxi driver was on a call the whole way", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Telegram in his car is only family groups", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "I read the SMS out loud and she got annoyed", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "His contact list still has the old office number", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "We argued about reading messages while driving", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "The Bluetooth call in her car sounds tinny", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Dad hung up by mistake near the toll", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Instagram notifications ruined the quiet drive", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "She keeps do not disturb on during office hours", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Last week the phone paired with the wrong car", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "A voicemail from the dealer is still sitting there", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "My brother texted the address from the car and we still got lost, stopping twice to ask at petrol pumps", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "The speakerphone in that van echoes badly", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "He declined the call because of the rain", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Her SMS inbox is full of bank alerts", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/en", "src": "llm"}
+{"text": "Car wali call cut gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Highway pe uske WhatsApp ki ping rukti hi nahi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Message draft kiya aur bheja hi nahi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Usne aakhri number garage ka dial kiya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Kal Priya ki missed call wapas karni hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Taxi wala poori raah call pe laga raha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Uske car mein Telegram sirf family groups ke liye hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Maine SMS zor se padha aur woh gussa ho gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Uske contacts mein purana office number abhi bhi hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Chalate waqt message padhne pe hum lad pade", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Uske car ki Bluetooth call patli awaaz mein aati hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Papa ne toll ke paas galti se call kaat di", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Instagram ki notification ne shaant drive kharab kar di", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Woh office time mein do not disturb rakhti hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Pichle hafte phone galat car se pair ho gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Dealer ki voicemail abhi bhi padi hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Mere bhai ne car se address text kiya aur phir bhi raasta bhool gaye, do petrol pump pe ruk kar poocha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Us van ka speakerphone bahut echo karta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Barish ki wajah se usne call decline kar di", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "Uske SMS inbox bank alerts se bhara hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hinglish", "src": "llm"}
+{"text": "कार वाली कॉल कट गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "हाईवे पर उसके व्हाट्सऐप की पिंग रुकती ही नहीं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "मैसेज ड्राफ्ट किया और भेजा ही नहीं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "उसने आखिरी नंबर गैरेज का डायल किया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "कल प्रिया की मिस्ड कॉल वापस करनी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "टैक्सी वाला पूरी राह कॉल पर लगा रहा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "उसके कार में टेलीग्राम सिर्फ फैमिली ग्रुप के लिए है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "मैंने एसएमएस ज़ोर से पढ़ा और वह गुस्सा हो गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "उसके कॉन्टैक्ट्स में पुराना ऑफिस नंबर अभी भी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "चलाते वक्त मैसेज पढ़ने पर हम लड़ पड़े", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "उसके कार की ब्लूटूथ कॉल पतली आवाज़ में आती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "पापा ने टोल के पास गलती से कॉल काट दी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "इंस्टाग्राम की नोटिफिकेशन ने शांत ड्राइव खराब कर दी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "वह ऑफिस टाइम में डू नॉट डिस्टर्ब रखती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "पिछले हफ्ते फोन गलत कार से पेयर हो गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "डीलर की वॉइसमेल अभी भी पड़ी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "मेरे भाई ने कार से एड्रेस टेक्स्ट किया और फिर भी रास्ता भूल गए, दो पेट्रोल पंप पर रुक कर पूछा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "उस वैन का स्पीकरफोन बहुत इको करता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "बारिश की वजह से उसने कॉल डिक्लाइन कर दी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "उसके एसएमएस इनबॉक्स बैंक अलर्ट से भरा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/phone/hi", "src": "llm"}
+{"text": "YouTube ate the drive data", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "The screen in that taxi was far too bright", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "We never found the Wi Fi page in his settings", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Her car home screen is a mess of widgets", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Tomorrow the dealer will update the software", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Dark mode on his display looks much calmer", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "The rear camera on her car is always dirty", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Sentry mode on that electric car drained the pack overnight and in the morning there was barely enough left to reach the office", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "I left Spotify open and the speaker kept humming", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "His voice in the assistant is set way too fast", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "The surround view in the showroom looked fake", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Dad still cannot find the bluetooth menu", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Valet mode on his car hid the address book", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "We zoomed the camera and the picture went soft", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "The karaoke app in that van was a joke", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Her profile on the assistant is named after the dog", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Last night the alarm went off in the parking lot", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Maps stayed open the whole way to the wedding", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "The brightness slider on his screen is sticky", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Camp mode stories from his trip were funny", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/en", "src": "llm"}
+{"text": "Drive pe data khatam tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Us taxi ki screen bahut zyada bright thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Uske settings mein Wi Fi page mila hi nahi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Uske car ka home screen widgets se bhara hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Kal dealer software update karega", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Uske display ka dark mode zyada shaant lagta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Uske car ka rear camera hamesha ganda rehta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Us electric car ka sentry mode ne raat bhar pack kha liya aur subah office tak ka charge mushkil se bacha tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Spotify khula chhoot gaya aur speaker gunagunata raha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Assistant ki awaaz usne bahut tez set kar rakhi hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Showroom ka surround view nakli lag raha tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Papa ko bluetooth menu abhi tak nahi milta", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Uske car ke valet mode ne address book chhupa di", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Camera zoom kiya aur tasveer dhundhli ho gayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Us van ka karaoke app mazak tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Assistant ka uska profile kutte ke naam se hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Kal raat parking mein alarm baj gaya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Shaadi tak Maps poori raah khula raha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Uske screen ka brightness slider chipakta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "Uske trip ke camp mode ki kahaniyan mazedaar thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hinglish", "src": "llm"}
+{"text": "ड्राइव पर डेटा खत्म था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उस टैक्सी की स्क्रीन बहुत ज़्यादा ब्राइट थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उसके सेटिंग्स में वाई फाई पेज मिला ही नहीं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उसके कार का होम स्क्रीन विजेट्स से भरा है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "कल डीलर सॉफ्टवेयर अपडेट करेगा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उसके डिस्प्ले का डार्क मोड ज़्यादा शांत लगता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उसके कार का रियर कैमरा हमेशा गंदा रहता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उस इलेक्ट्रिक कार का सेंट्री मोड रात भर पैक खा गया और सुबह ऑफिस तक का चार्ज मुश्किल से बचा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "स्पॉटिफाई खुला छूट गया और स्पीकर गुनगुनाता रहा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "असिस्टेंट की आवाज़ उसने बहुत तेज़ सेट कर रखी है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "शोरूम का सराउंड व्यू नकली लग रहा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "पापा को ब्लूटूथ मेनू अभी तक नहीं मिलता", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उसके कार के वैलेट मोड ने एड्रेस बुक छुपा दी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "कैमरा ज़ूम किया और तस्वीर धुंधली हो गई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उस वैन का कराओके ऐप मज़ाक था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "असिस्टेंट का उसका प्रोफाइल कुत्ते के नाम से है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "कल रात पार्किंग में अलार्म बज गया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "शादी तक मैप्स पूरी राह खुला रहा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उसके स्क्रीन का ब्राइटनेस स्लाइडर चिपकता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "उसके ट्रिप के कैंप मोड की कहानियाँ मज़ेदार थीं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/system/hi", "src": "llm"}
+{"text": "His fuel needle lies", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "We reset trip A before the Goa drive last year", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Her tyre pressure warning came on after the puncture", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "The manual says the jack is under the boot floor, though last time we still had to empty the whole boot to find it", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Tomorrow the service is booked for ten", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "That taxi odometer had already crossed two lakh", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Washer fluid ran out on the way to the hills", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Dad ignores the service light for months", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "The front left tyre on her car was the soft one", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "I still do not know what that yellow lamp meant", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Trip B on his car showed a terrible mileage", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "The handbook page on fuses is torn", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Last winter the battery warning scared everyone", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Her doors showed open on the screen by mistake", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "We checked the oil only because the lamp flashed", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "The stepney in that van was flat already", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Speed on the old cluster jumps at eighty", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Coolant on his car was low after the hill climb", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "The boot sensor lied all through the monsoon", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Range on the guessometer is never honest", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/en", "src": "llm"}
+{"text": "Fuel needle jhoot bolti hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Pichle saal Goa se pehle trip A reset ho gaya tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Puncture ke baad uske tyre pressure ki warning aayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Manual kehti hai jack boot ke floor ke neeche hai, phir bhi pichli baar poora boot khaali karna pada use dhoondne ke liye", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Kal service das baje book hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Us taxi ka odometer do lakh cross kar chuka tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Pahadon ke raaste washer fluid khatam ho gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Papa service light ko mahinon ignore karte hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Uske car ka front left tyre naram tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Woh peeli light ka matlab abhi tak samajh nahi aaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Uske car ke trip B ne bahut kharab mileage dikhayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Fuse wala handbook page phat chuka hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Pichli sardi battery warning ne sabko dara diya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Screen pe uske darwaze galti se khule dikhe", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Lamp flash hua tabhi oil check hua tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Us van ka stepney pehle se hi flat tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Purane cluster ki speed assi pe uchhalti hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Hill climb ke baad uske car ka coolant kam tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Monsoon bhar boot sensor jhoot bolta raha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "Guessometer ki range kabhi sach nahi bolti", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hinglish", "src": "llm"}
+{"text": "उसकी फ्यूल नीडल झूठ है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "पिछले साल गोवा से पहले ट्रिप ए रीसेट हो गया था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "पंक्चर के बाद उसके टायर प्रेशर की वॉर्निंग आई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "मैनुअल कहती है जैक बूट के फ्लोर के नीचे है, फिर भी पिछली बार पूरा बूट खाली करना पड़ा उसे ढूँढने के लिए", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "कल सर्विस दस बजे बुक है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "उस टैक्सी का ओडोमीटर दो लाख क्रॉस कर चुका था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "पहाड़ों के रास्ते वॉशर फ्लूइड खत्म हो गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "पापा सर्विस लाइट को महीनों इग्नोर करते हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "उसके कार का फ्रंट लेफ्ट टायर नरम था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "वह पीली लाइट का मतलब अभी तक समझ नहीं आया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "उसके कार के ट्रिप बी ने बहुत खराब माइलेज दिखाई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "फ्यूज़ वाला हैंडबुक पेज फट चुका है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "पिछली सर्दी बैटरी वॉर्निंग ने सबको डरा दिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "स्क्रीन पर उसके दरवाज़े गलती से खुले दिखे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "लैंप फ्लैश हुआ तभी ऑइल चेक हुआ था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "उस वैन का स्टेपनी पहले से ही फ्लैट था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "पुराने क्लस्टर की स्पीड अस्सी पर उछलती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "हिल क्लाइम्ब के बाद उसके कार का कूलेंट कम था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "मानसून भर बूट सेंसर झूठ बोलता रहा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "गेसोमीटर की रेंज कभी सच नहीं बोलती", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/car_info/hi", "src": "llm"}
+{"text": "Gem's joke fell flat", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "The weather in Jaipur was lovely last weekend", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "He asked the time and then ignored it", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Her goodbye to the assistant was very dramatic", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Tomorrow might rain according to last night's chat", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "We said yes to the wrong prompt and laughed", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "The assistant repeated itself three times in the tunnel", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Dad still thinks the voice is a real person", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Thanks from the kids made the whole car smile", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "She cancelled the last request halfway through", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "The date on the screen was wrong after the trip", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "A how are you from Gem felt oddly polite", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Undo brought back a song nobody wanted", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "The help list in his car is endless", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Last monsoon the forecast for Mumbai was useless", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "He said no and the assistant just stopped", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Good morning from the car felt nice on Monday", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "We never learned what the assistant is called", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "The voice kept talking over the radio the whole way home and nobody could hear the song we actually wanted", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "His joke about traffic was worse than Gem's", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/en", "src": "llm"}
+{"text": "Gem ka joke flat tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Pichle weekend Jaipur ka mausam bahut accha tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Usne samay poocha aur phir ignore kar diya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Assistant ko uska alvida bahut dramatic tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Kal raat ki baat se lagta hai kal barish hogi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Galat prompt pe haan bol ke hum has pade", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Tunnel mein assistant ne teen baar wahi dohraya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Papa abhi bhi samajhte hain awaaz asli insaan ki hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Bacchon ka shukriya sunkar poori gaadi muskurayi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Usne beech mein aakhri request cancel kar di", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Trip ke baad screen ki tareekh galat thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Gem ka kaise ho tum thoda ajeeb meetha laga", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Undo se wahi gaana wapas aa gaya jo kisi ne nahi manga", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Uske car ki help list kabhi khatam nahi hoti", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Pichle monsoon Mumbai ka forecast bekar tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Usne na kaha aur assistant ruk gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Monday ko car ka good morning accha laga", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Assistant ka naam humein pata hi nahi chala", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Awaaz poori raah radio ke upar bolti rahi aur jo gaana hum sunna chahte the woh sunai hi nahi diya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "Traffic wala uska joke Gem se bhi bura tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hinglish", "src": "llm"}
+{"text": "जेम का जोक फ्लैट था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "पिछले वीकेंड जयपुर का मौसम बहुत अच्छा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "उसने समय पूछा और फिर इग्नोर कर दिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "असिस्टेंट को उसका अलविदा बहुत ड्रामैटिक था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "कल रात की बात से लगता है कल बारिश होगी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "गलत प्रॉम्प्ट पर हाँ बोल के हम हंस पड़े", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "टनल में असिस्टेंट ने तीन बार वही दोहराया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "पापा अभी भी समझते हैं आवाज़ असली इंसान की है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "बच्चों का शुक्रिया सुनकर पूरी गाड़ी मुस्कुराई", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "उसने बीच में आखिरी रिक्वेस्ट कैंसल कर दी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "ट्रिप के बाद स्क्रीन की तारीख गलत थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "जेम का कैसे हो तुम थोड़ा अजीब मीठा लगा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "अनडू से वही गाना वापस आ गया जो किसी ने नहीं माँगा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "उसके कार की हेल्प लिस्ट कभी खत्म नहीं होती", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "पिछले मानसून मुंबई का फोरकास्ट बेकार था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "उसने ना कहा और असिस्टेंट रुक गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "मंडे को कार का गुड मॉर्निंग अच्छा लगा", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "असिस्टेंट का नाम हमें पता ही नहीं चला", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "आवाज़ पूरी राह रेडियो के ऊपर बोलती रही और जो गाना हम सुनना चाहते थे वह सुनाई ही नहीं दिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "ट्रैफिक वाला उसका जोक जेम से भी बुरा था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/assistant/hi", "src": "llm"}
+{"text": "Mall charging took forever", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "His CNG gauge drops fast in the city", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "The hybrid in her car stays on petrol in the hills", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "AdBlue on dad's diesel ran out near Nashik", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Tomorrow the charger at work might be free", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "That taxi still runs on an old diesel", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Regen in his electric car feels strong downhill", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "We switched to petrol when the CNG finished", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "The DPF light on her car scared the whole family", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Engine hours on the van are ridiculous", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "A full charge at home used to take the whole night, and we still left with the guess of range feeling optimistic", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "His charge limit sits at eighty and he likes it", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "The departure timer in her car never matched office", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Preconditioning on that EV fogged the glass once", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Glow plugs on the old diesel took their time", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "We heard a turbo whistle on the ghat", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Battery health on his car is still decent", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "The twelve volt battery died in the parking lot", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Idle stop on her car annoyed everyone at signals", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Motor temperature stories from his track day were wild", "lang": "en", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/en", "src": "llm"}
+{"text": "Mall pe charging lambi padi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Shehar mein uske CNG ka gauge jaldi girta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Pahadon mein uske car ka hybrid petrol pe rehta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Nashik ke paas Papa ke diesel ka AdBlue khatam ho gaya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Kal office wala charger shaayad khaali ho", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Woh taxi abhi bhi purane diesel pe chalti hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Uske electric car ka regen utarai pe tez lagta hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "CNG khatam hote hi hum petrol pe aa gaye the", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Uske car ki DPF light ne poore ghar ko dara diya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Van ke engine hours bahut zyada hain", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Ghar pe full charge pehle poori raat lagta tha aur subah bhi range ka andaza thoda zyada meetha lagta tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Uski charge limit assi pe hai aur use pasand hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Uske car ka departure time office se kabhi nahi mila", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Us EV ki preconditioning ne ek baar shisha dhundhla kiya", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Purane diesel ke glow plug ko waqt lagta tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Ghat pe turbo ki seeti sunai di thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Uske car ki battery health abhi theek hai", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Parking mein twelve volt battery mar gayi thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Uske car ka idle stop signal pe sabko pareshan karta tha", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "Uske track day ki motor temperature ki kahaniyan ajeeb thi", "lang": "hinglish", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hinglish", "src": "llm"}
+{"text": "मॉल पर चार्जिंग लंबी पड़ी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "शहर में उसके सीएनजी का गेज जल्दी गिरता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "पहाड़ों में उसके कार का हाइब्रिड पेट्रोल पर रहता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "नासिक के पास पापा के डीज़ल का ऐडब्लू खत्म हो गया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "कल ऑफिस वाला चार्जर शायद खाली हो", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "वह टैक्सी अभी भी पुराने डीज़ल पर चलती है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उसके इलेक्ट्रिक कार का रीजेन उतराई पर तेज़ लगता है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "सीएनजी खत्म होते ही हम पेट्रोल पर आ गए थे", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उसके कार की डीपीएफ लाइट ने पूरे घर को डरा दिया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "वैन के इंजन आवर्स बहुत ज़्यादा हैं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "घर पर फुल चार्ज पहले पूरी रात लगता था और सुबह भी रेंज का अंदाज़ा थोड़ा ज़्यादा मीठा लगता था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उसकी चार्ज लिमिट अस्सी पर है और उसे पसंद है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उसके कार का डिपार्चर टाइम ऑफिस से कभी नहीं मिला", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उस ईवी की प्रीकंडीशनिंग ने एक बार शीशा धुंधला किया", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "पुराने डीज़ल के ग्लो प्लग को वक्त लगता था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "घाट पर टर्बो की सीटी सुनाई दी थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उसके कार की बैटरी हेल्थ अभी ठीक है", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "पार्किंग में ट्वेल्व वोल्ट बैटरी मर गई थी", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उसके कार का आइडल स्टॉप सिग्नल पर सबको परेशान करता था", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
+{"text": "उसके ट्रैक डे की मोटर टेम्परेचर की कहानियाँ वाइल्ड थीं", "lang": "hi", "intent": "none", "slots": {}, "style": "none", "batch": "none/powertrain/hi", "src": "llm"}
