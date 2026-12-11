@@ -1,0 +1,41 @@
+{
+  "engine.status/hi/1": [
+    {"text": "इंजन लाइट जल रही है क्या बताओ", "style": "direct", "slots": {"what": "check_engine"}},
+    {"text": "डीजल कितना पड़ा है बताओ", "style": "direct", "slots": {"what": "diesel_level"}},
+    {"text": "माइलेज कितनी आ रही है बताओ", "style": "direct", "slots": {"what": "economy"}},
+    {"text": "इंजन के घंटे बताओ", "style": "direct", "slots": {"what": "engine_hours"}},
+    {"text": "इंजन पर लोड कितना है", "style": "direct", "slots": {"what": "engine_load"}},
+    {"text": "इंजन चल रहा है या बंद", "style": "direct", "slots": {"what": "engine_status"}},
+    {"text": "जेम फ्यूल कैप बंद है क्या", "style": "polite", "slots": {"what": "fuel_cap"}},
+    {"text": "टंकी कितनी बड़ी है बताओ", "style": "polite", "slots": {"what": "fuel_capacity"}},
+    {"text": "फ्यूल प्रेशर पढ़ दो", "style": "polite", "slots": {"what": "fuel_pressure"}},
+    {"text": "यह कौन सा फ्यूल लेती है", "style": "polite", "slots": {"what": "fuel_type"}},
+    {"text": "कितना फ्यूल खर्च हुआ", "style": "polite", "slots": {"what": "fuel_used"}},
+    {"text": "अभी की माइलेज बता दो", "style": "polite", "slots": {"what": "instant_economy"}},
+    {"text": "ऑयल लाइफ कितनी बची है", "style": "stt", "slots": {"what": "oil_life"}},
+    {"text": "हम्म ऑयल का प्रेशर क्या है", "style": "stt", "slots": {"what": "oil_pressure"}},
+    {"text": "ऑयल ओह कितना गर्म है", "style": "stt", "slots": {"what": "oil_temp"}},
+    {"text": "आरपीएम अभी कितना है", "style": "stt", "slots": {"what": "rpm"}},
+    {"text": "गियरबॉक्स का तापमान बताओ", "style": "stt", "slots": {"what": "trans_temp"}},
+    {"text": "टर्बो बूस्ट हो रहा है मतलब", "style": "stt", "slots": {"what": "turbo"}},
+    {"text": "चेक इंजन लाइट ऑन है", "style": "question", "slots": {"what": "check_engine"}},
+    {"text": "डीजल कितना बचा है टंकी में", "style": "question", "slots": {"what": "diesel_level"}},
+    {"text": "माइलेज कैसी चल रही", "style": "question", "slots": {"what": "economy"}},
+    {"text": "इंजन के कितने घंटे हो गए", "style": "question", "slots": {"what": "engine_hours"}},
+    {"text": "इंजन लोड पर है क्या", "style": "question", "slots": {"what": "engine_load"}},
+    {"text": "इंजन सच में चल रहा है", "style": "question", "slots": {"what": "engine_status"}},
+    {"text": "पावर कम लग रही है", "style": "feeling", "slots": {}},
+    {"text": "गर्म तेल की महक आ रही", "style": "feeling", "slots": {}},
+    {"text": "पिकअप सुस्त हो गया", "style": "feeling", "slots": {}},
+    {"text": "कोई अनजान लाइट जल गई", "style": "feeling", "slots": {}},
+    {"text": "इंजन आज खरखरा लग रहा", "style": "feeling", "slots": {}},
+    {"text": "फ्यूल ज़्यादा पी रही है", "style": "feeling", "slots": {}}
+  ],
+  "engine.status/hi/2": [
+    {"text": "जेम ऑयल लाइफ देख लो", "style": "polite", "slots": {"what": "oil_life"}},
+    {"text": "टर्बो सच में चल रहा है", "style": "stt", "slots": {"what": "turbo"}},
+    {"text": "टर्बो बूस्ट दे रहा है", "style": "question", "slots": {"what": "turbo"}},
+    {"text": "बोनट बहुत गर्म लग रहा", "style": "feeling", "slots": {}},
+    {"text": "इंजन का आरपीएम पढ़ो", "style": "direct", "slots": {"what": "rpm"}}
+  ]
+}

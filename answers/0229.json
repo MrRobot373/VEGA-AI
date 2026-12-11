@@ -1,0 +1,41 @@
+{
+  "engine.control/hi/1": [
+    {"text": "इंजन चालू कर दो अभी", "style": "direct", "slots": {"op": "start"}},
+    {"text": "इंजन को बंद कर दो", "style": "direct", "slots": {"op": "stop"}},
+    {"text": "फोन से गाड़ी स्टार्ट करो", "style": "direct", "slots": {"op": "remote_start"}},
+    {"text": "बाहर से इंजन बंद करो", "style": "direct", "slots": {"op": "remote_stop"}},
+    {"text": "मोटर क्रैंक कर दो", "style": "direct", "slots": {"op": "start"}},
+    {"text": "मोटर ऑफ कर दो अब", "style": "direct", "slots": {"op": "stop"}},
+    {"text": "रिमोट स्टार्ट कर दो", "style": "direct", "slots": {"op": "remote_start"}},
+    {"text": "रिमोट से बंद कर दो", "style": "direct", "slots": {"op": "remote_stop"}},
+    {"text": "जेम इंजन चालू कर दोगे", "style": "polite", "slots": {"op": "start"}},
+    {"text": "इंजन बंद कर दोगे क्या", "style": "polite", "slots": {"op": "stop"}},
+    {"text": "ज़रा ऊपर से स्टार्ट कर दो", "style": "polite", "slots": {"op": "remote_start"}},
+    {"text": "ऐप से बंद कर दोगे", "style": "polite", "slots": {"op": "remote_stop"}},
+    {"text": "अभी क्रैंक कर दो", "style": "polite", "slots": {"op": "start"}},
+    {"text": "मोटर बंद कर देना", "style": "polite", "slots": {"op": "stop"}},
+    {"text": "पहुंचने से पहले स्टार्ट करो", "style": "polite", "slots": {"op": "remote_start"}},
+    {"text": "चाबी से दूर से बंद करो", "style": "polite", "slots": {"op": "remote_stop"}},
+    {"text": "गाड़ी का इंजन चालू करो", "style": "stt", "slots": {"op": "start"}},
+    {"text": "हम्म अभी इंजन बंद कर देना", "style": "stt", "slots": {"op": "stop"}},
+    {"text": "फोन से ओह गाड़ी ऑन करो", "style": "stt", "slots": {"op": "remote_start"}},
+    {"text": "बाहर खड़े होके बंद कर दो", "style": "stt", "slots": {"op": "remote_stop"}},
+    {"text": "इंजन क्रैंक करो हाँ", "style": "stt", "slots": {"op": "start"}},
+    {"text": "मोटर पूरा ऑफ करो", "style": "stt", "slots": {"op": "stop"}},
+    {"text": "मतलब रिमोट से इंजन चालू करो", "style": "stt", "slots": {"op": "remote_start"}},
+    {"text": "इंजन मत चालू करना", "style": "negation", "slots": {"op": "stop"}},
+    {"text": "इंजन बंद मत करना", "style": "negation", "slots": {"op": "start"}},
+    {"text": "फोन से मत स्टार्ट करना", "style": "negation", "slots": {"op": "remote_stop"}},
+    {"text": "बाहर से मत बंद करना", "style": "negation", "slots": {"op": "remote_start"}},
+    {"text": "इंजन ऑफ ही रहने दो", "style": "negation", "slots": {"op": "stop"}},
+    {"text": "इंजन चलता रहने दो", "style": "negation", "slots": {"op": "start"}},
+    {"text": "रिमोट स्टार्ट मत करना", "style": "negation", "slots": {"op": "remote_stop"}}
+  ],
+  "engine.control/hi/2": [
+    {"text": "जेम ऐप से क्रैंक कर दो", "style": "polite", "slots": {"op": "remote_start"}},
+    {"text": "की फोब से बंद करो", "style": "stt", "slots": {"op": "remote_stop"}},
+    {"text": "आइडल मत छोड़ना", "style": "negation", "slots": {"op": "stop"}},
+    {"text": "मोटर अभी स्टार्ट करो", "style": "direct", "slots": {"op": "start"}},
+    {"text": "मोटर बंद कर दो प्लीज़", "style": "polite", "slots": {"op": "stop"}}
+  ]
+}
