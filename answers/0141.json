@@ -1,0 +1,14 @@
+{
+  "contact.select/hi/3": [
+    {"text": "दूसरा आदमी ओह", "style": "stt", "slots": {"index": "second"}},
+    {"text": "हम्म वह दूसरा नाम लो", "style": "stt", "slots": {"index": "the_other"}},
+    {"text": "नंबर पांच प्लीज़", "style": "stt", "slots": {"index": 5}},
+    {"text": "हाँ पहले वाले को", "style": "followup", "slots": {"index": "first"}},
+    {"text": "फिर दूसरा वाला लो", "style": "followup", "slots": {"index": "the_other"}},
+    {"text": "नंबर तीन ही सही", "style": "followup", "slots": {"index": 3}},
+    {"text": "पहला नाम रिंग करो", "style": "direct", "slots": {"index": "first"}},
+    {"text": "संपर्क नंबर 2 रिंग करो", "style": "direct", "slots": {"index": 2}},
+    {"text": "प्लीज़ दूसरा नाम लो", "style": "polite", "slots": {"index": "the_other"}},
+    {"text": "जेम नंबर एक प्लीज़", "style": "polite", "slots": {"index": 1}}
+  ]
+}

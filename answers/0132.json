@@ -1,0 +1,14 @@
+{
+  "call.place/hi/3": [
+    {"text": "भाई को रिंग ओह", "style": "stt", "slots": {"contact": "भाई"}},
+    {"text": "हम्म क्लिनिक को फोन", "style": "stt", "slots": {"contact": "क्लिनिक"}},
+    {"text": "लता को व्हाट्सऐप पर", "style": "stt", "slots": {"contact": "लता", "app": "whatsapp"}},
+    {"text": "फरहान को डायल प्लीज़", "style": "stt", "slots": {"contact": "फरहान"}},
+    {"text": "मैकेनिक को रिंग करो", "style": "direct", "slots": {"contact": "मैकेनिक"}},
+    {"text": "सिया को टेलीग्राम पर लाओ", "style": "direct", "slots": {"contact": "सिया", "app": "telegram"}},
+    {"text": "दादी को अभी फोन करो", "style": "direct", "slots": {"contact": "दादी"}},
+    {"text": "जेम प्लीज़ मैकेनिक को रिंग करो", "style": "polite", "slots": {"contact": "मैकेनिक"}},
+    {"text": "प्लीज़ सिया को टेलीग्राम पर कॉल", "style": "polite", "slots": {"contact": "सिया", "app": "telegram"}},
+    {"text": "ज़रा दादी को फोन करो ना", "style": "polite", "slots": {"contact": "दादी"}}
+  ]
+}

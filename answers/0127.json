@@ -1,0 +1,14 @@
+{
+  "nav.info/hi/3": [
+    {"text": "मिनट अभी बचे ओह", "style": "stt", "slots": {"what": "eta"}},
+    {"text": "हम्म दूरी कितनी है", "style": "stt", "slots": {"what": "distance"}},
+    {"text": "ट्रैफिक का हाल हाँ", "style": "stt", "slots": {"what": "traffic"}},
+    {"text": "क्या लेट हो जाएंगे", "style": "question", "slots": {"what": "eta"}},
+    {"text": "रास्ता कितना बचा है", "style": "question", "slots": {"what": "distance"}},
+    {"text": "आगे रफ्तार कम है क्या", "style": "question", "slots": {"what": "traffic"}},
+    {"text": "बचे मिनट पढ़ दो", "style": "direct", "slots": {"what": "eta"}},
+    {"text": "बचा रास्ता पढ़ दो", "style": "direct", "slots": {"what": "distance"}},
+    {"text": "जेम प्लीज़ वक्त बचा है", "style": "polite", "slots": {"what": "eta"}},
+    {"text": "प्लीज़ आगे का ट्रैफिक", "style": "polite", "slots": {"what": "traffic"}}
+  ]
+}

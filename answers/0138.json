@@ -1,0 +1,14 @@
+{
+  "call.control/hi/3": [
+    {"text": "फोन उठा लो ओह", "style": "stt", "slots": {"op": "answer"}},
+    {"text": "हम्म यह कॉल मना", "style": "stt", "slots": {"op": "reject"}},
+    {"text": "अभी डिस्कनेक्ट करो", "style": "stt", "slots": {"op": "end"}},
+    {"text": "बजने दो इसको", "style": "stt", "slots": {"op": "reject"}},
+    {"text": "बजती लाइन उठा लो", "style": "direct", "slots": {"op": "answer"}},
+    {"text": "कॉलर को मना करो", "style": "direct", "slots": {"op": "reject"}},
+    {"text": "अभी डिस्कनेक्ट कर दो", "style": "direct", "slots": {"op": "end"}},
+    {"text": "जेम प्लीज़ फोन उठा लो", "style": "polite", "slots": {"op": "answer"}},
+    {"text": "प्लीज़ इस कॉलर को मना करो", "style": "polite", "slots": {"op": "reject"}},
+    {"text": "ज़रा अभी डिस्कनेक्ट करो ना", "style": "polite", "slots": {"op": "end"}}
+  ]
+}
