@@ -181,3 +181,25 @@ The model is trained on every feature. Each car then says what it actually has, 
   4. Call `CapabilityGate(catalogue, caps).check(action, slots)` (or `checkCatalogue(intentKey)`) before `CarActions`.
   
   Gem starts from the YAML defaults, which describe a basic car.
+
+## Recording real speech (step 3)
+
+`recorder/vega-recorder.html` is one file that runs in Chrome on a laptop, offline, with no server. It has
+656 lines from the generated sentences, spread so that each of its 5 parts covers every feature:
+
+- **Say exactly this** (393 lines): the exact text is known, so Shruti's mistakes can be counted word by word.
+- **Say it in your own words** (263 lines): an English line gives the meaning; the speaker asks the car their
+  own way, in Hindi, Hinglish or English. This is the most realistic speech.
+
+How to use it:
+1. Copy the file to a laptop and open it in Chrome. Allow the microphone. If Chrome refuses the microphone
+   for a local file, run `python3 -m http.server 8000` in the same folder and open http://localhost:8000/vega-recorder.html.
+2. Each person types their name and picks a part (about 130 lines, 15 to 20 minutes). Set "Right now in the
+   car" (quiet, AC on, music on, window open, driving) whenever it changes.
+3. Space starts and stops a recording, Enter goes to the next line, P plays it back, S skips a line someone
+   can't say. Everything is saved in the browser, so it is safe to close the page and come back.
+4. At the end press **Download all (zip)**: `audio/<name>_<line>.wav` (16 kHz mono) and `recordings.csv`
+   (who, which line, its meaning, the condition).
+
+Best: record in the real car, with the head unit's own microphone if the laptop can use it, or a laptop
+placed where the head unit's microphone is. To change the lines, edit `recorder/make_prompts.py` and run it.
