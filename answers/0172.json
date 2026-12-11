@@ -1,0 +1,44 @@
+{
+  "media.app/en/1": [
+    {"text": "Open the games", "style": "direct", "slots": {"app": "arcade"}},
+    {"text": "Open the web browser", "style": "direct", "slots": {"app": "browser"}},
+    {"text": "Start the karaoke now", "style": "direct", "slots": {"app": "karaoke"}},
+    {"text": "Turn on the back seat screen", "style": "direct", "slots": {"app": "rear_screen"}},
+    {"text": "Gem can you open the games", "style": "polite", "slots": {"app": "arcade"}},
+    {"text": "Please open a browser window", "style": "polite", "slots": {"app": "browser"}},
+    {"text": "Could you start a video", "style": "polite", "slots": {"app": "video"}},
+    {"text": "Zara put karaoke on", "style": "polite", "slots": {"app": "karaoke"}},
+    {"text": "games khol do", "style": "stt", "slots": {"app": "arcade"}},
+    {"text": "hmm browser chahiye", "style": "stt", "slots": {"app": "browser"}},
+    {"text": "piche wali screen on karo uh", "style": "stt", "slots": {"app": "rear_screen"}},
+    {"text": "video chalao haan", "style": "stt", "slots": {"app": "video"}}
+  ],
+  "media.app/hinglish/1": [
+    {"text": "arcade ke games kholo", "style": "direct", "slots": {"app": "arcade"}},
+    {"text": "web browser chalu karo", "style": "direct", "slots": {"app": "browser"}},
+    {"text": "karaoke shuru kar do", "style": "direct", "slots": {"app": "karaoke"}},
+    {"text": "peeche ki screen jala do", "style": "direct", "slots": {"app": "rear_screen"}},
+    {"text": "Gem games khol doge", "style": "polite", "slots": {"app": "arcade"}},
+    {"text": "zara browser khol do", "style": "polite", "slots": {"app": "browser"}},
+    {"text": "ek video chala doge", "style": "polite", "slots": {"app": "video"}},
+    {"text": "karaoke laga doge kya", "style": "polite", "slots": {"app": "karaoke"}},
+    {"text": "games wala kholo", "style": "stt", "slots": {"app": "arcade"}},
+    {"text": "hmm web khol do", "style": "stt", "slots": {"app": "browser"}},
+    {"text": "peeche screen on uh", "style": "stt", "slots": {"app": "rear_screen"}},
+    {"text": "video laga do haan", "style": "stt", "slots": {"app": "video"}}
+  ],
+  "media.app/hi/1": [
+    {"text": "गेम वाला ऐप खोलो", "style": "direct", "slots": {"app": "arcade"}},
+    {"text": "वेब ब्राउज़र खोल दो", "style": "direct", "slots": {"app": "browser"}},
+    {"text": "कराओके शुरू कर दो", "style": "direct", "slots": {"app": "karaoke"}},
+    {"text": "पीछे वाली स्क्रीन जला दो", "style": "direct", "slots": {"app": "rear_screen"}},
+    {"text": "जेम गेम खोल दोगे", "style": "polite", "slots": {"app": "arcade"}},
+    {"text": "ज़रा ब्राउज़र खोल दो", "style": "polite", "slots": {"app": "browser"}},
+    {"text": "एक वीडियो चला दोगे", "style": "polite", "slots": {"app": "video"}},
+    {"text": "कराओके लगा दोगे क्या", "style": "polite", "slots": {"app": "karaoke"}},
+    {"text": "गेम वाला खोलो", "style": "stt", "slots": {"app": "arcade"}},
+    {"text": "हम्म वेब खोल दो", "style": "stt", "slots": {"app": "browser"}},
+    {"text": "पीछे स्क्रीन ऑन ओह", "style": "stt", "slots": {"app": "rear_screen"}},
+    {"text": "वीडियो लगा दो हाँ", "style": "stt", "slots": {"app": "video"}}
+  ]
+}

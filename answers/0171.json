@@ -1,0 +1,44 @@
+{
+  "assistant.settings/en/1": [
+    {"text": "Talk a bit slower", "style": "direct", "slots": {"op": "speech_rate"}},
+    {"text": "Turn your voice down", "style": "direct", "slots": {"op": "speech_volume"}},
+    {"text": "Talk to me in Hindi", "style": "direct", "slots": {"op": "language"}},
+    {"text": "Save this as my profile", "style": "direct", "slots": {"op": "save_profile"}},
+    {"text": "Gem can you speak a little faster", "style": "polite", "slots": {"op": "speech_rate"}},
+    {"text": "Please make your voice louder", "style": "polite", "slots": {"op": "speech_volume"}},
+    {"text": "Could you switch to English", "style": "polite", "slots": {"op": "language"}},
+    {"text": "Zara use my driving profile", "style": "polite", "slots": {"op": "select_profile"}},
+    {"text": "thoda dheere bolo", "style": "stt", "slots": {"op": "speech_rate"}},
+    {"text": "hmm awaaz kam karo", "style": "stt", "slots": {"op": "speech_volume"}},
+    {"text": "pehle kya poocha tha dikhao uh", "style": "stt", "slots": {"op": "history"}},
+    {"text": "profile save kar do haan", "style": "stt", "slots": {"op": "save_profile"}}
+  ],
+  "assistant.settings/hinglish/1": [
+    {"text": "thodi tez baat karo", "style": "direct", "slots": {"op": "speech_rate"}},
+    {"text": "awaaz aur zor se karo", "style": "direct", "slots": {"op": "speech_volume"}},
+    {"text": "English mein baat karo", "style": "direct", "slots": {"op": "language"}},
+    {"text": "driving profile laga do", "style": "direct", "slots": {"op": "select_profile"}},
+    {"text": "Gem dheere bol doge kya", "style": "polite", "slots": {"op": "speech_rate"}},
+    {"text": "zara awaaz halki kar do", "style": "polite", "slots": {"op": "speech_volume"}},
+    {"text": "Hindi mein baat karoge", "style": "polite", "slots": {"op": "language"}},
+    {"text": "yeh profile save kar doge", "style": "polite", "slots": {"op": "save_profile"}},
+    {"text": "tez bolo thoda", "style": "stt", "slots": {"op": "speech_rate"}},
+    {"text": "hmm awaaz badha do", "style": "stt", "slots": {"op": "speech_volume"}},
+    {"text": "purani baatein dikhao uh", "style": "stt", "slots": {"op": "history"}},
+    {"text": "mera profile chuno haan", "style": "stt", "slots": {"op": "select_profile"}}
+  ],
+  "assistant.settings/hi/1": [
+    {"text": "थोड़ा धीरे बोलो", "style": "direct", "slots": {"op": "speech_rate"}},
+    {"text": "अपनी आवाज़ कम करो", "style": "direct", "slots": {"op": "speech_volume"}},
+    {"text": "मुझसे हिंदी में बात करो", "style": "direct", "slots": {"op": "language"}},
+    {"text": "इसे मेरी प्रोफाइल बना के रखो", "style": "direct", "slots": {"op": "save_profile"}},
+    {"text": "जेम थोड़ा तेज़ बोल दोगे", "style": "polite", "slots": {"op": "speech_rate"}},
+    {"text": "आवाज़ थोड़ी बढ़ा दो", "style": "polite", "slots": {"op": "speech_volume"}},
+    {"text": "अंग्रेज़ी में बात करोगे", "style": "polite", "slots": {"op": "language"}},
+    {"text": "ज़रा मेरी ड्राइविंग प्रोफाइल लगाओ", "style": "polite", "slots": {"op": "select_profile"}},
+    {"text": "धीरे बोलो थोड़ा", "style": "stt", "slots": {"op": "speech_rate"}},
+    {"text": "हम्म आवाज़ कम कर दो", "style": "stt", "slots": {"op": "speech_volume"}},
+    {"text": "पहले क्या पूछा था दिखाओ ओह", "style": "stt", "slots": {"op": "history"}},
+    {"text": "प्रोफाइल सेव कर दो हाँ", "style": "stt", "slots": {"op": "save_profile"}}
+  ]
+}

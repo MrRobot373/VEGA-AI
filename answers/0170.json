@@ -1,0 +1,44 @@
+{
+  "display.view/en/1": [
+    {"text": "Zoom in on the car model", "style": "direct", "slots": {"op": "zoom"}},
+    {"text": "Pull the camera back a bit", "style": "direct", "slots": {"op": "zoom"}},
+    {"text": "Spin the car to the side", "style": "direct", "slots": {"op": "rotate"}},
+    {"text": "Put the camera back to normal", "style": "direct", "slots": {"op": "reset_camera"}},
+    {"text": "Gem can you zoom in a little", "style": "polite", "slots": {"op": "zoom"}},
+    {"text": "Please spin it the other way", "style": "polite", "slots": {"op": "rotate"}},
+    {"text": "Could you reset the camera angle", "style": "polite", "slots": {"op": "reset_camera"}},
+    {"text": "Zara bring the view back", "style": "polite", "slots": {"op": "reset_camera"}},
+    {"text": "car ko bada karo", "style": "stt", "slots": {"op": "zoom"}},
+    {"text": "hmm camera peeche karo", "style": "stt", "slots": {"op": "zoom"}},
+    {"text": "model ko ghumao uh", "style": "stt", "slots": {"op": "rotate"}},
+    {"text": "angle reset kar do haan", "style": "stt", "slots": {"op": "reset_camera"}}
+  ],
+  "display.view/hinglish/1": [
+    {"text": "gaadi ko paas le aao", "style": "direct", "slots": {"op": "zoom"}},
+    {"text": "camera ko door kar do", "style": "direct", "slots": {"op": "zoom"}},
+    {"text": "model ko ghumake dikhao", "style": "direct", "slots": {"op": "rotate"}},
+    {"text": "camera wapas seedha karo", "style": "direct", "slots": {"op": "reset_camera"}},
+    {"text": "Gem thoda zoom in kar doge", "style": "polite", "slots": {"op": "zoom"}},
+    {"text": "zara doosri taraf ghuma do", "style": "polite", "slots": {"op": "rotate"}},
+    {"text": "camera ka angle reset kar doge", "style": "polite", "slots": {"op": "reset_camera"}},
+    {"text": "view wapas le aao", "style": "polite", "slots": {"op": "reset_camera"}},
+    {"text": "paas le aao gaadi ko", "style": "stt", "slots": {"op": "zoom"}},
+    {"text": "hmm door karo camera", "style": "stt", "slots": {"op": "zoom"}},
+    {"text": "ghuma ke dikhao uh", "style": "stt", "slots": {"op": "rotate"}},
+    {"text": "seedha kar do haan", "style": "stt", "slots": {"op": "reset_camera"}}
+  ],
+  "display.view/hi/1": [
+    {"text": "गाड़ी के मॉडल को पास दिखाओ", "style": "direct", "slots": {"op": "zoom"}},
+    {"text": "कैमरा थोड़ा पीछे करो", "style": "direct", "slots": {"op": "zoom"}},
+    {"text": "गाड़ी को साइड में घुमाओ", "style": "direct", "slots": {"op": "rotate"}},
+    {"text": "कैमरा वापस सामान्य कर दो", "style": "direct", "slots": {"op": "reset_camera"}},
+    {"text": "जेम थोड़ा ज़ूम इन कर दोगे", "style": "polite", "slots": {"op": "zoom"}},
+    {"text": "ज़रा दूसरी तरफ घुमा दो", "style": "polite", "slots": {"op": "rotate"}},
+    {"text": "कैमरा का एंगल रीसेट कर दोगे", "style": "polite", "slots": {"op": "reset_camera"}},
+    {"text": "व्यू वापस ले आओ", "style": "polite", "slots": {"op": "reset_camera"}},
+    {"text": "गाड़ी को बड़ा करो", "style": "stt", "slots": {"op": "zoom"}},
+    {"text": "हम्म कैमरा पीछे करो", "style": "stt", "slots": {"op": "zoom"}},
+    {"text": "मॉडल घुमाओ ओह", "style": "stt", "slots": {"op": "rotate"}},
+    {"text": "एंगल रीसेट कर दो हाँ", "style": "stt", "slots": {"op": "reset_camera"}}
+  ]
+}

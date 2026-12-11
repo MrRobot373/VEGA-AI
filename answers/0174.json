@@ -1,0 +1,41 @@
+{
+  "camera.view/hi/1": [
+    {"text": "आगे वाला कैमरा खोल दो", "style": "direct", "slots": {"view": "front"}},
+    {"text": "गाड़ी के पीछे वाला कैमरा दिखाओ", "style": "direct", "slots": {"view": "rear"}},
+    {"text": "पैसेंजर साइड का कैमरा दिखाओ", "style": "direct", "slots": {"view": "left"}},
+    {"text": "मेरी तरफ का कैमरा दिखाओ", "style": "direct", "slots": {"view": "right"}},
+    {"text": "गाड़ी के चारों तरफ दिखाओ", "style": "direct", "slots": {"view": "surround"}},
+    {"text": "पार्किंग कैमरा चालू करो", "style": "direct", "slots": {"view": "parking"}},
+    {"text": "आखिरी डैशकैम क्लिप चलाओ", "style": "direct", "slots": {"view": "dashcam_clip"}},
+    {"text": "फ्रंट कैमरा अभी चाहिए", "style": "direct", "slots": {"view": "front"}},
+    {"text": "रियर कैमरा ऊपर लाओ", "style": "direct", "slots": {"view": "rear"}},
+    {"text": "सराउंड व्यू खोल दो", "style": "direct", "slots": {"view": "surround"}},
+    {"text": "जेम आगे का कैमरा दिखा दो", "style": "polite", "slots": {"view": "front"}},
+    {"text": "पीछे क्या है दिखा दोगे", "style": "polite", "slots": {"view": "rear"}},
+    {"text": "लेफ्ट वाला कैमरा खोल दो", "style": "polite", "slots": {"view": "left"}},
+    {"text": "ज़रा राइट साइड का कैमरा दिखाओ", "style": "polite", "slots": {"view": "right"}},
+    {"text": "बर्ड व्यू खोल दोगे क्या", "style": "polite", "slots": {"view": "surround"}},
+    {"text": "पार्किंग व्यू दिखा दो", "style": "polite", "slots": {"view": "parking"}},
+    {"text": "जेम डैशकैम का टुकड़ा चलाओ", "style": "polite", "slots": {"view": "dashcam_clip"}},
+    {"text": "फ्रंट व्यू फिर से दिखाओ", "style": "polite", "slots": {"view": "front"}},
+    {"text": "बम्पर के पीछे देख लो", "style": "polite", "slots": {"view": "rear"}},
+    {"text": "पार्क करते हुए दिखा दो", "style": "polite", "slots": {"view": "parking"}},
+    {"text": "आगे कैमरा खोलो", "style": "stt", "slots": {"view": "front"}},
+    {"text": "हम्म पीछे देखो", "style": "stt", "slots": {"view": "rear"}},
+    {"text": "लेफ्ट कैमरा चाहिए", "style": "stt", "slots": {"view": "left"}},
+    {"text": "मेरी साइड दिखाओ ओह", "style": "stt", "slots": {"view": "right"}},
+    {"text": "चारों ओर दिखाओ", "style": "stt", "slots": {"view": "surround"}},
+    {"text": "पार्किंग व्यू हाँ", "style": "stt", "slots": {"view": "parking"}},
+    {"text": "डैशकैम क्लिप चलाओ", "style": "stt", "slots": {"view": "dashcam_clip"}},
+    {"text": "फ्रंट वापस लाओ अरे", "style": "stt", "slots": {"view": "front"}},
+    {"text": "बम्पर के पीछे देखो", "style": "stt", "slots": {"view": "rear"}},
+    {"text": "पार्किंग के समय दिखाओ मतलब", "style": "stt", "slots": {"view": "parking"}}
+  ],
+  "camera.view/hi/2": [
+    {"text": "जेम राइट मिरर का कैमरा दिखाओ", "style": "polite", "slots": {"view": "right"}},
+    {"text": "कल वाली डैशकैम क्लिप चला दो", "style": "polite", "slots": {"view": "dashcam_clip"}},
+    {"text": "लेफ्ट मिरर कैमरा ओह", "style": "stt", "slots": {"view": "left"}},
+    {"text": "लेफ्ट मिरर का कैमरा दिखाओ", "style": "direct", "slots": {"view": "left"}},
+    {"text": "कल का डैशकैम क्लिप चलाओ", "style": "direct", "slots": {"view": "dashcam_clip"}}
+  ]
+}

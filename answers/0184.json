@@ -1,0 +1,14 @@
+{
+  "manual.ask/hi/3": [
+    {"text": "एसी ठंडी हवा नहीं दे रही", "style": "stt", "slots": {"topic": "ac_problem"}},
+    {"text": "हम्म इंजन गर्म पड़ गया", "style": "stt", "slots": {"topic": "overheating"}},
+    {"text": "इंजन इतना गर्म क्यों है", "style": "question", "slots": {"topic": "overheating"}},
+    {"text": "बैटरी इस गाड़ी में कहां है", "style": "question", "slots": {"topic": "battery"}},
+    {"text": "क्या हुआ समझ नहीं आया", "style": "feeling", "slots": {}},
+    {"text": "यह बात टेंशन दे रही", "style": "feeling", "slots": {}},
+    {"text": "एसी गर्म क्यों है ढूंढो", "style": "direct", "slots": {"topic": "ac_problem"}},
+    {"text": "इंजन गर्म क्यों है ढूंढो", "style": "direct", "slots": {"topic": "overheating"}},
+    {"text": "जेम बैटरी कहां है", "style": "polite", "slots": {"topic": "battery"}},
+    {"text": "कूलेंट का ढक्कन दिखा दो", "style": "polite", "slots": {"topic": "coolant"}}
+  ]
+}

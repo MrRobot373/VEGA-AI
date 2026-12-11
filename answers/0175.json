@@ -1,0 +1,44 @@
+{
+  "security.mode/en/1": [
+    {"text": "Turn sentry mode on", "style": "direct", "slots": {"mode": "sentry", "state": "on"}},
+    {"text": "Switch camp mode off", "style": "direct", "slots": {"mode": "camp", "state": "off"}},
+    {"text": "Start valet mode", "style": "direct", "slots": {"mode": "valet", "state": "on"}},
+    {"text": "Turn the alarm off", "style": "direct", "slots": {"mode": "alarm", "state": "off"}},
+    {"text": "Gem can you start sentry mode", "style": "polite", "slots": {"mode": "sentry", "state": "on"}},
+    {"text": "Please turn pet mode on", "style": "polite", "slots": {"mode": "pet", "state": "on"}},
+    {"text": "Could you put it in car wash mode", "style": "polite", "slots": {"mode": "carwash", "state": "on"}},
+    {"text": "Zara keep the aircon running", "style": "polite", "slots": {"mode": "keep_climate", "state": "on"}},
+    {"text": "sentry mode on karo", "style": "stt", "slots": {"mode": "sentry", "state": "on"}},
+    {"text": "hmm guest mode band", "style": "stt", "slots": {"mode": "guest", "state": "off"}},
+    {"text": "dashcam chalu karo uh", "style": "stt", "slots": {"mode": "dashcam", "state": "on"}},
+    {"text": "climate mat pakdo haan", "style": "stt", "slots": {"mode": "keep_climate", "state": "off"}}
+  ],
+  "security.mode/hinglish/1": [
+    {"text": "camp mode band kar do", "style": "direct", "slots": {"mode": "camp", "state": "off"}},
+    {"text": "valet mode laga do", "style": "direct", "slots": {"mode": "valet", "state": "on"}},
+    {"text": "pet mode chalu karo", "style": "direct", "slots": {"mode": "pet", "state": "on"}},
+    {"text": "alarm band kar do", "style": "direct", "slots": {"mode": "alarm", "state": "off"}},
+    {"text": "Gem sentry mode chalu kar do", "style": "polite", "slots": {"mode": "sentry", "state": "on"}},
+    {"text": "car wash mode laga doge", "style": "polite", "slots": {"mode": "carwash", "state": "on"}},
+    {"text": "guest mode hata do", "style": "polite", "slots": {"mode": "guest", "state": "off"}},
+    {"text": "zara AC chalta rehne do", "style": "polite", "slots": {"mode": "keep_climate", "state": "on"}},
+    {"text": "camp mode off uh", "style": "stt", "slots": {"mode": "camp", "state": "off"}},
+    {"text": "hmm valet on karo", "style": "stt", "slots": {"mode": "valet", "state": "on"}},
+    {"text": "dashcam recording chalu", "style": "stt", "slots": {"mode": "dashcam", "state": "on"}},
+    {"text": "ac band kar do climate haan", "style": "stt", "slots": {"mode": "keep_climate", "state": "off"}}
+  ],
+  "security.mode/hi/1": [
+    {"text": "सेंट्री मोड चालू करो", "style": "direct", "slots": {"mode": "sentry", "state": "on"}},
+    {"text": "कैंप मोड बंद कर दो", "style": "direct", "slots": {"mode": "camp", "state": "off"}},
+    {"text": "वैलेट मोड लगा दो", "style": "direct", "slots": {"mode": "valet", "state": "on"}},
+    {"text": "अलार्म बंद कर दो", "style": "direct", "slots": {"mode": "alarm", "state": "off"}},
+    {"text": "जेम सेंट्री मोड चालू कर दो", "style": "polite", "slots": {"mode": "sentry", "state": "on"}},
+    {"text": "पेट मोड चालू कर दोगे", "style": "polite", "slots": {"mode": "pet", "state": "on"}},
+    {"text": "कार वॉश मोड लगा दो", "style": "polite", "slots": {"mode": "carwash", "state": "on"}},
+    {"text": "ज़रा एसी चलता रहने दो", "style": "polite", "slots": {"mode": "keep_climate", "state": "on"}},
+    {"text": "गेस्ट मोड हटा दो", "style": "stt", "slots": {"mode": "guest", "state": "off"}},
+    {"text": "हम्म डैशकैम चालू करो", "style": "stt", "slots": {"mode": "dashcam", "state": "on"}},
+    {"text": "कैंप मोड ऑफ ओह", "style": "stt", "slots": {"mode": "camp", "state": "off"}},
+    {"text": "एसी मत पकड़ो हाँ", "style": "stt", "slots": {"mode": "keep_climate", "state": "off"}}
+  ]
+}
