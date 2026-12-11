@@ -1,0 +1,86 @@
+# Real-life check sentences, written by hand; never used for training. text<TAB>expected action(s, | = either)
+mujhe thand lag rahi hai	hvac.temp.adjust
+ac thoda thanda karo	hvac.temp.adjust
+yaar bahut garmi hai andar	hvac.temp.adjust
+temperature 23 kar do	hvac.temp.set
+एसी को बाईस पे कर दो	hvac.temp.set
+set my side to 20	hvac.temp.set
+ac chala do bhai	hvac.power
+एसी बंद कर दो अभी	hvac.power
+is the ac running	hvac.power|hvac.status
+pankha thoda tez karo	hvac.fan.adjust
+hawa kam kar do	hvac.fan.adjust
+fan speed 3 pe rakho	hvac.fan.set
+पंखा चार पर कर दो	hvac.fan.set
+hawa pairon pe karo	hvac.mode
+air on my face please	hvac.mode
+bahar ki hawa band karo dhuan aa raha hai	hvac.air_source
+fresh air mode on karo	hvac.air_source
+aage ka sheesha dhundhla ho gaya	hvac.defrost
+rear defogger chalu karo	hvac.defrost
+ac auto pe daal do	hvac.auto
+andar kitna temperature hai	hvac.status
+bahar kitni garmi hai	hvac.status
+meri khidki khol do	win.set
+सारी खिड़कियाँ बंद करो	win.set
+passenger window neeche karo	win.set
+khidki thodi aur neeche	win.adjust
+window thoda upar karo	win.adjust
+ruko ruko bas	win.stop
+nahi sirf meri wali	win.correct
+sunroof khol do	sunroof.set
+छत वाला शीशा बंद करो	sunroof.set
+mirror fold kar do	mirror.fold
+sheeshe band kar do parking hai	mirror.fold
+gaadi lock karo	door.lock
+सारे दरवाज़े अनलॉक करो	door.lock
+lock all doors	door.lock
+driver ka darwaza kholo	door.open
+dikki kholo	boot.set
+kal AC service karwana hai	none
+mere bhai ki gaadi mein sunroof hai	none
+koi achha sa gaana lagao	media.play
+arijit singh ke gaane chalao	media.play
+अगला गाना	media.control
+gaana rok do ek minute	media.control
+yeh kaunsa gaana hai	media.info
+awaaz thodi badha do	volume.adjust
+volume 30 kar do	volume.set
+आवाज़ बंद करो	volume.mute
+FM 98.3 lagao	media.source
+bluetooth pe gaane chalao	media.source
+bass thoda badhao	media.audio_settings
+ghar chalo	nav.saved
+office ka rasta dikhao	nav.saved
+andheri station le chalo	nav.to
+paas mein petrol pump dhundo	nav.nearby
+नज़दीक कोई अस्पताल है क्या	nav.nearby
+pehla wala route theek hai	nav.select
+navigation band karo	nav.stop
+kitni der mein pahunchenge	nav.info
+aage traffic hai kya	nav.info
+battery kitni bachi hai	ev.status
+kitni range bachi hai	ev.status
+charging shuru karo	ev.charge
+चार्जिंग बंद कर दो	ev.charge
+charge limit 80 percent rakho	ev.charge_limit
+full charge mat karna sirf 90 tak	ev.charge_limit
+raat 11 baje se charging karna	ev.schedule
+laptop charge karna hai car se	ev.feature
+paas mein charging station dhundo	nav.nearby
+CNG kitni bachi hai	cng.status
+petrol pe kar do	cng.source
+meri seat garam kar do	seat.heat
+seat thodi peeche karo	seat.move
+ambient light blue kar do	light.ambient.color
+headlight on karo	light.exterior
+wiper chalu karo	wiper.set
+mummy ko call karo	call.place
+call kaat do	call.control
+rahul ko message bhejo main late hoon	msg.draft
+kal mumbai ka mausam kaisa hai	weather.get
+thank you gem	assistant.smalltalk
+haan bhej do	dialog.answer|msg.followup
+pichli baar charging mein bahut time laga	none
+mere dost ki car mein massage seat hai	none
+aaj office mein bahut kaam tha	none
