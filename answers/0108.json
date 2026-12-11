@@ -1,0 +1,44 @@
+{
+  "media.favorite/en/1": [
+    {"text": "Save this song Gem", "style": "direct", "slots": {"op": "add"}},
+    {"text": "Add it to my likes", "style": "direct", "slots": {"op": "add"}},
+    {"text": "Drop this from my likes", "style": "direct", "slots": {"op": "remove"}},
+    {"text": "Take this song off favourites", "style": "direct", "slots": {"op": "remove"}},
+    {"text": "Gem please keep this song", "style": "polite", "slots": {"op": "add"}},
+    {"text": "Could you like this one", "style": "polite", "slots": {"op": "add"}},
+    {"text": "Please remove it from liked songs", "style": "polite", "slots": {"op": "remove"}},
+    {"text": "Zara unlike this track na", "style": "polite", "slots": {"op": "remove"}},
+    {"text": "save this one please", "style": "stt", "slots": {"op": "add"}},
+    {"text": "hmm add it to favourites", "style": "stt", "slots": {"op": "add"}},
+    {"text": "remove this song haan", "style": "stt", "slots": {"op": "remove"}},
+    {"text": "take it off likes uh", "style": "stt", "slots": {"op": "remove"}}
+  ],
+  "media.favorite/hinglish/1": [
+    {"text": "is gaane ko save karo", "style": "direct", "slots": {"op": "add"}},
+    {"text": "ise like kar do", "style": "direct", "slots": {"op": "add"}},
+    {"text": "likes se yeh hata do", "style": "direct", "slots": {"op": "remove"}},
+    {"text": "favourite list se nikaalo", "style": "direct", "slots": {"op": "remove"}},
+    {"text": "Gem please yeh gaana rakh lo", "style": "polite", "slots": {"op": "add"}},
+    {"text": "zara isko like kar do na", "style": "polite", "slots": {"op": "add"}},
+    {"text": "please liked songs se hatao", "style": "polite", "slots": {"op": "remove"}},
+    {"text": "kindly iska like hata do", "style": "polite", "slots": {"op": "remove"}},
+    {"text": "is gaane ko save karo please", "style": "stt", "slots": {"op": "add"}},
+    {"text": "hmm favourite mein daal do", "style": "stt", "slots": {"op": "add"}},
+    {"text": "yeh gaana hata do haan", "style": "stt", "slots": {"op": "remove"}},
+    {"text": "likes se nikaal do uh", "style": "stt", "slots": {"op": "remove"}}
+  ],
+  "media.favorite/hi/1": [
+    {"text": "इस गाने को सेव करो", "style": "direct", "slots": {"op": "add"}},
+    {"text": "इसे लाइक कर दो", "style": "direct", "slots": {"op": "add"}},
+    {"text": "लाइक से यह हटा दो", "style": "direct", "slots": {"op": "remove"}},
+    {"text": "पसंद की सूची से निकालो", "style": "direct", "slots": {"op": "remove"}},
+    {"text": "जेम प्लीज़ यह गाना रख लो", "style": "polite", "slots": {"op": "add"}},
+    {"text": "ज़रा इसको लाइक कर दो ना", "style": "polite", "slots": {"op": "add"}},
+    {"text": "प्लीज़ पसंद से हटाओ इसे", "style": "polite", "slots": {"op": "remove"}},
+    {"text": "कृपया इसका लाइक हटा दो", "style": "polite", "slots": {"op": "remove"}},
+    {"text": "इस गाने को सेव करो प्लीज़", "style": "stt", "slots": {"op": "add"}},
+    {"text": "हम्म पसंदीदा में डाल दो", "style": "stt", "slots": {"op": "add"}},
+    {"text": "यह गाना हटा दो हाँ", "style": "stt", "slots": {"op": "remove"}},
+    {"text": "लाइक से निकाल दो अरे", "style": "stt", "slots": {"op": "remove"}}
+  ]
+}

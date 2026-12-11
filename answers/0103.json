@@ -1,0 +1,14 @@
+{
+  "volume.adjust/hi/3": [
+    {"text": "वॉल्यूम ऊपर प्लीज़", "style": "stt", "slots": {"direction": "up"}},
+    {"text": "हम्म पाँच से धीमा", "style": "stt", "slots": {"direction": "down", "amount": 5}},
+    {"text": "थोड़ा धीमा करो जेम", "style": "relative", "slots": {"direction": "down"}},
+    {"text": "अभी से दस ऊपर", "style": "relative", "slots": {"direction": "up", "amount": 10}},
+    {"text": "मुझे यह सुनाई ही नहीं दे रहा", "style": "feeling", "slots": {}},
+    {"text": "बच्चे के लिए बहुत तेज़ है", "style": "feeling", "slots": {}},
+    {"text": "वॉल्यूम छह ऊपर करो", "style": "direct", "slots": {"direction": "up", "amount": 6}},
+    {"text": "बीस पॉइंट नीचे करो", "style": "direct", "slots": {"direction": "down", "amount": 20}},
+    {"text": "प्लीज़ थोड़ा तेज़ करो जेम", "style": "polite", "slots": {"direction": "up"}},
+    {"text": "ज़रा थोड़ा धीमा ना", "style": "polite", "slots": {"direction": "down"}}
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "trip.reset/en/1": [
+    {"text": "Wipe trip A clean", "style": "direct", "slots": {"trip": "a"}},
+    {"text": "Clear trip B", "style": "direct", "slots": {"trip": "b"}},
+    {"text": "Zero out trip A", "style": "direct", "slots": {"trip": "a"}},
+    {"text": "Start trip B fresh", "style": "direct", "slots": {"trip": "b"}},
+    {"text": "Gem can you reset trip A", "style": "polite", "slots": {"trip": "a"}},
+    {"text": "Please clear trip B for me", "style": "polite", "slots": {"trip": "b"}},
+    {"text": "Could you zero trip A", "style": "polite", "slots": {"trip": "a"}},
+    {"text": "Zara start trip B again", "style": "polite", "slots": {"trip": "b"}},
+    {"text": "trip a reset kar do", "style": "stt", "slots": {"trip": "a"}},
+    {"text": "hmm trip b mita do", "style": "stt", "slots": {"trip": "b"}},
+    {"text": "trip a zero karo uh", "style": "stt", "slots": {"trip": "a"}},
+    {"text": "trip b ko nayi shuru karo", "style": "stt", "slots": {"trip": "b"}}
+  ],
+  "trip.reset/hinglish/1": [
+    {"text": "trip A ko reset karo", "style": "direct", "slots": {"trip": "a"}},
+    {"text": "trip B hata do", "style": "direct", "slots": {"trip": "b"}},
+    {"text": "trip A ko zero kar do", "style": "direct", "slots": {"trip": "a"}},
+    {"text": "trip B nayi shuru karo", "style": "direct", "slots": {"trip": "b"}},
+    {"text": "Gem trip A reset kar doge", "style": "polite", "slots": {"trip": "a"}},
+    {"text": "trip B clear kar doge", "style": "polite", "slots": {"trip": "b"}},
+    {"text": "zara trip A zero kar do", "style": "polite", "slots": {"trip": "a"}},
+    {"text": "trip B phir se shuru karo", "style": "polite", "slots": {"trip": "b"}},
+    {"text": "trip a mita do", "style": "stt", "slots": {"trip": "a"}},
+    {"text": "hmm trip b zero", "style": "stt", "slots": {"trip": "b"}},
+    {"text": "trip a shuru se uh", "style": "stt", "slots": {"trip": "a"}},
+    {"text": "trip b reset haan", "style": "stt", "slots": {"trip": "b"}}
+  ],
+  "trip.reset/hi/1": [
+    {"text": "ट्रिप ए रीसेट कर दो", "style": "direct", "slots": {"trip": "a"}},
+    {"text": "ट्रिप बी हटा दो", "style": "direct", "slots": {"trip": "b"}},
+    {"text": "ट्रिप ए को ज़ीरो कर दो", "style": "direct", "slots": {"trip": "a"}},
+    {"text": "ट्रिप बी नई शुरू करो", "style": "direct", "slots": {"trip": "b"}},
+    {"text": "जेम ट्रिप ए रीसेट कर दोगे", "style": "polite", "slots": {"trip": "a"}},
+    {"text": "ट्रिप बी क्लियर कर दोगे", "style": "polite", "slots": {"trip": "b"}},
+    {"text": "ज़रा ट्रिप ए ज़ीरो कर दो", "style": "polite", "slots": {"trip": "a"}},
+    {"text": "ट्रिप बी फिर से शुरू करो", "style": "polite", "slots": {"trip": "b"}},
+    {"text": "ट्रिप ए मिटा दो", "style": "stt", "slots": {"trip": "a"}},
+    {"text": "हम्म ट्रिप बी ज़ीरो", "style": "stt", "slots": {"trip": "b"}},
+    {"text": "ट्रिप ए शुरू से ओह", "style": "stt", "slots": {"trip": "a"}},
+    {"text": "ट्रिप बी रीसेट हाँ", "style": "stt", "slots": {"trip": "b"}}
+  ]
+}

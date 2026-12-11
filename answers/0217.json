@@ -1,0 +1,41 @@
+{
+  "cng.status/hi/1": [
+    {"text": "टंकी में सीएनजी कितनी है बताओ", "style": "direct", "slots": {"what": "quantity"}},
+    {"text": "सीएनजी का प्रेशर बताओ", "style": "direct", "slots": {"what": "pressure"}},
+    {"text": "गैस पर कितनी दूर चलेंगे", "style": "direct", "slots": {"what": "range"}},
+    {"text": "सीएनजी पर हैं या पेट्रोल पर", "style": "direct", "slots": {"what": "source"}},
+    {"text": "गैस की मात्रा पढ़ो", "style": "direct", "slots": {"what": "quantity"}},
+    {"text": "सिलेंडर का प्रेशर पढ़ो", "style": "direct", "slots": {"what": "pressure"}},
+    {"text": "जेम सीएनजी कितनी भरी है", "style": "polite", "slots": {"what": "quantity"}},
+    {"text": "गैस का प्रेशर देख लो", "style": "polite", "slots": {"what": "pressure"}},
+    {"text": "गैस की रेंज बता दोगे", "style": "polite", "slots": {"what": "range"}},
+    {"text": "ज़रा पेट्रोल पर हैं या गैस", "style": "polite", "slots": {"what": "source"}},
+    {"text": "बची हुई सीएनजी पढ़ दो", "style": "polite", "slots": {"what": "quantity"}},
+    {"text": "सिलेंडर की रीडिंग दो", "style": "polite", "slots": {"what": "pressure"}},
+    {"text": "टंकी की सीएनजी ओह", "style": "stt", "slots": {"what": "quantity"}},
+    {"text": "हम्म प्रेशर बताओ", "style": "stt", "slots": {"what": "pressure"}},
+    {"text": "दूर कितनी गैस पर हाँ", "style": "stt", "slots": {"what": "range"}},
+    {"text": "सोर्स क्या है अरे", "style": "stt", "slots": {"what": "source"}},
+    {"text": "गैस अभी कितनी मतलब", "style": "stt", "slots": {"what": "quantity"}},
+    {"text": "सिलेंडर प्रेशर क्या", "style": "stt", "slots": {"what": "pressure"}},
+    {"text": "सीएनजी टंकी खाली है क्या", "style": "question", "slots": {"what": "quantity"}},
+    {"text": "प्रेशर ठीक है क्या", "style": "question", "slots": {"what": "pressure"}},
+    {"text": "गैस घर तक जाएगी", "style": "question", "slots": {"what": "range"}},
+    {"text": "अभी कौन से फ्यूल पर हैं", "style": "question", "slots": {"what": "source"}},
+    {"text": "गैस अभी बची है कितनी", "style": "question", "slots": {"what": "quantity"}},
+    {"text": "गेज क्या दिखा रहा", "style": "question", "slots": {"what": "pressure"}},
+    {"text": "सिलेंडर चले उम्मीद है", "style": "feeling", "slots": {}},
+    {"text": "गाड़ी प्यासी लग रही", "style": "feeling", "slots": {}},
+    {"text": "पंप तक न पहुंच जाएं", "style": "feeling", "slots": {}},
+    {"text": "गैस की महक आ रही", "style": "feeling", "slots": {}},
+    {"text": "सुई नीचे दिख रही", "style": "feeling", "slots": {}},
+    {"text": "रेंज की टेंशन हो रही", "style": "feeling", "slots": {}}
+  ],
+  "cng.status/hi/2": [
+    {"text": "जेम प्रेशर कितना बचा है", "style": "polite", "slots": {"what": "pressure"}},
+    {"text": "रेंज कितनी है ओह", "style": "stt", "slots": {"what": "range"}},
+    {"text": "सिलेंडर खाली सा है क्या", "style": "question", "slots": {"what": "quantity"}},
+    {"text": "गेज देख के डर लग रहा", "style": "feeling", "slots": {}},
+    {"text": "गैस की रेंज बताओ", "style": "direct", "slots": {"what": "range"}}
+  ]
+}

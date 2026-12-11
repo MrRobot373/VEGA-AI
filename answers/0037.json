@@ -1,0 +1,41 @@
+{
+  "win.stop/hi/1": [
+    {"text": "शीशा रोक", "style": "direct", "slots": {}},
+    {"text": "खिड़की वहीं ठहर", "style": "direct", "slots": {}},
+    {"text": "बस इतना ही", "style": "direct", "slots": {}},
+    {"text": "और मत हिलाना", "style": "direct", "slots": {}},
+    {"text": "काँच रोक दे", "style": "direct", "slots": {}},
+    {"text": "वहीं पर रुक", "style": "direct", "slots": {}},
+    {"text": "सरकना बंद", "style": "direct", "slots": {}},
+    {"text": "अभी के अभी रुक", "style": "direct", "slots": {}},
+    {"text": "बीच में रोक", "style": "direct", "slots": {}},
+    {"text": "मोटर रोक दे", "style": "direct", "slots": {}},
+    {"text": "प्लीज़ इसे रोक दो", "style": "polite", "slots": {}},
+    {"text": "ज़रा हिलना बंद ना", "style": "polite", "slots": {}},
+    {"text": "क्या यहीं रोक दोगे", "style": "polite", "slots": {}},
+    {"text": "ज़रा काँच को थाम लो", "style": "polite", "slots": {}},
+    {"text": "प्लीज़ आगे मत बढ़ाओ", "style": "polite", "slots": {}},
+    {"text": "ज़रा पॉज़ कर दो", "style": "polite", "slots": {}},
+    {"text": "कृपया खिड़की रोक दीजिए", "style": "polite", "slots": {}},
+    {"text": "प्लीज़ जहाँ है वहीं", "style": "polite", "slots": {}},
+    {"text": "ज़रा मोटर रोक दो यार", "style": "polite", "slots": {}},
+    {"text": "प्लीज़ बस यहीं", "style": "polite", "slots": {}},
+    {"text": "शीशा रोक उम्म", "style": "stt", "slots": {}},
+    {"text": "हिलना बंद अच्छा यार", "style": "stt", "slots": {}},
+    {"text": "काँच रोक उम्म", "style": "stt", "slots": {}},
+    {"text": "वहीं थाम अच्छा", "style": "stt", "slots": {}},
+    {"text": "खिड़की रुक उम्म", "style": "stt", "slots": {}},
+    {"text": "इतना काफ़ी अच्छा", "style": "stt", "slots": {}},
+    {"text": "पॉज़ कर उम्म", "style": "stt", "slots": {}},
+    {"text": "रुक जा अच्छा", "style": "stt", "slots": {}},
+    {"text": "आगे नहीं उम्म", "style": "stt", "slots": {}},
+    {"text": "मोटर रोक अच्छा यार", "style": "stt", "slots": {}}
+  ],
+  "win.stop/hi/2": [
+    {"text": "प्लीज़ वहीं पॉज़", "style": "polite", "slots": {}},
+    {"text": "ज़रा शीशा थाम लो", "style": "polite", "slots": {}},
+    {"text": "सरकना रोक उम्म", "style": "stt", "slots": {}},
+    {"text": "खिड़की रुक अच्छा", "style": "stt", "slots": {}},
+    {"text": "अभी रोक दे", "style": "direct", "slots": {}}
+  ]
+}

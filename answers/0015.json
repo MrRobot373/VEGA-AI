@@ -1,0 +1,14 @@
+{
+  "hvac.fan.adjust/hi/3": [
+    {"text": "और पंखा उम्म यार", "style": "stt", "slots": {"direction": "up"}},
+    {"text": "ब्लोअर हल्का कर अच्छा", "style": "stt", "slots": {"direction": "down"}},
+    {"text": "एक डग और हवा", "style": "relative", "slots": {"direction": "up"}},
+    {"text": "एक डग कम हवा", "style": "relative", "slots": {"direction": "down"}},
+    {"text": "ब्रीज़ लग ही नहीं रहा", "style": "feeling", "slots": {"direction": "up"}},
+    {"text": "हवा धड़धड़ा रही है", "style": "feeling", "slots": {"direction": "down"}},
+    {"text": "पंखा बढ़ा दो", "style": "direct", "slots": {"direction": "up"}},
+    {"text": "हवा नरम करो", "style": "direct", "slots": {"direction": "down"}},
+    {"text": "ज़रा पंखा थोड़ा ऊपर कर दीजिए", "style": "polite", "slots": {"direction": "up"}},
+    {"text": "प्लीज़ हवा नीचे कर दो ना", "style": "polite", "slots": {"direction": "down"}}
+  ]
+}

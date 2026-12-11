@@ -1,0 +1,14 @@
+{
+  "win.correct/hi/3": [
+    {"text": "बस मेरी उम्म", "style": "stt", "slots": {"pos": "driver"}},
+    {"text": "बाईं पीछे अच्छा", "style": "stt", "slots": {"pos": "rear_left"}},
+    {"text": "आगे की, पीछे नहीं", "style": "followup", "slots": {"pos": "front"}},
+    {"text": "बाईं सीट के पीछे", "style": "followup", "slots": {"pos": "rear_left"}},
+    {"text": "पीछे दाईं शीशा", "style": "direct", "slots": {"pos": "rear_right"}},
+    {"text": "पिछले शीशे", "style": "direct", "slots": {"pos": "rear"}},
+    {"text": "प्लीज़ सिर्फ़ पैसेंजर वाला", "style": "polite", "slots": {"pos": "passenger"}},
+    {"text": "ज़रा मेरी ना", "style": "polite", "slots": {"pos": "driver"}},
+    {"text": "आगे दोनों उम्म", "style": "stt", "slots": {"pos": "front"}},
+    {"text": "हाँ पीछे दाईं", "style": "followup", "slots": {"pos": "rear_right"}}
+  ]
+}

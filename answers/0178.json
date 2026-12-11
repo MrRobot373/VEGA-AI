@@ -1,0 +1,14 @@
+{
+  "car.status/hi/3": [
+    {"text": "बैटरी कमज़ोर लग रही ओह", "style": "stt", "slots": {"what": "battery_12v"}},
+    {"text": "हम्म तेल देख लो", "style": "stt", "slots": {"what": "oil"}},
+    {"text": "बारह वोल्ट बैटरी बैठी है", "style": "question", "slots": {"what": "battery_12v"}},
+    {"text": "तेल डालना पड़ेगा क्या", "style": "question", "slots": {"what": "oil"}},
+    {"text": "लगता है कम पड़ रहा", "style": "feeling", "slots": {}},
+    {"text": "ब्रेक सॉफ्ट लग रहे", "style": "feeling", "slots": {}},
+    {"text": "बारह वोल्ट बैटरी देखो", "style": "direct", "slots": {"what": "battery_12v"}},
+    {"text": "इंजन का तेल चेक करो", "style": "direct", "slots": {"what": "oil"}},
+    {"text": "जेम कूलेंट देख लो", "style": "polite", "slots": {"what": "coolant"}},
+    {"text": "यह ट्रिप पढ़ दोगे", "style": "polite", "slots": {"what": "trip"}}
+  ]
+}

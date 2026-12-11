@@ -1,0 +1,41 @@
+{
+  "seat.move/hi/1": [
+    {"text": "मेरी सीट आगे सरका", "style": "direct", "slots": {"seat": "driver", "direction": "forward"}},
+    {"text": "पैसेंजर की सीट पीछे कर", "style": "direct", "slots": {"seat": "passenger", "direction": "back"}},
+    {"text": "मेरी सीट ऊपर उठा", "style": "direct", "slots": {"seat": "driver", "direction": "up"}},
+    {"text": "बाईं सीट नीचे कर", "style": "direct", "slots": {"seat": "passenger", "direction": "down"}},
+    {"text": "सीट पीछे", "style": "direct", "slots": {"direction": "back"}},
+    {"text": "प्लीज़ मुझे आगे सरका दो", "style": "polite", "slots": {"seat": "driver", "direction": "forward"}},
+    {"text": "ज़रा पैसेंजर की सीट ऊपर कर दो ना", "style": "polite", "slots": {"seat": "passenger", "direction": "up"}},
+    {"text": "क्या मेरी सीट नीचे कर दोगे", "style": "polite", "slots": {"seat": "driver", "direction": "down"}},
+    {"text": "ज़रा बाईं सीट पीछे कर दीजिए", "style": "polite", "slots": {"seat": "passenger", "direction": "back"}},
+    {"text": "प्लीज़ सीट नीचे ले जाओ", "style": "polite", "slots": {"direction": "down"}},
+    {"text": "मेरी सीट आगे", "style": "stt", "slots": {"seat": "driver", "direction": "forward"}},
+    {"text": "हम्म पैसेंजर पीछे", "style": "stt", "slots": {"seat": "passenger", "direction": "back"}},
+    {"text": "सीट ऊपर", "style": "stt", "slots": {"direction": "up"}},
+    {"text": "बाईं सीट अरे नीचे", "style": "stt", "slots": {"seat": "passenger", "direction": "down"}},
+    {"text": "मेरी और आगे", "style": "relative", "slots": {"seat": "driver", "direction": "forward"}},
+    {"text": "पैसेंजर और पीछे", "style": "relative", "slots": {"seat": "passenger", "direction": "back"}},
+    {"text": "मेरी सीट और ऊँची", "style": "relative", "slots": {"seat": "driver", "direction": "up"}},
+    {"text": "इससे नीचे", "style": "relative", "slots": {"direction": "down"}},
+    {"text": "ड्राइवर सीट आगे की तरफ", "style": "zone", "slots": {"seat": "driver", "direction": "forward"}},
+    {"text": "पैसेंजर सीट ऊपर", "style": "zone", "slots": {"seat": "passenger", "direction": "up"}},
+    {"text": "मेरी तरफ पीछे", "style": "zone", "slots": {"seat": "driver", "direction": "back"}},
+    {"text": "बाईं सीट नीचे की तरफ", "style": "zone", "slots": {"seat": "passenger", "direction": "down"}},
+    {"text": "आगे", "style": "unspecified_zone", "slots": {"direction": "forward"}},
+    {"text": "पीछे", "style": "unspecified_zone", "slots": {"direction": "back"}},
+    {"text": "ऊपर", "style": "unspecified_zone", "slots": {"direction": "up"}},
+    {"text": "नीचे", "style": "unspecified_zone", "slots": {"direction": "down"}},
+    {"text": "पैर पैडल तक नहीं जा रहे", "style": "feeling", "slots": {}},
+    {"text": "स्टीयरिंग बहुत दूर लग रहा है", "style": "feeling", "slots": {}},
+    {"text": "घुटने डैशबोर्ड में घुस रहे", "style": "feeling", "slots": {}},
+    {"text": "बहुत ऊँचा बैठा हूँ", "style": "feeling", "slots": {}}
+  ],
+  "seat.move/hi/2": [
+    {"text": "प्लीज़ पैसेंजर की सीट ऊपर करो", "style": "polite", "slots": {"seat": "passenger", "direction": "up"}},
+    {"text": "सीट पीछे हाँ", "style": "stt", "slots": {"direction": "back"}},
+    {"text": "और आगे", "style": "relative", "slots": {"direction": "forward"}},
+    {"text": "मेरी सीट नीचे", "style": "zone", "slots": {"seat": "driver", "direction": "down"}},
+    {"text": "बस आगे", "style": "unspecified_zone", "slots": {"direction": "forward"}}
+  ]
+}

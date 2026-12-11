@@ -1,0 +1,41 @@
+{
+  "wiper.set/hi/1": [
+    {"text": "आगे वाइपर धीरे", "style": "direct", "slots": {"target": "front", "mode": "low"}},
+    {"text": "वाइपर तेज़ चला", "style": "direct", "slots": {"mode": "high"}},
+    {"text": "पीछे वाइपर चालू कर", "style": "direct", "slots": {"target": "rear", "mode": "on"}},
+    {"text": "आगे वाइपर बंद", "style": "direct", "slots": {"target": "front", "mode": "off"}},
+    {"text": "ऑटो वाइपर लगा", "style": "direct", "slots": {"mode": "auto"}},
+    {"text": "एक झटका", "style": "direct", "slots": {"mode": "single"}},
+    {"text": "प्लीज़ आगे इंटरमिटेंट कर दो", "style": "polite", "slots": {"target": "front", "mode": "intermittent"}},
+    {"text": "ज़रा पीछे वाइपर बंद कर दो ना", "style": "polite", "slots": {"target": "rear", "mode": "off"}},
+    {"text": "क्या तेज़ वाइपर चला दोगे", "style": "polite", "slots": {"mode": "high"}},
+    {"text": "प्लीज़ एक बार झाड़ो", "style": "polite", "slots": {"mode": "single"}},
+    {"text": "ज़रा ऑटो वाइप लगा दीजिए", "style": "polite", "slots": {"mode": "auto"}},
+    {"text": "प्लीज़ आगे स्लो पर यार", "style": "polite", "slots": {"target": "front", "mode": "low"}},
+    {"text": "वाइपर चालू", "style": "stt", "slots": {"mode": "on"}},
+    {"text": "हम्म पीछे वाइप", "style": "stt", "slots": {"target": "rear", "mode": "on"}},
+    {"text": "आगे लो", "style": "stt", "slots": {"target": "front", "mode": "low"}},
+    {"text": "तेज़ अरे वाइपर", "style": "stt", "slots": {"mode": "high"}},
+    {"text": "ऑटोमैटिक झाड़ू", "style": "stt", "slots": {"mode": "auto"}},
+    {"text": "एक स्वीप हाँ", "style": "stt", "slots": {"mode": "single"}},
+    {"text": "शीशे पर धारा है", "style": "feeling", "slots": {}},
+    {"text": "हल्की बूँदाबाँदी है", "style": "feeling", "slots": {}},
+    {"text": "पिछला शीशा धुंधला", "style": "feeling", "slots": {}},
+    {"text": "ब्लेड सूखे चीं चीं कर रहे", "style": "feeling", "slots": {}},
+    {"text": "लेन दिख नहीं रही", "style": "feeling", "slots": {}},
+    {"text": "पीछे कोहरा है", "style": "feeling", "slots": {}},
+    {"text": "आगे वाइपर बंद मत करना", "style": "negation", "slots": {"target": "front", "mode": "on"}},
+    {"text": "तेज़ मत चलाना", "style": "negation", "slots": {}},
+    {"text": "पीछे वाइपर बंद ही रहे", "style": "negation", "slots": {"target": "rear", "mode": "off"}},
+    {"text": "ऑटो नहीं मैं करूँगा", "style": "negation", "slots": {}},
+    {"text": "सिर्फ़ एक बार मत", "style": "negation", "slots": {}},
+    {"text": "आगे इंटरमिटेंट रहने दो", "style": "negation", "slots": {"target": "front", "mode": "intermittent"}}
+  ],
+  "wiper.set/hi/2": [
+    {"text": "प्लीज़ पीछे इंटरमिटेंट", "style": "polite", "slots": {"target": "rear", "mode": "intermittent"}},
+    {"text": "आगे हाई मतलब", "style": "stt", "slots": {"target": "front", "mode": "high"}},
+    {"text": "बारिश की चादर है", "style": "feeling", "slots": {}},
+    {"text": "वाइपर शुरू मत कर", "style": "negation", "slots": {"mode": "off"}},
+    {"text": "धीरे झाड़ो", "style": "direct", "slots": {"mode": "low"}}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "engine.auto_stop/hi/1": [
+    {"text": "आइडल स्टॉप ऑन कर दो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "आइडल स्टॉप बंद कर दो", "style": "direct", "slots": {"state": "off"}},
+    {"text": "सिग्नल पर इंजन बंद होने दो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "सिग्नल पर इंजन चलता रहने दो", "style": "direct", "slots": {"state": "off"}},
+    {"text": "स्टार्ट स्टॉप चालू करो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "स्टार्ट स्टॉप हटा दो", "style": "direct", "slots": {"state": "off"}},
+    {"text": "जेम आइडल स्टॉप ऑन कर दोगे", "style": "polite", "slots": {"state": "on"}},
+    {"text": "आइडल स्टॉप बंद कर दोगे", "style": "polite", "slots": {"state": "off"}},
+    {"text": "ज़रा सिग्नल पर बंद होने दो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "सिग्नल पर चलता रहना चाहिए", "style": "polite", "slots": {"state": "off"}},
+    {"text": "स्टार्ट स्टॉप ऑन रखना", "style": "polite", "slots": {"state": "on"}},
+    {"text": "स्टार्ट स्टॉप बंद रखना", "style": "polite", "slots": {"state": "off"}},
+    {"text": "आइडल स्टॉप चालू कर देना", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हम्म आइडल कटऑफ बंद करो", "style": "stt", "slots": {"state": "off"}},
+    {"text": "सिग्नल पर ओह इंजन कट होने दो", "style": "stt", "slots": {"state": "on"}},
+    {"text": "सिग्नल पर चालू रहने दो", "style": "stt", "slots": {"state": "off"}},
+    {"text": "मुझे स्टार्ट स्टॉप चाहिए", "style": "stt", "slots": {"state": "on"}},
+    {"text": "स्टार्ट स्टॉप बंद कर देना मतलब", "style": "stt", "slots": {"state": "off"}},
+    {"text": "सिग्नल पर इंजन मत मारना", "style": "negation", "slots": {"state": "off"}},
+    {"text": "सिग्नल पर चलता मत रहने देना", "style": "negation", "slots": {"state": "on"}},
+    {"text": "स्टार्ट स्टॉप बंद मत करना", "style": "negation", "slots": {"state": "on"}},
+    {"text": "स्टार्ट स्टॉप ऑन मत करना", "style": "negation", "slots": {"state": "off"}},
+    {"text": "आइडल स्टॉप ऑफ ही रहने दो", "style": "negation", "slots": {"state": "off"}},
+    {"text": "आइडल स्टॉप ऑन ही रहने दो", "style": "negation", "slots": {"state": "on"}},
+    {"text": "हर सिग्नल पर मर जाती है", "style": "feeling", "slots": {}},
+    {"text": "रीस्टार्ट पर डर लगता है", "style": "feeling", "slots": {}},
+    {"text": "लाइट पर झटका लगता है", "style": "feeling", "slots": {}},
+    {"text": "सिग्नल की खामोशी बुरी लगती", "style": "feeling", "slots": {}},
+    {"text": "बंद होते ही गर्मी बढ़ती है", "style": "feeling", "slots": {}},
+    {"text": "इस कट से पेट्रोल बचता है", "style": "feeling", "slots": {}}
+  ],
+  "engine.auto_stop/hi/2": [
+    {"text": "जेम स्टार्ट स्टॉप ऑन रहने दो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "ऑटो स्टॉप को ऑफ करो", "style": "stt", "slots": {"state": "off"}},
+    {"text": "ट्रैफिक में इंजन मत काटना", "style": "negation", "slots": {"state": "off"}},
+    {"text": "यह स्टॉप स्टार्ट तंग कर रहा", "style": "feeling", "slots": {}},
+    {"text": "आइडल स्टॉप ऑफ कर दो", "style": "direct", "slots": {"state": "off"}}
+  ]
+}

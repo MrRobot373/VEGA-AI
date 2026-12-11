@@ -1,0 +1,14 @@
+{
+  "ev.feature/hi/3": [
+    {"text": "प्रीहीट चालू ओह", "style": "stt", "slots": {"feature": "precondition", "state": "on"}},
+    {"text": "हम्म आउटलेट बंद", "style": "stt", "slots": {"feature": "v2l", "state": "off"}},
+    {"text": "बैटरी प्रीहीट मत करना", "style": "negation", "slots": {"feature": "precondition", "state": "off"}},
+    {"text": "आउटलेट बंद मत करना", "style": "negation", "slots": {"feature": "v2l", "state": "on"}},
+    {"text": "सीट बिल्कुल बर्फ होगी", "style": "feeling", "slots": {}},
+    {"text": "सॉकेट की सख्त ज़रूरत है", "style": "feeling", "slots": {}},
+    {"text": "बैटरी का प्रीहीट चालू करो", "style": "direct", "slots": {"feature": "precondition", "state": "on"}},
+    {"text": "आउटलेट बंद कर दो", "style": "direct", "slots": {"feature": "v2l", "state": "off"}},
+    {"text": "जेम प्रीहीट चालू कर दो", "style": "polite", "slots": {"feature": "precondition", "state": "on"}},
+    {"text": "आउटलेट बंद कर दोगे", "style": "polite", "slots": {"feature": "v2l", "state": "off"}}
+  ]
+}

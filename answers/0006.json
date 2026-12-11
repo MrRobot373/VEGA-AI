@@ -1,0 +1,14 @@
+{
+  "hvac.temp.set/hi/3": [
+    {"text": "उम्म तापमान सोलह डिग्री कर दो यार", "style": "stt", "slots": {"value": 16, "zone": "unspecified"}},
+    {"text": "अच्छा दाईं तरफ उनतीस कर दो", "style": "stt", "slots": {"value": 29, "zone": "driver"}},
+    {"text": "ठीक बाईस डिग्री", "style": "absolute", "slots": {"value": 22, "zone": "unspecified"}},
+    {"text": "पिछली सीट तीस डिग्री", "style": "absolute", "slots": {"value": 30, "zone": "rear"}},
+    {"text": "बाईं तरफ सत्ताईस डिग्री रखो", "style": "zone", "slots": {"value": 27, "zone": "passenger"}},
+    {"text": "तापमान अट्ठाईस पर ले जाओ", "style": "unspecified_zone", "slots": {"value": 28, "zone": "unspecified"}},
+    {"text": "एकदम सबसे ठंडा कर दो", "style": "extreme", "slots": {"value": 16, "zone": "unspecified"}},
+    {"text": "मेरी तरफ जितना गर्म हो सके", "style": "extreme", "slots": {"value": 30, "zone": "driver"}},
+    {"text": "केबिन उन्नीस डिग्री करो", "style": "direct", "slots": {"value": 19, "zone": "all"}},
+    {"text": "ज़रा पच्चीस डिग्री कर दीजिए", "style": "polite", "slots": {"value": 25, "zone": "unspecified"}}
+  ]
+}

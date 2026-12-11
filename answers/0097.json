@@ -1,0 +1,14 @@
+{
+  "media.info/hi/3": [
+    {"text": "यह ट्रैक कौनसा है", "style": "stt", "slots": {}},
+    {"text": "हम्म सिंगर का नाम बोलो", "style": "stt", "slots": {}},
+    {"text": "कौनसा एल्बम है प्लीज़", "style": "stt", "slots": {}},
+    {"text": "इस गाने का नाम क्या है", "style": "question", "slots": {}},
+    {"text": "आर्टिस्ट कौन है यहाँ", "style": "question", "slots": {}},
+    {"text": "यह गाना बताओ", "style": "direct", "slots": {}},
+    {"text": "सिंगर का नाम पढ़ो", "style": "direct", "slots": {}},
+    {"text": "एल्बम का टाइटल दिखाओ", "style": "direct", "slots": {}},
+    {"text": "जेम प्लीज़ नाम बोलो", "style": "polite", "slots": {}},
+    {"text": "गाने का टाइटल हाँ प्लीज़", "style": "stt", "slots": {}}
+  ]
+}

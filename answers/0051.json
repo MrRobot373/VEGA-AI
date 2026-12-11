@@ -1,0 +1,44 @@
+{
+  "door.extras/en/1": [
+    {"text": "Unlock when I walk up", "style": "direct", "slots": {"feature": "approach_unlock"}},
+    {"text": "Lock when I walk away", "style": "direct", "slots": {"feature": "walkaway_lock"}},
+    {"text": "Pop the door handles out", "style": "direct", "slots": {"feature": "handle_present"}},
+    {"text": "Rear sunshade down", "style": "direct", "slots": {"feature": "rear_shade"}},
+    {"text": "Please pull the cargo cover", "style": "polite", "slots": {"feature": "cargo_cover"}},
+    {"text": "Zara open the left sliding door na", "style": "polite", "slots": {"feature": "sliding_left"}},
+    {"text": "Kindly shut the right slider", "style": "polite", "slots": {"feature": "sliding_right"}},
+    {"text": "Please drop the lower tailgate", "style": "polite", "slots": {"feature": "tailgate_lower"}},
+    {"text": "approach unlock", "style": "stt", "slots": {"feature": "approach_unlock"}},
+    {"text": "hmm handles out", "style": "stt", "slots": {"feature": "handle_present"}},
+    {"text": "rear shade up", "style": "stt", "slots": {"feature": "rear_shade"}},
+    {"text": "cargo cover uh across", "style": "stt", "slots": {"feature": "cargo_cover"}}
+  ],
+  "door.extras/hinglish/1": [
+    {"text": "paas aate hi unlock", "style": "direct", "slots": {"feature": "approach_unlock"}},
+    {"text": "door jaate hi lock", "style": "direct", "slots": {"feature": "walkaway_lock"}},
+    {"text": "handle bahar nikaal", "style": "direct", "slots": {"feature": "handle_present"}},
+    {"text": "pichla parda neeche", "style": "direct", "slots": {"feature": "rear_shade"}},
+    {"text": "please cargo cover khinch do", "style": "polite", "slots": {"feature": "cargo_cover"}},
+    {"text": "zara left sliding door khol do na", "style": "polite", "slots": {"feature": "sliding_left"}},
+    {"text": "kya right slider band kar doge", "style": "polite", "slots": {"feature": "sliding_right"}},
+    {"text": "please neeche wala tailgate gira do", "style": "polite", "slots": {"feature": "tailgate_lower"}},
+    {"text": "approach pe unlock", "style": "stt", "slots": {"feature": "approach_unlock"}},
+    {"text": "hmm handle bahar", "style": "stt", "slots": {"feature": "handle_present"}},
+    {"text": "pichla shade upar", "style": "stt", "slots": {"feature": "rear_shade"}},
+    {"text": "cargo cover uh kheench", "style": "stt", "slots": {"feature": "cargo_cover"}}
+  ],
+  "door.extras/hi/1": [
+    {"text": "पास आते ही अनलॉक", "style": "direct", "slots": {"feature": "approach_unlock"}},
+    {"text": "दूर जाते ही लॉक", "style": "direct", "slots": {"feature": "walkaway_lock"}},
+    {"text": "हैंडल बाहर निकाल", "style": "direct", "slots": {"feature": "handle_present"}},
+    {"text": "पिछला परदा नीचे", "style": "direct", "slots": {"feature": "rear_shade"}},
+    {"text": "प्लीज़ सामान का कवर खींच दो", "style": "polite", "slots": {"feature": "cargo_cover"}},
+    {"text": "ज़रा बायाँ स्लाइडिंग दरवाज़ा खोल दो ना", "style": "polite", "slots": {"feature": "sliding_left"}},
+    {"text": "क्या दायाँ स्लाइडर बंद कर दोगे", "style": "polite", "slots": {"feature": "sliding_right"}},
+    {"text": "प्लीज़ नीचे वाला टेलगेट गिरा दो", "style": "polite", "slots": {"feature": "tailgate_lower"}},
+    {"text": "पास आने पर अनलॉक", "style": "stt", "slots": {"feature": "approach_unlock"}},
+    {"text": "हम्म हैंडल बाहर", "style": "stt", "slots": {"feature": "handle_present"}},
+    {"text": "पिछला शेड ऊपर", "style": "stt", "slots": {"feature": "rear_shade"}},
+    {"text": "कार्गो कवर अरे खींच", "style": "stt", "slots": {"feature": "cargo_cover"}}
+  ]
+}

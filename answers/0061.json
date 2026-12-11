@@ -1,0 +1,41 @@
+{
+  "seat.memory/hi/1": [
+    {"text": "मेमोरी एक लाओ", "style": "direct", "slots": {"op": "recall", "profile": 1}},
+    {"text": "पोज़िशन दो लोड कर", "style": "direct", "slots": {"op": "recall", "profile": 2}},
+    {"text": "सीट तीन पर जा", "style": "direct", "slots": {"op": "recall", "profile": 3}},
+    {"text": "यह पोज़िशन सेव कर", "style": "direct", "slots": {"op": "save"}},
+    {"text": "मेमोरी दो में रख", "style": "direct", "slots": {"op": "save", "profile": 2}},
+    {"text": "एक पर सेव कर", "style": "direct", "slots": {"op": "save", "profile": 1}},
+    {"text": "ईज़ी एंट्री लगा", "style": "direct", "slots": {"op": "easy_entry"}},
+    {"text": "बाहर निकलने वाली पोज़िशन", "style": "direct", "slots": {"op": "easy_entry"}},
+    {"text": "तीन पर याद रख", "style": "direct", "slots": {"op": "save", "profile": 3}},
+    {"text": "मेरी सीट वापस ला", "style": "direct", "slots": {"op": "recall"}},
+    {"text": "प्लीज़ मेमोरी दो रिकॉल करो", "style": "polite", "slots": {"op": "recall", "profile": 2}},
+    {"text": "ज़रा पोज़िशन एक लोड कर दो ना", "style": "polite", "slots": {"op": "recall", "profile": 1}},
+    {"text": "क्या इसे मेमोरी तीन पर सेव कर दोगे", "style": "polite", "slots": {"op": "save", "profile": 3}},
+    {"text": "प्लीज़ सीट स्टोर कर दो", "style": "polite", "slots": {"op": "save"}},
+    {"text": "ज़रा ईज़ी एंट्री लगा दीजिए", "style": "polite", "slots": {"op": "easy_entry"}},
+    {"text": "प्लीज़ सीट तीन पर ले जाओ यार", "style": "polite", "slots": {"op": "recall", "profile": 3}},
+    {"text": "ज़रा दो पर सेव कर दो", "style": "polite", "slots": {"op": "save", "profile": 2}},
+    {"text": "प्लीज़ निकलने की पोज़िशन बना दो", "style": "polite", "slots": {"op": "easy_entry"}},
+    {"text": "कृपया पोज़िशन एक वापस लाओ", "style": "polite", "slots": {"op": "recall", "profile": 1}},
+    {"text": "प्लीज़ यह पोज़ रख लो", "style": "polite", "slots": {"op": "save"}},
+    {"text": "मेमोरी एक", "style": "stt", "slots": {"op": "recall", "profile": 1}},
+    {"text": "हम्म दो पर सेव", "style": "stt", "slots": {"op": "save", "profile": 2}},
+    {"text": "निकलने का पोज़", "style": "stt", "slots": {"op": "easy_entry"}},
+    {"text": "सीट तीन अरे लोड", "style": "stt", "slots": {"op": "recall", "profile": 3}},
+    {"text": "पोज़िशन स्टोर", "style": "stt", "slots": {"op": "save"}},
+    {"text": "नंबर दो रिकॉल हाँ", "style": "stt", "slots": {"op": "recall", "profile": 2}},
+    {"text": "एक पर सेव", "style": "stt", "slots": {"op": "save", "profile": 1}},
+    {"text": "बाहर निकलने दो", "style": "stt", "slots": {"op": "easy_entry"}},
+    {"text": "मेमोरी तीन मतलब", "style": "stt", "slots": {"op": "recall", "profile": 3}},
+    {"text": "यह सीट रख", "style": "stt", "slots": {"op": "save"}}
+  ],
+  "seat.memory/hi/2": [
+    {"text": "प्लीज़ सीट दो रिकॉल करो", "style": "polite", "slots": {"op": "recall", "profile": 2}},
+    {"text": "आसान एंट्री चालू ओह", "style": "stt", "slots": {"op": "easy_entry"}},
+    {"text": "मेमोरी तीन सेव", "style": "stt", "slots": {"op": "save", "profile": 3}},
+    {"text": "एक लोड कर", "style": "direct", "slots": {"op": "recall", "profile": 1}},
+    {"text": "सेव कर दे", "style": "direct", "slots": {"op": "save"}}
+  ]
+}

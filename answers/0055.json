@@ -1,0 +1,41 @@
+{
+  "seat.recline/hi/1": [
+    {"text": "मेरी सीट झुका", "style": "direct", "slots": {"seat": "driver", "direction": "recline_more"}},
+    {"text": "पैसेंजर को सीधा बिठा", "style": "direct", "slots": {"seat": "passenger", "direction": "upright"}},
+    {"text": "मेरी बैकरेस्ट पीछे झुका दे", "style": "direct", "slots": {"seat": "driver", "direction": "recline_more"}},
+    {"text": "बाईं सीट सीधी कर", "style": "direct", "slots": {"seat": "passenger", "direction": "upright"}},
+    {"text": "झुका दे", "style": "direct", "slots": {"direction": "recline_more"}},
+    {"text": "सीधा हो जा", "style": "direct", "slots": {"direction": "upright"}},
+    {"text": "प्लीज़ मेरी सीट झुका दो", "style": "polite", "slots": {"seat": "driver", "direction": "recline_more"}},
+    {"text": "ज़रा पैसेंजर सीधा कर दो ना", "style": "polite", "slots": {"seat": "passenger", "direction": "upright"}},
+    {"text": "क्या मुझे पीछे झुका दोगे", "style": "polite", "slots": {"seat": "driver", "direction": "recline_more"}},
+    {"text": "ज़रा बाईं बैकरेस्ट सीधी कर दीजिए", "style": "polite", "slots": {"seat": "passenger", "direction": "upright"}},
+    {"text": "प्लीज़ बैकरेस्ट सीधी कर लो", "style": "polite", "slots": {"direction": "upright"}},
+    {"text": "ज़रा थोड़ा झुका दो यार", "style": "polite", "slots": {"direction": "recline_more"}},
+    {"text": "मेरी सीट झुकी", "style": "stt", "slots": {"seat": "driver", "direction": "recline_more"}},
+    {"text": "हम्म पैसेंजर सीधा", "style": "stt", "slots": {"seat": "passenger", "direction": "upright"}},
+    {"text": "पीछे झुक", "style": "stt", "slots": {"direction": "recline_more"}},
+    {"text": "बाईं सीट अरे सीधी", "style": "stt", "slots": {"seat": "passenger", "direction": "upright"}},
+    {"text": "सीधा बैठ", "style": "stt", "slots": {"direction": "upright"}},
+    {"text": "झुका हाँ", "style": "stt", "slots": {"direction": "recline_more"}},
+    {"text": "मेरी और झुकी", "style": "relative", "slots": {"seat": "driver", "direction": "recline_more"}},
+    {"text": "पैसेंजर और सीधा", "style": "relative", "slots": {"seat": "passenger", "direction": "upright"}},
+    {"text": "बैकरेस्ट और पीछे", "style": "relative", "slots": {"direction": "recline_more"}},
+    {"text": "इससे ज़्यादा सीधा", "style": "relative", "slots": {"direction": "upright"}},
+    {"text": "मेरी सीट और लेट", "style": "relative", "slots": {"seat": "driver", "direction": "recline_more"}},
+    {"text": "और सीधा", "style": "relative", "slots": {"direction": "upright"}},
+    {"text": "कमर में दर्द है", "style": "feeling", "slots": {}},
+    {"text": "आराम चाहिए", "style": "feeling", "slots": {}},
+    {"text": "पीठ अकड़ी हुई है", "style": "feeling", "slots": {}},
+    {"text": "सड़क देखने को गरदन झुकी है", "style": "feeling", "slots": {}},
+    {"text": "गरदन थक गई", "style": "feeling", "slots": {}},
+    {"text": "यह कोण थका रहा है", "style": "feeling", "slots": {}}
+  ],
+  "seat.recline/hi/2": [
+    {"text": "प्लीज़ मेरी बैकरेस्ट सीधी कर दो", "style": "polite", "slots": {"seat": "driver", "direction": "upright"}},
+    {"text": "पैसेंजर पीछे झुक मतलब", "style": "stt", "slots": {"seat": "passenger", "direction": "recline_more"}},
+    {"text": "और झुका हुआ", "style": "relative", "slots": {"direction": "recline_more"}},
+    {"text": "पीठ जमी सी है", "style": "feeling", "slots": {}},
+    {"text": "सीट सीधा कर", "style": "direct", "slots": {"direction": "upright"}}
+  ]
+}

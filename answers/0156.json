@@ -1,0 +1,14 @@
+{
+  "app.open/hi/3": [
+    {"text": "वीडियो ऐप ओह", "style": "stt", "slots": {"app": "youtube"}},
+    {"text": "हम्म ड्राइविंग नक्शा", "style": "stt", "slots": {"app": "maps"}},
+    {"text": "फोटो फीड चाहिए", "style": "stt", "slots": {"app": "instagram"}},
+    {"text": "कैलेंडर भी लाओ", "style": "stt", "slots": {"app": "other"}},
+    {"text": "कैलेंडर जगा दो", "style": "direct", "slots": {"app": "other"}},
+    {"text": "ब्राउज़र स्क्रीन पर", "style": "direct", "slots": {"app": "other"}},
+    {"text": "घड़ी वाला ऐप खोलो", "style": "direct", "slots": {"app": "other"}},
+    {"text": "जेम ब्राउज़र खोल दो", "style": "polite", "slots": {"app": "other"}},
+    {"text": "ज़रा घड़ी दिखाओ ना", "style": "polite", "slots": {"app": "other"}},
+    {"text": "कैलेंडर खोल दोगे क्या", "style": "polite", "slots": {"app": "other"}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "nav.stop/hi/3": [
+    {"text": "रूट मिटा दो ओह", "style": "stt", "slots": {}},
+    {"text": "हम्म गाइडेंस से बाहर", "style": "stt", "slots": {}},
+    {"text": "यह सड़क पता है हाँ", "style": "stt", "slots": {}},
+    {"text": "नया रूट मत बनाना", "style": "negation", "slots": {}},
+    {"text": "टर्न बोलते मत रहो", "style": "negation", "slots": {}},
+    {"text": "गाइडेंस बंद करो अब", "style": "direct", "slots": {}},
+    {"text": "वॉइस गाइडेंस हटाओ", "style": "direct", "slots": {}},
+    {"text": "जेम प्लीज़ गाइडेंस बंद करो", "style": "polite", "slots": {}},
+    {"text": "ज़रा और टर्न नहीं ना", "style": "polite", "slots": {}},
+    {"text": "प्लीज़ यह सड़क पता है", "style": "polite", "slots": {}}
+  ]
+}

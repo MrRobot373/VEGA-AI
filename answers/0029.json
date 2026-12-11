@@ -1,0 +1,14 @@
+{
+  "win.set/hi/3": [
+    {"text": "पीछे आधी उम्म", "style": "stt", "slots": {"pos": "rear", "amount": "half"}},
+    {"text": "चालीस प्रतिशत खुली", "style": "absolute", "slots": {"state": "open", "amount": 40}},
+    {"text": "दाईं पीछे वाली नीचे", "style": "zone", "slots": {"pos": "rear_right", "state": "open"}},
+    {"text": "बस खिड़की", "style": "unspecified_zone", "slots": {}},
+    {"text": "कोई खिड़की मत खोलना", "style": "negation", "slots": {"state": "close"}},
+    {"text": "बंद केबिन में साँस फूल रही है", "style": "feeling", "slots": {}},
+    {"text": "आगे की बंद", "style": "direct", "slots": {"pos": "front", "state": "close"}},
+    {"text": "प्लीज़ बाईं वाली पूरी खोल दो", "style": "polite", "slots": {"pos": "passenger", "state": "open", "amount": "full"}},
+    {"text": "मेरी नब्बे पर उम्म", "style": "stt", "slots": {"pos": "driver", "amount": 90}},
+    {"text": "पैसेंजर वाली को बंद मत करना", "style": "negation", "slots": {"pos": "passenger", "state": "open"}}
+  ]
+}

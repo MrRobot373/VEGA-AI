@@ -1,0 +1,14 @@
+{
+  "call.dial/hi/3": [
+    {"text": "6911223344 डायल ओह", "style": "stt", "slots": {"number": "6911223344"}},
+    {"text": "हम्म 6922334455 रिंग करो", "style": "stt", "slots": {"number": "6922334455"}},
+    {"text": "सात शून्य एक एक कॉल करो", "style": "stt", "slots": {"number": "सात शून्य एक एक"}},
+    {"text": "सात शून्य दो दो फोन हाँ", "style": "stt", "slots": {"number": "सात शून्य दो दो"}},
+    {"text": "6933445566 अभी डायल करो", "style": "direct", "slots": {"number": "6933445566"}},
+    {"text": "6944556677 यहां से रिंग करो", "style": "direct", "slots": {"number": "6944556677"}},
+    {"text": "मुझे 6955667788 से जोड़ो", "style": "direct", "slots": {"number": "6955667788"}},
+    {"text": "जेम प्लीज़ 6966778899 डायल करो", "style": "polite", "slots": {"number": "6966778899"}},
+    {"text": "प्लीज़ 6977889900 रिंग करो", "style": "polite", "slots": {"number": "6977889900"}},
+    {"text": "ज़रा 6988990011 कॉल करो ना", "style": "polite", "slots": {"number": "6988990011"}}
+  ]
+}

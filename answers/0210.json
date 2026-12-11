@@ -1,0 +1,14 @@
+{
+  "ev.schedule/hi/3": [
+    {"text": "चार बजे शुरू ओह", "style": "stt", "slots": {"kind": "charge", "state": "on", "time": "चार"}},
+    {"text": "हम्म दस बजे जाना", "style": "stt", "slots": {"kind": "departure", "state": "on", "time": "दस"}},
+    {"text": "4 बजे चार्ज मत करना", "style": "negation", "slots": {"kind": "charge", "state": "off"}},
+    {"text": "10 बजे का प्लान मत हटाना", "style": "negation", "slots": {"kind": "departure", "state": "on", "time": "10"}},
+    {"text": "4 बजे चार्जिंग शुरू करो", "style": "direct", "slots": {"kind": "charge", "state": "on", "time": "4"}},
+    {"text": "10 बजे निकलना है", "style": "direct", "slots": {"kind": "departure", "state": "on", "time": "10"}},
+    {"text": "आज रात की चार्जिंग हटाओ", "style": "direct", "slots": {"kind": "charge", "state": "off"}},
+    {"text": "जेम 4 बजे चार्ज करो", "style": "polite", "slots": {"kind": "charge", "state": "on", "time": "4"}},
+    {"text": "10 बजे निकलना सेट करो", "style": "polite", "slots": {"kind": "departure", "state": "on", "time": "10"}},
+    {"text": "ज़रा रात की चार्जिंग हटाओ", "style": "polite", "slots": {"kind": "charge", "state": "off"}}
+  ]
+}

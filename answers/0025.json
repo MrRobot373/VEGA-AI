@@ -1,0 +1,41 @@
+{
+  "hvac.status/hi/1": [
+    {"text": "अंदर का तापमान दिखाओ", "style": "direct", "slots": {"what": "cabin_temp"}},
+    {"text": "बाहर का तापमान", "style": "direct", "slots": {"what": "outside_temp"}},
+    {"text": "पंखा किस स्तर पर है बताओ", "style": "direct", "slots": {"what": "fan"}},
+    {"text": "एसी की हालत", "style": "direct", "slots": {"what": "ac_state"}},
+    {"text": "अंदर की हवा कैसी है", "style": "direct", "slots": {"what": "air_quality"}},
+    {"text": "केबिन का तापमान पढ़ो", "style": "direct", "slots": {"what": "cabin_temp"}},
+    {"text": "पंखा की रफ़्तार अभी", "style": "direct", "slots": {"what": "fan"}},
+    {"text": "बाहर की हवा का आँकड़ा", "style": "direct", "slots": {"what": "outside_temp"}},
+    {"text": "प्लीज़ केबिन का तापमान बताओ", "style": "polite", "slots": {"what": "cabin_temp"}},
+    {"text": "ज़रा बाहर का तापमान पढ़ दो", "style": "polite", "slots": {"what": "outside_temp"}},
+    {"text": "प्लीज़ पंखे का स्तर बोलो", "style": "polite", "slots": {"what": "fan"}},
+    {"text": "क्या एसी की हालत बताओगे", "style": "polite", "slots": {"what": "ac_state"}},
+    {"text": "प्लीज़ हवा की क्वालिटी जाँचो", "style": "polite", "slots": {"what": "air_quality"}},
+    {"text": "अंदर कितना गर्म है ज़रा बोलो", "style": "polite", "slots": {"what": "cabin_temp"}},
+    {"text": "प्लीज़ पंखा कितना तेज़ है पढ़ो", "style": "polite", "slots": {"what": "fan"}},
+    {"text": "ज़रा बाहर का तापमान बता दो ना", "style": "polite", "slots": {"what": "outside_temp"}},
+    {"text": "केबिन का तापमान उम्म", "style": "stt", "slots": {"what": "cabin_temp"}},
+    {"text": "बाहर का तापमान अच्छा यार", "style": "stt", "slots": {"what": "outside_temp"}},
+    {"text": "पंखा की रफ़्तार अभी उम्म", "style": "stt", "slots": {"what": "fan"}},
+    {"text": "एसी चल रहा है क्या अच्छा", "style": "stt", "slots": {"what": "ac_state"}},
+    {"text": "हवा की क्वालिटी उम्म", "style": "stt", "slots": {"what": "air_quality"}},
+    {"text": "अंदर का तापमान अच्छा", "style": "stt", "slots": {"what": "cabin_temp"}},
+    {"text": "ब्लोअर कितना तेज़ उम्म", "style": "stt", "slots": {"what": "fan"}},
+    {"text": "अंदर कितनी गर्मी है", "style": "question", "slots": {"what": "cabin_temp"}},
+    {"text": "बाहर का तापमान क्या है", "style": "question", "slots": {"what": "outside_temp"}},
+    {"text": "पंखा कौन से स्तर पर है", "style": "question", "slots": {"what": "fan"}},
+    {"text": "एसी चालू है या नहीं", "style": "question", "slots": {"what": "ac_state"}},
+    {"text": "हवा कितनी साफ़ है", "style": "question", "slots": {"what": "air_quality"}},
+    {"text": "एसी चल रहा है क्या", "style": "question", "slots": {"what": "ac_state"}},
+    {"text": "केबिन अभी कितने पर है", "style": "question", "slots": {"what": "cabin_temp"}}
+  ],
+  "hvac.status/hi/2": [
+    {"text": "प्लीज़ हवा की क्वालिटी पढ़ दो", "style": "polite", "slots": {"what": "air_quality"}},
+    {"text": "बाहर का तापमान उम्म", "style": "stt", "slots": {"what": "outside_temp"}},
+    {"text": "पंखा तेज़ पर है क्या", "style": "question", "slots": {"what": "fan"}},
+    {"text": "केबिन का तापमान", "style": "direct", "slots": {"what": "cabin_temp"}},
+    {"text": "एसी सच में चालू है क्या", "style": "question", "slots": {"what": "ac_state"}}
+  ]
+}

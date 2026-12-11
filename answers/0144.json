@@ -1,0 +1,14 @@
+{
+  "msg.draft/hi/3": [
+    {"text": "भाई को लिखो मैं बाहर हूं ओह", "style": "stt", "slots": {"contact": "भाई", "body": "मैं बाहर हूं"}},
+    {"text": "हम्म क्लिनिक को बोलो मैं आ गया", "style": "stt", "slots": {"contact": "क्लिनिक", "body": "मैं आ गया"}},
+    {"text": "प्लीज़ लता को व्हाट्सऐप करो मैं देर से हूं", "style": "stt", "slots": {"contact": "लता", "body": "मैं देर से हूं", "channel": "whatsapp"}},
+    {"text": "फरहान को एसएमएस करो मैं पास हूं हाँ", "style": "stt", "slots": {"contact": "फरहान", "body": "मैं पास हूं", "channel": "sms"}},
+    {"text": "मैकेनिक को लिखो मैं बाहर हूं", "style": "direct", "slots": {"contact": "मैकेनिक", "body": "मैं बाहर हूं"}},
+    {"text": "सिया को टेलीग्राम करो मैं पास हूं", "style": "direct", "slots": {"contact": "सिया", "body": "मैं पास हूं", "channel": "telegram"}},
+    {"text": "दादी को लिखो खाना लगा दो", "style": "direct", "slots": {"contact": "दादी", "body": "खाना लगा दो"}},
+    {"text": "जेम प्लीज़ मैकेनिक को लिखो मैं देर से हूं", "style": "polite", "slots": {"contact": "मैकेनिक", "body": "मैं देर से हूं"}},
+    {"text": "प्लीज़ सिया को व्हाट्सऐप करो मैं पहुंच गया", "style": "polite", "slots": {"contact": "सिया", "body": "मैं पहुंच गया", "channel": "whatsapp"}},
+    {"text": "ज़रा दादी को बोलो मैं बाहर हूं", "style": "polite", "slots": {"contact": "दादी", "body": "मैं बाहर हूं"}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "settings.open/hi/3": [
+    {"text": "नेटवर्क ऊपर ओह", "style": "stt", "slots": {"page": "wifi"}},
+    {"text": "हम्म पेयरिंग वाली स्क्रीन", "style": "stt", "slots": {"page": "bluetooth"}},
+    {"text": "ऐप लिस्ट चाहिए", "style": "stt", "slots": {"page": "apps"}},
+    {"text": "गाड़ी की जानकारी दो", "style": "stt", "slots": {"page": "general"}},
+    {"text": "नेटवर्क कंट्रोल ऊपर", "style": "direct", "slots": {"page": "wifi"}},
+    {"text": "पेयरिंग अभी खोलो", "style": "direct", "slots": {"page": "bluetooth"}},
+    {"text": "ऐप लिस्ट स्क्रीन पर", "style": "direct", "slots": {"page": "apps"}},
+    {"text": "जेम गाड़ी की जानकारी खोलो", "style": "polite", "slots": {"page": "general"}},
+    {"text": "वॉल्यूम वाला पेज दिखाओ", "style": "polite", "slots": {"page": "sound"}},
+    {"text": "ज़रा वाईफाई नेटवर्क खोलो", "style": "polite", "slots": {"page": "wifi"}}
+  ]
+}

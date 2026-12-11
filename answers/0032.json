@@ -1,0 +1,14 @@
+{
+  "win.adjust/hi/3": [
+    {"text": "मेरी और खुली उम्म यार", "style": "stt", "slots": {"direction": "more_open", "pos": "driver"}},
+    {"text": "बाईं ऊँची अच्छा", "style": "stt", "slots": {"direction": "more_closed", "pos": "passenger"}},
+    {"text": "पीछे दाईं और चौड़ी", "style": "relative", "slots": {"direction": "more_open", "pos": "rear_right"}},
+    {"text": "सब और ज़्यादा बंद", "style": "relative", "slots": {"direction": "more_closed", "pos": "all"}},
+    {"text": "और नीचे कर", "style": "direct", "slots": {"direction": "more_open"}},
+    {"text": "और ऊपर कर", "style": "direct", "slots": {"direction": "more_closed"}},
+    {"text": "प्लीज़ पीछे बाईं और खोल दो", "style": "polite", "slots": {"direction": "more_open", "pos": "rear_left"}},
+    {"text": "ज़रा मेरी और बंद कर दो ना", "style": "polite", "slots": {"direction": "more_closed", "pos": "driver"}},
+    {"text": "पैसेंजर साइड और नीचे उम्म", "style": "stt", "slots": {"direction": "more_open", "pos": "passenger"}},
+    {"text": "इससे और बंद", "style": "relative", "slots": {"direction": "more_closed"}}
+  ]
+}

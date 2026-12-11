@@ -1,0 +1,41 @@
+{
+  "car.status.more/hi/1": [
+    {"text": "आगे बाईं टायर में हवा बताओ", "style": "direct", "slots": {"what": "tpms_fl"}},
+    {"text": "आगे दाईं टायर चेक करो", "style": "direct", "slots": {"what": "tpms_fr"}},
+    {"text": "कौन सा गियर लगा है बताओ", "style": "direct", "slots": {"what": "gear"}},
+    {"text": "हैंडब्रेक लगा है या नहीं", "style": "direct", "slots": {"what": "parking_brake"}},
+    {"text": "सबने बेल्ट लगाई है देखो", "style": "direct", "slots": {"what": "seatbelt"}},
+    {"text": "गाड़ी ठीक चल रही है बताओ", "style": "direct", "slots": {"what": "health"}},
+    {"text": "जेम पीछे बाईं टायर देखो", "style": "polite", "slots": {"what": "tpms_rl"}},
+    {"text": "पीछे दाईं टायर चेक कर दोगे", "style": "polite", "slots": {"what": "tpms_rr"}},
+    {"text": "एबीएस ऑन है क्या देखो", "style": "polite", "slots": {"what": "abs"}},
+    {"text": "स्टेबिलिटी कंट्रोल चालू है", "style": "polite", "slots": {"what": "esc"}},
+    {"text": "एयरबैग की लाइट देख लो", "style": "polite", "slots": {"what": "airbag"}},
+    {"text": "ब्रेक ऑयल का लेवल देखो", "style": "polite", "slots": {"what": "brake_fluid"}},
+    {"text": "ब्रेक पैड बचे हैं", "style": "stt", "slots": {"what": "brake_pad"}},
+    {"text": "हम्म ड्राइव मोड कौन सा है", "style": "stt", "slots": {"what": "drive_mode"}},
+    {"text": "फॉल्ट कोड आया है ओह", "style": "stt", "slots": {"what": "dtc"}},
+    {"text": "ट्रिप बी कितनी चली", "style": "stt", "slots": {"what": "trip_b"}},
+    {"text": "कब से गाड़ी चला रहे हाँ", "style": "stt", "slots": {"what": "trip_time"}},
+    {"text": "सॉफ्टवेयर वर्जन बताओ अरे", "style": "stt", "slots": {"what": "software"}},
+    {"text": "कोई अपडेट आया है", "style": "question", "slots": {"what": "ota"}},
+    {"text": "विन नंबर क्या है", "style": "question", "slots": {"what": "vin"}},
+    {"text": "गाड़ी में कौन बैठा है", "style": "question", "slots": {"what": "occupancy"}},
+    {"text": "ट्रेलर लगा हुआ है", "style": "question", "slots": {"what": "trailer"}},
+    {"text": "ड्राइव मोड कौन सा चालू है", "style": "question", "slots": {"what": "drive_mode"}},
+    {"text": "ब्रेक पैड घिस गए हैं", "style": "question", "slots": {"what": "brake_pad"}},
+    {"text": "ब्रेक में कुछ अजीब लग रहा", "style": "feeling", "slots": {}},
+    {"text": "गाड़ी टिक नहीं रही", "style": "feeling", "slots": {}},
+    {"text": "बेल्ट की क्लिक नहीं सुनी", "style": "feeling", "slots": {}},
+    {"text": "कोई लाइट पहचान नहीं आ रही", "style": "feeling", "slots": {}},
+    {"text": "पैडल पतला लग रहा", "style": "feeling", "slots": {}},
+    {"text": "बहुत देर से चला रहे हैं", "style": "feeling", "slots": {}}
+  ],
+  "car.status.more/hi/2": [
+    {"text": "जेम गियर कौन सा लगा है", "style": "polite", "slots": {"what": "gear"}},
+    {"text": "हैंडब्रेक लगी हुई है ओह", "style": "stt", "slots": {"what": "parking_brake"}},
+    {"text": "सबकी बेल्ट लगी है क्या", "style": "question", "slots": {"what": "seatbelt"}},
+    {"text": "केबिन हिल रही है सी", "style": "feeling", "slots": {}},
+    {"text": "गाड़ी का हाल बताओ", "style": "direct", "slots": {"what": "health"}}
+  ]
+}

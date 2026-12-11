@@ -1,0 +1,14 @@
+{
+  "media.select/hi/3": [
+    {"text": "नंबर चार वाला चलाओ", "style": "stt", "slots": {"index": 4}},
+    {"text": "हम्म नंबर दस चलाओ", "style": "stt", "slots": {"index": 10}},
+    {"text": "पहला गाना प्लीज़", "style": "stt", "slots": {"index": "first"}},
+    {"text": "नहीं नंबर पाँच वाला", "style": "followup", "slots": {"index": 5}},
+    {"text": "मेरा मतलब आखिरी वाला", "style": "followup", "slots": {"index": "last"}},
+    {"text": "नंबर आठ चलाओ", "style": "direct", "slots": {"index": 8}},
+    {"text": "दूसरा गाना ले लो", "style": "direct", "slots": {"index": "second"}},
+    {"text": "तीसरा शुरू करो", "style": "direct", "slots": {"index": "third"}},
+    {"text": "जेम प्लीज़ नंबर नौ चलाओ", "style": "polite", "slots": {"index": 9}},
+    {"text": "नंबर एक हाँ प्लीज़", "style": "stt", "slots": {"index": 1}}
+  ]
+}

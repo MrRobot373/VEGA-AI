@@ -1,0 +1,41 @@
+{
+  "volume.mute/hi/1": [
+    {"text": "म्यूज़िक म्यूट कर दो", "style": "direct", "slots": {"state": "mute"}},
+    {"text": "स्पीकर चुप कराओ", "style": "direct", "slots": {"state": "mute"}},
+    {"text": "साउंड अभी बंद करो", "style": "direct", "slots": {"state": "mute"}},
+    {"text": "म्यूज़िक अनम्यूट कर दो", "style": "direct", "slots": {"state": "unmute"}},
+    {"text": "आवाज़ वापस लाओ", "style": "direct", "slots": {"state": "unmute"}},
+    {"text": "स्पीकर वापस ऑन करो", "style": "direct", "slots": {"state": "unmute"}},
+    {"text": "जेम प्लीज़ यह म्यूट करो", "style": "polite", "slots": {"state": "mute"}},
+    {"text": "ज़रा चुप करा दीजिए", "style": "polite", "slots": {"state": "mute"}},
+    {"text": "प्लीज़ संगीत बंद कर दो", "style": "polite", "slots": {"state": "mute"}},
+    {"text": "प्लीज़ अनम्यूट कर दो जेम", "style": "polite", "slots": {"state": "unmute"}},
+    {"text": "कृपया गाना वापस चालू करो", "style": "polite", "slots": {"state": "unmute"}},
+    {"text": "गाना अनम्यूट कर दोगे", "style": "polite", "slots": {"state": "unmute"}},
+    {"text": "गाना म्यूट करो प्लीज़", "style": "stt", "slots": {"state": "mute"}},
+    {"text": "हम्म स्पीकर बंद करो", "style": "stt", "slots": {"state": "mute"}},
+    {"text": "साउंड अभी के लिए बंद", "style": "stt", "slots": {"state": "mute"}},
+    {"text": "अनम्यूट करो प्लीज़", "style": "stt", "slots": {"state": "unmute"}},
+    {"text": "गाना वापस ऑन हाँ", "style": "stt", "slots": {"state": "unmute"}},
+    {"text": "आवाज़ फिर से शुरू करो", "style": "stt", "slots": {"state": "unmute"}},
+    {"text": "बच्चा अभी सो गया है", "style": "feeling", "slots": {}},
+    {"text": "फ़ोन बज रहा है", "style": "feeling", "slots": {}},
+    {"text": "मुझे यह कॉल उठानी है", "style": "feeling", "slots": {}},
+    {"text": "कोई मुझसे बात कर रहा है", "style": "feeling", "slots": {}},
+    {"text": "कॉल खत्म है गाना चाहिए", "style": "feeling", "slots": {}},
+    {"text": "अब मैं बात कर सकता हूँ", "style": "feeling", "slots": {}},
+    {"text": "आवाज़ हटा दो जेम", "style": "direct", "slots": {"state": "mute"}},
+    {"text": "स्पीकर बंद कर दो प्लीज़", "style": "polite", "slots": {"state": "mute"}},
+    {"text": "बच्चा सो रहा है चुप", "style": "stt", "slots": {}},
+    {"text": "कॉल आ गई है म्यूट कर दो", "style": "direct", "slots": {"state": "mute"}},
+    {"text": "हो गया अनम्यूट कर दो", "style": "polite", "slots": {"state": "unmute"}},
+    {"text": "वह सुनना है अनम्यूट करो", "style": "feeling", "slots": {"state": "unmute"}}
+  ],
+  "volume.mute/hi/2": [
+    {"text": "प्लीज़ कॉल के लिए म्यूट", "style": "polite", "slots": {"state": "mute"}},
+    {"text": "गाना अनम्यूट करो हाँ", "style": "stt", "slots": {"state": "unmute"}},
+    {"text": "साथ वाला कॉल पर है", "style": "feeling", "slots": {}},
+    {"text": "आवाज़ वापस ऑन करो", "style": "direct", "slots": {"state": "unmute"}},
+    {"text": "ज़रा म्यूट कर दो ना", "style": "polite", "slots": {"state": "mute"}}
+  ]
+}

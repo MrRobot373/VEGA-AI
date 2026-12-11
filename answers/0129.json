@@ -1,0 +1,41 @@
+{
+  "nav.route/hi/1": [
+    {"text": "टोल रोड छोड़ दो", "style": "direct", "slots": {"op": "avoid_tolls"}},
+    {"text": "टोल प्लाजा से बचो", "style": "direct", "slots": {"op": "avoid_tolls"}},
+    {"text": "इस यात्रा पर टोल नहीं", "style": "direct", "slots": {"op": "avoid_tolls"}},
+    {"text": "कोई दूसरा रास्ता निकालो", "style": "direct", "slots": {"op": "alternate"}},
+    {"text": "अलग रूट ढूंढो", "style": "direct", "slots": {"op": "alternate"}},
+    {"text": "बाकी सड़कें दिखाओ", "style": "direct", "slots": {"op": "alternate"}},
+    {"text": "बीच में फ्यूल का स्टॉप डालो", "style": "direct", "slots": {"op": "add_stop"}},
+    {"text": "मॉल पर एक स्टॉप जोड़ दो", "style": "direct", "slots": {"op": "add_stop"}},
+    {"text": "पूरी यात्रा दिखा दो", "style": "direct", "slots": {"op": "overview"}},
+    {"text": "सारा रूट खोल दो", "style": "direct", "slots": {"op": "overview"}},
+    {"text": "जेम प्लीज़ टोल छोड़ दो", "style": "polite", "slots": {"op": "avoid_tolls"}},
+    {"text": "ज़रा हर टोल छोड़ दो", "style": "polite", "slots": {"op": "avoid_tolls"}},
+    {"text": "प्लीज़ टोल रोड मत लेना", "style": "polite", "slots": {"op": "avoid_tolls"}},
+    {"text": "प्लीज़ दूसरा रूट ढूंढो", "style": "polite", "slots": {"op": "alternate"}},
+    {"text": "कृपया और रास्ते दिखाओ", "style": "polite", "slots": {"op": "alternate"}},
+    {"text": "जेम फ्यूल का स्टॉप डाल दो", "style": "polite", "slots": {"op": "add_stop"}},
+    {"text": "प्लीज़ कॉफी का स्टॉप जोड़ो", "style": "polite", "slots": {"op": "add_stop"}},
+    {"text": "पूरा मैप दिखा दोगे", "style": "polite", "slots": {"op": "overview"}},
+    {"text": "ज़रा सारी यात्रा दिखाओ", "style": "polite", "slots": {"op": "overview"}},
+    {"text": "प्लीज़ टोल बूथ बचा के", "style": "polite", "slots": {"op": "avoid_tolls"}},
+    {"text": "टोल छोड़ दो प्लीज़", "style": "stt", "slots": {"op": "avoid_tolls"}},
+    {"text": "हम्म टोल रोड नहीं", "style": "stt", "slots": {"op": "avoid_tolls"}},
+    {"text": "दूसरा रूट प्लीज़", "style": "stt", "slots": {"op": "alternate"}},
+    {"text": "अरे और रास्ते दिखाओ", "style": "stt", "slots": {"op": "alternate"}},
+    {"text": "फ्यूल का स्टॉप डालो", "style": "stt", "slots": {"op": "add_stop"}},
+    {"text": "मॉल पर स्टॉप हाँ", "style": "stt", "slots": {"op": "add_stop"}},
+    {"text": "पूरी यात्रा दिखाओ ओह", "style": "stt", "slots": {"op": "overview"}},
+    {"text": "सारा रूट प्लीज़", "style": "stt", "slots": {"op": "overview"}},
+    {"text": "अलग सड़क मतलब", "style": "stt", "slots": {"op": "alternate"}},
+    {"text": "टोल बूथ बचो हाँ", "style": "stt", "slots": {"op": "avoid_tolls"}}
+  ],
+  "nav.route/hi/2": [
+    {"text": "प्लीज़ रूट से टोल हटाओ", "style": "polite", "slots": {"op": "avoid_tolls"}},
+    {"text": "ज़रा लंच का स्टॉप डाल दो", "style": "polite", "slots": {"op": "add_stop"}},
+    {"text": "हम्म अलग सड़क दिखाओ", "style": "stt", "slots": {"op": "alternate"}},
+    {"text": "पूरी यात्रा मैप पर", "style": "stt", "slots": {"op": "overview"}},
+    {"text": "टोल हाईवे हटा दो", "style": "direct", "slots": {"op": "avoid_tolls"}}
+  ]
+}

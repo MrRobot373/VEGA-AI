@@ -1,0 +1,41 @@
+{
+  "boot.set/hi/1": [
+    {"text": "डिक्की खोल दे", "style": "direct", "slots": {"target": "boot", "state": "open"}},
+    {"text": "टेलगेट बंद कर", "style": "direct", "slots": {"target": "boot", "state": "close"}},
+    {"text": "फ्रंक खोल", "style": "direct", "slots": {"target": "frunk", "state": "open"}},
+    {"text": "बोनट नीचे कर", "style": "direct", "slots": {"target": "hood", "state": "close"}},
+    {"text": "बोनट उठा", "style": "direct", "slots": {"target": "hood", "state": "open"}},
+    {"text": "पेट्रोल का फ्लैप खोल", "style": "direct", "slots": {"target": "fuel_flap", "state": "open"}},
+    {"text": "चार्ज वाला ढक्कन बंद", "style": "direct", "slots": {"target": "charge_flap", "state": "close"}},
+    {"text": "ग्लवबॉक्स खोल", "style": "direct", "slots": {"target": "glovebox", "state": "open"}},
+    {"text": "प्लीज़ डिक्की खोल दीजिए", "style": "polite", "slots": {"target": "boot", "state": "open"}},
+    {"text": "ज़रा फ्रंक बंद कर दो ना", "style": "polite", "slots": {"target": "frunk", "state": "close"}},
+    {"text": "क्या बोनट बंद कर दोगे", "style": "polite", "slots": {"target": "hood", "state": "close"}},
+    {"text": "ज़रा पेट्रोल फ्लैप खोल दीजिए", "style": "polite", "slots": {"target": "fuel_flap", "state": "open"}},
+    {"text": "चार्जिंग का ढक्कन खोल दो प्लीज़", "style": "polite", "slots": {"target": "charge_flap", "state": "open"}},
+    {"text": "ज़रा ग्लवबॉक्स बंद कर दो यार", "style": "polite", "slots": {"target": "glovebox", "state": "close"}},
+    {"text": "प्लीज़ बूट बंद कर दीजिए", "style": "polite", "slots": {"target": "boot", "state": "close"}},
+    {"text": "पिछली डिक्की खोल", "style": "stt", "slots": {"target": "boot", "state": "open"}},
+    {"text": "हम्म फ्रंक बंद", "style": "stt", "slots": {"target": "frunk", "state": "close"}},
+    {"text": "बोनट खुला", "style": "stt", "slots": {"target": "hood", "state": "open"}},
+    {"text": "पेट्रोल फ्लैप अरे बंद", "style": "stt", "slots": {"target": "fuel_flap", "state": "close"}},
+    {"text": "चार्ज डोर खोल", "style": "stt", "slots": {"target": "charge_flap", "state": "open"}},
+    {"text": "ग्लवबॉक्स बंद हाँ", "style": "stt", "slots": {"target": "glovebox", "state": "close"}},
+    {"text": "टेलगेट बंद", "style": "stt", "slots": {"target": "boot", "state": "close"}},
+    {"text": "डिक्की मत खोलना", "style": "negation", "slots": {"target": "boot", "state": "close"}},
+    {"text": "फ्रंक बंद मत करना", "style": "negation", "slots": {"target": "frunk", "state": "open"}},
+    {"text": "बोनट नीचे ही रहने दो", "style": "negation", "slots": {"target": "hood", "state": "close"}},
+    {"text": "पेट्रोल फ्लैप मत खोलना", "style": "negation", "slots": {"target": "fuel_flap", "state": "close"}},
+    {"text": "चार्ज डोर बंद रहने दो", "style": "negation", "slots": {"target": "charge_flap", "state": "close"}},
+    {"text": "ग्लवबॉक्स बंद मत करो", "style": "negation", "slots": {"target": "glovebox", "state": "open"}},
+    {"text": "डिक्की खुली रहने दो", "style": "negation", "slots": {"target": "boot", "state": "open"}},
+    {"text": "बोनट मत उठाना", "style": "negation", "slots": {"target": "hood", "state": "close"}}
+  ],
+  "boot.set/hi/2": [
+    {"text": "प्लीज़ ग्लवबॉक्स खोल दो", "style": "polite", "slots": {"target": "glovebox", "state": "open"}},
+    {"text": "फ्रंक खोल हाँ", "style": "stt", "slots": {"target": "frunk", "state": "open"}},
+    {"text": "डिक्की बंद मत करना", "style": "negation", "slots": {"target": "boot", "state": "open"}},
+    {"text": "पेट्रोल का ढक्कन बंद", "style": "direct", "slots": {"target": "fuel_flap", "state": "close"}},
+    {"text": "बोनट नीचे", "style": "direct", "slots": {"target": "hood", "state": "close"}}
+  ]
+}

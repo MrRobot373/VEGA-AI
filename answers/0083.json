@@ -1,0 +1,41 @@
+{
+  "washer.spray/hi/1": [
+    {"text": "विंडस्क्रीन धो", "style": "direct", "slots": {"target": "front"}},
+    {"text": "पीछे के शीशे पर पानी", "style": "direct", "slots": {"target": "rear"}},
+    {"text": "आगे वॉशर", "style": "direct", "slots": {"target": "front"}},
+    {"text": "पिछली खिड़की पर फव्वारा", "style": "direct", "slots": {"target": "rear"}},
+    {"text": "शीशा साफ कर", "style": "direct", "slots": {}},
+    {"text": "वॉशर का पानी", "style": "direct", "slots": {}},
+    {"text": "आगे जेट मारो", "style": "direct", "slots": {"target": "front"}},
+    {"text": "पीछे धो दो", "style": "direct", "slots": {"target": "rear"}},
+    {"text": "एक बार धो", "style": "direct", "slots": {}},
+    {"text": "पिछले काँच पर स्प्रे", "style": "direct", "slots": {"target": "rear"}},
+    {"text": "प्लीज़ आगे का शीशा धो दो", "style": "polite", "slots": {"target": "front"}},
+    {"text": "ज़रा पीछे स्प्रे कर दो ना", "style": "polite", "slots": {"target": "rear"}},
+    {"text": "क्या विंडस्क्रीन पर पानी मार दोगे", "style": "polite", "slots": {"target": "front"}},
+    {"text": "प्लीज़ पिछली खिड़की धो दो", "style": "polite", "slots": {"target": "rear"}},
+    {"text": "ज़रा स्क्रीन धो दीजिए", "style": "polite", "slots": {}},
+    {"text": "प्लीज़ आगे वॉशर यार", "style": "polite", "slots": {"target": "front"}},
+    {"text": "क्या पीछे स्प्रे करोगे", "style": "polite", "slots": {"target": "rear"}},
+    {"text": "प्लीज़ आगे जेट", "style": "polite", "slots": {"target": "front"}},
+    {"text": "ज़रा पीछे साफ कर दो", "style": "polite", "slots": {"target": "rear"}},
+    {"text": "प्लीज़ शीशे पर थोड़ा पानी", "style": "polite", "slots": {}},
+    {"text": "आगे धो", "style": "stt", "slots": {"target": "front"}},
+    {"text": "हम्म पीछे स्प्रे", "style": "stt", "slots": {"target": "rear"}},
+    {"text": "सामने का वॉश", "style": "stt", "slots": {"target": "front"}},
+    {"text": "पिछला काँच अरे पानी", "style": "stt", "slots": {"target": "rear"}},
+    {"text": "पानी वाला स्प्रे", "style": "stt", "slots": {}},
+    {"text": "आगे जेट हाँ", "style": "stt", "slots": {"target": "front"}},
+    {"text": "पीछे रिंस", "style": "stt", "slots": {"target": "rear"}},
+    {"text": "स्क्रीन साफ", "style": "stt", "slots": {}},
+    {"text": "पीछे स्प्रे", "style": "stt", "slots": {"target": "rear"}},
+    {"text": "शीशे पर पानी मतलब", "style": "stt", "slots": {}}
+  ],
+  "washer.spray/hi/2": [
+    {"text": "प्लीज़ पीछे एक फव्वारा", "style": "polite", "slots": {"target": "rear"}},
+    {"text": "आगे वॉश ओह", "style": "stt", "slots": {"target": "front"}},
+    {"text": "स्क्रीन धो", "style": "stt", "slots": {}},
+    {"text": "आगे के काँच पर धार", "style": "direct", "slots": {"target": "front"}},
+    {"text": "पीछे वॉशर", "style": "direct", "slots": {"target": "rear"}}
+  ]
+}

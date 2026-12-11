@@ -1,0 +1,41 @@
+{
+  "hvac.air_source/hi/1": [
+    {"text": "हवा अंदर ही घुमाओ", "style": "direct", "slots": {"source": "recirculate"}},
+    {"text": "बाहर की हवा आने दो", "style": "direct", "slots": {"source": "fresh"}},
+    {"text": "बाहर वाला रास्ता बंद", "style": "direct", "slots": {"source": "recirculate"}},
+    {"text": "ताज़ी हवा खोलो", "style": "direct", "slots": {"source": "fresh"}},
+    {"text": "केबिन की हवा वापस लो", "style": "direct", "slots": {"source": "recirculate"}},
+    {"text": "रीसर्कुलेशन हटाओ", "style": "direct", "slots": {"source": "fresh"}},
+    {"text": "सिर्फ़ अंदर की हवा", "style": "direct", "slots": {"source": "recirculate"}},
+    {"text": "अब बाहर से हवा", "style": "direct", "slots": {"source": "fresh"}},
+    {"text": "ज़रा हवा रीसायकल कर दीजिए", "style": "polite", "slots": {"source": "recirculate"}},
+    {"text": "प्लीज़ बाहर से हवा आने दो ना", "style": "polite", "slots": {"source": "fresh"}},
+    {"text": "क्या बाहर की हवा रोक दोगे", "style": "polite", "slots": {"source": "recirculate"}},
+    {"text": "ज़रा ताज़ा हवा का रास्ता खोल देना", "style": "polite", "slots": {"source": "fresh"}},
+    {"text": "प्लीज़ अंदर की हवा ही रखो", "style": "polite", "slots": {"source": "recirculate"}},
+    {"text": "कृपया रीसर्कुलेशन बंद कर दो", "style": "polite", "slots": {"source": "fresh"}},
+    {"text": "ज़रा बाहर का रास्ता बंद", "style": "polite", "slots": {"source": "recirculate"}},
+    {"text": "प्लीज़ बाहर की हवा लो", "style": "polite", "slots": {"source": "fresh"}},
+    {"text": "अंदर की हवा घुमाओ उम्म", "style": "stt", "slots": {"source": "recirculate"}},
+    {"text": "बाहर से हवा अच्छा यार", "style": "stt", "slots": {"source": "fresh"}},
+    {"text": "बाहर बंद करो उम्म", "style": "stt", "slots": {"source": "recirculate"}},
+    {"text": "रीसर्कुलेशन हटा दो अच्छा", "style": "stt", "slots": {"source": "fresh"}},
+    {"text": "सिर्फ़ केबिन की हवा उम्म", "style": "stt", "slots": {"source": "recirculate"}},
+    {"text": "बाहर की हवा आने दो अच्छा", "style": "stt", "slots": {"source": "fresh"}},
+    {"text": "हवा रीसायकल उम्म", "style": "stt", "slots": {"source": "recirculate"}},
+    {"text": "सड़क का धुआँ अंदर आ रहा है", "style": "feeling", "slots": {"source": "recirculate"}},
+    {"text": "अंदर की हवा बासी हो गई", "style": "feeling", "slots": {"source": "fresh"}},
+    {"text": "गले में धूल बैठ गई है", "style": "feeling", "slots": {"source": "recirculate"}},
+    {"text": "बंद हवा से सिर भारी है", "style": "feeling", "slots": {"source": "fresh"}},
+    {"text": "पीछे से धुएँ की बदबू घुस गई", "style": "feeling", "slots": {"source": "recirculate"}},
+    {"text": "घुटन हो रही है बाहर का रास्ता खोलो", "style": "feeling", "slots": {"source": "fresh"}},
+    {"text": "अंदर की हवा खट्टी हो गई", "style": "feeling", "slots": {"source": "fresh"}}
+  ],
+  "hvac.air_source/hi/2": [
+    {"text": "प्लीज़ बाहर की हवा खींच लो", "style": "polite", "slots": {"source": "fresh"}},
+    {"text": "केबिन की हवा रीसायकल उम्म", "style": "stt", "slots": {"source": "recirculate"}},
+    {"text": "सड़क से कोई सड़ी हुई बदबू आ गई", "style": "feeling", "slots": {"source": "recirculate"}},
+    {"text": "ताज़ा हवा का रास्ता खोलो", "style": "direct", "slots": {"source": "fresh"}},
+    {"text": "बाहर वाला पल्ला बंद", "style": "direct", "slots": {"source": "recirculate"}}
+  ]
+}

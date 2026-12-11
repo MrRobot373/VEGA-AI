@@ -1,0 +1,14 @@
+{
+  "media.control/hi/3": [
+    {"text": "टोल पर पॉज़ करो", "style": "stt", "slots": {"op": "pause"}},
+    {"text": "हम्म अगला वाला चलाओ", "style": "stt", "slots": {"op": "next"}},
+    {"text": "पीछे का एक गाना लगाओ", "style": "stt", "slots": {"op": "previous"}},
+    {"text": "मेरा पसंदीदा स्किप मत करो", "style": "negation", "slots": {}},
+    {"text": "यह शोर है अगला लगा दो", "style": "negation", "slots": {"op": "next"}},
+    {"text": "ट्रैक रिज्यूम करो", "style": "direct", "slots": {"op": "resume"}},
+    {"text": "जेम प्लेबैक बंद करो", "style": "direct", "slots": {"op": "stop"}},
+    {"text": "संगीत फिर से चालू करो", "style": "direct", "slots": {"op": "play"}},
+    {"text": "जेम प्लीज़ गाना पॉज़ करो", "style": "polite", "slots": {"op": "pause"}},
+    {"text": "गाना आगे चलाओ हाँ", "style": "stt", "slots": {"op": "resume"}}
+  ]
+}

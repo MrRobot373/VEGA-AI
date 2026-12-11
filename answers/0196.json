@@ -1,0 +1,14 @@
+{
+  "dialog.answer/hi/3": [
+    {"text": "बिल्कुल हाँ यह ओह", "style": "stt", "slots": {"answer": "yes"}},
+    {"text": "हम्म कभी नहीं यह", "style": "stt", "slots": {"answer": "no"}},
+    {"text": "हाँ ले लेना", "style": "followup", "slots": {"answer": "yes"}},
+    {"text": "नहीं हटा देना", "style": "followup", "slots": {"answer": "no"}},
+    {"text": "बिल्कुल ले लो यह", "style": "direct", "slots": {"answer": "yes"}},
+    {"text": "छोड़ दो सोच के", "style": "direct", "slots": {"answer": "no"}},
+    {"text": "हाँ वह पकड़ लो", "style": "direct", "slots": {"answer": "yes"}},
+    {"text": "जेम हाँ यह पकड़ लो", "style": "polite", "slots": {"answer": "yes"}},
+    {"text": "सोच के छोड़ दो", "style": "polite", "slots": {"answer": "no"}},
+    {"text": "ज़रा वह हटा दो", "style": "polite", "slots": {"answer": "no"}}
+  ]
+}

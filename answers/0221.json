@@ -1,0 +1,41 @@
+{
+  "hybrid.mode/hi/1": [
+    {"text": "ऑटो हाइब्रिड पर डाल दो", "style": "direct", "slots": {"mode": "auto"}},
+    {"text": "चार्ज मोड लगा दो", "style": "direct", "slots": {"mode": "charge"}},
+    {"text": "ईको मोड यूज़ करो", "style": "direct", "slots": {"mode": "eco"}},
+    {"text": "सिर्फ इलेक्ट्रिक पर चलाओ", "style": "direct", "slots": {"mode": "ev"}},
+    {"text": "बैटरी का लेवल होल्ड करो", "style": "direct", "slots": {"mode": "hold"}},
+    {"text": "हाइब्रिड मोड पर जाओ", "style": "direct", "slots": {"mode": "hybrid"}},
+    {"text": "मोड गाड़ी खुद चुने", "style": "direct", "slots": {"mode": "auto"}},
+    {"text": "बैटरी बाद के लिए बचा लो", "style": "direct", "slots": {"mode": "hold"}},
+    {"text": "जेम ऑटो मोड लगा दोगे", "style": "polite", "slots": {"mode": "auto"}},
+    {"text": "चलते चलते बैटरी चार्ज करो", "style": "polite", "slots": {"mode": "charge"}},
+    {"text": "ज़रा ईको पर डाल दो", "style": "polite", "slots": {"mode": "eco"}},
+    {"text": "इलेक्ट्रिक पर ही रहो", "style": "polite", "slots": {"mode": "ev"}},
+    {"text": "यह चार्ज होल्ड कर दोगे", "style": "polite", "slots": {"mode": "hold"}},
+    {"text": "पेट्रोल और इलेक्ट्रिक मिला के चलो", "style": "polite", "slots": {"mode": "hybrid"}},
+    {"text": "जेम खुद फैसला करे", "style": "polite", "slots": {"mode": "auto"}},
+    {"text": "चलते हुए चार्ज करते रहो", "style": "polite", "slots": {"mode": "charge"}},
+    {"text": "ऑटो पर करो", "style": "stt", "slots": {"mode": "auto"}},
+    {"text": "हम्म चार्ज मोड ऑन", "style": "stt", "slots": {"mode": "charge"}},
+    {"text": "ईको चाहिए ओह", "style": "stt", "slots": {"mode": "eco"}},
+    {"text": "इलेक्ट्रिक ओनली हाँ", "style": "stt", "slots": {"mode": "ev"}},
+    {"text": "लेवल होल्ड करो अरे", "style": "stt", "slots": {"mode": "hold"}},
+    {"text": "हाइब्रिड पर ले जाओ", "style": "stt", "slots": {"mode": "hybrid"}},
+    {"text": "खुद चुने मतलब", "style": "stt", "slots": {"mode": "auto"}},
+    {"text": "पेट्रोल कम पीना है", "style": "feeling", "slots": {}},
+    {"text": "बैटरी टिकनी चाहिए", "style": "feeling", "slots": {}},
+    {"text": "शहर की ट्रैफिक स्लो है", "style": "feeling", "slots": {}},
+    {"text": "शांत ड्राइव चाहिए", "style": "feeling", "slots": {}},
+    {"text": "पहाड़ के लिए कुछ बचा लो", "style": "feeling", "slots": {}},
+    {"text": "पेट्रोल महंगा पड़ रहा", "style": "feeling", "slots": {}},
+    {"text": "इंजन की ज़रूरत नहीं लगती", "style": "feeling", "slots": {}}
+  ],
+  "hybrid.mode/hi/2": [
+    {"text": "जेम चलते हुए चार्ज हो", "style": "polite", "slots": {"mode": "charge"}},
+    {"text": "ईवी पर डालो ओह", "style": "stt", "slots": {"mode": "ev"}},
+    {"text": "इंजन ज़्यादा शोर कर रहा", "style": "feeling", "slots": {}},
+    {"text": "इस स्ट्रेच पर ईको लगा दो", "style": "direct", "slots": {"mode": "eco"}},
+    {"text": "बैटरी यहीं होल्ड कर दो", "style": "polite", "slots": {"mode": "hold"}}
+  ]
+}

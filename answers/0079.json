@@ -1,0 +1,41 @@
+{
+  "light.exterior/hi/1": [
+    {"text": "हेडलैंप जला दे", "style": "direct", "slots": {"target": "headlights", "state": "on"}},
+    {"text": "लाइट बंद कर दे", "style": "direct", "slots": {"target": "headlights", "state": "off"}},
+    {"text": "हाई बीम चालू", "style": "direct", "slots": {"target": "high_beam", "state": "on"}},
+    {"text": "बीम नीचे कर", "style": "direct", "slots": {"target": "low_beam", "state": "on"}},
+    {"text": "आगे का फ़ॉग चालू", "style": "direct", "slots": {"target": "front_fog", "state": "on"}},
+    {"text": "हैज़र्ड जला", "style": "direct", "slots": {"target": "hazard", "state": "on"}},
+    {"text": "प्लीज़ ऑटो हेडलाइट लगा दो", "style": "polite", "slots": {"target": "auto_headlights", "state": "on"}},
+    {"text": "ज़रा पीछे का फ़ॉग बंद कर दो ना", "style": "polite", "slots": {"target": "rear_fog", "state": "off"}},
+    {"text": "क्या पार्किंग लाइट चालू कर दोगे", "style": "polite", "slots": {"target": "parking", "state": "on"}},
+    {"text": "प्लीज़ डीआरएल बंद कर दो", "style": "polite", "slots": {"target": "drl", "state": "off"}},
+    {"text": "ज़रा ऑटो हाई बीम चालू कर दीजिए", "style": "polite", "slots": {"target": "auto_high_beam", "state": "on"}},
+    {"text": "प्लीज़ हैज़र्ड बंद कर दो यार", "style": "polite", "slots": {"target": "hazard", "state": "off"}},
+    {"text": "हेडलैंप चालू", "style": "stt", "slots": {"target": "headlights", "state": "on"}},
+    {"text": "हम्म हाई बीम बंद", "style": "stt", "slots": {"target": "high_beam", "state": "off"}},
+    {"text": "लो बीम", "style": "stt", "slots": {"target": "low_beam", "state": "on"}},
+    {"text": "आगे फ़ॉग अरे चालू", "style": "stt", "slots": {"target": "front_fog", "state": "on"}},
+    {"text": "पार्किंग लाइट", "style": "stt", "slots": {"target": "parking", "state": "on"}},
+    {"text": "डीआरएल बंद हाँ", "style": "stt", "slots": {"target": "drl", "state": "off"}},
+    {"text": "हेडलैंप मत बुझाना", "style": "negation", "slots": {"target": "headlights", "state": "on"}},
+    {"text": "हाई बीम मत जलाना", "style": "negation", "slots": {"target": "high_beam", "state": "off"}},
+    {"text": "फ़ॉग बंद ही रहने दो", "style": "negation", "slots": {"target": "front_fog", "state": "off"}},
+    {"text": "हैज़र्ड बंद मत करना", "style": "negation", "slots": {"target": "hazard", "state": "on"}},
+    {"text": "ऑटो लाइट बंद रहने दो", "style": "negation", "slots": {"target": "auto_headlights", "state": "off"}},
+    {"text": "पीछे का फ़ॉग मत बुझाना", "style": "negation", "slots": {"target": "rear_fog", "state": "on"}},
+    {"text": "सड़क दिख नहीं रही", "style": "feeling", "slots": {}},
+    {"text": "कोहरा दीवार है", "style": "feeling", "slots": {}},
+    {"text": "सामने वाली गाड़ी अंधा कर रही", "style": "feeling", "slots": {}},
+    {"text": "किनारा गायब है", "style": "feeling", "slots": {}},
+    {"text": "किनारे पर खराब खड़ी हूँ", "style": "feeling", "slots": {}},
+    {"text": "दिन में नाक की लाइट तेज़ है", "style": "feeling", "slots": {}}
+  ],
+  "light.exterior/hi/2": [
+    {"text": "प्लीज़ पीछे का फ़ॉग चालू कर दो", "style": "polite", "slots": {"target": "rear_fog", "state": "on"}},
+    {"text": "ऑटो हाई बीम बंद मतलब", "style": "stt", "slots": {"target": "auto_high_beam", "state": "off"}},
+    {"text": "हैज़र्ड मत जलाना", "style": "negation", "slots": {"target": "hazard", "state": "off"}},
+    {"text": "मोड़ दिख नहीं रहा", "style": "feeling", "slots": {}},
+    {"text": "डीआरएल जला", "style": "direct", "slots": {"target": "drl", "state": "on"}}
+  ]
+}

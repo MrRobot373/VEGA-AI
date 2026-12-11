@@ -1,0 +1,14 @@
+{
+  "nav.select/hi/3": [
+    {"text": "दूसरा रास्ता लो ओह", "style": "stt", "slots": {"index": "second"}},
+    {"text": "हम्म सबसे पास वाला रास्ता", "style": "stt", "slots": {"index": "nearest"}},
+    {"text": "नंबर सात प्लीज़", "style": "stt", "slots": {"index": 7}},
+    {"text": "हाँ पहले चलो", "style": "followup", "slots": {"index": "first"}},
+    {"text": "फिर तीसरा वाला लो", "style": "followup", "slots": {"index": "third"}},
+    {"text": "नंबर 2 ही सही", "style": "followup", "slots": {"index": 2}},
+    {"text": "पहला रास्ता फॉलो करो", "style": "direct", "slots": {"index": "first"}},
+    {"text": "रास्ता नंबर 5 फॉलो करो", "style": "direct", "slots": {"index": 5}},
+    {"text": "प्लीज़ सबसे पास रास्ता", "style": "polite", "slots": {"index": "nearest"}},
+    {"text": "जेम नंबर छह प्लीज़", "style": "polite", "slots": {"index": 6}}
+  ]
+}

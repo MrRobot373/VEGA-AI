@@ -1,0 +1,44 @@
+{
+  "light.extras/en/1": [
+    {"text": "Welcome lights", "style": "direct", "slots": {"feature": "welcome"}},
+    {"text": "Follow me home", "style": "direct", "slots": {"feature": "follow_home"}},
+    {"text": "Puddle lamps", "style": "direct", "slots": {"feature": "puddle"}},
+    {"text": "Light show", "style": "direct", "slots": {"feature": "light_show"}},
+    {"text": "Please sync lights to the music", "style": "polite", "slots": {"feature": "music_sync"}},
+    {"text": "Zara lights with my voice na", "style": "polite", "slots": {"feature": "voice_sync"}},
+    {"text": "Kindly the welcome sequence", "style": "polite", "slots": {"feature": "welcome"}},
+    {"text": "Please guide me home with the lamps", "style": "polite", "slots": {"feature": "follow_home"}},
+    {"text": "arrival lights", "style": "stt", "slots": {"feature": "welcome"}},
+    {"text": "hmm follow home", "style": "stt", "slots": {"feature": "follow_home"}},
+    {"text": "ground puddle light", "style": "stt", "slots": {"feature": "puddle"}},
+    {"text": "music uh lights", "style": "stt", "slots": {"feature": "music_sync"}}
+  ],
+  "light.extras/hinglish/1": [
+    {"text": "welcome light chalu", "style": "direct", "slots": {"feature": "welcome"}},
+    {"text": "ghar tak light saath", "style": "direct", "slots": {"feature": "follow_home"}},
+    {"text": "puddle lamp", "style": "direct", "slots": {"feature": "puddle"}},
+    {"text": "light show dikha", "style": "direct", "slots": {"feature": "light_show"}},
+    {"text": "please music ke saath light", "style": "polite", "slots": {"feature": "music_sync"}},
+    {"text": "zara awaaz pe light na", "style": "polite", "slots": {"feature": "voice_sync"}},
+    {"text": "kya welcome sequence chala doge", "style": "polite", "slots": {"feature": "welcome"}},
+    {"text": "please ghar tak saath do lights", "style": "polite", "slots": {"feature": "follow_home"}},
+    {"text": "welcome wali", "style": "stt", "slots": {"feature": "welcome"}},
+    {"text": "hmm ghar tak light", "style": "stt", "slots": {"feature": "follow_home"}},
+    {"text": "puddle", "style": "stt", "slots": {"feature": "puddle"}},
+    {"text": "music uh light", "style": "stt", "slots": {"feature": "music_sync"}}
+  ],
+  "light.extras/hi/1": [
+    {"text": "वेलकम लाइट चालू", "style": "direct", "slots": {"feature": "welcome"}},
+    {"text": "घर तक लाइट साथ", "style": "direct", "slots": {"feature": "follow_home"}},
+    {"text": "पडल लैंप", "style": "direct", "slots": {"feature": "puddle"}},
+    {"text": "लाइट शो दिखा", "style": "direct", "slots": {"feature": "light_show"}},
+    {"text": "प्लीज़ संगीत के साथ लाइट", "style": "polite", "slots": {"feature": "music_sync"}},
+    {"text": "ज़रा आवाज़ पर लाइट ना", "style": "polite", "slots": {"feature": "voice_sync"}},
+    {"text": "क्या वेलकम सीक्वेंस चला दोगे", "style": "polite", "slots": {"feature": "welcome"}},
+    {"text": "प्लीज़ घर तक साथ दो लाइट्स", "style": "polite", "slots": {"feature": "follow_home"}},
+    {"text": "वेलकम वाली", "style": "stt", "slots": {"feature": "welcome"}},
+    {"text": "हम्म घर तक लाइट", "style": "stt", "slots": {"feature": "follow_home"}},
+    {"text": "पडल", "style": "stt", "slots": {"feature": "puddle"}},
+    {"text": "संगीत अरे लाइट", "style": "stt", "slots": {"feature": "music_sync"}}
+  ]
+}

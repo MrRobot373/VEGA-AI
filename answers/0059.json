@@ -1,0 +1,41 @@
+{
+  "seat.vent/hi/1": [
+    {"text": "मेरी सीट की हवा चालू", "style": "direct", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "सीट का पंखा बंद कर", "style": "direct", "slots": {"state": "off"}},
+    {"text": "पैसेंजर की सीट वेंट चालू", "style": "direct", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "पीछे बाईं सीट हवा", "style": "direct", "slots": {"seat": "rear_left", "state": "on"}},
+    {"text": "पीछे दाईं वेंट बंद", "style": "direct", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "प्लीज़ मेरी सीट वेंट चालू कर दो", "style": "polite", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "ज़रा पैसेंजर वेंट बंद कर दो ना", "style": "polite", "slots": {"seat": "passenger", "state": "off"}},
+    {"text": "क्या पीछे बाईं हवा कर दोगे", "style": "polite", "slots": {"seat": "rear_left", "state": "on"}},
+    {"text": "प्लीज़ मेरी वेंट दो पर रख दो", "style": "polite", "slots": {"seat": "driver", "state": "on", "level": 2}},
+    {"text": "ज़रा पीछे दाईं वेंट रोक दो यार", "style": "polite", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "मेरी सीट वेंट चालू", "style": "stt", "slots": {"seat": "driver", "state": "on"}},
+    {"text": "हम्म पैसेंजर वेंट बंद", "style": "stt", "slots": {"seat": "passenger", "state": "off"}},
+    {"text": "पीछे बाईं हवा", "style": "stt", "slots": {"seat": "rear_left", "state": "on"}},
+    {"text": "सीट की हवा लेवल दो", "style": "stt", "slots": {"state": "on", "level": 2}},
+    {"text": "पीछे दाईं वेंट बंद है", "style": "stt", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "मेरी वेंट स्तर तीन", "style": "absolute", "slots": {"seat": "driver", "state": "on", "level": 3}},
+    {"text": "पैसेंजर वेंट एक पर", "style": "absolute", "slots": {"seat": "passenger", "state": "on", "level": 1}},
+    {"text": "पीछे बाईं वेंट लेवल दो", "style": "absolute", "slots": {"seat": "rear_left", "level": 2}},
+    {"text": "वेंट स्तर एक", "style": "absolute", "slots": {"state": "on", "level": 1}},
+    {"text": "पीछे दाईं वेंट तीन", "style": "absolute", "slots": {"seat": "rear_right", "level": 3}},
+    {"text": "मेरी सीट हवा मत चला", "style": "negation", "slots": {"seat": "driver", "state": "off"}},
+    {"text": "पैसेंजर वेंट बंद मत करना", "style": "negation", "slots": {"seat": "passenger", "state": "on"}},
+    {"text": "पीछे बाईं हवा बंद रहने दो", "style": "negation", "slots": {"seat": "rear_left", "state": "off"}},
+    {"text": "सीट पंखा बंद मत करो", "style": "negation", "slots": {"state": "on"}},
+    {"text": "पीछे दाईं वेंट बंद ही रहे", "style": "negation", "slots": {"seat": "rear_right", "state": "off"}},
+    {"text": "पीठ गीली हो गई है", "style": "feeling", "slots": {}},
+    {"text": "सीट चिपचिपी है", "style": "feeling", "slots": {}},
+    {"text": "कमीज़ कुशन से चिपकी है", "style": "feeling", "slots": {}},
+    {"text": "पीठ पर हवा ज़्यादा है", "style": "feeling", "slots": {}},
+    {"text": "सीट पर पसीना है", "style": "feeling", "slots": {}}
+  ],
+  "seat.vent/hi/2": [
+    {"text": "प्लीज़ पीछे दाईं वेंट एक पर", "style": "polite", "slots": {"seat": "rear_right", "state": "on", "level": 1}},
+    {"text": "सीट वेंट तीन हाँ", "style": "stt", "slots": {"state": "on", "level": 3}},
+    {"text": "पीठ टपक रही है", "style": "feeling", "slots": {}},
+    {"text": "मेरी वेंट स्तर दो", "style": "absolute", "slots": {"seat": "driver", "level": 2}},
+    {"text": "पैसेंजर वेंट बंद", "style": "direct", "slots": {"seat": "passenger", "state": "off"}}
+  ]
+}

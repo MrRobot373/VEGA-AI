@@ -1,0 +1,44 @@
+{
+  "seat.fold/en/1": [
+    {"text": "Fold the rear left seat", "style": "direct", "slots": {"seat": "rear_left", "state": "fold"}},
+    {"text": "Unfold the rear right", "style": "direct", "slots": {"seat": "rear_right", "state": "unfold"}},
+    {"text": "Fold both back seats", "style": "direct", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "Put the back seats up", "style": "direct", "slots": {"seat": "rear_all", "state": "unfold"}},
+    {"text": "Please fold the back right seat", "style": "polite", "slots": {"seat": "rear_right", "state": "fold"}},
+    {"text": "Zara lift the rear left seat na", "style": "polite", "slots": {"seat": "rear_left", "state": "unfold"}},
+    {"text": "Kindly drop both rear seats", "style": "polite", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "Please raise the whole back row", "style": "polite", "slots": {"seat": "rear_all", "state": "unfold"}},
+    {"text": "fold rear left", "style": "stt", "slots": {"seat": "rear_left", "state": "fold"}},
+    {"text": "hmm rear right up", "style": "stt", "slots": {"seat": "rear_right", "state": "unfold"}},
+    {"text": "both back seats down", "style": "stt", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "back row uh up", "style": "stt", "slots": {"seat": "rear_all", "state": "unfold"}}
+  ],
+  "seat.fold/hinglish/1": [
+    {"text": "peeche left seat mod", "style": "direct", "slots": {"seat": "rear_left", "state": "fold"}},
+    {"text": "peeche right seat khadi kar", "style": "direct", "slots": {"seat": "rear_right", "state": "unfold"}},
+    {"text": "dono pichli seat gira", "style": "direct", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "pichli row utha", "style": "direct", "slots": {"seat": "rear_all", "state": "unfold"}},
+    {"text": "please peeche right fold kar do", "style": "polite", "slots": {"seat": "rear_right", "state": "fold"}},
+    {"text": "zara peeche left khadi kar do na", "style": "polite", "slots": {"seat": "rear_left", "state": "unfold"}},
+    {"text": "kya dono pichli gira doge", "style": "polite", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "please poori back row utha do", "style": "polite", "slots": {"seat": "rear_all", "state": "unfold"}},
+    {"text": "peeche left mod", "style": "stt", "slots": {"seat": "rear_left", "state": "fold"}},
+    {"text": "hmm peeche right upar", "style": "stt", "slots": {"seat": "rear_right", "state": "unfold"}},
+    {"text": "dono pichli neeche", "style": "stt", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "pichli row uh upar", "style": "stt", "slots": {"seat": "rear_all", "state": "unfold"}}
+  ],
+  "seat.fold/hi/1": [
+    {"text": "पीछे बाईं सीट मोड़", "style": "direct", "slots": {"seat": "rear_left", "state": "fold"}},
+    {"text": "पीछे दाईं सीट खड़ी कर", "style": "direct", "slots": {"seat": "rear_right", "state": "unfold"}},
+    {"text": "दोनों पिछली सीट गिरा", "style": "direct", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "पिछली पंक्ति उठा", "style": "direct", "slots": {"seat": "rear_all", "state": "unfold"}},
+    {"text": "प्लीज़ पीछे दाईं मोड़ दो", "style": "polite", "slots": {"seat": "rear_right", "state": "fold"}},
+    {"text": "ज़रा पीछे बाईं खड़ी कर दो ना", "style": "polite", "slots": {"seat": "rear_left", "state": "unfold"}},
+    {"text": "क्या दोनों पिछली गिरा दोगे", "style": "polite", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "प्लीज़ पूरी पिछली पंक्ति उठा दो", "style": "polite", "slots": {"seat": "rear_all", "state": "unfold"}},
+    {"text": "पीछे बाईं मोड़", "style": "stt", "slots": {"seat": "rear_left", "state": "fold"}},
+    {"text": "हम्म पीछे दाईं ऊपर", "style": "stt", "slots": {"seat": "rear_right", "state": "unfold"}},
+    {"text": "दोनों पिछली नीचे", "style": "stt", "slots": {"seat": "rear_all", "state": "fold"}},
+    {"text": "पिछली पंक्ति अरे ऊपर", "style": "stt", "slots": {"seat": "rear_all", "state": "unfold"}}
+  ]
+}

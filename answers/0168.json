@@ -1,0 +1,14 @@
+{
+  "home.screen/hi/3": [
+    {"text": "पहली स्क्रीन खोल दो ओह", "style": "stt", "slots": {}},
+    {"text": "हम्म पिछली स्क्रीन दिखाओ", "style": "stt", "slots": {}},
+    {"text": "ऐप लिस्ट छोड़ दो", "style": "stt", "slots": {}},
+    {"text": "शुरुआती पेज खोलो", "style": "stt", "slots": {}},
+    {"text": "पहली स्क्रीन पर जाओ", "style": "direct", "slots": {}},
+    {"text": "इसके पीछे वाली स्क्रीन दिखाओ", "style": "direct", "slots": {}},
+    {"text": "ऐप लिस्ट से बाहर आओ", "style": "direct", "slots": {}},
+    {"text": "जेम पहली स्क्रीन फिर से दिखाओ", "style": "polite", "slots": {}},
+    {"text": "पीछे वाली स्क्रीन दिखा दोगे", "style": "polite", "slots": {}},
+    {"text": "ज़रा शुरुआती पेज खोल दो", "style": "polite", "slots": {}}
+  ]
+}

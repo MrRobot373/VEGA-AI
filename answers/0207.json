@@ -1,0 +1,41 @@
+{
+  "ev.charge_current/hi/1": [
+    {"text": "चार्ज करंट 16 एंप रखो", "style": "direct", "slots": {"value": 16}},
+    {"text": "10 एंप पर चार्ज करो", "style": "direct", "slots": {"value": 10}},
+    {"text": "32 एंप लगाओ चार्जिंग पर", "style": "direct", "slots": {"value": 32}},
+    {"text": "करंट 8 एंप कर दो", "style": "direct", "slots": {"value": 8}},
+    {"text": "20 एंप पर धीरे चार्ज", "style": "direct", "slots": {"value": 20}},
+    {"text": "जेम 12 एंप पर चार्ज करो", "style": "polite", "slots": {"value": 12}},
+    {"text": "6 एंप पर चार्ज कर दोगे", "style": "polite", "slots": {"value": 6}},
+    {"text": "ज़रा करंट 24 एंप रखो", "style": "polite", "slots": {"value": 24}},
+    {"text": "10 एंप पर धीरे कर दोगे", "style": "polite", "slots": {"value": 10}},
+    {"text": "16 एंप चलेगा क्या", "style": "polite", "slots": {"value": 16}},
+    {"text": "सोलह एंप रखो", "style": "stt", "slots": {"value": 16}},
+    {"text": "हम्म दस एंप पर", "style": "stt", "slots": {"value": 10}},
+    {"text": "बत्तीस एंप लगाओ ओह", "style": "stt", "slots": {"value": 32}},
+    {"text": "आठ एंप धीरे हाँ", "style": "stt", "slots": {"value": 8}},
+    {"text": "बीस एंप मतलब", "style": "stt", "slots": {"value": 20}},
+    {"text": "करंट 16 एंप ही है", "style": "absolute", "slots": {"value": 16}},
+    {"text": "ठीक 12 एंप दीवार से", "style": "absolute", "slots": {"value": 12}},
+    {"text": "सिर्फ 6 एंप चार्ज", "style": "absolute", "slots": {"value": 6}},
+    {"text": "24 एंप और कुछ नहीं", "style": "absolute", "slots": {"value": 24}},
+    {"text": "32 एंप पर अटका दो", "style": "absolute", "slots": {"value": 32}},
+    {"text": "थोड़ा धीरे चार्ज करो", "style": "relative", "slots": {}},
+    {"text": "करंट थोड़ा ज़्यादा करो", "style": "relative", "slots": {}},
+    {"text": "एंप थोड़े कम कर दो", "style": "relative", "slots": {}},
+    {"text": "एंप थोड़े ज़्यादा कर दो", "style": "relative", "slots": {}},
+    {"text": "करंट थोड़ा नीचे लाओ", "style": "relative", "slots": {}},
+    {"text": "मैक्सिमम करंट पर चार्ज", "style": "extreme", "slots": {}},
+    {"text": "सबसे कम एंप पर", "style": "extreme", "slots": {}},
+    {"text": "फुल करंट सॉकेट से", "style": "extreme", "slots": {}},
+    {"text": "जितना धीरे हो सके", "style": "extreme", "slots": {}},
+    {"text": "मैक्सिमम एंप दे दो", "style": "extreme", "slots": {}}
+  ],
+  "ev.charge_current/hi/2": [
+    {"text": "जेम 14 एंप पर चार्ज करो", "style": "polite", "slots": {"value": 14}},
+    {"text": "अठारह एंप पर ओह", "style": "stt", "slots": {"value": 18}},
+    {"text": "करंट 22 एंप है", "style": "absolute", "slots": {"value": 22}},
+    {"text": "एंप थोड़ा कम कर दो अभी", "style": "relative", "slots": {}},
+    {"text": "बीस एंप पर चार्ज करो", "style": "direct", "slots": {"value": 20}}
+  ]
+}

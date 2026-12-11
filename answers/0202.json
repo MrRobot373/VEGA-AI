@@ -1,0 +1,14 @@
+{
+  "ev.charge/hi/3": [
+    {"text": "चार्जर को ऑन करो ओह", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हम्म चार्ज को रोक दो", "style": "stt", "slots": {"state": "off"}},
+    {"text": "अभी चार्ज मत करना", "style": "stt", "slots": {"state": "off"}},
+    {"text": "अभी चार्ज मत करो", "style": "negation", "slots": {"state": "off"}},
+    {"text": "चार्जिंग रोकना मत", "style": "negation", "slots": {"state": "on"}},
+    {"text": "गाड़ी को अभी चार्ज करो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "चार्जिंग ऑफ ही रहनी चाहिए", "style": "direct", "slots": {"state": "off"}},
+    {"text": "चार्जर ऑन कर दो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "जेम गाड़ी चार्ज कर दो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "चार्जिंग ऑफ ही रहने दो", "style": "polite", "slots": {"state": "off"}}
+  ]
+}

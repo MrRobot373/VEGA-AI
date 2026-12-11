@@ -1,0 +1,44 @@
+{
+  "display.mode/en/1": [
+    {"text": "Switch the screen to dark mode", "style": "direct", "slots": {"mode": "dark"}},
+    {"text": "Turn on the light theme", "style": "direct", "slots": {"mode": "light"}},
+    {"text": "Play the showroom demo", "style": "direct", "slots": {"mode": "demo"}},
+    {"text": "Show me the inside of the car", "style": "direct", "slots": {"mode": "interior"}},
+    {"text": "Gem can you use night colours", "style": "polite", "slots": {"mode": "dark"}},
+    {"text": "Please show the bright theme", "style": "polite", "slots": {"mode": "light"}},
+    {"text": "Could you start the demo view", "style": "polite", "slots": {"mode": "demo"}},
+    {"text": "Zara show the cabin from inside", "style": "polite", "slots": {"mode": "interior"}},
+    {"text": "andhera mode laga do", "style": "stt", "slots": {"mode": "dark"}},
+    {"text": "hmm light theme chahiye", "style": "stt", "slots": {"mode": "light"}},
+    {"text": "demo view chalao uh", "style": "stt", "slots": {"mode": "demo"}},
+    {"text": "car ke andar dikhao haan", "style": "stt", "slots": {"mode": "interior"}}
+  ],
+  "display.mode/hinglish/1": [
+    {"text": "bahar se gaadi dikhao", "style": "direct", "slots": {"mode": "exterior"}},
+    {"text": "xray jaisa view laga do", "style": "direct", "slots": {"mode": "xray"}},
+    {"text": "upar se gaadi dikhao", "style": "direct", "slots": {"mode": "top"}},
+    {"text": "peeche se gaadi dikhao", "style": "direct", "slots": {"mode": "rear"}},
+    {"text": "Gem bahar wala view kholo", "style": "polite", "slots": {"mode": "exterior"}},
+    {"text": "zara xray view laga do", "style": "polite", "slots": {"mode": "xray"}},
+    {"text": "upar se dikha doge kya", "style": "polite", "slots": {"mode": "top"}},
+    {"text": "relax mode chala doge", "style": "polite", "slots": {"mode": "relax"}},
+    {"text": "bahar wala view hmm", "style": "stt", "slots": {"mode": "exterior"}},
+    {"text": "xray laga do uh", "style": "stt", "slots": {"mode": "xray"}},
+    {"text": "upar se dikhao", "style": "stt", "slots": {"mode": "top"}},
+    {"text": "relax mode laga do haan", "style": "stt", "slots": {"mode": "relax"}}
+  ],
+  "display.mode/hi/1": [
+    {"text": "स्क्रीन को डार्क मोड पर करो", "style": "direct", "slots": {"mode": "dark"}},
+    {"text": "लाइट थीम चालू करो", "style": "direct", "slots": {"mode": "light"}},
+    {"text": "शोरूम डेमो चलाओ", "style": "direct", "slots": {"mode": "demo"}},
+    {"text": "गाड़ी को अंदर से दिखाओ", "style": "direct", "slots": {"mode": "interior"}},
+    {"text": "जेम रात वाले रंग लगा दो", "style": "polite", "slots": {"mode": "dark"}},
+    {"text": "चमकीली थीम दिखा दो", "style": "polite", "slots": {"mode": "light"}},
+    {"text": "डेमो व्यू शुरू कर दोगे", "style": "polite", "slots": {"mode": "demo"}},
+    {"text": "ज़रा केबिन अंदर से दिखाओ", "style": "polite", "slots": {"mode": "interior"}},
+    {"text": "अंधेरा मोड लगा दो", "style": "stt", "slots": {"mode": "dark"}},
+    {"text": "हम्म लाइट थीम चाहिए", "style": "stt", "slots": {"mode": "light"}},
+    {"text": "डेमो व्यू चलाओ ओह", "style": "stt", "slots": {"mode": "demo"}},
+    {"text": "कार के अंदर दिखाओ हाँ", "style": "stt", "slots": {"mode": "interior"}}
+  ]
+}
