@@ -11406,3 +11406,905 @@
 {"text": "Chennai aaj garam hoga", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Chennai", "day": "today"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
 {"text": "Goa kal saaf rahega", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Goa", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
 {"text": "Bahar kaisa mausam hai", "lang": "hinglish", "intent": "weather.get", "slots": {}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Gem Udaipur aaj kaisa hai batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Udaipur", "day": "today"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Agra kal barsega kya dekh lo", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Agra", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "zara abhi bahar ki hawa batao", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Mysore ka forecast de doge", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Mysore"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Coimbatore kal garmi hogi kya", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Coimbatore", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Ranchi aaj ka haal bata do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Ranchi", "day": "today"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Gem Bhopal mein abhi dhoop hai", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Bhopal", "day": "now"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Patna ka mausam padh do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Patna"}, "style": "polite", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "udaipur aaj ka haal", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "udaipur", "day": "today"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "hmm agra kal barish", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "agra", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "bahar abhi kya ho raha uh", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "mysore forecast chahiye", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "mysore"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "coimbatore kal garam haan", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "coimbatore", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "ranchi aaj kaisa er", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "ranchi", "day": "today"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "bhopal mein abhi dhoop", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "bhopal", "day": "now"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "patna ka haal matlab", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "patna"}, "style": "stt", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Udaipur mein aaj barish hai", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Udaipur", "day": "today"}, "style": "question", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Agra kal kitna garam hoga", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Agra", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Abhi bahar thand hai kya", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Mysore mein mausam kaisa pada", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Mysore"}, "style": "question", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Coimbatore kal saaf rahega", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Coimbatore", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Ranchi aaj geela hai kya", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Ranchi", "day": "today"}, "style": "question", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Bhopal mein abhi hawa kaisi hai", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Bhopal", "day": "now"}, "style": "question", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Udaipur aaj ka mausam do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Udaipur", "day": "today"}, "style": "direct", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Agra kal ka forecast do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Agra", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Abhi ka mausam bata do", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "direct", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Mysore ka haal batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Mysore"}, "style": "direct", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Coimbatore kal ka mausam do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Coimbatore", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Ranchi aaj ki hawa batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Ranchi", "day": "today"}, "style": "direct", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "Bhopal abhi ka haal do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Bhopal", "day": "now"}, "style": "direct", "batch": "weather.get/hinglish/2", "src": "llm"}
+{"text": "varanasi aaj kaisa uh", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "varanasi", "day": "today"}, "style": "stt", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "hmm amritsar kal", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "amritsar", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Varanasi aaj thand hai kya", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Varanasi", "day": "today"}, "style": "question", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Amritsar kal barsega kya", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Amritsar", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Madurai ka mausam kaisa hai", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Madurai"}, "style": "question", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Varanasi aaj ka haal do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Varanasi", "day": "today"}, "style": "direct", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Amritsar kal ka forecast do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Amritsar", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Gem Varanasi aaj bata do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Varanasi", "day": "today"}, "style": "polite", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Amritsar kal dekh lo", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Amritsar", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "Madurai ka haal bata doge", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Madurai"}, "style": "polite", "batch": "weather.get/hinglish/3", "src": "llm"}
+{"text": "उदयपुर का आज का मौसम बताओ", "lang": "hi", "intent": "weather.get", "slots": {"place": "उदयपुर", "day": "today"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "आगरा कल का हाल बता दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "आगरा", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "अभी बाहर का मौसम बताओ", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "मैसूर का हाल बता दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "मैसूर"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "कोयंबटूर कल का मौसम दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "कोयंबटूर", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "रांची आज की हवा बताओ", "lang": "hi", "intent": "weather.get", "slots": {"place": "रांची", "day": "today"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "भोपाल अभी का हाल दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "भोपाल", "day": "now"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "पटना का मौसम पढ़ो", "lang": "hi", "intent": "weather.get", "slots": {"place": "पटना"}, "style": "direct", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "जेम उदयपुर आज कैसा है बताओ", "lang": "hi", "intent": "weather.get", "slots": {"place": "उदयपुर", "day": "today"}, "style": "polite", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "आगरा कल बरसेगा क्या देख लो", "lang": "hi", "intent": "weather.get", "slots": {"place": "आगरा", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "ज़रा अभी बाहर की हवा बताओ", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "polite", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "मैसूर का फोरकास्ट दे दोगे", "lang": "hi", "intent": "weather.get", "slots": {"place": "मैसूर"}, "style": "polite", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "कोयंबटूर कल गर्मी होगी क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "कोयंबटूर", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "रांची आज का हाल बता दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "रांची", "day": "today"}, "style": "polite", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "जेम भोपाल में अभी धूप है", "lang": "hi", "intent": "weather.get", "slots": {"place": "भोपाल", "day": "now"}, "style": "polite", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "उदयपुर में आज बारिश है", "lang": "hi", "intent": "weather.get", "slots": {"place": "उदयपुर", "day": "today"}, "style": "question", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "आगरा कल कितना गर्म होगा", "lang": "hi", "intent": "weather.get", "slots": {"place": "आगरा", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "अभी बाहर ठंड है क्या", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "मैसूर में मौसम कैसा पड़ा", "lang": "hi", "intent": "weather.get", "slots": {"place": "मैसूर"}, "style": "question", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "कोयंबटूर कल साफ रहेगा", "lang": "hi", "intent": "weather.get", "slots": {"place": "कोयंबटूर", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "रांची आज गीला है क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "रांची", "day": "today"}, "style": "question", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "भोपाल में अभी हवा कैसी है", "lang": "hi", "intent": "weather.get", "slots": {"place": "भोपाल", "day": "now"}, "style": "question", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "उदयपुर आज का हाल", "lang": "hi", "intent": "weather.get", "slots": {"place": "उदयपुर", "day": "today"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "हम्म आगरा कल बारिश", "lang": "hi", "intent": "weather.get", "slots": {"place": "आगरा", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "बाहर अभी क्या हो रहा ओह", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "मैसूर फोरकास्ट चाहिए", "lang": "hi", "intent": "weather.get", "slots": {"place": "मैसूर"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "कोयंबटूर कल गर्म हाँ", "lang": "hi", "intent": "weather.get", "slots": {"place": "कोयंबटूर", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "रांची आज कैसा अरे", "lang": "hi", "intent": "weather.get", "slots": {"place": "रांची", "day": "today"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "भोपाल में अभी धूप", "lang": "hi", "intent": "weather.get", "slots": {"place": "भोपाल", "day": "now"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "पटना का हाल मतलब", "lang": "hi", "intent": "weather.get", "slots": {"place": "पटना"}, "style": "stt", "batch": "weather.get/hi/1", "src": "llm"}
+{"text": "जेम वाराणसी आज बता दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "वाराणसी", "day": "today"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "अमृतसर कल देख लो", "lang": "hi", "intent": "weather.get", "slots": {"place": "अमृतसर", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "मदुरै का हाल बता दोगे", "lang": "hi", "intent": "weather.get", "slots": {"place": "मदुरै"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "नासिक आज की धूप बताओ", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "today"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "गुवाहाटी कल का हाल दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "गुवाहाटी", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "ज़रा अभी का मौसम पढ़ो", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "पुडुचेरी का फोरकास्ट दे दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "पुडुचेरी"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "जेम ऊटी अभी ठंडी है क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "ऊटी", "day": "now"}, "style": "polite", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "वाराणसी आज कैसा ओह", "lang": "hi", "intent": "weather.get", "slots": {"place": "वाराणसी", "day": "today"}, "style": "stt", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "हम्म अमृतसर कल", "lang": "hi", "intent": "weather.get", "slots": {"place": "अमृतसर", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "मदुरै का हाल", "lang": "hi", "intent": "weather.get", "slots": {"place": "मदुरै"}, "style": "stt", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "नासिक आज धूप हाँ", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "today"}, "style": "stt", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "गुवाहाटी कल कैसा अरे", "lang": "hi", "intent": "weather.get", "slots": {"place": "गुवाहाटी", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "अभी मौसम पढ़ो", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "stt", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "पुडुचेरी फोरकास्ट मतलब", "lang": "hi", "intent": "weather.get", "slots": {"place": "पुडुचेरी"}, "style": "stt", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "वाराणसी आज ठंड है क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "वाराणसी", "day": "today"}, "style": "question", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "अमृतसर कल बरसेगा क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "अमृतसर", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "मदुरै में मौसम कैसा है", "lang": "hi", "intent": "weather.get", "slots": {"place": "मदुरै"}, "style": "question", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "नासिक आज गर्म है क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "today"}, "style": "question", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "गुवाहाटी कल साफ रहेगा", "lang": "hi", "intent": "weather.get", "slots": {"place": "गुवाहाटी", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "अभी बारिश हो रही है क्या", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "ऊटी अभी कितनी ठंडी है", "lang": "hi", "intent": "weather.get", "slots": {"place": "ऊटी", "day": "now"}, "style": "question", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "वाराणसी आज का हाल दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "वाराणसी", "day": "today"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "अमृतसर कल का फोरकास्ट दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "अमृतसर", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "मदुरै का मौसम बताओ", "lang": "hi", "intent": "weather.get", "slots": {"place": "मदुरै"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "नासिक आज की हवा बताओ", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "today"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "गुवाहाटी कल का मौसम दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "गुवाहाटी", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "अभी का हाल बता दो", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "पुडुचेरी का हाल बताओ", "lang": "hi", "intent": "weather.get", "slots": {"place": "पुडुचेरी"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "ऊटी अभी का मौसम दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "ऊटी", "day": "now"}, "style": "direct", "batch": "weather.get/hi/2", "src": "llm"}
+{"text": "मानाली आज कैसा ओह", "lang": "hi", "intent": "weather.get", "slots": {"place": "मानाली", "day": "today"}, "style": "stt", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "हम्म नासिक कल", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "मानाली आज ठंड है क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "मानाली", "day": "today"}, "style": "question", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "नासिक कल बरसेगा क्या", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "मानाली आज का हाल दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "मानाली", "day": "today"}, "style": "direct", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "नासिक कल का मौसम दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "जेम मानाली आज बता दो", "lang": "hi", "intent": "weather.get", "slots": {"place": "मानाली", "day": "today"}, "style": "polite", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "नासिक कल देख लो", "lang": "hi", "intent": "weather.get", "slots": {"place": "नासिक", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "अभी की हवा बता दोगे", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "polite", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "अभी बाहर कैसा है", "lang": "hi", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/hi/3", "src": "llm"}
+{"text": "Good evening Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Say how you are doing", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Tell me who you are", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Thanks for the help Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "I will catch you later", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Tell me a short joke", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Tell me the time", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Tell me today's date", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Good night Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Say the day and the date", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Gem hope you are doing well", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Please tell me your name", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Could you tell me a joke", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Zara what time is it now", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Would you tell me the date", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Thanks a lot for that Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Good morning to you Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "I should get going now", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Kindly say who you are", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Hey Gem welcome back", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "evening ho gayi gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "hmm tum theek ho", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "naam kya hai tera uh", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "bahut shukriya gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "chalta hoon ab", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "ek chhota joke haan", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "time kya hua er", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "aaj ki tarikh batao", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "good night bol do", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "din aur tarikh matlab", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/en/1", "src": "llm"}
+{"text": "Gem tell me about your day", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Please introduce yourself", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Could you share something funny", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Zara read the clock for me", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Would you read the date out", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Many thanks for the route", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Hello there Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "I am signing off for now", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Kindly give me one funny line", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Please tell me you are doing fine", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "din kaisa gaya tera", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "hmm apna intro do", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "koi hasi ki baat uh", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "ghadi padh do", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "aaj konsa din haan", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "route ke liye shukriya", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "hello gem er", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "ab main nikalta hoon", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "mazaak sunao matlab", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "tum sahi ho na", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "How has your day been", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Introduce yourself to me", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Crack one joke", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Read the clock", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Say today's date", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Thanks for the route", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Say hello Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "I am signing off", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Tell me a funny line", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "Say if you are alright", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/en/2", "src": "llm"}
+{"text": "subah bhai gem uh", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "hmm time kya ho gaya", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "alvida bol do", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "Good afternoon Gem", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "What is the time now", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "Say goodbye for now", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "Gem good afternoon to you", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "Please read the time", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "Could you say goodbye", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "Zara tell me a pun", "lang": "en", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/en/3", "src": "llm"}
+{"text": "sandhya ki salam Gem", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "tum kaise feel kar rahi ho", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "apna naam batao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "madad ke liye shukriya", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "baad mein milte hain", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "ek chhota sa joke sunao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "time bata do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "aaj ki date batao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "raat ko alvida Gem", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "din aur date bolo", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "Gem ummeed hai tum theek ho", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "apna naam bata doge", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "ek joke suna doge", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "zara abhi time kya hai", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "tarikh bata doge", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "bahut bahut shukriya Gem", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "suprabhat Gem ji", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "ab mujhe nikalna hai", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "kaun ho tum batao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "safe drive ki dua do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "sandhya ho gayi", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "hmm tum fit ho", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "tera naam kya uh", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "shukriya yaar gem", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "phir kabhi milenge", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "joke chhota sa haan", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "baje kitne er", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "tarikh bata dena", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "raat ho gayi bol do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "aaj kaunsa din matlab", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/1", "src": "llm"}
+{"text": "Gem aaj din kaisa raha tumhara", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "khud ko batao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "ek joke toda kar doge", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "zara samay padh ke do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "aaj ki tarikh bolo", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "raste ke liye dhanyavaad", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "are Gem hello", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "main ab rukta hoon", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "koi funny line sunao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "tum theek ho batao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "din kaisa raha uh", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "hmm apna intro de do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "funny line chahiye", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "ghadi bata do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "aaj kaunsa din hai haan", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "raste ka shukriya", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "hello bolo gem er", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "main yahin rukta hoon", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "hasao mujhe matlab", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "sab theek hai tumhara", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "aaj tumhara din kaisa raha", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "khud ka intro do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "ek joke toda karo", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "ghadi padh ke do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "aaj ki tarikh do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "raste ke liye thanks", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "are hello bolo", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "main yahin se nikalta hoon", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "mujhe hasa do yaar", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "batao tum theek ho", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/2", "src": "llm"}
+{"text": "dopahar ki namaskar uh", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "hmm samay batao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "alvida keh do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "dopahar mubarak Gem", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "samay bata do abhi", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "alvida keh ke jao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "Gem dopahar ki salam", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "abhi ka samay batao", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "zara alvida bolo", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "ek pun suna do", "lang": "hinglish", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hinglish/3", "src": "llm"}
+{"text": "शुभ संध्या जेम", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "तुम कैसा महसूस कर रही हो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "अपना नाम बताओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "मदद के लिए शुक्रिया", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "बाद में मिलते हैं", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "एक छोटा सा जोक सुनाओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "टाइम बता दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "आज की तारीख बताओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "गुड नाइट जेम", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "दिन और तारीख बोलो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "जेम उम्मीद है तुम ठीक हो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "अपना नाम बता दोगे", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "एक जोक सुना दोगे", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "ज़रा अभी टाइम क्या है", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "तारीख बता दोगे", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "बहुत बहुत शुक्रिया जेम", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "सुप्रभात जेम जी", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "अब मुझे निकलना है", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "कौन हो तुम बताओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "सेफ ड्राइव की दुआ दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "संध्या हो गई", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "हम्म तुम फिट हो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "तेरा नाम क्या ओह", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "शुक्रिया यार जेम", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "फिर कभी मिलेंगे", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "जोक छोटा सा हाँ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "बजे कितने अरे", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "तारीख बता देना", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "रात हो गई बोल दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "आज कौन सा दिन मतलब", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/hi/1", "src": "llm"}
+{"text": "जेम आज दिन कैसा रहा तुम्हारा", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "खुद को बताओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "एक जोक तोड़ कर दोगे", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "ज़रा घड़ी पढ़ दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "आज की तारीख बोलो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "रास्ते के लिए धन्यवाद", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "अरे जेम हैलो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "मैं अब रुकता हूं", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "कोई फनी लाइन सुनाओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "तुम ठीक हो बताओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "polite", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "दिन कैसा रहा ओह", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "हम्म अपना इंट्रो दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "फनी लाइन चाहिए", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "घड़ी बता दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "आज कौन सा दिन है हाँ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "रास्ते का शुक्रिया", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "हैलो बोलो जेम", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "मैं यहीं रुकता हूं", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "हंसाओ मुझे मतलब", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "सब ठीक है तुम्हारा", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "stt", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "आज तुम्हारा दिन कैसा रहा", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "खुद का इंट्रो दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "identity"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "एक जोक तोड़ करो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "घड़ी पढ़ के दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "आज की तारीख दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "date"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "रास्ते के लिए थैंक्स", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "thanks"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "अरे नमस्ते बोल दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "मैं यहीं से निकलता हूं", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "मुझे हंसा दो यार", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "बताओ तुम ठीक हो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "howareyou"}, "style": "direct", "batch": "assistant.smalltalk/hi/2", "src": "llm"}
+{"text": "दोपहर की नमस्कार ओह", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "stt", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "हम्म समय बताओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "stt", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "अलविदा कह दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "stt", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "दोपहर मुबारक जेम", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "direct", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "समय बता दो अभी", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "direct", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "अलविदा कह के जाओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "direct", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "जेम दोपहर की सलाम", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "greet"}, "style": "polite", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "अभी का समय बताओ", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "time"}, "style": "polite", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "ज़रा अलविदा बोलो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "bye"}, "style": "polite", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "एक पन सुना दो", "lang": "hi", "intent": "assistant.smalltalk", "slots": {"kind": "joke"}, "style": "polite", "batch": "assistant.smalltalk/hi/3", "src": "llm"}
+{"text": "Tell me what you can handle", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Drop that last command", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Stop your voice Gem", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Say that line again", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Undo what you just did", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "List the things you do", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Scratch that request", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Quiet your voice now", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Gem can you show what you do", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Please drop this command", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Could you stop talking now", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Zara repeat your last line", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Would you undo that step", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Kindly tell me your skills", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Please hold your voice", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Could you say it once more", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "kya kya aata hai tumhe", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "hmm yeh command hatao", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "stt", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "apni awaaz band karo", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "apni line phir bolo uh", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "jo kiya woh wapas haan", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "skills batao er", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "awaaz apni roko matlab", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "haan woh kar do", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "nahi chhod do isko", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "bas apni awaaz", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "ek baar aur sunao", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "followup", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "wapas le lo woh", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "theek hai bata do", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "rehne do yeh kaam", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/en/1", "src": "llm"}
+{"text": "Gem show me the jobs you handle", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Please throw this request away", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Could you hold your voice a moment", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Zara play your sentence once more", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Would you roll that back", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Kindly quiet your voice down", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Please reverse the last step", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Gem what jobs can you do", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "skills ka list do", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "hmm request bhool jao", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "stt", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "apni baat roko uh", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "sentence phir chalao", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "peeche le jao haan", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "bolna band apna er", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "aakhri kadam wapas", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "haan skills sunao", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "nahi bhool jao isko", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "bas bolna apna", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "dobara sunao woh", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "followup", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "roll back kar do", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "theek hai chup apni", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "jaane do yeh", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Walk me through your skills", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Forget this request", "lang": "en", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Pause your speaking", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Run that sentence again", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Roll that action back", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Stop your talking", "lang": "en", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Take the last step back", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "Name the jobs you do", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/en/2", "src": "llm"}
+{"text": "madad chahiye uh", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "hmm apni baat dohrao", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "undo kar do haan", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "haan madad karo", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "nahi undo karo", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "I need a hand here", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "Repeat your own line", "lang": "en", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "Undo the last change", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "Gem please lend a hand", "lang": "en", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "Zara put the last change back", "lang": "en", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/en/3", "src": "llm"}
+{"text": "tum kya sambhal sakti ho batao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "aakhri command hata do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "Gem apni awaaz rok do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apni line phir se bolo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "jo abhi kiya wapas lo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apne kaam ki list do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "yeh request kaat do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apni awaaz shaant karo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "Gem kya karti ho dikhao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "yeh command chhod doge", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apna bolna band kar dogi", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "zara apni aakhri line dohrao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "woh kadam wapas le lo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apni skills bata do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apni awaaz rok dogi", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "ek baar aur apni baat", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "kya aata hai tumhe", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "hmm command hata do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "stt", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apni awaaz band uh", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "line phir se apni haan", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "wapas lo jo kiya er", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apni skills sunao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "apni awaaz abhi roko", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "haan woh bata do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "nahi isko chhod do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "bas apni baat", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "sunao ek baar aur apni", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "followup", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "woh wapas le lo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "theek hai list do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "rehne do is kaam ko", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hinglish/1", "src": "llm"}
+{"text": "Gem apne saare kaam batao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "yeh maang bhool jao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "apni baat thodi rok do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "zara woh line ek baar aur", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "aakhri kadam peeche le jao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "apna bolna band karo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "pichhla kadam wapas lo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "Gem kaunse kaam aate hain", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "kaam ki list uh", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "hmm maang bhool jao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "stt", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "apni baat yahin rok do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "sentence dobara haan", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "peeche kar do er", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "bolna apna band", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "kadam wapas matlab", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "haan list sunao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "nahi bhool jao yeh", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "bas apna bolna", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "dobara woh sentence", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "followup", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "peeche le aao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "theek hai chup apni awaaz", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "jaane do isko", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "apne kaam gina do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "yeh maang hata do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "apni baat rok do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "woh sentence phir chalao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "aakhri kadam peeche karo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "apna bolna ab band", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "pichhla kadam lautao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "kaunse kaam aate hain batao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hinglish/2", "src": "llm"}
+{"text": "madad do uh", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "hmm apni line dohrao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "undo karo haan", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "haan haath batao", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "nahi wapas karo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "mujhe haath chahiye yahan", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "apni line dohra do", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "aakhri badlav wapas lo", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "Gem haath bata dogi", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "zara aakhri badlav wapas", "lang": "hinglish", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hinglish/3", "src": "llm"}
+{"text": "तुम क्या संभाल सकती हो बताओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "आखिरी कमांड हटा दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "जेम अपनी आवाज़ रोक दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपनी लाइन फिर से बोलो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "जो अभी किया वापस लो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपने काम की लिस्ट दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "यह रिक्वेस्ट काट दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपनी आवाज़ शांत करो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "जेम क्या करती हो दिखाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "यह कमांड छोड़ दोगे", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपना बोलना बंद कर दोगी", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "ज़रा अपनी आखिरी लाइन दोहराओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "वह कदम वापस ले लो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपनी स्किल बता दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपनी आवाज़ रोक दोगी", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "एक बार और अपनी बात", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "क्या आता है तुम्हें", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "हम्म कमांड हटा दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "stt", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपनी आवाज़ बंद ओह", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "लाइन फिर से अपनी हाँ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "वापस लो जो किया अरे", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "अपनी स्किल सुनाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "आवाज़ अपनी मतलब रोको", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "हाँ वह बता दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "नहीं इसको छोड़ दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "बस अपनी बात", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "एक बार और अपनी बात करो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "followup", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "वह वापस ले लो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "ठीक है लिस्ट दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "रहने दो इस काम को", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hi/1", "src": "llm"}
+{"text": "जेम अपने सारे काम बताओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "यह मांग भूल जाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "अपनी बात थोड़ी रोक दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "ज़रा वह लाइन एक बार और", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "आखिरी कदम पीछे ले जाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "अपना बोलना बंद करो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "पिछला कदम वापस लो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "जेम कौन से काम आते हैं", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "काम की लिस्ट ओह", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "हम्म मांग भूल जाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "stt", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "अपनी बात रोको", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "वाक्य दोबारा हाँ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "पीछे कर दो अरे", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "बोलना अपना बंद", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "stt", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "कदम वापस मतलब", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "हाँ लिस्ट सुनाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "नहीं भूल जाओ यह", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "बस अपना बोलना", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "दोबारा वह वाक्य", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "followup", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "पीछे ले आओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "ठीक है चुप अपनी आवाज़", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "followup", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "जाने दो इसको", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "followup", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "अपने काम गिना दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "यह मांग हटा दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "cancel"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "अपनी बात रोक दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "वह वाक्य फिर चलाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "आखिरी कदम पीछे करो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "अपना बोलना अब बंद", "lang": "hi", "intent": "assistant.control", "slots": {"op": "stop_speaking"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "पिछला कदम लौटाओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "कौन से काम आते हैं बताओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hi/2", "src": "llm"}
+{"text": "मदद दो ओह", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "stt", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "हम्म अपनी लाइन दोहराओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "stt", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "अनडू करो हाँ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "stt", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "हाँ हाथ बताओ", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "followup", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "नहीं वापस करो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "followup", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "मुझे हाथ चाहिए यहां", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "direct", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "अपनी लाइन दोहरा दो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "repeat"}, "style": "direct", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "आखिरी बदलाव वापस लो", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "direct", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "जेम हाथ बता दोगी", "lang": "hi", "intent": "assistant.control", "slots": {"op": "help"}, "style": "polite", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "ज़रा आखिरी बदलाव वापस", "lang": "hi", "intent": "assistant.control", "slots": {"op": "undo"}, "style": "polite", "batch": "assistant.control/hi/3", "src": "llm"}
+{"text": "Yeah do that", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "No leave it alone", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Carry on with it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "I agree do it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "I refuse that", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Keep going Gem", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Hold off on that", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Gem yes please do", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Please leave that as a no", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Could you go on", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Zara do not do it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Yes I am fine with it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "No I would rather not", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Kindly proceed Gem", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Please hold that thought", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "haan kar do", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "hmm nahi chhod do", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "aage badho uh", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "mat karna haan", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "theek hai karo", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "bilkul nahi er", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "jaao aage matlab", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "haan woh karo", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "nahi rehne dena", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "sahi hai aage", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "kar do phir", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "mat chhedo ab", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "haan bilkul karo", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/1", "src": "llm"}
+{"text": "Gem yes that works", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Please no not that", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Could you continue", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Zara skip it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Yes I want that", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "No keep it as it is", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Kindly go for it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Please let that idea go", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "haan yeh chalega", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "hmm nahi woh nahi", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "jaari rakho uh", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "chhod do isko haan", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "mujhe woh chahiye", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "waise hi rehne do er", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "kar lo matlab", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "haan yeh sahi", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "nahi galat hai", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "chalte raho aage", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "skip kar do", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "mujhe pasand hai", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "rehne do jaise hai", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "haan pakad lo", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Yes that works for me", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "No not that one", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Continue from here", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Skip that idea", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "I want that option", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Leave it as it is", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Go for that one", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "Drop the idea", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/2", "src": "llm"}
+{"text": "bilkul haan uh", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "hmm kabhi nahi", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "haan le lo", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "nahi hata do", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "Absolutely take it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "Never mind that", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "Yes grab that one", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "Gem yes take it", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "Please forget I asked", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "Zara remove that one", "lang": "en", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/en/3", "src": "llm"}
+{"text": "haan yeh kar do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "nahi akela chhod do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "isike saath aage badho", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "mera haan hai ispe", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "mera inkaar hai", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "chalte raho Gem", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "abhi rok do isko", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "Gem haan yeh sahi hai", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "nahi chhod dena isko", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "aage badh jaoge", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "zara mat karna yeh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "haan mujhe manzoor hai", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "nahi mujhe manzoor nahi", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "aage badh jao Gem", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "soch ko rok do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "kar do haan yeh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "hmm chhod do nahi", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "badho aage uh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "karna mat haan", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "theek lag raha", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "mana hai mera er", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "aage jao matlab", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "haan yehi karo", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "nahi chhodna isko", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "sahi choice hai", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "phir kar dena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "ab mat chhuna", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "haan poora karo", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/1", "src": "llm"}
+{"text": "Gem haan yeh theek rahega", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "nahi woh mat lena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "jaari rakhoge kya", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "zara isko skip karo", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "haan mujhe yeh chahiye", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "nahi jaise hai waise", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "lo yeh wala", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "idea hata do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "chalega haan yeh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "hmm woh nahi lena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "jaari rakhna uh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "isko chhod dena haan", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "yeh wala chahiye", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "jaise hai rehne do er", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "yeh wala le lena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "haan sahi hai yeh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "nahi galat choice", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "aage chalte raho", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "skip kar dena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "pasand aa gaya", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "jaise tha rehne do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "haan pakad lena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "haan yeh mere liye theek", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "nahi woh wala nahi", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "yahan se aage badho", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "woh idea hatao", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "yeh option chahiye", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "jaise hai waise chhod do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "usi ko le lo", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "idea ko chhod do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/2", "src": "llm"}
+{"text": "bilkul haan yeh uh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "hmm kabhi nahi yeh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "haan le lena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "nahi hata dena", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "bilkul le lo yeh", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "chhod do soch ke", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "haan woh pakad lo", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "Gem haan yeh pakad lo", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "soch ke chhod do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "zara woh hata do", "lang": "hinglish", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hinglish/3", "src": "llm"}
+{"text": "हाँ यह कर दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "नहीं अकेला छोड़ दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "इसी के साथ आगे बढ़ो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "मेरी हाँ है इस पर", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "मेरा इनकार है", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "चलते रहो जेम", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "अभी रोक दो इसको", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "जेम हाँ कर दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "नहीं छोड़ देना इसको", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "आगे बढ़ जाओगे", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "ज़रा मत करना यह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "हाँ मुझे मंजूर है", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "नहीं मुझे मंजूर नहीं", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "आगे बढ़ जाओ जेम", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "सोच को रोक दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "कर दो हाँ यह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "हम्म छोड़ दो नहीं", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "बढ़ो आगे ओह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "करना मत हाँ", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "ठीक लग रहा", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "मना है मेरा अरे", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "आगे जाओ मतलब", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "हाँ यही करो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "नहीं छोड़ना इसको", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "सही चॉइस है", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "फिर कर देना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "अब मत छूना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "हाँ पूरा करो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/1", "src": "llm"}
+{"text": "जेम हाँ यह चलेगा", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "नहीं वह मत लेना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "जारी रखोगे क्या", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "ज़रा इसको स्किप करो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "हाँ मुझे यह चाहिए", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "नहीं जैसे है वैसे", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "लो यह वाला", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "आइडिया हटा दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "चलेगा हाँ यह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "हम्म वह नहीं लेना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "जारी रखना ओह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "इसको छोड़ देना हाँ", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "यह वाला चाहिए", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "जैसे है रहने दो अरे", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "यह वाला ले लेना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "हाँ सही है यह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "नहीं गलत चॉइस", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "आगे चलते रहो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "स्किप कर देना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "पसंद आ गया", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "जैसे था रहने दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "हाँ पकड़ लेना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "हाँ यह मेरे लिए ठीक", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "नहीं वह वाला नहीं", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "यहां से आगे बढ़ो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "वह आइडिया हटाओ", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "यह ऑप्शन चाहिए", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "जैसे है वैसे छोड़ दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "उसी को ले लो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "आइडिया को छोड़ दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/2", "src": "llm"}
+{"text": "बिल्कुल हाँ यह ओह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "stt", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "हम्म कभी नहीं यह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "stt", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "हाँ ले लेना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "followup", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "नहीं हटा देना", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "followup", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "बिल्कुल ले लो यह", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "छोड़ दो सोच के", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "direct", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "हाँ वह पकड़ लो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "direct", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "जेम हाँ यह पकड़ लो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "yes"}, "style": "polite", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "सोच के छोड़ दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "ज़रा वह हटा दो", "lang": "hi", "intent": "dialog.answer", "slots": {"answer": "no"}, "style": "polite", "batch": "dialog.answer/hi/3", "src": "llm"}
+{"text": "How full is the battery", "lang": "en", "intent": "ev.status", "slots": {"what": "soc"}, "style": "direct", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "How much distance is left in the battery", "lang": "en", "intent": "ev.status", "slots": {"what": "range"}, "style": "direct", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Tell me if charging has started", "lang": "en", "intent": "ev.status", "slots": {"what": "charging"}, "style": "direct", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Tell me the charger power", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "direct", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Tell me the charge current", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "direct", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Tell me the charge voltage", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_voltage"}, "style": "direct", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Gem when will the pack be full", "lang": "en", "intent": "ev.status", "slots": {"what": "eta"}, "style": "polite", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Please how healthy is the battery", "lang": "en", "intent": "ev.status", "slots": {"what": "soh"}, "style": "polite", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Could you check if the pack is hot", "lang": "en", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "polite", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Zara how much energy have we used", "lang": "en", "intent": "ev.status", "slots": {"what": "energy"}, "style": "polite", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Would you say what this charge costs", "lang": "en", "intent": "ev.status", "slots": {"what": "cost"}, "style": "polite", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Kindly check the twelve volt battery", "lang": "en", "intent": "ev.status", "slots": {"what": "12v"}, "style": "polite", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "regen kitna hai", "lang": "en", "intent": "ev.status", "slots": {"what": "regen"}, "style": "stt", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "hmm plug laga hai", "lang": "en", "intent": "ev.status", "slots": {"what": "connector"}, "style": "stt", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "pack ka voltage uh", "lang": "en", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "stt", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "current kitna aa raha", "lang": "en", "intent": "ev.status", "slots": {"what": "current"}, "style": "stt", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "capacity kitni hai haan", "lang": "en", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "stt", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "motor kitna garam er", "lang": "en", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "stt", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "How hot is the inverter", "lang": "en", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "question", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "What percent is the pack at", "lang": "en", "intent": "ev.status", "slots": {"what": "soc"}, "style": "question", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "How far can we still go", "lang": "en", "intent": "ev.status", "slots": {"what": "range"}, "style": "question", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Has charging begun", "lang": "en", "intent": "ev.status", "slots": {"what": "charging"}, "style": "question", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "How long until it is full", "lang": "en", "intent": "ev.status", "slots": {"what": "eta"}, "style": "question", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Is the battery running warm", "lang": "en", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "question", "batch": "ev.status/en/1", "src": "llm"}
+{"text": "Gem how strong is the regen", "lang": "en", "intent": "ev.status", "slots": {"what": "regen"}, "style": "polite", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Please see if the plug is in", "lang": "en", "intent": "ev.status", "slots": {"what": "connector"}, "style": "polite", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Could you tell me the pack voltage", "lang": "en", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "polite", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Zara what current are we pulling", "lang": "en", "intent": "ev.status", "slots": {"what": "current"}, "style": "polite", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Would you tell me the pack size", "lang": "en", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "polite", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Kindly check the motor heat", "lang": "en", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "polite", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "inverter garam hai uh", "lang": "en", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "stt", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "hmm kitna percent pada", "lang": "en", "intent": "ev.status", "slots": {"what": "soc"}, "style": "stt", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "kitne kilometre bache", "lang": "en", "intent": "ev.status", "slots": {"what": "range"}, "style": "stt", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "charge shuru hua haan", "lang": "en", "intent": "ev.status", "slots": {"what": "charging"}, "style": "stt", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "kab tak full hoga er", "lang": "en", "intent": "ev.status", "slots": {"what": "eta"}, "style": "stt", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "pack garam hai matlab", "lang": "en", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "stt", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Is the inverter running hot", "lang": "en", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "question", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "What percent are we sitting at", "lang": "en", "intent": "ev.status", "slots": {"what": "soc"}, "style": "question", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "How many kilometres remain", "lang": "en", "intent": "ev.status", "slots": {"what": "range"}, "style": "question", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Is the car taking a charge", "lang": "en", "intent": "ev.status", "slots": {"what": "charging"}, "style": "question", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "How soon is a full pack", "lang": "en", "intent": "ev.status", "slots": {"what": "eta"}, "style": "question", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Is the pack warmer than usual", "lang": "en", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "question", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Read the regen strength", "lang": "en", "intent": "ev.status", "slots": {"what": "regen"}, "style": "direct", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "See if the plug is seated", "lang": "en", "intent": "ev.status", "slots": {"what": "connector"}, "style": "direct", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Read the pack voltage", "lang": "en", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "direct", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Read the current we are pulling", "lang": "en", "intent": "ev.status", "slots": {"what": "current"}, "style": "direct", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Tell me the pack capacity", "lang": "en", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "direct", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "Check how hot the motor is", "lang": "en", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "direct", "batch": "ev.status/en/2", "src": "llm"}
+{"text": "charger ki power uh", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "stt", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "hmm charge ka current", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "stt", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "What power is the charger giving", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "question", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "How many amps is the charger", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "question", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "Read the charger power", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "direct", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "Read the charger amps", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "direct", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "Gem please read the charger voltage", "lang": "en", "intent": "ev.status", "slots": {"what": "charge_voltage"}, "style": "polite", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "Could you read the energy used", "lang": "en", "intent": "ev.status", "slots": {"what": "energy"}, "style": "polite", "batch": "ev.status/en/3", "src": "llm"}
+{"text": "battery kitni bhari hai batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "soc"}, "style": "direct", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "kitne kilometre bache hain batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "range"}, "style": "direct", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "charging shuru hui hai batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charging"}, "style": "direct", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "charger ki power batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "direct", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "charge ka current batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "direct", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "charge ka voltage batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_voltage"}, "style": "direct", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Gem pack kab full hoga", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "eta"}, "style": "polite", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "battery kitni fit hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "soh"}, "style": "polite", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "pack garam hai kya dekho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "polite", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "zara kitni energy use hui", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "energy"}, "style": "polite", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "is charge ka kharcha batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "cost"}, "style": "polite", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "chhoti battery ka haal dekho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "12v"}, "style": "polite", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "regen kitna strong", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "regen"}, "style": "stt", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "hmm plug laga hai kya", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "connector"}, "style": "stt", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "pack voltage batao uh", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "stt", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "current kitna kheench rahe", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "current"}, "style": "stt", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "capacity kitni padi hai haan", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "stt", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "motor garam hai er", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "stt", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Inverter kitna garam hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "question", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Pack kitne percent pe hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "soc"}, "style": "question", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Abhi kitni door ja sakte", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "range"}, "style": "question", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Charge lag raha hai kya", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charging"}, "style": "question", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Full hone mein kitni der", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "eta"}, "style": "question", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Battery garam to nahi pad rahi", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "question", "batch": "ev.status/hinglish/1", "src": "llm"}
+{"text": "Gem regen kitna zor ka hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "regen"}, "style": "polite", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "plug andar hai kya dekho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "connector"}, "style": "polite", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "pack ka voltage padh do", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "polite", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "zara kitna current kheench rahe", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "current"}, "style": "polite", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "pack ka size bata doge", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "polite", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "motor ki garmi dekho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "polite", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "inverter ki garmi uh", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "stt", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "hmm percent kitna pada", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "soc"}, "style": "stt", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "kilometre kitne bache", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "range"}, "style": "stt", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "charge lag gaya haan", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charging"}, "style": "stt", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "kab tak bharega er", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "eta"}, "style": "stt", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "pack garam pad raha matlab", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "stt", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "Inverter garam chal raha hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "question", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "Hum kitne percent pe hain", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "soc"}, "style": "question", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "Kilometre kitne reh gaye", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "range"}, "style": "question", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "Gaadi charge le rahi hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charging"}, "style": "question", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "Full pack kab aayega", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "eta"}, "style": "question", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "Pack aam se zyada garam hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "question", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "regen ka zor batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "regen"}, "style": "direct", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "plug baitha hai dekho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "connector"}, "style": "direct", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "pack ka voltage do", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "direct", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "jo current kheench rahe woh batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "current"}, "style": "direct", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "pack ki capacity batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "direct", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "motor kitna garam hai dekho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "direct", "batch": "ev.status/hinglish/2", "src": "llm"}
+{"text": "charger power kitni uh", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "stt", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "hmm charger ke amp", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "stt", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "Charger kitni power de raha", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "question", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "Charger kitne amp pe hai", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "question", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "charger ki power padho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "direct", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "charger ke amp padho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "direct", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "Gem charger ka voltage padho", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "charge_voltage"}, "style": "polite", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "use hui energy batao", "lang": "hinglish", "intent": "ev.status", "slots": {"what": "energy"}, "style": "polite", "batch": "ev.status/hinglish/3", "src": "llm"}
+{"text": "बैटरी कितनी भरी है बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "soc"}, "style": "direct", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "कितने किलोमीटर बचे हैं बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "range"}, "style": "direct", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "चार्जिंग शुरू हुई है बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "charging"}, "style": "direct", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "चार्जर की पावर बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "direct", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "चार्ज का करंट बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "direct", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "चार्ज का वोल्टेज बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_voltage"}, "style": "direct", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "जेम पैक कब फुल होगा", "lang": "hi", "intent": "ev.status", "slots": {"what": "eta"}, "style": "polite", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "बैटरी कितनी फिट है", "lang": "hi", "intent": "ev.status", "slots": {"what": "soh"}, "style": "polite", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "पैक गर्म है क्या देखो", "lang": "hi", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "polite", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "ज़रा कितनी एनर्जी यूज़ हुई", "lang": "hi", "intent": "ev.status", "slots": {"what": "energy"}, "style": "polite", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "इस चार्ज का खर्च बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "cost"}, "style": "polite", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "छोटी बैटरी का हाल देखो", "lang": "hi", "intent": "ev.status", "slots": {"what": "12v"}, "style": "polite", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "रीजेन कितना स्ट्रॉन्ग", "lang": "hi", "intent": "ev.status", "slots": {"what": "regen"}, "style": "stt", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "हम्म प्लग लगा है क्या", "lang": "hi", "intent": "ev.status", "slots": {"what": "connector"}, "style": "stt", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "पैक वोल्टेज बताओ ओह", "lang": "hi", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "stt", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "करंट कितना खींच रहे", "lang": "hi", "intent": "ev.status", "slots": {"what": "current"}, "style": "stt", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "कैपेसिटी कितनी पड़ी है हाँ", "lang": "hi", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "stt", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "मोटर गर्म है अरे", "lang": "hi", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "stt", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "इन्वर्टर कितना गर्म है", "lang": "hi", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "question", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "पैक कितने परसेंट पर है", "lang": "hi", "intent": "ev.status", "slots": {"what": "soc"}, "style": "question", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "अभी कितनी दूर जा सकते", "lang": "hi", "intent": "ev.status", "slots": {"what": "range"}, "style": "question", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "चार्ज लग रहा है क्या", "lang": "hi", "intent": "ev.status", "slots": {"what": "charging"}, "style": "question", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "फुल होने में कितनी देर", "lang": "hi", "intent": "ev.status", "slots": {"what": "eta"}, "style": "question", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "बैटरी गर्म तो नहीं पड़ रही", "lang": "hi", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "question", "batch": "ev.status/hi/1", "src": "llm"}
+{"text": "जेम रीजेन कितना ज़ोर का है", "lang": "hi", "intent": "ev.status", "slots": {"what": "regen"}, "style": "polite", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "प्लग अंदर है क्या देखो", "lang": "hi", "intent": "ev.status", "slots": {"what": "connector"}, "style": "polite", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "पैक का वोल्टेज पढ़ दो", "lang": "hi", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "polite", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "ज़रा कितना करंट खींच रहे", "lang": "hi", "intent": "ev.status", "slots": {"what": "current"}, "style": "polite", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "पैक का साइज़ बता दोगे", "lang": "hi", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "polite", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "मोटर की गर्मी देखो", "lang": "hi", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "polite", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "इन्वर्टर की गर्मी ओह", "lang": "hi", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "stt", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "हम्म परसेंट कितना पड़ा", "lang": "hi", "intent": "ev.status", "slots": {"what": "soc"}, "style": "stt", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "किलोमीटर कितने बचे", "lang": "hi", "intent": "ev.status", "slots": {"what": "range"}, "style": "stt", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "चार्ज लग गया हाँ", "lang": "hi", "intent": "ev.status", "slots": {"what": "charging"}, "style": "stt", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "कब तक भरेगा अरे", "lang": "hi", "intent": "ev.status", "slots": {"what": "eta"}, "style": "stt", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "पैक गर्म पड़ रहा मतलब", "lang": "hi", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "stt", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "इन्वर्टर गर्म चल रहा है", "lang": "hi", "intent": "ev.status", "slots": {"what": "inverter_temp"}, "style": "question", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "हम कितने परसेंट पर हैं", "lang": "hi", "intent": "ev.status", "slots": {"what": "soc"}, "style": "question", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "किलोमीटर कितने रह गए", "lang": "hi", "intent": "ev.status", "slots": {"what": "range"}, "style": "question", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "गाड़ी चार्ज ले रही है", "lang": "hi", "intent": "ev.status", "slots": {"what": "charging"}, "style": "question", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "फुल पैक कब आएगा", "lang": "hi", "intent": "ev.status", "slots": {"what": "eta"}, "style": "question", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "पैक आम से ज़्यादा गर्म है", "lang": "hi", "intent": "ev.status", "slots": {"what": "temperature"}, "style": "question", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "रीजेन का ज़ोर बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "regen"}, "style": "direct", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "प्लग बैठा है देखो", "lang": "hi", "intent": "ev.status", "slots": {"what": "connector"}, "style": "direct", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "पैक का वोल्टेज दो", "lang": "hi", "intent": "ev.status", "slots": {"what": "voltage"}, "style": "direct", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "जो करंट खींच रहे वह बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "current"}, "style": "direct", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "पैक की कैपेसिटी बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "capacity"}, "style": "direct", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "मोटर कितना गर्म है देखो", "lang": "hi", "intent": "ev.status", "slots": {"what": "motor_temp"}, "style": "direct", "batch": "ev.status/hi/2", "src": "llm"}
+{"text": "चार्जर पावर कितनी ओह", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "stt", "batch": "ev.status/hi/3", "src": "llm"}
+{"text": "हम्म चार्जर के एंप", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "stt", "batch": "ev.status/hi/3", "src": "llm"}
+{"text": "चार्जर कितनी पावर दे रहा", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "question", "batch": "ev.status/hi/3", "src": "llm"}
+{"text": "चार्जर कितने एंप पर है", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "question", "batch": "ev.status/hi/3", "src": "llm"}
+{"text": "चार्जर की पावर पढ़ो", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_power"}, "style": "direct", "batch": "ev.status/hi/3", "src": "llm"}
+{"text": "चार्जर के एंप पढ़ो", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_current"}, "style": "direct", "batch": "ev.status/hi/3", "src": "llm"}
+{"text": "जेम चार्जर का वोल्टेज पढ़ो", "lang": "hi", "intent": "ev.status", "slots": {"what": "charge_voltage"}, "style": "polite", "batch": "ev.status/hi/3", "src": "llm"}
+{"text": "यूज़ हुई एनर्जी बताओ", "lang": "hi", "intent": "ev.status", "slots": {"what": "energy"}, "style": "polite", "batch": "ev.status/hi/3", "src": "llm"}
