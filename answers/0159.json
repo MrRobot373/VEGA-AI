@@ -1,0 +1,14 @@
+{
+  "app.close/hi/3": [
+    {"text": "प्लेलिस्ट अब सो जाए ओह", "style": "stt", "slots": {"app": "spotify"}},
+    {"text": "हम्म वेब से निकल", "style": "stt", "slots": {"app": "other"}},
+    {"text": "गाने को आराम मत दो", "style": "negation", "slots": {}},
+    {"text": "वीडियो को मत रोकना रहने दो", "style": "negation", "slots": {}},
+    {"text": "गाने वाले को आराम दो", "style": "direct", "slots": {"app": "spotify"}},
+    {"text": "उस वेब पेज से बाहर", "style": "direct", "slots": {"app": "other"}},
+    {"text": "मैप्स छोड़ दो रास्ता पता है", "style": "direct", "slots": {"app": "maps"}},
+    {"text": "जेम गाने को सुला दो", "style": "polite", "slots": {"app": "spotify"}},
+    {"text": "उस पेज से निकल जाओ", "style": "polite", "slots": {"app": "other"}},
+    {"text": "ज़रा मैप्स छोड़ दो ना", "style": "polite", "slots": {"app": "maps"}}
+  ]
+}

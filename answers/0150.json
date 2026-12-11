@@ -1,0 +1,14 @@
+{
+  "msg.read/hi/3": [
+    {"text": "पूरा इनबॉक्स अभी ओह", "style": "stt", "slots": {}},
+    {"text": "हम्म व्हाट्सऐप माँ का", "style": "stt", "slots": {"app": "whatsapp"}},
+    {"text": "ऑफिस का टेक्स्ट आया क्या", "style": "stt", "slots": {"app": "sms"}},
+    {"text": "ग्रुप में कुछ है", "style": "question", "slots": {}},
+    {"text": "बॉस का व्हाट्सऐप है", "style": "question", "slots": {"app": "whatsapp"}},
+    {"text": "ग्रुप चैट सुना दो", "style": "direct", "slots": {}},
+    {"text": "बॉस का एसएमएस पढ़ो", "style": "direct", "slots": {"app": "sms"}},
+    {"text": "जेम ग्रुप की बात सुनाओ", "style": "polite", "slots": {}},
+    {"text": "ज़रा कबीर का टेलीग्राम", "style": "polite", "slots": {"app": "telegram"}},
+    {"text": "कोई भी नया पिंग पढ़ो", "style": "polite", "slots": {"app": "any"}}
+  ]
+}

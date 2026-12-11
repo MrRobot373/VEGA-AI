@@ -1,0 +1,14 @@
+{
+  "privacy.set/hi/3": [
+    {"text": "आवाज़ बंद करो ओह", "style": "stt", "slots": {"mode": "on"}},
+    {"text": "हम्म टेक्स्ट घोषित करो", "style": "stt", "slots": {"mode": "off"}},
+    {"text": "पहले पूछो हाँ", "style": "stt", "slots": {"mode": "ask"}},
+    {"text": "इनबॉक्स की आवाज़ बंद", "style": "stt", "slots": {"mode": "on"}},
+    {"text": "इनबॉक्स की आवाज़ हटाओ", "style": "direct", "slots": {"mode": "on"}},
+    {"text": "नए टेक्स्ट घोषित करो", "style": "direct", "slots": {"mode": "off"}},
+    {"text": "हर एक से पहले पूछो", "style": "direct", "slots": {"mode": "ask"}},
+    {"text": "जेम इनबॉक्स चुप कर दो", "style": "polite", "slots": {"mode": "on"}},
+    {"text": "नए वाले अनाउंस कर दो", "style": "polite", "slots": {"mode": "off"}},
+    {"text": "ज़रा पहले पूछ लेना", "style": "polite", "slots": {"mode": "ask"}}
+  ]
+}

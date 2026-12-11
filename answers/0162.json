@@ -1,0 +1,14 @@
+{
+  "screen.brightness/hi/3": [
+    {"text": "कांच पांच ओह", "style": "stt", "slots": {"value": 5}},
+    {"text": "हम्म साफ पैंसठ", "style": "stt", "slots": {"value": 65}},
+    {"text": "पैंतालीस पर सीधा", "style": "absolute", "slots": {"value": 45}},
+    {"text": "बैकलाइट बिल्कुल बंद", "style": "absolute", "slots": {"value": 0}},
+    {"text": "रात के लिए नरम", "style": "relative", "slots": {"direction": "down"}},
+    {"text": "सुरंग में तेज़ चाहिए", "style": "relative", "slots": {"direction": "up"}},
+    {"text": "आंख से पानी आ रहा", "style": "feeling", "slots": {}},
+    {"text": "सड़क पढ़ नहीं पा रहा", "style": "feeling", "slots": {}},
+    {"text": "पैनल को काटो नीचे", "style": "direct", "slots": {"direction": "down"}},
+    {"text": "जेम पैनल बारह पर", "style": "polite", "slots": {"value": 12}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "msg.followup/hi/3": [
+    {"text": "ड्राफ्ट रद्द करो ओह", "style": "stt", "slots": {"op": "cancel"}},
+    {"text": "हम्म फिर से सुनाओ", "style": "stt", "slots": {"op": "read_back"}},
+    {"text": "हाँ खत छोड़ दो", "style": "followup", "slots": {"op": "send"}},
+    {"text": "नहीं रद्द कर दो", "style": "followup", "slots": {"op": "cancel"}},
+    {"text": "अभी मत छोड़ना", "style": "negation", "slots": {"op": "cancel"}},
+    {"text": "मत रद्द करना भेज दो", "style": "negation", "slots": {"op": "send"}},
+    {"text": "यहां से खत छोड़ दो", "style": "direct", "slots": {"op": "send"}},
+    {"text": "दूसरा वाक्य लिख दो", "style": "direct", "slots": {"op": "edit"}},
+    {"text": "जेम यह लिखा हुआ मिटा दो", "style": "polite", "slots": {"op": "cancel"}},
+    {"text": "ज़रा टेलीग्राम पर डाल दो", "style": "polite", "slots": {"op": "change_channel", "channel": "telegram"}}
+  ]
+}
