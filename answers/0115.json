@@ -1,0 +1,14 @@
+{
+  "nav.saved/hi/3": [
+    {"text": "यहां से घर चलो प्लीज़", "style": "stt", "slots": {"place": "home"}},
+    {"text": "हम्म मकान वापस चलो", "style": "stt", "slots": {"place": "home"}},
+    {"text": "यहां से ऑफिस चलो प्लीज़", "style": "stt", "slots": {"place": "office"}},
+    {"text": "अरे काम वापस चलो", "style": "stt", "slots": {"place": "office"}},
+    {"text": "गाड़ी का रूट घर करो", "style": "direct", "slots": {"place": "home"}},
+    {"text": "गाड़ी का रूट काम करो", "style": "direct", "slots": {"place": "office"}},
+    {"text": "मैप पर घर दिखाओ", "style": "direct", "slots": {"place": "home"}},
+    {"text": "जेम प्लीज़ घर की तरफ चलो", "style": "polite", "slots": {"place": "home"}},
+    {"text": "प्लीज़ गाड़ी काम की तरफ करो", "style": "polite", "slots": {"place": "office"}},
+    {"text": "ज़रा मेरा ऑफिस दिखाओ ना", "style": "polite", "slots": {"place": "office"}}
+  ]
+}

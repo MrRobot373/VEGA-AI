@@ -1,0 +1,44 @@
+{
+  "media.audio_settings/en/1": [
+    {"text": "Put the bass on 4", "style": "direct", "slots": {"setting": "bass", "value": 4}},
+    {"text": "Treble to 6 now", "style": "direct", "slots": {"setting": "treble", "value": 6}},
+    {"text": "Set the balance to minus 3", "style": "direct", "slots": {"setting": "balance", "value": -3}},
+    {"text": "Put the fader on 2", "style": "direct", "slots": {"setting": "fader", "value": 2}},
+    {"text": "Gem please bass minus 2", "style": "polite", "slots": {"setting": "bass", "value": -2}},
+    {"text": "Could you set treble to 8", "style": "polite", "slots": {"setting": "treble", "value": 8}},
+    {"text": "Zara balance on 5 na", "style": "polite", "slots": {"setting": "balance", "value": 5}},
+    {"text": "Please fader minus 4", "style": "polite", "slots": {"setting": "fader", "value": -4}},
+    {"text": "bass at seven please", "style": "stt", "slots": {"setting": "bass", "value": 7}},
+    {"text": "hmm treble minus one", "style": "stt", "slots": {"setting": "treble", "value": -1}},
+    {"text": "balance minus six uh", "style": "stt", "slots": {"setting": "balance", "value": -6}},
+    {"text": "fader to nine haan", "style": "stt", "slots": {"setting": "fader", "value": 9}}
+  ],
+  "media.audio_settings/hinglish/1": [
+    {"text": "bass 4 pe rakh do", "style": "direct", "slots": {"setting": "bass", "value": 4}},
+    {"text": "treble 6 kar do abhi", "style": "direct", "slots": {"setting": "treble", "value": 6}},
+    {"text": "balance minus 3 karo", "style": "direct", "slots": {"setting": "balance", "value": -3}},
+    {"text": "fader 2 pe set karo", "style": "direct", "slots": {"setting": "fader", "value": 2}},
+    {"text": "please bass ko minus 2 karo", "style": "polite", "slots": {"setting": "bass", "value": -2}},
+    {"text": "zara treble 8 kar do na", "style": "polite", "slots": {"setting": "treble", "value": 8}},
+    {"text": "please balance 5 pe lao", "style": "polite", "slots": {"setting": "balance", "value": 5}},
+    {"text": "kindly fader minus 4", "style": "polite", "slots": {"setting": "fader", "value": -4}},
+    {"text": "bass saat pe please", "style": "stt", "slots": {"setting": "bass", "value": 7}},
+    {"text": "hmm treble minus ek", "style": "stt", "slots": {"setting": "treble", "value": -1}},
+    {"text": "balance minus chhe uh", "style": "stt", "slots": {"setting": "balance", "value": -6}},
+    {"text": "fader nau pe haan", "style": "stt", "slots": {"setting": "fader", "value": 9}}
+  ],
+  "media.audio_settings/hi/1": [
+    {"text": "बेस 4 पर रख दो", "style": "direct", "slots": {"setting": "bass", "value": 4}},
+    {"text": "ट्रेबल 6 कर दो अभी", "style": "direct", "slots": {"setting": "treble", "value": 6}},
+    {"text": "बैलेंस माइनस 3 करो", "style": "direct", "slots": {"setting": "balance", "value": -3}},
+    {"text": "फेडर 2 पर सेट करो", "style": "direct", "slots": {"setting": "fader", "value": 2}},
+    {"text": "जेम प्लीज़ बेस माइनस 2", "style": "polite", "slots": {"setting": "bass", "value": -2}},
+    {"text": "ज़रा ट्रेबल 8 कर दो ना", "style": "polite", "slots": {"setting": "treble", "value": 8}},
+    {"text": "प्लीज़ बैलेंस 5 पर लाओ", "style": "polite", "slots": {"setting": "balance", "value": 5}},
+    {"text": "कृपया फेडर माइनस 4", "style": "polite", "slots": {"setting": "fader", "value": -4}},
+    {"text": "बेस सात पर प्लीज़", "style": "stt", "slots": {"setting": "bass", "value": 7}},
+    {"text": "हम्म ट्रेबल माइनस एक", "style": "stt", "slots": {"setting": "treble", "value": -1}},
+    {"text": "बैलेंस माइनस छह अरे", "style": "stt", "slots": {"setting": "balance", "value": -6}},
+    {"text": "फेडर नौ पर हाँ", "style": "stt", "slots": {"setting": "fader", "value": 9}}
+  ]
+}

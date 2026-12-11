@@ -1,0 +1,41 @@
+{
+  "media.source/hi/1": [
+    {"text": "एफएम रेडियो शुरू करो", "style": "direct", "slots": {"source": "fm"}},
+    {"text": "एफएम 91 दशमलव 1 लगाओ", "style": "direct", "slots": {"source": "fm", "frequency": 91.1}},
+    {"text": "93 दशमलव 5 पर एफएम करो", "style": "direct", "slots": {"source": "fm", "frequency": 93.5}},
+    {"text": "ब्लूटूथ पर स्विच करो", "style": "direct", "slots": {"source": "bluetooth"}},
+    {"text": "यूएसबी से गाने चलाओ", "style": "direct", "slots": {"source": "usb"}},
+    {"text": "पॉडकास्ट शुरू कर दो", "style": "direct", "slots": {"source": "podcast"}},
+    {"text": "डीएबी रेडियो खोलो", "style": "direct", "slots": {"source": "dab"}},
+    {"text": "स्ट्रीमिंग पर चले जाओ", "style": "direct", "slots": {"source": "stream"}},
+    {"text": "एफएम 104 दशमलव 8 करो", "style": "direct", "slots": {"source": "fm", "frequency": 104.8}},
+    {"text": "फोन से ब्लूटूथ चलाओ", "style": "direct", "slots": {"source": "bluetooth"}},
+    {"text": "जेम प्लीज़ रेडियो चालू कर दो", "style": "polite", "slots": {"source": "fm"}},
+    {"text": "ज़रा 98 दशमलव 3 लगाओ", "style": "polite", "slots": {"source": "fm", "frequency": 98.3}},
+    {"text": "ब्लूटूथ चालू कर दोगे क्या", "style": "polite", "slots": {"source": "bluetooth"}},
+    {"text": "प्लीज़ पेन ड्राइव लगा दो", "style": "polite", "slots": {"source": "usb"}},
+    {"text": "कृपया पॉडकास्ट चालू करो जेम", "style": "polite", "slots": {"source": "podcast"}},
+    {"text": "डीएबी खोल दोगे प्लीज़", "style": "polite", "slots": {"source": "dab"}},
+    {"text": "प्लीज़ स्ट्रीमिंग पर ले चलो", "style": "polite", "slots": {"source": "stream"}},
+    {"text": "जेम एफएम 102 दशमलव 8 कर दो", "style": "polite", "slots": {"source": "fm", "frequency": 102.8}},
+    {"text": "यूएसबी के गाने चला दोगे", "style": "polite", "slots": {"source": "usb"}},
+    {"text": "ज़रा रेडियो 94 दशमलव 3 ना", "style": "polite", "slots": {"source": "fm", "frequency": 94.3}},
+    {"text": "एफएम लगा दो प्लीज़", "style": "stt", "slots": {"source": "fm"}},
+    {"text": "हम्म एफएम तिरानवे पर लाओ", "style": "stt", "slots": {"source": "fm", "frequency": 93}},
+    {"text": "ब्लूटूथ फोन से चलाओ", "style": "stt", "slots": {"source": "bluetooth"}},
+    {"text": "अरे यूएसबी से गाना लगाओ", "style": "stt", "slots": {"source": "usb"}},
+    {"text": "पॉडकास्ट लगा दो प्लीज़", "style": "stt", "slots": {"source": "podcast"}},
+    {"text": "डीएबी चालू करो हाँ", "style": "stt", "slots": {"source": "dab"}},
+    {"text": "स्ट्रीमिंग पर जाओ ओह", "style": "stt", "slots": {"source": "stream"}},
+    {"text": "एफएम बानवे दशमलव सात", "style": "stt", "slots": {"source": "fm", "frequency": 92.7}},
+    {"text": "ब्लूटूथ ऑडियो चलाओ मतलब", "style": "stt", "slots": {"source": "bluetooth"}},
+    {"text": "एफएम पर एक सौ एक", "style": "stt", "slots": {"source": "fm", "frequency": 101}}
+  ],
+  "media.source/hi/2": [
+    {"text": "ज़रा पॉडकास्ट चालू कर दो", "style": "polite", "slots": {"source": "podcast"}},
+    {"text": "जेम प्लीज़ यूएसबी लगा दो", "style": "polite", "slots": {"source": "usb"}},
+    {"text": "हम्म ब्लूटूथ ऑन करो", "style": "stt", "slots": {"source": "bluetooth"}},
+    {"text": "डीएबी रेडियो चालू करो", "style": "stt", "slots": {"source": "dab"}},
+    {"text": "स्ट्रीम पर स्विच करो", "style": "direct", "slots": {"source": "stream"}}
+  ]
+}

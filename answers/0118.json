@@ -1,0 +1,14 @@
+{
+  "nav.nearby/hi/3": [
+    {"text": "सर्विस सेंटर ढूंढो प्लीज़", "style": "stt", "slots": {"what": "service_centre"}},
+    {"text": "हम्म टायर की दुकान पास में", "style": "stt", "slots": {"what": "tyre_shop"}},
+    {"text": "शायद तबियत बिगड़ रही है", "style": "feeling", "slots": {}},
+    {"text": "बच्चा बेचैन हो रहा है", "style": "feeling", "slots": {}},
+    {"text": "रेस्टोरेंट कहां है", "style": "question", "slots": {"what": "restaurant"}},
+    {"text": "सर्विस सेंटर है क्या यहां", "style": "question", "slots": {"what": "service_centre"}},
+    {"text": "केमिस्ट अभी ढूंढो", "style": "direct", "slots": {"what": "medical_store"}},
+    {"text": "गाड़ी के लिए चार्जिंग ढूंढो", "style": "direct", "slots": {"what": "ev_charger"}},
+    {"text": "प्लीज़ टायर की दुकान जेम", "style": "polite", "slots": {"what": "tyre_shop"}},
+    {"text": "ज़रा पार्किंग ढूंढ ना", "style": "polite", "slots": {"what": "parking"}}
+  ]
+}
