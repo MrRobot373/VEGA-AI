@@ -1,0 +1,14 @@
+{
+  "ev.charge/hi/3": [
+    {"text": "सेशन खोलो ओह", "style": "stt", "slots": {"state": "on"}},
+    {"text": "हम्म सेशन बंद", "style": "stt", "slots": {"state": "off"}},
+    {"text": "अभी मत भरना", "style": "negation", "slots": {"state": "off"}},
+    {"text": "भरना मत रुकना", "style": "negation", "slots": {"state": "on"}},
+    {"text": "नया सेशन खोल दो", "style": "direct", "slots": {"state": "on"}},
+    {"text": "पुराना सेशन बंद करो", "style": "direct", "slots": {"state": "off"}},
+    {"text": "बिजली काट दो अभी", "style": "direct", "slots": {"state": "off"}},
+    {"text": "जेम नया सेशन चालू करो", "style": "polite", "slots": {"state": "on"}},
+    {"text": "सेशन बंद कर दोगे", "style": "polite", "slots": {"state": "off"}},
+    {"text": "ज़रा बिजली की लाइन काटो", "style": "polite", "slots": {"state": "off"}}
+  ]
+}

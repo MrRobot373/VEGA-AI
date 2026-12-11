@@ -1,0 +1,14 @@
+{
+  "assistant.control/hi/3": [
+    {"text": "मदद दो ओह", "style": "stt", "slots": {"op": "help"}},
+    {"text": "हम्म अपनी लाइन दोहराओ", "style": "stt", "slots": {"op": "repeat"}},
+    {"text": "अनडू करो हाँ", "style": "stt", "slots": {"op": "undo"}},
+    {"text": "हाँ हाथ बताओ", "style": "followup", "slots": {"op": "help"}},
+    {"text": "नहीं वापस करो", "style": "followup", "slots": {"op": "undo"}},
+    {"text": "मुझे हाथ चाहिए यहां", "style": "direct", "slots": {"op": "help"}},
+    {"text": "अपनी लाइन दोहरा दो", "style": "direct", "slots": {"op": "repeat"}},
+    {"text": "आखिरी बदलाव वापस लो", "style": "direct", "slots": {"op": "undo"}},
+    {"text": "जेम हाथ बता दोगी", "style": "polite", "slots": {"op": "help"}},
+    {"text": "ज़रा आखिरी बदलाव वापस", "style": "polite", "slots": {"op": "undo"}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "weather.get/hi/3": [
+    {"text": "मानाली आज कैसा ओह", "style": "stt", "slots": {"place": "मानाली", "day": "today"}},
+    {"text": "हम्म नासिक कल", "style": "stt", "slots": {"place": "नासिक", "day": "tomorrow"}},
+    {"text": "मानाली आज ठंड है क्या", "style": "question", "slots": {"place": "मानाली", "day": "today"}},
+    {"text": "नासिक कल बरसेगा क्या", "style": "question", "slots": {"place": "नासिक", "day": "tomorrow"}},
+    {"text": "मानाली आज का हाल दो", "style": "direct", "slots": {"place": "मानाली", "day": "today"}},
+    {"text": "नासिक कल का मौसम दो", "style": "direct", "slots": {"place": "नासिक", "day": "tomorrow"}},
+    {"text": "जेम मानाली आज बता दो", "style": "polite", "slots": {"place": "मानाली", "day": "today"}},
+    {"text": "नासिक कल देख लो", "style": "polite", "slots": {"place": "नासिक", "day": "tomorrow"}},
+    {"text": "अभी की हवा बता दोगे", "style": "polite", "slots": {"day": "now"}},
+    {"text": "अभी बाहर कैसा है", "style": "question", "slots": {"day": "now"}}
+  ]
+}

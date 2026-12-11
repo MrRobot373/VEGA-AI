@@ -1,0 +1,14 @@
+{
+  "ev.status/hi/3": [
+    {"text": "चार्जर पावर कितनी ओह", "style": "stt", "slots": {"what": "charge_power"}},
+    {"text": "हम्म चार्जर के एंप", "style": "stt", "slots": {"what": "charge_current"}},
+    {"text": "चार्जर कितनी पावर दे रहा", "style": "question", "slots": {"what": "charge_power"}},
+    {"text": "चार्जर कितने एंप पर है", "style": "question", "slots": {"what": "charge_current"}},
+    {"text": "केबल गर्म लग रही", "style": "feeling", "slots": {}},
+    {"text": "शायद कम पड़ रहा है", "style": "feeling", "slots": {}},
+    {"text": "चार्जर की पावर पढ़ो", "style": "direct", "slots": {"what": "charge_power"}},
+    {"text": "चार्जर के एंप पढ़ो", "style": "direct", "slots": {"what": "charge_current"}},
+    {"text": "जेम चार्जर का वोल्टेज पढ़ो", "style": "polite", "slots": {"what": "charge_voltage"}},
+    {"text": "यूज़ हुई एनर्जी बताओ", "style": "polite", "slots": {"what": "energy"}}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "ev.charge_limit/hi/3": [
+    {"text": "पचपन पर छत ओह", "style": "stt", "slots": {"value": 55}},
+    {"text": "हम्म पचासी पर रुकना", "style": "stt", "slots": {"value": 85}},
+    {"text": "पचपन ही छत है", "style": "absolute", "slots": {"value": 55}},
+    {"text": "पचासी पर रुक जाओ", "style": "absolute", "slots": {"value": 85}},
+    {"text": "छत थोड़ी ऊपर", "style": "relative", "slots": {}},
+    {"text": "छत थोड़ी नीचे", "style": "relative", "slots": {}},
+    {"text": "पूरा फुल तक", "style": "extreme", "slots": {}},
+    {"text": "सबसे नीची छत", "style": "extreme", "slots": {}},
+    {"text": "छत पचपन पर लगा दो", "style": "direct", "slots": {"value": 55}},
+    {"text": "जेम पचासी के बाद रोक देना", "style": "polite", "slots": {"value": 85}}
+  ]
+}

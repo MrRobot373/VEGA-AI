@@ -1,0 +1,14 @@
+{
+  "assistant.smalltalk/hi/3": [
+    {"text": "दोपहर की नमस्कार ओह", "style": "stt", "slots": {"kind": "greet"}},
+    {"text": "हम्म समय बताओ", "style": "stt", "slots": {"kind": "time"}},
+    {"text": "अलविदा कह दो", "style": "stt", "slots": {"kind": "bye"}},
+    {"text": "दोपहर मुबारक जेम", "style": "direct", "slots": {"kind": "greet"}},
+    {"text": "समय बता दो अभी", "style": "direct", "slots": {"kind": "time"}},
+    {"text": "अलविदा कह के जाओ", "style": "direct", "slots": {"kind": "bye"}},
+    {"text": "जेम दोपहर की सलाम", "style": "polite", "slots": {"kind": "greet"}},
+    {"text": "अभी का समय बताओ", "style": "polite", "slots": {"kind": "time"}},
+    {"text": "ज़रा अलविदा बोलो", "style": "polite", "slots": {"kind": "bye"}},
+    {"text": "एक पन सुना दो", "style": "polite", "slots": {"kind": "joke"}}
+  ]
+}
