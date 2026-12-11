@@ -20,10 +20,13 @@ ENGINE = HERE.parent
 sys.path.insert(0, str(ENGINE / "scope"))
 import scope as scope_tool  # noqa: E402
 
-PER_STATUS = {"now": 8, "next": 5, "demo": 2}
-EV_BONUS = 4          # the custom car is electric
-NONE_LINES = 40       # not-a-command sentences
-OWN_SHARE = 0.4       # share of "own words" lines
+# About 1,750 lines: 5 parts of ~350, one part per person (60 to 90 minutes each).
+PER_STATUS = {"now": 22, "next": 13, "demo": 5}
+EV_BONUS = 10         # the custom car is electric
+NONE_LINES = 100      # not-a-command sentences
+OWN_SHARE = 0.35      # share of "own words" lines
+# Read lines: 35% Hinglish, 35% Hindi, 30% English.
+LANG_CYCLE = ["hinglish", "hi", "en"] * 6 + ["hinglish", "hi"]
 SEED = 11
 
 
@@ -47,9 +50,9 @@ def main():
         n_own = round(want * OWN_SHARE)
         own = [r for r in pool if english(r)][:n_own]
         used = {id(r) for r in own}
-        read, langs = [], ["hinglish", "hi", "en"]
+        read = []
         for i in range(want - len(own)):
-            lang = langs[i % 3]
+            lang = LANG_CYCLE[(i + rng.randrange(20)) % 20]
             pick = next((r for r in pool if r["lang"] == lang and id(r) not in used), None) \
                 or next((r for r in pool if id(r) not in used), None)
             if pick is None:
@@ -71,11 +74,12 @@ def main():
         groups.setdefault(l["feature"], []).append(l)
     for g in groups.values():
         rng.shuffle(g)
-    order = []
-    while any(groups.values()):
-        for k in sorted(groups, key=lambda _: rng.random()):
-            if groups[k]:
-                order.append(groups[k].pop())
+    # Each feature's lines get evenly spaced positions across the whole list (with a little jitter).
+    keyed = []
+    for g in groups.values():
+        for k, l in enumerate(g):
+            keyed.append(((k + rng.random()) / len(g), l))
+    order = [l for _, l in sorted(keyed, key=lambda x: x[0])]
     for i, l in enumerate(order, 1):
         l["id"] = i
 
@@ -85,6 +89,12 @@ def main():
     out.write_text(html, encoding="utf-8")
     modes = sum(l["mode"] == "own" for l in order)
     print(f"{len(order)} lines ({len(order) - modes} read, {modes} own words) in {out}")
+    size = -(-len(order) // 5)
+    for b in range(5):
+        part = order[b * size:(b + 1) * size]
+        c = {k: sum(1 for l in part if l["mode"] == "read" and l["lang"] == k) for k in ("hinglish", "hi", "en")}
+        print(f"  part {b + 1}: {len(part)} lines | read: Hinglish {c['hinglish']}, Hindi {c['hi']}, English {c['en']} | "
+              f"own words {sum(l['mode'] == 'own' for l in part)} | features {len({l['feature'] for l in part})}")
 
 
 HINGLISH = {"karo", "kar", "kardo", "do", "hai", "hain", "ka", "ki", "ke", "mein", "aaj", "kal", "wala", "wali", "pe", "se",

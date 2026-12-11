@@ -68,7 +68,7 @@
 
 <section id="setup">
   <h1>Vega voice recorder</h1>
-  <p>Each line is one short recording. It takes about 15 minutes for 100 lines. Recordings stay in this browser until you download them.</p>
+  <p>Each line is one short recording. One part is about 350 lines and takes 60 to 90 minutes, with a short break every 100 lines. Recordings stay in this browser until you download them.</p>
   <div class="field"><label for="who">Your name (or short id, like p01)</label><input id="who" autocomplete="off" placeholder="e.g. rahul"></div>
   <div class="field"><label for="block">Which part of the list</label><select id="block"></select></div>
   <div class="field"><label for="speaks">Language you speak most at home</label>
@@ -225,6 +225,10 @@ function show() {
   }
   $("prompt").textContent = l.text;
   const c = clips.get(l.id);
+  if (!c && idx > 0 && idx % 100 === 0) {
+    setStatus(`${idx} lines done: take a 2-minute break, drink some water. If the car changed (AC, music, window), change it at the top.`, "warn");
+    renderList(); $("playBtn").disabled = true; return;
+  }
   $("playBtn").disabled = !c || c.skipped;
   setStatus(c ? (c.skipped ? "Skipped. Press Record to record it anyway." : `Recorded (${c.duration.toFixed(1)} s, ${COND_LABEL[c.condition] || c.condition}). Press Record to do it again.`) : "");
   renderList();
@@ -323,14 +327,16 @@ function crc32(u8) { let c = 0xffffffff; for (let i = 0; i < u8.length; i++) c =
 async function makeZip(files) {   // files: [{name, data: Uint8Array}]
   const enc = new TextEncoder(), parts = [], central = [];
   let offset = 0;
+  const d = new Date(), dosTime = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const dosDate = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
   for (const f of files) {
     const name = enc.encode(f.name), crc = crc32(f.data), size = f.data.length;
     const h = new DataView(new ArrayBuffer(30));
-    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true); h.setUint16(10, dosTime, true); h.setUint16(12, dosDate, true);
     h.setUint32(14, crc, true); h.setUint32(18, size, true); h.setUint32(22, size, true); h.setUint16(26, name.length, true);
     parts.push(h.buffer, name, f.data);
     const c = new DataView(new ArrayBuffer(46));
-    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(12, dosTime, true); c.setUint16(14, dosDate, true);
     c.setUint32(16, crc, true); c.setUint32(20, size, true); c.setUint32(24, size, true); c.setUint16(28, name.length, true); c.setUint32(42, offset, true);
     central.push(c.buffer, name);
     offset += 30 + name.length + size;

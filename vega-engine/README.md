@@ -185,16 +185,20 @@ The model is trained on every feature. Each car then says what it actually has, 
 ## Recording real speech (step 3)
 
 `recorder/vega-recorder.html` is one file that runs in Chrome on a laptop, offline, with no server. It has
-656 lines from the generated sentences, spread so that each of its 5 parts covers every feature:
+1,751 lines from the generated sentences in 5 parts of about 350 (one part per person, 60 to 90 minutes). Every
+part covers every feature with the same mix:
 
-- **Say exactly this** (393 lines): the exact text is known, so Shruti's mistakes can be counted word by word.
-- **Say it in your own words** (263 lines): an English line gives the meaning; the speaker asks the car their
-  own way, in Hindi, Hinglish or English. This is the most realistic speech.
+- **Say exactly this** (about 225 per part: Hinglish, Hindi and English in roughly equal thirds): the exact
+  text is known, so Shruti's mistakes can be counted word by word.
+- **Say it in your own words** (about 125 per part): an English line gives the meaning; the speaker asks the
+  car their own way, in Hindi, Hinglish or English. This is the most realistic speech.
+
+The page suggests a 2-minute break every 100 lines.
 
 How to use it:
 1. Copy the file to a laptop and open it in Chrome. Allow the microphone. If Chrome refuses the microphone
    for a local file, run `python3 -m http.server 8000` in the same folder and open http://localhost:8000/vega-recorder.html.
-2. Each person types their name and picks a part (about 130 lines, 15 to 20 minutes). Set "Right now in the
+2. Each person types their name and picks a part (about 350 lines, 60 to 90 minutes). Set "Right now in the
    car" (quiet, AC on, music on, window open, driving) whenever it changes.
 3. Space starts and stops a recording, Enter goes to the next line, P plays it back, S skips a line someone
    can't say. Everything is saved in the browser, so it is safe to close the page and come back.
