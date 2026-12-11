@@ -10256,3 +10256,1153 @@
 {"text": "जेम गाड़ी की जानकारी खोलो", "lang": "hi", "intent": "settings.open", "slots": {"page": "general"}, "style": "polite", "batch": "settings.open/hi/3", "src": "llm"}
 {"text": "वॉल्यूम वाला पेज दिखाओ", "lang": "hi", "intent": "settings.open", "slots": {"page": "sound"}, "style": "polite", "batch": "settings.open/hi/3", "src": "llm"}
 {"text": "ज़रा वाईफाई नेटवर्क खोलो", "lang": "hi", "intent": "settings.open", "slots": {"page": "wifi"}, "style": "polite", "batch": "settings.open/hi/3", "src": "llm"}
+{"text": "Take me back to the home screen", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Show the main menu", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Go back to the app grid", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Bring up the start screen", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Leave this and show home", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Return to the home page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "I want the home screen back", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Jump back to the main screen", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Put the home page up", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Close this and show the grid", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Gem can you show the home screen", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Please take me back to the main menu", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Could you open the app grid", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Zara bring the start screen back", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Would you take me back to the home page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Kindly leave this page and show home", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Gem I need the home screen again", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Please put the main screen up", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Can you go back to the start page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Zara show me the home page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "home screen pe le chalo", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "hmm main menu dikhao", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "app grid pe jao", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "start screen chahiye uh", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "dashboard wapas lao", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "home page khol do haan", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "is page se bahar niklo", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "main screen lao er", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "shuruat wala page kholo", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "grid pe wapas jao matlab", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/1", "src": "llm"}
+{"text": "Gem please pull me out of this app", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Could you open the home tiles", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Zara this screen is finished for me", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Please show me the app tiles", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Would you step back to the launcher", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Kindly put me on the opening page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Gem open the icons page again", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Can you clear this and show home", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Please bring the launcher back", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Zara move me to the home tiles", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "is app se bahar nikal do", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "hmm home tiles dikhao", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "screen se hat jao", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "saare apps kahan hain uh", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "launcher pe le chalo", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "pehla page khol do haan", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "icons wala page er", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "yeh hata ke home dikhao", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "launcher wapas chahiye", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "home tiles pe jao matlab", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Get me out of this app", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Land on the home tiles", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "I am done with this screen", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Show where all the apps sit", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Back out to the launcher", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Drop me on the first page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Open the icons page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Clear this and show home", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "I want the launcher back", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "Step out to the home tiles", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/2", "src": "llm"}
+{"text": "launcher se nikal ke home uh", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "hmm peeche wali screen dikhao", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "apps ki list chhod do", "lang": "en", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "Back to the first screen", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "Show the screen behind this one", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "Leave the app list", "lang": "en", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "Gem please show the first screen again", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "Could you show the screen behind this", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "Zara get me off the app list", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "Please take me to the opening page", "lang": "en", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/en/3", "src": "llm"}
+{"text": "home screen pe wapas le chalo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "main menu dikha do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "app grid pe chalo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "start screen upar lao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "yeh chhod ke home dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "home page pe laut jao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "mujhe home screen wapas chahiye", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "main screen pe kud jao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "home page khol ke rakho", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "yeh band karke grid dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "Gem home screen dikha doge", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "zara main menu pe le chalo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "app grid khol doge kya", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "start screen wapas la doge", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "home page pe laut jaoge", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "yeh page chhod ke home dikha do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "Gem home screen phir se chahiye", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "main screen upar kar do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "start page pe ja sakte ho", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "zara home page dikha do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "home screen wapas chahiye", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "hmm menu dikha do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "grid pe chalo abhi", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "start screen lao uh", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "home dikha ke ruk jao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "page pe lautna hai haan", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "screen phir se kholo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "home wali screen er", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "shuru wala page kholo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "grid pe jaana hai matlab", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/1", "src": "llm"}
+{"text": "Gem is app se bahar nikaal do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "home tiles pe le chalo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "zara is screen se ho gaya", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "saare apps kahan baithe hain dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "launcher pe wapas jaoge", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "mujhe pehle page pe chhod do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "Gem icons wala page kholo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "yeh hata ke home dikha do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "launcher wapas chahiye mujhe", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "zara home tiles pe le jao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "app se bahar nikaalo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "hmm tiles dikha do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "is screen se bas", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "apps kahan hain uh", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "launcher pe chalo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "pehla page chahiye haan", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "icons khol do er", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "hata ke home lao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "launcher chahiye wapas", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "tiles pe le jao matlab", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "is app se bahar nikaalo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "home tiles dikha do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "is screen se mera ho gaya", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "apps kahan baithe hain dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "launcher pe wapas jao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "pehle page pe chhod do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "icons wala page khol do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "yeh saaf karke home dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "launcher wapas lao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "home tiles pe kadam rakho", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/2", "src": "llm"}
+{"text": "pehli screen khol do uh", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "hmm pichhli screen dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "app list chhod do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "opening page kholo", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "pehli screen pe jao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "is ke peeche wali screen dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "app list se bahar aao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "Gem pehli screen phir se dikhao", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "peeche wali screen dikha doge", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "zara opening page khol do", "lang": "hinglish", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hinglish/3", "src": "llm"}
+{"text": "होम स्क्रीन पर वापस ले चलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "मुख्य मेनू दिखा दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "ऐप ग्रिड पर चलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्क्रीन ऊपर लाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "यह छोड़ के होम दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "होम पेज पर लौट जाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "मुझे होम स्क्रीन वापस चाहिए", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "मुख्य स्क्रीन पर कूद जाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "होम पेज खोल के रखो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "यह बंद करके ग्रिड दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "जेम होम स्क्रीन दिखा दोगे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "ज़रा मुख्य मेनू पर ले चलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "ऐप ग्रिड खोल दोगे क्या", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्क्रीन वापस ला दोगे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "होम पेज पर लौट जाओगे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "यह पेज छोड़ के होम दिखा दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "जेम होम स्क्रीन फिर से चाहिए", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "मुख्य स्क्रीन ऊपर कर दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "स्टार्ट पेज पर जा सकते हो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "ज़रा होम पेज दिखा दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "होम स्क्रीन वापस चाहिए", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "हम्म मेनू दिखा दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "ग्रिड पर चलो अभी", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "स्टार्ट स्क्रीन लाओ ओह", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "होम दिखा के रुक जाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "पेज पर लौटना है हाँ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "स्क्रीन फिर से खोलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "होम वाली स्क्रीन अरे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "शुरु वाला पेज खोलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "ग्रिड पर जाना है मतलब", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/1", "src": "llm"}
+{"text": "जेम इस ऐप से बाहर निकाल दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "होम टाइल्स पर ले चलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "ज़रा इस स्क्रीन से हो गया", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "सारे ऐप कहां बैठे हैं दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "लॉन्चर पर वापस जाओगे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "मुझे पहले पेज पर छोड़ दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "जेम आइकन वाला पेज खोलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "यह हटा के होम दिखा दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "लॉन्चर वापस चाहिए मुझे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "ज़रा होम टाइल्स पर ले जाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "ऐप से बाहर निकालो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "हम्म टाइल्स दिखा दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "इस स्क्रीन से बस", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "ऐप कहां हैं ओह", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "लॉन्चर पर चलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "पहला पेज चाहिए हाँ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "आइकन खोल दो अरे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "हटा के होम लाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "लॉन्चर चाहिए वापस", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "टाइल्स पर ले जाओ मतलब", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "इस ऐप से बाहर निकालो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "होम टाइल्स दिखा दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "इस स्क्रीन से मेरा हो गया", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "ऐप कहां बैठे हैं दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "लॉन्चर पर वापस जाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "पहले पेज पर छोड़ दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "आइकन वाला पेज खोल दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "यह साफ करके होम दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "लॉन्चर वापस लाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "होम टाइल्स पर कदम रखो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/2", "src": "llm"}
+{"text": "पहली स्क्रीन खोल दो ओह", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "हम्म पिछली स्क्रीन दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "ऐप लिस्ट छोड़ दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "शुरुआती पेज खोलो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "stt", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "पहली स्क्रीन पर जाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "इसके पीछे वाली स्क्रीन दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "ऐप लिस्ट से बाहर आओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "direct", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "जेम पहली स्क्रीन फिर से दिखाओ", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "पीछे वाली स्क्रीन दिखा दोगे", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "ज़रा शुरुआती पेज खोल दो", "lang": "hi", "intent": "home.screen", "slots": {}, "style": "polite", "batch": "home.screen/hi/3", "src": "llm"}
+{"text": "Switch the screen to dark mode", "lang": "en", "intent": "display.mode", "slots": {"mode": "dark"}, "style": "direct", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "Turn on the light theme", "lang": "en", "intent": "display.mode", "slots": {"mode": "light"}, "style": "direct", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "Play the showroom demo", "lang": "en", "intent": "display.mode", "slots": {"mode": "demo"}, "style": "direct", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "Show me the inside of the car", "lang": "en", "intent": "display.mode", "slots": {"mode": "interior"}, "style": "direct", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "Gem can you use night colours", "lang": "en", "intent": "display.mode", "slots": {"mode": "dark"}, "style": "polite", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "Please show the bright theme", "lang": "en", "intent": "display.mode", "slots": {"mode": "light"}, "style": "polite", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "Could you start the demo view", "lang": "en", "intent": "display.mode", "slots": {"mode": "demo"}, "style": "polite", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "Zara show the cabin from inside", "lang": "en", "intent": "display.mode", "slots": {"mode": "interior"}, "style": "polite", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "andhera mode laga do", "lang": "en", "intent": "display.mode", "slots": {"mode": "dark"}, "style": "stt", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "hmm light theme chahiye", "lang": "en", "intent": "display.mode", "slots": {"mode": "light"}, "style": "stt", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "demo view chalao uh", "lang": "en", "intent": "display.mode", "slots": {"mode": "demo"}, "style": "stt", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "car ke andar dikhao haan", "lang": "en", "intent": "display.mode", "slots": {"mode": "interior"}, "style": "stt", "batch": "display.mode/en/1", "src": "llm"}
+{"text": "bahar se gaadi dikhao", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "exterior"}, "style": "direct", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "xray jaisa view laga do", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "xray"}, "style": "direct", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "upar se gaadi dikhao", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "top"}, "style": "direct", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "peeche se gaadi dikhao", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "rear"}, "style": "direct", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "Gem bahar wala view kholo", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "exterior"}, "style": "polite", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "zara xray view laga do", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "xray"}, "style": "polite", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "upar se dikha doge kya", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "top"}, "style": "polite", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "relax mode chala doge", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "relax"}, "style": "polite", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "bahar wala view hmm", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "exterior"}, "style": "stt", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "xray laga do uh", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "xray"}, "style": "stt", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "upar se dikhao", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "top"}, "style": "stt", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "relax mode laga do haan", "lang": "hinglish", "intent": "display.mode", "slots": {"mode": "relax"}, "style": "stt", "batch": "display.mode/hinglish/1", "src": "llm"}
+{"text": "स्क्रीन को डार्क मोड पर करो", "lang": "hi", "intent": "display.mode", "slots": {"mode": "dark"}, "style": "direct", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "लाइट थीम चालू करो", "lang": "hi", "intent": "display.mode", "slots": {"mode": "light"}, "style": "direct", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "शोरूम डेमो चलाओ", "lang": "hi", "intent": "display.mode", "slots": {"mode": "demo"}, "style": "direct", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "गाड़ी को अंदर से दिखाओ", "lang": "hi", "intent": "display.mode", "slots": {"mode": "interior"}, "style": "direct", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "जेम रात वाले रंग लगा दो", "lang": "hi", "intent": "display.mode", "slots": {"mode": "dark"}, "style": "polite", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "चमकीली थीम दिखा दो", "lang": "hi", "intent": "display.mode", "slots": {"mode": "light"}, "style": "polite", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "डेमो व्यू शुरू कर दोगे", "lang": "hi", "intent": "display.mode", "slots": {"mode": "demo"}, "style": "polite", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "ज़रा केबिन अंदर से दिखाओ", "lang": "hi", "intent": "display.mode", "slots": {"mode": "interior"}, "style": "polite", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "अंधेरा मोड लगा दो", "lang": "hi", "intent": "display.mode", "slots": {"mode": "dark"}, "style": "stt", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "हम्म लाइट थीम चाहिए", "lang": "hi", "intent": "display.mode", "slots": {"mode": "light"}, "style": "stt", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "डेमो व्यू चलाओ ओह", "lang": "hi", "intent": "display.mode", "slots": {"mode": "demo"}, "style": "stt", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "कार के अंदर दिखाओ हाँ", "lang": "hi", "intent": "display.mode", "slots": {"mode": "interior"}, "style": "stt", "batch": "display.mode/hi/1", "src": "llm"}
+{"text": "Zoom in on the car model", "lang": "en", "intent": "display.view", "slots": {"op": "zoom"}, "style": "direct", "batch": "display.view/en/1", "src": "llm"}
+{"text": "Pull the camera back a bit", "lang": "en", "intent": "display.view", "slots": {"op": "zoom"}, "style": "direct", "batch": "display.view/en/1", "src": "llm"}
+{"text": "Spin the car to the side", "lang": "en", "intent": "display.view", "slots": {"op": "rotate"}, "style": "direct", "batch": "display.view/en/1", "src": "llm"}
+{"text": "Put the camera back to normal", "lang": "en", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "direct", "batch": "display.view/en/1", "src": "llm"}
+{"text": "Gem can you zoom in a little", "lang": "en", "intent": "display.view", "slots": {"op": "zoom"}, "style": "polite", "batch": "display.view/en/1", "src": "llm"}
+{"text": "Please spin it the other way", "lang": "en", "intent": "display.view", "slots": {"op": "rotate"}, "style": "polite", "batch": "display.view/en/1", "src": "llm"}
+{"text": "Could you reset the camera angle", "lang": "en", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "polite", "batch": "display.view/en/1", "src": "llm"}
+{"text": "Zara bring the view back", "lang": "en", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "polite", "batch": "display.view/en/1", "src": "llm"}
+{"text": "car ko bada karo", "lang": "en", "intent": "display.view", "slots": {"op": "zoom"}, "style": "stt", "batch": "display.view/en/1", "src": "llm"}
+{"text": "hmm camera peeche karo", "lang": "en", "intent": "display.view", "slots": {"op": "zoom"}, "style": "stt", "batch": "display.view/en/1", "src": "llm"}
+{"text": "model ko ghumao uh", "lang": "en", "intent": "display.view", "slots": {"op": "rotate"}, "style": "stt", "batch": "display.view/en/1", "src": "llm"}
+{"text": "angle reset kar do haan", "lang": "en", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "stt", "batch": "display.view/en/1", "src": "llm"}
+{"text": "gaadi ko paas le aao", "lang": "hinglish", "intent": "display.view", "slots": {"op": "zoom"}, "style": "direct", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "camera ko door kar do", "lang": "hinglish", "intent": "display.view", "slots": {"op": "zoom"}, "style": "direct", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "model ko ghumake dikhao", "lang": "hinglish", "intent": "display.view", "slots": {"op": "rotate"}, "style": "direct", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "camera wapas seedha karo", "lang": "hinglish", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "direct", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "Gem thoda zoom in kar doge", "lang": "hinglish", "intent": "display.view", "slots": {"op": "zoom"}, "style": "polite", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "zara doosri taraf ghuma do", "lang": "hinglish", "intent": "display.view", "slots": {"op": "rotate"}, "style": "polite", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "camera ka angle reset kar doge", "lang": "hinglish", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "polite", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "view wapas le aao", "lang": "hinglish", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "polite", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "paas le aao gaadi ko", "lang": "hinglish", "intent": "display.view", "slots": {"op": "zoom"}, "style": "stt", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "hmm door karo camera", "lang": "hinglish", "intent": "display.view", "slots": {"op": "zoom"}, "style": "stt", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "ghuma ke dikhao uh", "lang": "hinglish", "intent": "display.view", "slots": {"op": "rotate"}, "style": "stt", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "seedha kar do haan", "lang": "hinglish", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "stt", "batch": "display.view/hinglish/1", "src": "llm"}
+{"text": "गाड़ी के मॉडल को पास दिखाओ", "lang": "hi", "intent": "display.view", "slots": {"op": "zoom"}, "style": "direct", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "कैमरा थोड़ा पीछे करो", "lang": "hi", "intent": "display.view", "slots": {"op": "zoom"}, "style": "direct", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "गाड़ी को साइड में घुमाओ", "lang": "hi", "intent": "display.view", "slots": {"op": "rotate"}, "style": "direct", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "कैमरा वापस सामान्य कर दो", "lang": "hi", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "direct", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "जेम थोड़ा ज़ूम इन कर दोगे", "lang": "hi", "intent": "display.view", "slots": {"op": "zoom"}, "style": "polite", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "ज़रा दूसरी तरफ घुमा दो", "lang": "hi", "intent": "display.view", "slots": {"op": "rotate"}, "style": "polite", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "कैमरा का एंगल रीसेट कर दोगे", "lang": "hi", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "polite", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "व्यू वापस ले आओ", "lang": "hi", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "polite", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "गाड़ी को बड़ा करो", "lang": "hi", "intent": "display.view", "slots": {"op": "zoom"}, "style": "stt", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "हम्म कैमरा पीछे करो", "lang": "hi", "intent": "display.view", "slots": {"op": "zoom"}, "style": "stt", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "मॉडल घुमाओ ओह", "lang": "hi", "intent": "display.view", "slots": {"op": "rotate"}, "style": "stt", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "एंगल रीसेट कर दो हाँ", "lang": "hi", "intent": "display.view", "slots": {"op": "reset_camera"}, "style": "stt", "batch": "display.view/hi/1", "src": "llm"}
+{"text": "Talk a bit slower", "lang": "en", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "direct", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "Turn your voice down", "lang": "en", "intent": "assistant.settings", "slots": {"op": "speech_volume"}, "style": "direct", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "Talk to me in Hindi", "lang": "en", "intent": "assistant.settings", "slots": {"op": "language"}, "style": "direct", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "Save this as my profile", "lang": "en", "intent": "assistant.settings", "slots": {"op": "save_profile"}, "style": "direct", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "Gem can you speak a little faster", "lang": "en", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "polite", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "Please make your voice louder", "lang": "en", "intent": "assistant.settings", "slots": {"op": "speech_volume"}, "style": "polite", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "Could you switch to English", "lang": "en", "intent": "assistant.settings", "slots": {"op": "language"}, "style": "polite", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "Zara use my driving profile", "lang": "en", "intent": "assistant.settings", "slots": {"op": "select_profile"}, "style": "polite", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "thoda dheere bolo", "lang": "en", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "stt", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "pehle kya poocha tha dikhao uh", "lang": "en", "intent": "assistant.settings", "slots": {"op": "history"}, "style": "stt", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "profile save kar do haan", "lang": "en", "intent": "assistant.settings", "slots": {"op": "save_profile"}, "style": "stt", "batch": "assistant.settings/en/1", "src": "llm"}
+{"text": "thodi tez baat karo", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "direct", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "English mein baat karo", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "language"}, "style": "direct", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "driving profile laga do", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "select_profile"}, "style": "direct", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "Gem dheere bol doge kya", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "polite", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "Hindi mein baat karoge", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "language"}, "style": "polite", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "yeh profile save kar doge", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "save_profile"}, "style": "polite", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "tez bolo thoda", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "stt", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "purani baatein dikhao uh", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "history"}, "style": "stt", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "mera profile chuno haan", "lang": "hinglish", "intent": "assistant.settings", "slots": {"op": "select_profile"}, "style": "stt", "batch": "assistant.settings/hinglish/1", "src": "llm"}
+{"text": "थोड़ा धीरे बोलो", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "direct", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "अपनी आवाज़ कम करो", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "speech_volume"}, "style": "direct", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "मुझसे हिंदी में बात करो", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "language"}, "style": "direct", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "इसे मेरी प्रोफाइल बना के रखो", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "save_profile"}, "style": "direct", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "जेम थोड़ा तेज़ बोल दोगे", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "polite", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "अंग्रेज़ी में बात करोगे", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "language"}, "style": "polite", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "ज़रा मेरी ड्राइविंग प्रोफाइल लगाओ", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "select_profile"}, "style": "polite", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "धीरे बोलो थोड़ा", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "speech_rate"}, "style": "stt", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "पहले क्या पूछा था दिखाओ ओह", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "history"}, "style": "stt", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "प्रोफाइल सेव कर दो हाँ", "lang": "hi", "intent": "assistant.settings", "slots": {"op": "save_profile"}, "style": "stt", "batch": "assistant.settings/hi/1", "src": "llm"}
+{"text": "Open the games", "lang": "en", "intent": "media.app", "slots": {"app": "arcade"}, "style": "direct", "batch": "media.app/en/1", "src": "llm"}
+{"text": "Open the web browser", "lang": "en", "intent": "media.app", "slots": {"app": "browser"}, "style": "direct", "batch": "media.app/en/1", "src": "llm"}
+{"text": "Start the karaoke now", "lang": "en", "intent": "media.app", "slots": {"app": "karaoke"}, "style": "direct", "batch": "media.app/en/1", "src": "llm"}
+{"text": "Turn on the back seat screen", "lang": "en", "intent": "media.app", "slots": {"app": "rear_screen"}, "style": "direct", "batch": "media.app/en/1", "src": "llm"}
+{"text": "Gem can you open the games", "lang": "en", "intent": "media.app", "slots": {"app": "arcade"}, "style": "polite", "batch": "media.app/en/1", "src": "llm"}
+{"text": "Please open a browser window", "lang": "en", "intent": "media.app", "slots": {"app": "browser"}, "style": "polite", "batch": "media.app/en/1", "src": "llm"}
+{"text": "Could you start a video", "lang": "en", "intent": "media.app", "slots": {"app": "video"}, "style": "polite", "batch": "media.app/en/1", "src": "llm"}
+{"text": "Zara put karaoke on", "lang": "en", "intent": "media.app", "slots": {"app": "karaoke"}, "style": "polite", "batch": "media.app/en/1", "src": "llm"}
+{"text": "games khol do", "lang": "en", "intent": "media.app", "slots": {"app": "arcade"}, "style": "stt", "batch": "media.app/en/1", "src": "llm"}
+{"text": "hmm browser chahiye", "lang": "en", "intent": "media.app", "slots": {"app": "browser"}, "style": "stt", "batch": "media.app/en/1", "src": "llm"}
+{"text": "piche wali screen on karo uh", "lang": "en", "intent": "media.app", "slots": {"app": "rear_screen"}, "style": "stt", "batch": "media.app/en/1", "src": "llm"}
+{"text": "video chalao haan", "lang": "en", "intent": "media.app", "slots": {"app": "video"}, "style": "stt", "batch": "media.app/en/1", "src": "llm"}
+{"text": "arcade ke games kholo", "lang": "hinglish", "intent": "media.app", "slots": {"app": "arcade"}, "style": "direct", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "web browser chalu karo", "lang": "hinglish", "intent": "media.app", "slots": {"app": "browser"}, "style": "direct", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "karaoke shuru kar do", "lang": "hinglish", "intent": "media.app", "slots": {"app": "karaoke"}, "style": "direct", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "peeche ki screen jala do", "lang": "hinglish", "intent": "media.app", "slots": {"app": "rear_screen"}, "style": "direct", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "Gem games khol doge", "lang": "hinglish", "intent": "media.app", "slots": {"app": "arcade"}, "style": "polite", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "zara browser khol do", "lang": "hinglish", "intent": "media.app", "slots": {"app": "browser"}, "style": "polite", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "ek video chala doge", "lang": "hinglish", "intent": "media.app", "slots": {"app": "video"}, "style": "polite", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "karaoke laga doge kya", "lang": "hinglish", "intent": "media.app", "slots": {"app": "karaoke"}, "style": "polite", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "games wala kholo", "lang": "hinglish", "intent": "media.app", "slots": {"app": "arcade"}, "style": "stt", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "hmm web khol do", "lang": "hinglish", "intent": "media.app", "slots": {"app": "browser"}, "style": "stt", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "peeche screen on uh", "lang": "hinglish", "intent": "media.app", "slots": {"app": "rear_screen"}, "style": "stt", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "video laga do haan", "lang": "hinglish", "intent": "media.app", "slots": {"app": "video"}, "style": "stt", "batch": "media.app/hinglish/1", "src": "llm"}
+{"text": "गेम वाला ऐप खोलो", "lang": "hi", "intent": "media.app", "slots": {"app": "arcade"}, "style": "direct", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "वेब ब्राउज़र खोल दो", "lang": "hi", "intent": "media.app", "slots": {"app": "browser"}, "style": "direct", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "कराओके शुरू कर दो", "lang": "hi", "intent": "media.app", "slots": {"app": "karaoke"}, "style": "direct", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "पीछे वाली स्क्रीन जला दो", "lang": "hi", "intent": "media.app", "slots": {"app": "rear_screen"}, "style": "direct", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "जेम गेम खोल दोगे", "lang": "hi", "intent": "media.app", "slots": {"app": "arcade"}, "style": "polite", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "ज़रा ब्राउज़र खोल दो", "lang": "hi", "intent": "media.app", "slots": {"app": "browser"}, "style": "polite", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "एक वीडियो चला दोगे", "lang": "hi", "intent": "media.app", "slots": {"app": "video"}, "style": "polite", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "कराओके लगा दोगे क्या", "lang": "hi", "intent": "media.app", "slots": {"app": "karaoke"}, "style": "polite", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "गेम वाला खोलो", "lang": "hi", "intent": "media.app", "slots": {"app": "arcade"}, "style": "stt", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "हम्म वेब खोल दो", "lang": "hi", "intent": "media.app", "slots": {"app": "browser"}, "style": "stt", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "पीछे स्क्रीन ऑन ओह", "lang": "hi", "intent": "media.app", "slots": {"app": "rear_screen"}, "style": "stt", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "वीडियो लगा दो हाँ", "lang": "hi", "intent": "media.app", "slots": {"app": "video"}, "style": "stt", "batch": "media.app/hi/1", "src": "llm"}
+{"text": "Show the camera in front", "lang": "en", "intent": "camera.view", "slots": {"view": "front"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Show the camera behind the car", "lang": "en", "intent": "camera.view", "slots": {"view": "rear"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Show the passenger side camera", "lang": "en", "intent": "camera.view", "slots": {"view": "left"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Show the camera on my side", "lang": "en", "intent": "camera.view", "slots": {"view": "right"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Show the view all around the car", "lang": "en", "intent": "camera.view", "slots": {"view": "surround"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Show the parking camera", "lang": "en", "intent": "camera.view", "slots": {"view": "parking"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Play the last dashcam clip", "lang": "en", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "I want the front camera", "lang": "en", "intent": "camera.view", "slots": {"view": "front"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Put the rear camera up", "lang": "en", "intent": "camera.view", "slots": {"view": "rear"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Open the surround view", "lang": "en", "intent": "camera.view", "slots": {"view": "surround"}, "style": "direct", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Gem can you show the front camera", "lang": "en", "intent": "camera.view", "slots": {"view": "front"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Please show what is behind us", "lang": "en", "intent": "camera.view", "slots": {"view": "rear"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Could you show the left camera", "lang": "en", "intent": "camera.view", "slots": {"view": "left"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Zara show the camera on the right", "lang": "en", "intent": "camera.view", "slots": {"view": "right"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Would you open the bird view", "lang": "en", "intent": "camera.view", "slots": {"view": "surround"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Kindly show the parking view", "lang": "en", "intent": "camera.view", "slots": {"view": "parking"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Gem play that dashcam bit", "lang": "en", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Please show the front view again", "lang": "en", "intent": "camera.view", "slots": {"view": "front"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Could you check behind the bumper", "lang": "en", "intent": "camera.view", "slots": {"view": "rear"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Zara show me while I park", "lang": "en", "intent": "camera.view", "slots": {"view": "parking"}, "style": "polite", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "aage wala camera dikhao", "lang": "en", "intent": "camera.view", "slots": {"view": "front"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "hmm peeche kya hai", "lang": "en", "intent": "camera.view", "slots": {"view": "rear"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "left camera dikhao", "lang": "en", "intent": "camera.view", "slots": {"view": "left"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "meri side ka camera uh", "lang": "en", "intent": "camera.view", "slots": {"view": "right"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "chaaron taraf dikhao", "lang": "en", "intent": "camera.view", "slots": {"view": "surround"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "parking wala view haan", "lang": "en", "intent": "camera.view", "slots": {"view": "parking"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "dashcam ka clip chalao", "lang": "en", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "front camera chahiye er", "lang": "en", "intent": "camera.view", "slots": {"view": "front"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "bumper ke peeche dekho", "lang": "en", "intent": "camera.view", "slots": {"view": "rear"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "park karte waqt dikhao matlab", "lang": "en", "intent": "camera.view", "slots": {"view": "parking"}, "style": "stt", "batch": "camera.view/en/1", "src": "llm"}
+{"text": "Gem please show the right mirror camera", "lang": "en", "intent": "camera.view", "slots": {"view": "right"}, "style": "polite", "batch": "camera.view/en/2", "src": "llm"}
+{"text": "Could you play yesterday dashcam clip", "lang": "en", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "polite", "batch": "camera.view/en/2", "src": "llm"}
+{"text": "left mirror camera uh", "lang": "en", "intent": "camera.view", "slots": {"view": "left"}, "style": "stt", "batch": "camera.view/en/2", "src": "llm"}
+{"text": "Show the left mirror camera", "lang": "en", "intent": "camera.view", "slots": {"view": "left"}, "style": "direct", "batch": "camera.view/en/2", "src": "llm"}
+{"text": "Play yesterday clip from the dashcam", "lang": "en", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "direct", "batch": "camera.view/en/2", "src": "llm"}
+{"text": "aage wala camera khol do", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "front"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "gaadi ke peeche wala camera dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "rear"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "passenger side ka camera dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "left"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "meri taraf ka camera dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "right"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "gaadi ke chaaron taraf dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "surround"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "parking camera chalu karo", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "parking"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "aakhri dashcam clip chalao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "front camera chahiye abhi", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "front"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "rear camera upar lao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "rear"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "surround view khol do", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "surround"}, "style": "direct", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "Gem aage ka camera dikha do", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "front"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "peeche kya hai dikha doge", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "rear"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "left wala camera khol do", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "left"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "zara right side ka camera dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "right"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "bird view khol doge kya", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "surround"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "parking view dikha do", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "parking"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "Gem dashcam ka tukda chalao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "front view phir se dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "front"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "bumper ke peeche dekh lo", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "rear"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "park karte hue dikha do", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "parking"}, "style": "polite", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "aage camera kholo", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "front"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "hmm peeche dekho", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "rear"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "left camera chahiye", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "left"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "meri side dikhao uh", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "right"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "chaaron or dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "surround"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "parking view haan", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "parking"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "dashcam clip chalao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "front wapas lao er", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "front"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "bumper ke peeche jhaanko", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "rear"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "parking ke time dikhao matlab", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "parking"}, "style": "stt", "batch": "camera.view/hinglish/1", "src": "llm"}
+{"text": "Gem right mirror ka camera dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "right"}, "style": "polite", "batch": "camera.view/hinglish/2", "src": "llm"}
+{"text": "kal wala dashcam clip chala do", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "polite", "batch": "camera.view/hinglish/2", "src": "llm"}
+{"text": "left mirror wala camera uh", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "left"}, "style": "stt", "batch": "camera.view/hinglish/2", "src": "llm"}
+{"text": "left mirror ka camera dikhao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "left"}, "style": "direct", "batch": "camera.view/hinglish/2", "src": "llm"}
+{"text": "kal ka dashcam clip chalao", "lang": "hinglish", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "direct", "batch": "camera.view/hinglish/2", "src": "llm"}
+{"text": "आगे वाला कैमरा खोल दो", "lang": "hi", "intent": "camera.view", "slots": {"view": "front"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "गाड़ी के पीछे वाला कैमरा दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "rear"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "पैसेंजर साइड का कैमरा दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "left"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "मेरी तरफ का कैमरा दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "right"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "गाड़ी के चारों तरफ दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "surround"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "पार्किंग कैमरा चालू करो", "lang": "hi", "intent": "camera.view", "slots": {"view": "parking"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "आखिरी डैशकैम क्लिप चलाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "फ्रंट कैमरा अभी चाहिए", "lang": "hi", "intent": "camera.view", "slots": {"view": "front"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "रियर कैमरा ऊपर लाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "rear"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "सराउंड व्यू खोल दो", "lang": "hi", "intent": "camera.view", "slots": {"view": "surround"}, "style": "direct", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "जेम आगे का कैमरा दिखा दो", "lang": "hi", "intent": "camera.view", "slots": {"view": "front"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "पीछे क्या है दिखा दोगे", "lang": "hi", "intent": "camera.view", "slots": {"view": "rear"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "लेफ्ट वाला कैमरा खोल दो", "lang": "hi", "intent": "camera.view", "slots": {"view": "left"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "ज़रा राइट साइड का कैमरा दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "right"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "बर्ड व्यू खोल दोगे क्या", "lang": "hi", "intent": "camera.view", "slots": {"view": "surround"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "पार्किंग व्यू दिखा दो", "lang": "hi", "intent": "camera.view", "slots": {"view": "parking"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "जेम डैशकैम का टुकड़ा चलाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "फ्रंट व्यू फिर से दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "front"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "बम्पर के पीछे देख लो", "lang": "hi", "intent": "camera.view", "slots": {"view": "rear"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "पार्क करते हुए दिखा दो", "lang": "hi", "intent": "camera.view", "slots": {"view": "parking"}, "style": "polite", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "आगे कैमरा खोलो", "lang": "hi", "intent": "camera.view", "slots": {"view": "front"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "हम्म पीछे देखो", "lang": "hi", "intent": "camera.view", "slots": {"view": "rear"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "लेफ्ट कैमरा चाहिए", "lang": "hi", "intent": "camera.view", "slots": {"view": "left"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "मेरी साइड दिखाओ ओह", "lang": "hi", "intent": "camera.view", "slots": {"view": "right"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "चारों ओर दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "surround"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "पार्किंग व्यू हाँ", "lang": "hi", "intent": "camera.view", "slots": {"view": "parking"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "डैशकैम क्लिप चलाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "फ्रंट वापस लाओ अरे", "lang": "hi", "intent": "camera.view", "slots": {"view": "front"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "बम्पर के पीछे देखो", "lang": "hi", "intent": "camera.view", "slots": {"view": "rear"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "पार्किंग के समय दिखाओ मतलब", "lang": "hi", "intent": "camera.view", "slots": {"view": "parking"}, "style": "stt", "batch": "camera.view/hi/1", "src": "llm"}
+{"text": "जेम राइट मिरर का कैमरा दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "right"}, "style": "polite", "batch": "camera.view/hi/2", "src": "llm"}
+{"text": "कल वाली डैशकैम क्लिप चला दो", "lang": "hi", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "polite", "batch": "camera.view/hi/2", "src": "llm"}
+{"text": "लेफ्ट मिरर कैमरा ओह", "lang": "hi", "intent": "camera.view", "slots": {"view": "left"}, "style": "stt", "batch": "camera.view/hi/2", "src": "llm"}
+{"text": "लेफ्ट मिरर का कैमरा दिखाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "left"}, "style": "direct", "batch": "camera.view/hi/2", "src": "llm"}
+{"text": "कल का डैशकैम क्लिप चलाओ", "lang": "hi", "intent": "camera.view", "slots": {"view": "dashcam_clip"}, "style": "direct", "batch": "camera.view/hi/2", "src": "llm"}
+{"text": "Turn sentry mode on", "lang": "en", "intent": "security.mode", "slots": {"mode": "sentry", "state": "on"}, "style": "direct", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "Switch camp mode off", "lang": "en", "intent": "security.mode", "slots": {"mode": "camp", "state": "off"}, "style": "direct", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "Start valet mode", "lang": "en", "intent": "security.mode", "slots": {"mode": "valet", "state": "on"}, "style": "direct", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "Turn the alarm off", "lang": "en", "intent": "security.mode", "slots": {"mode": "alarm", "state": "off"}, "style": "direct", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "Gem can you start sentry mode", "lang": "en", "intent": "security.mode", "slots": {"mode": "sentry", "state": "on"}, "style": "polite", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "Please turn pet mode on", "lang": "en", "intent": "security.mode", "slots": {"mode": "pet", "state": "on"}, "style": "polite", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "Could you put it in car wash mode", "lang": "en", "intent": "security.mode", "slots": {"mode": "carwash", "state": "on"}, "style": "polite", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "Zara keep the aircon running", "lang": "en", "intent": "security.mode", "slots": {"mode": "keep_climate", "state": "on"}, "style": "polite", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "sentry mode on karo", "lang": "en", "intent": "security.mode", "slots": {"mode": "sentry", "state": "on"}, "style": "stt", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "hmm guest mode band", "lang": "en", "intent": "security.mode", "slots": {"mode": "guest", "state": "off"}, "style": "stt", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "dashcam chalu karo uh", "lang": "en", "intent": "security.mode", "slots": {"mode": "dashcam", "state": "on"}, "style": "stt", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "climate mat pakdo haan", "lang": "en", "intent": "security.mode", "slots": {"mode": "keep_climate", "state": "off"}, "style": "stt", "batch": "security.mode/en/1", "src": "llm"}
+{"text": "camp mode band kar do", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "camp", "state": "off"}, "style": "direct", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "valet mode laga do", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "valet", "state": "on"}, "style": "direct", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "pet mode chalu karo", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "pet", "state": "on"}, "style": "direct", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "alarm band kar do", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "alarm", "state": "off"}, "style": "direct", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "Gem sentry mode chalu kar do", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "sentry", "state": "on"}, "style": "polite", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "car wash mode laga doge", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "carwash", "state": "on"}, "style": "polite", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "guest mode hata do", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "guest", "state": "off"}, "style": "polite", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "zara AC chalta rehne do", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "keep_climate", "state": "on"}, "style": "polite", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "camp mode off uh", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "camp", "state": "off"}, "style": "stt", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "hmm valet on karo", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "valet", "state": "on"}, "style": "stt", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "dashcam recording chalu", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "dashcam", "state": "on"}, "style": "stt", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "ac band kar do climate haan", "lang": "hinglish", "intent": "security.mode", "slots": {"mode": "keep_climate", "state": "off"}, "style": "stt", "batch": "security.mode/hinglish/1", "src": "llm"}
+{"text": "सेंट्री मोड चालू करो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "sentry", "state": "on"}, "style": "direct", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "कैंप मोड बंद कर दो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "camp", "state": "off"}, "style": "direct", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "वैलेट मोड लगा दो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "valet", "state": "on"}, "style": "direct", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "अलार्म बंद कर दो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "alarm", "state": "off"}, "style": "direct", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "जेम सेंट्री मोड चालू कर दो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "sentry", "state": "on"}, "style": "polite", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "पेट मोड चालू कर दोगे", "lang": "hi", "intent": "security.mode", "slots": {"mode": "pet", "state": "on"}, "style": "polite", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "कार वॉश मोड लगा दो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "carwash", "state": "on"}, "style": "polite", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "ज़रा एसी चलता रहने दो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "keep_climate", "state": "on"}, "style": "polite", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "गेस्ट मोड हटा दो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "guest", "state": "off"}, "style": "stt", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "हम्म डैशकैम चालू करो", "lang": "hi", "intent": "security.mode", "slots": {"mode": "dashcam", "state": "on"}, "style": "stt", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "कैंप मोड ऑफ ओह", "lang": "hi", "intent": "security.mode", "slots": {"mode": "camp", "state": "off"}, "style": "stt", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "एसी मत पकड़ो हाँ", "lang": "hi", "intent": "security.mode", "slots": {"mode": "keep_climate", "state": "off"}, "style": "stt", "batch": "security.mode/hi/1", "src": "llm"}
+{"text": "Tell me the petrol left", "lang": "en", "intent": "car.status", "slots": {"what": "fuel"}, "style": "direct", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Tell me how far we can go", "lang": "en", "intent": "car.status", "slots": {"what": "range"}, "style": "direct", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Read out the speed", "lang": "en", "intent": "car.status", "slots": {"what": "speed"}, "style": "direct", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Check if any door is open", "lang": "en", "intent": "car.status", "slots": {"what": "doors"}, "style": "direct", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Check whether the windows are shut", "lang": "en", "intent": "car.status", "slots": {"what": "windows"}, "style": "direct", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Check the washer bottle", "lang": "en", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "direct", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Gem how much fuel is in the tank", "lang": "en", "intent": "car.status", "slots": {"what": "fuel"}, "style": "polite", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Please tell me the remaining range", "lang": "en", "intent": "car.status", "slots": {"what": "range"}, "style": "polite", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Could you read the current speed", "lang": "en", "intent": "car.status", "slots": {"what": "speed"}, "style": "polite", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Zara see if a door is open", "lang": "en", "intent": "car.status", "slots": {"what": "doors"}, "style": "polite", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Would you check the windows", "lang": "en", "intent": "car.status", "slots": {"what": "windows"}, "style": "polite", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Kindly look at the washer fluid", "lang": "en", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "polite", "batch": "car.status/en/1", "src": "llm"}
+{"text": "tank mein kitna hai", "lang": "en", "intent": "car.status", "slots": {"what": "fuel"}, "style": "stt", "batch": "car.status/en/1", "src": "llm"}
+{"text": "hmm kitni door chal sakte", "lang": "en", "intent": "car.status", "slots": {"what": "range"}, "style": "stt", "batch": "car.status/en/1", "src": "llm"}
+{"text": "speed bata do uh", "lang": "en", "intent": "car.status", "slots": {"what": "speed"}, "style": "stt", "batch": "car.status/en/1", "src": "llm"}
+{"text": "darwaza khula reh gaya", "lang": "en", "intent": "car.status", "slots": {"what": "doors"}, "style": "stt", "batch": "car.status/en/1", "src": "llm"}
+{"text": "khidki band hai kya er", "lang": "en", "intent": "car.status", "slots": {"what": "windows"}, "style": "stt", "batch": "car.status/en/1", "src": "llm"}
+{"text": "washer bottle dekho matlab", "lang": "en", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "stt", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Are we locked", "lang": "en", "intent": "car.status", "slots": {"what": "locks"}, "style": "question", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Is the boot shut", "lang": "en", "intent": "car.status", "slots": {"what": "boot"}, "style": "question", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Are the tyres fine", "lang": "en", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "question", "batch": "car.status/en/1", "src": "llm"}
+{"text": "What does the odometer say", "lang": "en", "intent": "car.status", "slots": {"what": "odometer"}, "style": "question", "batch": "car.status/en/1", "src": "llm"}
+{"text": "When is the next service", "lang": "en", "intent": "car.status", "slots": {"what": "service_due"}, "style": "question", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Any warning on the dash", "lang": "en", "intent": "car.status", "slots": {"what": "warnings"}, "style": "question", "batch": "car.status/en/1", "src": "llm"}
+{"text": "The needle looks low", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/1", "src": "llm"}
+{"text": "We might not make it", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Something is beeping", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/1", "src": "llm"}
+{"text": "The car feels loose", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/1", "src": "llm"}
+{"text": "A light just came on", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/1", "src": "llm"}
+{"text": "The engine sounds thirsty", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/1", "src": "llm"}
+{"text": "Gem are the doors locked", "lang": "en", "intent": "car.status", "slots": {"what": "locks"}, "style": "polite", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Please check if the boot is shut", "lang": "en", "intent": "car.status", "slots": {"what": "boot"}, "style": "polite", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Could you check the tyre air", "lang": "en", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "polite", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Zara tell me the odometer reading", "lang": "en", "intent": "car.status", "slots": {"what": "odometer"}, "style": "polite", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Would you tell me the service date", "lang": "en", "intent": "car.status", "slots": {"what": "service_due"}, "style": "polite", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Kindly tell me which warnings are on", "lang": "en", "intent": "car.status", "slots": {"what": "warnings"}, "style": "polite", "batch": "car.status/en/2", "src": "llm"}
+{"text": "darwaze lock hain", "lang": "en", "intent": "car.status", "slots": {"what": "locks"}, "style": "stt", "batch": "car.status/en/2", "src": "llm"}
+{"text": "hmm boot band hai", "lang": "en", "intent": "car.status", "slots": {"what": "boot"}, "style": "stt", "batch": "car.status/en/2", "src": "llm"}
+{"text": "tyre ki hawa dekho uh", "lang": "en", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "stt", "batch": "car.status/en/2", "src": "llm"}
+{"text": "meter padh ke batao", "lang": "en", "intent": "car.status", "slots": {"what": "odometer"}, "style": "stt", "batch": "car.status/en/2", "src": "llm"}
+{"text": "service kab hai haan", "lang": "en", "intent": "car.status", "slots": {"what": "service_due"}, "style": "stt", "batch": "car.status/en/2", "src": "llm"}
+{"text": "warning light kya hai er", "lang": "en", "intent": "car.status", "slots": {"what": "warnings"}, "style": "stt", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Is the small battery weak", "lang": "en", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "question", "batch": "car.status/en/2", "src": "llm"}
+{"text": "How is the engine oil", "lang": "en", "intent": "car.status", "slots": {"what": "oil"}, "style": "question", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Is the coolant okay", "lang": "en", "intent": "car.status", "slots": {"what": "coolant"}, "style": "question", "batch": "car.status/en/2", "src": "llm"}
+{"text": "What does this trip show", "lang": "en", "intent": "car.status", "slots": {"what": "trip"}, "style": "question", "batch": "car.status/en/2", "src": "llm"}
+{"text": "How fast are we going", "lang": "en", "intent": "car.status", "slots": {"what": "speed"}, "style": "question", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Is the fuel light on", "lang": "en", "intent": "car.status", "slots": {"what": "fuel"}, "style": "question", "batch": "car.status/en/2", "src": "llm"}
+{"text": "The cabin smells of petrol", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/2", "src": "llm"}
+{"text": "I do not trust this range", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/2", "src": "llm"}
+{"text": "A door feels ajar", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/2", "src": "llm"}
+{"text": "The steering feels heavy", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Something dripped under the car", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/2", "src": "llm"}
+{"text": "The dash is lit up", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Check if we are locked", "lang": "en", "intent": "car.status", "slots": {"what": "locks"}, "style": "direct", "batch": "car.status/en/2", "src": "llm"}
+{"text": "See if the boot is closed", "lang": "en", "intent": "car.status", "slots": {"what": "boot"}, "style": "direct", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Read the tyre pressure", "lang": "en", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "direct", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Read the odometer", "lang": "en", "intent": "car.status", "slots": {"what": "odometer"}, "style": "direct", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Tell me the next service", "lang": "en", "intent": "car.status", "slots": {"what": "service_due"}, "style": "direct", "batch": "car.status/en/2", "src": "llm"}
+{"text": "Read the warning lights", "lang": "en", "intent": "car.status", "slots": {"what": "warnings"}, "style": "direct", "batch": "car.status/en/2", "src": "llm"}
+{"text": "battery weak hai uh", "lang": "en", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "stt", "batch": "car.status/en/3", "src": "llm"}
+{"text": "hmm tel check karo", "lang": "en", "intent": "car.status", "slots": {"what": "oil"}, "style": "stt", "batch": "car.status/en/3", "src": "llm"}
+{"text": "Is the twelve volt battery flat", "lang": "en", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "question", "batch": "car.status/en/3", "src": "llm"}
+{"text": "Does the oil need a top up", "lang": "en", "intent": "car.status", "slots": {"what": "oil"}, "style": "question", "batch": "car.status/en/3", "src": "llm"}
+{"text": "It feels like we are low", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/3", "src": "llm"}
+{"text": "The brakes feel soft", "lang": "en", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/en/3", "src": "llm"}
+{"text": "Check the twelve volt battery", "lang": "en", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "direct", "batch": "car.status/en/3", "src": "llm"}
+{"text": "Check the engine oil", "lang": "en", "intent": "car.status", "slots": {"what": "oil"}, "style": "direct", "batch": "car.status/en/3", "src": "llm"}
+{"text": "Gem please check the coolant", "lang": "en", "intent": "car.status", "slots": {"what": "coolant"}, "style": "polite", "batch": "car.status/en/3", "src": "llm"}
+{"text": "Could you read this trip", "lang": "en", "intent": "car.status", "slots": {"what": "trip"}, "style": "polite", "batch": "car.status/en/3", "src": "llm"}
+{"text": "petrol kitna pada hai batao", "lang": "hinglish", "intent": "car.status", "slots": {"what": "fuel"}, "style": "direct", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "kitni door aur chalenge batao", "lang": "hinglish", "intent": "car.status", "slots": {"what": "range"}, "style": "direct", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "speed padh ke do", "lang": "hinglish", "intent": "car.status", "slots": {"what": "speed"}, "style": "direct", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "koi darwaza khula hai dekho", "lang": "hinglish", "intent": "car.status", "slots": {"what": "doors"}, "style": "direct", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "khidki band hai ya nahi", "lang": "hinglish", "intent": "car.status", "slots": {"what": "windows"}, "style": "direct", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "washer ki bottle dekho", "lang": "hinglish", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "direct", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Gem tank mein kitna fuel hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "fuel"}, "style": "polite", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "range bata doge kitni bachi", "lang": "hinglish", "intent": "car.status", "slots": {"what": "range"}, "style": "polite", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "abhi speed kya hai batao", "lang": "hinglish", "intent": "car.status", "slots": {"what": "speed"}, "style": "polite", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "zara darwaza khula to nahi", "lang": "hinglish", "intent": "car.status", "slots": {"what": "doors"}, "style": "polite", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "khidkiyan check kar doge", "lang": "hinglish", "intent": "car.status", "slots": {"what": "windows"}, "style": "polite", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "washer fluid dekh lo", "lang": "hinglish", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "polite", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "tank ka level batao", "lang": "hinglish", "intent": "car.status", "slots": {"what": "fuel"}, "style": "stt", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "hmm range kitni hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "range"}, "style": "stt", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "speed kya hai uh", "lang": "hinglish", "intent": "car.status", "slots": {"what": "speed"}, "style": "stt", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "darwaza khula hai haan", "lang": "hinglish", "intent": "car.status", "slots": {"what": "doors"}, "style": "stt", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "khidki check karo er", "lang": "hinglish", "intent": "car.status", "slots": {"what": "windows"}, "style": "stt", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "washer dekho matlab", "lang": "hinglish", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "stt", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Lock lage hain kya", "lang": "hinglish", "intent": "car.status", "slots": {"what": "locks"}, "style": "question", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Boot band hai kya", "lang": "hinglish", "intent": "car.status", "slots": {"what": "boot"}, "style": "question", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Tyre ki hawa sahi hai kya", "lang": "hinglish", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "question", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Odometer kitna dikha raha", "lang": "hinglish", "intent": "car.status", "slots": {"what": "odometer"}, "style": "question", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Service kab due hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "service_due"}, "style": "question", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Koi warning light jal rahi", "lang": "hinglish", "intent": "car.status", "slots": {"what": "warnings"}, "style": "question", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Sui neeche ja rahi hai", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Shayad pahunch na paayein", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Kuch beep kar raha hai", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Gaadi loose lag rahi", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Koi light jal gayi", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Engine pyaasa lag raha", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/1", "src": "llm"}
+{"text": "Gem darwaze lock hain kya", "lang": "hinglish", "intent": "car.status", "slots": {"what": "locks"}, "style": "polite", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "boot band hai ya nahi dekho", "lang": "hinglish", "intent": "car.status", "slots": {"what": "boot"}, "style": "polite", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "tyre ki hawa check kar doge", "lang": "hinglish", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "polite", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "zara odometer padh do", "lang": "hinglish", "intent": "car.status", "slots": {"what": "odometer"}, "style": "polite", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "service ki tarikh bata doge", "lang": "hinglish", "intent": "car.status", "slots": {"what": "service_due"}, "style": "polite", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "warning lights padh do", "lang": "hinglish", "intent": "car.status", "slots": {"what": "warnings"}, "style": "polite", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "lock lage hue hain", "lang": "hinglish", "intent": "car.status", "slots": {"what": "locks"}, "style": "stt", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "hmm dickey band hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "boot"}, "style": "stt", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "hawa check karo tyre ki uh", "lang": "hinglish", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "stt", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "kilometer padh ke do", "lang": "hinglish", "intent": "car.status", "slots": {"what": "odometer"}, "style": "stt", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "service kab aani hai haan", "lang": "hinglish", "intent": "car.status", "slots": {"what": "service_due"}, "style": "stt", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "dash pe light kya hai er", "lang": "hinglish", "intent": "car.status", "slots": {"what": "warnings"}, "style": "stt", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Chhoti battery kamzor hai kya", "lang": "hinglish", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "question", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Engine ka tel theek hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "oil"}, "style": "question", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Coolant level sahi hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "coolant"}, "style": "question", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Is trip mein kya dikha raha", "lang": "hinglish", "intent": "car.status", "slots": {"what": "trip"}, "style": "question", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Kitni tez ja rahe hain", "lang": "hinglish", "intent": "car.status", "slots": {"what": "speed"}, "style": "question", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Fuel ki light jal rahi hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "fuel"}, "style": "question", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Petrol ki smell aa rahi", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Range pe bharosa nahi", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Koi darwaza adhoora lag raha", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Steering bhari lag rahi", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Neeche se kuch tapak raha", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "Dash pe roshni hai", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "dekho lock lage hain", "lang": "hinglish", "intent": "car.status", "slots": {"what": "locks"}, "style": "direct", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "dickey band hai ya nahi", "lang": "hinglish", "intent": "car.status", "slots": {"what": "boot"}, "style": "direct", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "tyre pressure padho", "lang": "hinglish", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "direct", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "odometer ki reading do", "lang": "hinglish", "intent": "car.status", "slots": {"what": "odometer"}, "style": "direct", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "agli service kab hai batao", "lang": "hinglish", "intent": "car.status", "slots": {"what": "service_due"}, "style": "direct", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "warning lights bata do", "lang": "hinglish", "intent": "car.status", "slots": {"what": "warnings"}, "style": "direct", "batch": "car.status/hinglish/2", "src": "llm"}
+{"text": "battery kamzor lag rahi uh", "lang": "hinglish", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "stt", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "hmm tel dekh lo", "lang": "hinglish", "intent": "car.status", "slots": {"what": "oil"}, "style": "stt", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "Barah volt battery baithi hai", "lang": "hinglish", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "question", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "Tel dalna padega kya", "lang": "hinglish", "intent": "car.status", "slots": {"what": "oil"}, "style": "question", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "Lagta hai kam pad raha", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "Brake soft lag rahe", "lang": "hinglish", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "barah volt battery dekho", "lang": "hinglish", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "direct", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "engine ka tel check karo", "lang": "hinglish", "intent": "car.status", "slots": {"what": "oil"}, "style": "direct", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "Gem coolant dekh lo", "lang": "hinglish", "intent": "car.status", "slots": {"what": "coolant"}, "style": "polite", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "yeh trip padh doge", "lang": "hinglish", "intent": "car.status", "slots": {"what": "trip"}, "style": "polite", "batch": "car.status/hinglish/3", "src": "llm"}
+{"text": "टंकी में कितना पेट्रोल है बताओ", "lang": "hi", "intent": "car.status", "slots": {"what": "fuel"}, "style": "direct", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "कितनी दूर और चलेंगे बताओ", "lang": "hi", "intent": "car.status", "slots": {"what": "range"}, "style": "direct", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "स्पीड पढ़ के दो", "lang": "hi", "intent": "car.status", "slots": {"what": "speed"}, "style": "direct", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "कोई दरवाज़ा खुला है देखो", "lang": "hi", "intent": "car.status", "slots": {"what": "doors"}, "style": "direct", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "खिड़की बंद है या नहीं", "lang": "hi", "intent": "car.status", "slots": {"what": "windows"}, "style": "direct", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "वॉशर की बोतल देखो", "lang": "hi", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "direct", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "जेम टंकी में कितना ईंधन है", "lang": "hi", "intent": "car.status", "slots": {"what": "fuel"}, "style": "polite", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "बची हुई रेंज बता दोगे", "lang": "hi", "intent": "car.status", "slots": {"what": "range"}, "style": "polite", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "अभी स्पीड क्या है बताओ", "lang": "hi", "intent": "car.status", "slots": {"what": "speed"}, "style": "polite", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "ज़रा दरवाज़ा खुला तो नहीं", "lang": "hi", "intent": "car.status", "slots": {"what": "doors"}, "style": "polite", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "खिड़कियां चेक कर दोगे", "lang": "hi", "intent": "car.status", "slots": {"what": "windows"}, "style": "polite", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "वॉशर का पानी देख लो", "lang": "hi", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "polite", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "टंकी का लेवल बताओ", "lang": "hi", "intent": "car.status", "slots": {"what": "fuel"}, "style": "stt", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "हम्म रेंज कितनी है", "lang": "hi", "intent": "car.status", "slots": {"what": "range"}, "style": "stt", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "स्पीड क्या है ओह", "lang": "hi", "intent": "car.status", "slots": {"what": "speed"}, "style": "stt", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "दरवाज़ा खुला रह गया", "lang": "hi", "intent": "car.status", "slots": {"what": "doors"}, "style": "stt", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "खिड़की चेक करो अरे", "lang": "hi", "intent": "car.status", "slots": {"what": "windows"}, "style": "stt", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "वॉशर देखो मतलब", "lang": "hi", "intent": "car.status", "slots": {"what": "washer_fluid"}, "style": "stt", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "लॉक लगे हैं क्या", "lang": "hi", "intent": "car.status", "slots": {"what": "locks"}, "style": "question", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "डिक्की बंद है क्या", "lang": "hi", "intent": "car.status", "slots": {"what": "boot"}, "style": "question", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "टायर की हवा सही है क्या", "lang": "hi", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "question", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "ओडोमीटर कितना दिखा रहा", "lang": "hi", "intent": "car.status", "slots": {"what": "odometer"}, "style": "question", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "सर्विस कब ड्यू है", "lang": "hi", "intent": "car.status", "slots": {"what": "service_due"}, "style": "question", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "कोई वार्निंग लाइट जल रही", "lang": "hi", "intent": "car.status", "slots": {"what": "warnings"}, "style": "question", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "सुई नीचे जा रही है", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "शायद पहुंच न पाएं", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "कुछ बीप कर रहा है", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "गाड़ी ढीली लग रही", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "कोई लाइट जल गई", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "इंजन प्यासा लग रहा", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/1", "src": "llm"}
+{"text": "जेम दरवाज़े लॉक हैं क्या", "lang": "hi", "intent": "car.status", "slots": {"what": "locks"}, "style": "polite", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "डिक्की बंद है या नहीं देखो", "lang": "hi", "intent": "car.status", "slots": {"what": "boot"}, "style": "polite", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "टायर की हवा चेक कर दोगे", "lang": "hi", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "polite", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "ज़रा ओडोमीटर पढ़ दो", "lang": "hi", "intent": "car.status", "slots": {"what": "odometer"}, "style": "polite", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "सर्विस की तारीख बता दोगे", "lang": "hi", "intent": "car.status", "slots": {"what": "service_due"}, "style": "polite", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "वार्निंग लाइट पढ़ दो", "lang": "hi", "intent": "car.status", "slots": {"what": "warnings"}, "style": "polite", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "लॉक लगे हुए हैं", "lang": "hi", "intent": "car.status", "slots": {"what": "locks"}, "style": "stt", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "हम्म डिक्की बंद है", "lang": "hi", "intent": "car.status", "slots": {"what": "boot"}, "style": "stt", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "टायर में हवा देखो ओह", "lang": "hi", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "stt", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "किलोमीटर पढ़ के दो", "lang": "hi", "intent": "car.status", "slots": {"what": "odometer"}, "style": "stt", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "सर्विस कब आनी है हाँ", "lang": "hi", "intent": "car.status", "slots": {"what": "service_due"}, "style": "stt", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "डैश पर लाइट क्या है अरे", "lang": "hi", "intent": "car.status", "slots": {"what": "warnings"}, "style": "stt", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "छोटी बैटरी कमज़ोर है क्या", "lang": "hi", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "question", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "इंजन का तेल ठीक है", "lang": "hi", "intent": "car.status", "slots": {"what": "oil"}, "style": "question", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "कूलेंट लेवल सही है", "lang": "hi", "intent": "car.status", "slots": {"what": "coolant"}, "style": "question", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "इस ट्रिप में क्या दिख रहा", "lang": "hi", "intent": "car.status", "slots": {"what": "trip"}, "style": "question", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "कितनी तेज़ जा रहे हैं", "lang": "hi", "intent": "car.status", "slots": {"what": "speed"}, "style": "question", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "ईंधन की लाइट जल रही है", "lang": "hi", "intent": "car.status", "slots": {"what": "fuel"}, "style": "question", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "पेट्रोल की महक आ रही", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "रेंज पर भरोसा नहीं", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "कोई दरवाज़ा अधूरा लग रहा", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "स्टीयरिंग भारी लग रही", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "नीचे से कुछ टपक रहा", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "डैश पर रोशनी है", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "देखो लॉक लगे हैं", "lang": "hi", "intent": "car.status", "slots": {"what": "locks"}, "style": "direct", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "डिक्की बंद है या नहीं", "lang": "hi", "intent": "car.status", "slots": {"what": "boot"}, "style": "direct", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "टायर प्रेशर पढ़ो", "lang": "hi", "intent": "car.status", "slots": {"what": "tyre_pressure"}, "style": "direct", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "ओडोमीटर की रीडिंग दो", "lang": "hi", "intent": "car.status", "slots": {"what": "odometer"}, "style": "direct", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "अगली सर्विस कब है बताओ", "lang": "hi", "intent": "car.status", "slots": {"what": "service_due"}, "style": "direct", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "वार्निंग लाइट बता दो", "lang": "hi", "intent": "car.status", "slots": {"what": "warnings"}, "style": "direct", "batch": "car.status/hi/2", "src": "llm"}
+{"text": "बैटरी कमज़ोर लग रही ओह", "lang": "hi", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "stt", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "हम्म तेल देख लो", "lang": "hi", "intent": "car.status", "slots": {"what": "oil"}, "style": "stt", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "बारह वोल्ट बैटरी बैठी है", "lang": "hi", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "question", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "तेल डालना पड़ेगा क्या", "lang": "hi", "intent": "car.status", "slots": {"what": "oil"}, "style": "question", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "लगता है कम पड़ रहा", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "ब्रेक सॉफ्ट लग रहे", "lang": "hi", "intent": "car.status", "slots": {}, "style": "feeling", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "बारह वोल्ट बैटरी देखो", "lang": "hi", "intent": "car.status", "slots": {"what": "battery_12v"}, "style": "direct", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "इंजन का तेल चेक करो", "lang": "hi", "intent": "car.status", "slots": {"what": "oil"}, "style": "direct", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "जेम कूलेंट देख लो", "lang": "hi", "intent": "car.status", "slots": {"what": "coolant"}, "style": "polite", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "यह ट्रिप पढ़ दोगे", "lang": "hi", "intent": "car.status", "slots": {"what": "trip"}, "style": "polite", "batch": "car.status/hi/3", "src": "llm"}
+{"text": "Check the front left tyre pressure", "lang": "en", "intent": "car.status.more", "slots": {"what": "tpms_fl"}, "style": "direct", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Check the front right tyre", "lang": "en", "intent": "car.status.more", "slots": {"what": "tpms_fr"}, "style": "direct", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Tell me which gear we are in", "lang": "en", "intent": "car.status.more", "slots": {"what": "gear"}, "style": "direct", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Tell me if the handbrake is on", "lang": "en", "intent": "car.status.more", "slots": {"what": "parking_brake"}, "style": "direct", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "See if everyone has a belt on", "lang": "en", "intent": "car.status.more", "slots": {"what": "seatbelt"}, "style": "direct", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Tell me if the car is healthy", "lang": "en", "intent": "car.status.more", "slots": {"what": "health"}, "style": "direct", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Gem check the rear left tyre", "lang": "en", "intent": "car.status.more", "slots": {"what": "tpms_rl"}, "style": "polite", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Please check the rear right tyre", "lang": "en", "intent": "car.status.more", "slots": {"what": "tpms_rr"}, "style": "polite", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Could you see if ABS is on", "lang": "en", "intent": "car.status.more", "slots": {"what": "abs"}, "style": "polite", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Zara check if the stability control is on", "lang": "en", "intent": "car.status.more", "slots": {"what": "esc"}, "style": "polite", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Would you check the airbag light", "lang": "en", "intent": "car.status.more", "slots": {"what": "airbag"}, "style": "polite", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Kindly look at the brake fluid", "lang": "en", "intent": "car.status.more", "slots": {"what": "brake_fluid"}, "style": "polite", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "brake pad kitne bache hain", "lang": "en", "intent": "car.status.more", "slots": {"what": "brake_pad"}, "style": "stt", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "hmm kaunsa drive mode hai", "lang": "en", "intent": "car.status.more", "slots": {"what": "drive_mode"}, "style": "stt", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "koi fault code hai uh", "lang": "en", "intent": "car.status.more", "slots": {"what": "dtc"}, "style": "stt", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "trip b kitni chali", "lang": "en", "intent": "car.status.more", "slots": {"what": "trip_b"}, "style": "stt", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "kitni der se chal rahe haan", "lang": "en", "intent": "car.status.more", "slots": {"what": "trip_time"}, "style": "stt", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "software kaunsa hai er", "lang": "en", "intent": "car.status.more", "slots": {"what": "software"}, "style": "stt", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Is there a software update", "lang": "en", "intent": "car.status.more", "slots": {"what": "ota"}, "style": "question", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "What is the VIN", "lang": "en", "intent": "car.status.more", "slots": {"what": "vin"}, "style": "question", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Who is sitting in the car", "lang": "en", "intent": "car.status.more", "slots": {"what": "occupancy"}, "style": "question", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Is a trailer hooked up", "lang": "en", "intent": "car.status.more", "slots": {"what": "trailer"}, "style": "question", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Which drive mode is this", "lang": "en", "intent": "car.status.more", "slots": {"what": "drive_mode"}, "style": "question", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Are the brake pads worn", "lang": "en", "intent": "car.status.more", "slots": {"what": "brake_pad"}, "style": "question", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Something feels off in the brakes", "lang": "en", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "The car does not feel steady", "lang": "en", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "I did not hear the click", "lang": "en", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "A warning I do not recognise", "lang": "en", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "The pedal feels thin", "lang": "en", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "We have been driving a long time", "lang": "en", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/en/1", "src": "llm"}
+{"text": "Gem what gear is selected", "lang": "en", "intent": "car.status.more", "slots": {"what": "gear"}, "style": "polite", "batch": "car.status.more/en/2", "src": "llm"}
+{"text": "handbrake on hai uh", "lang": "en", "intent": "car.status.more", "slots": {"what": "parking_brake"}, "style": "stt", "batch": "car.status.more/en/2", "src": "llm"}
+{"text": "Is everyone belted", "lang": "en", "intent": "car.status.more", "slots": {"what": "seatbelt"}, "style": "question", "batch": "car.status.more/en/2", "src": "llm"}
+{"text": "The cabin feels unsettled", "lang": "en", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/en/2", "src": "llm"}
+{"text": "Read the car health", "lang": "en", "intent": "car.status.more", "slots": {"what": "health"}, "style": "direct", "batch": "car.status.more/en/2", "src": "llm"}
+{"text": "aage left tyre ki hawa batao", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "tpms_fl"}, "style": "direct", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "aage right tyre check karo", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "tpms_fr"}, "style": "direct", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "kaunsa gear laga hai batao", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "gear"}, "style": "direct", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "handbrake laga hai ya nahi", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "parking_brake"}, "style": "direct", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "sabne belt lagayi hai dekho", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "seatbelt"}, "style": "direct", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "gaadi theek chal rahi hai batao", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "health"}, "style": "direct", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Gem peeche left tyre dekho", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "tpms_rl"}, "style": "polite", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "peeche right tyre check kar doge", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "tpms_rr"}, "style": "polite", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "ABS on hai kya dekho", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "abs"}, "style": "polite", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "stability control chalu hai", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "esc"}, "style": "polite", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "airbag ki light dekh lo", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "airbag"}, "style": "polite", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "brake fluid ka level dekho", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "brake_fluid"}, "style": "polite", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "brake pad bache hain", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "brake_pad"}, "style": "stt", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "hmm drive mode kaunsa", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "drive_mode"}, "style": "stt", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "fault code aaya hai uh", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "dtc"}, "style": "stt", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "trip b kitna chali", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "trip_b"}, "style": "stt", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "kab se gaadi chala rahe haan", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "trip_time"}, "style": "stt", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "software version batao er", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "software"}, "style": "stt", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Koi update aaya hai", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "ota"}, "style": "question", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "VIN number kya hai", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "vin"}, "style": "question", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Gaadi mein kaun baitha hai", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "occupancy"}, "style": "question", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Trailer laga hua hai", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "trailer"}, "style": "question", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Drive mode kaunsa chalu hai", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "drive_mode"}, "style": "question", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Brake pad ghis gaye hain", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "brake_pad"}, "style": "question", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Brake mein kuch ajeeb lag raha", "lang": "hinglish", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Gaadi tik nahi rahi", "lang": "hinglish", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Belt ki click nahi suni", "lang": "hinglish", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Koi light pehchan nahi aa rahi", "lang": "hinglish", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Pedal patla lag raha", "lang": "hinglish", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Bahut der se chala rahe hain", "lang": "hinglish", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hinglish/1", "src": "llm"}
+{"text": "Gem gear kaunsa laga hai", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "gear"}, "style": "polite", "batch": "car.status.more/hinglish/2", "src": "llm"}
+{"text": "handbrake lagi hui hai uh", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "parking_brake"}, "style": "stt", "batch": "car.status.more/hinglish/2", "src": "llm"}
+{"text": "Sabki belt lagi hai kya", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "seatbelt"}, "style": "question", "batch": "car.status.more/hinglish/2", "src": "llm"}
+{"text": "Cabin hil rahi hai si", "lang": "hinglish", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hinglish/2", "src": "llm"}
+{"text": "gaadi ka haal batao", "lang": "hinglish", "intent": "car.status.more", "slots": {"what": "health"}, "style": "direct", "batch": "car.status.more/hinglish/2", "src": "llm"}
+{"text": "आगे बाईं टायर में हवा बताओ", "lang": "hi", "intent": "car.status.more", "slots": {"what": "tpms_fl"}, "style": "direct", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "आगे दाईं टायर चेक करो", "lang": "hi", "intent": "car.status.more", "slots": {"what": "tpms_fr"}, "style": "direct", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "कौन सा गियर लगा है बताओ", "lang": "hi", "intent": "car.status.more", "slots": {"what": "gear"}, "style": "direct", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "हैंडब्रेक लगा है या नहीं", "lang": "hi", "intent": "car.status.more", "slots": {"what": "parking_brake"}, "style": "direct", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "सबने बेल्ट लगाई है देखो", "lang": "hi", "intent": "car.status.more", "slots": {"what": "seatbelt"}, "style": "direct", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "गाड़ी ठीक चल रही है बताओ", "lang": "hi", "intent": "car.status.more", "slots": {"what": "health"}, "style": "direct", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "जेम पीछे बाईं टायर देखो", "lang": "hi", "intent": "car.status.more", "slots": {"what": "tpms_rl"}, "style": "polite", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "पीछे दाईं टायर चेक कर दोगे", "lang": "hi", "intent": "car.status.more", "slots": {"what": "tpms_rr"}, "style": "polite", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "एबीएस ऑन है क्या देखो", "lang": "hi", "intent": "car.status.more", "slots": {"what": "abs"}, "style": "polite", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "स्टेबिलिटी कंट्रोल चालू है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "esc"}, "style": "polite", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "एयरबैग की लाइट देख लो", "lang": "hi", "intent": "car.status.more", "slots": {"what": "airbag"}, "style": "polite", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "ब्रेक ऑयल का लेवल देखो", "lang": "hi", "intent": "car.status.more", "slots": {"what": "brake_fluid"}, "style": "polite", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "ब्रेक पैड बचे हैं", "lang": "hi", "intent": "car.status.more", "slots": {"what": "brake_pad"}, "style": "stt", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "हम्म ड्राइव मोड कौन सा है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "drive_mode"}, "style": "stt", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "फॉल्ट कोड आया है ओह", "lang": "hi", "intent": "car.status.more", "slots": {"what": "dtc"}, "style": "stt", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "ट्रिप बी कितनी चली", "lang": "hi", "intent": "car.status.more", "slots": {"what": "trip_b"}, "style": "stt", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "कब से गाड़ी चला रहे हाँ", "lang": "hi", "intent": "car.status.more", "slots": {"what": "trip_time"}, "style": "stt", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "सॉफ्टवेयर वर्जन बताओ अरे", "lang": "hi", "intent": "car.status.more", "slots": {"what": "software"}, "style": "stt", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "कोई अपडेट आया है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "ota"}, "style": "question", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "विन नंबर क्या है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "vin"}, "style": "question", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "गाड़ी में कौन बैठा है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "occupancy"}, "style": "question", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "ट्रेलर लगा हुआ है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "trailer"}, "style": "question", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "ड्राइव मोड कौन सा चालू है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "drive_mode"}, "style": "question", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "ब्रेक पैड घिस गए हैं", "lang": "hi", "intent": "car.status.more", "slots": {"what": "brake_pad"}, "style": "question", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "ब्रेक में कुछ अजीब लग रहा", "lang": "hi", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "गाड़ी टिक नहीं रही", "lang": "hi", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "बेल्ट की क्लिक नहीं सुनी", "lang": "hi", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "कोई लाइट पहचान नहीं आ रही", "lang": "hi", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "पैडल पतला लग रहा", "lang": "hi", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "बहुत देर से चला रहे हैं", "lang": "hi", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hi/1", "src": "llm"}
+{"text": "जेम गियर कौन सा लगा है", "lang": "hi", "intent": "car.status.more", "slots": {"what": "gear"}, "style": "polite", "batch": "car.status.more/hi/2", "src": "llm"}
+{"text": "हैंडब्रेक लगी हुई है ओह", "lang": "hi", "intent": "car.status.more", "slots": {"what": "parking_brake"}, "style": "stt", "batch": "car.status.more/hi/2", "src": "llm"}
+{"text": "सबकी बेल्ट लगी है क्या", "lang": "hi", "intent": "car.status.more", "slots": {"what": "seatbelt"}, "style": "question", "batch": "car.status.more/hi/2", "src": "llm"}
+{"text": "केबिन हिल रही है सी", "lang": "hi", "intent": "car.status.more", "slots": {}, "style": "feeling", "batch": "car.status.more/hi/2", "src": "llm"}
+{"text": "गाड़ी का हाल बताओ", "lang": "hi", "intent": "car.status.more", "slots": {"what": "health"}, "style": "direct", "batch": "car.status.more/hi/2", "src": "llm"}
+{"text": "Wipe trip A clean", "lang": "en", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "direct", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "Clear trip B", "lang": "en", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "direct", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "Zero out trip A", "lang": "en", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "direct", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "Start trip B fresh", "lang": "en", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "direct", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "Gem can you reset trip A", "lang": "en", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "polite", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "Please clear trip B for me", "lang": "en", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "polite", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "Could you zero trip A", "lang": "en", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "polite", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "Zara start trip B again", "lang": "en", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "polite", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "trip a reset kar do", "lang": "en", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "stt", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "hmm trip b mita do", "lang": "en", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "stt", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "trip a zero karo uh", "lang": "en", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "stt", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "trip b ko nayi shuru karo", "lang": "en", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "stt", "batch": "trip.reset/en/1", "src": "llm"}
+{"text": "trip A ko reset karo", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "direct", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip B hata do", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "direct", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip A ko zero kar do", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "direct", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip B nayi shuru karo", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "direct", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "Gem trip A reset kar doge", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "polite", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip B clear kar doge", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "polite", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "zara trip A zero kar do", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "polite", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip B phir se shuru karo", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "polite", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip a mita do", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "stt", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "hmm trip b zero", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "stt", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip a shuru se uh", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "stt", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "trip b reset haan", "lang": "hinglish", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "stt", "batch": "trip.reset/hinglish/1", "src": "llm"}
+{"text": "ट्रिप ए रीसेट कर दो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "direct", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप बी हटा दो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "direct", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप ए को ज़ीरो कर दो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "direct", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप बी नई शुरू करो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "direct", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "जेम ट्रिप ए रीसेट कर दोगे", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "polite", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप बी क्लियर कर दोगे", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "polite", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ज़रा ट्रिप ए ज़ीरो कर दो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "polite", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप बी फिर से शुरू करो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "polite", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप ए मिटा दो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "stt", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "हम्म ट्रिप बी ज़ीरो", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "stt", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप ए शुरू से ओह", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "a"}, "style": "stt", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "ट्रिप बी रीसेट हाँ", "lang": "hi", "intent": "trip.reset", "slots": {"trip": "b"}, "style": "stt", "batch": "trip.reset/hi/1", "src": "llm"}
+{"text": "How much air should the tyres have", "lang": "en", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "direct", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "How do I change a flat tyre", "lang": "en", "intent": "manual.ask", "slots": {"topic": "flat_tyre"}, "style": "direct", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Where is the jack kept", "lang": "en", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "direct", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Where is the spare wheel", "lang": "en", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "direct", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "What does this red light mean", "lang": "en", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "direct", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "How do I check the engine oil", "lang": "en", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "direct", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Gem how do I top up the coolant", "lang": "en", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "polite", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Please tell me how to jump the battery", "lang": "en", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "polite", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Could you show me the fuse box", "lang": "en", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "polite", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Zara the aircon is not cooling", "lang": "en", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "polite", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Would you explain why the engine is hot", "lang": "en", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "polite", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Kindly see why the car will not start", "lang": "en", "intent": "manual.ask", "slots": {"topic": "wont_start"}, "style": "polite", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "brake kaise kaam karte hain", "lang": "en", "intent": "manual.ask", "slots": {"topic": "brakes"}, "style": "stt", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "hmm brake mein khatkhat hai", "lang": "en", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "stt", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "service kab karwani hai uh", "lang": "en", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "stt", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "sunroof kaise kholta hai", "lang": "en", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "stt", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "tyre mein hawa kitni rakhein haan", "lang": "en", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "stt", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "puncture kaise badlein er", "lang": "en", "intent": "manual.ask", "slots": {"topic": "flat_tyre"}, "style": "stt", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "What pressure do the tyres need", "lang": "en", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "question", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Where do you keep the stepney", "lang": "en", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "question", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "How does the jack go on", "lang": "en", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "question", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "What is this warning lamp", "lang": "en", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "question", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Is this the right engine oil", "lang": "en", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "question", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Why will the car not start", "lang": "en", "intent": "manual.ask", "slots": {"topic": "wont_start"}, "style": "question", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Something feels wrong", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "I am stuck on the road", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "I do not know what to do", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "The car is acting up", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "I need the book for this", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Help me figure this out", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/1", "src": "llm"}
+{"text": "Gem where is the spare kept", "lang": "en", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "polite", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Please walk me through fitting the jack", "lang": "en", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "polite", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Could you tell me what this warning light means", "lang": "en", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "polite", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Zara the brakes feel noisy", "lang": "en", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "polite", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Would you say when the next service is", "lang": "en", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "polite", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Kindly walk me through the sunroof", "lang": "en", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "polite", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "stepney kahan rakhi hai", "lang": "en", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "stt", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "hmm jack kahan hai", "lang": "en", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "stt", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "yeh laal batti kya hai uh", "lang": "en", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "stt", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "coolant kaise dalun", "lang": "en", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "stt", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "battery kaise jodun haan", "lang": "en", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "stt", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "fuse kahan hota hai er", "lang": "en", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "stt", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "How hot is too hot for the engine", "lang": "en", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "question", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Why is the aircon blowing warm", "lang": "en", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "question", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Which fuse runs the horn", "lang": "en", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "question", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "How often is the service", "lang": "en", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "question", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "What oil does this engine take", "lang": "en", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "question", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "How do the brakes get checked", "lang": "en", "intent": "manual.ask", "slots": {"topic": "brakes"}, "style": "question", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "I cannot tell what that sound is", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "This does not feel right", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "I am not sure this is normal", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "The car has me worried", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "I need a hand with this", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Something new just started", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Show me how to fit the spare", "lang": "en", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "direct", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Show me how the jack fits", "lang": "en", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "direct", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Explain this warning light", "lang": "en", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "direct", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "The brakes are noisy", "lang": "en", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "direct", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Tell me the service interval", "lang": "en", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "direct", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "Show me how to open the sunroof", "lang": "en", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "direct", "batch": "manual.ask/en/2", "src": "llm"}
+{"text": "ac thandi nahi kar rahi uh", "lang": "en", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "stt", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "hmm engine bahut garam hai", "lang": "en", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "stt", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "Why is the engine running hot", "lang": "en", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "question", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "Where is the battery in this car", "lang": "en", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "question", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "I have no idea what happened", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "This is worrying me", "lang": "en", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "Find why the aircon is warm", "lang": "en", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "direct", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "Find why the engine is hot", "lang": "en", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "direct", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "Gem where is the battery", "lang": "en", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "polite", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "Please show me the coolant cap", "lang": "en", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "polite", "batch": "manual.ask/en/3", "src": "llm"}
+{"text": "tyre mein kitni hawa bharun", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "direct", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "puncture kaise badalta hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "flat_tyre"}, "style": "direct", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "jack kahan rakha hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "direct", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "spare wheel kahan hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "direct", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "yeh red light ka matlab batao", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "direct", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "engine oil kaise check karun", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "direct", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Gem coolant kaise bharta hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "polite", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "battery jump kaise karun batao", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "polite", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "fuse box kahan hai dikhao", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "polite", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "zara AC thand nahi de rahi", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "polite", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "engine garam kyun ho raha", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "polite", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "gaadi start kyun nahi ho rahi", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "wont_start"}, "style": "polite", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "brake kaise check hote", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "brakes"}, "style": "stt", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "hmm brake mein awaaz hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "stt", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "service kitne km pe uh", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "stt", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "sunroof kaise khule", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "stt", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "hawa kitni rakhni hai haan", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "stt", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "flat tyre kaise badlun er", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "flat_tyre"}, "style": "stt", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Tyre mein pressure kitna chahiye", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "question", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Stepney kahan rakhte ho", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "question", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Jack car pe kaise chadhta hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "question", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Yeh warning lamp kya keh rahi", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "question", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Oil sahi wala hai kya", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "question", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Start kyun nahi ho rahi gaadi", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "wont_start"}, "style": "question", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Kuch gadbad lag rahi hai", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Sadak pe atak gaya hoon", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Samajh nahi aa raha kya karun", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Gaadi ajeeb kar rahi hai", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Iske liye kitab chahiye", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Isko samjha do mujhe", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/1", "src": "llm"}
+{"text": "Gem spare kahan rakhi hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "polite", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "jack car pe kaise baithta hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "polite", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "yeh warning light samjha do", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "polite", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "zara brake mein shor hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "polite", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "service kitne pe aati hai batao", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "polite", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "sunroof kholna sikha do", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "polite", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "spare kahan milegi", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "stt", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "hmm jack ka dibba kahan", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "stt", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "laal batti ka matlab uh", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "stt", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "coolant kahan dalun", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "stt", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "battery jump karna hai haan", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "stt", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "fuse box dikhao er", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "stt", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Engine kitna garam ho sakta hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "question", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "AC garam hawa kyun de rahi", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "question", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Horn wala fuse kaunsa hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "question", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Service kitne kilometer pe hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "question", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Is engine ko kaunsa tel chahiye", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "question", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Brake check kaise hota hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "brakes"}, "style": "question", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Awaaz pehchan nahi pa raha", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Yeh sahi nahi lag raha", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Normal hai ya nahi pata nahi", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Gaadi ne tension de di", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Isme madad chahiye", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "Kuch naya shuru ho gaya", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "spare lagana sikhao", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "direct", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "jack kaise baithta hai dikhao", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "direct", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "warning light ka matlab do", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "direct", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "brake mein shor aa raha hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "direct", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "service kab aati hai batao", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "direct", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "sunroof kholna bata do", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "direct", "batch": "manual.ask/hinglish/2", "src": "llm"}
+{"text": "ac thandi hawa nahi de rahi", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "stt", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "hmm engine garam pad gaya", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "stt", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "Engine itna garam kyun hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "question", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "Battery is gaadi mein kahan hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "question", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "Kya hua samajh nahi aaya", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "Ye baat tension de rahi", "lang": "hinglish", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "AC garam kyun hai dhoondo", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "direct", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "engine garam kyun hai dhoondo", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "direct", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "Gem battery kahan hai", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "polite", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "coolant ka cap dikha do", "lang": "hinglish", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "polite", "batch": "manual.ask/hinglish/3", "src": "llm"}
+{"text": "टायर में कितनी हवा भरूं", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "direct", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "पंचर कैसे बदलता है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "flat_tyre"}, "style": "direct", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "जैक कहां रखा है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "direct", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "स्पेयर पहिया कहां है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "direct", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "यह लाल लाइट का मतलब बताओ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "direct", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "इंजन का तेल कैसे चेक करूं", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "direct", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "जेम कूलेंट कैसे भरता है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "polite", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "बैटरी जंप कैसे करूं बताओ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "polite", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "फ्यूज बॉक्स कहां है दिखाओ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "polite", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "ज़रा एसी ठंड नहीं दे रही", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "polite", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "इंजन गर्म क्यों हो रहा", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "polite", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "गाड़ी स्टार्ट क्यों नहीं हो रही", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "wont_start"}, "style": "polite", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "ब्रेक कैसे चेक होते हैं", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "brakes"}, "style": "stt", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "हम्म ब्रेक में आवाज़ है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "stt", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "सर्विस कितने किलोमीटर पर ओह", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "stt", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "सनरूफ कैसे खुले", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "stt", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "हवा कितनी रखनी है हाँ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "stt", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "फ्लैट टायर कैसे बदलूं अरे", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "flat_tyre"}, "style": "stt", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "टायर में प्रेशर कितना चाहिए", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "tyre_pressure"}, "style": "question", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "स्टेपनी कहां रखते हो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "question", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "जैक कार पर कैसे चढ़ता है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "question", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "यह वार्निंग लैंप क्या कह रही", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "question", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "तेल सही वाला है क्या", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "question", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "स्टार्ट क्यों नहीं हो रही गाड़ी", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "wont_start"}, "style": "question", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "कुछ गड़बड़ लग रही है", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "सड़क पर अटक गया हूं", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "समझ नहीं आ रहा क्या करूं", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "गाड़ी अजीब कर रही है", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "इसके लिए किताब चाहिए", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "इसे समझा दो मुझे", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/1", "src": "llm"}
+{"text": "जेम स्पेयर कहां रखी है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "polite", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "जैक कार पर कैसे बैठता है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "polite", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "यह वार्निंग लाइट समझा दो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "polite", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "ज़रा ब्रेक में शोर है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "polite", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "सर्विस कितने पर आती है बताओ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "polite", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "सनरूफ खोलना सिखा दो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "polite", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "स्पेयर कहां मिलेगी", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "stt", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "हम्म जैक का डिब्बा कहां", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "stt", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "लाल बत्ती का मतलब ओह", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "stt", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "कूलेंट कहां डालूं", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "stt", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "बैटरी जंप करना है हाँ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "stt", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "फ्यूज बॉक्स दिखाओ अरे", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "stt", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "इंजन कितना गर्म हो सकता है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "question", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "एसी गर्म हवा क्यों दे रही", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "question", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "हॉर्न वाला फ्यूज कौन सा है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "fuse"}, "style": "question", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "सर्विस कितने किलोमीटर पर है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "question", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "इस इंजन को कौन सा तेल चाहिए", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "engine_oil"}, "style": "question", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "ब्रेक चेक कैसे होता है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "brakes"}, "style": "question", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "आवाज़ पहचान नहीं पा रहा", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "यह सही नहीं लग रहा", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "नॉर्मल है या नहीं पता नहीं", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "गाड़ी ने टेंशन दे दी", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "इसमें मदद चाहिए", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "कुछ नया शुरू हो गया", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "स्पेयर लगाना सिखाओ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "stepney"}, "style": "direct", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "जैक कैसे बैठता है दिखाओ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "jack"}, "style": "direct", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "वार्निंग लाइट का मतलब दो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "warning_light"}, "style": "direct", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "ब्रेक में शोर आ रहा है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "noise"}, "style": "direct", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "सर्विस कब आती है बताओ", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "service"}, "style": "direct", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "सनरूफ खोलना बता दो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "feature_howto"}, "style": "direct", "batch": "manual.ask/hi/2", "src": "llm"}
+{"text": "एसी ठंडी हवा नहीं दे रही", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "stt", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "हम्म इंजन गर्म पड़ गया", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "stt", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "इंजन इतना गर्म क्यों है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "question", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "बैटरी इस गाड़ी में कहां है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "question", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "क्या हुआ समझ नहीं आया", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "यह बात टेंशन दे रही", "lang": "hi", "intent": "manual.ask", "slots": {}, "style": "feeling", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "एसी गर्म क्यों है ढूंढो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "ac_problem"}, "style": "direct", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "इंजन गर्म क्यों है ढूंढो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "overheating"}, "style": "direct", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "जेम बैटरी कहां है", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "battery"}, "style": "polite", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "कूलेंट का ढक्कन दिखा दो", "lang": "hi", "intent": "manual.ask", "slots": {"topic": "coolant"}, "style": "polite", "batch": "manual.ask/hi/3", "src": "llm"}
+{"text": "Tell me the weather in Mumbai today", "lang": "en", "intent": "weather.get", "slots": {"place": "Mumbai", "day": "today"}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Tell me if it will rain today", "lang": "en", "intent": "weather.get", "slots": {"day": "today"}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Give me the forecast for Pune tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Pune", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Tell me the weather right now", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Give me the Delhi forecast", "lang": "en", "intent": "weather.get", "slots": {"place": "Delhi"}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Tell me if Goa is sunny tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Goa", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Read the weather for Jaipur today", "lang": "en", "intent": "weather.get", "slots": {"place": "Jaipur", "day": "today"}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Tell me the weather", "lang": "en", "intent": "weather.get", "slots": {}, "style": "direct", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Gem can you check Mumbai tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Mumbai", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Please tell me if it rains today", "lang": "en", "intent": "weather.get", "slots": {"day": "today"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Could you check the weather in Chennai", "lang": "en", "intent": "weather.get", "slots": {"place": "Chennai"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Zara what is it like outside now", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Would you read the Kolkata forecast for tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Kolkata", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Kindly read the weather in Hyderabad today", "lang": "en", "intent": "weather.get", "slots": {"place": "Hyderabad", "day": "today"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Gem is Bangalore clear right now", "lang": "en", "intent": "weather.get", "slots": {"place": "Bangalore", "day": "now"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Please give me the Ahmedabad forecast", "lang": "en", "intent": "weather.get", "slots": {"place": "Ahmedabad"}, "style": "polite", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "mumbai ka mausam aaj", "lang": "en", "intent": "weather.get", "slots": {"place": "mumbai", "day": "today"}, "style": "stt", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "hmm aaj paani barsega", "lang": "en", "intent": "weather.get", "slots": {"day": "today"}, "style": "stt", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "pune kal kaisa rahega", "lang": "en", "intent": "weather.get", "slots": {"place": "pune", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "abhi bahar kaisa hai uh", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "stt", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "delhi ka haal batao", "lang": "en", "intent": "weather.get", "slots": {"place": "delhi"}, "style": "stt", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "goa mein kal dhoop haan", "lang": "en", "intent": "weather.get", "slots": {"place": "goa", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "jaipur aaj kaisa er", "lang": "en", "intent": "weather.get", "slots": {"place": "jaipur", "day": "today"}, "style": "stt", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Will it rain in Mumbai today", "lang": "en", "intent": "weather.get", "slots": {"place": "Mumbai", "day": "today"}, "style": "question", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Is it raining right now", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "How is Pune tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Pune", "day": "tomorrow"}, "style": "question", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "What is the weather in Delhi", "lang": "en", "intent": "weather.get", "slots": {"place": "Delhi"}, "style": "question", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Will Chennai be hot today", "lang": "en", "intent": "weather.get", "slots": {"place": "Chennai", "day": "today"}, "style": "question", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Is Goa clear tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Goa", "day": "tomorrow"}, "style": "question", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "What is it like outside", "lang": "en", "intent": "weather.get", "slots": {}, "style": "question", "batch": "weather.get/en/1", "src": "llm"}
+{"text": "Gem what is the weather in Surat today", "lang": "en", "intent": "weather.get", "slots": {"place": "Surat", "day": "today"}, "style": "polite", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Please check Lucknow for tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Lucknow", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Could you see if rain is falling right now", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "polite", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Zara read the forecast for Indore", "lang": "en", "intent": "weather.get", "slots": {"place": "Indore"}, "style": "polite", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Would you tell me about Kochi tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Kochi", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Kindly read the Nagpur weather for today", "lang": "en", "intent": "weather.get", "slots": {"place": "Nagpur", "day": "today"}, "style": "polite", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Gem how windy is Pune right now", "lang": "en", "intent": "weather.get", "slots": {"place": "Pune", "day": "now"}, "style": "polite", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "surat aaj kaisa hai", "lang": "en", "intent": "weather.get", "slots": {"place": "surat", "day": "today"}, "style": "stt", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "hmm lucknow kal kaisa", "lang": "en", "intent": "weather.get", "slots": {"place": "lucknow", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "abhi barish ho rahi uh", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "stt", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "indore ka mausam kaisa", "lang": "en", "intent": "weather.get", "slots": {"place": "indore"}, "style": "stt", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "kochi kal kaisa haan", "lang": "en", "intent": "weather.get", "slots": {"place": "kochi", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "nagpur aaj kaisa er", "lang": "en", "intent": "weather.get", "slots": {"place": "nagpur", "day": "today"}, "style": "stt", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "pune mein abhi hawa", "lang": "en", "intent": "weather.get", "slots": {"place": "pune", "day": "now"}, "style": "stt", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Is Surat rainy today", "lang": "en", "intent": "weather.get", "slots": {"place": "Surat", "day": "today"}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "How is Lucknow tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Lucknow", "day": "tomorrow"}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Is it raining now", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "What is the weather in Indore", "lang": "en", "intent": "weather.get", "slots": {"place": "Indore"}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Will Kochi be wet tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Kochi", "day": "tomorrow"}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Is Nagpur hot today", "lang": "en", "intent": "weather.get", "slots": {"place": "Nagpur", "day": "today"}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Is it windy in Pune now", "lang": "en", "intent": "weather.get", "slots": {"place": "Pune", "day": "now"}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "What about the weather", "lang": "en", "intent": "weather.get", "slots": {}, "style": "question", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Read Surat for today", "lang": "en", "intent": "weather.get", "slots": {"place": "Surat", "day": "today"}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Read Lucknow for tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Lucknow", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "See if it is raining now", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Give me the Indore forecast", "lang": "en", "intent": "weather.get", "slots": {"place": "Indore"}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Check Kochi tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Kochi", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Read today in Nagpur", "lang": "en", "intent": "weather.get", "slots": {"place": "Nagpur", "day": "today"}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Check the wind in Pune now", "lang": "en", "intent": "weather.get", "slots": {"place": "Pune", "day": "now"}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "Give me the weather update", "lang": "en", "intent": "weather.get", "slots": {}, "style": "direct", "batch": "weather.get/en/2", "src": "llm"}
+{"text": "chandigarh aaj kaisa uh", "lang": "en", "intent": "weather.get", "slots": {"place": "chandigarh", "day": "today"}, "style": "stt", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "hmm kal shimla kaisa", "lang": "en", "intent": "weather.get", "slots": {"place": "shimla", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "Is Chandigarh cold today", "lang": "en", "intent": "weather.get", "slots": {"place": "Chandigarh", "day": "today"}, "style": "question", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "How is Shimla tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Shimla", "day": "tomorrow"}, "style": "question", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "Check Chandigarh today", "lang": "en", "intent": "weather.get", "slots": {"place": "Chandigarh", "day": "today"}, "style": "direct", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "Check Shimla tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Shimla", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "Gem please check Chandigarh for today", "lang": "en", "intent": "weather.get", "slots": {"place": "Chandigarh", "day": "today"}, "style": "polite", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "Please tell me about Shimla tomorrow", "lang": "en", "intent": "weather.get", "slots": {"place": "Shimla", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "What is the weather right now", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "Tell me the weather right this minute", "lang": "en", "intent": "weather.get", "slots": {"day": "now"}, "style": "direct", "batch": "weather.get/en/3", "src": "llm"}
+{"text": "Mumbai mein aaj mausam batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Mumbai", "day": "today"}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "aaj paani barsega kya batao", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "today"}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Pune kal kaisa rahega batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Pune", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "abhi mausam kaisa hai batao", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Delhi ka forecast do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Delhi"}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Goa mein kal dhoop hai kya", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Goa", "day": "tomorrow"}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Jaipur aaj kaisa hai batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Jaipur", "day": "today"}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "mausam bata do", "lang": "hinglish", "intent": "weather.get", "slots": {}, "style": "direct", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Gem Mumbai kal check karo", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Mumbai", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "aaj mausam kharab hoga kya", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "today"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Chennai ka mausam dekh doge", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Chennai"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "zara bahar abhi kaisa hai", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Kolkata kal padh doge", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Kolkata", "day": "tomorrow"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Hyderabad aaj kaisa hai batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Hyderabad", "day": "today"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Gem Bangalore abhi saaf hai", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Bangalore", "day": "now"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Ahmedabad ka forecast de do", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Ahmedabad"}, "style": "polite", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "mumbai aaj ka mausam", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "mumbai", "day": "today"}, "style": "stt", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "hmm aaj barish aayegi", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "today"}, "style": "stt", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "pune kal batao", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "pune", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "abhi bahar kaisa uh", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "stt", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "delhi forecast chahiye", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "delhi"}, "style": "stt", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "goa kal dhoop hai haan", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "goa", "day": "tomorrow"}, "style": "stt", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "jaipur aaj kaisa hai er", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "jaipur", "day": "today"}, "style": "stt", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Mumbai mein aaj barish hogi", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Mumbai", "day": "today"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Abhi barish ho rahi hai", "lang": "hinglish", "intent": "weather.get", "slots": {"day": "now"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Pune kal kaisa hoga", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Pune", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Delhi mein mausam kaisa hai", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Delhi"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Chennai aaj garam hoga", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Chennai", "day": "today"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Goa kal saaf rahega", "lang": "hinglish", "intent": "weather.get", "slots": {"place": "Goa", "day": "tomorrow"}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
+{"text": "Bahar kaisa mausam hai", "lang": "hinglish", "intent": "weather.get", "slots": {}, "style": "question", "batch": "weather.get/hinglish/1", "src": "llm"}
