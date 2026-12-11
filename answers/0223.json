@@ -1,0 +1,41 @@
+{
+  "hybrid.status/hi/1": [
+    {"text": "अभी कौन सा मोड लगा है", "style": "direct", "slots": {"what": "mode"}},
+    {"text": "बैटरी होल्ड पर है क्या बताओ", "style": "direct", "slots": {"what": "battery_hold"}},
+    {"text": "कम्बाइंड रेंज बताओ", "style": "direct", "slots": {"what": "combined_range"}},
+    {"text": "इंजन कितनी पावर बना रहा", "style": "direct", "slots": {"what": "engine_power"}},
+    {"text": "इंजन चल रहा है या नहीं", "style": "direct", "slots": {"what": "engine_state"}},
+    {"text": "इलेक्ट्रिक अभी अवेलेबल है", "style": "direct", "slots": {"what": "ev_available"}},
+    {"text": "सिर्फ इलेक्ट्रिक पर कितनी दूर", "style": "direct", "slots": {"what": "ev_distance"}},
+    {"text": "आज इलेक्ट्रिक का हिस्सा बताओ", "style": "direct", "slots": {"what": "ev_share"}},
+    {"text": "जेम मोड कौन सा चुना है", "style": "polite", "slots": {"what": "mode"}},
+    {"text": "बैटरी होल्ड पर है देख लो", "style": "polite", "slots": {"what": "battery_hold"}},
+    {"text": "पूरी रेंज पढ़ दो", "style": "polite", "slots": {"what": "combined_range"}},
+    {"text": "इंजन की पावर बता दोगे", "style": "polite", "slots": {"what": "engine_power"}},
+    {"text": "इंजन ऑन है क्या बोलो", "style": "polite", "slots": {"what": "engine_state"}},
+    {"text": "इलेक्ट्रिक ले सकता है क्या", "style": "polite", "slots": {"what": "ev_available"}},
+    {"text": "इलेक्ट्रिक दूर बची बताओ", "style": "polite", "slots": {"what": "ev_distance"}},
+    {"text": "आज का इलेक्ट्रिक शेयर दो", "style": "polite", "slots": {"what": "ev_share"}},
+    {"text": "मोड क्या है ओह", "style": "stt", "slots": {"what": "mode"}},
+    {"text": "हम्म होल्ड पर है", "style": "stt", "slots": {"what": "battery_hold"}},
+    {"text": "टोटल रेंज हाँ", "style": "stt", "slots": {"what": "combined_range"}},
+    {"text": "पावर इंजन की अरे", "style": "stt", "slots": {"what": "engine_power"}},
+    {"text": "इंजन चालू है", "style": "stt", "slots": {"what": "engine_state"}},
+    {"text": "इलेक्ट्रिक मिल रहा है", "style": "stt", "slots": {"what": "ev_available"}},
+    {"text": "इलेक्ट्रिक दूर मतलब", "style": "stt", "slots": {"what": "ev_distance"}},
+    {"text": "हिस्सा इलेक्ट्रिक का", "style": "stt", "slots": {"what": "ev_share"}},
+    {"text": "कोई हाइब्रिड वार्निंग है", "style": "question", "slots": {"what": "hybrid_warning"}},
+    {"text": "मोटर कितनी पावर दे रहा", "style": "question", "slots": {"what": "motor_power"}},
+    {"text": "मोटर घूम रहा है", "style": "question", "slots": {"what": "motor_state"}},
+    {"text": "कार रेडी है क्या", "style": "question", "slots": {"what": "ready"}},
+    {"text": "रीजेन पावर कितनी है", "style": "question", "slots": {"what": "regen_power"}},
+    {"text": "इंजन जागा है क्या", "style": "question", "slots": {"what": "engine_state"}}
+  ],
+  "hybrid.status/hi/2": [
+    {"text": "जेम हाइब्रिड पर कोई वार्निंग", "style": "polite", "slots": {"what": "hybrid_warning"}},
+    {"text": "मोटर की पावर ओह", "style": "stt", "slots": {"what": "motor_power"}},
+    {"text": "सिस्टम रेडी है क्या", "style": "question", "slots": {"what": "ready"}},
+    {"text": "मोटर की पावर पढ़ो", "style": "direct", "slots": {"what": "motor_power"}},
+    {"text": "रीजेन पावर चेक करो", "style": "polite", "slots": {"what": "regen_power"}}
+  ]
+}

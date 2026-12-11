@@ -1,14 +1,14 @@
 {
   "ev.charge_limit/hi/3": [
-    {"text": "पचपन पर छत ओह", "style": "stt", "slots": {"value": 55}},
-    {"text": "हम्म पचासी पर रुकना", "style": "stt", "slots": {"value": 85}},
-    {"text": "पचपन ही छत है", "style": "absolute", "slots": {"value": 55}},
-    {"text": "पचासी पर रुक जाओ", "style": "absolute", "slots": {"value": 85}},
-    {"text": "छत थोड़ी ऊपर", "style": "relative", "slots": {}},
-    {"text": "छत थोड़ी नीचे", "style": "relative", "slots": {}},
-    {"text": "पूरा फुल तक", "style": "extreme", "slots": {}},
-    {"text": "सबसे नीची छत", "style": "extreme", "slots": {}},
-    {"text": "छत पचपन पर लगा दो", "style": "direct", "slots": {"value": 55}},
-    {"text": "जेम पचासी के बाद रोक देना", "style": "polite", "slots": {"value": 85}}
+    {"text": "पचपन परसेंट ओह", "style": "stt", "slots": {"value": 55}},
+    {"text": "हम्म पचासी तक चार्ज", "style": "stt", "slots": {"value": 85}},
+    {"text": "55 परसेंट ही लिमिट है", "style": "absolute", "slots": {"value": 55}},
+    {"text": "85 परसेंट तक चार्ज होगा", "style": "absolute", "slots": {"value": 85}},
+    {"text": "लिमिट थोड़ा और कम", "style": "relative", "slots": {}},
+    {"text": "लिमिट थोड़ा और ज़्यादा", "style": "relative", "slots": {}},
+    {"text": "फुल चार्ज करना है", "style": "extreme", "slots": {}},
+    {"text": "मैक्सिमम लिमिट चाहिए", "style": "extreme", "slots": {}},
+    {"text": "चार्ज लिमिट 55 परसेंट रखो", "style": "direct", "slots": {"value": 55}},
+    {"text": "जेम 85 परसेंट तक चार्ज करो", "style": "polite", "slots": {"value": 85}}
   ]
 }

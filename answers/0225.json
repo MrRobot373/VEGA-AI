@@ -1,0 +1,41 @@
+{
+  "diesel.status/hi/1": [
+    {"text": "ऐडब्लू कितना पड़ा है बताओ", "style": "direct", "slots": {"what": "def"}},
+    {"text": "ऐडब्लू की क्वालिटी देखो", "style": "direct", "slots": {"what": "def_quality"}},
+    {"text": "ऐडब्लू कितनी दूर चलेगा", "style": "direct", "slots": {"what": "def_range"}},
+    {"text": "डीपीएफ में कितनी सूट है", "style": "direct", "slots": {"what": "dpf_soot"}},
+    {"text": "डीपीएफ की हालत बताओ", "style": "direct", "slots": {"what": "dpf_state"}},
+    {"text": "डीपीएफ कितना गर्म है", "style": "direct", "slots": {"what": "dpf_temp"}},
+    {"text": "जेम ऐडब्लू का लेवल देखो", "style": "polite", "slots": {"what": "def"}},
+    {"text": "क्वालिटी ठीक है क्या देखो", "style": "polite", "slots": {"what": "def_quality"}},
+    {"text": "ऐडब्लू की रेंज पढ़ दो", "style": "polite", "slots": {"what": "def_range"}},
+    {"text": "फिल्टर कितना भरा है", "style": "polite", "slots": {"what": "dpf_soot"}},
+    {"text": "डीपीएफ का स्टेट बता दोगे", "style": "polite", "slots": {"what": "dpf_state"}},
+    {"text": "डीपीएफ का टेम्परेचर दो", "style": "polite", "slots": {"what": "dpf_temp"}},
+    {"text": "ऐडब्लू पड़ा कितना ओह", "style": "stt", "slots": {"what": "def"}},
+    {"text": "हम्म क्वालिटी कैसी है", "style": "stt", "slots": {"what": "def_quality"}},
+    {"text": "दूर कितनी ऐडब्लू हाँ", "style": "stt", "slots": {"what": "def_range"}},
+    {"text": "सूट कितनी है अरे", "style": "stt", "slots": {"what": "dpf_soot"}},
+    {"text": "डीपीएफ ठीक है मतलब", "style": "stt", "slots": {"what": "dpf_state"}},
+    {"text": "टेम्परेचर डीपीएफ का", "style": "stt", "slots": {"what": "dpf_temp"}},
+    {"text": "फ्यूल फिल्टर अटका है क्या", "style": "question", "slots": {"what": "fuel_filter"}},
+    {"text": "ग्लो प्लग ऑन हैं क्या", "style": "question", "slots": {"what": "glow"}},
+    {"text": "डीपीएफ कब साफ हुआ था", "style": "question", "slots": {"what": "regen_history"}},
+    {"text": "एससीआर ठीक चल रहा है", "style": "question", "slots": {"what": "scr"}},
+    {"text": "फिल्टर में पानी आया क्या", "style": "question", "slots": {"what": "water"}},
+    {"text": "ऐडब्लू डालना पड़ेगा क्या", "style": "question", "slots": {"what": "def"}},
+    {"text": "एग्जॉस्ट अजीब लग रहा", "style": "feeling", "slots": {}},
+    {"text": "इंजन स्टार्ट होने में तंग", "style": "feeling", "slots": {}},
+    {"text": "कोई लाइट पहचान नहीं", "style": "feeling", "slots": {}},
+    {"text": "पहाड़ पर पावर कम लगती", "style": "feeling", "slots": {}},
+    {"text": "नीचे से डीजल टपक रहा", "style": "feeling", "slots": {}},
+    {"text": "डीजल पतला लग रहा", "style": "feeling", "slots": {}}
+  ],
+  "diesel.status/hi/2": [
+    {"text": "जेम फ्यूल फिल्टर चेक करो", "style": "polite", "slots": {"what": "fuel_filter"}},
+    {"text": "ग्लो ऑन है ओह", "style": "stt", "slots": {"what": "glow"}},
+    {"text": "फिल्टर ने पानी तोड़ा क्या", "style": "question", "slots": {"what": "water"}},
+    {"text": "सुबह स्टार्ट सुस्त लगता है", "style": "feeling", "slots": {}},
+    {"text": "ग्लो प्लग चेक करो", "style": "direct", "slots": {"what": "glow"}}
+  ]
+}

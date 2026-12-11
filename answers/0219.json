@@ -1,0 +1,41 @@
+{
+  "cng.source/hi/1": [
+    {"text": "गाड़ी सीएनजी पर चलाओ", "style": "direct", "slots": {"source": "cng"}},
+    {"text": "फ्यूल पेट्रोल कर दो", "style": "direct", "slots": {"source": "petrol"}},
+    {"text": "गैस पर आ जाओ", "style": "direct", "slots": {"source": "cng"}},
+    {"text": "यहां से पेट्रोल यूज़ करो", "style": "direct", "slots": {"source": "petrol"}},
+    {"text": "सीएनजी पर रख दो", "style": "direct", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल पर बदल दो", "style": "direct", "slots": {"source": "petrol"}},
+    {"text": "गैस पर ही रहो", "style": "direct", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल पर लौट जाओ", "style": "direct", "slots": {"source": "petrol"}},
+    {"text": "जेम सीएनजी पर चला दोगे", "style": "polite", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल पर ले जाओगे", "style": "polite", "slots": {"source": "petrol"}},
+    {"text": "ज़रा गैस पर शिफ्ट करो", "style": "polite", "slots": {"source": "cng"}},
+    {"text": "अभी पेट्रोल यूज़ करना", "style": "polite", "slots": {"source": "petrol"}},
+    {"text": "सीएनजी पर लगा दोगे", "style": "polite", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल पर चेंज कर दो", "style": "polite", "slots": {"source": "petrol"}},
+    {"text": "गैस पर रहने दो", "style": "polite", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल पर वापस ले चलो", "style": "polite", "slots": {"source": "petrol"}},
+    {"text": "सीएनजी पर डाल दो गाड़ी", "style": "stt", "slots": {"source": "cng"}},
+    {"text": "हम्म पेट्रोल कर दो", "style": "stt", "slots": {"source": "petrol"}},
+    {"text": "गैस वाली सेटिंग ओह", "style": "stt", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल चालू करो हाँ", "style": "stt", "slots": {"source": "petrol"}},
+    {"text": "सीएनजी लगा के चलो अरे", "style": "stt", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल वापस मतलब", "style": "stt", "slots": {"source": "petrol"}},
+    {"text": "गैस पर टिके रहो", "style": "stt", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल पर मत ले जाना", "style": "negation", "slots": {"source": "cng"}},
+    {"text": "गैस छोड़ना मत", "style": "negation", "slots": {"source": "cng"}},
+    {"text": "सीएनजी पर मत जाना", "style": "negation", "slots": {"source": "petrol"}},
+    {"text": "पेट्रोल पर मत रुकना", "style": "negation", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल से दूर रहो", "style": "negation", "slots": {"source": "cng"}},
+    {"text": "सीएनजी को छोड़ दो", "style": "negation", "slots": {"source": "petrol"}},
+    {"text": "गैस से मत हटो", "style": "negation", "slots": {"source": "cng"}}
+  ],
+  "cng.source/hi/2": [
+    {"text": "जेम गैस पर चला सकते हो", "style": "polite", "slots": {"source": "cng"}},
+    {"text": "पेट्रोल पर करो अभी ओह", "style": "stt", "slots": {"source": "petrol"}},
+    {"text": "गैस पर मत डालना", "style": "negation", "slots": {"source": "petrol"}},
+    {"text": "अभी पेट्रोल पर चलाओ", "style": "direct", "slots": {"source": "petrol"}},
+    {"text": "सीएनजी पर शिफ्ट कर दोगे", "style": "polite", "slots": {"source": "cng"}}
+  ]
+}

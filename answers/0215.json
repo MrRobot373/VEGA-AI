@@ -1,0 +1,41 @@
+{
+  "powertrain.view/hi/1": [
+    {"text": "बैटरी वाली स्क्रीन खोलो", "style": "direct", "slots": {"view": "battery"}},
+    {"text": "एनर्जी फ्लो दिखा दो", "style": "direct", "slots": {"view": "energy_flow"}},
+    {"text": "रीजेन का पेज खोलो", "style": "direct", "slots": {"view": "regen"}},
+    {"text": "हाइब्रिड फ्लो दिखाओ", "style": "direct", "slots": {"view": "hybrid_flow"}},
+    {"text": "पुरानी हाइब्रिड ट्रिप दिखाओ", "style": "direct", "slots": {"view": "hybrid_history"}},
+    {"text": "इंजन का पेज खोलो", "style": "direct", "slots": {"view": "engine"}},
+    {"text": "एग्जॉस्ट की स्क्रीन खोलो", "style": "direct", "slots": {"view": "exhaust"}},
+    {"text": "फ्यूल फ्लो दिखा दो", "style": "direct", "slots": {"view": "fuel_flow"}},
+    {"text": "बैटरी का ग्राफिक लाओ", "style": "direct", "slots": {"view": "battery"}},
+    {"text": "पावर का रास्ता दिखाओ", "style": "direct", "slots": {"view": "energy_flow"}},
+    {"text": "जेम बैटरी की तस्वीर दिखाओ", "style": "polite", "slots": {"view": "battery"}},
+    {"text": "पावर कहां जा रही दिखाओ", "style": "polite", "slots": {"view": "energy_flow"}},
+    {"text": "ज़रा रीजेन खोल दो", "style": "polite", "slots": {"view": "regen"}},
+    {"text": "हाइब्रिड का रास्ता दिखा दो", "style": "polite", "slots": {"view": "hybrid_flow"}},
+    {"text": "पुरानी ट्रिप दिखा दोगे", "style": "polite", "slots": {"view": "hybrid_history"}},
+    {"text": "इंजन का व्यू खोल दोगे", "style": "polite", "slots": {"view": "engine"}},
+    {"text": "जेम एग्जॉस्ट की तस्वीर दिखाओ", "style": "polite", "slots": {"view": "exhaust"}},
+    {"text": "फ्यूल कैसे चल रहा दिखाओ", "style": "polite", "slots": {"view": "fuel_flow"}},
+    {"text": "बैटरी ग्राफिक चाहिए", "style": "polite", "slots": {"view": "battery"}},
+    {"text": "पावर का पाथ दिखा दो", "style": "polite", "slots": {"view": "energy_flow"}},
+    {"text": "बैटरी स्क्रीन खोलो", "style": "stt", "slots": {"view": "battery"}},
+    {"text": "हम्म फ्लो दिखाओ", "style": "stt", "slots": {"view": "energy_flow"}},
+    {"text": "रीजेन चाहिए ओह", "style": "stt", "slots": {"view": "regen"}},
+    {"text": "हाइब्रिड रास्ता हाँ", "style": "stt", "slots": {"view": "hybrid_flow"}},
+    {"text": "पुरानी यात्रा अरे", "style": "stt", "slots": {"view": "hybrid_history"}},
+    {"text": "इंजन वाली स्क्रीन खोलो", "style": "stt", "slots": {"view": "engine"}},
+    {"text": "एग्जॉस्ट दिखाओ मतलब", "style": "stt", "slots": {"view": "exhaust"}},
+    {"text": "फ्यूल का बहाव दिखाओ", "style": "stt", "slots": {"view": "fuel_flow"}},
+    {"text": "ग्राफिक बैटरी का हाँ", "style": "stt", "slots": {"view": "battery"}},
+    {"text": "पावर जा रही कहां ओह", "style": "stt", "slots": {"view": "energy_flow"}}
+  ],
+  "powertrain.view/hi/2": [
+    {"text": "जेम रीजेन का चार्ट दिखाओ", "style": "polite", "slots": {"view": "regen"}},
+    {"text": "इंजन स्क्रीन ओह", "style": "stt", "slots": {"view": "engine"}},
+    {"text": "रीजेन का ग्राफ दिखाओ", "style": "direct", "slots": {"view": "regen"}},
+    {"text": "इंजन का डिस्प्ले खोलो", "style": "direct", "slots": {"view": "engine"}},
+    {"text": "फ्यूल का रास्ता दिखा दो", "style": "polite", "slots": {"view": "fuel_flow"}}
+  ]
+}
