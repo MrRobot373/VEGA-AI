@@ -22,3 +22,18 @@ Word error rates are not quoted as a quality measure: they come out at 47–73% 
 ## Decision
 
 Drop Moonshine. Keep Whisper small as the English reference. Do not adopt Parakeet (size, no gain). Next: run these 656 files through Shruti, and add ASR-noise training to the NLU.
+
+## Whisper alone for all three languages (sample of 60 lines per language)
+
+Whisper small/medium, int8, CPU, with a short Hinglish prompt ("AC on karo. Window neeche karo…"). Speed = compute seconds per audio second on this PC with 4+ threads; the GT6 will be several times slower. `nlu/eval/score_whisper_variants.py`.
+
+| Setup | English | Hindi | Hinglish | Speed |
+|---|---|---|---|---|
+| small, no prompt (earlier) | 63% | 33% | 33% | ~0.5 |
+| small + prompt, language detected | 58% | 33% | 60% | 0.86 |
+| small + prompt, Hindi forced for Hindi/Hinglish lines | 60% | 40% | 67% | 0.6 |
+| medium + prompt, language detected | 67% | 50% | 72% | 1.74 |
+| IndicConformer Hindi (all Hindi lines, not a sample) | – | 80% | 67% | 0.04 |
+| Typed text | 98% | 99% | 99% | – |
+
+Whisper alone cannot reach IndicConformer's Hindi score, and the medium size that comes closest runs slower than real time on a desktop CPU, so it would be far too slow on the SD665. Samples are 60 lines, so differences of a few points are noise.
