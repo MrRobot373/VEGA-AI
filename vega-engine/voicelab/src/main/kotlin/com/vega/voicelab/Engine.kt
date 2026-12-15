@@ -66,6 +66,24 @@ class Engine(private val ctx: Context, val threads: Int) {
 
     fun unloadWhisper() { whisper?.release(); whisper = null }
 
+    // ---- Nemotron 3.5 streaming (optional, downloaded) ----
+    val nemotronDir = File(ctx.getExternalFilesDir(null), "nemotron")
+    val hasNemotronFiles get() = Nemotron.present(nemotronDir)
+    var nemotron: Nemotron? = null; private set
+    fun loadNemotron() { if (nemotron == null && hasNemotronFiles) nemotron = timed("Nemotron 3.5") { Nemotron(nemotronDir, threads) } }
+
+    enum class Ear(val label: String) { INDIC("IndicConformer"), NEMOTRON("Nemotron 3.5"), WHISPER("Whisper small"), NONE("none") }
+
+    fun available(e: Ear) = when (e) { Ear.INDIC, Ear.NONE -> true; Ear.WHISPER -> whisper != null; Ear.NEMOTRON -> nemotron != null }
+
+    /** [streamed]: a Nemotron result already decoded while recording. */
+    fun hear(e: Ear, pcm: FloatArray, streamed: Heard?): Heard? = when (e) {
+        Ear.INDIC -> recogniseIndic(pcm)
+        Ear.WHISPER -> recogniseWhisper(pcm)
+        Ear.NEMOTRON -> streamed ?: nemotron?.transcribe(pcm)
+        Ear.NONE -> null
+    }
+
     data class Heard(val text: String, val ms: Long)
 
     fun recogniseIndic(pcm: FloatArray): Heard = recognise(indic, pcm)
@@ -100,21 +118,21 @@ class Engine(private val ctx: Context, val threads: Int) {
     val decoder = VoiceDecoder(labels, nlu, pool, translit)
 
     data class Result(
-        val audioSec: Float, val indic: Heard, val whisper: Heard?, val decision: VoiceDecoder.Decision,
+        val audioSec: Float, val first: Ear, val indic: Heard, val second: Ear, val whisper: Heard?, val decision: VoiceDecoder.Decision,
         val nluOnlyTop: Pair<String, Float>, val decideMs: Long, val nluMs: Long, val totalMs: Long,
     )
 
     /** One spoken command, end to end. [useWhisper]: allow the second ear when the first is unsure. */
-    fun run(pcm: FloatArray, useWhisper: Boolean, context: VoiceContext?): Result {
+    fun run(pcm: FloatArray, first: Ear, second: Ear, context: VoiceContext?, streamed: Heard? = null): Result {
         val t0 = System.nanoTime()
-        val a = recogniseIndic(pcm)
+        val a = hear(first, pcm, streamed)!!
         val p = nlu.probabilities(a.text); val i = p.indices.maxBy { p[it] }
         var b: Heard? = null
         nluMs = 0
         val td = System.nanoTime()
-        val d = decoder.decide(a.text, if (useWhisper && whisper != null) ({ recogniseWhisper(pcm).also { b = it }?.text }) else null, context)
+        val d = decoder.decide(a.text, if (second != Ear.NONE && second != first && available(second)) ({ hear(second, pcm, streamed).also { b = it }?.text }) else null, context)
         val decideMs = (System.nanoTime() - td) / 1_000_000 - (b?.ms ?: 0)
-        return Result(pcm.size / 16000f, a, b, d, labels[i] to p[i], decideMs, nluMs, (System.nanoTime() - t0) / 1_000_000)
+        return Result(pcm.size / 16000f, first, a, second, b, d, labels[i] to p[i], decideMs, nluMs, (System.nanoTime() - t0) / 1_000_000)
     }
 
     fun confirm(heard: String, action: String) = decoder.confirm(heard, action)

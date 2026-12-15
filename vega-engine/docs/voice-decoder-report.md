@@ -41,3 +41,21 @@ IndicConformer Hindi → NLU v3-deva + sound match; Whisper small only when unsu
 - Python reference: `voice/decoder.py`. Kotlin: `core/src/main/kotlin/com/vega/engine/voice/` (`SoundIndex`, `VoiceDecoder`, `Transliterator`), parity-tested against Python (`VoiceDecoderTest`).
 - Data for the app: `models/voice-v1/sound_pool.tsv` (Devanagari sentence → action) and `lexicon.tsv` (English and chat-Hindi words → Devanagari, CMU dictionary).
 - Still needed on the device: IndicConformer via sherpa-onnx (Apache-2) Android library, Whisper small (whisper.cpp) if fast enough, and the NLU ONNX model.
+
+## Update: NVIDIA Nemotron 3.5 ASR streaming 0.6B (multilingual, 560 ms chunks)
+
+sherpa-onnx export `sherpa-onnx-nemotron-3.5-asr-streaming-0.6b-560ms-int8-2026-06-11` (680 MB int8, OpenMDW-1.1 licence, 40 languages incl. Hindi, automatic language ID). Writes English in Latin script and Hindi in Devanagari. Streaming: it decodes while the driver speaks. Speed here: 0.30× real time on 4 desktop threads (the GT6 will be slower; the Voice Lab measures it).
+
+Same 656 recordings, same decoder and risk-tiered policy, test speakers (392 lines), strict leave-out:
+
+| First ear + second ear (only when unsure) | Done right | Done directly | Wrong action | Wrong risky | Asked again | Models in memory |
+|---|---|---|---|---|---|---|
+| IndicConformer alone | 83.7% | 45.4% | 1.5% | 0% | 14.8% | 186 MB |
+| Nemotron alone | 83.9% | 45.7% | 1.5% | 0% | 14.5% | 680 MB |
+| Nemotron + Whisper small | 86.2% | 48.0% | 1.5% | 0% | 12.2% | 1,055 MB |
+| Nemotron + IndicConformer | 88.0% | 46.9% | 1.3% | 0% | 10.7% | 866 MB |
+| **IndicConformer + Whisper small** | **89.0%** | 46.9% | 1.8% | 0% | 9.2% | 561 MB |
+
+NLU alone on each transcript (all 656 lines, top 1): Nemotron 70.9% (English 65.8, Hindi 79.5, Hinglish 73.8) vs IndicConformer 64.5% (50.3 / 82.9 / 77.4).
+
+Reading: Nemotron is clearly better at English and a little worse at Hindi/Hinglish than IndicConformer; as one model it ties with IndicConformer, at 3.6× the size. As a pair, IndicConformer + Whisper is still best and smallest. Nemotron + IndicConformer is close (88.0%) and has one advantage on the car: Nemotron streams, so its time is spent while the driver talks, while Whisper only starts after. Which pair wins on the GT6 depends on speed and memory there: Voice Lab 0.2 can run every combination.

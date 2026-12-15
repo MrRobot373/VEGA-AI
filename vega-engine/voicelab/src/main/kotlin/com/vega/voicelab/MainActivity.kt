@@ -47,13 +47,15 @@ class MainActivity : ComponentActivity() {
     private var listening by mutableStateOf(false)
     private var level by mutableFloatStateOf(0f)
     private var threads by mutableIntStateOf(2)
-    private var useWhisper by mutableStateOf(true)
+    private var first by mutableStateOf(Engine.Ear.INDIC)
+    private var second by mutableStateOf(Engine.Ear.WHISPER)
     private var screen by mutableStateOf(VoiceContext.Screen.NONE)
     private var last by mutableStateOf<Engine.Result?>(null)
     private var lastFile by mutableStateOf("")
     private var feedback by mutableStateOf("")
     private val history = mutableStateListOf<String>()
     private var bench by mutableStateOf("")
+    private var streamedCompute = 0L
     private val recorder = Recorder()
     private val logFile by lazy { File(getExternalFilesDir(null), "voicelab_log.csv") }
     private val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
@@ -73,7 +75,7 @@ class MainActivity : ComponentActivity() {
         busy = true; engine = null; status = "Loading models with $threads threads…"
         lifecycleScope.launch {
             try {
-                val e = withContext(Dispatchers.Default) { Engine(this@MainActivity, threads).also { if (it.hasWhisperFiles) it.loadWhisper() } }
+                val e = withContext(Dispatchers.Default) { Engine(this@MainActivity, threads).also { if (it.hasWhisperFiles) it.loadWhisper(); if (it.hasNemotronFiles) it.loadNemotron() } }
                 engine = e
                 status = "Ready. Loaded in " + e.loadMs.entries.joinToString { "${it.key} ${it.value} ms" } + " | memory ${memMb()} MB"
             } catch (t: Throwable) { status = "Model load failed: $t" }
@@ -91,27 +93,32 @@ class MainActivity : ComponentActivity() {
         listening = true; feedback = ""
         lifecycleScope.launch {
             val meter = launch { while (true) { level = recorder.level; delay(60) } }
-            val pcm = withContext(Dispatchers.IO) { recorder.record() }
+            val wantNemotron = (first == Engine.Ear.NEMOTRON || second == Engine.Ear.NEMOTRON) && e.nemotron != null
+            val session = if (wantNemotron) e.nemotron!!.Session() else null
+            val pcm = withContext(Dispatchers.IO) { recorder.record(onChunk = session?.let { s -> { c: FloatArray -> s.feed(c) } }) }
             meter.cancel(); listening = false
+            val streamed = session?.let { s -> withContext(Dispatchers.Default) { s.finish() } }
+            streamedCompute = session?.computeMs ?: 0
             if (pcm.size < 4000) { status = "Too short — tap and speak a command."; return@launch }
+            if (first != Engine.Ear.INDIC && !e.available(first)) first = Engine.Ear.INDIC
             busy = true
             val ctx = if (screen == VoiceContext.Screen.NONE) null else VoiceContext(screen = screen)
-            val r = withContext(Dispatchers.Default) { e.run(pcm, useWhisper, ctx) }
+            val r = withContext(Dispatchers.Default) { e.run(pcm, first, second, ctx, streamed) }
             val name = "rec_${stamp.format(Date())}.wav"
             withContext(Dispatchers.IO) { Wav.write(File(getExternalFilesDir(null), "recordings/$name"), pcm) }
             last = r; lastFile = name; busy = false
             log(r, name, "")
-            history.add(0, "${r.decision.kind} ${r.decision.actions.first()} | ${r.indic.text} | ${r.totalMs} ms")
+            history.add(0, "${r.decision.kind} ${r.decision.actions.first()} | ${r.first.label}: ${r.indic.text} | wait ${r.totalMs} ms")
         }
     }
 
     private fun log(r: Engine.Result, file: String, fb: String) {
         val newFile = !logFile.exists()
         logFile.appendText(buildString {
-            if (newFile) append("time,file,audio_s,threads,indic_text,indic_ms,whisper_text,whisper_ms,decision,top1,top2,top3,score1,nlu_only,decide_ms,total_ms,app_mem_mb,device_free_mb,screen,feedback\n")
+            if (newFile) append("time,file,audio_s,threads,first_ear,first_text,first_ms,second_ear,second_text,second_ms,decision,top1,top2,top3,score1,nlu_only,decide_ms,total_ms,app_mem_mb,device_free_mb,screen,feedback\n")
             val d = r.decision
             fun q(s: String) = "\"" + s.replace("\"", "'") + "\""
-            append(listOf(stamp.format(Date()), file, "%.2f".format(r.audioSec), threads, q(r.indic.text), r.indic.ms, q(r.whisper?.text ?: ""), r.whisper?.ms ?: "",
+            append(listOf(stamp.format(Date()), file, "%.2f".format(r.audioSec), threads, r.first.label, q(r.indic.text), r.indic.ms, if (r.whisper != null) r.second.label else "", q(r.whisper?.text ?: ""), r.whisper?.ms ?: "",
                 d.kind, d.actions.getOrElse(0) { "" }, d.actions.getOrElse(1) { "" }, d.actions.getOrElse(2) { "" }, "%.3f".format(d.scores[0]),
                 r.nluOnlyTop.first, r.decideMs, r.totalMs, memMb(), deviceFreeMb(), screen, q(fb)).joinToString(","))
             append('\n')
@@ -134,7 +141,7 @@ class MainActivity : ComponentActivity() {
                 var ok = 0; var audio = 0f; var asr = 0L; var tot = 0L; var wh = 0L; var whN = 0; var direct = 0
                 for ((f, intent, _) in items) {
                     val pcm = Wav.read(assets.open("bench/$f").readBytes())
-                    val r = e.run(pcm, useWhisper, null)
+                    val r = e.run(pcm, if (e.available(first)) first else Engine.Ear.INDIC, second, null)
                     audio += r.audioSec; asr += r.indic.ms; tot += r.totalMs
                     r.whisper?.let { wh += it.ms; whN++ }
                     if (r.decision.actions.first() == intent) ok++
@@ -143,8 +150,8 @@ class MainActivity : ComponentActivity() {
                 val n = items.size
                 buildString {
                     append("${n} synthetic commands, ${"%.1f".format(audio)} s of audio, $threads threads\n")
-                    append("IndicConformer: avg ${asr / n} ms per command, ${"%.2f".format(asr / 1000f / audio)}× real time\n")
-                    if (whN > 0) append("Whisper small (used on $whN of $n): avg ${wh / whN} ms per command\n")
+                    append("${first.label} (first ear): avg ${asr / n} ms per command, ${"%.2f".format(asr / 1000f / audio)}× real time\n")
+                    if (whN > 0) append("${second.label} (second ear, used on $whN of $n): avg ${wh / whN} ms per command\n")
                     append("End to end: avg ${tot / n} ms | right first try $ok/$n | done directly $direct/$n\n")
                     append("App memory ${memMb()} MB, device free ${deviceFreeMb()} MB")
                 }
@@ -154,17 +161,21 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun downloadWhisper() {
+    private fun downloadWhisper() = download("Whisper small", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/",
+        listOf("small-tokens.txt", "small-encoder.int8.onnx", "small-decoder.int8.onnx"), { it.whisperDir }) { it.loadWhisper() }
+
+    private fun downloadNemotron() = download("Nemotron 3.5", Nemotron.URL, Nemotron.FILES, { it.nemotronDir }) { it.loadNemotron() }
+
+    private fun download(what: String, base: String, files: List<String>, dirOf: (Engine) -> File, load: (Engine) -> Unit) {
         val e = engine ?: return
         busy = true
         lifecycleScope.launch {
-            val base = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/"
             try {
                 withContext(Dispatchers.IO) {
-                    e.whisperDir.mkdirs()
-                    for (name in listOf("small-tokens.txt", "small-encoder.int8.onnx", "small-decoder.int8.onnx")) {
-                        val out = File(e.whisperDir, name); if (out.exists() && out.length() > 0) continue
-                        val tmp = File(e.whisperDir, "$name.part")
+                    val dir = dirOf(e); dir.mkdirs()
+                    for (name in files) {
+                        val out = File(dir, name); if (out.exists() && out.length() > 0) continue
+                        val tmp = File(dir, "$name.part")
                         val c = URL(base + name).openConnection() as HttpURLConnection
                         c.instanceFollowRedirects = true
                         val total = c.contentLengthLong
@@ -175,10 +186,10 @@ class MainActivity : ComponentActivity() {
                         tmp.renameTo(out)
                     }
                 }
-                status = "Loading Whisper…"
-                withContext(Dispatchers.Default) { e.loadWhisper() }
-                status = "Whisper loaded in ${e.loadMs["Whisper small"]} ms | memory ${memMb()} MB"
-            } catch (t: Throwable) { status = "Whisper download failed: $t (or copy the 3 files to ${e.whisperDir})" }
+                status = "Loading $what…"
+                withContext(Dispatchers.Default) { load(e) }
+                status = "$what loaded in ${e.loadMs[what]} ms | memory ${memMb()} MB, device free ${deviceFreeMb()} MB"
+            } catch (t: Throwable) { status = "$what download failed: $t (or copy the files to ${dirOf(e)})" }
             busy = false
         }
     }
@@ -206,12 +217,20 @@ class MainActivity : ComponentActivity() {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     VoiceContext.Screen.entries.forEach { s -> FilterChip(selected = screen == s, onClick = { screen = s }, label = { Text(s.name.lowercase()) }) }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Switch(checked = useWhisper, onCheckedChange = { useWhisper = it }, enabled = e?.whisperLoaded == true)
-                    Spacer(Modifier.width(8.dp))
-                    Text(if (e?.whisperLoaded == true) "Second ear (Whisper) when unsure" else "Whisper not installed", color = Color.White)
+                Text("First ear", color = Color.White)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(Engine.Ear.INDIC, Engine.Ear.NEMOTRON).forEach { ear ->
+                        FilterChip(selected = first == ear, enabled = e?.available(ear) == true, onClick = { first = ear; if (second == ear) second = Engine.Ear.NONE }, label = { Text(ear.label) })
+                    }
+                }
+                Text("Second ear (only when the first is unsure)", color = Color.White)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(Engine.Ear.NONE, Engine.Ear.WHISPER, Engine.Ear.INDIC, Engine.Ear.NEMOTRON).filter { it != first }.forEach { ear ->
+                        FilterChip(selected = second == ear, enabled = e?.available(ear) == true, onClick = { second = ear }, label = { Text(ear.label) })
+                    }
                 }
                 if (e != null && !e.whisperLoaded) OutlinedButton(onClick = ::downloadWhisper, enabled = !busy) { Text("Download Whisper small (375 MB, Wi-Fi)") }
+                if (e != null && e.nemotron == null) OutlinedButton(onClick = ::downloadNemotron, enabled = !busy) { Text("Download Nemotron 3.5 (680 MB, Wi-Fi)") }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Threads", color = Color.White)
                     listOf(1, 2, 4).forEach { n -> FilterChip(selected = threads == n, onClick = { if (threads != n) { threads = n; load() } }, label = { Text("$n") }) }
@@ -243,9 +262,10 @@ class MainActivity : ComponentActivity() {
                 VoiceDecoder.Decision.Kind.SHOW_TOP3 -> "Not sure — would show 3 options"
                 VoiceDecoder.Decision.Kind.ASK_AGAIN -> "Would ask: please say that again"
             }, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = color)
-            Text("Heard (IndicConformer, ${r.indic.ms} ms): ${r.indic.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp)
-            r.whisper?.let { Text("Heard (Whisper, ${it.ms} ms): ${it.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp) }
-            if (r.whisper == null && useWhisper && engine?.whisperLoaded == true) Text("Whisper not needed (first ear was sure)", color = Color(0xFF9AA4B2), fontSize = 13.sp)
+            fun msNote(ear: Engine.Ear, ms: Long) = if (ear == Engine.Ear.NEMOTRON) "wait after speech $ms ms, decoding while you spoke ${streamedCompute} ms" else "$ms ms"
+            Text("Heard (${r.first.label}, ${msNote(r.first, r.indic.ms)}): ${r.indic.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp)
+            r.whisper?.let { Text("Heard (${r.second.label}, ${msNote(r.second, it.ms)}): ${it.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp) }
+            if (r.whisper == null && r.second != Engine.Ear.NONE) Text("${r.second.label} not needed (first ear was sure)", color = Color(0xFF9AA4B2), fontSize = 13.sp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 d.actions.forEachIndexed { i, a ->
                     Button(onClick = { answer(a) }, colors = ButtonDefaults.buttonColors(containerColor = if (i == 0) Color(0xFF2F6FED) else Color(0xFF30363D))) {
@@ -255,7 +275,7 @@ class MainActivity : ComponentActivity() {
             }
             OutlinedButton(onClick = { answer(null) }) { Text("Wrong / none of these") }
             if (feedback.isNotEmpty()) Text(feedback, color = Color(0xFF9AA4B2), fontSize = 13.sp)
-            Text("Audio ${"%.1f".format(r.audioSec)} s | recognise ${r.indic.ms} ms${r.whisper?.let { " + Whisper ${it.ms} ms" } ?: ""} | NLU ${r.nluMs} ms | match+decide ${r.decideMs} ms | total ${r.totalMs} ms | NLU alone: ${r.nluOnlyTop.first}",
+            Text("Audio ${"%.1f".format(r.audioSec)} s | ${r.first.label} ${r.indic.ms} ms${r.whisper?.let { " + ${r.second.label} ${it.ms} ms" } ?: ""} | NLU ${r.nluMs} ms | match+decide ${r.decideMs} ms | total ${r.totalMs} ms | NLU alone: ${r.nluOnlyTop.first}",
                 fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Color(0xFFCFE3FF))
         }
     }

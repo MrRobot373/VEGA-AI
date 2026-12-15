@@ -17,7 +17,7 @@ class Recorder(private val source: Int = MediaRecorder.AudioSource.VOICE_RECOGNI
     @Volatile var usedSource = ""; private set
 
     @SuppressLint("MissingPermission")
-    fun record(maxSec: Float = 8f, autoStop: Boolean = true): FloatArray {
+    fun record(maxSec: Float = 8f, autoStop: Boolean = true, onChunk: ((FloatArray) -> Unit)? = null): FloatArray {
         val min = AudioRecord.getMinBufferSize(16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         var rec = AudioRecord(source, 16000, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, 3200) * 2)
         if (rec.state != AudioRecord.STATE_INITIALIZED) {      // some head units only offer the plain microphone source
@@ -32,6 +32,7 @@ class Recorder(private val source: Int = MediaRecorder.AudioSource.VOICE_RECOGNI
             while (running && out.size < maxSec * 16000) {
                 val n = rec.read(buf, 0, buf.size); if (n <= 0) continue
                 var e = 0.0; for (i in 0 until n) { out += buf[i]; e += buf[i] * buf[i].toDouble() }
+                onChunk?.invoke(FloatArray(n) { buf[it] / 32768f })
                 val rms = sqrt(e / n) / 32768.0; level = rms.toFloat(); blocks++
                 if (blocks <= 3) { noise = maxOf(noise, rms); continue }         // first 300 ms: learn the background level
                 val speech = rms > maxOf(0.012, noise * 2.5)
