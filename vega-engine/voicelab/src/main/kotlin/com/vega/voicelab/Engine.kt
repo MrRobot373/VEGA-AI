@@ -39,25 +39,34 @@ class Engine(private val ctx: Context, val threads: Int) {
     private val translit = timed("lexicon") { Transliterator.fromTsv(assets.open("voice/lexicon.tsv").bufferedReader().lineSequence(),
         assets.open("voice/english_keys.txt").bufferedReader().readLines().asSequence()) }
 
-    private var whisper: OfflineRecognizer? = null
+    /** Whisper in two sizes: tiny.en (103 MB, the light English ear) and small (375 MB). English only. */
+    class WhisperSize(val name: String, val label: String, val repo: String) {
+        val files get() = listOf("$name-tokens.txt", "$name-encoder.int8.onnx", "$name-decoder.int8.onnx")
+    }
+    val tinySize = WhisperSize("tiny.en", "Whisper tiny.en", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/main/")
+    val smallSize = WhisperSize("small", "Whisper small", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/")
+    private val whispers = HashMap<String, OfflineRecognizer>()
     val whisperDir = File(ctx.getExternalFilesDir(null), "whisper")
-    val hasWhisperFiles get() = File(whisperDir, "small-encoder.int8.onnx").exists() && File(whisperDir, "small-decoder.int8.onnx").exists() && File(whisperDir, "small-tokens.txt").exists()
-    val whisperLoaded get() = whisper != null
+    fun hasFiles(w: WhisperSize) = w.files.all { File(whisperDir, it).length() > 0 }
+    fun loaded(w: WhisperSize) = whispers.containsKey(w.name)
+    val hasWhisperFiles get() = hasFiles(smallSize)
+    val whisperLoaded get() = loaded(smallSize)
 
-    fun loadWhisper() {
-        if (whisper != null || !hasWhisperFiles) return
-        whisper = timed("Whisper small") {
+    fun loadWhisper(w: WhisperSize = smallSize) {
+        if (loaded(w) || !hasFiles(w)) return
+        whispers[w.name] = timed(w.label) {
             OfflineRecognizer(null, OfflineRecognizerConfig(
                 featConfig = FeatureConfig(sampleRate = 16000, featureDim = 80, dither = 0f),
                 modelConfig = OfflineModelConfig(
-                    whisper = OfflineWhisperModelConfig(encoder = File(whisperDir, "small-encoder.int8.onnx").path,
-                        decoder = File(whisperDir, "small-decoder.int8.onnx").path, language = "en", task = "transcribe"),
-                    tokens = File(whisperDir, "small-tokens.txt").path, numThreads = threads, debug = false, provider = "cpu"),
+                    whisper = OfflineWhisperModelConfig(encoder = File(whisperDir, "${w.name}-encoder.int8.onnx").path,
+                        decoder = File(whisperDir, "${w.name}-decoder.int8.onnx").path, language = "en", task = "transcribe"),
+                    tokens = File(whisperDir, "${w.name}-tokens.txt").path, numThreads = threads, debug = false, provider = "cpu"),
             ))
         }
     }
 
-    fun unloadWhisper() { whisper?.release(); whisper = null }
+    /** Frees a Whisper size (two big models at once is what made the head unit slow). */
+    fun unloadWhisper(w: WhisperSize) { whispers.remove(w.name)?.release() }
 
     // ---- Nemotron 3.5 streaming (optional, downloaded) ----
     val nemotronDir = File(ctx.getExternalFilesDir(null), "nemotron")
@@ -65,14 +74,17 @@ class Engine(private val ctx: Context, val threads: Int) {
     var nemotron: Nemotron? = null; private set
     fun loadNemotron() { if (nemotron == null && hasNemotronFiles) nemotron = timed("Nemotron 3.5") { Nemotron(nemotronDir, threads) } }
 
-    enum class Ear(val label: String) { INDIC("IndicConformer"), NEMOTRON("Nemotron 3.5"), WHISPER("Whisper small"), NONE("none") }
+    enum class Ear(val label: String) { INDIC("IndicConformer"), NEMOTRON("Nemotron 3.5"), WHISPER_TINY("Whisper tiny.en"), WHISPER("Whisper small"), NONE("none") }
 
-    fun available(e: Ear) = when (e) { Ear.INDIC, Ear.NONE -> true; Ear.WHISPER -> whisper != null; Ear.NEMOTRON -> nemotron != null }
+    fun available(e: Ear) = when (e) {
+        Ear.INDIC, Ear.NONE -> true; Ear.WHISPER -> loaded(smallSize); Ear.WHISPER_TINY -> loaded(tinySize); Ear.NEMOTRON -> nemotron != null
+    }
 
     /** [streamed]: a Nemotron result already decoded while recording. */
     fun hear(e: Ear, pcm: FloatArray, streamed: Heard?): Heard? = when (e) {
         Ear.INDIC -> recogniseIndic(pcm)
-        Ear.WHISPER -> recogniseWhisper(pcm)
+        Ear.WHISPER -> recogniseWhisper(pcm, smallSize)
+        Ear.WHISPER_TINY -> recogniseWhisper(pcm, tinySize)
         Ear.NEMOTRON -> streamed ?: nemotron?.transcribe(pcm)
         Ear.NONE -> null
     }
@@ -83,7 +95,7 @@ class Engine(private val ctx: Context, val threads: Int) {
     var englishGate = 0.3
 
     fun recogniseIndic(pcm: FloatArray): Heard = recognise(indic, pcm)
-    fun recogniseWhisper(pcm: FloatArray): Heard? = whisper?.let { recognise(it, pcm) }
+    fun recogniseWhisper(pcm: FloatArray, w: WhisperSize = smallSize): Heard? = whispers[w.name]?.let { recognise(it, pcm) }
 
     private fun recognise(r: OfflineRecognizer, pcm: FloatArray): Heard {
         val t = System.nanoTime()
@@ -119,7 +131,7 @@ class Engine(private val ctx: Context, val threads: Int) {
         nluMs = 0
         val td = System.nanoTime()
         // Whisper is our English ear: only worth its ~1.5 s when the command sounds English.
-        val worth = second != Ear.WHISPER || translit.englishShare(a.text) >= englishGate
+        val worth = (second != Ear.WHISPER && second != Ear.WHISPER_TINY) || translit.englishShare(a.text) >= englishGate
         val d = decoder.decide(a.text, if (worth && second != Ear.NONE && second != first && available(second)) ({ hear(second, pcm, streamed).also { b = it }?.text }) else null, context)
         val decideMs = (System.nanoTime() - td) / 1_000_000 - (b?.ms ?: 0)
         return Result(pcm.size / 16000f, first, a, second, b, d, labels[i] to p[i], decideMs, nluMs, (System.nanoTime() - t0) / 1_000_000)

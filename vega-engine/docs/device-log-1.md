@@ -31,3 +31,19 @@ Bench (24 synthetic commands, 2 threads): IndicConformer 150 ms per command (0.0
 ## Still wrong (next work)
 
 "ए सी ऑन", "आवाज बंद करो", "टर्न ऑफ द वॉल्यूम", "ओपन द ग्लास", "सीट फॉरवर्ड एंड एसी" (two commands in one), "क्या आसपास कोई सुपरमार्केट है", "डायल करो …" with spoken digits, "मैसेज रोहन दट …". Most are short Devanagari-English commands: the fix is real device transcripts in training (the recorder loop), not more rules.
+
+## Light second ear (after "two models is very slow")
+
+656 recordings, NLU v4, IndicConformer first, risk tiers, test speakers. Speed measured here on 1 thread; "on the GT6" is scaled from the device log (IndicConformer 0.096× and Whisper small 0.61× real time there).
+
+| Second ear | Size | Done right (whenever unsure) | Done right (English-sounding only) | Time per 3 s command, PC 1 thread | Estimated on the GT6 |
+|---|---|---|---|---|---|
+| none | – | 86.7% | 86.7% | – | – |
+| NeMo conformer small (CTC) | 45 MB | 86.2% | 87.2% | 0.06 s | ~0.15 s |
+| Zipformer en | 68 MB | 83.9% | 86.5% | 0.06 s | ~0.15 s |
+| Moonshine tiny | 119 MB | 85.2% | 87.2% | 0.05 s | ~0.1 s |
+| **Whisper tiny.en** | **103 MB** | **88.0%** | **88.0%** | 0.28 s | **~0.5 s** |
+| Whisper base.en | 160 MB | 88.5% | 88.0% | 0.46 s | ~0.9 s |
+| Whisper small | 375 MB | 89.8% | 88.8% | 1.23 s | ~1.8 s (measured) |
+
+With NLU v4, IndicConformer alone is already 86.7%. The tiny non-Whisper models add nothing (they write Hinglish as English nonsense). Whisper tiny.en keeps most of Whisper small's gain (88.0 vs 88.8–89.8%) at a quarter of the size and about a third of the time. Voice Lab 0.5 uses it by default and keeps only one Whisper in memory.

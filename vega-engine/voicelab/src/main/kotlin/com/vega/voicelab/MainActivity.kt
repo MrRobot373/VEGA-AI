@@ -48,7 +48,7 @@ class MainActivity : ComponentActivity() {
     private var level by mutableFloatStateOf(0f)
     private var threads by mutableIntStateOf(2)
     private var first by mutableStateOf(Engine.Ear.INDIC)
-    private var second by mutableStateOf(Engine.Ear.WHISPER)
+    private var second by mutableStateOf(Engine.Ear.WHISPER_TINY)
     private var screen by mutableStateOf(VoiceContext.Screen.NONE)
     private var last by mutableStateOf<Engine.Result?>(null)
     private var lastFile by mutableStateOf("")
@@ -76,7 +76,11 @@ class MainActivity : ComponentActivity() {
         busy = true; engine = null; status = "Loading models with $threads threads…"
         lifecycleScope.launch {
             try {
-                val e = withContext(Dispatchers.Default) { Engine(this@MainActivity, threads).also { if (it.hasWhisperFiles) it.loadWhisper(); if (it.hasNemotronFiles) it.loadNemotron() } }
+                val e = withContext(Dispatchers.Default) { Engine(this@MainActivity, threads).also {
+                    // Load at most one Whisper: the light one if present, else small. Two big models at once is what made it slow.
+                    if (it.hasFiles(it.tinySize)) it.loadWhisper(it.tinySize) else if (it.hasFiles(it.smallSize)) it.loadWhisper(it.smallSize)
+                } }
+                if (!e.available(second)) second = if (e.available(Engine.Ear.WHISPER)) Engine.Ear.WHISPER else Engine.Ear.NONE
                 engine = e
                 status = "Ready. Loaded in " + e.loadMs.entries.joinToString { "${it.key} ${it.value} ms" } + " | memory ${memMb()} MB"
             } catch (t: Throwable) {
@@ -165,8 +169,27 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun downloadWhisper() = download("Whisper small", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/",
-        listOf("small-tokens.txt", "small-encoder.int8.onnx", "small-decoder.int8.onnx"), { it.whisperDir }) { it.loadWhisper() }
+    private fun downloadWhisper(small: Boolean) {
+        val e = engine ?: return
+        val w = if (small) e.smallSize else e.tinySize
+        download(w.label, w.repo, w.files, { it.whisperDir }) { en ->
+            // keep only one Whisper in memory
+            en.unloadWhisper(if (small) en.tinySize else en.smallSize); en.loadWhisper(w)
+            second = if (small) Engine.Ear.WHISPER else Engine.Ear.WHISPER_TINY
+        }
+    }
+
+    private fun switchWhisper(small: Boolean) {
+        val e = engine ?: return
+        busy = true
+        lifecycleScope.launch {
+            withContext(Dispatchers.Default) {
+                e.unloadWhisper(if (small) e.tinySize else e.smallSize); e.loadWhisper(if (small) e.smallSize else e.tinySize)
+            }
+            second = if (small) Engine.Ear.WHISPER else Engine.Ear.WHISPER_TINY
+            status = "Using ${second.label} | memory ${memMb()} MB, device free ${deviceFreeMb()} MB"; busy = false
+        }
+    }
 
     private fun downloadNemotron() = download("Nemotron 3.5", Nemotron.URL, Nemotron.FILES, { it.nemotronDir }) { it.loadNemotron() }
 
@@ -256,11 +279,13 @@ class MainActivity : ComponentActivity() {
                 }
                 Text("Second ear (only when the first is unsure)", color = Color.White)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(Engine.Ear.NONE, Engine.Ear.WHISPER, Engine.Ear.INDIC, Engine.Ear.NEMOTRON).filter { it != first }.forEach { ear ->
-                        FilterChip(selected = second == ear, enabled = e?.available(ear) == true, onClick = { second = ear }, label = { Text(ear.label) })
+                    listOf(Engine.Ear.NONE, Engine.Ear.WHISPER_TINY, Engine.Ear.WHISPER, Engine.Ear.INDIC, Engine.Ear.NEMOTRON).filter { it != first }.forEach { ear ->
+                        val canSwitch = e != null && ((ear == Engine.Ear.WHISPER && e.hasFiles(e.smallSize)) || (ear == Engine.Ear.WHISPER_TINY && e.hasFiles(e.tinySize)))
+                        FilterChip(selected = second == ear, enabled = e?.available(ear) == true || canSwitch,
+                            onClick = { if (e != null && !e.available(ear) && canSwitch) switchWhisper(ear == Engine.Ear.WHISPER) else second = ear }, label = { Text(ear.label) })
                     }
                 }
-                if (second == Engine.Ear.WHISPER) {
+                if (second == Engine.Ear.WHISPER || second == Engine.Ear.WHISPER_TINY) {
                     Text("Use Whisper (when unsure)", color = Color.White)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf("always" to 0.0, "English-sounding" to 0.3).forEach { (name, g) ->
@@ -268,7 +293,8 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
-                if (e != null && !e.whisperLoaded) OutlinedButton(onClick = ::downloadWhisper, enabled = !busy) { Text("Download Whisper small (375 MB, Wi-Fi)") }
+                if (e != null && !e.hasFiles(e.tinySize)) OutlinedButton(onClick = { downloadWhisper(false) }, enabled = !busy) { Text("Download Whisper tiny.en (103 MB, light, recommended)") }
+                if (e != null && !e.hasFiles(e.smallSize)) OutlinedButton(onClick = { downloadWhisper(true) }, enabled = !busy) { Text("Download Whisper small (375 MB, slower)") }
                 if (e != null && e.nemotron == null) OutlinedButton(onClick = ::downloadNemotron, enabled = !busy) { Text("Download Nemotron 3.5 (680 MB, Wi-Fi)") }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Threads", color = Color.White)
