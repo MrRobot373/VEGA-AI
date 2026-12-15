@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 /** The Kotlin NLU must give PyTorch's answers (3,103 sentences, fixtures from nlu/export_kotlin.py). */
 class NluModelTest {
     @Test fun sameAsPyTorch() {
-        val model = File("../models/nlu-v3-deva/vega_nlu.f32.bin").inputStream().use { IntentModel(it) }
+        val model = File("../models/nlu-v4/vega_nlu.f32.bin").inputStream().use { IntentModel(it) }
         val cases = Json.parseToJsonElement(javaClass.getResource("/voice/nlu_fixtures.json")!!.readText()).jsonArray
         var top1Diff = 0; var maxDiff = 0.0
         val t0 = System.nanoTime()
