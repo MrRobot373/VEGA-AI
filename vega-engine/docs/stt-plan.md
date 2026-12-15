@@ -40,3 +40,17 @@ Why: it is the only model tested that is good at Hindi and Hinglish, it hears En
 7. **Shruti.** If Gem's team can run the same 656 files through Shruti, compare it against row "IndicConformer → v3-deva". Pick whichever wins; the rest of the plan stays the same.
 
 What this plan does not promise: 98% from speech. Realistic target after steps 1–4: 80–85% right on unseen speech, with confirmations for risky actions.
+
+## Update: out-of-the-box test, same 656 recordings (`nlu/eval/ideas_knn_policy.py`)
+
+Idea: car commands are a closed set. Instead of trusting the free transcript, also look up the closest known sentence by sound (Devanagari folded to a rough phonetic key, character n-grams), excluding the line's own training sentence, and mix that vote with the NLU.
+
+| Setup | All, top 1 | All, top 3 | English | Hindi | Hinglish | Own-words lines (English) |
+|---|---|---|---|---|---|---|
+| IndicConformer → NLU v3-deva | 64.5% | 76.2% | 50.3% | 82.9% | 77.4% | – |
+| + phonetic match | 74.8% | 87.8% | 62.9% | 87.0% | 88.7% | 62.3% |
+| + Whisper small as a second ear | **84.5%** | **94.7%** | 81.6% | 84.9% | 89.9% | 78.5% (top 3: 91.9%) |
+
+Dialogue policy with IndicConformer + phonetic match only (act if sure, else show the top 3 on screen, else ask again): 86–88% of commands done right, 0–2% wrong actions, 11–12% "please say again".
+
+Same caveats as above: prompts are training sentences (only the exact sentence was excluded from matching), 3 speakers, not measured on the GT6.
