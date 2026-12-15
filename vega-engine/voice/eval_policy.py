@@ -7,7 +7,7 @@ HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.path.
 from textnorm import normalize
 from translit import to_devanagari
 from decoder import SoundIndex, Decoder, phonetic_key
-ap = argparse.ArgumentParser(); ap.add_argument("--nlu"); ap.add_argument("--train"); ap.add_argument("--rec"); ap.add_argument("--synth", nargs="*", default=[]); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--nlu"); ap.add_argument("--train"); ap.add_argument("--rec"); ap.add_argument("--synth", nargs="*", default=[]); ap.add_argument("--synth-weight", type=float, default=1.0); a = ap.parse_args()
 M = Path(a.nlu); sp = spm.SentencePieceProcessor(model_file=str(M / "vega_nlu.model"))
 sess = ort.InferenceSession(str(M / "vega_nlu.int8.onnx")); L = json.loads((M / "labels.json").read_text())
 def nlu(t):
@@ -17,16 +17,16 @@ def nlu(t):
 norm = lambda t: " ".join(re.sub(r"\d+", " ", t.lower()).split())
 batch_of = {norm(r["text"]): r["batch"] for r in map(json.loads, open(HERE.parent / "nlu/data/extra/generated.jsonl", encoding="utf-8"))}
 items, src_of, bat_of = [], collections.defaultdict(set), collections.defaultdict(set)
-def add(dev, action, source):
+def add(dev, action, source, w=1.0):
     k = phonetic_key(dev)
-    if k: items.append((dev, action, 1.0)); src_of[k].add(norm(source)); bat_of[k].add(batch_of.get(norm(source)))
+    if k: items.append((dev, action, w)); src_of[k].add(norm(source)); bat_of[k].add(batch_of.get(norm(source)))
 for l in open(a.train, encoding="utf-8"):
     r = json.loads(l)
     if "+deva" not in r.get("src", ""):
         t = r["text"]; add(t if re.search(r"[ऀ-ॿ]", t) else to_devanagari(t, r.get("lang", "hinglish")), r["intent"], t)
 for f in a.synth:
     for l in open(f, encoding="utf-8"):
-        r = json.loads(l); add(r["text"], r["intent"], r["source"])
+        r = json.loads(l); add(r["text"], r["intent"], r["source"], a.synth_weight)
 idx = SoundIndex().build(items); dec = Decoder(L, nlu, idx); rows = json.load(open(a.rec)); C = []
 for r in rows:
     pn, pb = norm(r["prompt"]), batch_of.get(norm(r["prompt"]))
