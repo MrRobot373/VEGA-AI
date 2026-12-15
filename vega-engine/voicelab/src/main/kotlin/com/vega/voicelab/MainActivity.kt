@@ -78,7 +78,10 @@ class MainActivity : ComponentActivity() {
                 val e = withContext(Dispatchers.Default) { Engine(this@MainActivity, threads).also { if (it.hasWhisperFiles) it.loadWhisper(); if (it.hasNemotronFiles) it.loadNemotron() } }
                 engine = e
                 status = "Ready. Loaded in " + e.loadMs.entries.joinToString { "${it.key} ${it.value} ms" } + " | memory ${memMb()} MB"
-            } catch (t: Throwable) { status = "Model load failed: $t" }
+            } catch (t: Throwable) {
+                status = "Model load failed: $t" + (t.cause?.let { " | cause: $it" } ?: "") + " (details in error.txt)"
+                File(getExternalFilesDir(null), "error.txt").writeText(t.stackTraceToString())
+            }
             busy = false
         }
     }
@@ -201,10 +204,37 @@ class MainActivity : ComponentActivity() {
         }, "Send the log"))
     }
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     private fun Screen() {
-        Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Column(Modifier.weight(0.38f).fillMaxHeight().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(16.dp)) {
+            if (maxWidth >= 800.dp) {
+                // Head unit (landscape): controls left, results right
+                Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Column(Modifier.weight(0.38f).fillMaxHeight().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) { Controls() }
+                    Column(Modifier.weight(0.62f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        last?.let { Result(it) }
+                        Text("History", color = Color.White, fontWeight = FontWeight.Bold)
+                        LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+                            items(history) { Text(it, fontSize = 13.sp, color = Color(0xFF9AA4B2), modifier = Modifier.padding(vertical = 2.dp)) }
+                        }
+                    }
+                }
+            } else {
+                // Phone (portrait): one scrolling column
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Controls()
+                    last?.let { Result(it) }
+                    Text("History", color = Color.White, fontWeight = FontWeight.Bold)
+                    history.take(30).forEach { Text(it, fontSize = 13.sp, color = Color(0xFF9AA4B2)) }
+                }
+            }
+        }
+    }
+
+    @OptIn(ExperimentalLayoutApi::class)
+    @Composable
+    private fun Controls() {
                 Text("Vega Voice Lab", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 Text(status, fontSize = 13.sp, color = Color(0xFF9AA4B2))
                 val e = engine
@@ -214,17 +244,17 @@ class MainActivity : ComponentActivity() {
                 }
                 LinearProgressIndicator(progress = { (level * 8).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
                 Text("Screen shown (context)", color = Color.White)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     VoiceContext.Screen.entries.forEach { s -> FilterChip(selected = screen == s, onClick = { screen = s }, label = { Text(s.name.lowercase()) }) }
                 }
                 Text("First ear", color = Color.White)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(Engine.Ear.INDIC, Engine.Ear.NEMOTRON).forEach { ear ->
                         FilterChip(selected = first == ear, enabled = e?.available(ear) == true, onClick = { first = ear; if (second == ear) second = Engine.Ear.NONE }, label = { Text(ear.label) })
                     }
                 }
                 Text("Second ear (only when the first is unsure)", color = Color.White)
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(Engine.Ear.NONE, Engine.Ear.WHISPER, Engine.Ear.INDIC, Engine.Ear.NEMOTRON).filter { it != first }.forEach { ear ->
                         FilterChip(selected = second == ear, enabled = e?.available(ear) == true, onClick = { second = ear }, label = { Text(ear.label) })
                     }
@@ -241,17 +271,9 @@ class MainActivity : ComponentActivity() {
                 }
                 if (bench.isNotEmpty()) Text(bench, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = Color(0xFFCFE3FF))
                 Text("Recordings and log are saved in ${getExternalFilesDir(null)}", fontSize = 11.sp, color = Color(0xFF6B7380))
-            }
-            Column(Modifier.weight(0.62f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                last?.let { Result(it) }
-                Text("History", color = Color.White, fontWeight = FontWeight.Bold)
-                LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
-                    items(history) { Text(it, fontSize = 13.sp, color = Color(0xFF9AA4B2), modifier = Modifier.padding(vertical = 2.dp)) }
                 }
-            }
-        }
-    }
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     private fun Result(r: Engine.Result) {
         val d = r.decision
@@ -266,7 +288,7 @@ class MainActivity : ComponentActivity() {
             Text("Heard (${r.first.label}, ${msNote(r.first, r.indic.ms)}): ${r.indic.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp)
             r.whisper?.let { Text("Heard (${r.second.label}, ${msNote(r.second, it.ms)}): ${it.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp) }
             if (r.whisper == null && r.second != Engine.Ear.NONE) Text("${r.second.label} not needed (first ear was sure)", color = Color(0xFF9AA4B2), fontSize = 13.sp)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 d.actions.forEachIndexed { i, a ->
                     Button(onClick = { answer(a) }, colors = ButtonDefaults.buttonColors(containerColor = if (i == 0) Color(0xFF2F6FED) else Color(0xFF30363D))) {
                         Text("${i + 1}. $a  ${"%.0f".format(d.scores[i] * 100)}%  [${tierOf(a).name.lowercase()}]", fontSize = 13.sp)

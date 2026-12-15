@@ -1,8 +1,5 @@
 package com.vega.voicelab
 
-import ai.onnxruntime.OnnxTensor
-import ai.onnxruntime.OrtEnvironment
-import ai.onnxruntime.OrtSession
 import android.content.Context
 import android.content.res.AssetManager
 import com.k2fsa.sherpa.onnx.FeatureConfig
@@ -11,6 +8,7 @@ import com.k2fsa.sherpa.onnx.OfflineNemoEncDecCtcModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
 import com.k2fsa.sherpa.onnx.OfflineWhisperModelConfig
+import com.vega.engine.nlu.IntentModel
 import com.vega.engine.nlu.TextNorm
 import com.vega.engine.nlu.Tokenizer
 import com.vega.engine.voice.Nlu
@@ -19,8 +17,6 @@ import com.vega.engine.voice.Transliterator
 import com.vega.engine.voice.VoiceContext
 import com.vega.engine.voice.VoiceDecoder
 import java.io.File
-import java.nio.LongBuffer
-import kotlin.math.exp
 
 /** Everything the lab runs, with a timer around each stage. All calls are blocking: run them off the main thread. */
 class Engine(private val ctx: Context, val threads: Int) {
@@ -31,11 +27,7 @@ class Engine(private val ctx: Context, val threads: Int) {
 
     val labels: List<String> = timed("labels") { Regex("\"([^\"]+)\"").findAll(assets.open("nlu/labels.json").bufferedReader().readText()).map { it.groupValues[1] }.toList() }
     private val tokenizer = timed("tokenizer") { Tokenizer.fromTsv(assets.open("nlu/vocab.tsv").bufferedReader().lineSequence()) }
-    private val env = OrtEnvironment.getEnvironment()
-    private val nluSession: OrtSession = timed("nlu model") {
-        val opts = OrtSession.SessionOptions().apply { setIntraOpNumThreads(1) }
-        env.createSession(assets.open("nlu/vega_nlu.int8.onnx").readBytes(), opts)
-    }
+    private val nluModel: IntentModel = timed("nlu model") { assets.open("nlu/vega_nlu.f32.bin").use { IntentModel(it) } }
     private val indic: OfflineRecognizer = timed("IndicConformer") {
         OfflineRecognizer(assets, OfflineRecognizerConfig(
             featConfig = FeatureConfig(sampleRate = 16000, featureDim = 80, dither = 0f),
@@ -101,18 +93,10 @@ class Engine(private val ctx: Context, val threads: Int) {
 
     val nlu = Nlu { text ->
         val t = System.nanoTime()
-        val ids = longArrayOf(tokenizer.bosId.toLong()) + tokenizer.encode(TextNorm.normalize(text)).take(31).map { it.toLong() }
-        val shape = longArrayOf(1, ids.size.toLong())
-        val out = OnnxTensor.createTensor(env, LongBuffer.wrap(ids), shape).use { a ->
-            OnnxTensor.createTensor(env, LongBuffer.wrap(LongArray(ids.size) { 1 }), shape).use { m ->
-                nluSession.run(mapOf("input_ids" to a, "attention_mask" to m)).use { res ->
-                    @Suppress("UNCHECKED_CAST") (res[0].value as Array<FloatArray>)[0]
-                }
-            }
-        }
-        val mx = out.max(); val e = FloatArray(out.size) { exp((out[it] - mx).toDouble()).toFloat() }; val sum = e.sum()
+        val ids = intArrayOf(tokenizer.bosId) + tokenizer.encode(TextNorm.normalize(text)).take(nluModel.maxLen - 1)
+        val p = nluModel.probabilities(ids)
         nluMs += (System.nanoTime() - t) / 1_000_000
-        FloatArray(e.size) { e[it] / sum }
+        p
     }
 
     val decoder = VoiceDecoder(labels, nlu, pool, translit)

@@ -13,8 +13,8 @@ android {
         applicationId = "com.vega.voicelab"
         minSdk = 28
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         ndk { abiFilters += listOf("arm64-v8a") }   // the GT6 (Snapdragon 665) is 64-bit ARM
     }
     buildTypes { release { isMinifyEnabled = false; signingConfig = signingConfigs.getByName("debug") } }
@@ -24,7 +24,7 @@ android {
     sourceSets["main"].assets.srcDir("assets-gen")
     androidResources { noCompress += listOf("onnx", "tsv", "wav") }
     packaging {
-        jniLibs { pickFirsts += "**/libonnxruntime.so"; useLegacyPackaging = true }   // sherpa-onnx and ORT both ship ORT 1.28
+        jniLibs { useLegacyPackaging = true }
         resources.excludes += "/META-INF/{AL2.0,LGPL2.1}"
     }
 }
@@ -32,7 +32,6 @@ android {
 dependencies {
     implementation(project(":vega-engine-core"))
     implementation(files("libs/sherpa-onnx-2.0.4.aar"))
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
