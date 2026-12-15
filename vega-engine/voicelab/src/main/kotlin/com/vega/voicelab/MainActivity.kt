@@ -1,0 +1,262 @@
+package com.vega.voicelab
+
+import android.Manifest
+import android.app.ActivityManager
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.os.Debug
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.lifecycleScope
+import com.vega.engine.voice.VoiceContext
+import com.vega.engine.voice.VoiceDecoder
+import com.vega.engine.voice.tierOf
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class MainActivity : ComponentActivity() {
+    private var engine by mutableStateOf<Engine?>(null)
+    private var status by mutableStateOf("Loading models…")
+    private var busy by mutableStateOf(false)
+    private var listening by mutableStateOf(false)
+    private var level by mutableFloatStateOf(0f)
+    private var threads by mutableIntStateOf(2)
+    private var useWhisper by mutableStateOf(true)
+    private var screen by mutableStateOf(VoiceContext.Screen.NONE)
+    private var last by mutableStateOf<Engine.Result?>(null)
+    private var lastFile by mutableStateOf("")
+    private var feedback by mutableStateOf("")
+    private val history = mutableStateListOf<String>()
+    private var bench by mutableStateOf("")
+    private val recorder = Recorder()
+    private val logFile by lazy { File(getExternalFilesDir(null), "voicelab_log.csv") }
+    private val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
+
+    private val askMic = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (!ok) status = "Microphone permission is needed to test speech. The benchmark still works."
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) askMic.launch(Manifest.permission.RECORD_AUDIO)
+        load()
+        setContent { MaterialTheme(colorScheme = darkColorScheme()) { Surface(Modifier.fillMaxSize(), color = Color(0xFF0E1116)) { Screen() } } }
+    }
+
+    private fun load() {
+        busy = true; engine = null; status = "Loading models with $threads threads…"
+        lifecycleScope.launch {
+            try {
+                val e = withContext(Dispatchers.Default) { Engine(this@MainActivity, threads).also { if (it.hasWhisperFiles) it.loadWhisper() } }
+                engine = e
+                status = "Ready. Loaded in " + e.loadMs.entries.joinToString { "${it.key} ${it.value} ms" } + " | memory ${memMb()} MB"
+            } catch (t: Throwable) { status = "Model load failed: $t" }
+            busy = false
+        }
+    }
+
+    private fun memMb(): Int { val mi = Debug.MemoryInfo(); Debug.getMemoryInfo(mi); return mi.totalPss / 1024 }
+    private fun deviceFreeMb(): Long { val m = ActivityManager.MemoryInfo(); (getSystemService(ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(m); return m.availMem / 1_048_576 }
+
+    private fun speak() {
+        val e = engine ?: return
+        if (listening) { recorder.stop(); return }
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { askMic.launch(Manifest.permission.RECORD_AUDIO); return }
+        listening = true; feedback = ""
+        lifecycleScope.launch {
+            val meter = launch { while (true) { level = recorder.level; delay(60) } }
+            val pcm = withContext(Dispatchers.IO) { recorder.record() }
+            meter.cancel(); listening = false
+            if (pcm.size < 4000) { status = "Too short — tap and speak a command."; return@launch }
+            busy = true
+            val ctx = if (screen == VoiceContext.Screen.NONE) null else VoiceContext(screen = screen)
+            val r = withContext(Dispatchers.Default) { e.run(pcm, useWhisper, ctx) }
+            val name = "rec_${stamp.format(Date())}.wav"
+            withContext(Dispatchers.IO) { Wav.write(File(getExternalFilesDir(null), "recordings/$name"), pcm) }
+            last = r; lastFile = name; busy = false
+            log(r, name, "")
+            history.add(0, "${r.decision.kind} ${r.decision.actions.first()} | ${r.indic.text} | ${r.totalMs} ms")
+        }
+    }
+
+    private fun log(r: Engine.Result, file: String, fb: String) {
+        val newFile = !logFile.exists()
+        logFile.appendText(buildString {
+            if (newFile) append("time,file,audio_s,threads,indic_text,indic_ms,whisper_text,whisper_ms,decision,top1,top2,top3,score1,nlu_only,decide_ms,total_ms,app_mem_mb,device_free_mb,screen,feedback\n")
+            val d = r.decision
+            fun q(s: String) = "\"" + s.replace("\"", "'") + "\""
+            append(listOf(stamp.format(Date()), file, "%.2f".format(r.audioSec), threads, q(r.indic.text), r.indic.ms, q(r.whisper?.text ?: ""), r.whisper?.ms ?: "",
+                d.kind, d.actions.getOrElse(0) { "" }, d.actions.getOrElse(1) { "" }, d.actions.getOrElse(2) { "" }, "%.3f".format(d.scores[0]),
+                r.nluOnlyTop.first, r.decideMs, r.totalMs, memMb(), deviceFreeMb(), screen, q(fb)).joinToString(","))
+            append('\n')
+        })
+    }
+
+    private fun answer(action: String?) {
+        val r = last ?: return
+        if (action == null) { feedback = "wrong / none of these"; log(r, lastFile, "wrong"); return }
+        engine?.confirm(r.indic.text, action)
+        feedback = "confirmed: $action (remembered for next time)"; log(r, lastFile, "confirmed:$action")
+    }
+
+    private fun runBench() {
+        val e = engine ?: return
+        busy = true; bench = "Running…"
+        lifecycleScope.launch {
+            bench = withContext(Dispatchers.Default) {
+                val items = assets.open("bench/bench.tsv").bufferedReader().readLines().drop(1).map { it.split('\t') }
+                var ok = 0; var audio = 0f; var asr = 0L; var tot = 0L; var wh = 0L; var whN = 0; var direct = 0
+                for ((f, intent, _) in items) {
+                    val pcm = Wav.read(assets.open("bench/$f").readBytes())
+                    val r = e.run(pcm, useWhisper, null)
+                    audio += r.audioSec; asr += r.indic.ms; tot += r.totalMs
+                    r.whisper?.let { wh += it.ms; whN++ }
+                    if (r.decision.actions.first() == intent) ok++
+                    if (r.decision.kind == VoiceDecoder.Decision.Kind.ACT) direct++
+                }
+                val n = items.size
+                buildString {
+                    append("${n} synthetic commands, ${"%.1f".format(audio)} s of audio, $threads threads\n")
+                    append("IndicConformer: avg ${asr / n} ms per command, ${"%.2f".format(asr / 1000f / audio)}× real time\n")
+                    if (whN > 0) append("Whisper small (used on $whN of $n): avg ${wh / whN} ms per command\n")
+                    append("End to end: avg ${tot / n} ms | right first try $ok/$n | done directly $direct/$n\n")
+                    append("App memory ${memMb()} MB, device free ${deviceFreeMb()} MB")
+                }
+            }
+            logFile.appendText("# bench ${stamp.format(Date())}: ${bench.replace("\n", " | ")}\n")
+            busy = false
+        }
+    }
+
+    private fun downloadWhisper() {
+        val e = engine ?: return
+        busy = true
+        lifecycleScope.launch {
+            val base = "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/"
+            try {
+                withContext(Dispatchers.IO) {
+                    e.whisperDir.mkdirs()
+                    for (name in listOf("small-tokens.txt", "small-encoder.int8.onnx", "small-decoder.int8.onnx")) {
+                        val out = File(e.whisperDir, name); if (out.exists() && out.length() > 0) continue
+                        val tmp = File(e.whisperDir, "$name.part")
+                        val c = URL(base + name).openConnection() as HttpURLConnection
+                        c.instanceFollowRedirects = true
+                        val total = c.contentLengthLong
+                        c.inputStream.use { inp -> tmp.outputStream().use { o ->
+                            val buf = ByteArray(1 shl 16); var done = 0L; var n: Int
+                            while (inp.read(buf).also { n = it } > 0) { o.write(buf, 0, n); done += n; status = "Downloading $name: ${done / 1_048_576} / ${total / 1_048_576} MB" }
+                        } }
+                        tmp.renameTo(out)
+                    }
+                }
+                status = "Loading Whisper…"
+                withContext(Dispatchers.Default) { e.loadWhisper() }
+                status = "Whisper loaded in ${e.loadMs["Whisper small"]} ms | memory ${memMb()} MB"
+            } catch (t: Throwable) { status = "Whisper download failed: $t (or copy the 3 files to ${e.whisperDir})" }
+            busy = false
+        }
+    }
+
+    private fun shareLog() {
+        if (!logFile.exists()) { status = "No log yet."; return }
+        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"; putExtra(Intent.EXTRA_SUBJECT, "Vega Voice Lab log"); putExtra(Intent.EXTRA_TEXT, logFile.readText())
+        }, "Send the log"))
+    }
+
+    @Composable
+    private fun Screen() {
+        Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(Modifier.weight(0.38f).fillMaxHeight().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Vega Voice Lab", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Text(status, fontSize = 13.sp, color = Color(0xFF9AA4B2))
+                val e = engine
+                Button(onClick = ::speak, enabled = e != null && !busy, modifier = Modifier.fillMaxWidth().height(110.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = if (listening) Color(0xFFD64545) else Color(0xFF2F6FED))) {
+                    Text(if (listening) "Listening… tap to stop" else if (busy) "Working…" else "Tap and speak", fontSize = 22.sp)
+                }
+                LinearProgressIndicator(progress = { (level * 8).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                Text("Screen shown (context)", color = Color.White)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    VoiceContext.Screen.entries.forEach { s -> FilterChip(selected = screen == s, onClick = { screen = s }, label = { Text(s.name.lowercase()) }) }
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(checked = useWhisper, onCheckedChange = { useWhisper = it }, enabled = e?.whisperLoaded == true)
+                    Spacer(Modifier.width(8.dp))
+                    Text(if (e?.whisperLoaded == true) "Second ear (Whisper) when unsure" else "Whisper not installed", color = Color.White)
+                }
+                if (e != null && !e.whisperLoaded) OutlinedButton(onClick = ::downloadWhisper, enabled = !busy) { Text("Download Whisper small (375 MB, Wi-Fi)") }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Threads", color = Color.White)
+                    listOf(1, 2, 4).forEach { n -> FilterChip(selected = threads == n, onClick = { if (threads != n) { threads = n; load() } }, label = { Text("$n") }) }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = ::runBench, enabled = e != null && !busy) { Text("Speed test") }
+                    OutlinedButton(onClick = ::shareLog) { Text("Send log") }
+                }
+                if (bench.isNotEmpty()) Text(bench, fontFamily = FontFamily.Monospace, fontSize = 13.sp, color = Color(0xFFCFE3FF))
+                Text("Recordings and log are saved in ${getExternalFilesDir(null)}", fontSize = 11.sp, color = Color(0xFF6B7380))
+            }
+            Column(Modifier.weight(0.62f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                last?.let { Result(it) }
+                Text("History", color = Color.White, fontWeight = FontWeight.Bold)
+                LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+                    items(history) { Text(it, fontSize = 13.sp, color = Color(0xFF9AA4B2), modifier = Modifier.padding(vertical = 2.dp)) }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun Result(r: Engine.Result) {
+        val d = r.decision
+        val color = when (d.kind) { VoiceDecoder.Decision.Kind.ACT -> Color(0xFF2E9D5B); VoiceDecoder.Decision.Kind.SHOW_TOP3 -> Color(0xFFC88A12); else -> Color(0xFF8A3B3B) }
+        Column(Modifier.fillMaxWidth().background(Color(0xFF161B22), RoundedCornerShape(12.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(when (d.kind) {
+                VoiceDecoder.Decision.Kind.ACT -> "Would do: ${d.actions[0]}"
+                VoiceDecoder.Decision.Kind.SHOW_TOP3 -> "Not sure — would show 3 options"
+                VoiceDecoder.Decision.Kind.ASK_AGAIN -> "Would ask: please say that again"
+            }, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = color)
+            Text("Heard (IndicConformer, ${r.indic.ms} ms): ${r.indic.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp)
+            r.whisper?.let { Text("Heard (Whisper, ${it.ms} ms): ${it.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp) }
+            if (r.whisper == null && useWhisper && engine?.whisperLoaded == true) Text("Whisper not needed (first ear was sure)", color = Color(0xFF9AA4B2), fontSize = 13.sp)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                d.actions.forEachIndexed { i, a ->
+                    Button(onClick = { answer(a) }, colors = ButtonDefaults.buttonColors(containerColor = if (i == 0) Color(0xFF2F6FED) else Color(0xFF30363D))) {
+                        Text("${i + 1}. $a  ${"%.0f".format(d.scores[i] * 100)}%  [${tierOf(a).name.lowercase()}]", fontSize = 13.sp)
+                    }
+                }
+            }
+            OutlinedButton(onClick = { answer(null) }) { Text("Wrong / none of these") }
+            if (feedback.isNotEmpty()) Text(feedback, color = Color(0xFF9AA4B2), fontSize = 13.sp)
+            Text("Audio ${"%.1f".format(r.audioSec)} s | recognise ${r.indic.ms} ms${r.whisper?.let { " + Whisper ${it.ms} ms" } ?: ""} | NLU ${r.nluMs} ms | match+decide ${r.decideMs} ms | total ${r.totalMs} ms | NLU alone: ${r.nluOnlyTop.first}",
+                fontFamily = FontFamily.Monospace, fontSize = 12.sp, color = Color(0xFFCFE3FF))
+        }
+    }
+}

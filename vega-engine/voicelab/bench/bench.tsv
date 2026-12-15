@@ -1,0 +1,25 @@
+file	intent	text
+b00.wav	manual.ask	जेम कूलेंट कैसे भरता है
+b01.wav	hybrid.status	रीजेन पावर कितनी है
+b02.wav	weather.get	वाराणसी आज ठंड है क्या
+b03.wav	ev.charge	चार्जिंग ऑफ ही रखो
+b04.wav	none	उसकी ड्राइविंग पोज़िशन मेरी से बिल्कुल अलग है
+b05.wav	washer.spray	पीछे के शीशे पर पानी
+b06.wav	light.exterior	किनारे पर खराब खड़ी हूँ
+b07.wav	ev.charge_limit	चार्ज लिमिट थोड़ा कम करो
+b08.wav	nav.info	time bacha hai haan
+b09.wav	seat.memory	memory ek lao
+b10.wav	cng.status	cylinder ki reading do
+b11.wav	ev.schedule	hmm saat baje tayyar
+b12.wav	nav.saved	mujhe ghar bhej do please
+b13.wav	engine.control	idle mat chhodna
+b14.wav	ev.status	inverter ki garmi uh
+b15.wav	media.play	meri liked songs playlist chala do
+b16.wav	manual.ask	Something new just started
+b17.wav	call.place	ring neha please
+b18.wav	media.select	Use result number four
+b19.wav	app.close	Do not keep the video
+b20.wav	ev.charge_limit	I want the maximum charge
+b21.wav	volume.mute	Silence the speakers
+b22.wav	win.correct	Just the back windows, please
+b23.wav	msg.followup	Zara fix the text na
