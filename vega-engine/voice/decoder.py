@@ -109,6 +109,20 @@ def context_prior(actions, ctx: Context, screen_boost=1.6, state_boost=1.8):
         if a == "dialog.answer" and not st.get("question.asked"): p[i] /= state_boost
     return p
 
+# ---------- risk tiers (idea 3, refined) ----------
+# Measured (voice/eval_policy.py, speakers not used for tuning): info 0.5 / comfort+media 0.6 / risky 0.8 ->
+# 89% done right, 47% without the top-3 screen, 1.8% wrong (all harmless), 0% wrong on a risky action.
+RISKY = set("""door.open door.lock door.safety door.extras boot.set win.set win.adjust win.correct win.stop sunroof.set
+call.dial call.place call.control msg.draft msg.followup engine.control engine.auto_stop ev.charge ev.charge_limit
+ev.charge_current ev.schedule security.mode privacy.set trip.reset seat.move seat.recline seat.fold seat.fine_adjust
+seat.memory steering.adjust mirror.fold hybrid.mode cng.source assistant.settings wiper.set washer.spray light.exterior""".split())
+INFO_EXTRA = {"manual.ask", "weather.get", "assistant.smalltalk", "none", "msg.read", "media.info"}
+
+def tier(action):
+    if action in RISKY: return "risky"
+    if action.endswith((".status", ".info", ".view", ".status.more")) or action in INFO_EXTRA: return "info"
+    return "comfort"
+
 # ---------- decision ----------
 @dataclass
 class Decision:
@@ -119,9 +133,11 @@ class Decision:
 
 class Decoder:
     def __init__(self, actions, nlu, index: SoundIndex, owner: SoundIndex = None, mix=0.5,
-                 second_ear_below=0.6, act_at=0.8, show_at=0.15):
+                 second_ear_below=0.6, act_at=None, show_at=0.15):
         self.actions, self.nlu, self.index, self.owner = actions, nlu, index, owner
-        self.mix, self.second_ear_below, self.act_at, self.show_at = mix, second_ear_below, act_at, show_at
+        self.mix, self.second_ear_below, self.show_at = mix, second_ear_below, show_at
+        # act_at: one number for every action, or None for the risk tiers below
+        self.act_at = act_at or {"info": 0.5, "comfort": 0.6, "risky": 0.8}
         self.owner_items = []
 
     def score_text(self, text, exclude=lambda key: False):
@@ -145,7 +161,8 @@ class Decoder:
             pr = context_prior(self.actions, ctx); s = [x * y for x, y in zip(s, pr)]; t = sum(s); s = [x / t for x in s]
         order = sorted(range(len(s)), key=lambda i: -s[i])
         acts, sc = [self.actions[i] for i in order[:3]], [s[i] for i in order[:3]]
-        if sc[0] >= self.act_at: kind = "ACT"
+        need = self.act_at[tier(acts[0])] if isinstance(self.act_at, dict) else self.act_at
+        if sc[0] >= need: kind = "ACT"
         elif sc[0] >= self.show_at: kind = "SHOW_TOP3"
         else: kind = "ASK_AGAIN"
         return Decision(kind, acts, sc, used)

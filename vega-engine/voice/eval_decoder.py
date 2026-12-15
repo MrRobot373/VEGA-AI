@@ -34,7 +34,7 @@ for f in a.synth:
         r = json.loads(l); add(r["text"], r["intent"], r["source"]); n_synth += 1
 t0 = time.time(); idx = SoundIndex().build(items); print(f"sound pool: {idx.n} keys ({n_synth} from synthetic speech), built in {time.time()-t0:.0f}s", flush=True)
 rows = json.load(open(a.rec))
-def run(mode, second_ear=True, ctx_sim=False, owner=False, act_at=0.8, show_at=0.15, below=0.6, seed=1):
+def run(mode, second_ear=True, ctx_sim=False, owner=False, act_at=None, show_at=0.15, below=0.6, seed=1):
     dec = Decoder(L, nlu, idx, act_at=act_at, show_at=show_at, second_ear_below=below)
     rng = random.Random(seed); out = []
     for r in sorted(rows, key=lambda r: (r["speaker"], r["file"])) if owner else rows:

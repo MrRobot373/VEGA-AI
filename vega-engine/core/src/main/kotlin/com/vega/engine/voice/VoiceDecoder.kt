@@ -35,6 +35,24 @@ data class VoiceContext(
  *
  * Same logic and default numbers as `vega-engine/voice/decoder.py`, measured in `vega-engine/docs/voice-decoder-report.md`.
  */
+/** How bad a wrong guess would be. Risky actions move things, call people or affect driving. */
+enum class Tier { INFO, COMFORT, RISKY }
+
+private val RISKY = setOf(
+    "door.open", "door.lock", "door.safety", "door.extras", "boot.set", "win.set", "win.adjust", "win.correct", "win.stop",
+    "sunroof.set", "call.dial", "call.place", "call.control", "msg.draft", "msg.followup", "engine.control", "engine.auto_stop",
+    "ev.charge", "ev.charge_limit", "ev.charge_current", "ev.schedule", "security.mode", "privacy.set", "trip.reset",
+    "seat.move", "seat.recline", "seat.fold", "seat.fine_adjust", "seat.memory", "steering.adjust", "mirror.fold",
+    "hybrid.mode", "cng.source", "assistant.settings", "wiper.set", "washer.spray", "light.exterior",
+)
+private val INFO_EXTRA = setOf("manual.ask", "weather.get", "assistant.smalltalk", "none", "msg.read", "media.info")
+
+fun tierOf(action: String): Tier = when {
+    action in RISKY -> Tier.RISKY
+    action.endsWith(".status") || action.endsWith(".info") || action.endsWith(".view") || action.endsWith(".status.more") || action in INFO_EXTRA -> Tier.INFO
+    else -> Tier.COMFORT
+}
+
 class VoiceDecoder(
     private val actions: List<String>,
     private val nlu: Nlu,
@@ -42,7 +60,8 @@ class VoiceDecoder(
     private val toDevanagari: ToDevanagari,
     private val mix: Double = 0.5,
     private val secondEarBelow: Double = 0.6,
-    private val actAt: Double = 0.8,
+    /** Confidence needed to act without asking, per risk tier ([tierOf]). */
+    private val actAt: Map<Tier, Double> = mapOf(Tier.INFO to 0.5, Tier.COMFORT to 0.6, Tier.RISKY to 0.8),
     private val showAt: Double = 0.15,
     private val screenBoost: Double = 1.6,
     private val stateBoost: Double = 1.8,
@@ -77,7 +96,7 @@ class VoiceDecoder(
         val order = s.indices.sortedByDescending { s[it] }.take(3)
         val top = order.map { s[it] }
         val kind = when {
-            top[0] >= actAt -> Decision.Kind.ACT
+            top[0] >= actAt.getValue(tierOf(actions[order[0]])) -> Decision.Kind.ACT
             top[0] >= showAt -> Decision.Kind.SHOW_TOP3
             else -> Decision.Kind.ASK_AGAIN
         }

@@ -58,13 +58,19 @@ class VoiceDecoderTest {
     }
 
     @Test fun ownerMemoryRemembersAConfirmedCommand() {
-        val dec = VoiceDecoder(actions, stub, index, noTranslit, actAt = 0.6)
+        val dec = VoiceDecoder(actions, stub, index, noTranslit, actAt = Tier.entries.associateWith { 0.6 })
         val heard = "गाड़ी वाला मेरा अपना अजीब सा कमांड"
         val target = actions[3]
         dec.confirm(heard, target)
         val d = dec.decide(heard)
         assertEquals(target, d.actions.first())
         assertEquals(VoiceDecoder.Decision.Kind.ACT, d.kind)
+    }
+
+    @Test fun riskTiers() {
+        assertEquals(Tier.RISKY, tierOf("door.open"))
+        assertEquals(Tier.INFO, tierOf("ev.status"))
+        assertEquals(Tier.COMFORT, tierOf("volume.adjust"))
     }
 
     @Test fun chatHindiRules() {
