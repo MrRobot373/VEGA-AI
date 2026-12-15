@@ -47,20 +47,24 @@ class Engine(private val ctx: Context, val threads: Int) {
     val smallSize = WhisperSize("small", "Whisper small", "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-small/resolve/main/")
     private val whispers = HashMap<String, OfflineRecognizer>()
     val whisperDir = File(ctx.getExternalFilesDir(null), "whisper")
-    fun hasFiles(w: WhisperSize) = w.files.all { File(whisperDir, it).length() > 0 }
+    /** tiny.en ships inside the app (assets/whisper/); other sizes are downloaded into [whisperDir]. */
+    private fun bundled(w: WhisperSize) = runCatching { assets.list("whisper")?.toSet() ?: emptySet() }.getOrDefault(emptySet()).containsAll(w.files)
+    fun hasFiles(w: WhisperSize) = bundled(w) || w.files.all { File(whisperDir, it).length() > 0 }
     fun loaded(w: WhisperSize) = whispers.containsKey(w.name)
     val hasWhisperFiles get() = hasFiles(smallSize)
     val whisperLoaded get() = loaded(smallSize)
 
     fun loadWhisper(w: WhisperSize = smallSize) {
         if (loaded(w) || !hasFiles(w)) return
+        val inApp = bundled(w)
+        fun path(f: String) = if (inApp) "whisper/$f" else File(whisperDir, f).path
         whispers[w.name] = timed(w.label) {
-            OfflineRecognizer(null, OfflineRecognizerConfig(
+            OfflineRecognizer(if (inApp) assets else null, OfflineRecognizerConfig(
                 featConfig = FeatureConfig(sampleRate = 16000, featureDim = 80, dither = 0f),
                 modelConfig = OfflineModelConfig(
-                    whisper = OfflineWhisperModelConfig(encoder = File(whisperDir, "${w.name}-encoder.int8.onnx").path,
-                        decoder = File(whisperDir, "${w.name}-decoder.int8.onnx").path, language = "en", task = "transcribe"),
-                    tokens = File(whisperDir, "${w.name}-tokens.txt").path, numThreads = threads, debug = false, provider = "cpu"),
+                    whisper = OfflineWhisperModelConfig(encoder = path("${w.name}-encoder.int8.onnx"),
+                        decoder = path("${w.name}-decoder.int8.onnx"), language = "en", task = "transcribe"),
+                    tokens = path("${w.name}-tokens.txt"), numThreads = threads, debug = false, provider = "cpu"),
             ))
         }
     }
@@ -138,4 +142,6 @@ class Engine(private val ctx: Context, val threads: Int) {
     }
 
     fun confirm(heard: String, action: String) = decoder.confirm(heard, action)
+
+    fun englishShare(text: String) = translit.englishShare(text)
 }

@@ -58,6 +58,10 @@ class MainActivity : ComponentActivity() {
     private var streamedCompute = 0L
     private var whisperWhen by mutableStateOf("English-sounding")
     private val recorder = Recorder()
+    private val speaker by lazy { Speaker(this) }
+    private var talkBack by mutableStateOf(true)
+    private var reply by mutableStateOf("")
+    private fun hindiReply(r: Engine.Result) = (engine?.englishShare(r.indic.text) ?: 0.0) < 0.5
     private val logFile by lazy { File(getExternalFilesDir(null), "voicelab_log.csv") }
     private val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
 
@@ -115,6 +119,7 @@ class MainActivity : ComponentActivity() {
             val name = "rec_${stamp.format(Date())}.wav"
             withContext(Dispatchers.IO) { Wav.write(File(getExternalFilesDir(null), "recordings/$name"), pcm) }
             last = r; lastFile = name; busy = false
+            reply = Replies.forDecision(r.decision, hindiReply(r)); if (talkBack) speaker.say(reply, hindiReply(r))
             log(r, name, "")
             history.add(0, "${r.decision.kind} ${r.decision.actions.first()} | ${r.first.label}: ${r.indic.text} | wait ${r.totalMs} ms")
         }
@@ -137,6 +142,7 @@ class MainActivity : ComponentActivity() {
         val r = last ?: return
         if (action == null) { feedback = "wrong / none of these"; log(r, lastFile, "wrong"); return }
         engine?.confirm(r.indic.text, action)
+        reply = Replies.forConfirmed(action, hindiReply(r)); if (talkBack) speaker.say(reply, hindiReply(r))
         feedback = "confirmed: $action (remembered for next time)"; log(r, lastFile, "confirmed:$action")
     }
 
@@ -267,6 +273,10 @@ class MainActivity : ComponentActivity() {
                     Text(if (listening) "Listening… tap to stop" else if (busy) "Working…" else "Tap and speak", fontSize = 22.sp)
                 }
                 LinearProgressIndicator(progress = { (level * 8).coerceIn(0f, 1f) }, modifier = Modifier.fillMaxWidth())
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Switch(checked = talkBack, onCheckedChange = { talkBack = it }); Spacer(Modifier.width(8.dp))
+                    Text("Talk back (spoken reply)" + if (speaker.hindiVoice) "" else " — no Hindi voice installed, using English", color = Color.White)
+                }
                 Text("Screen shown (context)", color = Color.White)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     VoiceContext.Screen.entries.forEach { s -> FilterChip(selected = screen == s, onClick = { screen = s }, label = { Text(s.name.lowercase()) }) }
@@ -319,6 +329,7 @@ class MainActivity : ComponentActivity() {
                 VoiceDecoder.Decision.Kind.SHOW_TOP3 -> "Not sure — would show 3 options"
                 VoiceDecoder.Decision.Kind.ASK_AGAIN -> "Would ask: please say that again"
             }, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = color)
+            if (reply.isNotEmpty()) Text("Says: “$reply”", fontSize = 17.sp, color = Color(0xFFE6EDF3))
             fun msNote(ear: Engine.Ear, ms: Long) = if (ear == Engine.Ear.NEMOTRON) "wait after speech $ms ms, decoding while you spoke ${streamedCompute} ms" else "$ms ms"
             Text("Heard (${r.first.label}, ${msNote(r.first, r.indic.ms)}): ${r.indic.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp)
             r.whisper?.let { Text("Heard (${r.second.label}, ${msNote(r.second, it.ms)}): ${it.text.ifEmpty { "—" }}", color = Color.White, fontSize = 16.sp) }
