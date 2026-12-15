@@ -27,5 +27,7 @@ if a.all_english:
     for w in cmudict.dict():
         if re.fullmatch(r"[a-z']+", w): words.setdefault(w, False)
 # English reading for words seen in English sentences, Hindi reading for chat-Hindi words
-(out / "lexicon.tsv").write_text("".join(f"{w}\t{word(w, hin)}\n" for w, hin in sorted(words.items())), encoding="utf-8")
+# third column: "hi" for a chat-Hindi word, "en" for an English word (the app uses the English ones to tell
+# whether a command sounds English, to decide if the English second ear is worth running)
+(out / "lexicon.tsv").write_text("".join(f"{w}\t{word(w, hin)}\t{'hi' if hin else 'en'}\n" for w, hin in sorted(words.items())), encoding="utf-8")
 print(f"sound_pool.tsv: {len(pool)} lines; lexicon.tsv: {len(words)} words")

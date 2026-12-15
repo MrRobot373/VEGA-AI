@@ -7,7 +7,16 @@ package com.vega.engine.voice
  * pronunciation dictionary) are looked up; any other word is spelled with chat-Hindi rules (same rules as
  * translit.py's `hindi()`).
  */
-class Transliterator(private val lexicon: Map<String, String>) : ToDevanagari {
+class Transliterator(private val lexicon: Map<String, String>, englishDevanagari: Set<String> = emptySet()) : ToDevanagari {
+
+    /** Phonetic keys of English words as written in Devanagari ("ओपन", "डोर"), to tell whether a heard command sounds English. */
+    private val englishKeys: Set<String> = englishDevanagari.mapTo(HashSet()) { PhoneticKey.of(it) }
+
+    /** Share of the words in [devanagari] that are English words (0..1). */
+    fun englishShare(devanagari: String): Double {
+        val w = PhoneticKey.of(devanagari).split(' ').filter { it.isNotEmpty() }
+        return if (w.isEmpty()) 0.0 else w.count { it in englishKeys }.toDouble() / w.size
+    }
 
     override fun convert(text: String): String =
         Regex("[A-Za-z']+|\\d+").findAll(text).joinToString(" ") { m ->
@@ -16,9 +25,17 @@ class Transliterator(private val lexicon: Map<String, String>) : ToDevanagari {
         }
 
     companion object {
-        fun fromTsv(lines: Sequence<String>) = Transliterator(
-            lines.filter { '\t' in it }.associate { val (a, b) = it.split('\t', limit = 2); a to b.trim() },
-        )
+        /** `roman<TAB>devanagari[<TAB>en|hi]` per line. */
+        /** [englishKeys]: phonetic keys of English words (`english_keys.txt`); if null, the lexicon's "en" flags are used. */
+        fun fromTsv(lines: Sequence<String>, englishKeys: Sequence<String>? = null): Transliterator {
+            val lex = HashMap<String, String>(); val en = HashSet<String>()
+            for (l in lines) {
+                if ('\t' !in l) continue
+                val p = l.split('\t'); lex[p[0]] = p[1].trim()
+                if (p.getOrNull(2)?.trim() == "en") en += p[1].trim()
+            }
+            return Transliterator(lex, englishKeys?.map { it.trim() }?.filter { it.isNotEmpty() }?.toHashSet() ?: en)
+        }
 
         private val CONS = linkedMapOf(
             "kh" to "ख", "gh" to "घ", "chh" to "छ", "ch" to "च", "jh" to "झ", "th" to "थ", "dh" to "ध", "ph" to "फ",

@@ -36,7 +36,8 @@ class Engine(private val ctx: Context, val threads: Int) {
         ))
     }
     private val pool = timed("sound pool") { SoundIndex.fromTsv(assets.open("voice/sound_pool.tsv").bufferedReader().lineSequence()) }
-    private val translit = timed("lexicon") { Transliterator.fromTsv(assets.open("voice/lexicon.tsv").bufferedReader().lineSequence()) }
+    private val translit = timed("lexicon") { Transliterator.fromTsv(assets.open("voice/lexicon.tsv").bufferedReader().lineSequence(),
+        assets.open("voice/english_keys.txt").bufferedReader().readLines().asSequence()) }
 
     private var whisper: OfflineRecognizer? = null
     val whisperDir = File(ctx.getExternalFilesDir(null), "whisper")
@@ -50,7 +51,7 @@ class Engine(private val ctx: Context, val threads: Int) {
                 featConfig = FeatureConfig(sampleRate = 16000, featureDim = 80, dither = 0f),
                 modelConfig = OfflineModelConfig(
                     whisper = OfflineWhisperModelConfig(encoder = File(whisperDir, "small-encoder.int8.onnx").path,
-                        decoder = File(whisperDir, "small-decoder.int8.onnx").path, language = "", task = "transcribe"),
+                        decoder = File(whisperDir, "small-decoder.int8.onnx").path, language = "en", task = "transcribe"),
                     tokens = File(whisperDir, "small-tokens.txt").path, numThreads = threads, debug = false, provider = "cpu"),
             ))
         }
@@ -77,6 +78,9 @@ class Engine(private val ctx: Context, val threads: Int) {
     }
 
     data class Heard(val text: String, val ms: Long)
+
+    /** Run the English second ear only if at least this share of the heard words are English. */
+    var englishGate = 0.3
 
     fun recogniseIndic(pcm: FloatArray): Heard = recognise(indic, pcm)
     fun recogniseWhisper(pcm: FloatArray): Heard? = whisper?.let { recognise(it, pcm) }
@@ -114,7 +118,9 @@ class Engine(private val ctx: Context, val threads: Int) {
         var b: Heard? = null
         nluMs = 0
         val td = System.nanoTime()
-        val d = decoder.decide(a.text, if (second != Ear.NONE && second != first && available(second)) ({ hear(second, pcm, streamed).also { b = it }?.text }) else null, context)
+        // Whisper is our English ear: only worth its ~1.5 s when the command sounds English.
+        val worth = second != Ear.WHISPER || translit.englishShare(a.text) >= englishGate
+        val d = decoder.decide(a.text, if (worth && second != Ear.NONE && second != first && available(second)) ({ hear(second, pcm, streamed).also { b = it }?.text }) else null, context)
         val decideMs = (System.nanoTime() - td) / 1_000_000 - (b?.ms ?: 0)
         return Result(pcm.size / 16000f, first, a, second, b, d, labels[i] to p[i], decideMs, nluMs, (System.nanoTime() - t0) / 1_000_000)
     }

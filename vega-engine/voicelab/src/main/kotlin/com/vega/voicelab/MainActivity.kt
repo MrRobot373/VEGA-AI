@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
     private val history = mutableStateListOf<String>()
     private var bench by mutableStateOf("")
     private var streamedCompute = 0L
+    private var whisperWhen by mutableStateOf("English-sounding")
     private val recorder = Recorder()
     private val logFile by lazy { File(getExternalFilesDir(null), "voicelab_log.csv") }
     private val stamp = SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US)
@@ -257,6 +258,14 @@ class MainActivity : ComponentActivity() {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf(Engine.Ear.NONE, Engine.Ear.WHISPER, Engine.Ear.INDIC, Engine.Ear.NEMOTRON).filter { it != first }.forEach { ear ->
                         FilterChip(selected = second == ear, enabled = e?.available(ear) == true, onClick = { second = ear }, label = { Text(ear.label) })
+                    }
+                }
+                if (second == Engine.Ear.WHISPER) {
+                    Text("Use Whisper (when unsure)", color = Color.White)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("always" to 0.0, "English-sounding" to 0.3).forEach { (name, g) ->
+                            FilterChip(selected = whisperWhen == name, onClick = { whisperWhen = name; e?.englishGate = g }, label = { Text(name) })
+                        }
                     }
                 }
                 if (e != null && !e.whisperLoaded) OutlinedButton(onClick = ::downloadWhisper, enabled = !busy) { Text("Download Whisper small (375 MB, Wi-Fi)") }
