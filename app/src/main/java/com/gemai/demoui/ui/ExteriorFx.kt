@@ -52,8 +52,9 @@ private fun clock(m: Cockpit, ms: Int): Float {
 fun ExteriorFx(m: Cockpit, viz: Float, progress: Float) {
     if (progress >= 1f) return
     val c = m.car
-    val ph = clock(m, 1000)
-    val slow = clock(m, 2400)
+    // The clocks run only while something blinks or breathes; an idle car view costs no frames.
+    val ph = if (c.lights.hazard) clock(m, 1000) else 0f
+    val slow = if (c.energy.charging) clock(m, 2400) else 0f
     val hazardOn = c.lights.hazard && ph < .5f || (m.system.fixed && c.lights.hazard)
     val frontFog = m.flag("frontFog"); val rearFog = m.flag("rearFog")
     val ring by animateFloatAsState(c.energy.batteryPct / 100f, tween(800, easing = EaseOut), label = "ring")
@@ -114,7 +115,7 @@ private fun DrawScope.glow(p: Offset, r: Float, color: Color, alpha: Float) {
 @Composable
 fun ChargingCard(m: Cockpit) {
     val c = m.car.energy
-    val ph = clock(m, 1600)
+    val ph = if (c.charging) clock(m, 1600) else 0f
     val fill by animateFloatAsState(c.batteryPct / 100f, tween(900, easing = EaseOut), label = "fill")
     LaunchedEffect(c.charging) { if (c.charging && !m.system.fixed) m.cardIndex = 2 }
     Box(Modifier.at(0, 0, 540, 160).clip(RoundedCornerShape(10f.dpx)).background(Tok.NavTree)) {

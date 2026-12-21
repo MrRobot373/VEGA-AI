@@ -171,6 +171,10 @@ class LiveCar(context: Context) {
     private val frame = Choreographer.FrameCallback { t -> scheduled = false; draw(t) }
 
     private var goodFrames = 0
+    /** Part poses changed since they were last applied to the model. */
+    private var posesDirty = true
+    private var anchorsAt = 0L
+    private var lastAnchors: Map<String, Anchor> = emptyMap()
 
     init {
         prefs(app).let { it.edit().putInt("strikes", it.getInt("strikes", 0) + 1).commit() }
@@ -180,7 +184,11 @@ class LiveCar(context: Context) {
         renderer.clearOptions = renderer.clearOptions.apply { clear = true; clearColor = floatArrayOf(0f, 0f, 0f, 0f) }
         // ACES with the prototype's exposure (three.js ACESFilmic at 0.9): lights and sky scaled by 0.9 below.
         view.colorGrading = ColorGrading.Builder().toneMapper(ToneMapper.ACESLegacy()).build(engine)
-        view.bloomOptions = view.bloomOptions.apply { enabled = true; strength = 0.12f; threshold = true; levels = 5 }
+        view.bloomOptions = view.bloomOptions.apply { enabled = true; strength = 0.12f; threshold = true; levels = 3 }
+        // A slower head-unit GPU drops the render resolution a little instead of dropping frames while the car turns.
+        view.dynamicResolutionOptions = view.dynamicResolutionOptions.apply {
+            enabled = true; homogeneousScaling = true; minScale = 0.6f; maxScale = 1f; quality = View.QualityLevel.MEDIUM
+        }
         view.multiSampleAntiAliasingOptions = view.multiSampleAntiAliasingOptions.apply { enabled = true; sampleCount = 4 }
         view.antiAliasing = View.AntiAliasing.NONE
         camera.setExposure(1f)
@@ -276,6 +284,7 @@ class LiveCar(context: Context) {
         if (id == carId || destroyed) return
         carId = id
         dropCar()
+        posesDirty = true; lastAnchors = emptyMap()
         loading = true
         Thread({
             val buf = try { asset("vehicles/$id/car.glb") } catch (t: Throwable) { null }
@@ -355,6 +364,7 @@ class LiveCar(context: Context) {
         }
         setLamps(1f)
         for (part in PARTS) value[part] = target[part] ?: 0f
+        posesDirty = true
         scene.addEntities(r.entities)
         scene.addEntities(m.entities)
         shown = true
@@ -389,7 +399,7 @@ class LiveCar(context: Context) {
             val to = if (open) 1f else 0f
             if (target[part] == to) continue
             target[part] = to
-            if (!shown) { value[part] = to; continue }
+            if (!shown) { value[part] = to; posesDirty = true; continue }
             val from = value[part] ?: 0f
             motion[part] = Motion(from, to, now, max(220f, abs(to - from) * MOTION_MS))
         }
@@ -409,6 +419,7 @@ class LiveCar(context: Context) {
 
     fun dragEnd() {
         dragging = false
+        invalidate()
         lastDrag = System.nanoTime() / 1_000_000
         main.removeCallbacks(resetRunnable)
         if (userYaw != 0f || userElevation != 0f) main.postDelayed(resetRunnable, RESET_DELAY_MS)
@@ -460,15 +471,19 @@ class LiveCar(context: Context) {
             val t = min(1f, (now - mo.at) / mo.ms)
             val e = t * t * (3 - 2 * t)
             value[part] = mo.from + (mo.to - mo.from) * e
+            posesDirty = true
             if (t >= 1f) motion.remove(part) else busy = true
         }
-        if (shown) {
+        if (shown && posesDirty) {
+            posesDirty = false
             for (inst in listOfNotNull(real, mirror)) {
                 val anim = inst.animator
                 // gltfio wraps time by the clip length, so "fully open" stays a hair short of the end.
                 for ((part, i) in clip) { val d = duration[part] ?: 0f; anim.applyAnimation(i, min((value[part] ?: 0f) * d, d * 0.9995f)) }
                 anim.updateBoneMatrices()
             }
+        }
+        if (shown) {
             // Lock flash: two quick blinks of the lamps.
             val ft = now - flashAt
             if (ft in 0..600) {
@@ -480,7 +495,8 @@ class LiveCar(context: Context) {
         placeCamera()
         floorMi?.setParameter("strength", progress)
         view.setVisibleLayers(0x2, if (progress > 0f) 0x2 else 0)
-        if (shown) publishAnchors()
+        // Labels follow the car, but not while a finger turns it: they hide then (Compose would relayout every frame).
+        if (shown && !dragging && (now - anchorsAt >= 33 || !busy)) { anchorsAt = now; publishAnchors() }
 
         val sc = swapChain
         // beginFrame skips a frame when the GPU is behind; keep asking until the latest state is on screen.
@@ -548,6 +564,10 @@ class LiveCar(context: Context) {
             val facing = if (part.startsWith("door_")) ((if (world[12] < 0) -eye[0] else eye[0]) / dist * 4f + 0.5f).coerceIn(0f, 1f) else 1f
             out[part] = Anchor(sx, sy, line, facing)
         }
+        // Nothing moved on screen (a part opening on the far side, a lamp flash): no relayout.
+        val same = out.size == lastAnchors.size && out.all { (k, a) -> lastAnchors[k]?.let { b -> abs(a.x - b.x) < 0.5f && abs(a.y - b.y) < 0.5f && abs(a.line - b.line) < 0.5f && abs(a.facing - b.facing) < 0.01f } == true }
+        if (same) return
+        lastAnchors = out
         onAnchors(out)
     }
 

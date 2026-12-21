@@ -1,0 +1,100 @@
+package com.gemai.gemvoice.nlu
+
+/**
+ * Repairs what an offline Hindi speech recogniser half-heard, before Gem reads it.
+ *
+ * The recogniser writes English car words in Devanagari and often slips a sound: "संरूभ" for सनरूफ (sunroof),
+ * "वई पर" for वाइपर, "अनवॉक" for अनलॉक, "सताईस" for सत्ताईस, "ए सी" for एसी. A word Gem already knows is never
+ * touched; an unknown word becomes the car word or number it sounds like, only when exactly one is that close.
+ */
+object AsrRepair {
+    /** Folded Devanagari form → the form Gem's rules and tables read. */
+    private val targets: Map<String, String> by lazy {
+        buildMap {
+            for (f in Loanwords.devanagariForms()) put(f, f)
+            for (f in Normalizer.hindiNumberWords()) put(f, f)
+            for (f in EXTRA) put(Text.fold(f), Text.fold(f))
+        }
+    }
+    private val keyed: List<Pair<String, String>> by lazy {
+        targets.keys.map { Sound.deva(it) to it }.filter { it.first.length >= 3 }
+    }
+    @Volatile private var learned: Set<String> = emptySet()
+    private val known: Set<String> by lazy {
+        buildSet {
+            addAll(targets.keys); addAll(COMMON.map(Text::fold))
+            Lexicon.singles.keys.filter(Text::hasDevanagari).forEach(::add)
+            Lexicon.phrases.values.forEach { l -> l.forEach { (toks, _) -> toks.filter(Text::hasDevanagari).forEach(::add) } }
+            // Everyday Hindi (FLEURS transcripts, CC BY 4.0): real words a recogniser wrote correctly.
+            AsrRepair::class.java.getResourceAsStream("/nlu/hi_words.txt")?.bufferedReader()?.useLines { l -> l.forEach { add(Text.fold(it.trim())) } }
+        }
+    }
+
+    /** Words the catalogue uses: they are real words, never "repaired". */
+    fun learn(words: Collection<String>) { learned = words.map(Text::fold).filter(Text::hasDevanagari).toSet() }
+
+    private fun isKnown(w: String) = w in known || w in learned
+
+    private fun nearest(key: String): String? {
+        var best: String? = null; var bestD = Int.MAX_VALUE; var tie = false
+        for ((k, form) in keyed) {
+            if (!Sound.close(key, k)) continue
+            val d = Sound.distance(key, k)
+            if (d < bestD) { best = form; bestD = d; tie = false } else if (d == bestD && form != best && Loanwords.english(form) != Loanwords.english(best)) tie = true
+        }
+        return if (tie) null else best
+    }
+
+    /** Off only for measuring what the repair is worth. */
+    @Volatile var enabled = true
+
+    fun fix(text: String): String {
+        if (!enabled || !Text.hasDevanagari(text)) return text
+        // Only repaired words change; everything else (case, punctuation, a message's own words) stays as said.
+        val w = text.trim().split(Regex("\\s+")).toMutableList()
+        fun core(s: String) = Text.fold(s).trim(',', '।', '.', '!', '?', '"', '\'')
+        val before = w.toList()
+        // "ए सी", "ए स" → एसी; "ऐसी"/"इसी" next to a climate word: the A/C.
+        var j = 0
+        while (j < w.size - 1) { if (core(w[j]) == "ए" && core(w[j + 1]) in setOf("सी", "स")) { w[j] = "एसी"; w.removeAt(j + 1) }; j++ }
+        val padded = " " + w.joinToString(" ") { core(it) } + " "
+        if (CLIMATE_NEAR.containsMatchIn(padded)) for (k in w.indices) if (core(w[k]) in setOf("ऐसी", "इसी", "एसि", "ऐसि")) w[k] = "एसी"
+        var i = 0
+        while (i < w.size) {
+            val a = core(w[i])
+            if (!Text.hasDevanagari(a) || isKnown(a)) {
+                // "वई पर", "बाई पर" → वाइपर: two short pieces that together sound exactly like one car word.
+                val b = w.getOrNull(i + 1)?.let(::core)
+                if (b != null && Text.hasDevanagari(a) && Text.hasDevanagari(b) && a.length <= 4 && b.length <= 3 && !isKnown(a + b)) {
+                    val k = Sound.deva(a) + Sound.deva(b)
+                    val hit = keyed.filter { Loanwords.english(it.second) in MERGE_OK && it.first.length >= 4 && Sound.distance(k, it.first) <= 1 }.minByOrNull { Sound.distance(k, it.first) }
+                    if (hit != null && (!isKnown(a) || a in LOOSE_PIECES)) { w[i] = hit.second; w.removeAt(i + 1) }
+                }
+                i++; continue
+            }
+            val k = Sound.deva(a)
+            // A Hindi verb or plural ending ("लगाएं", "दिलाना", "करानी") is Hindi, not a misheard English word.
+            if (k.length >= 4 && !HINDI_ENDING.containsMatchIn(a)) nearest(k)?.let { w[i] = it }
+            i++
+        }
+        return if (w == before) text else w.joinToString(" ")
+    }
+
+    private val HINDI_ENDING = Regex("(?:ाएं|ाएँ|ाओ|ाना|ानी|ाने|ेगा|ेगी|ेंगे|िए|िये|ियां|ियों|ाइए|ाइये|ता|ती|ते|ें|ों|कर)$")
+    /** Car words that a recogniser tends to split in two. */
+    private val MERGE_OK = setOf("wiper", "wipers", "sunroof", "unlock", "headlights", "hazard", "music", "message", "defrost", "temperature")
+    private val LOOSE_PIECES = setOf("बाई", "वाई", "वई", "वय", "सन", "हेड", "हे")
+    private val CLIMATE_NEAR = Regex(" (?:चालू|बंद|ऑन|ऑफ|तापमान|टेम्परेचर|गर्म|गरम|ठंडा|ठंडी|डिग्री|कूलिंग|चलाओ|चला दो|तेज|धीमा) ")
+    /** Spellings the tables do not list but a recogniser writes. */
+    private val EXTRA = listOf("हेडलाइट", "हैजार्ड", "रीसर्कुलेशन", "म्यूजिक", "पार्किंग", "बैटरी", "डिक्की", "प्रतिशत", "स्टीयरिंग", "वॉशर", "फिल्टर")
+    /** Everyday Hindi a recogniser writes correctly and that must stay as it is. */
+    private val COMMON = listOf(
+        "है", "हैं", "था", "थी", "हो", "का", "की", "के", "को", "में", "से", "पर", "और", "या", "नहीं", "ना", "भी", "तो", "ही", "कर", "करो", "करें",
+        "करना", "करनी", "कर दो", "दो", "दीजिए", "दीजिये", "दें", "दे", "लो", "लगा", "लगाओ", "लगा दो", "रहा", "रही", "रहे", "गया", "गई", "गयी",
+        "मुझे", "मेरा", "मेरी", "मेरे", "हम", "आप", "तुम", "यह", "ये", "वह", "वो", "क्या", "कब", "कहां", "कहाँ", "कैसे", "कितना", "कितनी",
+        "कितने", "बहुत", "थोड़ा", "थोडा", "जरा", "अभी", "आज", "कल", "फिर", "वापस", "बाद", "पहले", "साथ", "लिए", "वाली", "वाला", "वाले", "सारी",
+        "सारे", "सब", "बताओ", "बता", "दिखाओ", "खोलो", "खोल", "बंद", "चालू", "ठंड", "गर्मी", "गाना", "गाने", "घर", "रास्ता", "बात", "चाहिए",
+        "हां", "हाँ", "जी", "धन्यवाद", "शुक्रिया", "माँ", "मां", "पापा", "भाई", "गाड़ी", "गाडी", "खिड़की", "खिडकी", "दरवाजा", "दरवाज़े", "सीट",
+        "बाईं", "दाईं", "बाएं", "दाएं", "आगे", "पीछे", "पिछली", "ऊपर", "नीचे", "तेज", "धीरे", "रोक", "रोको", "चलाओ", "बजाओ", "सुनाओ",
+    )
+}

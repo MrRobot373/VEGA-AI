@@ -56,6 +56,7 @@ enum class ZoneMention { DRIVER, MY, PASSENGER, FRONT_LEFT, FRONT_RIGHT, REAR_LE
 class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var myMeansDriver: Boolean = true) {
 
     val entries = catalogue.entries
+    init { AsrRepair.learn(entries.flatMap { e -> e.ex.values.flatten() + e.pt }.flatMap { Lexicon.tokenize(Text.fold(it)) }) }
     private val byId = entries.associateBy { it.id }
     val zonesByIntent: Map<String, Set<String>> =
         entries.filter { it.zone != null }.groupBy { it.intent }.mapValues { (_, v) -> v.mapNotNull { it.zone }.toSet() }

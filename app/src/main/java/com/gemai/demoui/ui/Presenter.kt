@@ -70,7 +70,10 @@ fun PresenterPanel(m: Cockpit) {
         line("Washer", "Refill" to { v.setWasherFluid(100) }, "Empty" to { v.setWasherFluid(0) })
         line("Hey Gem", "Off" to { m.voice.switchHandsFree(false) }, "On" to { m.voice.switchHandsFree(true) })
         Txt(if (m.voice.handsFree) "Hands-free on: Gem listens for \"Hey Gem\" (Google may beep)." else "Hands-free off: tap Ask Gem to talk.",
-            530, 120 + 8 * 80 + 14, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 440)
+            530, 120 + (row - 1) * 80 + 14, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 440)
+        line("Speech", "Auto" to { m.voice.setEar(com.gemai.demoui.voice.EarMode.AUTO) }, "Google" to { m.voice.setEar(com.gemai.demoui.voice.EarMode.GOOGLE) },
+            "Offline" to { m.voice.setEar(com.gemai.demoui.voice.EarMode.OFFLINE) })
+        Txt(m.voice.earStatus, 660, 120 + (row - 1) * 80 + 4, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 340)
     }
 }
 

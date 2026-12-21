@@ -31,13 +31,17 @@ object Normalizer {
         fun p(n: Int, vararg w: String) = w.forEach { put(Text.fold(it), n) }
         p(1, "ek", "एक"); p(2, "do", "दो"); p(3, "teen", "तीन"); p(4, "char", "chaar", "चार"); p(5, "paanch", "panch", "पांच", "पाँच")
         p(6, "chhe", "chah", "छह", "छः"); p(7, "saat", "सात"); p(8, "aath", "आठ"); p(9, "nau", "नौ"); p(10, "das", "दस")
+        p(11, "gyarah", "ग्यारह"); p(12, "barah", "बारह"); p(13, "terah", "तेरह"); p(14, "chaudah", "चौदह")
         p(15, "pandrah", "पंद्रह"); p(16, "solah", "सोलह"); p(17, "satrah", "सत्रह"); p(18, "atharah", "athaarah", "अठारह")
         p(19, "unnees", "उन्नीस"); p(20, "bees", "बीस"); p(21, "ikkees", "इक्कीस"); p(22, "baais", "bais", "बाईस")
         p(23, "teis", "teyis", "तेईस"); p(24, "chaubees", "चौबीस"); p(25, "pachchees", "pachees", "पच्चीस")
-        p(26, "chhabbees", "छब्बीस"); p(27, "sattaais", "सत्ताईस"); p(28, "atthaais", "अट्ठाईस"); p(29, "untees", "उनतीस")
+        p(26, "chhabbees", "छब्बीस", "छब्बिस"); p(27, "sattaais", "सत्ताईस", "सत्ताइस", "सताईस", "सताइस"); p(28, "atthaais", "अट्ठाईस"); p(29, "untees", "उनतीस")
         p(30, "tees", "तीस"); p(40, "chaalees", "chalis", "चालीस"); p(50, "pachaas", "pachas", "पचास"); p(60, "saath", "साठ")
         p(70, "sattar", "सत्तर"); p(80, "assi", "अस्सी"); p(90, "nabbe", "नब्बे"); p(100, "sau", "सौ")
     }
+    /** Hindi number words in Devanagari, folded (for repairing what a recogniser half-heard). */
+    fun hindiNumberWords(): Set<String> = HI_NUM.keys.filter(Text::hasDevanagari).toSet()
+
     private val UNIT_WORDS: Map<String, String> = buildMap {
         fun p(u: String, vararg w: String) = w.forEach { put(Text.fold(it), u) }
         p("degree", "degree", "degrees", "डिग्री", "digri", "°", "°c", "celsius")

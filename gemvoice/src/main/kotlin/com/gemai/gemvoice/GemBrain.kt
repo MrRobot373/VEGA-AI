@@ -197,7 +197,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     // ================================================================== entry point
     fun handle(text: String): Reply {
         turnNo++
-        val (spoken, corr) = crossTurn(selfCorrect(Normalizer.stripWake(text).replace(Regex("^(?:please )?(?:don'?t|do not) let me forget (?:to )?", RegexOption.IGNORE_CASE), "remind me to ")))
+        val (spoken, corr) = crossTurn(selfCorrect(Normalizer.stripWake(com.gemai.gemvoice.nlu.AsrRepair.fix(text)).replace(Regex("^(?:please )?(?:don'?t|do not) let me forget (?:to )?", RegexOption.IGNORE_CASE), "remind me to ")))
         correcting = corr
         spokenRaw = spoken
         val raw = Normalizer.stripLead(NegScope.strip(spoken), pending == null)

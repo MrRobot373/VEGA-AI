@@ -45,6 +45,11 @@ object Loanwords {
         "check" to "चेक", "tread" to "ट्रेड", "blade" to "ब्लेड", "adblue" to "एडब्लू|एडब्लूई", "jumper" to "जंपर",
         "charger" to "चार्जर", "fast" to "फास्ट", "motor" to "मोटर", "jump" to "जंप", "towing" to "टोइंग", "manual" to "मैनुअल",
     )
+    /** Every Devanagari spelling in the table, folded. */
+    fun devanagariForms(): Set<String> = TABLE.keys
+    /** The English word a Devanagari spelling stands for. */
+    fun english(form: String?): String? = form?.let { TABLE[Text.fold(it)] }
+
     private val TABLE: Map<String, String> = buildMap {
         for ((en, deva) in RAW) for (d in deva.split('|')) put(Text.fold(d), en)
     }

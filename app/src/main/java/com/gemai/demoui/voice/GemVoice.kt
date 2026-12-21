@@ -205,7 +205,7 @@ class GemVoice(private val m: Cockpit) {
     private val assistant by lazy { GemAssistant(brain, mainThread) { agent.takeIf { aiSettings.hasKey } } }
     /** Who answered the last request, for the overlay: "engine" or "ai". */
     var answeredBy by mutableStateOf(""); private set
-    private val input by lazy { SpeechInput(ctx) }
+    private val input by lazy { SpeechInput(ctx).also { it.earMode = runCatching { EarMode.valueOf(ctx.getSharedPreferences("gem_voice", 0).getString("ear", "AUTO")!!) }.getOrDefault(EarMode.AUTO) } }
     private val output by lazy { SpeechOutput(ctx) }
     private var returnJob: Job? = null
     private var hideJob: Job? = null
@@ -230,6 +230,8 @@ class GemVoice(private val m: Cockpit) {
                     else { misses = 0; awaiting = false; phase = VoicePhase.IDLE; level = 0f; brain.cancelPending(); scheduleHide(1500); scheduleWake(800) }
                 }
                 "network" -> { lastError = "Speech recognition needs the offline language pack or a connection."; phase = VoicePhase.IDLE; scheduleHide(4000) }
+                // Google lost the connection mid-command: the offline ear takes the next turns, starting now.
+                "network-offline" -> { lastError = "No connection: listening offline now, please say it again."; phase = VoicePhase.LISTENING; input.listen() }
                 else -> { phase = VoicePhase.IDLE; scheduleHide(2500); scheduleWake(1000) }
             }
         }
@@ -401,6 +403,18 @@ class GemVoice(private val m: Cockpit) {
             delay(ms)
             if (handsFree && micOn && (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE)) { phase = VoicePhase.WAKE; input.listenForWake() }
         }
+    }
+
+    /** Which recogniser hears commands (Presenter › Speech); remembered across restarts. */
+    var earMode by mutableStateOf(runCatching { EarMode.valueOf(ctx.getSharedPreferences("gem_voice", 0).getString("ear", "AUTO")!!) }.getOrDefault(EarMode.AUTO)); private set
+    fun setEar(e: EarMode) { earMode = e; input.earMode = e; ctx.getSharedPreferences("gem_voice", 0).edit().putString("ear", e.name).apply() }
+    val earStatus: String get() = when {
+        !input.offline.bundled -> "Offline ear not in this build."
+        input.offline.failed != null -> "Offline ear failed to load."
+        !input.offline.ready -> "Offline ear loading…"
+        earMode == EarMode.AUTO -> "Google online, offline ear without a connection. Last: ${input.lastEar}."
+        earMode == EarMode.OFFLINE -> "Offline ear (IndicConformer + Whisper). Press Ask Gem to talk."
+        else -> "Google only."
     }
 
     fun switchHandsFree(on: Boolean) { handsFree = on; if (on) scheduleWake(200) else if (phase == VoicePhase.WAKE) { input.stop(); phase = VoicePhase.IDLE } }

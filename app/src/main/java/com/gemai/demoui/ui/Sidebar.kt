@@ -273,13 +273,23 @@ fun VehicleModel(m: Cockpit, viz: Float, progress: Float) {
     val appCtx = androidx.compose.ui.platform.LocalContext.current
     val liveOk = remember { LiveCar.available(appCtx) }
     var ready by remember { mutableStateOf(false) }
-    var anchors by remember { mutableStateOf(emptyMap<String, LiveCar.Anchor>()) }
+    // Label positions change every frame the car moves; only the labels read them, so only they relayout.
+    val anchors = remember { mutableStateOf(emptyMap<String, LiveCar.Anchor>()) }
+    val rotating = remember { mutableStateOf(false) }
     var car by remember { mutableStateOf<LiveCar?>(null) }
-    if (liveOk) LiveVehicle(m, viz, progress, { ready = it }, { anchors = it }) { car = it }
+    if (liveOk) LiveVehicle(m, viz, progress, { ready = it }, { anchors.value = it }, { rotating.value = it }) { car = it }
     val stills by animateFloatAsState(if (ready) 0f else 1f, tween(450), label = "stills")
     if (stills > 0f) Box(Modifier.fillMaxSize().alpha(stills)) { StillVehicle(m, viz, progress, labels = !ready) }
     ExteriorFx(m, viz, progress)
-    if (ready) LiveCallouts(m, viz, progress, anchors, car)
+    if (ready) LiveCalloutsLayer(m, viz, progress, anchors, rotating, car)
+}
+
+/** The labels hide while a finger turns the car and come back where the parts end up. */
+@Composable
+private fun LiveCalloutsLayer(m: Cockpit, viz: Float, progress: Float, anchors: androidx.compose.runtime.State<Map<String, LiveCar.Anchor>>, rotating: androidx.compose.runtime.State<Boolean>, car: LiveCar?) {
+    val shown by animateFloatAsState(if (rotating.value) 0f else 1f, tween(if (rotating.value) 120 else 260), label = "labels")
+    if (shown <= 0.01f) return
+    Box(Modifier.fillMaxSize().graphicsLayer { alpha = shown }) { LiveCallouts(m, viz, progress, anchors.value, car) }
 }
 
 @Composable
@@ -336,7 +346,7 @@ private fun togglePart(m: Cockpit, part: String) {
 
 /** The Filament view, a full stage wide and centred on the sidebar like the prototype's canvas. */
 @Composable
-private fun LiveVehicle(m: Cockpit, viz: Float, progress: Float, onReady: (Boolean) -> Unit, onAnchors: (Map<String, LiveCar.Anchor>) -> Unit, onCar: (LiveCar?) -> Unit) {
+private fun LiveVehicle(m: Cockpit, viz: Float, progress: Float, onReady: (Boolean) -> Unit, onAnchors: (Map<String, LiveCar.Anchor>) -> Unit, onRotating: (Boolean) -> Unit, onCar: (LiveCar?) -> Unit) {
     val st = LocalStage.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val car = remember { try { LiveCar(ctx) } catch (t: Throwable) { android.util.Log.w(LiveCar.TAG, "3D failed", t); null } }
@@ -357,6 +367,7 @@ private fun LiveVehicle(m: Cockpit, viz: Float, progress: Float, onReady: (Boole
     val firstPulse = remember { m.lockPulse }
     LaunchedEffect(m.lockPulse) { if (m.lockPulse != firstPulse) car.flash() }
     val p by androidx.compose.runtime.rememberUpdatedState(progress)
+    val rotatingNow = androidx.compose.runtime.rememberUpdatedState(onRotating)
     Abs((viz - st.w) / 2f, 0, st.w, st.stageH, Modifier.pointerInput(car) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
@@ -368,14 +379,14 @@ private fun LiveVehicle(m: Cockpit, viz: Float, progress: Float, onReady: (Boole
                 val ev = awaitPointerEvent()
                 val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
                 if (!ch.pressed) break
-                if (!moved && (ch.position - down.position).getDistance() > slop) moved = true
+                if (!moved && (ch.position - down.position).getDistance() > slop) { moved = true; rotatingNow.value(true) }
                 if (moved) {
                     car.dragBy((ch.position.x - last.x) / size.width, (ch.position.y - last.y) / size.height)
                     ch.consume()
                 }
                 last = ch.position
             }
-            if (moved) car.dragEnd() else car.pick(down.position.x, down.position.y) { togglePart(m, it) }
+            if (moved) { car.dragEnd(); rotatingNow.value(false) } else car.pick(down.position.x, down.position.y) { togglePart(m, it) }
         }
     }) {
         androidx.compose.ui.viewinterop.AndroidView(

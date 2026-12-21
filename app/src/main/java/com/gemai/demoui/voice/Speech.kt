@@ -22,6 +22,9 @@ import java.util.Locale
 
 enum class MicState { IDLE, WAKE_LISTENING, LISTENING, PROCESSING, SPEAKING, UNAVAILABLE, NO_PERMISSION }
 
+/** Which recogniser hears a command. AUTO: Google while online, the offline ear without a connection. */
+enum class EarMode { AUTO, GOOGLE, OFFLINE }
+
 /**
  * Speech capture through the platform recogniser (Google speech services or the OEM's), in Hindi (hi-IN) or
  * Indian English (en-IN). [level] is the real microphone RMS reported by the recogniser, used for the waveform.
@@ -29,7 +32,7 @@ enum class MicState { IDLE, WAKE_LISTENING, LISTENING, PROCESSING, SPEAKING, UNA
  */
 class SpeechInput(private val context: Context) {
     private var recognizer: SpeechRecognizer? = null
-    private val _state = MutableStateFlow(if (SpeechRecognizer.isRecognitionAvailable(context)) MicState.IDLE else MicState.UNAVAILABLE)
+    private val _state = MutableStateFlow(MicState.IDLE)
     val state: StateFlow<MicState> = _state.asStateFlow()
     private val _partial = MutableStateFlow("")
     val partial: StateFlow<String> = _partial.asStateFlow()
@@ -67,6 +70,48 @@ class SpeechInput(private val context: Context) {
     var allowLanguageSwitch = true
     val available get() = SpeechRecognizer.isRecognitionAvailable(context)
 
+    // ---------------------------------------------------------------- offline ear
+    val offline = OfflineEar(context).also { ear -> ear.load { ok -> main.post { if (!ok && !available) _state.value = MicState.UNAVAILABLE } } }
+    var earMode = EarMode.AUTO
+    /** Which recogniser heard the last command, and its timings (for the voice log and settings). */
+    var lastHeard: OfflineEar.Heard? = null; private set
+    var lastEar = "Google"; private set
+    private var networkFailedAt = 0L
+    private fun online(): Boolean = runCatching {
+        val cm = context.getSystemService(android.net.ConnectivityManager::class.java)
+        cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+    }.getOrDefault(true)
+    /** The offline ear hears this command: chosen in settings, or no connection (or a network failure in the last 2 min). */
+    fun offlineNow(): Boolean = offline.ready && when (earMode) {
+        EarMode.OFFLINE -> true
+        EarMode.GOOGLE -> false
+        EarMode.AUTO -> !available || !online() || android.os.SystemClock.elapsedRealtime() - networkFailedAt < 120_000
+    }
+    private val levelPoll = object : Runnable {
+        override fun run() { if (_state.value == MicState.LISTENING) { _level.value = offline.level; main.postDelayed(this, 50) } }
+    }
+
+    private fun listenOffline() {
+        wakeMode = false; committed = false; lastWasEarly = false
+        main.removeCallbacks(endpointCheck)
+        runCatching { recognizer?.cancel() }    // one owner of the microphone at a time
+        _partial.value = ""
+        _state.value = MicState.LISTENING
+        main.post(levelPoll)
+        Thread({
+            val h = runCatching { offline.hear(understood) }.getOrNull()
+            main.post {
+                main.removeCallbacks(levelPoll); _level.value = 0f
+                if (_state.value != MicState.LISTENING) return@post     // stopped meanwhile
+                lastHeard = h; lastEar = h?.ear ?: "offline"
+                if (h == null || h.text.isBlank()) { _state.value = MicState.IDLE; onError("nomatch"); return@post }
+                _state.value = MicState.PROCESSING
+                _partial.value = h.text
+                onFinal(h.text)
+            }
+        }, "gem-ear").start()
+    }
+
     private fun ensure(): SpeechRecognizer? {
         if (!available) { _state.value = MicState.UNAVAILABLE; return null }
         return recognizer ?: SpeechRecognizer.createSpeechRecognizer(context).also { r ->
@@ -94,6 +139,8 @@ class SpeechInput(private val context: Context) {
 
     /** Push-to-talk: one command. */
     fun listen() {
+        if (offlineNow()) { listenOffline(); return }
+        lastEar = "Google"; lastHeard = null
         val r = ensure() ?: return
         wakeMode = false
         committed = false; lastWasEarly = false
@@ -106,6 +153,8 @@ class SpeechInput(private val context: Context) {
 
     /** Hands-free: listen for "Hey Gem …" in a loop. Restarted after each session by the controller. */
     fun listenForWake() {
+        // The offline ear listens on the voice button or the steering-wheel key; the "Hey Gem" loop needs Google.
+        if (offlineNow()) { _state.value = MicState.IDLE; return }
         val r = ensure() ?: return
         wakeMode = true
         _partial.value = ""
@@ -147,6 +196,7 @@ class SpeechInput(private val context: Context) {
 
     fun stop() {
         main.removeCallbacks(endpointCheck)
+        offline.stop()
         runCatching { recognizer?.cancel() }
         if (_state.value != MicState.UNAVAILABLE) _state.value = MicState.IDLE
         _level.value = 0f
@@ -156,7 +206,7 @@ class SpeechInput(private val context: Context) {
     fun markProcessing() { _state.value = MicState.PROCESSING }
     fun markNoPermission() { _state.value = MicState.NO_PERMISSION }
 
-    fun destroy() { runCatching { recognizer?.destroy() }; recognizer = null }
+    fun destroy() { runCatching { recognizer?.destroy() }; recognizer = null; offline.release() }
 
     private val listener = object : RecognitionListener {
         override fun onReadyForSpeech(params: Bundle?) {}
@@ -172,7 +222,10 @@ class SpeechInput(private val context: Context) {
             if (!wasWake && error != SpeechRecognizer.ERROR_CLIENT) onError(
                 when (error) {
                     SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "nomatch"
-                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> "network"
+                    SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> {
+                        networkFailedAt = android.os.SystemClock.elapsedRealtime()
+                        if (offline.ready && earMode == EarMode.AUTO) "network-offline" else "network"
+                    }
                     else -> "error$error"
                 })
             if (wasWake) onError("wake-restart")
