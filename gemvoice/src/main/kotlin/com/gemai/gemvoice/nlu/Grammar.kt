@@ -99,6 +99,8 @@ internal object Grammar {
         }
     }
 
+    /** "Khidki kholna nahi hai", "कुछ खोलना नहीं": as clear a no as "mat kholo". */
+    private val KOLNA_NAHI = Regex(" (?:khol|kar|chala|laga|baja|rok|bhej|hata|jala|badha|ghata|bada|chalu kar|band kar)n[aei] nah(?:i|in) | (?:खोल|कर|चला|लगा|बजा|रोक|भेज|हटा|जला|बढ़ा|घटा)न[ाीे] नहीं ")
     fun match(n: Normalized): Hit? {
         val light = " " + n.light.lowercase().replace(Regex("[.,!?']"), " ").replace(Regex("\\s+"), " ").trim() + " "
         val raw = " " + Text.fold(n.raw).lowercase().replace(Regex("[.,!?]"), " ").replace(Regex("\\s+"), " ").trim() + " "
@@ -111,7 +113,7 @@ internal object Grammar {
             say("ya band", "ya nahi", "ya nahin", "ya khul", "or not", "or closed", "or open", "या बंद", "या नहीं", "या खुल") ||
             (first == "can" || first == "could") && say("can i", "could i") || say("kya hai", "क्या है", "kaise", "कैसे")
         val negHead = raw.substringBefore(":").let { " $it " }
-        val negated = listOf("don't", "dont", "do not", "never", "mat", "मत").any { " $it " in negHead || ":" !in raw && " $it " in light } && !say("don't like", "i don't like", "dont like")
+        val negated = listOf("don't", "dont", "do not", "never", "mat", "मत").any { " $it " in negHead || ":" !in raw && " $it " in light } && !say("don't like", "i don't like", "dont like") || KOLNA_NAHI.containsMatchIn(raw)
         val num = n.quantities.firstOrNull()?.value
         val numUnit = n.quantities.firstOrNull()?.unit
         // Which way the sentence points. "Bonnet ke neeche wala dabba kholo" opens (neeche is where it is), "dikki laga do"
@@ -139,6 +141,8 @@ internal object Grammar {
                 return Hit("ivi.read")
             return null
         }
+        // "Toll wala rasta mat lena" is no refusal: it says which way to go.
+        if (say("toll", "tolls", "toll plaza", "टोल") && (negated || say("avoid", "without", "bina", "bacha*", "nahi", "nahin", "skip", "no toll", "door raho", "बिना", "बचा*", "नहीं"))) return Hit("ivi.avoid_tolls")
         if (negated) return Hit("dialog.negated")
         if (has("jawab", "answer", "जवाब") && say("dobara", "again", "repeat", "pichhla", "pichla", "previous", "last", "phir se", "दोबारा", "पिछला")) return Hit("assistant.repeat")
 
@@ -358,7 +362,8 @@ internal object Grammar {
         if (has("wiper") && !has("fluid")) return Hit(when {
             off || say("halt") -> "wiper.front.off"; has("auto") || BY_ITSELF.containsMatchIn("$light$raw") -> "wiper.front.auto"; up -> "wiper.front.high"; has("slow") -> "wiper.front.low"
             has("once", "single") -> "wiper.front.single"; else -> "wiper.front.on" })
-        if (has("rain") && !has("window", "sunroof")) return Hit(if (say("stopped", "rain stop", "baarish ruk", "no more rain")) "wiper.front.off" else "wiper.front.auto")
+        // "Kal baarish ho sakti hai": rain that isn't there yet needs no wipers.
+        if (has("rain") && !has("window", "sunroof") && !say("kal", "tomorrow", "ho sakti", "might", "may rain", "could rain", "hogi", "hone wali", "going to rain", "later", "कल", "हो सकती", "होगी", "होने वाली")) return Hit(if (say("stopped", "rain stop", "baarish ruk", "no more rain")) "wiper.front.off" else "wiper.front.auto")
         if (has("fog") && has("glass", "window", "windscreen", "windshield") && has("wipe", "clean", "wash", "clear")) return Hit(if (has("rear")) "hvac.rear_defrost.on" else "hvac.front_defrost.on")
         if (has("washer") && !say("pyaas", "peene", "drink", "thirsty", "chahiye", "प्यास", "पीने", "चाहिए", "bill", "बिल") || has("wash") && has("glass", "window") || has("glass", "window") && has("wipe", "dirty", "clean") && !has("fog") || say("spray washer"))
             return Hit("washer.front.spray")

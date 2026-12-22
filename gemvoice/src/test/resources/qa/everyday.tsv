@@ -1,0 +1,1186 @@
+set	command	lang	said
+fixed	assistant.history	English	what were the last few things I asked you
+fixed	assistant.history	Hinglish	maine tumse abhi tak kya kya bola wo dikhao
+fixed	assistant.history	Hindi	मैंने अभी तक तुमसे क्या-क्या कहा, दिखाओ
+fixed	assistant.save_profile	English	remember all my preferences for next time
+fixed	assistant.save_profile	Hinglish	meri saari settings yaad rakh lo profile mein
+fixed	assistant.save_profile	Hindi	मेरी सारी पसंद प्रोफ़ाइल में सेव कर लो
+fixed	body.approach_unlock.off	English	don't unlock by yourself when I walk up to the car
+fixed	body.approach_unlock.off	Hinglish	gaadi ke paas aane par apne aap unlock mat hona
+fixed	body.approach_unlock.off	Hindi	मेरे पास आने पर अपने आप अनलॉक होना बंद करो
+fixed	body.approach_unlock.on	English	I want the car to unlock itself when I come near
+fixed	body.approach_unlock.on	Hinglish	jab main paas aaun to gaadi khud unlock ho jaye
+fixed	body.approach_unlock.on	Hindi	जब मैं पास आऊँ तो गाड़ी खुद अनलॉक हो जाए
+fixed	body.auto_lock.off	English	stop locking the doors on your own while I drive
+fixed	body.auto_lock.off	Hinglish	chalte hi apne aap lock hona band karo
+fixed	body.auto_lock.off	Hindi	गाड़ी चलते ही अपने आप लॉक होना बंद करो
+fixed	body.auto_lock.on	English	make the doors lock themselves once we start moving
+fixed	body.auto_lock.on	Hinglish	gaadi chalte hi doors khud lock ho jaane chahiye
+fixed	body.auto_lock.on	Hindi	गाड़ी चलते ही दरवाज़े खुद लॉक हो जाने चाहिए
+fixed	body.cargo_cover.close	English	pull the cover over the luggage area
+fixed	body.cargo_cover.close	Hinglish	boot ka cover dhak do
+fixed	body.cargo_cover.close	Hindi	डिक्की का कवर बंद कर दो
+fixed	body.cargo_cover.open	English	roll back the luggage cover
+fixed	body.cargo_cover.open	Hinglish	boot ka cover hata do
+fixed	body.cargo_cover.open	Hindi	डिक्की का कवर खोल दो
+fixed	body.flash	English	blink the headlights once so he notices us
+fixed	body.flash	Hinglish	ek baar dipper maar do
+fixed	body.flash	Hindi	एक बार डिपर मार दो
+fixed	body.fuel_flap.close	English	shut the petrol lid, I'm done filling
+fixed	body.fuel_flap.close	Hinglish	petrol bhar gaya dhakkan band kar do
+fixed	body.fuel_flap.close	Hindi	पेट्रोल भर गया, ढक्कन बंद कर दो
+fixed	body.fuel_flap.open	English	pop the petrol lid for the attendant
+fixed	body.fuel_flap.open	Hinglish	petrol ka dhakkan khol do bharwana hai
+fixed	body.fuel_flap.open	Hindi	पेट्रोल का ढक्कन खोल दो
+fixed	body.glovebox.close	English	shut the glove compartment
+fixed	body.glovebox.close	Hinglish	glovebox band kar dena
+fixed	body.glovebox.close	Hindi	ग्लव बॉक्स बंद कर देना
+fixed	body.glovebox.open	English	I need something from the glove compartment, open it
+fixed	body.glovebox.open	Hinglish	dashboard wala dabba khol do glovebox
+fixed	body.glovebox.open	Hindi	ग्लव बॉक्स खोलो, कागज़ निकालने हैं
+fixed	body.handle_present.off	English	keep the door handles tucked in, don't pop them out
+fixed	body.handle_present.off	Hinglish	door handle bahar nikalna band karo
+fixed	body.handle_present.off	Hindi	दरवाज़े के हैंडल बाहर निकलना बंद करो
+fixed	body.handle_present.on	English	make the door handles come out when I arrive
+fixed	body.handle_present.on	Hinglish	door handle apne aap bahar aane chahiye
+fixed	body.handle_present.on	Hindi	दरवाज़े के हैंडल अपने आप बाहर आने चाहिए
+fixed	body.hood.close	English	put the bonnet down
+fixed	body.hood.close	Hinglish	bonnet neeche kar do
+fixed	body.hood.close	Hindi	बोनट नीचे कर दो
+fixed	body.locate	English	I can't remember where I parked, help me find the car
+fixed	body.locate	Hinglish	meri gaadi kahan khadi hai dhundho
+fixed	body.locate	Hindi	मेरी गाड़ी कहाँ खड़ी है, ढूँढो
+fixed	body.rear_shade.close	English	bring the shade on the back glass down again
+fixed	body.rear_shade.close	Hinglish	peeche wala parda band karo
+fixed	body.rear_shade.close	Hindi	पीछे वाला पर्दा बंद करो
+fixed	body.rear_shade.open	English	the sun is hitting the kids from behind, put up the rear blind
+fixed	body.rear_shade.open	Hinglish	peeche dhoop aa rahi hai rear shade laga do
+fixed	body.rear_shade.open	Hindi	पीछे धूप आ रही है, पीछे का सनशेड लगा दो
+fixed	body.sliding_left.close	English	slide the left side door shut
+fixed	body.sliding_left.close	Hinglish	left wala sliding door band kar do
+fixed	body.sliding_left.close	Hindi	बाईं तरफ का स्लाइडिंग दरवाज़ा बंद करो
+fixed	body.sliding_left.open	English	slide open the door on the left
+fixed	body.sliding_left.open	Hinglish	left sliding door khol do
+fixed	body.sliding_left.open	Hindi	बाईं तरफ का स्लाइडिंग दरवाज़ा खोलो
+fixed	body.sliding_right.close	English	slide the right side door shut
+fixed	body.sliding_right.close	Hinglish	right wala sliding door band kar do
+fixed	body.sliding_right.close	Hindi	दाईं तरफ का स्लाइडिंग दरवाज़ा बंद करो
+fixed	body.sliding_right.open	English	slide open the door on the right
+fixed	body.sliding_right.open	Hinglish	right sliding door khol do
+fixed	body.sliding_right.open	Hindi	दाईं तरफ का स्लाइडिंग दरवाज़ा खोलो
+fixed	body.sunshade.close	English	cover the glass roof, the sun is right on my head
+fixed	body.sunshade.close	Hinglish	sunroof ka parda laga do dhoop aa rahi hai
+fixed	body.sunshade.close	Hindi	सनरूफ का पर्दा बंद करो, धूप आ रही है
+fixed	body.sunshade.open	English	pull back the roof blind so we can see the sky
+fixed	body.sunshade.open	Hinglish	sunroof ka parda hata do
+fixed	body.sunshade.open	Hindi	सनरूफ का पर्दा हटा दो
+fixed	body.tailgate_lower.close	English	put the lower half of the tailgate back up
+fixed	body.tailgate_lower.close	Hinglish	neeche wala tailgate band karo
+fixed	body.tailgate_lower.close	Hindi	नीचे वाला टेलगेट बंद करो
+fixed	body.tailgate_lower.open	English	drop the lower half of the tailgate
+fixed	body.tailgate_lower.open	Hinglish	neeche wala tailgate kholo
+fixed	body.tailgate_lower.open	Hindi	नीचे वाला टेलगेट खोलो
+fixed	body.walkaway_lock.off	English	don't lock the car just because I walked off
+fixed	body.walkaway_lock.off	Hinglish	door jaane par khud lock mat karna
+fixed	body.walkaway_lock.off	Hindi	दूर जाने पर अपने आप लॉक करना बंद करो
+fixed	body.walkaway_lock.on	English	lock up by yourself whenever I leave the car
+fixed	body.walkaway_lock.on	Hinglish	main door jaaun to gaadi khud lock ho jaye
+fixed	body.walkaway_lock.on	Hindi	मैं दूर जाऊँ तो गाड़ी खुद लॉक हो जाए
+fixed	body.window_lock.off	English	let the kids use their window buttons again
+fixed	body.window_lock.off	Hinglish	peeche ke window button chalu kar do
+fixed	body.window_lock.off	Hindi	पीछे की खिड़की के बटन चालू कर दो
+fixed	body.window_lock.on	English	stop the kids from playing with the window buttons
+fixed	body.window_lock.on	Hinglish	bachche window ka button daba rahe hain window lock kar do
+fixed	body.window_lock.on	Hindi	बच्चे खिड़की से खेल रहे हैं, विंडो लॉक कर दो
+fixed	cabin.brightness.ambient.set	English	bring the mood lights down to thirty percent
+fixed	cabin.brightness.ambient.set	Hinglish	mood light ki brightness 30 percent kar do
+fixed	cabin.brightness.ambient.set	Hindi	मूड लाइट की ब्राइटनेस तीस प्रतिशत कर दो
+fixed	cabin.brightness.dash.set	English	make the dashboard glow forty percent bright
+fixed	cabin.brightness.dash.set	Hinglish	dashboard light 40 percent kar do
+fixed	cabin.brightness.dash.set	Hindi	डैशबोर्ड लाइट चालीस प्रतिशत कर दो
+fixed	cabin.brightness.door.set	English	door panel lights at sixty percent please
+fixed	cabin.brightness.door.set	Hinglish	door ki light 60 percent par rakho
+fixed	cabin.brightness.door.set	Hindi	दरवाज़े की लाइट साठ प्रतिशत पर रखो
+fixed	cabin.brightness.footwell.set	English	dim the light at our feet to twenty percent
+fixed	cabin.brightness.footwell.set	Hinglish	pair ke paas wali light 20 percent kar do
+fixed	cabin.brightness.footwell.set	Hindi	पैरों के पास वाली लाइट बीस प्रतिशत कर दो
+fixed	cabin.color.dash.set	English	I'd like the dashboard glow in red
+fixed	cabin.color.dash.set	Hinglish	dashboard ki light laal kar do
+fixed	cabin.color.dash.set	Hindi	डैशबोर्ड की लाइट लाल कर दो
+fixed	cabin.color.door.set	English	make the door strips green
+fixed	cabin.color.door.set	Hinglish	door ki light hari kar do
+fixed	cabin.color.door.set	Hindi	दरवाज़े की लाइट हरी कर दो
+fixed	cabin.color.footwell.set	English	purple down by our feet would look nice
+fixed	cabin.color.footwell.set	Hinglish	pair wali light purple kar do
+fixed	cabin.color.footwell.set	Hindi	पैरों वाली लाइट बैंगनी कर दो
+fixed	cabin.light.cargo.off	English	the boot light is still on, switch it off
+fixed	cabin.light.cargo.off	Hinglish	dikki ki light band kar do
+fixed	cabin.light.cargo.off	Hindi	डिक्की की लाइट बंद कर दो
+fixed	cabin.light.cargo.on	English	I can't see anything in the boot, give me some light there
+fixed	cabin.light.cargo.on	Hinglish	dikki mein andhera hai light jala do
+fixed	cabin.light.cargo.on	Hindi	डिक्की में अंधेरा है, लाइट जला दो
+fixed	cabin.light.dash.off	English	kill the glow on the dashboard
+fixed	cabin.light.dash.off	Hinglish	dashboard wali light band karo
+fixed	cabin.light.dash.off	Hindi	डैशबोर्ड वाली लाइट बंद करो
+fixed	cabin.light.dash.on	English	light up the dashboard strip
+fixed	cabin.light.dash.on	Hinglish	dashboard wali light jalao
+fixed	cabin.light.dash.on	Hindi	डैशबोर्ड वाली लाइट जलाओ
+fixed	cabin.light.door.off	English	no lights on the door panels please
+fixed	cabin.light.door.off	Hinglish	door panel ki light band karo
+fixed	cabin.light.door.off	Hindi	दरवाज़े वाली एम्बिएंट लाइट बंद करो
+fixed	cabin.light.door.on	English	light up the door panels
+fixed	cabin.light.door.on	Hinglish	door panel ki light jala do
+fixed	cabin.light.door.on	Hindi	दरवाज़े वाली एम्बिएंट लाइट जला दो
+fixed	cabin.light.driver_read.off	English	turn off the lamp above my head
+fixed	cabin.light.driver_read.off	Hinglish	driver side ki reading light band karo
+fixed	cabin.light.driver_read.off	Hindi	ड्राइवर की रीडिंग लाइट बंद करो
+fixed	cabin.light.driver_read.on	English	I need to read this paper, light on my side
+fixed	cabin.light.driver_read.on	Hinglish	mujhe kuch padhna hai meri side ki light jala do
+fixed	cabin.light.driver_read.on	Hindi	मुझे कुछ पढ़ना है, मेरी तरफ की लाइट जला दो
+fixed	cabin.light.footwell.off	English	switch off the lights near our feet
+fixed	cabin.light.footwell.off	Hinglish	pair ke paas ki light band karo
+fixed	cabin.light.footwell.off	Hindi	पैरों के पास की लाइट बंद करो
+fixed	cabin.light.footwell.on	English	I dropped my keys on the floor, light up the footwell
+fixed	cabin.light.footwell.on	Hinglish	chaabi neeche gir gayi pair ke paas light jalao
+fixed	cabin.light.footwell.on	Hindi	चाबी नीचे गिर गई, पैरों के पास लाइट जलाओ
+fixed	cabin.light.music_sync.off	English	stop the lights from dancing with the songs
+fixed	cabin.light.music_sync.off	Hinglish	light ka gaane ke saath naachna band karo
+fixed	cabin.light.music_sync.off	Hindi	लाइट का गाने के साथ बदलना बंद करो
+fixed	cabin.light.music_sync.on	English	make the lights move with the beat
+fixed	cabin.light.music_sync.on	Hinglish	light gaane ke saath chalni chahiye
+fixed	cabin.light.music_sync.on	Hindi	लाइट गाने की धुन के साथ चलाओ
+fixed	cabin.light.pass_read.off	English	my wife is asleep, turn off the lamp above her
+fixed	cabin.light.pass_read.off	Hinglish	passenger side ki reading light band kar do
+fixed	cabin.light.pass_read.off	Hindi	पैसेंजर की रीडिंग लाइट बंद कर दो
+fixed	cabin.light.pass_read.on	English	give my passenger a light to read by
+fixed	cabin.light.pass_read.on	Hinglish	passenger ko padhna hai unki light jala do
+fixed	cabin.light.pass_read.on	Hindi	पैसेंजर को पढ़ना है, उनकी लाइट जला दो
+fixed	cabin.light.rear.off	English	the kids are asleep, lights off in the back
+fixed	cabin.light.rear.off	Hinglish	peeche ki andar wali light band karo bachche so rahe hain
+fixed	cabin.light.rear.off	Hindi	बच्चे सो रहे हैं, पीछे की लाइट बंद करो
+fixed	cabin.light.rear.on	English	the people in the back need some light
+fixed	cabin.light.rear.on	Hinglish	peeche baithe logon ke liye light jala do
+fixed	cabin.light.rear.on	Hindi	पीछे बैठे लोगों के लिए लाइट जला दो
+fixed	cabin.light.roof.off	English	the ceiling light is bothering me, off please
+fixed	cabin.light.roof.off	Hinglish	chhat wali light band kar do
+fixed	cabin.light.roof.off	Hindi	छत वाली लाइट बंद कर दो
+fixed	cabin.light.roof.on	English	switch on the ceiling light
+fixed	cabin.light.roof.on	Hinglish	chhat wali light jala do
+fixed	cabin.light.roof.on	Hindi	छत वाली लाइट जला दो
+fixed	cabin.light.voice_sync.off	English	I don't want lights changing when you speak
+fixed	cabin.light.voice_sync.off	Hinglish	jab tum bolo tab light mat badla karo
+fixed	cabin.light.voice_sync.off	Hindi	जब तुम बोलो तब लाइट मत बदला करो
+fixed	cabin.light.voice_sync.on	English	make the lights react when you talk
+fixed	cabin.light.voice_sync.on	Hinglish	jab tum bolo to light bhi chale
+fixed	cabin.light.voice_sync.on	Hindi	जब तुम बोलो तो लाइट भी चले
+fixed	cabin.theme.custom	English	put on the lighting I set up myself
+fixed	cabin.theme.custom	Hinglish	meri banayi hui light theme laga do
+fixed	cabin.theme.custom	Hindi	मेरी बनाई हुई लाइट थीम लगा दो
+fixed	cabin.theme.ocean	English	give the cabin a sea-like feel with the lights
+fixed	cabin.theme.ocean	Hinglish	samundar jaisi light kar do ocean wali
+fixed	cabin.theme.ocean	Hindi	समुद्र वाली लाइट थीम लगा दो
+fixed	cabin.theme.sunset	English	I'd love a sunset look in here
+fixed	cabin.theme.sunset	Hinglish	sunset wali light laga do
+fixed	cabin.theme.sunset	Hindi	सनसेट वाली लाइट लगा दो
+fixed	camera.view.front	English	show me what's right in front of the bumper
+fixed	camera.view.front	Hinglish	aage ka camera dikhao
+fixed	camera.view.front	Hindi	आगे का कैमरा दिखाओ
+fixed	camera.view.left	English	let me see the left side on camera
+fixed	camera.view.left	Hinglish	left side ka camera dikhao
+fixed	camera.view.left	Hindi	बाईं तरफ का कैमरा दिखाओ
+fixed	camera.view.right	English	let me see the right side on camera
+fixed	camera.view.right	Hinglish	right side ka camera dikhao
+fixed	camera.view.right	Hindi	दाईं तरफ का कैमरा दिखाओ
+fixed	camera.view.parking	English	show how close I am to the things around me
+fixed	camera.view.parking	Hinglish	parking sensor dikhao
+fixed	camera.view.parking	Hindi	पार्किंग सेंसर दिखाओ
+fixed	camera.view.dashcam_clip	English	show me what the dashcam recorded
+fixed	camera.view.dashcam_clip	Hinglish	dashcam ki recording dikhao
+fixed	camera.view.dashcam_clip	Hindi	डैशकैम की रिकॉर्डिंग दिखाओ
+fixed	ev.12v.get	English	is the small battery okay
+fixed	ev.12v.get	Hinglish	chhoti battery kaisi hai 12 volt wali
+fixed	ev.12v.get	Hindi	बारह वोल्ट वाली बैटरी कैसी है
+fixed	ev.amps.set	English	don't draw more than ten amps while charging
+fixed	ev.amps.set	Hinglish	charging 10 amp par rakho
+fixed	ev.amps.set	Hindi	चार्जिंग दस एम्पीयर पर रखो
+fixed	ev.capacity.get	English	how big is the battery in this car
+fixed	ev.capacity.get	Hinglish	battery kitne kilowatt hour ki hai
+fixed	ev.capacity.get	Hindi	बैटरी कितने किलोवाट आवर की है
+fixed	ev.charge_current.get	English	how many amps is it pulling right now
+fixed	ev.charge_current.get	Hinglish	abhi kitne amp se charge ho rahi hai
+fixed	ev.charge_current.get	Hindi	अभी कितने एम्पीयर से चार्ज हो रही है
+fixed	ev.charge_power.get	English	how fast is it charging
+fixed	ev.charge_power.get	Hinglish	kitne kilowatt se charge ho rahi hai
+fixed	ev.charge_power.get	Hindi	कितने किलोवाट से चार्ज हो रही है
+fixed	ev.charge_voltage.get	English	what voltage is the charger giving
+fixed	ev.charge_voltage.get	Hinglish	charger kitna voltage de raha hai
+fixed	ev.charge_voltage.get	Hindi	चार्जर कितना वोल्टेज दे रहा है
+fixed	ev.connector.get	English	is the charger plugged in properly
+fixed	ev.connector.get	Hinglish	charger theek se laga hai kya
+fixed	ev.connector.get	Hindi	चार्जर ठीक से लगा है क्या
+fixed	ev.connector_lock.lock	English	make sure nobody can pull the charging cable out
+fixed	ev.connector_lock.lock	Hinglish	charging cable lock kar do koi nikal na le
+fixed	ev.connector_lock.lock	Hindi	चार्जिंग केबल लॉक कर दो
+fixed	ev.connector_lock.unlock	English	release the charging cable, I want to unplug
+fixed	ev.connector_lock.unlock	Hinglish	charger nikalna hai cable unlock karo
+fixed	ev.connector_lock.unlock	Hindi	चार्जर निकालना है, केबल अनलॉक करो
+fixed	ev.cost.get	English	how much will this charge cost me
+fixed	ev.cost.get	Hinglish	charge karne mein kitna paisa lagega
+fixed	ev.cost.get	Hindi	चार्ज करने में कितना पैसा लगेगा
+fixed	ev.current.get	English	how much current is the main battery giving
+fixed	ev.current.get	Hinglish	badi battery se kitna current ja raha hai
+fixed	ev.current.get	Hindi	मेन बैटरी से कितना करंट जा रहा है
+fixed	ev.departure.set	English	I leave at six in the morning, have it ready
+fixed	ev.departure.set	Hinglish	subah 6 baje nikalna hai gaadi ready rakhna
+fixed	ev.departure.set	Hindi	सुबह छह बजे निकलना है, गाड़ी तैयार रखना
+fixed	ev.energy.get	English	how much power are we using per kilometre
+fixed	ev.energy.get	Hinglish	gaadi kitni bijli kha rahi hai
+fixed	ev.energy.get	Hindi	गाड़ी कितनी बिजली खा रही है
+fixed	ev.eta.get	English	how long until the battery is full
+fixed	ev.eta.get	Hinglish	full charge hone mein kitna time lagega
+fixed	ev.eta.get	Hindi	फुल चार्ज होने में कितना समय लगेगा
+fixed	ev.inverter_temp.get	English	is the inverter running hot
+fixed	ev.inverter_temp.get	Hinglish	inverter kitna garam hai
+fixed	ev.inverter_temp.get	Hindi	इन्वर्टर कितना गरम है
+fixed	ev.motor_temp.get	English	how hot is the motor
+fixed	ev.motor_temp.get	Hinglish	motor kitni garam hai
+fixed	ev.motor_temp.get	Hindi	मोटर कितनी गरम है
+fixed	ev.precondition.off	English	no need to warm up the battery any more
+fixed	ev.precondition.off	Hinglish	battery garam karna band karo
+fixed	ev.precondition.off	Hindi	बैटरी गरम करना बंद करो
+fixed	ev.precondition.on	English	get the battery warmed up before we reach the fast charger
+fixed	ev.precondition.on	Hinglish	charger pahunchne se pehle battery garam kar lo
+fixed	ev.precondition.on	Hindi	चार्जर पहुँचने से पहले बैटरी गरम कर लो
+fixed	ev.regen.get	English	how much energy did we get back from braking
+fixed	ev.regen.get	Hinglish	brake lagane se kitni bijli wapas aayi
+fixed	ev.regen.get	Hindi	ब्रेक से कितनी बिजली वापस मिली
+fixed	ev.schedule.off	English	forget the charging timer, charge right away from now on
+fixed	ev.schedule.off	Hinglish	charging ka schedule hata do
+fixed	ev.schedule.off	Hindi	चार्जिंग का शेड्यूल हटा दो
+fixed	ev.soh.get	English	has the battery got weaker over the years
+fixed	ev.soh.get	Hinglish	battery ki health kaisi hai
+fixed	ev.soh.get	Hindi	बैटरी की सेहत कैसी है
+fixed	ev.temperature.get	English	is the battery overheating
+fixed	ev.temperature.get	Hinglish	battery kitni garam hai
+fixed	ev.temperature.get	Hindi	बैटरी कितनी गरम है
+fixed	ev.v2l.off	English	stop powering things from the car
+fixed	ev.v2l.off	Hinglish	gaadi se bahar bijli dena band karo
+fixed	ev.v2l.off	Hindi	गाड़ी से बाहर बिजली देना बंद करो
+fixed	ev.v2l.on	English	I want to run a kettle off the car battery
+fixed	ev.v2l.on	Hinglish	gaadi se laptop chalana hai bahar ka power on karo
+fixed	ev.v2l.on	Hindi	गाड़ी की बैटरी से बाहर का सामान चलाना है, वी टू एल चालू करो
+fixed	ev.view.battery_view	English	show me the battery pack on the car picture
+fixed	ev.view.battery_view	Hinglish	gaadi mein battery kahan hai dikhao
+fixed	ev.view.battery_view	Hindi	बैटरी पैक वाला व्यू दिखाओ
+fixed	ev.view.energy_flow	English	show me where the power is going
+fixed	ev.view.energy_flow	Hinglish	bijli kahan ja rahi hai dikhao
+fixed	ev.view.energy_flow	Hindi	बिजली कहाँ जा रही है, दिखाओ
+fixed	ev.view.regen_view	English	show me the energy recovery screen
+fixed	ev.view.regen_view	Hinglish	regen wali screen dikhao
+fixed	ev.view.regen_view	Hindi	रीजनरेशन वाली स्क्रीन दिखाओ
+fixed	ev.voltage.get	English	what's the voltage of the main battery
+fixed	ev.voltage.get	Hinglish	badi battery ka voltage kitna hai
+fixed	ev.voltage.get	Hindi	मेन बैटरी का वोल्टेज कितना है
+fixed	hvac.air_purifier.off	English	the air is fine now, stop the purifier
+fixed	hvac.air_purifier.off	Hinglish	purifier ki zaroorat nahi band kar do
+fixed	hvac.air_purifier.off	Hindi	प्यूरीफायर की ज़रूरत नहीं, बंद कर दो
+fixed	hvac.air_purifier.on	English	it's so dusty outside, clean the air in here
+fixed	hvac.air_purifier.on	Hinglish	bahar dhool hai andar ki hawa saaf karo
+fixed	hvac.air_purifier.on	Hindi	बाहर धूल है, अंदर की हवा साफ़ करो
+fixed	hvac.air_quality.get	English	is the air in here clean enough to breathe
+fixed	hvac.air_quality.get	Hinglish	andar ki hawa kaisi hai saaf hai ya nahi
+fixed	hvac.air_quality.get	Hindi	अंदर की हवा कैसी है
+fixed	hvac.auto.off	English	I'll set the climate myself, stop doing it automatically
+fixed	hvac.auto.off	Hinglish	AC auto se hata do main khud karunga
+fixed	hvac.auto.off	Hindi	एसी को ऑटो से हटा दो
+fixed	hvac.eco_climate.off	English	stop saving energy on the AC
+fixed	hvac.eco_climate.off	Hinglish	AC ka eco mode band karo
+fixed	hvac.eco_climate.off	Hindi	एसी का इको मोड बंद करो
+fixed	hvac.eco_climate.on	English	run the AC in a way that uses less energy
+fixed	hvac.eco_climate.on	Hinglish	AC ko eco mode mein chalao bijli bachao
+fixed	hvac.eco_climate.on	Hindi	एसी को इको मोड में चलाओ
+fixed	hvac.fan.rear.set	English	give the back seats fan speed three
+fixed	hvac.fan.rear.set	Hinglish	peeche ka fan 3 par kar do
+fixed	hvac.fan.rear.set	Hindi	पीछे का पंखा तीन पर कर दो
+fixed	hvac.filter.get	English	does the cabin air filter need changing
+fixed	hvac.filter.get	Hinglish	AC ka filter badalna hai kya
+fixed	hvac.filter.get	Hindi	एसी का फ़िल्टर बदलना है क्या
+fixed	hvac.heater.off	English	turn off the heater, it's fine now
+fixed	hvac.heater.off	Hinglish	heater band kar do ab theek hai
+fixed	hvac.heater.off	Hindi	हीटर बंद कर दो, अब ठीक है
+fixed	hvac.heater.on	English	get the heater going
+fixed	hvac.heater.on	Hinglish	heater chala do
+fixed	hvac.heater.on	Hindi	हीटर चला दो
+fixed	hvac.humidity.get	English	how humid is it in here
+fixed	hvac.humidity.get	Hinglish	andar kitni nami hai
+fixed	hvac.humidity.get	Hindi	अंदर कितनी नमी है
+fixed	hvac.mode.max_heat	English	it's freezing, blast the heat as high as it goes
+fixed	hvac.mode.max_heat	Hinglish	full heating chala do bahut thand hai
+fixed	hvac.mode.max_heat	Hindi	पूरी हीटिंग चला दो, बहुत ठंड है
+fixed	hvac.precondition.off	English	don't cool the car before I get in
+fixed	hvac.precondition.off	Hinglish	mere aane se pehle AC mat chalana precooling band karo
+fixed	hvac.precondition.off	Hindi	मेरे बैठने से पहले केबिन ठंडा करना बंद करो
+fixed	hvac.precondition.on	English	have the cabin nice and cool before I get in
+fixed	hvac.precondition.on	Hinglish	mere baithne se pehle cabin thanda kar dena
+fixed	hvac.precondition.on	Hindi	मेरे बैठने से पहले केबिन ठंडा कर देना
+fixed	hvac.rear_climate.off	English	nobody's sitting in the back, turn their AC off
+fixed	hvac.rear_climate.off	Hinglish	peeche koi nahi hai peeche ka AC band karo
+fixed	hvac.rear_climate.off	Hindi	पीछे कोई नहीं है, पीछे का एसी बंद करो
+fixed	hvac.rear_climate.on	English	the people in the back need AC too
+fixed	hvac.rear_climate.on	Hinglish	peeche walon ke liye bhi AC chala do
+fixed	hvac.rear_climate.on	Hindi	पीछे वालों के लिए भी एसी चला दो
+fixed	hvac.sync.off	English	let my wife set her own temperature
+fixed	hvac.sync.off	Hinglish	dono side ka temperature alag alag rakhna hai
+fixed	hvac.sync.off	Hindi	दोनों तरफ का तापमान अलग-अलग रखना है
+fixed	hvac.sync.on	English	keep both sides at the same temperature
+fixed	hvac.sync.on	Hinglish	dono taraf ka temperature ek jaisa kar do
+fixed	hvac.sync.on	Hindi	दोनों तरफ का तापमान एक जैसा कर दो
+fixed	hvac.temp.rear.set	English	make it twenty three degrees in the back
+fixed	hvac.temp.rear.set	Hinglish	peeche ka temperature 23 kar do
+fixed	hvac.temp.rear.set	Hindi	पीछे का तापमान तेईस कर दो
+fixed	ice.auto_stop.off	English	stop switching the engine off at every red light
+fixed	ice.auto_stop.off	Hinglish	signal par engine band hona band karo
+fixed	ice.auto_stop.off	Hindi	सिग्नल पर इंजन बंद होना बंद करो
+fixed	ice.auto_stop.on	English	switch the engine off by itself at red lights to save fuel
+fixed	ice.auto_stop.on	Hinglish	signal par engine khud band ho jaye
+fixed	ice.auto_stop.on	Hindi	सिग्नल पर इंजन खुद बंद हो जाए
+fixed	ice.check_engine.get	English	why is the engine light showing
+fixed	ice.check_engine.get	Hinglish	engine wali light jal rahi hai kya
+fixed	ice.check_engine.get	Hindi	इंजन की चेतावनी लाइट जल रही है क्या
+fixed	ice.coolant.get	English	is the engine running too hot
+fixed	ice.coolant.get	Hinglish	engine kitna garam hai coolant dekho
+fixed	ice.coolant.get	Hindi	इंजन कितना गरम है
+fixed	ice.economy.get	English	what mileage am I getting
+fixed	ice.economy.get	Hinglish	gaadi kitna average de rahi hai
+fixed	ice.economy.get	Hindi	गाड़ी कितना माइलेज दे रही है
+fixed	ice.engine_hours.get	English	how many hours has this engine run in total
+fixed	ice.engine_hours.get	Hinglish	engine kul kitne ghante chala hai
+fixed	ice.engine_hours.get	Hindi	इंजन कुल कितने घंटे चला है
+fixed	ice.engine_load.get	English	how hard is the engine working
+fixed	ice.engine_load.get	Hinglish	engine par kitna load hai
+fixed	ice.engine_load.get	Hindi	इंजन पर कितना लोड है
+fixed	ice.engine_start	English	fire up the engine
+fixed	ice.engine_start	Hinglish	engine chalu karo
+fixed	ice.engine_start	Hindi	इंजन चालू करो
+fixed	ice.engine_status.get	English	is the engine on or off right now
+fixed	ice.engine_status.get	Hinglish	engine abhi chalu hai ya band
+fixed	ice.engine_status.get	Hindi	इंजन अभी चालू है या बंद
+fixed	ice.engine_stop	English	shut the engine down, we've arrived
+fixed	ice.engine_stop	Hinglish	engine band kar do pahunch gaye
+fixed	ice.engine_stop	Hindi	इंजन बंद कर दो, पहुँच गए
+fixed	ice.fuel_cap.get	English	did I close the petrol cap properly
+fixed	ice.fuel_cap.get	Hinglish	petrol ka dhakkan theek se band hai kya
+fixed	ice.fuel_cap.get	Hindi	पेट्रोल का ढक्कन ठीक से बंद है क्या
+fixed	ice.fuel_capacity.get	English	how many litres does the tank hold
+fixed	ice.fuel_capacity.get	Hinglish	tanki kitne litre ki hai
+fixed	ice.fuel_capacity.get	Hindi	टंकी कितने लीटर की है
+fixed	ice.fuel_pressure.get	English	is the fuel pressure okay
+fixed	ice.fuel_pressure.get	Hinglish	fuel pressure kitna hai
+fixed	ice.fuel_pressure.get	Hindi	फ्यूल प्रेशर कितना है
+fixed	ice.fuel_range.get	English	how far can I go before I need petrol
+fixed	ice.fuel_range.get	Hinglish	petrol khatam hone se pehle kitna chalegi
+fixed	ice.fuel_range.get	Hindi	इतने पेट्रोल में कितने किलोमीटर चलेगी
+fixed	ice.fuel_type.get	English	which fuel should I put in this car
+fixed	ice.fuel_type.get	Hinglish	is gaadi mein kaun sa fuel dalta hai
+fixed	ice.fuel_type.get	Hindi	इस गाड़ी में कौन सा ईंधन डलता है
+fixed	ice.fuel_used.get	English	how much petrol have we burnt on this drive
+fixed	ice.fuel_used.get	Hinglish	is trip mein kitna petrol laga
+fixed	ice.fuel_used.get	Hindi	इस सफ़र में कितना पेट्रोल लगा
+fixed	ice.instant_economy.get	English	what's my mileage right at this moment
+fixed	ice.instant_economy.get	Hinglish	abhi is waqt kitna mileage aa raha hai
+fixed	ice.instant_economy.get	Hindi	इस वक्त कितना माइलेज आ रहा है
+fixed	ice.oil_level.get	English	do I need to top up the engine oil
+fixed	ice.oil_level.get	Hinglish	engine oil kitna hai
+fixed	ice.oil_level.get	Hindi	इंजन ऑयल कितना है
+fixed	ice.oil_life.get	English	when will the oil need changing
+fixed	ice.oil_life.get	Hinglish	engine oil kab badalna hai
+fixed	ice.oil_life.get	Hindi	इंजन ऑयल की लाइफ कितनी बची है
+fixed	ice.oil_pressure.get	English	is the oil pressure normal
+fixed	ice.oil_pressure.get	Hinglish	oil pressure theek hai kya
+fixed	ice.oil_pressure.get	Hindi	ऑयल प्रेशर ठीक है क्या
+fixed	ice.oil_temp.get	English	how hot is the engine oil
+fixed	ice.oil_temp.get	Hinglish	engine oil kitna garam hai
+fixed	ice.oil_temp.get	Hindi	इंजन ऑयल कितना गरम है
+fixed	ice.petrol_level.get	English	how much petrol is in the tank
+fixed	ice.petrol_level.get	Hinglish	tanki mein petrol kitna hai
+fixed	ice.petrol_level.get	Hindi	टंकी में पेट्रोल कितना है
+fixed	ice.remote_start	English	start the car from here before I walk over
+fixed	ice.remote_start	Hinglish	door se hi gaadi start kar do
+fixed	ice.remote_start	Hindi	दूर से ही गाड़ी स्टार्ट कर दो
+fixed	ice.rpm.get	English	how many revs are we doing
+fixed	ice.rpm.get	Hinglish	engine ka RPM kitna hai
+fixed	ice.rpm.get	Hindi	इंजन का आरपीएम कितना है
+fixed	ice.trans_temp.get	English	is the gearbox getting hot
+fixed	ice.trans_temp.get	Hinglish	gearbox oil kitna garam hai
+fixed	ice.trans_temp.get	Hindi	गियरबॉक्स का तेल कितना गरम है
+fixed	ice.turbo.get	English	how much boost is the turbo making
+fixed	ice.turbo.get	Hinglish	turbo ka boost kitna hai
+fixed	ice.turbo.get	Hindi	टर्बो का बूस्ट कितना है
+fixed	ice.view.engine_view	English	show me the engine on the car picture
+fixed	ice.view.engine_view	Hinglish	engine wala view dikhao
+fixed	ice.view.engine_view	Hindi	इंजन वाला व्यू दिखाओ
+fixed	ice.view.exhaust_view	English	show me the exhaust on the car picture
+fixed	ice.view.exhaust_view	Hinglish	exhaust wala view dikhao
+fixed	ice.view.exhaust_view	Hindi	एग्जॉस्ट वाला व्यू दिखाओ
+fixed	ivi.add_stop	English	we need to stop at the medical store on the way
+fixed	ivi.add_stop	Hinglish	raste mein medical store par rukna hai
+fixed	ivi.add_stop	Hindi	रास्ते में मेडिकल स्टोर पर रुकना है
+fixed	ivi.alternate	English	is there any other way to get there
+fixed	ivi.alternate	Hinglish	koi doosra rasta hai kya
+fixed	ivi.alternate	Hindi	कोई दूसरा रास्ता है क्या
+fixed	ivi.avoid_tolls	English	I don't want to pay any toll on this trip
+fixed	ivi.avoid_tolls	Hinglish	toll wala rasta mat lena
+fixed	ivi.avoid_tolls	Hindi	टोल वाला रास्ता मत लेना
+fixed	ivi.distance	English	how many kilometres are still left
+fixed	ivi.distance	Hinglish	abhi kitne kilometre baaki hain pahunchne mein
+fixed	ivi.distance	Hindi	पहुँचने में अभी कितने किलोमीटर बाकी हैं
+fixed	ivi.overview	English	let me see the whole route at once
+fixed	ivi.overview	Hinglish	poora rasta ek saath dikhao
+fixed	ivi.overview	Hindi	पूरा रास्ता एक साथ दिखाओ
+fixed	ivi.service	English	where can I get this car serviced
+fixed	ivi.service	Hinglish	gaadi ki servicing kahan karwaun
+fixed	ivi.service	Hindi	गाड़ी की सर्विस कहाँ करवाऊँ
+fixed	ivi.traffic	English	how bad is the jam ahead
+fixed	ivi.traffic	Hinglish	aage jam hai kya
+fixed	ivi.traffic	Hindi	आगे जाम है क्या
+fixed	light.auto_headlights.off	English	I'll handle the headlights myself, not automatic
+fixed	light.auto_headlights.off	Hinglish	headlight auto se hata do
+fixed	light.auto_headlights.off	Hindi	हेडलाइट ऑटो से हटा दो
+fixed	light.auto_high.off	English	don't switch to high beam by yourself
+fixed	light.auto_high.off	Hinglish	high beam apne aap on hona band karo
+fixed	light.auto_high.off	Hindi	हाई बीम अपने आप चालू होना बंद करो
+fixed	light.auto_high.on	English	manage the high beam on your own when cars come
+fixed	light.auto_high.on	Hinglish	high beam ko auto par daal do
+fixed	light.auto_high.on	Hindi	हाई बीम को ऑटो पर डाल दो
+fixed	light.drl.off	English	I don't want the daytime lights on
+fixed	light.drl.off	Hinglish	din wali light band karo DRL
+fixed	light.drl.off	Hindi	डीआरएल बंद करो
+fixed	light.drl.on	English	keep the daytime lights on
+fixed	light.drl.on	Hinglish	DRL jala do
+fixed	light.drl.on	Hindi	डीआरएल जला दो
+fixed	light.follow_home.off	English	don't leave the lights on after I park
+fixed	light.follow_home.off	Hinglish	parking ke baad light jalti rehna band karo
+fixed	light.follow_home.off	Hindi	गाड़ी बंद करने के बाद लाइट जलती रहना बंद करो
+fixed	light.follow_home.on	English	leave the headlights on for a bit so I can reach my door
+fixed	light.follow_home.on	Hinglish	gaadi band karne ke baad thodi der light jalti rahe
+fixed	light.follow_home.on	Hindi	गाड़ी बंद करने के बाद थोड़ी देर लाइट जलती रहे
+fixed	light.front_fog.off	English	the fog is gone, front fog lamps off
+fixed	light.front_fog.off	Hinglish	kohra hat gaya aage ki fog light band karo
+fixed	light.front_fog.off	Hindi	कोहरा हट गया, आगे की फॉग लाइट बंद करो
+fixed	light.left_indicator.off	English	cancel the left blinker
+fixed	light.left_indicator.off	Hinglish	left indicator band karo
+fixed	light.left_indicator.off	Hindi	बायाँ इंडिकेटर बंद करो
+fixed	light.left_indicator.on	English	I'm turning left, signal it
+fixed	light.left_indicator.on	Hinglish	left mudna hai indicator de do
+fixed	light.left_indicator.on	Hindi	बाएँ मुड़ना है, इंडिकेटर दे दो
+fixed	light.light_show.off	English	enough of the light show
+fixed	light.light_show.off	Hinglish	light show band karo
+fixed	light.light_show.off	Hindi	लाइट शो बंद करो
+fixed	light.light_show.on	English	show my friends the light show
+fixed	light.light_show.on	Hinglish	doston ko light show dikhao
+fixed	light.light_show.on	Hindi	लाइट शो चालू करो
+fixed	light.low_beam.off	English	low beams off please
+fixed	light.low_beam.off	Hinglish	low beam band kar do
+fixed	light.low_beam.off	Hindi	लो बीम बंद कर दो
+fixed	light.parking.off	English	switch the parking lamps off
+fixed	light.parking.off	Hinglish	parking light band kar do
+fixed	light.parking.off	Hindi	पार्किंग लाइट बंद कर दो
+fixed	light.puddle.off	English	no need for the lights under the doors
+fixed	light.puddle.off	Hinglish	door ke neeche wali light band karo
+fixed	light.puddle.off	Hindi	दरवाज़े के नीचे वाली लाइट बंद करो
+fixed	light.puddle.on	English	light up the ground where we step out
+fixed	light.puddle.on	Hinglish	utarte waqt zameen par light jalao puddle light
+fixed	light.puddle.on	Hindi	उतरते वक्त ज़मीन पर लाइट जलाओ
+fixed	light.rear_fog.off	English	turn off the fog lamp at the back
+fixed	light.rear_fog.off	Hinglish	peeche wali fog light band karo
+fixed	light.rear_fog.off	Hindi	पीछे की फॉग लाइट बंद करो
+fixed	light.right_indicator.off	English	cancel the right blinker
+fixed	light.right_indicator.off	Hinglish	right indicator band karo
+fixed	light.right_indicator.off	Hindi	दायाँ इंडिकेटर बंद करो
+fixed	light.right_indicator.on	English	I'm turning right, signal it
+fixed	light.right_indicator.on	Hinglish	right mudna hai indicator de do
+fixed	light.right_indicator.on	Hindi	दाएँ मुड़ना है, इंडिकेटर दे दो
+fixed	light.welcome.off	English	don't light up when I walk to the car
+fixed	light.welcome.off	Hinglish	mere aane par light jalna band karo welcome light
+fixed	light.welcome.off	Hindi	वेलकम लाइट बंद करो
+fixed	light.welcome.on	English	light up for me when I walk to the car
+fixed	light.welcome.on	Hinglish	jab main aaun to gaadi light jala ke welcome kare
+fixed	light.welcome.on	Hindi	जब मैं आऊँ तो वेलकम लाइट जले
+fixed	media.app.arcade	English	we're parked and bored, let's play a video game
+fixed	media.app.arcade	Hinglish	game khelna hai arcade kholo
+fixed	media.app.arcade	Hindi	गेम खेलना है, आर्केड खोलो
+fixed	media.app.browser	English	I want to go on the internet
+fixed	media.app.browser	Hinglish	internet kholna hai browser khol do
+fixed	media.app.browser	Hindi	इंटरनेट चलाना है, ब्राउज़र खोलो
+fixed	media.app.karaoke	English	let's sing along, bring up karaoke
+fixed	media.app.karaoke	Hinglish	karaoke karna hai
+fixed	media.app.karaoke	Hindi	कराओके करना है
+fixed	media.app.rear_screen	English	put something on for the kids on the back screen
+fixed	media.app.rear_screen	Hinglish	peeche wali screen chala do bachchon ke liye
+fixed	media.app.rear_screen	Hindi	पीछे वाली स्क्रीन चला दो
+fixed	media.app.video	English	I want to watch a film while we're parked
+fixed	media.app.video	Hinglish	movie dekhni hai
+fixed	media.app.video	Hindi	फ़िल्म देखनी है
+fixed	media.balance.set	English	move the sound more to the right speakers
+fixed	media.balance.set	Hinglish	awaaz right side ke speaker par kar do
+fixed	media.balance.set	Hindi	आवाज़ दाईं तरफ के स्पीकर पर कर दो
+fixed	media.bass.set	English	give me more bass, level five
+fixed	media.bass.set	Hinglish	bass 5 kar do
+fixed	media.bass.set	Hindi	बेस पाँच कर दो
+fixed	media.fader.set	English	send the sound to the back speakers
+fixed	media.fader.set	Hinglish	awaaz peeche ke speaker par kar do
+fixed	media.fader.set	Hindi	आवाज़ पीछे के स्पीकर पर कर दो
+fixed	media.treble.set	English	treble at three please
+fixed	media.treble.set	Hinglish	treble 3 kar do
+fixed	media.treble.set	Hindi	ट्रेबल तीन कर दो
+fixed	media.content.seek	English	jump to one minute thirty in this song
+fixed	media.content.seek	Hinglish	gaana 1 minute 30 second par le jao
+fixed	media.content.seek	Hindi	गाना डेढ़ मिनट पर ले जाओ
+fixed	media.radio.set	English	tune in to ninety three point five
+fixed	media.radio.set	Hinglish	radio 93.5 laga do
+fixed	media.radio.set	Hindi	रेडियो तिरानवे दशमलव पाँच लगाओ
+fixed	media.remove_favorite	English	I don't like this one any more, take it off my favourites
+fixed	media.remove_favorite	Hinglish	is gaane ko favourite se hata do
+fixed	media.remove_favorite	Hindi	इस गाने को पसंदीदा से हटा दो
+fixed	media.source.bluetooth	English	play from my phone over bluetooth
+fixed	media.source.bluetooth	Hinglish	mere phone se bluetooth par chalao
+fixed	media.source.bluetooth	Hindi	मेरे फ़ोन से ब्लूटूथ पर चलाओ
+fixed	media.source.podcast	English	I feel like a podcast instead of music
+fixed	media.source.podcast	Hinglish	gaana nahi podcast laga do
+fixed	media.source.podcast	Hindi	पॉडकास्ट लगा दो
+fixed	media.source.stream	English	play from the internet, not the pen drive
+fixed	media.source.stream	Hinglish	online wale gaane chalao
+fixed	media.source.stream	Hindi	ऑनलाइन वाले गाने चलाओ
+fixed	media.source.usb	English	play what's on my pen drive
+fixed	media.source.usb	Hinglish	pen drive wale gaane chalao
+fixed	media.source.usb	Hindi	पेन ड्राइव वाले गाने चलाओ
+fixed	mirror.auto_dim.off	English	stop the mirror from darkening by itself
+fixed	mirror.auto_dim.off	Hinglish	mirror ka apne aap dim hona band karo
+fixed	mirror.auto_dim.off	Hindi	शीशे का अपने आप डिम होना बंद करो
+fixed	mirror.auto_dim.on	English	the car behind is blinding me, let the mirror dim itself
+fixed	mirror.auto_dim.on	Hinglish	peeche wali gaadi ki light aankh mein aa rahi hai mirror auto dim karo
+fixed	mirror.auto_dim.on	Hindi	पीछे की लाइट आँख में लग रही है, मिरर ऑटो डिम करो
+fixed	mirror.heat.off	English	the mirrors are clear now, stop heating them
+fixed	mirror.heat.off	Hinglish	mirror ki heating band kar do
+fixed	mirror.heat.off	Hindi	मिरर की हीटिंग बंद कर दो
+fixed	mirror.heat.on	English	the side mirrors are all fogged, warm them up
+fixed	mirror.heat.on	Hinglish	side mirror par dhundh hai garam karo
+fixed	mirror.heat.on	Hindi	साइड मिरर पर धुंध है, गरम करो
+fixed	mirror.status.get	English	are my mirrors folded or open
+fixed	mirror.status.get	Hinglish	mirror khule hain ya fold hain
+fixed	mirror.status.get	Hindi	शीशे खुले हैं या मुड़े हुए
+fixed	mirror.horizontal.set	English	turn the left mirror outwards to ten degrees
+fixed	mirror.horizontal.set	Hinglish	left mirror 10 degree bahar karo
+fixed	mirror.horizontal.set	Hindi	बायाँ मिरर दस डिग्री बाहर करो
+fixed	mirror.vertical.set	English	tilt the right mirror down by five degrees
+fixed	mirror.vertical.set	Hinglish	right mirror 5 degree neeche jhukao
+fixed	mirror.vertical.set	Hindi	दायाँ मिरर पाँच डिग्री नीचे झुकाओ
+fixed	seat.fold	English	I need more luggage space, fold the back seats
+fixed	seat.fold	Hinglish	saamaan rakhna hai peeche ki seat fold karo
+fixed	seat.fold	Hindi	सामान रखना है, पीछे की सीट मोड़ दो
+fixed	seat.unfold	English	somebody has to sit in the back, put the seats up again
+fixed	seat.unfold	Hinglish	peeche koi baithega seat wapas khol do
+fixed	seat.unfold	Hindi	पीछे कोई बैठेगा, सीट वापस खोल दो
+fixed	seat.headrest.set	English	put my headrest at seventy percent
+fixed	seat.headrest.set	Hinglish	headrest 70 percent upar karo
+fixed	seat.headrest.set	Hindi	हेडरेस्ट सत्तर प्रतिशत पर करो
+fixed	seat.height.set	English	seat height sixty percent for me
+fixed	seat.height.set	Hinglish	meri seat ki height 60 percent karo
+fixed	seat.height.set	Hindi	मेरी सीट की ऊँचाई साठ प्रतिशत करो
+fixed	seat.lower	English	my head is touching the roof, bring me down
+fixed	seat.lower	Hinglish	sar chhat se lag raha hai seat neeche karo
+fixed	seat.lower	Hindi	सिर छत से लग रहा है, सीट नीचे करो
+fixed	seat.raise	English	I can barely see over the wheel, lift me up
+fixed	seat.raise	Hinglish	aage dikh nahi raha seat upar karo
+fixed	seat.raise	Hindi	आगे ठीक से दिख नहीं रहा, सीट ऊपर करो
+fixed	seat.lumbar.set	English	lower back support at forty percent
+fixed	seat.lumbar.set	Hinglish	kamar ka support 40 percent karo
+fixed	seat.lumbar.set	Hindi	कमर का सपोर्ट चालीस प्रतिशत करो
+fixed	seat.massage.off	English	that's enough massage
+fixed	seat.massage.off	Hinglish	bas massage band karo
+fixed	seat.massage.off	Hindi	बस, मसाज बंद करो
+fixed	seat.memory.easy_entry	English	make it easier for me to get in
+fixed	seat.memory.easy_entry	Hinglish	baithne utarne ke liye seat peeche ho jaye easy entry
+fixed	seat.memory.easy_entry	Hindi	आसानी से बैठने के लिए सीट पीछे कर दो, ईज़ी एंट्री
+fixed	seat.memory.recall	English	put the seat back the way I like it
+fixed	seat.memory.recall	Hinglish	meri wali seat position laga do
+fixed	seat.memory.recall	Hindi	मेरी वाली सीट पोज़िशन लगा दो
+fixed	seat.memory.stop	English	hold it, stop moving the seat
+fixed	seat.memory.stop	Hinglish	seat rok do bas
+fixed	seat.memory.stop	Hindi	सीट रोक दो
+fixed	seat.recline.set	English	lean my backrest to twenty degrees
+fixed	seat.recline.set	Hinglish	seat ki peeth 20 degree karo
+fixed	seat.recline.set	Hindi	सीट की पीठ बीस डिग्री करो
+fixed	seat.slide.set	English	slide my seat to forty percent
+fixed	seat.slide.set	Hinglish	seat 40 percent aage peeche set karo
+fixed	seat.slide.set	Hindi	सीट को चालीस प्रतिशत पोज़िशन पर रखो
+fixed	seat.tilt.set	English	tilt the seat cushion five degrees
+fixed	seat.tilt.set	Hinglish	seat ka cushion 5 degree tilt karo
+fixed	seat.tilt.set	Hindi	सीट का गद्दा पाँच डिग्री झुकाओ
+fixed	seat.upright	English	sit me up straight
+fixed	seat.upright	Hinglish	seat ki peeth seedhi karo
+fixed	seat.upright	Hindi	सीट की पीठ सीधी करो
+fixed	security.alarm.off	English	stop watching for break-ins
+fixed	security.alarm.off	Hinglish	chori wala alarm band karo
+fixed	security.alarm.off	Hindi	चोरी वाला अलार्म बंद करो
+fixed	security.alarm.on	English	warn me if somebody tries to break in
+fixed	security.alarm.on	Hinglish	chori ka alarm chalu kar do
+fixed	security.alarm.on	Hindi	चोरी का अलार्म चालू कर दो
+fixed	security.camp.off	English	we're done camping, back to normal
+fixed	security.camp.off	Hinglish	camping khatam camp mode hatao
+fixed	security.camp.off	Hindi	कैंप मोड हटाओ
+fixed	security.camp.on	English	we're sleeping in the car tonight
+fixed	security.camp.on	Hinglish	aaj raat gaadi mein sona hai camp mode lagao
+fixed	security.camp.on	Hindi	आज रात गाड़ी में सोना है, कैंप मोड लगाओ
+fixed	security.carwash.off	English	we're out of the car wash
+fixed	security.carwash.off	Hinglish	gaadi dhul gayi car wash mode hatao
+fixed	security.carwash.off	Hindi	गाड़ी धुल गई, कार वॉश मोड हटाओ
+fixed	security.carwash.on	English	I'm driving into a car wash, get ready
+fixed	security.carwash.on	Hinglish	gaadi dhulwani hai car wash mode laga do
+fixed	security.carwash.on	Hindi	गाड़ी धुलवानी है, कार वॉश मोड लगाओ
+fixed	security.dashcam.off	English	stop recording the road
+fixed	security.dashcam.off	Hinglish	dashcam ki recording rok do
+fixed	security.dashcam.off	Hindi	डैशकैम की रिकॉर्डिंग रोक दो
+fixed	security.guest.off	English	my friend has gone, leave guest mode
+fixed	security.guest.off	Hinglish	guest chale gaye guest mode hatao
+fixed	security.guest.off	Hindi	मेहमान चले गए, गेस्ट मोड हटाओ
+fixed	security.guest.on	English	a friend is driving today, hide my things
+fixed	security.guest.on	Hinglish	dost chala raha hai guest mode laga do
+fixed	security.guest.on	Hindi	आज दोस्त चलाएगा, गेस्ट मोड लगाओ
+fixed	security.keep_climate.off	English	you don't have to keep the AC on after I leave
+fixed	security.keep_climate.off	Hinglish	mere jaane ke baad AC chalta rehna band karo
+fixed	security.keep_climate.off	Hindi	मेरे जाने के बाद एसी चलते रहना बंद करो
+fixed	security.keep_climate.on	English	keep the AC running while I'm in the shop
+fixed	security.keep_climate.on	Hinglish	main dukaan ja raha hoon AC chalta rehne do
+fixed	security.keep_climate.on	Hindi	मैं दुकान जा रहा हूँ, एसी चलता रहने दो
+fixed	security.key.get	English	is my phone key working
+fixed	security.key.get	Hinglish	digital key kaam kar rahi hai kya
+fixed	security.key.get	Hindi	डिजिटल चाबी काम कर रही है क्या
+fixed	security.pet.off	English	I've taken the dog out, end dog mode
+fixed	security.pet.off	Hinglish	kutta utar gaya pet mode hatao
+fixed	security.pet.off	Hindi	कुत्ता उतर गया, पेट मोड हटाओ
+fixed	security.privacy.off	English	you can show my messages again
+fixed	security.privacy.off	Hinglish	privacy mode hata do
+fixed	security.privacy.off	Hindi	प्राइवेसी मोड हटा दो
+fixed	security.privacy.on	English	hide my personal stuff from the screen
+fixed	security.privacy.on	Hinglish	screen par meri personal cheezein chhupa do
+fixed	security.privacy.on	Hindi	मेरी निजी चीज़ें स्क्रीन से छुपा दो
+fixed	security.sentry.off	English	no need to guard the car today
+fixed	security.sentry.off	Hinglish	sentry mode band karo aaj zaroorat nahi
+fixed	security.sentry.off	Hindi	संतरी मोड बंद करो
+fixed	security.valet.off	English	got my car back from the valet, normal mode
+fixed	security.valet.off	Hinglish	valet se gaadi wapas mil gayi valet mode hatao
+fixed	security.valet.off	Hindi	वैले से गाड़ी वापस मिल गई, वैले मोड हटाओ
+fixed	status.abs.get	English	is there a problem with the anti-lock brakes
+fixed	status.abs.get	Hinglish	ABS mein koi dikkat hai kya
+fixed	status.abs.get	Hindi	एबीएस में कोई दिक्कत है क्या
+fixed	status.airbag.get	English	are the airbags all right
+fixed	status.airbag.get	Hinglish	airbag theek hai kya
+fixed	status.airbag.get	Hindi	एयरबैग ठीक है क्या
+fixed	status.battery12.get	English	is the 12 volt battery charging fine
+fixed	status.battery12.get	Hinglish	12 volt battery ka voltage batao
+fixed	status.battery12.get	Hindi	बारह वोल्ट बैटरी का वोल्टेज बताओ
+fixed	status.brake_fluid.get	English	do I have enough brake fluid
+fixed	status.brake_fluid.get	Hinglish	brake oil kam to nahi hai
+fixed	status.brake_fluid.get	Hindi	ब्रेक ऑयल कम तो नहीं है
+fixed	status.brake_pad.get	English	how much brake pad is left
+fixed	status.brake_pad.get	Hinglish	brake pad kitne ghis gaye hain
+fixed	status.brake_pad.get	Hindi	ब्रेक पैड कितने घिस गए हैं
+fixed	status.drive_mode.get	English	am I in sport or eco
+fixed	status.drive_mode.get	Hinglish	abhi kaun sa drive mode hai
+fixed	status.drive_mode.get	Hindi	अभी कौन सा ड्राइव मोड है
+fixed	status.dtc.get	English	are there any fault codes stored
+fixed	status.dtc.get	Hinglish	koi fault code hai kya
+fixed	status.dtc.get	Hindi	कोई फॉल्ट कोड है क्या
+fixed	status.esc.get	English	is stability control switched on
+fixed	status.esc.get	Hinglish	stability control chalu hai kya
+fixed	status.esc.get	Hindi	स्टेबिलिटी कंट्रोल चालू है क्या
+fixed	status.gear.get	English	am I in drive or park
+fixed	status.gear.get	Hinglish	gaadi kaun se gear mein hai
+fixed	status.gear.get	Hindi	गाड़ी कौन से गियर में है
+fixed	status.occupancy.get	English	which seats are taken
+fixed	status.occupancy.get	Hinglish	kaun kaun si seat par log baithe hain
+fixed	status.occupancy.get	Hindi	किस-किस सीट पर लोग बैठे हैं
+fixed	status.ota.get	English	is there a new update for the car
+fixed	status.ota.get	Hinglish	gaadi ka koi naya update aaya hai kya
+fixed	status.ota.get	Hindi	गाड़ी का कोई नया अपडेट आया है क्या
+fixed	status.parking_brake.get	English	did I put the handbrake on
+fixed	status.parking_brake.get	Hinglish	handbrake laga hai kya
+fixed	status.parking_brake.get	Hindi	हैंडब्रेक लगा है क्या
+fixed	status.seatbelt.get	English	has everyone got their belt on
+fixed	status.seatbelt.get	Hinglish	sabne seat belt lagayi hai kya
+fixed	status.seatbelt.get	Hindi	सबने सीट बेल्ट लगाई है क्या
+fixed	status.service_due.get	English	when do I have to take it for service
+fixed	status.service_due.get	Hinglish	agli service kab hai
+fixed	status.service_due.get	Hindi	अगली सर्विस कब है
+fixed	status.software.get	English	which software is the car running
+fixed	status.software.get	Hinglish	gaadi mein kaun sa software version hai
+fixed	status.software.get	Hindi	गाड़ी में कौन सा सॉफ्टवेयर वर्ज़न है
+fixed	status.trailer.get	English	is the trailer hooked up
+fixed	status.trailer.get	Hinglish	trailer juda hai kya
+fixed	status.trailer.get	Hindi	ट्रेलर जुड़ा है क्या
+fixed	status.trip_a.get	English	how far have I gone on trip A
+fixed	status.trip_a.get	Hinglish	trip A mein kitna chala
+fixed	status.trip_a.get	Hindi	ट्रिप ए में कितना चला
+fixed	status.trip_b.get	English	how far have I gone on trip B
+fixed	status.trip_b.get	Hinglish	trip B mein kitna chala
+fixed	status.trip_b.get	Hindi	ट्रिप बी में कितना चला
+fixed	status.trip_time.get	English	how long have we been driving
+fixed	status.trip_time.get	Hinglish	kitni der se gaadi chala raha hoon
+fixed	status.trip_time.get	Hindi	कितनी देर से गाड़ी चला रहा हूँ
+fixed	status.vin.get	English	I need the chassis number for the insurance
+fixed	status.vin.get	Hinglish	chassis number batao
+fixed	status.vin.get	Hindi	चेसिस नंबर बताओ
+fixed	steering.reach.set	English	bring the steering closer, sixty percent
+fixed	steering.reach.set	Hinglish	steering 60 percent paas karo
+fixed	steering.reach.set	Hindi	स्टीयरिंग साठ प्रतिशत पास करो
+fixed	steering.tilt.set	English	tilt the wheel to forty percent
+fixed	steering.tilt.set	Hinglish	steering ka tilt 40 percent karo
+fixed	steering.tilt.set	Hindi	स्टीयरिंग का झुकाव चालीस प्रतिशत करो
+fixed	trip.reset.a	English	start trip A from zero
+fixed	trip.reset.a	Hinglish	trip A zero kar do
+fixed	trip.reset.a	Hindi	ट्रिप ए ज़ीरो कर दो
+fixed	trip.reset.b	English	start trip B from zero
+fixed	trip.reset.b	Hinglish	trip B zero kar do
+fixed	trip.reset.b	Hindi	ट्रिप बी ज़ीरो कर दो
+fixed	ui.dark	English	the white screen hurts at night, make it black
+fixed	ui.dark	Hinglish	screen ka theme kaala kar do
+fixed	ui.dark	Hindi	स्क्रीन को डार्क कर दो
+fixed	ui.light	English	I'd rather have a white screen
+fixed	ui.light	Hinglish	screen ka theme safed kar do light wala
+fixed	ui.light	Hindi	स्क्रीन को लाइट थीम में कर दो
+fixed	ui.exterior	English	show me the car from outside
+fixed	ui.exterior	Hinglish	gaadi bahar se dikhao
+fixed	ui.exterior	Hindi	गाड़ी बाहर से दिखाओ
+fixed	ui.interior	English	show me the inside of the car on the picture
+fixed	ui.interior	Hinglish	gaadi andar se dikhao
+fixed	ui.interior	Hindi	गाड़ी अंदर से दिखाओ
+fixed	ui.rear	English	show the picture of the car from behind
+fixed	ui.rear	Hinglish	gaadi peeche se dikhao screen par
+fixed	ui.rear	Hindi	गाड़ी का पीछे वाला व्यू दिखाओ
+fixed	ui.top	English	show the car from above
+fixed	ui.top	Hinglish	gaadi upar se dikhao
+fixed	ui.top	Hindi	गाड़ी ऊपर से दिखाओ
+fixed	ui.xray	English	let me see through the car body
+fixed	ui.xray	Hinglish	gaadi ko transparent karke dikhao
+fixed	ui.xray	Hindi	गाड़ी को पारदर्शी करके दिखाओ
+fixed	ui.reset_camera	English	put the car picture back to how it was
+fixed	ui.reset_camera	Hinglish	gaadi ka view pehle jaisa kar do
+fixed	ui.reset_camera	Hindi	गाड़ी का व्यू पहले जैसा कर दो
+fixed	ui.rotation.set	English	spin the car picture to ninety degrees
+fixed	ui.rotation.set	Hinglish	gaadi ka view 90 degree ghumao
+fixed	ui.rotation.set	Hindi	गाड़ी का व्यू नब्बे डिग्री घुमाओ
+fixed	ui.zoom.set	English	zoom in on the car to one fifty percent
+fixed	ui.zoom.set	Hinglish	gaadi ko 150 percent zoom karo
+fixed	ui.zoom.set	Hindi	गाड़ी को डेढ़ सौ प्रतिशत ज़ूम करो
+fixed	ui.language.set	English	talk to me in Hindi from now on
+fixed	ui.language.set	Hinglish	ab se hindi mein baat karo
+fixed	ui.language.set	Hindi	अब से हिंदी में बात करो
+fixed	ui.speech_rate.set	English	you speak too fast, go slower
+fixed	ui.speech_rate.set	Hinglish	thoda dheere bolo tum bahut tez bolte ho
+fixed	ui.speech_rate.set	Hindi	थोड़ा धीरे बोलो, बहुत तेज़ बोलती हो
+fixed	ui.speech_volume.set	English	make your own voice sixty percent loud
+fixed	ui.speech_volume.set	Hinglish	apni awaaz 60 percent kar lo
+fixed	ui.speech_volume.set	Hindi	अपनी आवाज़ साठ प्रतिशत कर लो
+fixed	washer.level.get	English	do I need to refill the washer water
+fixed	washer.level.get	Hinglish	wiper ka paani kitna bacha hai
+fixed	washer.level.get	Hindi	वाइपर का पानी कितना बचा है
+fixed	washer.rear.spray	English	the back glass is muddy, wash it
+fixed	washer.rear.spray	Hinglish	peeche ka sheesha ganda hai paani maar do
+fixed	washer.rear.spray	Hindi	पीछे का शीशा गंदा है, पानी मारो
+fixed	window.raise	English	bring my window up a little
+fixed	window.raise	Hinglish	khidki thodi upar karo
+fixed	window.raise	Hindi	खिड़की थोड़ी ऊपर करो
+fixed	window.stop	English	hold the window right there
+fixed	window.stop	Hinglish	khidki wahin rok do
+fixed	window.stop	Hindi	खिड़की वहीं रोक दो
+fixed	wiper.front.intermittent	English	just a drizzle, wipe every now and then
+fixed	wiper.front.intermittent	Hinglish	halki boonda baandi hai wiper ruk ruk ke chalao
+fixed	wiper.front.intermittent	Hindi	हल्की बूंदाबांदी है, वाइपर रुक-रुक कर चलाओ
+fixed	wiper.front.single	English	just one wipe please
+fixed	wiper.front.single	Hinglish	wiper ek baar chala do
+fixed	wiper.front.single	Hindi	वाइपर एक बार चला दो
+fixed	wiper.interval.set	English	wipe every five seconds
+fixed	wiper.interval.set	Hinglish	har 5 second mein wiper chalao
+fixed	wiper.interval.set	Hindi	हर पाँच सेकंड में वाइपर चलाओ
+fixed	wiper.rear.auto	English	let the back wiper decide for itself
+fixed	wiper.rear.auto	Hinglish	peeche ka wiper auto par rakho
+fixed	wiper.rear.auto	Hindi	पीछे का वाइपर ऑटो पर रखो
+fixed	wiper.rear.high	English	back wiper on fast
+fixed	wiper.rear.high	Hinglish	peeche ka wiper tez karo
+fixed	wiper.rear.high	Hindi	पीछे का वाइपर तेज़ करो
+fixed	wiper.rear.low	English	back wiper, but slowly
+fixed	wiper.rear.low	Hinglish	peeche ka wiper dheere chalao
+fixed	wiper.rear.low	Hindi	पीछे का वाइपर धीरे चलाओ
+fixed	wiper.rear.intermittent	English	back wiper every now and then
+fixed	wiper.rear.intermittent	Hinglish	peeche ka wiper ruk ruk ke chalao
+fixed	wiper.rear.intermittent	Hindi	पीछे का वाइपर रुक-रुक कर चलाओ
+fixed	wiper.rear.off	English	I don't need the back wiper now
+fixed	wiper.rear.off	Hinglish	peeche ka wiper band karo
+fixed	wiper.rear.off	Hindi	पीछे का वाइपर बंद करो
+fixed	wiper.rear.on	English	I can't see out the back, run that wiper
+fixed	wiper.rear.on	Hinglish	peeche kuch nahi dikh raha peeche ka wiper chalao
+fixed	wiper.rear.on	Hindi	पीछे कुछ नहीं दिख रहा, पीछे का वाइपर चलाओ
+fixed	wiper.rear.single	English	one wipe on the back glass
+fixed	wiper.rear.single	Hinglish	peeche ka wiper ek baar chalao
+fixed	wiper.rear.single	Hindi	पीछे का वाइपर एक बार चलाओ
+fresh	body.approach_unlock.off	English	I don't like the car opening up on its own when I come close
+fresh	body.approach_unlock.off	Hinglish	main paas aata hoon to gaadi khud khul jaati hai, ye band karo
+fresh	body.approach_unlock.off	Hindi	मेरे पास आते ही गाड़ी खुल जाती है, यह बंद करो
+fresh	body.auto_lock.off	English	quit locking the doors every time I start moving
+fresh	body.auto_lock.off	Hinglish	gaadi chalate hi lock ho jaata hai, ye auto lock hatao
+fresh	body.auto_lock.off	Hindi	चलाते ही दरवाज़े लॉक हो जाते हैं, ऑटो लॉक हटाओ
+fresh	body.auto_lock.on	English	once I start driving the doors should lock themselves
+fresh	body.auto_lock.on	Hinglish	jaise hi gaadi chale darwaze apne aap lock ho jayein
+fresh	body.auto_lock.on	Hindi	जैसे ही गाड़ी चले दरवाज़े अपने आप लॉक हो जाएँ
+fresh	body.cargo_cover.open	English	slide the boot cover back so I can put the bags in
+fresh	body.cargo_cover.open	Hinglish	saamaan rakhna hai dikki ka parda hata do
+fresh	body.cargo_cover.open	Hindi	सामान रखना है, डिक्की का पर्दा हटा दो
+fresh	body.horn	English	give that guy a honk
+fresh	body.horn	Hinglish	saamne wale ko horn maaro
+fresh	body.horn	Hindi	सामने वाले को हॉर्न मारो
+fresh	body.rear_shade.open	English	too much sun from the back window, pull the blind up
+fresh	body.rear_shade.open	Hinglish	pichhle sheeshe ka parda laga do dhoop bahut hai
+fresh	body.rear_shade.open	Hindi	पिछले शीशे का पर्दा लगा दो, धूप बहुत है
+fresh	body.walkaway_lock.off	English	when I step away from the car don't lock it
+fresh	body.walkaway_lock.off	Hinglish	door jaane par gaadi ka lock hona band kar do
+fresh	body.walkaway_lock.off	Hindi	दूर जाने पर गाड़ी का लॉक होना बंद कर दो
+fresh	body.walkaway_lock.on	English	I always forget to lock it, do it when I walk off
+fresh	body.walkaway_lock.on	Hinglish	main lock karna bhool jaata hoon, mere jaate hi lock kar liya karo
+fresh	body.walkaway_lock.on	Hindi	मैं लॉक करना भूल जाता हूँ, मेरे जाते ही लॉक कर लिया करो
+fresh	body.window_lock.off	English	unblock the rear window switches
+fresh	body.window_lock.off	Hinglish	peeche walon ke window switch khol do
+fresh	body.window_lock.off	Hindi	पीछे वालों के विंडो स्विच खोल दो
+fresh	cabin.color.door.set	English	I want the light on the doors to be red
+fresh	cabin.color.door.set	Hinglish	darwaze wali light ko laal karo
+fresh	cabin.color.door.set	Hindi	दरवाज़े वाली लाइट को लाल करो
+fresh	cabin.light.dash.off	English	the dashboard lighting is distracting, get rid of it
+fresh	cabin.light.dash.off	Hinglish	dashboard ki light aankhon mein lag rahi hai bujha do
+fresh	cabin.light.dash.off	Hindi	डैशबोर्ड की लाइट आँखों में लग रही है, बुझा दो
+fresh	cabin.light.door.off	English	kill the lights in the door trim
+fresh	cabin.light.door.off	Hinglish	darwaze ke andar wali light bujha do
+fresh	cabin.light.door.off	Hindi	दरवाज़े के अंदर वाली लाइट बुझा दो
+fresh	cabin.light.driver_read.on	English	I can't read this map, put the lamp over me on
+fresh	cabin.light.driver_read.on	Hinglish	mere upar wali light jala do kuch dekhna hai
+fresh	cabin.light.driver_read.on	Hindi	मेरे ऊपर वाली लाइट जला दो, कुछ देखना है
+fresh	cabin.light.pass_read.off	English	the light over the passenger is still on, switch it off
+fresh	cabin.light.pass_read.off	Hinglish	passenger ke upar wali light bujha do
+fresh	cabin.light.pass_read.off	Hindi	पैसेंजर के ऊपर वाली लाइट बुझा दो
+fresh	cabin.light.pass_read.on	English	she wants to read, put her light on
+fresh	cabin.light.pass_read.on	Hinglish	bagal wale ko kuch padhna hai unke upar ki light jala do
+fresh	cabin.light.pass_read.on	Hindi	बगल वाले को कुछ पढ़ना है, उनके ऊपर की लाइट जला दो
+fresh	cabin.light.roof.on	English	it's dark in here, put the ceiling light on
+fresh	cabin.light.roof.on	Hinglish	andar andhera hai chhat wali light jala do
+fresh	cabin.light.roof.on	Hindi	अंदर अँधेरा है, छत वाली लाइट जला दो
+fresh	cabin.theme.custom	English	go back to the light colours I made
+fresh	cabin.theme.custom	Hinglish	jo light theme maine khud banayi thi wo chalao
+fresh	cabin.theme.custom	Hindi	जो लाइट थीम मैंने खुद बनाई थी वो चलाओ
+fresh	cabin.theme.relax	English	give me some calming lights
+fresh	cabin.theme.relax	Hinglish	mood shaant karne wali light laga do
+fresh	cabin.theme.relax	Hindi	मन शांत करने वाली लाइट लगा दो
+fresh	cabin.theme.sunset	English	make it look like evening sunlight in here
+fresh	cabin.theme.sunset	Hinglish	shaam ke suraj jaisi light kar do
+fresh	cabin.theme.sunset	Hindi	शाम के सूरज जैसी लाइट कर दो
+fresh	camera.view.left	English	let me see what's on my left side
+fresh	camera.view.left	Hinglish	left taraf kya hai camera mein dikhao
+fresh	camera.view.left	Hindi	बाईं तरफ क्या है, कैमरे में दिखाओ
+fresh	camera.view.parking	English	I'm parking, show me the distances
+fresh	camera.view.parking	Hinglish	park kar raha hoon kitna gap hai dikhao
+fresh	camera.view.parking	Hindi	पार्क कर रहा हूँ, कितना गैप है दिखाओ
+fresh	ev.charge_voltage.get	English	what voltage is the charger giving
+fresh	ev.charge_voltage.get	Hinglish	charger kitne volt de raha hai
+fresh	ev.charge_voltage.get	Hindi	चार्जर कितने वोल्ट दे रहा है
+fresh	ev.motor_temp.get	English	is the motor getting hot
+fresh	ev.motor_temp.get	Hinglish	motor zyada garam to nahi ho rahi
+fresh	ev.motor_temp.get	Hindi	मोटर ज़्यादा गरम तो नहीं हो रही
+fresh	ev.precondition.off	English	don't bother heating the battery now
+fresh	ev.precondition.off	Hinglish	battery ko garam karna rok do
+fresh	ev.precondition.off	Hindi	बैटरी को गरम करना रोक दो
+fresh	ev.precondition.on	English	I'm on my way to a fast charger, prepare the battery
+fresh	ev.precondition.on	Hinglish	fast charger ja raha hoon battery ko taiyaar kar lo
+fresh	ev.precondition.on	Hindi	फास्ट चार्जर जा रहा हूँ, बैटरी को तैयार कर लो
+fresh	ev.schedule.on	English	charge it at night when power is cheap
+fresh	ev.schedule.on	Hinglish	raat ko sasti bijli mein charge karna set kar do
+fresh	ev.schedule.on	Hindi	रात को सस्ती बिजली में चार्ज करना सेट कर दो
+fresh	ev.v2l.on	English	power my camping fridge from the car
+fresh	ev.v2l.on	Hinglish	gaadi se fridge chalana hai bahar bijli do
+fresh	ev.v2l.on	Hindi	गाड़ी से फ्रिज चलाना है, बाहर बिजली दो
+fresh	ev.view.energy_flow	English	show me how the power is moving through the car
+fresh	ev.view.energy_flow	Hinglish	battery se motor tak power kaise ja rahi hai dikhao
+fresh	ev.view.energy_flow	Hindi	बैटरी से मोटर तक पावर कैसे जा रही है दिखाओ
+fresh	hvac.air_purifier.on	English	the air smells dusty, clean it
+fresh	hvac.air_purifier.on	Hinglish	gaadi ke andar ki hawa saaf kar do dhool hai
+fresh	hvac.air_purifier.on	Hindi	गाड़ी के अंदर की हवा साफ कर दो, धूल है
+fresh	hvac.air_quality.get	English	how's the air inside the car
+fresh	hvac.air_quality.get	Hinglish	gaadi ke andar pradushan kitna hai
+fresh	hvac.air_quality.get	Hindi	गाड़ी के अंदर प्रदूषण कितना है
+fresh	hvac.climate.on	English	get the climate going again
+fresh	hvac.climate.on	Hinglish	climate wapas chalu kar do
+fresh	hvac.climate.on	Hindi	क्लाइमेट वापस चालू कर दो
+fresh	hvac.eco_climate.off	English	I don't care about saving power, take the climate out of eco
+fresh	hvac.eco_climate.off	Hinglish	eco wala AC hata do normal chalao
+fresh	hvac.eco_climate.off	Hindi	इको वाला एसी हटा दो, नॉर्मल चलाओ
+fresh	hvac.fan.rear.set	English	turn the fan in the back to three
+fresh	hvac.fan.rear.set	Hinglish	peeche ke blower ko teen number par rakho
+fresh	hvac.fan.rear.set	Hindi	पीछे के ब्लोअर को तीन नंबर पर रखो
+fresh	hvac.filter.get	English	how is the AC filter doing
+fresh	hvac.filter.get	Hinglish	AC ka filter ganda ho gaya hai kya
+fresh	hvac.filter.get	Hindi	एसी का फ़िल्टर गंदा हो गया है क्या
+fresh	hvac.humidity.get	English	how humid is it in the car
+fresh	hvac.humidity.get	Hinglish	cabin mein humidity kitni hai abhi
+fresh	hvac.humidity.get	Hindi	केबिन में नमी का स्तर बताओ
+fresh	hvac.mode.max_heat	English	give me all the heat you've got
+fresh	hvac.mode.max_heat	Hinglish	heater full kar do poora
+fresh	hvac.mode.max_heat	Hindi	हीटर पूरा फुल कर दो
+fresh	hvac.sync.off	English	I want my side cooler than hers, unlink the temperatures
+fresh	hvac.sync.off	Hinglish	meri aur passenger ki temperature alag kar do
+fresh	hvac.sync.off	Hindi	मेरी और पैसेंजर की टेंपरेचर अलग कर दो
+fresh	ice.auto_stop.off	English	the engine keeps dying at signals, stop that
+fresh	ice.auto_stop.off	Hinglish	har signal par engine band ho jaata hai ye feature hatao
+fresh	ice.auto_stop.off	Hindi	हर सिग्नल पर इंजन बंद हो जाता है, यह फीचर हटाओ
+fresh	ice.economy.get	English	what mileage have I been getting
+fresh	ice.economy.get	Hinglish	gaadi average kitna de rahi hai
+fresh	ice.economy.get	Hindi	गाड़ी एवरेज कितना दे रही है
+fresh	ice.engine_load.get	English	how hard is the engine working
+fresh	ice.engine_load.get	Hinglish	engine kitna zor laga raha hai
+fresh	ice.engine_load.get	Hindi	इंजन कितना ज़ोर लगा रहा है
+fresh	ice.engine_status.get	English	did the engine switch off
+fresh	ice.engine_status.get	Hinglish	engine chal raha hai ya band ho gaya
+fresh	ice.engine_status.get	Hindi	इंजन चल रहा है या बंद हो गया
+fresh	ice.fuel_used.get	English	how many litres did this trip take
+fresh	ice.fuel_used.get	Hinglish	abhi tak is safar mein kitna tel kharch hua
+fresh	ice.fuel_used.get	Hindi	अभी तक इस सफर में कितना तेल खर्च हुआ
+fresh	ice.oil_life.get	English	how much life is left in the engine oil
+fresh	ice.oil_life.get	Hinglish	engine oil aur kitna chalega
+fresh	ice.oil_life.get	Hindi	इंजन ऑयल और कितना चलेगा
+fresh	ice.rpm.get	English	what are the revs right now
+fresh	ice.rpm.get	Hinglish	abhi engine kitne RPM par hai
+fresh	ice.rpm.get	Hindi	अभी इंजन कितने आरपीएम पर है
+fresh	ice.view.engine_view	English	open up the engine picture
+fresh	ice.view.engine_view	Hinglish	engine wala view dikhao
+fresh	ice.view.engine_view	Hindi	इंजन वाला व्यू दिखाओ
+fresh	ice.view.exhaust_view	English	let me look at the exhaust on the car model
+fresh	ice.view.exhaust_view	Hinglish	silencer wala view dikhao
+fresh	ice.view.exhaust_view	Hindi	साइलेंसर वाला व्यू दिखाओ
+fresh	ivi.avoid_tolls	English	find me a way without toll booths
+fresh	ivi.avoid_tolls	Hinglish	aisa raasta batao jisme toll na pade
+fresh	ivi.avoid_tolls	Hindi	ऐसा रास्ता बताओ जिसमें टोल न पड़े
+fresh	ivi.cng_station	English	I need to fill CNG, where can I go
+fresh	ivi.cng_station	Hinglish	aas paas CNG kahan milegi
+fresh	ivi.cng_station	Hindi	आस-पास सीएनजी कहाँ मिलेगी
+fresh	ivi.distance	English	how many kilometres do we still have to go
+fresh	ivi.distance	Hinglish	manzil tak kitne kilometre aur hain
+fresh	ivi.distance	Hindi	मंज़िल तक कितने किलोमीटर और हैं
+fresh	ivi.service	English	take me somewhere that can service the car
+fresh	ivi.service	Hinglish	gaadi theek karwani hai service centre dhundho
+fresh	ivi.service	Hindi	गाड़ी ठीक करवानी है, सर्विस सेंटर ढूँढो
+fresh	light.auto_headlights.on	English	let the car decide when to use the headlights
+fresh	light.auto_headlights.on	Hinglish	headlight apne hisaab se jala bujha liya karo
+fresh	light.auto_headlights.on	Hindi	हेडलाइट अपने हिसाब से जला-बुझा लिया करो
+fresh	light.auto_high.off	English	I'll dip the beams myself, no automatic high beam
+fresh	light.auto_high.off	Hinglish	automatic high beam nahi chahiye
+fresh	light.auto_high.off	Hindi	ऑटोमैटिक हाई बीम नहीं चाहिए
+fresh	light.drl.off	English	switch off the lights that stay on in the day
+fresh	light.drl.off	Hinglish	din wali light band kar do
+fresh	light.drl.off	Hindi	दिन वाली लाइट बंद कर दो
+fresh	light.drl.on	English	I want the day lights on so others see me
+fresh	light.drl.on	Hinglish	din mein jalne wali light chalu kar do
+fresh	light.drl.on	Hindi	दिन में जलने वाली लाइट चालू कर दो
+fresh	light.left_indicator.on	English	taking a left here, put the blinker on
+fresh	light.left_indicator.on	Hinglish	left lena hai indicator maar do
+fresh	light.left_indicator.on	Hindi	बाएँ लेना है, इंडिकेटर मार दो
+fresh	light.right_indicator.off	English	I've finished turning, stop the right signal
+fresh	light.right_indicator.off	Hinglish	mud gaya right wala indicator band karo
+fresh	light.right_indicator.off	Hindi	मुड़ गया, दाएँ वाला इंडिकेटर बंद करो
+fresh	light.welcome.on	English	it would be nice if the lights greeted me
+fresh	light.welcome.on	Hinglish	gaadi ke paas aate hi light jal jaye aisa kar do
+fresh	light.welcome.on	Hindi	गाड़ी के पास आते ही लाइट जल जाए ऐसा कर दो
+fresh	media.app.rear_screen	English	let the kids watch something in the back
+fresh	media.app.rear_screen	Hinglish	peeche ki screen par bachchon ke liye kuch chala do
+fresh	media.app.rear_screen	Hindi	पीछे की स्क्रीन पर बच्चों के लिए कुछ चला दो
+fresh	media.bass.set	English	bass up to four please
+fresh	media.bass.set	Hinglish	bass ko chaar par kar do
+fresh	media.bass.set	Hindi	बेस को चार पर कर दो
+fresh	media.radio.set	English	put on ninety one point one FM
+fresh	media.radio.set	Hinglish	FM par 91.1 laga do
+fresh	media.radio.set	Hindi	एफएम पर 91.1 लगा दो
+fresh	media.source.fm	English	I'd rather hear the radio
+fresh	media.source.fm	Hinglish	radio sunna hai laga do
+fresh	media.source.fm	Hindi	रेडियो सुनना है, लगा दो
+fresh	media.treble.set	English	the high notes are too sharp, treble to one
+fresh	media.treble.set	Hinglish	treble ko ek par kar do
+fresh	media.treble.set	Hindi	ट्रेबल को एक पर कर दो
+fresh	media.volume.set	English	put the sound at thirty
+fresh	media.volume.set	Hinglish	awaaz tees par rakho
+fresh	media.volume.set	Hindi	आवाज़ तीस पर रखो
+fresh	mirror.auto_dim.off	English	the mirror keeps going dark, I don't want that
+fresh	mirror.auto_dim.off	Hinglish	mirror khud kaala ho jaata hai ye band karo
+fresh	mirror.auto_dim.off	Hindi	मिरर खुद काला हो जाता है, यह बंद करो
+fresh	seat.lumbar.set	English	push the seat into my lower back a bit, say sixty percent
+fresh	seat.lumbar.set	Hinglish	kamar ke peeche ka support 60 percent kar do
+fresh	seat.lumbar.set	Hindi	कमर के पीछे का सपोर्ट साठ प्रतिशत कर दो
+fresh	seat.massage.off	English	my back is fine now, stop the massage
+fresh	seat.massage.off	Hinglish	massage rok do ab
+fresh	seat.massage.off	Hindi	मसाज रोक दो अब
+fresh	seat.raise	English	I'm sitting too low, raise me
+fresh	seat.raise	Hinglish	main bahut neeche baitha hoon seat uthao
+fresh	seat.raise	Hindi	मैं बहुत नीचे बैठा हूँ, सीट उठाओ
+fresh	seat.slide.set	English	bring my seat to the seventy percent mark
+fresh	seat.slide.set	Hinglish	meri seat 70 percent par le jao
+fresh	seat.slide.set	Hindi	मेरी सीट सत्तर प्रतिशत पर ले जाओ
+fresh	seat.tilt.set	English	angle the seat base at three degrees
+fresh	seat.tilt.set	Hinglish	seat ke gadde ko 3 degree par karo
+fresh	seat.tilt.set	Hindi	सीट के गद्दे को तीन डिग्री पर करो
+fresh	security.carwash.off	English	the wash is over, go back to normal
+fresh	security.carwash.off	Hinglish	gaadi dhul gayi car wash mode hatao
+fresh	security.carwash.off	Hindi	गाड़ी धुल गई, कार वॉश मोड हटाओ
+fresh	security.keep_climate.on	English	I'll be back in ten minutes, leave the cooling on
+fresh	security.keep_climate.on	Hinglish	main abhi aaya AC band mat karna
+fresh	security.keep_climate.on	Hindi	मैं अभी आया, एसी बंद मत करना
+fresh	security.privacy.on	English	someone's sitting with me, don't show my private stuff
+fresh	security.privacy.on	Hinglish	koi saath baitha hai meri private cheezein mat dikhao
+fresh	security.privacy.on	Hindi	कोई साथ बैठा है, मेरी प्राइवेट चीज़ें मत दिखाओ
+fresh	status.abs.get	English	is the ABS fine
+fresh	status.abs.get	Hinglish	ABS theek chal raha hai na
+fresh	status.abs.get	Hindi	एबीएस ठीक चल रहा है ना
+fresh	status.battery12.get	English	how's the 12 volt battery
+fresh	status.battery12.get	Hinglish	chhoti battery theek hai kya 12 volt wali
+fresh	status.battery12.get	Hindi	छोटी बैटरी ठीक है क्या, 12 वोल्ट वाली
+fresh	status.brake_pad.get	English	are my brake pads worn out
+fresh	status.brake_pad.get	Hinglish	brake pad ghis gaye hain kya
+fresh	status.brake_pad.get	Hindi	ब्रेक पैड घिस गए हैं क्या
+fresh	status.occupancy.get	English	how many people are in the car
+fresh	status.occupancy.get	Hinglish	gaadi mein kitne log baithe hain
+fresh	status.occupancy.get	Hindi	गाड़ी में कितने लोग बैठे हैं
+fresh	status.trailer.get	English	is the trailer hooked up
+fresh	status.trailer.get	Hinglish	trailer juda hua hai kya
+fresh	status.trailer.get	Hindi	ट्रेलर जुड़ा हुआ है क्या
+fresh	steering.reach.set	English	bring the wheel closer to me by half
+fresh	steering.reach.set	Hinglish	steering ko mere paas lao 50 percent
+fresh	steering.reach.set	Hindi	स्टीयरिंग को मेरे पास लाओ, पचास प्रतिशत
+fresh	steering.tilt.set	English	the wheel is too high, tilt it to forty percent
+fresh	steering.tilt.set	Hinglish	steering thoda neeche jhukao 40 percent
+fresh	steering.tilt.set	Hindi	स्टीयरिंग थोड़ा नीचे झुकाओ, चालीस प्रतिशत
+fresh	ui.brightness.set	English	the display is too bright, seventy percent
+fresh	ui.brightness.set	Hinglish	screen ki roshni 70 percent karo
+fresh	ui.brightness.set	Hindi	स्क्रीन की रोशनी सत्तर प्रतिशत करो
+fresh	ui.dark	English	I'd like black backgrounds on the screen
+fresh	ui.dark	Hinglish	screen ko dark kar do aankhon mein chubh rahi hai
+fresh	ui.dark	Hindi	स्क्रीन को डार्क कर दो, आँखों में चुभ रही है
+fresh	ui.language.set	English	can you talk to me in Hindi from now on
+fresh	ui.language.set	Hinglish	ab se Hindi mein baat karo
+fresh	ui.language.set	Hindi	अब से हिंदी में बात करो
+fresh	ui.light	English	the dark screen is hard to see in the sun, make it white
+fresh	ui.light	Hinglish	screen ko safed kar do dhoop mein dikhta nahi
+fresh	ui.light	Hindi	स्क्रीन को सफेद कर दो, धूप में दिखता नहीं
+fresh	ui.zoom.set	English	bring the car picture closer, one fifty percent
+fresh	ui.zoom.set	Hinglish	gaadi ki photo ko bada karo 150 percent
+fresh	ui.zoom.set	Hindi	गाड़ी की फोटो को बड़ा करो, डेढ़ सौ प्रतिशत
+fresh	window.raise	English	roll that window back up
+fresh	window.raise	Hinglish	khidki upar chadha do
+fresh	window.raise	Hindi	खिड़की ऊपर चढ़ा दो
+fresh	window.stop	English	hold the window right there
+fresh	window.stop	Hinglish	khidki wahin rok do
+fresh	window.stop	Hindi	खिड़की वहीं रोक दो
+fresh	wiper.front.intermittent	English	it's only spitting, wipe once in a while
+fresh	wiper.front.intermittent	Hinglish	halki boonda baandi hai wiper ruk ruk ke chalao
+fresh	wiper.front.intermittent	Hindi	हल्की बूँदाबाँदी है, वाइपर रुक-रुक के चलाओ
+fresh	wiper.rear.intermittent	English	give the rear glass a wipe every few seconds
+fresh	wiper.rear.intermittent	Hinglish	pichhla wiper ruk ruk kar chalao
+fresh	wiper.rear.intermittent	Hindi	पिछला वाइपर रुक-रुक कर चलाओ
+fresh	wiper.rear.off	English	the rear glass is clear, stop that wiper
+fresh	wiper.rear.off	Hinglish	pichhla wiper ab rok do
+fresh	wiper.rear.off	Hindi	पिछला वाइपर अब रोक दो
+fresh	wiper.rear.on	English	I can't see behind me, wipe the back glass
+fresh	wiper.rear.on	Hinglish	pichhle sheeshe ka wiper chala do
+fresh	wiper.rear.on	Hindi	पिछले शीशे का वाइपर चला दो
+fresh	body.charge_flap.close	English	I've unplugged, shut the charging door
+fresh	body.charge_flap.close	Hinglish	charger nikaal liya dhakkan laga do charging wala
+fresh	body.charge_flap.close	Hindi	चार्जर निकाल लिया, चार्जिंग वाला ढक्कन लगा दो
+fresh	body.door.open	English	let my mother out, open the back left door
+fresh	body.door.open	Hinglish	mummy ko utarna hai peeche ka left door kholo
+fresh	body.door.open	Hindi	मम्मी को उतरना है, पीछे का बायाँ दरवाज़ा खोलो
+fresh	camera.view.surround	English	give me the bird's eye view
+fresh	camera.view.surround	Hinglish	chaaron taraf ka camera dikhao
+fresh	camera.view.surround	Hindi	चारों तरफ का कैमरा दिखाओ
+fresh	hvac.recirc.on	English	there's a truck in front blowing smoke, keep the outside air out
+fresh	hvac.recirc.on	Hinglish	aage truck dhuan chhod raha hai bahar ki hawa band karo
+fresh	hvac.recirc.on	Hindi	आगे ट्रक धुआँ छोड़ रहा है, बाहर की हवा बंद करो
+fresh	hvac.relative.cooler	English	a little less warm please
+fresh	hvac.relative.cooler	Hinglish	thoda sa aur thanda kar do na
+fresh	hvac.relative.cooler	Hindi	थोड़ा सा और ठंडा कर दो ना
+fresh	ivi.call	English	get Rahul on the line
+fresh	ivi.call	Hinglish	Rahul se baat karwao
+fresh	ivi.call	Hindi	राहुल से बात करवाओ
+fresh	ivi.destination	English	I need to get to the railway station
+fresh	ivi.destination	Hinglish	railway station pahunchna hai rasta dikhao
+fresh	ivi.destination	Hindi	रेलवे स्टेशन पहुँचना है, रास्ता दिखाओ
+fresh	ivi.fuel	English	the tank's nearly dry, find me a pump
+fresh	ivi.fuel	Hinglish	tel khatam ho raha hai pump dhundho
+fresh	ivi.fuel	Hindi	तेल खत्म हो रहा है, पंप ढूँढो
+fresh	ivi.reject	English	don't pick up, cut it
+fresh	ivi.reject	Hinglish	mat uthao phone kaat do
+fresh	ivi.reject	Hindi	मत उठाओ, फोन काट दो
+fresh	light.hazard.off	English	we're moving again, stop the flashers
+fresh	light.hazard.off	Hinglish	ab chal pade hain chaaron indicator band karo
+fresh	light.hazard.off	Hindi	अब चल पड़े हैं, चारों इंडिकेटर बंद करो
+fresh	light.headlights.off	English	it's daytime, no need for headlights
+fresh	light.headlights.off	Hinglish	subah ho gayi headlight bujha do
+fresh	light.headlights.off	Hindi	सुबह हो गई, हेडलाइट बुझा दो
+fresh	light.headlights.on	English	I can't see the road, lights please
+fresh	light.headlights.on	Hinglish	sadak dikh nahi rahi light jala do
+fresh	light.headlights.on	Hindi	सड़क दिख नहीं रही, लाइट जला दो
+fresh	light.high_beam.off	English	I'm dazzling the car in front, dip the lights
+fresh	light.high_beam.off	Hinglish	saamne wale ko takleef ho rahi hai high beam hatao
+fresh	light.high_beam.off	Hindi	सामने वाले को तकलीफ हो रही है, हाई बीम हटाओ
+fresh	media.content.album	English	play the album Rockstar
+fresh	media.content.album	Hinglish	Rockstar album chala do
+fresh	media.content.album	Hindi	रॉकस्टार एल्बम चला दो
+fresh	media.content.artist	English	I want to hear some Shreya Ghoshal
+fresh	media.content.artist	Hinglish	Shreya Ghoshal ke gaane lagao
+fresh	media.content.artist	Hindi	श्रेया घोषाल के गाने लगाओ
+fresh	media.content.song	English	put on Tum Hi Ho
+fresh	media.content.song	Hinglish	Tum Hi Ho baja do
+fresh	media.content.song	Hindi	तुम ही हो बजा दो
+fresh	media.mute	English	I'm on a call, kill the sound
+fresh	media.mute	Hinglish	phone aa raha hai awaaz band kar do
+fresh	media.mute	Hindi	फोन आ रहा है, आवाज़ बंद कर दो
+fresh	media.next	English	not this one, move on
+fresh	media.next	Hinglish	ye wala nahi agla chalao
+fresh	media.next	Hindi	यह वाला नहीं, अगला चलाओ
+fresh	media.previous	English	that last one was good, go back to it
+fresh	media.previous	Hinglish	pichhla wala gaana phir se laga do
+fresh	media.previous	Hindi	पिछला वाला गाना फिर से लगा दो
+fresh	media.volume_down	English	I can't hear myself think, lower that
+fresh	media.volume_down	Hinglish	itna tez kyun hai awaaz ghatao
+fresh	media.volume_down	Hindi	इतना तेज़ क्यों है, आवाज़ घटाओ
+fresh	mirror.fold	English	tight space, tuck the mirrors in
+fresh	mirror.fold	Hinglish	jagah kam hai side mirror mod lo
+fresh	mirror.fold	Hindi	जगह कम है, साइड मिरर मोड़ लो
+fresh	mirror.unfold	English	put the mirrors back out
+fresh	mirror.unfold	Hinglish	mirror wapas khol do
+fresh	mirror.unfold	Hindi	मिरर वापस खोल दो
+fresh	seat.forward	English	I can't reach the pedals, move me closer
+fresh	seat.forward	Hinglish	pedal tak pair nahi pahunch raha seat aage karo
+fresh	seat.forward	Hindi	पेडल तक पैर नहीं पहुँच रहा, सीट आगे करो
+fresh	seat.heat.off	English	my seat is hot enough, switch the heating off
+fresh	seat.heat.off	Hinglish	seat garam ho gayi ab heating band karo
+fresh	seat.heat.off	Hindi	सीट गरम हो गई, अब हीटिंग बंद करो
+fresh	seat.memory.recall	English	set the seat to my saved position
+fresh	seat.memory.recall	Hinglish	jo seat position save ki thi wo lagao
+fresh	seat.memory.recall	Hindi	जो सीट पोज़िशन सेव की थी वो लगाओ
+fresh	status.speed.get	English	how fast are we going
+fresh	status.speed.get	Hinglish	abhi kitni speed hai
+fresh	status.speed.get	Hindi	अभी कितनी स्पीड है
+fresh	steering.heat.on	English	my fingers are cold on the wheel, warm it
+fresh	steering.heat.on	Hinglish	steering thanda hai garam karo
+fresh	steering.heat.on	Hindi	स्टीयरिंग ठंडा है, गरम करो
+fresh	window.close	English	there's dust coming in, shut the windows
+fresh	window.close	Hinglish	dhool aa rahi hai sheeshe chadha do
+fresh	window.close	Hindi	धूल आ रही है, शीशे चढ़ा दो
+fresh	wiper.front.high	English	it's pouring, wipers as fast as they go
+fresh	wiper.front.high	Hinglish	zor ki baarish hai wiper tez chalao
+fresh	wiper.front.high	Hindi	ज़ोर की बारिश है, वाइपर तेज़ चलाओ
+fresh	wiper.front.off	English	the rain stopped, no more wipers
+fresh	wiper.front.off	Hinglish	baarish ruk gayi wiper band karo
+fresh	wiper.front.off	Hindi	बारिश रुक गई, वाइपर बंद करो

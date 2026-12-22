@@ -10,6 +10,12 @@ object Everyday {
     /** Anywhere in the sentence: only these words change. */
     private val WORDS: List<Pair<Regex, String>> = listOf(
         "\\bbolt $THE(doors?|car)\\b" to "lock the $1",
+        // "Bijli bachao" saves electricity; "bachao" on its own is a cry for help.
+        "\\b(bijli|battery|charge|petrol|diesel|fuel|gas|energy|power|pa+ni|paisa|paise|kharcha|time|bill?) (?:ko |ka |ki |ke |bhi |tho[dr][aie] )*bacha(?:o|na|iye| lo| do)\\b" to "$1 kam kharch karo", "(बिजली|बैटरी|पेट्रोल|डीज़ल|ईंधन|पैसा|पैसे|खर्चा|पानी|समय) (?:को |भी |थोड़[ाीे] )*बचा(?:ओ|ना|इए| लो| दो)" to "$1 कम खर्च करो",
+        "\\bsteer(?:ing)? ring\\b" to "steering", ",? ?(?:but |and |par |lekin )?leave (?:the |my )?(?!it\\b)(?:\\w+ ){1,2}alone\\b" to "",
+        "\\bback (?=wipers?\\b|wind ?(?:screen|shield)\\b)" to "rear ", "\\b(?:pee?che|pichh?e) (?:ka|ke|ki|wala|wale|wali) (?=wiper)" to "rear ", "पीछे (?:का|के|की|वाला|वाले) (?=वाइपर)" to "रियर ",
+        // "Main door jaaun to": when I go far, not a main door.
+        "\\b(main|mai|mein|hum) door (?=ja)" to "$1 dur ",
         "\\b(?:condensation|moisture|mist) (?=(?:on|off|from)\\b)" to "fog ", "\\bmy (?:toes|soles|ankles)\\b" to "my feet",
         "\\b(?:bum|bun|bottom|butt|seat) warmers?\\b" to "seat heating",
         "\\bparty lights?\\b" to "mood light",
@@ -32,6 +38,18 @@ object Everyday {
         "^(?:there'?s |there is )?no (?:more )?need (?:for|of) $THE(.+?)(?: any ?(?:more|longer)| now)?$" to "turn off the $1",
         "^(?:i|we) (?:don'?t|do not|no longer) (?:need|want) $THE(ac|air ?con(?:ditioning|ditioner)?|fan|heat(?:er|ing)?|seat heating|hazards?(?: lights?)?|(?:head|fog|reading|mood)? ?lights?|wipers?|music|defrost(?:er)?)(?: on)?(?: any ?(?:more|longer)| now| running)?$" to "turn off the $1",
         "^(?:please )?(?:remember|memori[sz]e|save|store|keep) (?:how|where|the way) (?:my|the|this) seat (?:is|sits)\\b.*" to "save my seat position",
+        "^(?:it'?s|it is|it feels|it'?s getting) (?:a (?:bit|little) |so |very |too |really |quite )*(?:stuffy|stale)(?: in here| inside)?$" to "turn on fresh air mode",
+        "^(?:the |this )?(?:music|song|volume|sound|audio|radio|gaana|gana) (?:is |hai )?(?:too|way too|so|very|bahut|bohot|kaafi) (?:quiet|soft|low|faint|dheem[aie]|kam|halk[ai])(?: hai)?$" to "increase the volume",
+        "^(?:the |this )?(?:music|song|volume|sound|audio|radio|gaana|gana) (?:is |hai )?(?:too|way too|so|very|bahut|bohot|kaafi) (?:loud|noisy|high|tez|zyada)(?: hai)?$" to "decrease the volume",
+        "^(?:so |and |ok |okay )?how (?:do|can|should|would) (?:i|we) (?:get|go|drive) (?:back )?(home|to (?:the )?(?!settings|menu|manual|next|home screen|camera|page|screen|bottom|top|main)\\S.*?)(?: from here)?(?:,? (?:please )?(?:start|show|give)?(?: me)?(?: the)? (?:directions|navigation|route|way))?$" to "take me $1",
+        "^(?=.*\\b(?:tunnel|dark|andhera|gufa)\\b).*\\b(?:head ?lamps?|head ?lights?|lights)\\b(?!.*\\b(?:off|band|dim|in here|inside|andar)\\b).*$" to "turn on the headlights",
+        "^(?:no,? |please )*(?:close|shut) (?:everything|it all|all of (?:it|them))(?: up| please)*$" to "close all windows",
+        // "I'll dip the beams myself, no automatic high beam": the automatic goes, the lights stay.
+        "^.*\\bno auto(?:matic)? (high beams?|headlights?|wipers?|climate|locking|dimming)\\b.*$" to "turn off automatic $1", "^.*\\bautomatic (high beam|headlights?|wipers?|climate|locking) nahi(?:n)? chahiye\\b.*$" to "turn off automatic $1",
+        // "If the windows are open, close them": closing them is all it takes.
+        "^(?:if|in case) (?:the |my |any |all |any of the )?(windows?|doors?|sunroof|boot|trunk|bonnet|charge port) (?:is|are) (?:still )?(?:open|down|unlocked)[ ,]+(?:then )?(?:please )?(?:close|shut|lock|roll).*" to "close the $1",
+        "^(?:if|in case) (?:the |my |any )?(a/?c|air conditioning|climate|fan|heater|(?:head|fog|cabin|mood|hazard)? ?lights?|headlights?|wipers?|music|seat heating) (?:is|are) (?:still )?on[ ,]+(?:then )?(?:please )?(?:turn|switch|shut|put|stop).*" to "turn off the $1",
+        "^agar (\\S+(?: \\S+)?) (?:khul[aei]|on|chalu|chal rah[aei]|jal rah[aei]) (?:hui? |hue )?(?:ho|hai|hain)[ ,]+(?:to |toh )?.*\\b(?:band|bandh|off)\\b.*" to "$1 band karo", "^अगर (\\S+(?: \\S+)?) (?:खुल[ाीे]|ऑन|चालू|चल रह[ाीे]|जल रह[ाीे]) (?:हुई |हुए )?(?:हो|है|हैं|हों)[ ,]+(?:तो )?.*(?:बंद|ऑफ).*" to "$1 बंद करो",
         "^(?:please )?(?:stop|kill|cut|end) (?:this|that|the|all this|all that) (?:noise|racket|sound|din)(?: please| now)?$" to "mute the music",
         "^(?:please )?(?:aawaa?z|awaa?z|sound) (?:band|bandh) (?:karo|kar do|kardo|kar dena)\\b.*" to "mute the music", "^आवाज़? बंद (?:करो|कर दो)(?: .*)?" to "म्यूट करो",
         "^(?:i'?m |i am )?(?:bored|tired|sick) of (?:this|that)(?: one| song| track| music)?\\b.*" to "next song", "^(?:please |can you |could you )?play something (?:else|different)(?: please| now)?$" to "next song",

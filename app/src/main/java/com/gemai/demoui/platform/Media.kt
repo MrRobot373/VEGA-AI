@@ -130,8 +130,8 @@ object MediaHub {
             else -> return false
         }
         val acts = c.playbackState?.customActions.orEmpty()
-        val a = acts.firstOrNull { ca -> val n = "${ca.name} ${ca.action}".lowercase(); words.any { it in n } && !(action == "like" && ("remove" in n || "unlike" in n || "dislike" in n)) }
-            ?: return action == "like" && runCatching { c.transportControls.setRating(android.media.Rating.newHeartRating(true)); true }.getOrDefault(false)
+        val a = acts.firstOrNull { ca -> val n = "${ca.name} ${ca.action}".lowercase(); words.any { it in n } && !(action == "like" && "dislike" in n) && !(action == "like" && on == ("remove" in n || "unlike" in n)) }
+            ?: return action == "like" && runCatching { c.transportControls.setRating(android.media.Rating.newHeartRating(on)); true }.getOrDefault(false)
         // the apps expose one toggle button; Gem presses it (their own screen shows the new state)
         return runCatching { c.transportControls.sendCustomAction(a, null); true }.getOrDefault(false)
     }

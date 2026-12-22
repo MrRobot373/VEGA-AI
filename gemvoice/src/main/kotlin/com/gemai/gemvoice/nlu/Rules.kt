@@ -92,7 +92,113 @@ object Rules {
     fun keepsAirOut(f: String): Boolean = NO_OUTSIDE.containsMatchIn(f)
     fun isNavDrop(f: String): Boolean = NAV_DROP.containsMatchIn(f)
 
+    // ---------------------------------------------------------------- where the music comes from, and where in the song
+    private const val PLAYS = "\\b(?:play|put on|listen|hear|switch|select|use|change|move|chala\\w*|baja\\w*|laga\\w*|suna\\w*|sunn?[aieo]\\w*|music|songs?|audio|gaan[aei]|gan[ae])\\b|चला|बजा|लगा|सुन|गान|म्यूज़िक|म्यूजिक|ऑडियो"
+    private val PLAYS_IT = Regex(PLAYS, opt)
+    private val STICK = Regex("\\b(?:pen ?drive|usb(?: stick| drive)?|thumb ?drive|flash ?drive|memory (?:stick|card))\\b|पेन ?ड्राइव|यूएसबी", opt)
+    private val ONLINE = Regex("\\b(?:online (?:wal[aei] )?(?:music|songs?|gaan[aei]|gan[ae])|(?:music|songs?|gaan[aei]|gan[ae]) online|(?:from|over|off) the (?:internet|net|web)|(?:internet|net) (?:se|wal[aei]))\\b|ऑनलाइन (?:वाल[ाेी] )?(?:गान|म्यूज़?िक)|इंटरनेट (?:से|वाल[ाेी])", opt)
+    private val PODCAST = Regex("\\bpodcasts?\\b|पॉडकास्ट", opt)
+    /** What may stand around "podcast" without naming one. */
+    private val NO_TITLE = Regex("\\b(?:i|i'?d|feel|like|love|want|to|hear|listen|play|put|on|start|select|switch|a|an|the|some|any|my|instead|of|not|rather|than|music|songs?|gaan[aei]|gan[ae]|nahi|nahin|mat|ab|abhi|please|now|me|for|let'?s|can|we|you|do|de|dijiye|chala\\w*|baja\\w*|laga\\w*|suna\\w*|sunn?[aieo]\\w*|hai|mujhe|koi|ek|kuch|zara|bhai|yaar|to|activate|over|in|car|while|drive|driving|podcasts?|ki|jagah|ke|badle)\\b|पॉडकास्ट|गान[ाेी]|नहीं|चला\\S*|बजा\\S*|लगा\\S*|सुना\\S*|सुनन?[ाीे]|दो|है|मुझे|कोई|एक|कुछ|अब|की|के|जगह|बदले|दीजिए|म्यूज़?िक", opt)
+    /** "Play what's on my pen drive", "online wale gaane chalao", "gaana nahi, podcast laga do": the source, not a song title. */
+    fun source(said: String): Parse? {
+        val s = Text.fold(said).lowercase().replace(Regex("[?!.,]"), " ").replace(Regex("\\s+"), " ").trim()
+        if (!PLAYS_IT.containsMatchIn(s) || Regex("\\bcharg|चार्ज").containsMatchIn(s)) return null
+        // "From the internet, not the pen drive": what is turned down doesn't count.
+        val x = s.replace(Regex("\\b(?:not|instead of|rather than) (?:the |my |from |from the )*(?:pen ?drive|usb|internet|online|bluetooth|podcasts?)\\b|\\b(?:pen ?drive|usb|internet|online|bluetooth|podcasts?) (?:se |wal[aei] )?(?:nahi|nahin|mat)\\b"), " ")
+        return when {
+            Regex("\\bbluetooth\\b|ब्लूटूथ", opt).containsMatchIn(x) && !Regex("\\b(?:connect|pair|disconnect|jod\\w*|headphones?|settings?|turn|on|off)\\b|कनेक्ट|जोड़|पेयर", opt).containsMatchIn(x) -> Parse("media.source.bluetooth")
+            STICK.containsMatchIn(x) -> Parse("media.source.usb")
+            ONLINE.containsMatchIn(x) && !Regex("\\b(?:by|called|named)\\b").containsMatchIn(x) -> Parse("media.source.stream")
+            PODCAST.containsMatchIn(x) && NO_TITLE.replace(x, " ").isBlank() -> Parse("media.source.podcast")
+            else -> null
+        }
+    }
+    private const val SPAN = "(?:\\S+ )?(?:\\d+|[a-z]+|[\\u0900-\\u097f]+)(?: |:)?(?:minutes?|mins?|minat|seconds?|secs?|मिनट|सेकंड|सेकेंड|\\d{2}\\b)"
+    private val POINT = Regex("\\b(?:to|at|from) $SPAN|$SPAN(?: (?:aur |and )?\\S+(?: (?:seconds?|secs?|सेकंड|सेकेंड))?)? (?:mark|par|pe|pr|se|पर|पे|से)(?!\\S)", opt)
+    private val STEP = Regex("$SPAN (?:aage|forward|ahead|back\\w*|peeche|आगे|पीछे)(?!\\S)|\\b(?:skip|jump|go|move|fast)(?: ?forward| ahead| back(?:wards?)?)?(?: by)? $SPAN|\\b(?:rewind|forward)\\b.*$SPAN", opt)
+    private val SONG = Regex("\\b(?:song|track|music|gaan[aei]|gan[ae]|podcast|audio)\\b|गान|म्यूज़?िक|ट्रैक|पॉडकास्ट", opt)
+    private val SEEKS = Regex("\\b(?:seek|scrub|rewind|fast ?forward|(?:jump|skip|go|move)(?: straight| ahead| back| forward)* (?:to|by|\\d))\\b|\\bskip (?:ahead|forward|back)\\b", opt)
+    /** "Gaana 1 minute 30 second par le jao", "jump to one minute thirty in this song": a point in the song, not a timer. */
+    fun seek(said: String): Parse? {
+        val s = Text.fold(said).lowercase().replace(Regex("[?!.,]"), " ").replace(Regex("\\s+"), " ").trim()
+        if (!SONG.containsMatchIn(s) && !SEEKS.containsMatchIn(s) || Regex("\\b(?:pause|mute|volume|remind|timer|alarm|later|baad|band|off|route|navigation|station|exit)\\b|बाद|बंद").containsMatchIn(s)) return null
+        if (Regex("\\b(?:start|shuru|beginning|shuruaat)\\w*\\b (?:se|over)|\\bfrom the (?:start|beginning|top)\\b|शुरू से|शुरुआत से").containsMatchIn(s) && SONG.containsMatchIn(s)) return Parse("media.content.seek", slots = mapOf("at" to "0"))
+        val v = Moments.seconds(said) ?: return null
+        if (STEP.containsMatchIn(s) && !Regex("\\b(?:to|at)\\b|(?: par| pe| पर)(?: |$)").containsMatchIn(s))
+            return Parse("media.content.seek", slots = mapOf("by" to "${if (Regex("\\b(?:back\\w*|peeche|rewind)\\b|पीछे").containsMatchIn(s)) -v else v}"))
+        return if (POINT.containsMatchIn(s)) Parse("media.content.seek", slots = mapOf("at" to "$v")) else null
+    }
+
+    private val ADD_STOP = listOf(
+        Regex("^(?:please )?(?:add|put|include|insert) (?:a (?:quick )?stop (?:at|for|in) )?(.+?) (?:as|to|in|into|on) (?:a |an |my |the |our )?(?:extra |next |quick )?(?:stop(?:over)?|route|way|trip|journey)$", opt),
+        Regex("^(?:zara |please )?(.+?) (?:ko |को )?(?:(?:ek |एक )?(?:stop|stopover|स्टॉप) (?:mein |me |par |ki tarah |में |पर )?|(?:raste|route|रास्ते|रूट) (?:mein |me |में ))(?:bhi |भी )?(?:add|jod\\w*|daal\\w*|dal\\w*|laga\\w*|जोड़\\S*|जोड\\S*|डाल\\S*|ऐड|एड).*$", opt),
+        Regex("^(?:raste|route|रास्ते|रूट) (?:mein|me|में) (?:ek stop |एक स्टॉप )?(.+?) (?:ko |को )?(?:bhi |भी )?(?:add|jod\\w*|daal\\w*|dal\\w*|जोड़\\S*|जोड\\S*|डाल\\S*).*$", opt))
+    fun addStop(said: String): Parse? {
+        val s = Text.fold(said).replace(Regex("[?!.,]"), " ").replace(Regex("\\s+"), " ").trim()
+        for (re in ADD_STOP) { val x = re.matchEntire(s)?.groupValues?.get(1)?.trim() ?: continue
+            if (x.isBlank() || x.split(' ').size > 5 || Names.noPlace(x) || Regex("^(?:a|an|one|ek|another|aur|और|एक|this|that|it|ye|yeh|wo|यह|वह|(?:a |one |ek )?(?:stop|note|reminder|song).*)$", opt).matches(x)) continue
+            return Parse("ivi.add_stop", slots = mapOf("place" to Names.tidy(x))) }
+        return null
+    }
+
+    /** Everyday wishes that name the thing without naming the command. */
+    private val WISHES = listOf(
+        "\\b(?:park\\w*|reversing)\\b.{0,24}\\b(?:distances?|gap|how (?:close|far|near)|kitna (?:paas|door|gap)|kitni (?:jagah|door))\\b|पार्क.{0,20}(?:गैप|कितना पास|कितनी जगह|कितनी दूर)" to "camera.view.parking",
+        "^(?!.*(?:\\b(?:rok\\w*|band|stop|off)\\b|रोक|बंद)).*\\b(?:prepare|ready|warm up|heat up|pre ?heat)\\b.{0,12}\\bbattery\\b|^(?!.*\\b(?:rok\\w*|band|stop|off)\\b).*\\bbattery (?:ko )?(?:taiyaa?r|garam|warm|ready)\\b|^(?!.*(?:रोक|बंद)).*बैटरी (?:को )?(?:तैयार|गरम|गर्म)" to "ev.precondition.on",
+        "\\b(?:rear|back|peeche ki|peeche wali|pichhli) (?:screen|display|tv)\\b|(?:पीछे|पिछली) (?:की |वाली )?स्क्रीन" to "media.app.rear_screen",
+        "\\b(?:lower back|lumbar|kamar)\\b.*\\b(?:support|seat|percent)\\b|\\bseat\\b.*\\b(?:lower back|lumbar|kamar)\\b|कमर.*(?:सपोर्ट|सीट)" to "seat.lumbar.set",
+        "\\b(?:screen|display|theme|background)\\b.*\\b(?:make it (?:black|dark)|kaal[aie]|black kar\\w*|dark kar\\w*)\\b|\\b(?:black|dark) (?:background|backgrounds|mode|theme)\\b|(?:स्क्रीन|डिस्प्ले).*(?:काल[ाी]|डार्क)" to "ui.dark",
+        "\\b(?:screen|display|theme|background)\\b.*\\b(?:make it (?:white|light|bright)|safed|white kar\\w*)\\b|\\b(?:white|light) (?:screen|background|display|mode)\\b|(?:स्क्रीन|डिस्प्ले).*सफ़?ेद" to "ui.light",
+        "\\b(?:the )?wash is (?:over|done|finished)\\b|\\b(?:gaadi|gadi|car) (?:dhul ga\\w+|dhul chuk\\w*|is washed)\\b|गाड़ी धुल (?:गई|गयी|चुकी)" to "security.carwash.off",
+        "\\b(?:clean|purify|freshen) (?:up )?the (?:cabin |inside )?air\\b|\\bhawa (?:ko )?(?:saaf|saf|clean) (?:kar\\w*|do)\\b|\\bair smells\\b.*\\bclean\\b|हवा (?:को )?साफ़? कर" to "hvac.air_purifier.on",
+        "\\b(?:silencer|exhaust)\\b.*\\b(?:view|picture|model|show|look|dikha\\w*)\\b|\\b(?:show|view|look at|see)\\b.*\\b(?:silencer|exhaust)\\b|(?:साइलेंसर|एग्जॉस्ट).*(?:व्यू|दिखा)" to "ice.view.exhaust_view",
+        "\\b(?:power|energy|bijli|electricity)\\b.{0,20}\\b(?:moving|flowing|going|flow|kaise ja|kahan ja|kidhar ja)\\w*\\b|\\bbattery se motor\\b|बैटरी से मोटर|(?:बिजली|पावर).{0,10}(?:कहाँ|कहां|कैसे|किधर) जा" to "ev.view.energy_flow",
+        "\\b(?:sunset|evening sun\\w*|evening light|shaam (?:ke|ki|jais\\w*)(?: \\w+)* (?:light|suraj))\\b|\\bsuraj jais\\w* light\\b|(?:शाम|सूरज|सनसेट).{0,16}लाइट" to "cabin.theme.sunset",
+        "\\b(?:calm\\w*|relax\\w*|sooth\\w*|shaant|shant|sukoon)\\b.{0,20}\\b(?:lights?|lighting|theme)\\b|(?:शांत|सुकून|रिलैक्स).{0,16}लाइट" to "cabin.theme.relax",
+        "\\b(?:sea|ocean|samundar|samudra)\\b.{0,24}\\b(?:lights?|theme|feel)\\b|(?:समुद्र|समंदर|ओशन).{0,16}(?:लाइट|थीम)" to "cabin.theme.ocean",
+        "\\b(?:lights?|lighting|theme|colou?rs?)\\b.{0,24}\\b(?:i (?:made|set up|created|chose)|(?:maine|khud|meri) (?:khud )?(?:banay\\w*|set k\\w*))\\b|\\bmeri banay\\w* (?:hui )?(?:light|theme)\\b|(?:मेरी|मैंने|खुद) (?:खुद )?बनाई.{0,10}(?:लाइट|थीम)|(?:लाइट|थीम).{0,16}(?:मैंने|खुद) (?:खुद )?बनाई" to "cabin.theme.custom",
+        "\\b(?:run|power|chala\\w*|use)\\b.{0,30}\\b(?:fridge|kettle|laptop|tv|drill|grinder|cooler|heater|camping)\\b.{0,24}\\b(?:car|gaadi|gadi)\\b|\\b(?:car|gaadi|gadi) se (?:fridge|kettle|laptop|tv|drill|bijli|bahar)\\b|गाड़ी से (?:फ्रिज|लैपटॉप|टीवी|केतली|बिजली)" to "ev.v2l.on",
+        "\\b(?:charg\\w*)\\b.{0,20}\\b(?:at night|overnight|off ?peak|when (?:power|electricity) is cheap)\\b|\\braat (?:ko|mein|me)\\b.{0,24}\\bcharg\\w*|रात (?:को|में).{0,20}चार्ज" to "ev.schedule.on",
+        "\\bseat (?:ko )?(?:thod[ai] )?(?:uthao|utha do|utha dijiye)\\b|सीट (?:को )?(?:थोड़ी )?उठा" to "seat.raise",
+        "\\b(?:seat|gadd[ae]|cushion)\\b.*\\b(?:gadd[ae]|cushion|base)\\b.*\\b(?:degrees?|tilt|jhuka\\w*)\\b|(?:गद्द[ाे]).*(?:डिग्री|झुका)" to "seat.tilt.set",
+        "\\b(?:take me|le chalo)\\b.*\\b(?:service|repair) (?:the |my )?(?:car|gaadi)\\b" to "ivi.service",
+        "^(?:so |hey |gem )?are you (?:a |an |really |actually )*(?:robot|human|person|real|ai|machine|computer|bot|alive)\\b" to "assistant.identity",
+        "\\b(?:push|move|slide|put|scoot) me (?:further |a (?:bit|little) )?back\\b" to "seat.back", "\\b(?:push|move|slide|bring|scoot) me (?:a (?:bit|little) )?(?:forward|closer|nearer|up front)\\b" to "seat.forward",
+        "\\bcharging (?:ka |ki |wala )?(?:schedule|timer|time table)\\b.*\\b(?:hata\\w*|band|bandh|cancel|off|remove|delete|clear)\\b|\\b(?:cancel|remove|delete|clear|turn off|stop) (?:the |my )?(?:charging schedule|scheduled charging|charging timer)\\b|चार्जिंग (?:का |की )?(?:शेड्यूल|टाइमर).*(?:हटा|बंद|कैंसल|रद्द)" to "ev.schedule.off",
+        "\\bba(?:c+h+)+[aeo]n? ke liye (?:\\w+ )?lock\\b(?! ?screen)|\\block\\b.{0,20}\\bfor (?:the |my )?(?:kids|children|child|baby)\\b|बच्चों के लिए (?:\\S+ )?लॉक" to "body.child_lock.on",
+        "\\b(?:want to|wanna|like to|let'?s|feel like|let me|can we|can i)\\b.{0,14}\\bwatch(?:ing)? (?:a |an |the |some )?(?:\\w+ )?(?:movies?|films?|videos?|shows?|series)\\b|\\b(?:movie|film|picture|video|web series|serial) (?:dekhn[aei] (?:hai|he|chahiye|thi)|dekhte hai\\w*|dekhein|laga (?:do|de|dijiye)|chala (?:do|de|dijiye))\\b|(?:मूवी|फ़?िल्म|वीडियो) (?:देखन[ाीे] (?:है|चाहिए)|देखते हैं|लगा दो|चला दो)" to "media.app.video",
+        "\\bplay (?:a |an |some |the )?(?:video |computer |car )?games?\\b|\\bgames? (?:khel\\w*|chala\\w*|laga\\w*|khol\\w*)\\b|गेम (?:खेल|चला|लगा|खोल)" to "media.app.arcade",
+        "\\b(?:into|entering|going (?:in|through|to|into)|about to (?:enter|go into)|at|andar|mein ja rah\\w*|ja rah\\w*|karwan\\w*) (?:a |the )?.{0,12}\\bcar ?wash\\b(?!.*\\b(?:find|nearest|where)\\b)|\\bcar ?wash (?:mein |me |ke (?:andar|liye) )?(?:ja rah\\w*|jaa rah\\w*|jaane wal\\w*|karwan\\w*)\\b" to "security.carwash.on",
+        "\\b(?:out of|left|leaving|done with|finished|through) (?:with )?(?:a |the )?car ?wash\\b|\\bcar ?wash (?:is )?(?:over|done|finished|ho gay[ai]|khatam|se (?:bahar|nikal)\\w*)\\b" to "security.carwash.off",
+        "\\b(?:head|sir|sar|hair) (?:is |is almost |almost |keeps )?(?:touch\\w*|hit\\w*|brush\\w*|against|lag|chhat|roof)\\b.{0,24}\\b(?:down|lower|neeche|niche|kam)\\b" to "seat.lower",
+        "\\b(?:lift|raise|pump|jack|bring) me up\\b|\\b(?:see|look) over the (?:steering |bonnet|hood|wheel|dash)\\w*" to "seat.raise",
+        "\\bseat\\b.{0,20}\\b(?:the way (?:i|it)|like (?:i had it|before)|my usual|how i like|jais[aei] (?:mujhe|main|pehle|hamesha))\\b" to "seat.memory.recall",
+        "\\b(?:where|kahan|kaha|kidhar)\\b.{0,40}\\b(?:servic\\w*|repair\\w*|theek kar\\w*)\\b|\\b(?:servic\\w*|repair)\\b.{0,16}\\b(?:kahan|kaha|kidhar)\\b|सर्विस(?:िंग)? कहाँ|सर्विस(?:िंग)? कहां|कहाँ.{0,20}(?:सर्विस|ठीक करव)" to "ivi.service",
+    ).map { (r, i) -> Regex(Text.pattern(r), opt) to i }
+    /** Said with a "no" or a "forget" in it, and still a wish. */
+    private val WISHES_WITH_NO = listOf(
+        "\\b(?:private|personal|niji)\\b.{0,24}\\b(?:mat dikha\\w*|chhupa\\w*|chupa\\w*|hide|hidden)\\b|\\b(?:hide|don'?t show|do not show|cover)\\b.{0,16}\\b(?:private|personal|my messages|my stuff)\\b|(?:प्राइवेट|निजी|पर्सनल).{0,20}(?:मत दिखा|छुपा|छिपा)" to "security.privacy.on",
+        "\\b(?:forget|forgot) to lock\\b.*\\b(?:do it|lock it|yourself|when|whenever)\\b|\\block karna bhool\\w*.*\\b(?:jaate|jaane|khud|lock)\\b|लॉक करना भूल.*(?:जाते|जाने|खुद|लॉक)" to "body.walkaway_lock.on",
+    ).map { (r, i) -> Regex(Text.pattern(r), opt) to i }
+    private val READ_LIGHT = Regex(Text.pattern("\\b(?:read|reading|padhn\\w*|padh\\w*)\\b.*\\b(?:lights?|lamp)\\b.*\\b(?:on|jala\\w*|chalu|laga\\w*)\\b|\\b(?:light|lamp)\\b.{0,20}\\bto read\\b|पढ़न.*लाइट.*(?:जला|चालू|लगा)"), opt)
+    private fun wishes(said: String): Parse? { val s = Text.fold(said).lowercase().replace(Regex("[?!.,;।]"), " ").replace(Regex("\\s+"), " ").trim()
+        WISHES_WITH_NO.firstOrNull { it.first.containsMatchIn(s) }?.let { return Parse(it.second) }
+        if (READ_LIGHT.containsMatchIn(s) && !Regex("\\b(?:off|band|bujha\\w*|don'?t|mat)\\b|बंद|बुझा|मत").containsMatchIn(s)) return Parse(if (Sense.theirs(s)) "cabin.light.pass_read.on" else "cabin.light.driver_read.on")
+        if (Regex("\\b(?:don'?t|do not|not|mat|nahi|kal|yesterday|last|remind|note|save|saved|yaad)\\b|मत|नहीं|याद|कल").containsMatchIn(s)) return null
+        val to = WISHES.firstOrNull { it.first.containsMatchIn(s) }?.second ?: return null
+        // The full command says which seat, which flow or which reading; the catalogue knows those better.
+        if (to.startsWith("seat.") && Regex("\\b(?:driver|passenger)\\b|ड्राइवर|पैसेंजर|यात्री").containsMatchIn(s) || Regex("\\bhybrid\\b|हाइब्रिड|\\btemperature\\b|तापमान").containsMatchIn(s)) return null
+        return Parse(to) }
+    /** "Har 5 second mein wiper chalao": how often, not when. */
+    private val EVERY = Regex("\\b(?:every|each|har) (?:\\S+ )?(?:\\d+|\\w+) (?:seconds?|secs?)\\b|हर \\S+ (?:सेकंड|सेकेंड)", opt)
+    private val NOW_AND_THEN = Regex("\\b(?:once in a while|(?:every )?now and then|now and again|occasionally|from time to time|ruk[ -]?ruk)\\b|रुक[ -]?रुक", opt)
+    private val WIPER = Regex("\\bwip(?:e|er|ers|ing)\\b|वाइपर", opt)
     fun early(n: Normalized): Parse? {
+        if (EVERY.containsMatchIn(n.raw) && WIPER.containsMatchIn(n.raw)) return Parse("wiper.interval.set")
+        if (NOW_AND_THEN.containsMatchIn(n.raw) && WIPER.containsMatchIn(n.raw)) return Parse(if (Sense.behind(n.raw)) "wiper.rear.intermittent" else "wiper.front.intermittent")
+        wishes(n.raw)?.let { return it }
+        source(n.raw)?.let { return it }; seek(n.raw)?.let { return it }; addStop(n.raw)?.let { return it }
         val s = TRAILING_POLITE.replace(n.light, "").ifBlank { n.light }
         if (Regex("\\b(?:what|how|why|kya|kyun|kaise)\\b|क्या|क्यों|कैसे").containsMatchIn(s)) return null
         val massage = MASSAGE.containsMatchIn(s)
@@ -106,7 +212,8 @@ object Rules {
             SEAT_COLD.containsMatchIn(s) -> Parse("seat.heat.on", zone = if (Regex("\\b(?:passenger|her|his)\\b", opt).containsMatchIn(s)) "passenger" else "driver")
             Regex("\\bmake it (?:\\S+ )?(?:freezing|ice cold|icy|chilly|cold|cool)\\b", opt).containsMatchIn(s) && n.quantities.isEmpty() -> Parse("hvac.relative.cooler")
             // "Feet are freezing, send the air down", "make it 25, I'm freezing": the request says more than the complaint.
-            SHIVER.containsMatchIn(s) && n.quantities.isEmpty() && !Regex("\\b(?:air|hawa|window|feet|foot|soles|toes|seat|steering)\\b|हवा|पैर|खिड़की", opt).containsMatchIn(s) -> Parse("comfort.cold")
+            // "It's freezing, blast the heat as high as it goes" says exactly what it wants.
+            SHIVER.containsMatchIn(s) && !Regex("\\b(?:blast|full|max\\w*|as high as|poor[ai]|all the way)\\b|पूर[ाी]|फुल", opt).containsMatchIn(s) && n.quantities.isEmpty() && !Regex("\\b(?:air|hawa|window|feet|foot|soles|toes|seat|steering)\\b|हवा|पैर|खिड़की", opt).containsMatchIn(s) -> Parse("comfort.cold")
             COOL_IT.matches(s) -> Parse("hvac.relative.cooler")
             DISLIKE.containsMatchIn(s) && s.length < 60 -> Parse("media.next")
             RAIN_OVER.matches(s) -> Parse("wiper.front.off")
@@ -602,7 +709,7 @@ object Rules {
         q = cleanQuery(q)
         LOUDNESS.matchEntire(q)?.let { return Parse(if (it.groupValues[1].isNotEmpty()) "media.volume_down" else "media.volume_up") }
         if (kind == "liked") q = "liked songs"
-        if (kind == "podcast" && q.isBlank()) q = "podcasts"
+        if (kind == "podcast") q = q.replace(Regex("^(?:about|on|ke baare (?:mein|me)) | (?:ke|par) (?:baare (?:mein|me))?$", opt), "").trim().ifBlank { "podcasts" }
         val slots = buildMap {
             provider?.let { put("provider", it) }
             if (q.isNotBlank() && !q.contains('{')) put("query", q)

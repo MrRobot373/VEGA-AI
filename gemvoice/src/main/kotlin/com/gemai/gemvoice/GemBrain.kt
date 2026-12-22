@@ -62,6 +62,7 @@ data class Reply(
 
 /** Everything the brain may touch outside itself. The app implements it; tests fake it. */
 interface BrainEnv {
+    companion object { /** What [play] returns when the song wasn't found and other music plays instead. */ const val OTHER_MUSIC = "?" }
     val car: GemCar
     /** Short code of the active vehicle, for example "GMS SE EV". */
     val vehicleCode: String
@@ -79,6 +80,7 @@ interface BrainEnv {
      * driver named (spotify, ytmusic, youtube, jiosaavn, amazonmusic, wynk, radio) or null, [kind] song, artist, album,
      * playlist, podcast or liked. Returns the app it went to ("Spotify"), "" for Gem's own player, or null when it failed.
      */
+    /** [OTHER_MUSIC] when it wasn't found and something else plays instead. */
     fun play(query: String?, provider: String?, kind: String): String? = if (media(if (query == null) "play" else "search", query = query)) "" else null
     /** Current media volume 0..100. */
     fun volume(): Int = 50
@@ -255,6 +257,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         } else if (TEST_TALK.containsMatchIn(Text.fold(spoken))) {
             pending = null
             say("Understood, I won't do anything.", "ठीक है, मैं कुछ नहीं करूँगी।", Kind.CHAT, intent = "assistant.chatter")
+        } else if (pending == null && UNDECIDED.containsMatchIn(Text.fold(spoken)) && n.quantities.isNotEmpty() && nlu.top(spoken)?.first?.let { isCarIntent(it) } == true) {
+            say("Which one do you mean?", "कौन सा, बताइए?", Kind.ASK, intent = "dialog.ask_what", expect = true)
         } else if (AMBIGUOUS.containsMatchIn(Text.fold(spoken)) && pending == null && nlu.top(spoken).let { it == null || it.second < 0.5 || it.first.startsWith("_") }) {
             say("Which one do you mean?", "कौन सा, बताइए?", Kind.ASK, intent = "dialog.ask_what", expect = true)
         } else turn(raw, n.tokens, lang)
@@ -358,12 +362,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             return null
         }
         // "Open the window, actually close it, forget it": the whole request was taken back.
-        if (TAKEN_BACK.containsMatchIn(f) && f.split(' ').size >= 3 && !Regex("\\b(?:but|instead|lekin|remind|note)\\b|लेकिन").containsMatchIn(f))
+        // "AC chalta rehne do" keeps the AC running; only a bare "rehne do" takes something back.
+        if (TAKEN_BACK.containsMatchIn(f) && !KEEP_SO.containsMatchIn(f) && f.split(' ').size >= 3 && !Regex("\\b(?:but|instead|lekin|remind|note)\\b|लेकिन").containsMatchIn(f))
             return if (TAKE_BACK.matches(f.lowercase()) && (undo != null && undoTurn == turnNo - 1 || lastReply?.intent in NAV_DONE || sosTurn >= turnNo - 2)) dialog(Parse("dialog.negated")) else say("Okay, I'll leave it.", "ठीक है, रहने देती हूँ।", Kind.CHAT, intent = "dialog.negated")
         // "Never mind the SOS", "cancel that defrost request", "don't play anything, just keep quiet": nothing to do.
         val keepQuiet = Regex("\\b(?:just|bas) (?:keep|stay|be) (?:quiet|silent)|\\b(?:just|bas) (?:relax|chill|leave it)|\\bchup(?:chap)? rehne do").containsMatchIn(f)
         if (Rules.isCap(f) || Rules.isNavDrop(f) || Rules.keepsAirOut(f)) return null
         if (lastReply?.intent == "ivi.send" && lastReply?.kind == Kind.ACTION && SEND_TALK.matches(f)) return null
+        // "Don't lock the doors by yourself", "don't draw more than ten amps": settings, said as a no.
+        if (nlu.top(spoken)?.let { (label, p) -> p >= 0.5 && (nlu.isSetting(label, spoken) || label == "ivi.reject" || label == "ivi.hangup") } == true) return null
         if (DROP_REQUEST.containsMatchIn(f) && (keepQuiet || !Regex("\\b(?:but|instead|just|only|rather|lekin|bas)\\b|,|बस|लेकिन").containsMatchIn(f)) && !Regex("\\b(?:forget to|let me forget|forget my|remind)\\b").containsMatchIn(f))
             return say("Okay, I won't.", "ठीक है, नहीं करूँगी।", Kind.CHAT, intent = "dialog.negated")
         return null
@@ -388,11 +395,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         reasonFirst(raw)?.let { return turn(it, Normalizer.normalize(it).tokens, lang) }
         equipped(raw)?.let { return it }
         later(raw)?.let { return it }
+        conditional(raw)?.let { return it }
         if (Text.fold(raw).startsWith("check ") && !isQuestion(raw, tokens)) stateByWords(raw)?.let { return it }
         if (CAL_ADD.containsMatchIn(Text.fold(raw)) && !isQuestion(raw, tokens)) return calendarAdd(raw)
-        if (CALENDAR.containsMatchIn(Text.fold(raw)) && !MESSAGING.containsMatchIn(Text.fold(raw)) && !Regex("\\b(?:remind|reminder|yaad|note|notes)\\b|याद|नोट").containsMatchIn(Text.fold(raw)) && !Regex("\\b(?:app|screen)\\b|ऐप|स्क्रीन").containsMatchIn(Text.fold(raw))) return agenda()
+        if (CALENDAR.containsMatchIn(Text.fold(raw)) && !Regex("charg|चार्ज").containsMatchIn(Text.fold(raw)) && !MESSAGING.containsMatchIn(Text.fold(raw)) && !Regex("\\b(?:remind|reminder|yaad|note|notes)\\b|याद|नोट").containsMatchIn(Text.fold(raw)) && !Regex("\\b(?:app|screen)\\b|ऐप|स्क्रीन").containsMatchIn(Text.fold(raw))) return agenda()
         chargeOrService(raw)?.let { return it }
-        manualTalk(raw)?.let { return it }
+        if (!PLAY_FIRST.containsMatchIn(raw.trim())) manualTalk(raw)?.let { return it }
+        fineReading(raw, tokens)?.let { return it }
+        // "Is there any other way to get there?": asked, but there is something to show.
+        nlu.top(raw)?.takeIf { it.second >= 0.7 && ONLY_SHOWS.matches(it.first) && !it.first.endsWith(".get") && it.first != "ivi.distance" && it.first != "ivi.eta" }?.let { (l, p) -> return execute(Parse(l, confidence = p, source = "model", lang = lang, text = raw), raw, tokens) }
         val folded = Text.fold(raw)
         // "Where is the spare tyre kept" is not a song request: playing music needs a word about music or playing.
         val parse = nlu.parse(raw).let { p -> if (p.source != "rules" && p.source != "names" && (p.intent.startsWith("media.content") || p.intent == "media.play" || p.intent == "media.resume") && !MEDIA_WORDS.containsMatchIn(folded)) Parse(Parse.UNKNOWN, confidence = 0.0, text = raw) else p }
@@ -410,6 +421,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (AT_HOME.containsMatchIn(folded) && !Regex("follow[ -]me").containsMatchIn(folded) && !HOME_OK.containsMatchIn(folded) && !isQuestion(raw, tokens))
             return say("I can only control this car, not things at home.", "मैं सिर्फ़ इस गाड़ी की चीज़ें चला सकती हूँ, घर की नहीं।", Kind.UNSUPPORTED, intent = "assistant.outofscope")
         if (story(folded) && !(parse.source == "rules" && parse.intent == "wiper.front.off") && !parse.isCompound && nlu.sure(parse) < 0.5) return listening(raw)
+        // "Petrol has become so expensive", "there is no good restaurant in this town": said, not asked.
+        if (parse.intent.startsWith("ivi.") && A_REMARK.containsMatchIn(folded.trim()) && !isQuestion(raw, tokens)) return listening(raw)
         // "No parking here", "no signal": a remark. ("No music" and "no AC" were understood above.)
         if (NO_REMARK.containsMatchIn(folded.trim()) && parse.source != "rules" && !OFF_WORD.containsMatchIn(parse.intent)) return listening(raw)
         // Reporting or joking is not a request ("I love open windows in winter, said no one").
@@ -425,7 +438,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (OUT_OF_SCOPE.containsMatchIn(folded) && !(correcting && lastDone?.intent?.startsWith("note.") == true) && !parse.intent.startsWith("note.") && parse.intent != "ivi.send" && parse.intent != "ivi.reminder" && !Regex("remind|yaad|note").containsMatchIn(folded))
             return say("I can't do that from the car. I can navigate to a restaurant or a shop if you like.", "यह मैं कार से नहीं कर सकती। चाहें तो किसी रेस्टोरेंट या दुकान का रास्ता बता दूँ।", Kind.UNSUPPORTED, intent = "assistant.outofscope")
         // Plain status questions are answered from the car's live state.
-        if (!((parse.intent.endsWith(".get") || parse.intent == "media.now_playing") && parse.confidence >= 0.6 && !parse.isUnknown)) liveFact(raw, tokens)?.let { subjectOf(parse)?.let { p -> lastSubject = p }; return it }
+        if (!((parse.intent.endsWith(".get") || parse.intent == "media.now_playing") && parse.confidence >= 0.6 && !parse.isUnknown) && !(parse.source == "rules" && parse.intent in setOf("ivi.service", "ev.view.energy_flow"))) liveFact(raw, tokens)?.let { subjectOf(parse)?.let { p -> lastSubject = p }; return it }
         // "The boot is open": somebody noticed, nobody asked for it to be opened again.
         if (IT_IS.matches(folded.trim().trimEnd('.', '!')) && !parse.isUnknown && isCarIntent(parse.intent) && !parse.intent.endsWith(".get")) {
             (stateByWords(raw) ?: STATUS_OF.entries.firstOrNull { parse.intent.startsWith(it.key) }?.let { state(Parse(it.value, zone = parse.zone, lang = parse.lang), raw, tokens) })?.let { subjectOf(parse)?.let { p -> lastSubject = p }; return it }
@@ -441,10 +454,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (lastReply?.intent == "media.pause" && CARRY_ON.matches(folded.trim().trimEnd('.', '!'))) return execute(Parse("media.resume", text = raw), raw, tokens)
         followUp(raw, tokens, parse)?.let { return it }
         // Not clearly one thing as a whole: a reason with a request behind it?
-        if ((parse.isUnknown || parse.confirm || nlu.sure(parse) < 0.6) && !isQuestion(raw, tokens)) reasoned(raw, parse)?.let { return it }
+        if (parse.source != "rules" && (parse.isUnknown || parse.confirm || nlu.sure(parse) < 0.6) && !isQuestion(raw, tokens)) reasoned(raw, parse)?.let { return it }
 
         // "How do I get to Marine Drive?", "can we listen to Bohemian Rhapsody?": asked as a question, meant as a request.
-        val question = isQuestion(raw, tokens) && parse.source != "names" && !((parse.source == "grammar" || parse.source.contains("model")) && !parse.intent.endsWith(".get") && POLITE.containsMatchIn(Text.fold(raw)))
+        val question = isQuestion(raw, tokens) && parse.source != "names" && !(parse.intent.startsWith("media.content") && PLAY_FIRST.containsMatchIn(raw.trim())) && !(parse.source == "rules" && parse.intent == "ivi.service") && !((parse.source == "grammar" || parse.source.contains("model")) && !parse.intent.endsWith(".get") && POLITE.containsMatchIn(Text.fold(raw)))
         if (!question && (parse.isUnknown || parse.confirm)) vague(raw)?.let { return it }
         val mq = manualQuery(raw, tokens)
         // "Why…", "what's the difference…", "suggest…": these want an explanation, not a reading or a command. An AI model
@@ -495,6 +508,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             parse.isCompound -> compound(parse)
             parse.isUnknown -> unknown(raw, tokens)
             parse.slots["missing"] == "true" -> fillIn(parse, raw, tokens)
+            // Showing something is no risk: better a wrong screen than a question about it.
+            parse.confirm && parse.confidence >= 0.3 && (ONLY_SHOWS.matches(parse.intent) || parse.intent in setOf("media.next", "media.previous", "media.pause")) -> execute(parse.copy(confirm = false), raw, tokens)
+            // Nothing to charge on a petrol car: say so instead of making sure.
+            parse.confirm && parse.intent.startsWith("ev.") && env.powertrain != "EV" -> execute(parse.copy(confirm = false), raw, tokens)
             parse.confirm -> askToConfirm(parse)
             // Heard through noise or by the offline ear: a window, a door or a call needs two readings that agree, or a yes.
             unsureHearing && !parse.isCompound && RISKY.any { parse.intent.startsWith(it) } && !parse.intent.endsWith(".get") && !nlu.agreed(parse) -> {
@@ -529,15 +546,21 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (pending != null || isQuestion(raw, emptyList()) || raw.trimEnd().endsWith("?")) return null
         val cuts = com.gemai.gemvoice.nlu.Clauses.requests(raw).ifEmpty { return null }
         // Clear as it stands ("peeche ki doors par child lock laga do"): cutting it could only change what it means.
-        val whole = nlu.parse(raw); val clear = !whole.isUnknown && !whole.isCompound && !whole.confirm && nlu.agreed(whole) && nlu.sure(whole) >= 0.65
+        val whole = nlu.parse(raw); val clear = !whole.isUnknown && !whole.isCompound && !whole.confirm && (whole.source == "rules" && !whole.intent.startsWith("comfort.") || nlu.agreed(whole) && nlu.sure(whole) >= 0.65)
         for ((head, tail) in cuts) {
             val h = Text.fold(head); val t = Text.fold(tail)
             if (!com.gemai.gemvoice.nlu.Clauses.isStatement(h) || story(h) || AT_HOME.containsMatchIn(t) || NOT_A_COMMAND.containsMatchIn(t)) continue
             if (lastAction != null && (PRONOUN_FLIP.matches(t) || BARE_FLIP.matches(t))) return tail
+            // "…, not asking for directions now": what it is not about.
+            if (t.startsWith("not ")) continue
             val p = nlu.parse(tail)
             if (p.intent == "ivi.destination" && p.slots.values.none { it.isNotBlank() }) continue // "lal qila jaana hai, rasta lagao": the first half says where
             if (p.isUnknown || p.confirm || p.slots["missing"] == "true" || p.intent.endsWith(".get") || p.intent.startsWith("dialog.") || p.intent.startsWith("assistant.") || p.intent.startsWith("comfort.")) continue
             if (clear && !p.isCompound && p.intent != whole.intent) continue
+            // "Peeche ka sheesha ganda hai, paani maaro": the first half says which glass.
+            if (!p.isCompound && p.intent != whole.intent && nlu.top(raw)?.let { (l, sure) -> sure >= 0.6 && l != p.intent && l == whole.intent && l.substringBefore('.') == p.intent.substringBefore('.') } == true) continue
+            // "My brother has a new car | with a sunroof": the second half only names it.
+            if (p.source != "rules" && !p.isCompound && !nlu.asks(tail)) continue
             if (p.isCompound || p.source == "rules" || nlu.agreed(p) && nlu.sure(p) >= 0.5) return tail
         }
         return null
@@ -645,6 +668,26 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return listOf(".open", ".on", ".lock").map { base + it }.firstOrNull { i -> nlu.entries.any { it.intent == i } }?.let { p.copy(intent = it, quantities = emptyList(), confirm = false) }
     }
 
+    /**
+     * "Is the big battery getting hot?", "trip B kitna hua": which of the car's many readings is meant is a matter of
+     * wording, and the model knows it better than a list of words ("battery" alone would always be the charge level).
+     */
+    private fun fineReading(raw: String, tokens: List<String>): Reply? {
+        val (label, p) = com.gemai.gemvoice.nlu.Readings.of(raw, env.powertrain == "EV")?.let { it to 0.8 } ?: nlu.top(raw)?.takeIf { it.second >= 0.6 && FINE_READING.matches(it.first) } ?: return null
+        // "Brake pad minimum thickness", "which brake fluid": a specification, which is the manual's to give.
+        if (label in setOf("status.brake_pad.get", "status.brake_fluid.get", "status.battery12.get") && SPEC_WORDS.any { it in Text.fold(raw).split(' ') }) return null
+        // "How's the battery holding up" is about the one that drives the car; "switch to sport mode" asks for nothing to be read out.
+        if (label in setOf("status.battery12.get", "ev.12v.get") && env.powertrain == "EV" && !com.gemai.gemvoice.nlu.Readings.smallBattery(raw)) return null
+        if (Regex("^(?:please )?(?:switch|set|change|put|turn|go|open|close|lock|unlock|start|stop|select)\\b", RegexOption.IGNORE_CASE).containsMatchIn(raw.trim())) return null
+        if (label == "ivi.distance") return navigation(Parse(label, text = raw), raw)
+        return state(Parse(label, confidence = p, source = "reading", lang = Normalizer.normalize(raw).lang, text = raw), raw, tokens)
+    }
+    private val A_REMARK = Regex("^(?:there (?:is|are|was|were)n?'?t? (?:no|not|any)\\b(?!.*\\b(?:find|look|search)\\b)|\\w+ ne kaha)|\\b(?:petrol|diesel|fuel|cng|bijli|electricity|gas)\\b.*\\b(?:mehng\\w*|expensive|costly|prices?|rates?)\\b(?!.*\\b(?:find|dhundh?o|nearest|cheapest|sabse)\\b)|(?:पेट्रोल|डीजल|सीएनजी|बिजली).*(?:महंग|मंहग|दाम|रेट)", RegexOption.IGNORE_CASE)
+    private val ENDS_IN_ORDER = Regex("\\b(?:ghatao|badhao|kam karo|band karo|kholo|chalao|bajao|lagao|hatao|jalao|bujhao)\\s*[.!]*$|(?:घटाओ|बढाओ|कम करो|बंद करो|खोलो|चलाओ|बजाओ|लगाओ|हटाओ|जलाओ|बुझाओ)\\s*[.!]*$", RegexOption.IGNORE_CASE)
+    private val PLAY_FIRST = Regex("^(?:please |can you |could you )?(?:play|put on|start playing)\\b", RegexOption.IGNORE_CASE)
+    private val ONLY_SHOWS = Regex("ivi\\.(?:alternate|overview|traffic|distance|eta)|ui\\.(?:interior|exterior|top|rear|reset_camera|xray)|ev\\.view\\..+|ice\\.view\\..+|camera\\.view\\..+|.+\\.get")
+    private val FINE_READING = Regex("ev\\.(?!soc|range|charging|limit).+\\.get|ice\\.(?!fuel_level|petrol_level|fuel_range|economy).+\\.get|status\\.(?:trip_a|trip_b|trip_time|odometer|abs|esc|airbag|brake_fluid|brake_pad|parking_brake|battery12|gear|drive_mode|occupancy|ota|software|trailer|vin)\\.get|hvac\\.(?:humidity|air_quality|filter)\\.get|washer\\.level\\.get|mirror\\.status\\.get|security\\.key\\.get")
+
     /** Status questions recognised by their words, whatever the command engine guessed. */
     private fun stateByWords(raw: String): Reply? {
         if (requested(raw)) return null
@@ -659,7 +702,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 !any("capacity", "type", "grade", "octane", "ron", "which", "kaunsa") -> fuel()
             any("range", "रेंज", "kitna chalegi", "kitni door", "how far") && !any("rated") && !ROUTE_Q.containsMatchIn(w) ->
                 if (env.powertrain == "EV") state(Parse("ev.soc.get"), raw, emptyList()) else fuel()
-            any("tyre pressure", "tire pressure", "टायर प्रेशर", "air pressure", "hawa") ||
+            any("tyre pressure", "tire pressure", "टायर प्रेशर", "air pressure", "hawa") && !any("andar", "cabin", "saaf", "bahar", "thand", "garam", "fresh", "taaz", "अंदर", "साफ", "बाहर") ||
                 any("tyre", "tyres", "tire", "tires", "टायर") && w.trimStart().startsWith("check") && any("flat", "air", "fine", "ok") || any("tyre", "tyres", "tire", "tires", "टायर") && !any("size", "rim", "rotat", "replace", "change", "which", "type", "spare", "flat", "puncture", "brand", "wear", "tread") ->
                 state(Parse("status.tpms.get"), raw, emptyList())
             any("temperature", "temp", "hot", "cold", "garmi", "thand", "तापमान", "गर्मी", "ठंड") && any("outside", "bahar", "baahar", "बाहर", "outdoor") -> state(Parse("hvac.outside_temp.get"), raw, emptyList())
@@ -687,7 +730,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val asks = raw.trim().endsWith("?") || any("kya ", "क्या", "batao", "bata do", "बताएं", "बताओ", "बताइए", "batayein", "bataiye", "tell me", "check whether", "check if", "jankari", "bas bolkar", "answer this", "hai ya", "है या", "ya nahi", "or is", "or not", "is it", "are the", "is the", "is my", "which mode", "kaun se", "kaunse", "कौन से", "kitne", "कितने", "do i have", "hai kya", "hain kya", "tell me if", "am i", "which ", "are any", "any door")
         val imperative = Regex("^\\s*(?:please |gem |hey gem )?(?:can you |could you |would you |will you )(?!tell|say|check|let me know)").containsMatchIn(f.lowercase()) ||
             Regex("^\\s*(?:open|close|turn|set|put|switch|start|stop|make|kholo|band|chalu)\\b").containsMatchIn(f.lowercase())
-        if (requested(raw)) return null
+        if (requested(raw) || ENDS_IN_ORDER.containsMatchIn(f)) return null
         if (!(asks || YES_NO.containsMatchIn(" $f ") && !DO_IT.containsMatchIn(f) || isQuestion(raw, tokens) || any("anything wrong", "kuch gadbad", "koi problem", "koi kharabi", "warning light", "jal raha", "jal rahi")) || imperative) return null
         val c = s
         fun ans(en: String, hi: String, screen: String = "car") = say(en, hi, Kind.ANSWER, Tier.RULES, "status.live", screen)
@@ -748,7 +791,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             any("airflow", "air flow", "air directed", "hawa kidhar", "hawa kahan") ->
                 ans("Air is going to " + listOfNotNull("the face".takeIf { c.comfort.airFace }, "the feet".takeIf { c.comfort.airFeet }, "the windscreen".takeIf { c.comfort.airWindshield }).ifEmpty { listOf("auto") }.joinToString(" and ") + ".", "हवा की दिशा सेट है।", "climate")
             any("ac", "a/c", "एसी") && any("chal raha", "chal rahi", "chalu", "चल रहा", "चालू", "on hai", "running") && !any("temperature", "temp", "degree") -> state(Parse("hvac.ac.get"), raw, tokens)
-            any("ac", "a/c", "एसी") && any("cold enough", "thanda", "cool enough", "ठंडा") ->
+            any("ac", "a/c", "एसी", "air con") && any("cold enough", "warm enough", "thanda", "cool enough", "ठंडा") ->
                 ans("The A/C is ${if (c.climate.ac) "on" else "off"} and set to ${c.climate.driverTemp.fmt()} degrees. Say cooler if you want it colder.", "एसी ${if (c.climate.ac) "चालू" else "बंद"} है, ${c.climate.driverTemp.fmt()} डिग्री पर।", "climate")
             else -> null
         }
@@ -757,7 +800,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     /** "How long does it take to charge?" and "how often should I service it?": answered from the manual's own tables. */
     private fun chargeOrService(raw: String): Reply? {
         val l = Text.fold(Loanwords.toLatin(Text.fold(raw)).first) + " " + Text.fold(raw)
-        if (SERVICE_WHEN.containsMatchIn(l)) env.manual.answer("maintenance schedule")?.let { return manualFrom(it, "maintenance schedule") }
+        if (SERVICE_WHEN.containsMatchIn(l) && !Regex("\\b(?:where|kahan|kaha|kidhar|centre|center|nearest|nearby)\\b|कहाँ|कहां|सेंटर").containsMatchIn(l)) env.manual.answer("maintenance schedule")?.let { return manualFrom(it, "maintenance schedule") }
         if (!CHARGE_TIME.containsMatchIn(l)) return null
         if (env.powertrain != "EV") return say("This ${env.vehicleCode} runs on petrol, so there's nothing to charge: a full tank takes about five minutes.",
             "यह ${env.vehicleCode} पेट्रोल गाड़ी है, इसे चार्ज नहीं करना पड़ता।", Kind.ANSWER, Tier.MANUAL, "manual.answer")
@@ -798,9 +841,18 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return OPEN.any { " $it " in l }
     }
 
+    private val WISHES_IT = Regex("^(?:(?:please|hey|gem|ok|okay|so|and)[ ,]+)*(?:don'?t|do not|never|make|let|have|get|keep|put|turn|switch|set|open|close|shut|lock|unlock|fold|manage|start|stop|show|light|warm|cool|heat|i want|i'?d like|i would like|we want)\\b", RegexOption.IGNORE_CASE)
     private fun isQuestion(raw: String, tokens: List<String>): Boolean {
         val l = " " + Text.fold(raw).replace("'s ", " is ") + " " + Loanwords.toLatin(Text.fold(raw)).first + " "
-        if (requested(raw)) return false
+        if (requested(raw) || PLAY_FIRST.containsMatchIn(raw.trim()) && !raw.trim().endsWith("?")) return false
+        // "Itna tez kyun hai, awaaz ghatao": it ends in an order, whatever was asked before that.
+        if (ENDS_IN_ORDER.containsMatchIn(Text.fold(raw)) && !howTo(raw)) return false
+        // "Make the door handles come out when I arrive": the "when" is part of the wish.
+        if (WISHES_IT.containsMatchIn(Text.fold(raw)) && !raw.trim().endsWith("?") && nlu.top(raw)?.let { (label, p) -> p >= 0.5 && (isCarIntent(label) || label.startsWith("ivi.")) && !label.endsWith(".get") } == true) return false
+        // "When I step away from the car don't lock it": a setting, whatever word it starts with.
+        if (!raw.trim().endsWith("?") && nlu.top(raw)?.let { it.second >= 0.5 && nlu.isSetting(it.first, raw) } == true) return false
+        // "Where's my car?" is asked for the car to show itself.
+        if (nlu.top(raw)?.let { it.first == "body.locate" && it.second >= 0.6 } == true) return false
         if (YES_NO.containsMatchIn(l) && !DO_IT.containsMatchIn(l)) return true
         if (Regex("\\b(?:ho gaya|ho gayi|ho gaye|hua|hui|kar diya|kar di|band hai|lock hai|khula hai|on hai|off hai) (?:na|kya|naa)$|(?:हो गया|हो गई|हो गयी|हुआ|कर दिया) (?:ना|क्या)$").containsMatchIn(l.trim())) return true
         return raw.trim().endsWith("?") || QUESTION.any { " $it " in l } || l.trimStart().let { s -> QUESTION_START.any { s.startsWith("$it ") } }
@@ -838,7 +890,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         Regex("(Charge port|Headlights|Display|Climate) (closed|open|on auto|set to dark|set to light)").matchEntire(first)?.let { m -> val (x, how) = m.destructured; return "The ${x.lowercase()} ${be(x)} already $how." }
         Regex("(Opening|Closing) (.+)").matchEntire(first)?.let { m -> val x = m.groupValues[2]; if (Regex(" (?:to|a|by) ").containsMatchIn(" $x ")) return null
             return "${x.replaceFirstChar { it.uppercase() }} ${be(x)} already ${if (m.groupValues[1] == "Opening") "open" else "closed"}." }
-        Regex("([A-Z][A-Za-z/ ]{1,40}) (on|off)").matchEntire(first)?.let { m -> val x = m.groupValues[1]; return "${if (x == "A/C") "The A/C" else x} ${be(x)} already ${m.groupValues[2]}." }
+        Regex("([A-Z][A-Za-z/ -]{1,40}) (on|off)").matchEntire(first)?.let { m -> val x = m.groupValues[1]; return "${if (x == "A/C") "The A/C" else x} ${be(x)} already ${m.groupValues[2]}." }
         Regex("(Locked|Unlocked)").matchEntire(first)?.let { return "The car is already ${first.lowercase()}." }
         Regex("Temperature set to (.+)").matchEntire(first)?.let { return "It's already set to ${it.groupValues[1]}." }
         Regex("Fan speed (\\d+)").matchEntire(first)?.let { return "The fan is already on speed ${it.groupValues[1]}." }
@@ -1189,6 +1241,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (nlu.isBare(raw)) return say("What should I ${if (Regex("\\b(?:off|band|close|stop|shut)\\b|बंद").containsMatchIn(Text.fold(raw))) "turn off or close" else "do that to"}?", "किसे?", Kind.ASK, intent = "dialog.ask_what", expect = true)
         vague(raw)?.let { return it }
         manualReply(raw, tokens)?.let { return it }
+        // "मैं अभी आया, एसी बंद मत करना": whatever it was about, it is not to be done.
+        if (!isQuestion(raw, tokens) && Regex("(?:^|\\s)(?:mat|मत) \\S+|^(?:please )?(?:don'?t|do not) (?!know|think|like|have|care|worry|mind)\\w+", RegexOption.IGNORE_CASE).containsMatchIn(Text.fold(raw))) return dialog(Parse("dialog.negated"))
+        // Most likely something for the manual, if the model isn't sure of it: a near answer beats none.
+        if (nlu.top(raw)?.first == com.gemai.gemvoice.nlu.IntentModel.MANUAL && isQuestion(raw, tokens)) env.manual.loose(manualQuery(raw, tokens))?.let { return manualFrom(it, manualQuery(raw, tokens)) }
         offer(raw)?.let { return it }
         return say(
             "I'm not sure about that one yet.",
@@ -1197,10 +1253,29 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         ).copy(needsAi = true, aiContext = aiContext(raw))
     }
 
+    /**
+     * "If it rains, close the windows": Gem can't watch for that, but it can say so and offer to do it now. ("Lock the car
+     * when I walk away" is a feature the model knows; "if possible" and "if you can" are only manners.)
+     */
+    private fun conditional(raw: String): Reply? {
+        val f = Text.fold(raw).trim().trimEnd('.', '!', '?')
+        val m = CONDITION.find(f) ?: return null
+        val (cond, command) = m.groupValues.drop(1).filter { it.isNotEmpty() }.takeIf { it.size == 2 } ?: return null
+        if (cond.split(' ').size < 2 || Regex("\\b(?:you|possible|sake|sakt[ei]|mind|okay|ok|zaroorat|need)\\b|सक|संभव|ज़रूरत|जरूरत", RegexOption.IGNORE_CASE).containsMatchIn(cond)) return null
+        nlu.top(raw)?.let { (label, p) -> if (p >= 0.5 && !label.startsWith("_") && label != "routine.conditional") return null }
+        val p = nlu.parse(command)
+        if (p.isUnknown || p.confirm || p.isCompound || p.confidence < 0.6 || p.needsZone || !(isCarIntent(p.intent) || p.intent == "media.pause" || p.intent == "media.mute") || p.intent.endsWith(".get")) return null
+        pending = Pending.Suggest(p, ttl())
+        return say("I can't watch for that yet, but I can do it now. Shall I ${choiceName(p, Lang.EN)}?", "मैं इसका इंतज़ार अभी नहीं कर सकती, पर अभी कर सकती हूँ: ${choiceName(p, Lang.HI)}?", Kind.ASK, intent = "routine.conditional", expect = true)
+    }
+    private val CONDITION = Regex("^(?:please )?(?:if|when(?! (?:should|do|does|did|can|could|is|are|was|were|will|would|to|must)\\b)|whenever|as soon as) (.+?)(?:, (?:then )?| then | (?=(?:please |automatically )?(?:close|open|turn|switch|start|stop|lock|unlock|shut|put|set|roll|fold|pause|mute)\\b))(.+)$|^(?:agar|jab|jaise hi) (.+?)(?:, (?:to |tab )?| (?:to|tab) )(.+)$|^(?:अगर|जब|जैसे ही) (.+?)(?:, (?:तो |तब )?| (?:तो|तब) )(.+)$", RegexOption.IGNORE_CASE)
+
     /** "Turn off the AC in five minutes", "दस मिनट बाद खिड़की बंद कर देना": the command is kept and run then. */
     private fun later(raw: String): Reply? {
         val f = " " + Text.fold(raw) + " "
         if (Regex("\\b(?:remind|reminder|yaad|alarm|wake|navigate|reach|eta|charge|charging|ready|leave)\\b|याद|रिमाइंडर|अलार्म|चार्ज").containsMatchIn(f) || isQuestion(raw, emptyList())) return null
+        // "Har 5 second mein wiper chalao" is how often, "gaana 1 minute par le jao" is where in the song: neither is a delay.
+        if (Regex("\\b(?:every|har|each)\\b|हर ").containsMatchIn(f) || Rules.seek(raw) != null) return null
         if (story(f.trim()) || Regex("\\b(?:since|last|past|ago|pichhl[aei]|pichl[aei]|pehle|for the)\\b|पिछले|पहले").containsMatchIn(f)) return null
         val m = DELAY.find(f) ?: return null
         val command = f.removeRange(m.range).replace(Regex("\\s+"), " ").trim().ifBlank { return null }
@@ -1503,7 +1578,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (p.needsZone && (i.startsWith("window.") || i.startsWith("body.door")) && ALL_WORDS.any { " $it " in " " + Text.fold(p.text.ifBlank { raw }) + " " } ||
             p.needsZone && Regex("\\b(windows|doors)\\b|खिड़कियाँ|खिड़कियां|दरवाज़े|दरवाजे|\\bdarwaaz?ze\\b|\\bdarwaze\\b").containsMatchIn(Text.fold(p.text.ifBlank { raw })))
             return execute(p.copy(zone = "all", needsZone = false), raw, tokens)
-        if (p.needsZone) {
+        if (p.needsZone && !HAND_ONLY.containsMatchIn(i)) {
             pending = Pending.Zone(p, ttl())
             return when {
                 i.startsWith("window.") -> say("Which window? Driver, passenger, rear, or all of them?", "कौन सी खिड़की? ड्राइवर, पैसेंजर, पीछे वाली, या सभी?", Kind.ASK, expect = true, intent = i)
@@ -1548,6 +1623,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     }
 
     private fun isCarIntent(i: String) = CAR_PREFIXES.any { i.startsWith(it) }
+    /** Not moved by voice on any seat, so there is no point in asking which one. */
+    private val HAND_ONLY = Regex("^seat\\.(?:raise|lower|height|tilt|lumbar|headrest|massage|fold|unfold)")
+    /** What Gem understood but can't do: it says what, so the driver knows it was heard right. */
+    private fun cant(p: Parse): Reply {
+        val what = nlu.describe(p, Lang.EN).takeIf { it != p.intent } ?: return notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", p.intent)
+        return notHere("I can't $what from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती: ${nlu.describe(p, Lang.HI)}।", p.intent)
+    }
+    /** "Shall I …?", with yes doing [then]. */
+    private fun offerInstead(then: Parse, en: String, hi: String, i: String): Reply { pending = Pending.Suggest(then, ttl()); return say(en, hi, Kind.ASK, intent = i, expect = true) }
 
     private fun done(o: Outcome, en: String, hi: String, screen: String?, intent: String, before: CarState? = null, undoFn: (() -> Outcome)? = null): Reply =
         when (o) {
@@ -1834,6 +1918,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val c = s
         settings(p)?.let { return it }
         return when {
+            i.startsWith("ev.") && env.powertrain != "EV" -> lacks("plug-in charging", "प्लग-इन चार्जिंग", i)
             // ---------------------------------------------------------- body & access
             i == "body.lock.lock" -> done(car.setLocked(true), "Locked.", "गाड़ी लॉक कर दी।", "car", i, undoFn = { car.setLocked(false) })
             i == "body.lock.unlock" -> done(car.setLocked(false), "Unlocked.", "गाड़ी अनलॉक कर दी।", "car", i, undoFn = { car.setLocked(true) })
@@ -1845,29 +1930,36 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 else done(car.setFrunkOpen(true), "Opening the front trunk.", "फ्रंट ट्रंक खोल रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(false) })
             i == "body.frunk.close" || i == "body.hood.close" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
                 else done(car.setFrunkOpen(false), "Closing the front trunk.", "फ्रंट ट्रंक बंद कर रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(true) })
-            i == "body.charge_flap.open" || i == "ev.connector_lock.unlock" -> if (!env.has("charge_port")) lacks("a charge port", "चार्ज पोर्ट", i)
+            // The cable's own lock isn't ours to move; the flap must not close on a cable, or open for it.
+            i.startsWith("ev.connector_lock.") -> if (env.powertrain != "EV") lacks("a charge port", "चार्ज पोर्ट", i)
+                else if (i.endsWith("unlock") && c.energy.charging) offerInstead(Parse("ev.charging.off"), "The cable stays locked while the car is charging. Shall I stop charging?", "चार्जिंग के दौरान केबल लॉक रहती है। चार्जिंग रोक दूँ?", i) else cant(p)
+            i == "body.charge_flap.open" -> if (!env.has("charge_port")) lacks("a charge port", "चार्ज पोर्ट", i)
                 else done(car.setChargePortOpen(true), "Charge port open.", "चार्ज पोर्ट खोल दिया।", "car", i, undoFn = { car.setChargePortOpen(false) })
-            i == "body.charge_flap.close" || i == "ev.connector_lock.lock" -> done(car.setChargePortOpen(false), "Charge port closed.", "चार्ज पोर्ट बंद कर दिया।", "car", i, undoFn = { car.setChargePortOpen(true) })
+            i == "body.charge_flap.close" -> done(car.setChargePortOpen(false), "Charge port closed.", "चार्ज पोर्ट बंद कर दिया।", "car", i, undoFn = { car.setChargePortOpen(true) })
             i == "body.fuel_flap.open" || i == "body.fuel_flap.close" || i.startsWith("cng.fill_flap") ->
                 if (env.powertrain == "EV") {
                     pending = Pending.Suggest(Parse(if (i.endsWith("open")) "body.charge_flap.open" else "body.charge_flap.close"), ttl())
                     say("This ${env.vehicleCode} is fully electric, so it has a charge port instead of a fuel door. Shall I ${if (i.endsWith("open")) "open" else "close"} the charge port?",
                         "यह ${env.vehicleCode} पूरी तरह इलेक्ट्रिक है, इसमें फ्यूल ढक्कन की जगह चार्ज पोर्ट है। चार्ज पोर्ट ${if (i.endsWith("open")) "खोल" else "बंद कर"} दूँ?", Kind.ASK, intent = i, expect = true)
                 } else notHere("The fuel door opens when you press it with the car unlocked.", "गाड़ी अनलॉक हो तो फ्यूल ढक्कन दबाने पर खुल जाता है।", i)
-            i == "body.sunroof.open" || i == "body.sunshade.open" -> if (!env.has("sunroof")) lacks("an opening sunroof", "खुलने वाली सनरूफ", i)
+            i.startsWith("body.sunshade.") -> if (i.endsWith("close") && c.body.sunroofOpen) offerInstead(Parse("body.sunroof.close"), "I can't move the sun blind from here yet, but the sunroof is open. Shall I close it?", "सन ब्लाइंड मैं यहाँ से नहीं चला सकती, पर सनरूफ खुला है। बंद कर दूँ?", i) else cant(p)
+            i == "body.sunroof.open" -> if (!env.has("sunroof")) lacks("an opening sunroof", "खुलने वाली सनरूफ", i)
                 else done(car.setSunroofOpen(true), "Opening the sunroof.", "सनरूफ खोल रही हूँ।", "cabin", i, undoFn = { car.setSunroofOpen(false) })
-            i == "body.sunroof.close" || i == "body.sunshade.close" -> if (!env.has("sunroof")) lacks("an opening sunroof", "खुलने वाली सनरूफ", i)
+            i == "body.sunroof.close" -> if (!env.has("sunroof")) lacks("an opening sunroof", "खुलने वाली सनरूफ", i)
                 else done(car.setSunroofOpen(false), "Closing the sunroof.", "सनरूफ बंद कर रही हूँ।", "cabin", i, undoFn = { car.setSunroofOpen(true) })
             i == "body.child_lock.on" -> if (!env.has("child_lock")) lacks("electronic child locks", "इलेक्ट्रॉनिक चाइल्ड लॉक", i)
                 else done(car.setChildLock(true), "Child locks on for the rear doors and windows.", "पीछे के दरवाज़ों और खिड़कियों पर चाइल्ड लॉक लगा दिया।", "cabin", i, undoFn = { car.setChildLock(false) })
             i == "body.child_lock.off" -> done(car.setChildLock(false), "Child locks off.", "चाइल्ड लॉक हटा दिया।", "cabin", i, undoFn = { car.setChildLock(true) })
             i == "body.horn" -> say("I can't sound the horn by voice; it stays under your hand. I can flash the lights instead.", "हॉर्न आवाज़ से नहीं बजा सकती, वह आपके हाथ में ही रहता है। चाहें तो लाइटें फ्लैश कर दूँ।", Kind.UNSUPPORTED, intent = i)
-            i == "body.locate" || i == "body.flash" -> done(car.setHazard(true).also { car.setHazard(false) }, "Flashing the lights so you can find the car.", "गाड़ी ढूँढने के लिए लाइटें फ्लैश कर रही हूँ।", "car", i)
+            i == "body.locate" || i == "body.flash" -> done(car.setHazard(true).also { car.setHazard(false) }, if (i == "body.flash") "Flashing the lights." else "Flashing the lights so you can find the car.", if (i == "body.flash") "लाइटें फ्लैश कर रही हूँ।" else "गाड़ी ढूँढने के लिए लाइटें फ्लैश कर रही हूँ।", "car", i)
 
             // ---------------------------------------------------------- windows
             i.startsWith("window.") -> windows(p)
 
             // ---------------------------------------------------------- climate
+            i == "hvac.precondition.on" || i == "security.keep_climate.on" -> done(car.setClimateOn(true), if (i == "hvac.precondition.on") "Climate on; the cabin will be ready at ${c.climate.driverTemp.fmt()} degrees." else if (c.climate.on) "The climate is already on, and it stays on at ${c.climate.driverTemp.fmt()} degrees while you're away." else "Climate on. It stays at ${c.climate.driverTemp.fmt()} degrees while you're away.", if (i == "hvac.precondition.on") "क्लाइमेट चालू, केबिन ${c.climate.driverTemp.fmt()} डिग्री पर तैयार रहेगा।" else "आपके जाने पर भी क्लाइमेट ${c.climate.driverTemp.fmt()} डिग्री पर चलता रहेगा।", "climate", i, undoFn = { car.setClimateOn(c.climate.on) }).also { doneByCar = false }
+            i == "hvac.precondition.off" -> say("Nothing is set to start the climate by itself; it only starts when you ask.", "क्लाइमेट अपने आप चालू होने के लिए सेट नहीं है, आपके कहने पर ही चलता है।", Kind.ANSWER, intent = i)
+            i == "security.keep_climate.off" -> done(car.setClimateOn(false), "Climate off.", "क्लाइमेट बंद।", "climate", i, undoFn = { car.setClimateOn(true) })
             i.startsWith("hvac.") -> climate(p)
 
             // ---------------------------------------------------------- seats & steering
@@ -1888,7 +1980,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i == "wiper.front.single" -> done(car.wipeOnce(), "One wipe.", "एक बार वाइपर चला दिया।", "lights", i)
             i.startsWith("wiper.front.") -> {
                 val mode = when (i.substringAfterLast('.')) { "off" -> WiperMode.OFF; "auto" -> WiperMode.AUTO; "high" -> WiperMode.HIGH; else -> WiperMode.LOW }
-                val (en, hi) = when (mode) { WiperMode.OFF -> "Wipers off." to "वाइपर बंद।"; WiperMode.AUTO -> "Wipers on auto, they'll follow the rain." to "वाइपर ऑटो पर।"; WiperMode.HIGH -> "Wipers on fast." to "वाइपर तेज़।"; WiperMode.LOW -> "Wipers on." to "वाइपर चालू।" }
+                val (en, hi) = when (mode) { WiperMode.OFF -> "Wipers off." to "वाइपर बंद।"; WiperMode.AUTO -> "Wipers on auto, they'll follow the rain." to "वाइपर ऑटो पर।"; WiperMode.HIGH -> "Wipers on fast." to "वाइपर तेज़।"; WiperMode.LOW -> (if (i.endsWith("low") || i.endsWith("intermittent")) "Wipers on slow." else "Wipers on.") to "वाइपर चालू।" }
                 val prev = c.wipers.mode
                 done(car.setWipers(mode), en, hi, "lights", i, undoFn = { car.setWipers(prev) })
             }
@@ -1922,14 +2014,16 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 else { val prev = c.energy.chargeLimit; val v2 = v.coerceIn(50, 100)
                     done(car.setChargeLimit(v2), "Charge limit set to $v2%." + if (v2 == 100) " For daily use 80 to 90% is gentler on the battery." else "", "चार्ज लिमिट $v2% कर दी।", "energy", i, undoFn = { car.setChargeLimit(prev) }) }
             }
-            i == "ev.precondition.on" || i == "hvac.precondition.on" || i == "security.keep_climate.on" -> done(car.setClimateOn(true), "Climate on; the cabin will be ready at ${c.climate.driverTemp.fmt()} degrees.", "क्लाइमेट चालू, केबिन ${c.climate.driverTemp.fmt()} डिग्री पर तैयार होगा।", "climate", i)
-            i == "ev.precondition.off" || i == "hvac.precondition.off" || i == "security.keep_climate.off" -> done(car.setClimateOn(false), "Climate off.", "क्लाइमेट बंद।", "climate", i)
 
             // ---------------------------------------------------------- views
             i.startsWith("ev.view.") -> say("Here's the energy screen.", "यह रहा एनर्जी स्क्रीन।", Kind.ACTION, intent = i, screen = "energy")
             i.startsWith("camera.") -> notHere("Camera feeds aren't connected in this demo.", "इस डेमो में कैमरा फ़ीड नहीं जुड़ी है।", i)
             i.startsWith("ice.") || i.startsWith("hybrid.") || i.startsWith("diesel.") || i.startsWith("cng.") -> powertrainMismatch(i)
             i.startsWith("sim.") -> notHere("Simulation tests are run from the presenter panel.", "सिमुलेशन टेस्ट प्रेज़ेंटर पैनल से चलते हैं।", i)
+            // The manual: the rear defrost heats the door mirrors along with the rear window.
+            i == "mirror.heat.on" -> done(car.setRearDefrost(true), "The mirrors are heated together with the rear window, so I've turned on the rear defrost.", "मिरर पीछे के शीशे के साथ गरम होते हैं, इसलिए रियर डिफ्रॉस्ट चालू कर दिया।", "climate", i, undoFn = { car.setRearDefrost(false) })
+            i == "mirror.heat.off" -> done(car.setRearDefrost(false), "Mirror heating off.", "रियर डिफ्रॉस्ट और मिरर हीटिंग बंद।", "climate", i, undoFn = { car.setRearDefrost(true) })
+            i.startsWith("mirror.auto_dim.") -> cant(p)
             i.startsWith("mirror.") -> notHere("Set the mirror angle in Settings, Controls, Mirrors. By voice I can fold and unfold them.", "मिरर का एंगल सेटिंग्स में बदलिए; आवाज़ से मैं उन्हें मोड़ और खोल सकती हूँ।", i)
             i == "comfort.tired" -> {
                 val cl = s.climate
@@ -1941,7 +2035,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                     "आपको चुस्त रखने के लिए: ${t.fmt()} डिग्री ठंडी और बाहर की ताज़ी हवा। जल्दी ब्रेक लीजिए। कॉफ़ी की जगह ढूँढूँ?", Kind.ASK, intent = i, screen = "climate", expect = true)
             }
             i == "comfort.cold" || i == "comfort.hot" -> comfort(i == "comfort.cold")
-            else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
+            i == "wiper.interval.set" -> offerInstead(Parse("wiper.front.auto"), "I can't set the exact interval. On auto the wipers follow the rain. Shall I do that?", "ठीक-ठीक अंतराल मैं सेट नहीं कर सकती। ऑटो पर वाइपर बारिश के हिसाब से चलते हैं। कर दूँ?", i)
+            else -> cant(p)
         }
     }
 
@@ -1989,6 +2084,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 if (dark) car.setHeadlights(HeadlightMode.ON)
                 change(if (rear) "rearFog" else "frontFog", on, "${if (rear) "Rear fog lights" else "Front fog lights"} ${w.first}${if (dark) ", with the headlights" else ""}.", "${if (rear) "रियर" else "फ्रंट"} फॉग लाइट ${w.second}।", i, "lights")
             }
+            i.startsWith("body.window_lock.") -> change("windowLock", on, if (on) "Window lock on. The rear switches are off now." else "Window lock off. The rear switches work again.", if (on) "विंडो लॉक चालू: पीछे के बटन बंद।" else "विंडो लॉक बंद: पीछे के बटन फिर से चालू।", i, "cabin")
+            i.startsWith("body.walkaway_lock.") -> change("walkAway", on, if (on) "Walk-away lock on. The car locks itself when you leave." else "Walk-away lock off. Remember to lock the car yourself.", if (on) "वॉक-अवे लॉक चालू: आपके जाने पर गाड़ी खुद लॉक होगी।" else "वॉक-अवे लॉक बंद। गाड़ी खुद लॉक करना याद रखिए।", i, "page:Locks")
+            i.startsWith("body.approach_unlock.") -> notHere("Your phone key unlocks the car as you walk up. There's no separate switch for that here.", "फ़ोन की पास आने पर गाड़ी खुद अनलॉक करती है। उसका अलग स्विच यहाँ नहीं है।", i)
             i.startsWith("light.auto_high.") -> change("adaptiveLights", on, "Automatic high beam ${w.first}.", "ऑटो हाई बीम ${w.second}।", i, "lights")
             i.startsWith("light.follow_home.") -> change("headlightExit", on, if (on) "The headlights will stay on briefly after you get out." else "The headlights will go off as soon as you get out.", "उतरने के बाद हेडलाइट थोड़ी देर ${if (on) "जलेगी" else "नहीं जलेगी"}।", i, "lights")
             i.startsWith("cabin.light.roof.") || i.startsWith("cabin.light.driver_read.") || i.startsWith("cabin.light.pass_read.") || i.startsWith("cabin.light.rear.") -> change("domeLights", if (on) "On" else "Off", "Cabin light ${w.first}.", "केबिन लाइट ${w.second}।", i, "lights")
@@ -2063,7 +2161,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val (en, hi) = windowName(p.zone)
         if (i == "window.stop") return say("Stopped.", "रोक दिया।", intent = i, screen = "cabin")
         val target: Float = when (i) {
-            "window.open", "window.lower" -> percent(p)?.div(100)?.toFloat() ?: 1f
+            // "All four windows down" counts windows, not percent.
+            "window.open", "window.lower" -> percent(p)?.takeIf { v -> v > 10 || p.quantities.any { it.unit == "percent" } }?.div(100)?.toFloat() ?: 1f
             "window.close", "window.raise" -> 0f
             "window.vent" -> .1f
             "window.set" -> (percent(p) ?: 50.0).toFloat() / 100f
@@ -2101,14 +2200,26 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             }
         }
         return when (i) {
-            "hvac.temp.set", "hvac.temp.rear.set" -> {
+            // The back shares the front's climate: never change the driver's without asking.
+            "hvac.temp.rear.set", "hvac.fan.rear.set" -> {
+                val fan = i == "hvac.fan.rear.set"; val v = number(p)
+                val then = p.copy(intent = if (fan) "hvac.fan.set" else "hvac.temp.set", zone = null, needsZone = false)
+                val n = v?.let { if (it % 1.0 == 0.0) "${it.toInt()}" else "$it" }
+                if (n == null) say("The back doesn't have its own ${if (fan) "fan" else "temperature"}; it follows the front.", "पीछे का अलग ${if (fan) "फैन" else "तापमान"} नहीं है, वह आगे के साथ चलता है।", Kind.UNSUPPORTED, intent = i)
+                else offerInstead(then, "The back doesn't have its own ${if (fan) "fan" else "temperature"}. Shall I set the whole cabin to $n${if (fan) "" else " degrees"}?", "पीछे का अलग ${if (fan) "फैन" else "तापमान"} नहीं है। पूरे केबिन को $n${if (fan) "" else " डिग्री"} पर कर दूँ?", i)
+            }
+            "hvac.rear_climate.off" -> if (!cl.on) say("The climate is already off.", "क्लाइमेट पहले से बंद है।", intent = i, screen = "climate")
+                else offerInstead(Parse("hvac.climate.off"), "The back shares your climate, so turning it off turns off yours too. Shall I?", "पीछे का क्लाइमेट अलग नहीं है, बंद करूँगी तो आगे का भी बंद हो जाएगा। कर दूँ?", i)
+            "hvac.rear_climate.on" -> if (cl.on) say("The back shares the front's climate: it's on at ${cl.driverTemp.fmt()} degrees.", "पीछे का क्लाइमेट आगे के साथ ही चलता है: अभी ${cl.driverTemp.fmt()} डिग्री पर चालू है।", Kind.ANSWER, intent = i, screen = "climate")
+                else done(car.setClimateOn(true), "Climate on at ${cl.driverTemp.fmt()} degrees, front and back.", "आगे और पीछे क्लाइमेट चालू, ${cl.driverTemp.fmt()} डिग्री।", "climate", i, undoFn = restore)
+            "hvac.temp.set" -> {
                 val v = number(p)?.toFloat()
                 if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("What temperature would you like?", "कितना तापमान चाहिए?", Kind.ASK, intent = i, expect = true) }
                 else temp(p.zone, if (v >= 60f) (v - 32f) * 5f / 9f else v)
             }
             "hvac.relative.warmer" -> temp(p.zone ?: "all", cl.driverTemp + 1f)
             "hvac.relative.cooler" -> temp(p.zone ?: "all", cl.driverTemp - 1f)
-            "hvac.fan.set", "hvac.fan.rear.set" -> {
+            "hvac.fan.set" -> {
                 val v = number(p)?.roundToInt()
                 if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("Which fan speed, 1 to 3?", "फैन स्पीड कितनी, 1 से 3?", Kind.ASK, intent = i, expect = true) }
                 else { val f = v.coerceIn(0, com.gemai.gemcar.Climate.FAN_MAX); if (!cl.on && f > 0) car.setClimateOn(true)
@@ -2119,11 +2230,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "hvac.relative.fan_down" -> { val f = (cl.fan - 1).coerceAtLeast(0); done(car.setFan(f), if (f == 0) "Fan off." else "Fan down to $f.", if (f == 0) "फैन बंद।" else "फैन $f पर।", "climate", i, undoFn = restore) }
             "hvac.ac.on" -> if (cl.on && cl.ac && !SWITCH_ON.containsMatchIn(Text.fold(p.text))) vehicle(p.copy(intent = "comfort.hot", quantities = emptyList())) else { if (!cl.on) car.setClimateOn(true); done(car.setAc(true), "A/C on.", "एसी चालू।", "climate", i, undoFn = restore) }
             "hvac.ac.off" -> done(car.setAc(false), "A/C off. The fan keeps running.", "एसी बंद, फैन चलता रहेगा।", "climate", i, undoFn = restore)
-            "hvac.climate.on", "hvac.heater.on", "hvac.rear_climate.on" -> {
+            "hvac.climate.on", "hvac.heater.on" -> {
                 val r = done(car.setClimateOn(true), "Climate on at ${cl.driverTemp.fmt()} degrees.", "क्लाइमेट चालू, ${cl.driverTemp.fmt()} डिग्री।", "climate", i, undoFn = restore)
                 if (i == "hvac.heater.on") { car.setAc(false); temp("all", maxOf(cl.driverTemp, 24f)) } else r
             }
-            "hvac.climate.off", "hvac.heater.off", "hvac.rear_climate.off" -> done(car.setClimateOn(false), "Climate off.", "क्लाइमेट बंद।", "climate", i, undoFn = restore)
+            "hvac.climate.off", "hvac.heater.off" -> done(car.setClimateOn(false), if (i == "hvac.heater.off") "Heating off." else "Climate off.", if (i == "hvac.heater.off") "हीटर बंद।" else "क्लाइमेट बंद।", "climate", i, undoFn = restore)
             "hvac.recirc.on" -> done(car.setRecirculate(true), "Recirculation on. Good for dust and traffic fumes.", "रीसर्कुलेशन चालू।", "climate", i, undoFn = { car.setRecirculate(false) })
             "hvac.recirc.off", "hvac.mode.fresh" -> done(car.setRecirculate(false), "Fresh air on.", "बाहर की ताज़ी हवा चालू।", "climate", i, undoFn = { car.setRecirculate(true) })
             "hvac.front_defrost.on", "hvac.mode.glass" -> { if (!cl.on) car.setClimateOn(true); done(car.setFrontDefrost(true), "Front defrost on: maximum air to the windscreen with A/C to dry it.", "फ्रंट डिफ्रॉस्ट चालू।", "climate", i, undoFn = { car.setFrontDefrost(false) }) }
@@ -2140,7 +2251,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "hvac.mode.feet" -> done(car.setAirflow(false, true, false), "Air to the feet.", "हवा पैरों की तरफ़।", "climate", i)
             "hvac.mode.mixed" -> done(car.setAirflow(true, true, false), "Air to the face and feet.", "हवा चेहरे और पैरों की तरफ़।", "climate", i)
             "hvac.vent.set" -> say("Use the vent sliders on the climate screen to aim the air.", "हवा की दिशा क्लाइमेट स्क्रीन पर स्लाइडर से बदलिए।", intent = i, screen = "climate")
-            else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
+            else -> cant(p)
         }
     }
 
@@ -2177,7 +2288,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 else done(car.recallSeatMemory(slot - 1), "Moving to seat memory $slot.", "सीट मेमोरी $slot पर ले जा रही हूँ।", "seats", i) }
             i == "seat.memory.save" -> { val slot = (number(p)?.roundToInt() ?: 1).coerceIn(1, 3)
                 done(car.saveSeatMemory(slot - 1), "Saved your seat position to memory $slot.", "सीट पोज़िशन मेमोरी $slot में सेव कर दी।", "seats", i) }
-            i == "seat.memory.easy_entry" -> done(car.setEasyEntry(!cf.easyEntry), "Easy entry ${if (!cf.easyEntry) "on" else "off"}.", "ईज़ी एंट्री ${if (!cf.easyEntry) "चालू" else "बंद"}।", "seats", i)
+            i == "seat.memory.easy_entry" -> { val want = !Regex("\\b(?:off|band|bandh|disable|deactivate|stop|no|don'?t|mat|hata\\w*)\\b|बंद|मत|हटा").containsMatchIn(Text.fold(p.text))
+                done(car.setEasyEntry(want), if (want) "Easy entry on. Your seat moves back when you park and open the door." else "Easy entry off.", if (want) "ईज़ी एंट्री चालू: पार्क करके दरवाज़ा खोलने पर सीट पीछे हो जाएगी।" else "ईज़ी एंट्री बंद।", "seats", i, undoFn = { car.setEasyEntry(!want) }) }
             i == "seat.forward" || i == "seat.back" || i == "seat.slide.set" -> {
                 if (z == com.gemai.gemcar.Zone.DRIVER && c.speedKmh > 0) return say("I won't move the driver's seat while the car is moving. I can do it once you've stopped.", "गाड़ी चलते समय ड्राइवर सीट नहीं खिसकाऊँगी। रुकने पर कर दूँगी।", Kind.REFUSED, intent = i, screen = "seats")
                 if (!front) return notHere("Rear seats fold but don't slide.", "पीछे की सीटें खिसकती नहीं हैं।", i)
@@ -2198,20 +2310,23 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i == "seat.raise" || i == "seat.lower" || i == "seat.height.set" || i == "seat.tilt.set" || i == "seat.lumbar.set" || i == "seat.headrest.set" ->
                 notHere("That adjustment is on the seat controls on the side of the cushion.", "यह एडजस्टमेंट सीट के साइड वाले बटन से होता है।", i)
             i == "seat.fold" || i == "seat.unfold" -> notHere("The rear seats fold by hand with the release on top of each backrest.", "पीछे की सीटें बैकरेस्ट के ऊपर वाले लीवर से हाथ से मुड़ती हैं।", i)
-            else -> notHere("I can't do that from here yet.", "यह मैं अभी यहाँ से नहीं कर सकती।", i)
+            else -> cant(p)
         }
     }
 
     // ================================================================== live state answers
+    private val SPECIFIED = Regex("status\\.(?:tpms|brake_\\w+|battery12|service_due|abs|esc|airbag|parking_brake)\\.get|ice\\..+|ev\\.(?:capacity|limit|connector|soh|soc|range).*|washer\\..+|hvac\\.filter\\.get")
     private fun state(p: Parse, raw: String, tokens: List<String>): Reply {
         val i = p.intent; val c = s
         fun ans(en: String, hi: String, screen: String? = null) = say(en, hi, Kind.ANSWER, Tier.STATE, i, screen)
         // Spec questions ("which brake fluid", "what tyre pressure should I use") belong to the manual, not the sensors.
-        val spec = SPEC_WORDS.any { it in Text.fold(raw).split(' ') }
+        val spec = p.source != "reading" && SPECIFIED.matches(i) && SPEC_WORDS.any { it in Text.fold(raw).split(' ') }
         if (spec) manualReply(raw, tokens)?.let { return it }
         val pct = c.energy.batteryPct.roundToInt()
         if (env.powertrain == "EV" && i in ICE_TO_EV) return state(p.copy(intent = ICE_TO_EV.getValue(i)), raw, tokens)
-        if (env.powertrain != "EV" && (i in ICE_TO_EV || i == "ev.soc.get" || i == "ev.range.get")) return fuel()
+        if (env.powertrain != "EV" && (i in ICE_TO_EV || i == "ev.soc.get" || i == "ev.range.get" || i == "ev.energy.get")) return fuel()
+        if (env.powertrain != "EV" && i.startsWith("ev.") && i != "ev.12v.get") return say("This ${env.vehicleCode} ${if (env.powertrain == "HEV") "is a hybrid you fill with petrol" else "runs on petrol"}, so there's nothing to charge and no reading for that.",
+            "यह ${env.vehicleCode} पेट्रोल से चलती है, इसमें चार्जिंग वाली बैटरी नहीं है।", Kind.UNSUPPORTED, intent = i)
         return when (i) {
             "ev.soc.get", "ev.range.get", "ev.energy.get" -> if (env.powertrain == "EV")
                 ans("Battery is at $pct%, about ${c.energy.rangeKm} km of range." + if (pct <= 20) " I'd plan a charge soon." else "", "बैटरी $pct% है, लगभग ${c.energy.rangeKm} किलोमीटर की रेंज।", "energy")
@@ -2221,6 +2336,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 c.energy.plugged -> ans("Plugged in but not charging. Battery is at $pct%, limit ${c.energy.chargeLimit}%.", "प्लग लगा है पर चार्ज नहीं हो रही। बैटरी $pct%।", "energy")
                 else -> ans("Not plugged in. Battery is at $pct%.", "प्लग नहीं लगा है। बैटरी $pct% है।", "energy")
             }
+            "cng.source.get" -> ans("This ${env.vehicleCode} ${when (env.powertrain) { "EV" -> "is fully electric"; "HEV" -> "is a hybrid: petrol and an electric motor"; else -> "runs on petrol" }}.", "यह ${env.vehicleCode} ${when (env.powertrain) { "EV" -> "पूरी तरह इलेक्ट्रिक है"; "HEV" -> "हाइब्रिड है: पेट्रोल और इलेक्ट्रिक मोटर"; else -> "पेट्रोल से चलती है" }}।", "car")
             "ev.limit.get" -> ans("Charge limit is ${c.energy.chargeLimit}%.", "चार्ज लिमिट ${c.energy.chargeLimit}% है।", "energy")
             "status.tpms.get" -> {
                 val t = c.tyres
@@ -2236,7 +2352,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 else ans("Open: " + open.joinToString { "${WIN_EN[it]} ${(c.windows.of(it) * 100).roundToInt()}%" } + ".", "${open.size} खिड़की खुली है।", "cabin")
             }
             "body.door.get" -> doorStatus()
-            "body.lock.get", "security.key.get" -> ans(if (c.body.locked) "The car is locked." else "The car is unlocked.", if (c.body.locked) "गाड़ी लॉक है।" else "गाड़ी अनलॉक है।", "car")
+            "security.key.get" -> manualReply("phone key does not work", emptyList()) ?: ans("Check that Bluetooth is on for your phone key.", "फ़ोन की के लिए ब्लूटूथ चालू रखिए।")
+            "body.lock.get" -> ans(if (c.body.locked) "The car is locked." else "The car is unlocked.", if (c.body.locked) "गाड़ी लॉक है।" else "गाड़ी अनलॉक है।", "car")
             "body.trunk.get" -> ans("The boot is ${if (c.body.trunkOpen) "open" else "closed"}" + if (env.has("frunk")) " and the front trunk is ${if (c.body.frunkOpen) "open" else "closed"}." else ".",
                 "डिक्की ${if (c.body.trunkOpen) "खुली" else "बंद"} है।", "car")
             "hvac.fan.get" -> ans(if (c.climate.on) "Fan is at ${c.climate.fan}." else "Climate is off.", if (c.climate.on) "फैन ${c.climate.fan} पर है।" else "क्लाइमेट बंद है।", "climate")
@@ -2249,7 +2366,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "media.now_playing" -> return media(p, raw)
             "hvac.actual_temp.get" -> ans("It's ${c.cabinTemp.roundToInt()} degrees inside" + if (c.climate.on) ", set to ${c.climate.driverTemp.fmt()}." else ".", "अंदर ${c.cabinTemp.roundToInt()} डिग्री है।", "climate")
             "hvac.outside_temp.get" -> ans("It's ${c.outsideTemp.roundToInt()} degrees outside.", "बाहर ${c.outsideTemp.roundToInt()} डिग्री है।")
-            "hvac.humidity.get", "hvac.air_quality.get", "hvac.filter.get" -> ans("Cabin air is good. The carbon cabin filter is due for replacement every 12 months or 15,000 km.", "केबिन की हवा ठीक है।", "climate")
+            "hvac.air_quality.get" -> ans("Cabin air is good" + (if (c.climate.recirculate) ", and I'm recirculating it." else ", with fresh air coming in."), "केबिन की हवा ठीक है।", "climate")
+            "hvac.filter.get" -> ans("The cabin filter is replaced every 12 months or 15,000 km. I don't have a reading of its condition.", "केबिन फ़िल्टर हर 12 महीने या 15,000 किलोमीटर पर बदलता है। उसकी हालत की रीडिंग मेरे पास नहीं है।", "climate")
+            "hvac.humidity.get" -> ans("I don't have a humidity reading. It's ${c.cabinTemp.roundToInt()} degrees inside.", "नमी की रीडिंग मेरे पास नहीं है। अंदर ${c.cabinTemp.roundToInt()} डिग्री है।", "climate")
             "status.warnings.get", "status.health.get", "status.dtc.get" -> if (c.warnings.isEmpty()) ans("Everything looks good: no warnings, tyres in range, battery at $pct%.", "सब ठीक है, कोई चेतावनी नहीं।", "car")
                 else ans("I see: ${c.warnings.joinToString(", ").lowercase()}.", "चेतावनी: ${c.warnings.joinToString(", ")}।", "car")
             "status.seatbelt.get", "status.occupancy.get" -> {
@@ -2278,22 +2397,45 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "status.manual.get" -> { pending = Pending.ManualAsk(null, ttl())
                 say("Here's the ${env.vehicleCode} manual. What would you like to know? For example, what brake fluid it needs.", "मैनुअल खोल दिया। क्या जानना है?", Kind.ASK, Tier.STATE, i, "manual:", expect = true) }
             "status.drive_mode.get" -> ans("Drive mode is Standard.", "ड्राइव मोड स्टैंडर्ड है।")
-            "status.odometer.get", "status.trip_a.get", "status.trip_b.get", "status.trip_time.get" -> ans("Odometer reads 12,480 km. Trip A is 132 km.", "ओडोमीटर 12,480 किलोमीटर है।")
+            "status.trip_a.get" -> ans("Trip A is 132 km.", "ट्रिप ए 132 किलोमीटर है।")
+            "status.trip_b.get" -> ans("I only have trip A here: 132 km.", "मेरे पास सिर्फ़ ट्रिप ए है: 132 किलोमीटर।")
+            "status.trip_time.get" -> ans("I don't have the driving time, but trip A is 132 km.", "कितनी देर से चल रही है यह मेरे पास नहीं है, पर ट्रिप ए 132 किलोमीटर है।")
+            "status.odometer.get" -> ans("Odometer reads 12,480 km. Trip A is 132 km.", "ओडोमीटर 12,480 किलोमीटर है।")
             "status.software.get", "status.ota.get" -> ans("Software is up to date.", "सॉफ़्टवेयर अपडेटेड है।", "settings")
             "status.vin.get" -> manualReply("vin identification", emptyList()) ?: ans("The VIN is in Settings, Software.", "VIN सेटिंग्स में है।")
             "status.trailer.get" -> ans("No trailer connected.", "कोई ट्रेलर नहीं जुड़ा है।")
-            "ev.capacity.get", "ev.voltage.get", "ev.soh.get", "ev.temperature.get", "ev.motor_temp.get", "ev.inverter_temp.get", "ev.connector.get", "ev.regen.get" ->
-                manualReply(when (i) { "ev.connector.get" -> "charging connector"; "ev.regen.get" -> "regenerative braking"; "ev.soh.get" -> "battery care"; "ev.motor_temp.get", "ev.inverter_temp.get" -> "motor cooling"; else -> "high voltage battery capacity" }, emptyList())
-                    ?: ans("Battery and drive unit are within normal temperature.", "बैटरी और मोटर का तापमान सामान्य है।", "energy")
+            "ev.12v.get" -> state(p.copy(intent = "status.battery12.get"), raw, tokens)
+            "ev.capacity.get", "ev.connector.get" -> manualReply(if (i == "ev.connector.get") "charging connector" else "high voltage battery capacity", emptyList()) ?: noReading(p)
+            "ev.soh.get" -> ans("I don't have a health reading for this battery. " + (env.manual.answer("typical capacity loss")?.lines?.firstOrNull()?.let { ManualAnswer(env.manual.topics[0], listOf(it), 0).spoken } ?: ""), "इस बैटरी की हेल्थ रीडिंग मेरे पास नहीं है।", "energy")
+            "ev.eta.get" -> if (!c.energy.charging) ans((if (c.energy.plugged) "Plugged in but not charging." else "Not charging right now.") + " Battery is at $pct%.", "अभी चार्ज नहीं हो रही। बैटरी $pct% है।", "energy")
+                else { val kwh = env.manual.answer("high voltage battery capacity")?.lines?.firstNotNullOfOrNull { Regex("([\\d.]+) kWh usable").find(it) }?.groupValues?.get(1)?.toDoubleOrNull()
+                    val min = kwh?.takeIf { c.energy.chargeKw > 0 }?.let { ((c.energy.chargeLimit - c.energy.batteryPct).coerceAtLeast(0f) / 100 * it / c.energy.chargeKw * 60).roundToInt() }
+                    if (min == null) noReading(p) else { val t = if (min < 60) "$min minutes" else "${min / 60} h ${min % 60} min"; val th = if (min < 60) "$min मिनट" else "${min / 60} घंटे ${min % 60} मिनट"
+                        ans("About $t to ${c.energy.chargeLimit}%.", "${c.energy.chargeLimit}% तक लगभग $th।", "energy") } }
+            "ev.charge_current.get", "ev.charge_voltage.get" -> if (c.energy.charging) state(p.copy(intent = "ev.charge_power.get"), raw, tokens) else state(p.copy(intent = "ev.charging.get"), raw, tokens)
+            "ev.cost.get" -> ans("I don't know your electricity price, so I can't work out the cost.", "बिजली का रेट मुझे नहीं पता, इसलिए खर्च नहीं बता सकती।", "energy")
+            "ice.fuel_capacity.get" -> if (env.tankLitres > 0) ans("The tank holds ${env.tankLitres} litres.", "टंकी ${env.tankLitres} लीटर की है।") else powertrainMismatch(i)
+            "ev.temperature.get", "ev.motor_temp.get", "ev.inverter_temp.get" ->
+                ans("Battery and drive unit are within normal temperature.", "बैटरी और मोटर का तापमान सामान्य है।", "energy")
             else -> if (i.startsWith("ice.") || i.startsWith("hybrid.") || i.startsWith("diesel.") || i.startsWith("cng.")) {
-                if (env.powertrain == "EV") (if ("coolant" in i) manualReply("coolant", emptyList()) else null) ?: powertrainMismatch(i) else manualReply(raw, tokens) ?: powertrainMismatch(i)
-            } else manualReply(raw, tokens) ?: say("I don't have a reading for that.", "उसकी रीडिंग मेरे पास नहीं है।", Kind.UNSUPPORTED, intent = i)
+                if (env.powertrain == "EV") (if ("coolant" in i) manualReply("coolant", emptyList()) else null) ?: powertrainMismatch(i) else (if (i in IN_THE_MANUAL) manualReply(raw, tokens) else null) ?: if (i.endsWith(".get")) noReading(p) else powertrainMismatch(i)
+            } else manualReply(raw, tokens)?.takeIf { !i.startsWith("ev.") } ?: noReading(p)
         }
+    }
+    /** Not measured, but the manual says what to do or what to use. */
+    private val IN_THE_MANUAL = setOf("ice.oil_level.get", "ice.oil_life.get", "ice.fuel_type.get")
+    private fun noReading(p: Parse): Reply {
+        val what = nlu.describe(p, Lang.EN).removePrefix("show ").takeIf { it != p.intent && it.isNotBlank() }
+        return say(if (what == null) "I don't have a reading for that." else "I don't have a reading for the $what.", "उसकी रीडिंग मेरे पास नहीं है।", Kind.UNSUPPORTED, intent = p.intent)
     }
 
     // ================================================================== media, navigation, apps
+    private val ON_THE_SCREEN = setOf("media.app.video", "media.app.karaoke", "media.app.browser", "media.app.arcade")
     private fun media(p: Parse, raw: String): Reply {
         val i = p.intent
+        // No moving pictures for the driver while the car moves, however it was asked for.
+        if (s.speedKmh > 0 && (i in ON_THE_SCREEN || p.slots["provider"] == "youtube"))
+            return say("I can't play video while the car is moving. I'll keep the driver screen clear.", "गाड़ी चलते समय वीडियो नहीं चला सकती। ड्राइवर स्क्रीन साफ़ रहेगी।", Kind.REFUSED, intent = i)
         fun ok(b: Boolean, en: String, hi: String) = if (b) say(en, hi, intent = i, screen = "music") else say("Music isn't available right now.", "म्यूज़िक अभी उपलब्ध नहीं है।", Kind.REFUSED, intent = i)
         return when (i) {
             "media.now_playing" -> env.nowPlaying()?.let { say("This is $it.", "यह $it है।", Kind.ANSWER, intent = i, screen = "music") }
@@ -2302,7 +2444,31 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "media.pause" -> ok(env.media("pause"), "Paused.", "रोक दिया।")
             "media.shuffle" -> (p.slots["on"] != "false").let { on -> if (env.media("shuffle", if (on) 1 else 0)) say(if (on) "Shuffle on." else "Shuffle off.", if (on) "शफल चालू।" else "शफल बंद।", intent = i, screen = "stay") else say("This player can't shuffle.", "यह प्लेयर शफल नहीं कर सकता।", Kind.UNSUPPORTED, intent = i) }
             "media.repeat" -> (p.slots["on"] != "false").let { on -> if (env.media("repeat", if (on) 1 else 0)) say(if (on) "Repeating this song." else "Repeat off.", if (on) "यही गाना दोहराऊँगी।" else "रिपीट बंद।", intent = i, screen = "stay") else say("This player can't repeat songs.", "यह प्लेयर गाना दोहरा नहीं सकता।", Kind.UNSUPPORTED, intent = i) }
-            "media.like" -> if (env.media("like")) say("Added ${env.nowPlaying() ?: "this song"} to your liked songs.", "${env.nowPlaying() ?: "यह गाना"} पसंदीदा में जोड़ दिया।", intent = i, screen = "stay") else say("This player can't save songs.", "यह प्लेयर गाने सेव नहीं कर सकता।", Kind.UNSUPPORTED, intent = i)
+            "media.remove_favorite" -> if (env.media("like", 0)) say("Removed ${env.nowPlaying() ?: "this song"} from your liked songs.", "${env.nowPlaying() ?: "यह गाना"} पसंदीदा से हटा दिया।", intent = i, screen = "stay") else say("This player can't change your saved songs.", "यह प्लेयर सेव किए गाने नहीं बदल सकता।", Kind.UNSUPPORTED, intent = i)
+            "media.content.seek" -> {
+                val by = p.slots["by"]?.toDoubleOrNull(); val at = p.slots["at"]?.toDoubleOrNull() ?: com.gemai.gemvoice.nlu.Moments.seconds(p.text.ifBlank { raw })
+                fun clock(t: Int) = "${t / 60}:${"%02d".format(t % 60)}"
+                when {
+                    by != null -> { val n = kotlin.math.abs(by).roundToInt(); ok(env.media("seek_by", by.roundToInt()), if (by < 0) "Back $n seconds." else "Ahead $n seconds.", if (by < 0) "$n सेकंड पीछे।" else "$n सेकंड आगे।") }
+                    at != null -> { val t = at.roundToInt(); ok(env.media("seek", t), if (t == 0) "From the beginning." else "Going to ${clock(t)}.", if (t == 0) "शुरू से चला रही हूँ।" else "${clock(t)} पर ले जा रही हूँ।") }
+                    else -> { pending = Pending.Zone(p, ttl()); say("To which point? For example, 1 minute 30.", "कहाँ तक? जैसे, 1 मिनट 30।", Kind.ASK, intent = i, expect = true) }
+                }
+            }
+            "media.bass.set", "media.treble.set", "media.balance.set", "media.fader.set" -> { val (en, hi) = when (i) { "media.bass.set" -> "bass" to "बेस"; "media.treble.set" -> "treble" to "ट्रेबल"; "media.balance.set" -> "left and right balance" to "बाएँ-दाएँ का बैलेंस"; else -> "front and rear balance" to "आगे-पीछे का बैलेंस" }
+                notHere("I can't change the $en from here; it's in the head unit's own sound settings. I can turn the volume up or down.", "$hi मैं यहाँ से नहीं बदल सकती, वह हेड यूनिट की साउंड सेटिंग्स में है। वॉल्यूम कम-ज़्यादा कर सकती हूँ।", i) }
+            // Never "playing" something that isn't there: each source says what it can and can't do.
+            "media.source.usb" -> if (env.play(null, null, "song") != null) say("I can't see a pen drive separately, so I'm playing the music on this screen.", "पेन ड्राइव मुझे अलग से नहीं दिखती, इसलिए इस स्क्रीन का म्यूज़िक चला रही हूँ।", intent = i, screen = "music") else ok(false, "", "")
+            "media.source.bluetooth" -> notHere("Start the music on your phone and it will play here over Bluetooth. From here I can play what's on this screen.", "फ़ोन पर गाना चलाइए, वह ब्लूटूथ से यहाँ बजेगा। मैं यहाँ से इस स्क्रीन का म्यूज़िक चला सकती हूँ।", i)
+            "media.source.stream" -> listOf("spotify", "ytmusic", "jiosaavn", "amazonmusic", "youtube").firstOrNull { env.openApp(it) }?.let { say("Opening ${PROVIDER_NAMES[it] ?: it}.", "${PROVIDER_NAMES[it] ?: it} खोल रही हूँ।", intent = i, screen = "stay") }
+                ?: notHere("There's no online music app on this screen yet.", "इस स्क्रीन पर अभी कोई ऑनलाइन म्यूज़िक ऐप नहीं है।", i)
+            "media.source.podcast" -> if (env.play("podcasts", null, "podcast").let { it != null && it.isNotBlank() }) say("Looking for podcasts.", "पॉडकास्ट ढूँढ रही हूँ।", intent = i, screen = "stay")
+                else notHere("I need a podcast app for that, and there isn't one on this screen.", "इसके लिए पॉडकास्ट ऐप चाहिए, जो इस स्क्रीन पर नहीं है।", i)
+            "media.app.browser" -> if (env.openApp("chrome") || env.openApp("browser")) say("Opening the browser.", "ब्राउज़र खोल रही हूँ।", intent = i, screen = "stay") else notHere("There's no web browser on this screen.", "इस स्क्रीन पर ब्राउज़र नहीं है।", i)
+            "media.app.video" -> if (env.openApp("youtube")) say("Opening YouTube.", "यूट्यूब खोल रही हूँ।", intent = i, screen = "stay") else notHere("There's no video app on this screen.", "इस स्क्रीन पर वीडियो ऐप नहीं है।", i)
+            "media.app.karaoke" -> if (env.play("karaoke", "youtube", "song") != null) say("Here's karaoke on YouTube.", "यूट्यूब पर कराओके दिखा रही हूँ।", intent = i, screen = "stay") else notHere("There's no karaoke app on this screen.", "इस स्क्रीन पर कराओके ऐप नहीं है।", i)
+            "media.app.arcade" -> notHere("There are no games on this screen yet.", "इस स्क्रीन पर अभी गेम नहीं हैं।", i)
+            "media.app.rear_screen" -> lacks("a rear screen", "पीछे की स्क्रीन", i)
+            "media.like", "media.favorite" -> if (env.media("like")) say("Added ${env.nowPlaying() ?: "this song"} to your liked songs.", "${env.nowPlaying() ?: "यह गाना"} पसंदीदा में जोड़ दिया।", intent = i, screen = "stay") else say("This player can't save songs.", "यह प्लेयर गाने सेव नहीं कर सकता।", Kind.UNSUPPORTED, intent = i)
             "media.next" -> ok(env.media("next"), env.nowPlaying()?.let { "Next: $it." } ?: "Next track.", "अगला गाना।")
             "media.previous" -> ok(env.media("previous"), "Previous track.", "पिछला गाना।")
             "media.mute" -> ok(env.media("mute"), "Muted.", "म्यूट कर दिया।")
@@ -2312,7 +2478,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "media.volume.set" -> if (number(p) == null) { pending = Pending.Zone(p, ttl()); say("It's at ${env.volume()}. What volume would you like?", "अभी ${env.volume()} है। कितना वॉल्यूम चाहिए?", Kind.ASK, intent = i, expect = true) }
                 else { val v = number(p)!!.roundToInt().let { if (it <= 10) it * 10 else it }.coerceIn(0, 100); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
             // The tuner belongs to the head unit's own radio app: open that, or say so. Music from elsewhere is not "the radio".
-            "media.source.fm", "media.source.am", "media.radio.set", "media.radio.on" -> if (env.openApp("radio") || env.openApp("fm")) say("Opening the radio.", "रेडियो खोल रही हूँ।", intent = i, screen = "stay")
+            "media.source.fm", "media.source.am", "media.source.dab", "media.radio.set", "media.radio.on" -> if (env.openApp("radio") || env.openApp("fm")) say("Opening the radio.", "रेडियो खोल रही हूँ।", intent = i, screen = "stay")
                 else say("I can't tune a radio on this head unit. I can play music instead: just say play music.", "इस हेड यूनिट पर मैं रेडियो नहीं चला सकती। गाने चला सकती हूँ, बस कहिए गाना चलाओ।", Kind.UNSUPPORTED, intent = i)
             else -> {
                 val q = p.slots["query"]?.takeIf { it.isNotBlank() }
@@ -2320,6 +2486,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 val where = env.play(q, provider, p.slots["kind"] ?: "song")
                     ?: return if (provider != null) say("I couldn't open ${PROVIDER_NAMES[provider] ?: provider} on this tablet.", "इस टैबलेट पर ${PROVIDER_NAMES[provider] ?: provider} नहीं खुल पाया।", Kind.REFUSED, intent = i)
                     else say("Music isn't available right now.", "म्यूज़िक अभी उपलब्ध नहीं है।", Kind.REFUSED, intent = i)
+                if (where == BrainEnv.OTHER_MUSIC) return say("I couldn't find ${q ?: "that"} on this screen, so I'm playing your music.", "${q ?: "वह"} इस स्क्रीन पर नहीं मिला, इसलिए आपका म्यूज़िक चला रही हूँ।", intent = i, screen = "music")
                 val on = where.takeIf { it.isNotBlank() }?.let { " on $it" } ?: ""
                 val onHi = where.takeIf { it.isNotBlank() }?.let { " $it पर" } ?: ""
                 val what = when { q == null -> null; p.slots["kind"] == "liked" -> "your liked songs"; else -> q }
@@ -2345,6 +2512,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "ivi.stop" -> Triple("stop", "Navigation ended.", "नेविगेशन बंद।")
             else -> Triple(null, null, null)
         }
+        if (i == "ivi.distance") env.eta()?.let { return say("You'll reach $it. The distance is on the map.", "$it में पहुँचेंगे। दूरी मैप पर है।", Kind.ANSWER, intent = i, screen = "map") }
+        if (i == "ivi.distance") return say("There's no route running, but there's enough for about ${s.energy.rangeKm} km.", "अभी कोई रास्ता नहीं चल रहा, पर गाड़ी लगभग ${s.energy.rangeKm} किलोमीटर चल सकती है।", Kind.ANSWER, intent = i, screen = "map")
+        if (i in setOf("ivi.overview", "ivi.alternate") && env.eta() == null) return say("There's no route running. Tell me where to go first.", "अभी कोई रास्ता नहीं चल रहा। पहले बताइए कहाँ जाना है।", Kind.ANSWER, intent = i, screen = "map")
         if (i == "ivi.fuel" && env.powertrain == "EV") return navigation(p.copy(intent = "ivi.charge"), raw).let { it.copy(en = "This car is electric, so I'll find a charger instead. " + it.en) }
         if (kind == null) return when (i) {
             "ivi.call" -> p.slots["contact"]?.let { call(it, p.slots["app"], p.slots["video"] == "true") } ?: run { pending = Pending.Who(i, if (p.slots["video"] == "true") "video" else null, p.slots["app"], ttl()); say("Who should I call?", "किसे कॉल करूँ?", Kind.ASK, intent = i, expect = true) }
@@ -2370,9 +2540,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 ?: say("There's no route running. Tell me where to go and I'll show the time.", "अभी कोई रास्ता नहीं चल रहा। बताइए कहाँ जाना है।", Kind.ANSWER, intent = i)
             "ivi.cng_station" -> navigation(p.copy(intent = "ivi.nearby", slots = mapOf("place" to "CNG station")), raw)
             "ivi.avoid_tolls" -> say("Opening the map. You can choose Avoid tolls in the route options there.", "मैप खोल रही हूँ। रूट के विकल्पों में टोल से बचने वाला विकल्प चुनिए।", intent = i, screen = "map")
-            "ivi.distance", "ivi.traffic", "ivi.overview", "ivi.alternate" -> say("Here's the route on the map.", "रास्ता मैप पर दिखा रही हूँ।", intent = i, screen = "map")
+            "ivi.distance", "ivi.traffic", "ivi.overview", "ivi.alternate" -> if (env.eta() == null) say("Here's the map.", "यह रहा मैप।", intent = i, screen = "map") else say("Here's the route on the map.", "रास्ता मैप पर दिखा रही हूँ।", intent = i, screen = "map")
             "ivi.reminder" -> say("Opening notes and reminders.", "नोट्स और रिमाइंडर खोल रही हूँ।", intent = i, screen = "notes")
-            "ivi.service" -> (if (Regex("cent(?:er|re)|station|garage|workshop|mechanic|सेंटर|गैराज|मैकेनिक", RegexOption.IGNORE_CASE).containsMatchIn(raw) && env.navigate("nearby", "service centre")) say("Looking for a service centre nearby.", "आसपास सर्विस सेंटर ढूँढ रही हूँ।", intent = i, screen = "map") else null) ?: manualReply("maintenance schedule", emptyList()) ?: say("Opening service.", "सर्विस खोल रही हूँ।", intent = i, screen = "settings")
+            "ivi.service" -> (if (Regex("cent(?:er|re)|station|garage|workshop|mechanic|\\bwhere\\b|\\bkaha(?:n)?\\b|\\bkidhar\\b|\\btake me\\b|\\ble chalo\\b|कहाँ|कहां|सेंटर|गैराज|मैकेनिक", RegexOption.IGNORE_CASE).containsMatchIn(raw) && env.navigate("nearby", "service centre")) say("Looking for a service centre nearby.", "आसपास सर्विस सेंटर ढूँढ रही हूँ।", intent = i, screen = "map") else null) ?: manualReply("maintenance schedule", emptyList()) ?: say("Opening service.", "सर्विस खोल रही हूँ।", intent = i, screen = "settings")
             else -> say("Opening the map.", "मैप खोल रही हूँ।", intent = i, screen = "map")
         }
         val q = p.slots["place"] ?: p.slots["destination"] ?: p.slots.values.firstOrNull()
@@ -2543,6 +2713,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 is Outcome.Done -> say("Undone" + (label?.first?.let { ": ${it.trimEnd('.').replaceFirstChar { c -> c.lowercase() }} is reversed." } ?: "."), "वापस कर दिया।", intent = p.intent, screen = undoScreen ?: "car")
                 is Outcome.Refused -> say("I can't undo that: ${o.reason}.", "वापस नहीं हो सकता: ${o.reason}।", Kind.REFUSED, intent = p.intent)
             } } ?: say("There's nothing to undo.", "वापस करने को कुछ नहीं है।", Kind.CHAT, intent = p.intent)
+            "assistant.history" -> history.takeLast(3).map { it.first.trimEnd('.', '!', '?') }.let { h ->
+                if (h.isEmpty()) say("You haven't asked me anything yet.", "आपने अभी तक कुछ नहीं कहा।", Kind.ANSWER, intent = p.intent)
+                else say("You said: " + h.joinToString("; ") { "\"$it\"" } + ".", "आपने कहा: " + h.joinToString("; ") { "\"$it\"" } + "।", Kind.ANSWER, intent = p.intent) }
+            "assistant.save_profile" -> say("Your settings are saved in the profile ${env.setting("profile") ?: "you're using"} as you change them.", "आपकी सेटिंग्स बदलते ही आपकी प्रोफ़ाइल में सेव हो जाती हैं।", Kind.ANSWER, intent = p.intent)
+            "assistant.select_profile" -> { val f = Text.fold(p.text).lowercase()
+                val to = when { Regex("\\bguest\\b|गेस्ट").containsMatchIn(f) -> "Guest"; Regex("\\bvalet\\b|वैले").containsMatchIn(f) -> "Valet"
+                    Regex("\\b(?:2|two|second|dusr[aei]|do)\\b|दूसर|दो ").containsMatchIn(f) -> "Driver 2"; Regex("\\b(?:1|one|first|pehl[aei]|my|mer[aei]|own|apn[aei])\\b|पहल|मेर|अपन").containsMatchIn(f) -> "Driver 1"; else -> null }
+                if (to == null) { pending = Pending.Zone(p, ttl()); say("Which profile: Driver 1, Driver 2, Guest or Valet?", "कौन सी प्रोफ़ाइल: ड्राइवर 1, ड्राइवर 2, गेस्ट या वैले?", Kind.ASK, intent = p.intent, expect = true) }
+                else change("profile", to, "Switched to the profile $to.", "प्रोफ़ाइल $to चालू।", p.intent, "car") }
             else -> say("Okay.", "ठीक है।", Kind.CHAT, intent = p.intent)
         }
     }
@@ -2613,6 +2792,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val INLINE_NOT = Regex("(?<!\\b(?:do|does|did|is|are|was|were|am|can|could|will|would|should|has|have|it's|its|i'm|im|that's|why|if|or|and|but|please|just|still|why's))(\\s)not\\s+(?:the\\s+|my\\s+)?(?![a-z]+ing\\b|[a-z]+ed\\b|working|on\\b|off\\b|now\\b|yet\\b|sure\\b|today\\b|too\\b|so\\b|very\\b|that\\b|this\\b|a\\b|any\\b|to\\b|in\\b|at\\b)(?:[a-z]+(?:\\s+(?:left|right|seat|side|window|door|one|beam|heat|heating))?)(?=[\\s,.!?]|$)", RegexOption.IGNORE_CASE)
         private val EMPTY_BODY = setOf("है", "हैं", "मुझे", "करना", "करनी", "भेजना", "भेजनी", "hai", "mujhe", "karna", "karni", "bhejna", "bhejni", "please", "urgently", "abhi", "अभी", "jaldi", "जल्दी", "chahta", "chahti", "चाहता", "चाहती", "hoon", "हूँ", "हूं", "ek", "एक")
         private val DRIVE_MODE_SET = Regex("\\b(?:switch|change|set|put|go|turn on|activate|enable)\\b.*\\b(?:sport|sports|eco|comfort|normal|standard|snow|off-?road)\\s*(?:drive )?mode\\b|\\b(?:drive|driving) mode\\b.*\\b(?:to|into|in|pe|par|mein)\\s+(?:sport|sports|eco|comfort|normal|standard|snow)\\b|^(?:sport|sports|eco)\\s+mode(?:\\s+(?:on|karo|kar do|please|chalu))?$")
+        private val KEEP_SO = Regex("\\b(?:chalt[aei]|chal[aei]|chalu|on|off|khul[aei]|band|bandh|jalt[aei]|jal[aei]|running|open|closed)(?: hi)? (?:rehne|rahne|rehna) d(?:o|e|ena|ijiye)\\b|(?:चलत[ाीे]|चल[ाीे]|चालू|ऑन|खुल[ाीे]|बंद|जलत[ाीे]|जल[ाीे])(?: ही)? रहने द", RegexOption.IGNORE_CASE)
         private val TAKEN_BACK = Regex("(?:\\s|,)(?:forget it|forget that|never ?mind|leave it|rehne do|rehne de|chhodo|chhod do|cancel (?:it|that|everything)|scratch that|रहने दो|छोड़ो)\\s*$")
         private val SELF_CORRECT = Regex("[,.]?\\s+(?:no wait|wait no|no no|nahi nahi|नहीं नहीं|sorry i mean|i mean|actually no|no actually|oh no|scratch that)[,.]?\\s+|[,.]?\\s+(?:no|sorry|nahi|nahin)[,.]?\\s+(?=(?:make (?:it|that)|the (?:driver|passenger|rear|front|back|left|right|other)|(?:driver|passenger|rear|front|back|left|right)(?:\\s|$)))|[,.]?\\s+actually[,.]?\\s+(?=(?:close|shut|open|turn|make|set|switch|lock|unlock|play|call|navigate|go|band|khol)\\b)", RegexOption.IGNORE_CASE)
         private val PRONOUN_FLIP = Regex("^(?:please )?(?:close|shut|open|turn|switch|lock|unlock)(?: (?:it|them|that|those|these))(?: (?:off|on|back|again|up|down|too))*$|^(?:turn|switch) (?:off|on) (?:it|them|that|those)$|^(?:ise|use|inhe|unhe|इसे|उसे|इन्हें|उन्हें) (?:band|bandh|khol|बंद|खोल) (?:karo|kar do|do|करो|कर दो|दो)$")
@@ -2679,7 +2859,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             Regex("(?:brightness )?(?:lights?|batti|lamp|लाइट|लाइटें|बत्ती)(?: brightness)?") to listOf("light.headlights.on", "cabin.light.driver_read.on", "cabin.light.ambient.on"),
             Regex("seats?|सीट") to listOf("seat.heat.on", "seat.vent.on", "seat.forward"))
         private val CALL_PLEASE = Regex("^(call .+?),? (?:please|plz|pls|na|zara)[.!]?$", RegexOption.IGNORE_CASE)
-        private val ASKS_NICELY = Regex("\\b(?:kar|khol|chala|laga|baja|badha|ghata|de|daal|bhej|hata|rok|jala|bujha|rakh|on|off|set|band|start|stop) (?:sakt[ei] (?:ho|hain)|do ?ge|do ?gi|denge|dengi|sakoge|sakogi|paoge)\\b|(?:कर|खोल|चला|लगा|बजा|बढ़ा|घटा|दे|हटा|रोक|जला|बुझा|रख) (?:सकत[ेी] (?:हो|हैं)|दोगे|दोगी|देंगे|देंगी|पाओगे)|\\b(?:is it possible|is there (?:a|any) way|would it be possible|any chance you)\\b|^(?:do you think you (?:can|could)|how about|shall we|why don'?t (?:you|we)) ")
+        private val ASKS_NICELY = Regex("\\b(?:ghatao|badhao|kam karo|tez karo)\\s*$|(?:घटाओ|बढ़ाओ|कम करो)\\s*$|\\b(?:kar|khol|chala|laga|baja|badha|ghata|de|daal|bhej|hata|rok|jala|bujha|rakh|on|off|set|band|start|stop) (?:sakt[ei] (?:ho|hain)|do ?ge|do ?gi|denge|dengi|sakoge|sakogi|paoge)\\b|(?:कर|खोल|चला|लगा|बजा|बढ़ा|घटा|दे|हटा|रोक|जला|बुझा|रख) (?:सकत[ेी] (?:हो|हैं)|दोगे|दोगी|देंगे|देंगी|पाओगे)|\\b(?:is it possible|is there (?:a|any) way|would it be possible|any chance you)\\b|^(?:do you think you (?:can|could)|how about|shall we|why don'?t (?:you|we)) ")
         private val ENDS_IN_REQUEST = Regex("(?:\\b(?:kar|khol|laga|chala|jala|bujha|baja|badha|ghata|rok|hata|band|maar|daal|de|set|on|off) ?(?:do|dena|dijiye|dijie|dein|de|na|lo|karo|kariye|kijiye)|कर दो|कर दीजिए|करें|कीजिए|कीजिये|करो|खोलो|खोल दो|लगाओ|चलाओ|बढ़ाओ|दीजिए|कर दे)(?: (?:please|na|yaar|bhai|jaldi(?: se)?|abhi|ab|प्लीज़|प्लीज|ना|यार))*$|(?:^let|[ ,](?:so|and|please|just|then|now))(?: please| just)* (?:the |turn|switch|set|put|open|close|shut|start|stop|clear|warm|cool|heat|fix|kill|get|make|lock|unlock|fold|dim|activate|enable|tilt|recline|move|push|pull|slide|lower|raise|roll|crank|bring|give|play|show) ?\\S+|\\bturn (?:it|them|that) (?:on|off|up|down)(?: please| now)*$")
         private val CAPABLE = Regex("\\b(?:gaadi|gadi|car)\\b.*\\b(?:sakti|sakta) hai\\b|(?:गाड़ी|कार).*(?:सकती|सकता) है|^can (?:this|the|my) (?:car|vehicle)\\b", RegexOption.IGNORE_CASE)
         private val DID_I = Regex("^(?:did|have|had) (?:i|we) (?:close|shut|lock|open|leave|left|turn|switch|closed|locked|turned|switched)\\b|\\bkya (?:maine|humne)\\b|\\b(?:maine|humne)\\b.*\\b(?:kiya|kiye|ki|di|diya) (?:kya|na|tha kya|thi kya)$|^क्या मैंने|मैंने .*(?:किया|की|दी) (?:क्या|ना)$", RegexOption.IGNORE_CASE)
@@ -2729,12 +2909,14 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         /** Manual and feature questions that only mention the word. */
         private val SOS_NOT = listOf("never mind", "nevermind", "cancel", "don't call", "dont call", "do not call", "don't need", "kidding", "joking", "play sos", "play the sos", "by abba", "sos song", "what does", "nahi chahiye", "not needed", "no emergency", "not an emergency", "not emergency", "नहीं चाहिए", "स्थिति नहीं", "emergency nahi", "don't need", "dont need", "film mein", "caught fire", "on fire", "firefighter", "fire engine", "आग लग", "aag lag", "quoted speech", "test sentence", "no action please", "एक्शन नहीं", "action nahi", "koi injured nahi", "कोई घायल नहीं", "कोई इमरजेंसी नहीं", "not asking for emergency", "not reporting", "एसओएस नहीं", "sos nahi", "emergency request nahi", "help me understand", "इमरजेंसी नहीं", "emergency nahi", "not reporting one", "एम्बुलेंस कहा", "what would", "if i ever", "what happens", "नो इमरजेंसी", "no emergency", "ka matlab", "not reporting", "emergency route", "hua nahi", "nahi hua", "didn't happen", "no accident", "not a crash", "emergency exit", "emergency brake", "emergency contact", "फ़िल्म", "फिल्म", "brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "indicator", "blinker", "signal", "इंडिकेटर", "सिग्नल", "बत्ती", "बत्तिय", "लाइट", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
             "what should", "what do i do", "after an accident", "after accident", "in case of", "how does", "insurance", "tell me", "find", "charger", "navigate")
-        private val TEST_TALK = Regex("(carry out this example|this example|as an example|for example|execute mat|activate mat|word sos|the word is|testing whether|i am testing|voice test|voice recognition test|just testing|test kar raha|samajhna hai|example \"|उदाहरण|टेस्ट कर रहा|परीक्षण|" +
+        private val TEST_TALK = Regex("((?:का अर्थ|ka arth).*(?:नहीं|nahi)|एक्सीक्यूट मत|quoted (?:speech|text)|carry out this example|this example|as an example|for example|execute mat|activate mat|word sos|the word is|testing whether|i am testing|voice test|voice recognition test|just testing|test kar raha|samajhna hai|example \"|उदाहरण|टेस्ट कर रहा|परीक्षण|" +
             "i had planned to say|planned to say|changed my mind|was only a planned|मन बदल|विचार बदल|bolne wala tha,? (?:par|lekin)|bolne wala tha par|कहने वाला था,? पर|बोलने वाला था,? पर|leave everything alone|kuch mat badalna|कुछ मत बदलना|" +
             "practis|प्रैक्टिस|अभ्यास|only if i ask again|ask again later|baad mein dobara bolun|बाद में फिर कहूँ|बाद में कन्फर्म|करना, अभी नहीं|karna, abhi nahi|not now\\.|" +
             "demo mein|प्रदर्शन में|yesterday.s demo|i heard \"|suna tha|सुना था|telling you what happened|not asking you to repeat|repeat karne ko nahi|दोहराने का निर्देश|दोहराने को नहीं|" +
             "song lyric|lyric says|podcast (?:host|said|says|mein|me )|(?:in|on) (?:a|the|my) podcast|पॉडकास्ट (?:में|mein)|friend said|dost ne|दोस्त ने|host just said|gaane mein|someone on the phone|not to you|mera command nahi|मेरा निर्देश नहीं|मेरा कमांड नहीं|not my request|not an instruction|is not a command|meri emergency request nahi|" +
             "explaining what|bata raha hoon, |ka matlab bata|का मतलब बता|i lost my train of thought|main bhool gaya|मैं भूल गया|wait for my next|next instruction ka wait|सुनाई नहीं दे रही, आवाज़ दस घटाओ\\\" सुना)", RegexOption.IGNORE_CASE)
+        /** "19 ya 26 karna hai, abhi decide nahi kiya", "bees kar do, volume ya temperature ka pata nahi". */
+        private val UNDECIDED = Regex("\\b\\d+(?:\\.\\d+)? (?:ya|or|या) \\d+|\\b(?:volume|temperature|fan) (?:ya|or|या) (?:volume|temperature|fan)\\b|(?:decide|tay) nahi|haven'?t decided|not decided|तय नहीं", RegexOption.IGNORE_CASE)
         private val AMBIGUOUS = Regex("(decide nahi|not decided|cannot decide|can't decide|haven't decided|have not decided|tay nahi|तय नहीं|confirm nahi|कन्फर्म नहीं|confirm hone tak|nahi bataya|नहीं बताया|not told you|have not told|have not selected|not selected|not sure which|i might mean|pata nahi|पता नहीं)", RegexOption.IGNORE_CASE)
         private val NO = setOf("no", "nope", "nahi", "nahin", "mat", "cancel", "नहीं", "मत", "don't", "dont")
         private val FIRST = setOf("first", "pehla", "pahla", "पहला", "1st")

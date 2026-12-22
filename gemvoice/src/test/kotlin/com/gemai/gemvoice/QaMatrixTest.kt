@@ -45,7 +45,7 @@ class QaMatrixTest {
         override fun volume() = vol
         /** The settings screens, as the app keeps them. */
         val settings = mutableMapOf<String, Any>("sentry" to false, "dashcam" to "Auto", "securityAlarm" to true, "frontFog" to false, "rearFog" to false, "adaptiveLights" to true,
-            "headlightExit" to true, "domeLights" to "Auto", "glovebox" to false, "foldMirrors" to false, "washMode" to false, "appearance" to "Dark", "brightness" to 80f, "profile" to "Driver 1")
+            "headlightExit" to true, "domeLights" to "Auto", "glovebox" to false, "foldMirrors" to false, "washMode" to false, "windowLock" to false, "walkAway" to true, "appearance" to "Dark", "brightness" to 80f, "profile" to "Driver 1")
         override fun setting(id: String): Any? = settings[id]
         override fun changeSetting(id: String, value: Any): Boolean { log += "set:$id:$value"; settings[id] = value; return true }
         override fun nowPlaying() = "Under Mount Fuji by Eason Chan"

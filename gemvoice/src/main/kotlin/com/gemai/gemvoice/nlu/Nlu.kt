@@ -234,10 +234,23 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         // "No music please", "I don't want the AC", "पंखा नहीं चाहिए": off, never on.
         Rules.unwanted(n)?.let { off -> val p = Normalizer.normalize(off).let { audit(it, off, parseWords(it, off)) }
             if (OFF.containsMatchIn(p.intent) || p.intent == "hvac.fan.set") return p.copy(text = if (p.intent == "hvac.fan.set") off else text, lang = n.lang, confirm = false) }
-        return sensible(n, text, named(n, text, audit(n, text, parseWords(n, text))))
+        return sensible(n, text, named(n, text, audit(n, text, parseWords(n, text).let { p -> if (refused(n, p)) Parse("dialog.negated", confidence = 0.95, source = "grammar", lang = n.lang, text = text, quantities = n.quantities) else p })))
     }
+    private val MYSELF = Regex("\\bi'?ll (?:\\w+ ){1,5}myself\\b|\\bmain khud\\b|मैं खुद", RegexOption.IGNORE_CASE)
+    private fun notWanted(intent: String): String? = when {
+        intent.startsWith("wiper.") && !intent.endsWith(".off") && !intent.endsWith(".set") -> intent.substringBeforeLast('.') + ".off"
+        intent.endsWith(".on") -> (intent.removeSuffix("on") + "off").takeIf { off -> entries.any { it.intent == off } }
+        intent == "media.play" || intent == "media.resume" -> "media.pause"
+        else -> null
+    }
+    /** "Mirror mat modo": a no is a no, also with a verb that no rule knows. ([audit] then sees whether something else is asked for.) */
+    private fun refused(n: Normalized, p: Parse): Boolean = !p.isUnknown && !p.isCompound && p.source != "rules" && ACTS.containsMatchIn(p.intent) && DONT.containsMatchIn(" " + Text.fold(n.raw).lowercase().replace('’', '\'') + " ")
+    private val DONT = Regex(" (?:don'?t|do not|never) (?!like|know|care|mind|feel|hear|see|understand|want|need|have|think|remember|forget|let|you|we)\\w+| mat (?!le )\\w+| मत \\S+")
     private fun sensible(n: Normalized, text: String, p: Parse): Parse {
         if (p.isUnknown || p.isCompound) return p
+        // "It's daytime, no need for headlights", "the rain stopped, no more wipers": never on.
+        val alone = MYSELF.containsMatchIn(Text.fold(text)) && Regex("\\.auto\\w*\\.on$").containsMatchIn(p.intent)
+        if (alone || NOT_WANTED.containsMatchIn(Text.fold(n.raw))) notWanted(p.intent)?.let { off -> return fromModel(IntentModel.Guess(off, maxOf(p.confidence, 0.8), null, 0.0), n, text)?.copy(confirm = false) ?: p }
         if (p.intent.startsWith("media.content.") && p.slots["kind"].let { it == null || it == "song" } && !Names.title(p.slots["query"], 4)) return p.copy(intent = "media.play", slots = emptyMap(), confidence = 0.8, source = "names")
         if (p.source == "rules" && p.intent != "media.volume.set") return p
         if (Sense.nothingToDoWith(p.intent, text)) return model?.classify(n)?.takeIf { it.label != p.intent && it.p >= TRUST && !it.label.startsWith("_") }?.let { take(it, n, text) } ?: p
@@ -302,7 +315,19 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     private fun field(i: String) = i.substringBefore('.').let { if (it == "comfort") "hvac" else it }
     /** Readings that move or change something. */
     private val ACTS = Regex("^(?:body|window|seat|mirror|light|cabin|hvac|steering|wiper|washer|media\\.(?!now|content)|ev|security)\\.(?!.*\\.get$)")
-    private val NOES = Regex("\\.(?:off|close|stop|pause|mute|lock|volume_down|fan_down|fan_off)$|recirc\\.on$")
+    private val NOES = Regex("\\.(?:off|close|stop|pause|mute|lock|reject|hangup|volume_down|fan_down|fan_off)$|recirc\\.on$")
+    private val TEMPERATURE = Regex("\\b(?:temperature|temp|celsius|degrees?)\\b|तापमान|टेम्परेचर|टेंपरेचर|डिग्री|सेल्सियस", RegexOption.IGNORE_CASE)
+    private val MONEY = Regex("\\b(?:rupees?|rs|paise|paisa|money|bucks|phonepe|phone pe|gpay|google pay|paytm|upi)\\b|रुपये|रुपए|पैसे|₹", RegexOption.IGNORE_CASE)
+    private val CHARGING = Regex("\\b(?:charg\\w*|battery|percent)\\b|%|चार्ज|बैटरी|प्रतिशत|परसेंट", RegexOption.IGNORE_CASE)
+    private val JOINED = Regex("\\b(?:and|aur|then|phir|also|plus|bhi)\\b|[+&]|और|फिर|भी", RegexOption.IGNORE_CASE)
+    /** Something that is happening, told as the reason for a request. */
+    private val GOING_ON = Regex("\\b(?:is|are|am|'s|'re|raha|rahi|rahe|hai|hain|still)\\b|रहा|रही|रहे|है|हैं", RegexOption.IGNORE_CASE)
+    private val LATER_ON = Regex("\\b(?:baad mein|bad mein|kar(?:unga|ungi|enge)|i'?ll|i will|we'?ll|later)\\b|बाद में|कर(?:ूँगा|ूंगा|ूँगी|ूंगी|ेंगे)", RegexOption.IGNORE_CASE)
+    private val NO_THING = setOf("set", "make", "at", "on", "degree", "degrees", "number", "level", "no", "not", "rakho", "rakh", "par", "pe", "just")
+    private val OPPOSITES = listOf(".on" to ".off", ".open" to ".close", ".lock" to ".unlock", ".fold" to ".unfold", ".raise" to ".lower")
+    /** What the car does of its own accord: "don't …" switches it off (or, for the climate while parked, keeps it on). */
+    private val BY_ITSELF = Regex("ev\\.(?:amps|limit)\\.set|body\\.(?:auto_lock|approach_unlock|walkaway_lock|handle_present)\\.off|light\\.(?:auto_high|auto_headlights|welcome|follow_home|drl|puddle)\\.off|cabin\\.light\\.(?:music|voice)_sync\\.off|" +
+        "hvac\\.(?:precondition|sync|auto|eco_climate)\\.off|mirror\\.auto_dim\\.off|ice\\.auto_stop\\.off|ev\\.(?:schedule|precondition)\\.off|security\\.(?:keep_climate|privacy)\\.(?:on|off)|ivi\\.avoid_tolls")
     private val NEGATED_PART = Regex("\\b(?:please )?(?:don'?t|do not|never|no need to)\\s+\\S+(?:\\s+\\S+){0,5}?(?=\\s*[,.;]|\\s+(?:so|just|but|and|only|instead)\\b|$)|(?:\\S+\\s+)?(?:\\bmat\\b|मत)\\s+\\S+", RegexOption.IGNORE_CASE)
     private val OFF = Regex("(?:\\.off|\\.pause|\\.stop|fan_off)$")
 
@@ -319,20 +344,30 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         if (p.isUnknown || n.tokens.isEmpty() || p.source.startsWith("model") || p.source.startsWith("retrieval") || p.intent.startsWith("note.") || p.intent == "ivi.sos") return p
         // Small talk, "when do we arrive", "read my messages": whole-sentence patterns, right whenever they match.
         if (p.source == "rule" && (p.intent.startsWith("assistant.") || p.intent in WHOLE)) return p
+        // "Whatsapp Rahul call me back": the call is what the message says.
+        if (p.intent == "ivi.send" && "body" in p.slots && "contact" in p.slots && Regex("^(?:please )?(?:whatsapp|message|text|msg|sms|tell|send)\\b|\\bko (?:whatsapp|message|text|msg|sms|bol\\w*)\\b|को (?:whatsapp|व्हाट्सएप|मैसेज|message|बोल)", RegexOption.IGNORE_CASE).containsMatchIn(n.raw) && !MONEY.containsMatchIn(n.raw)) return p
         val g = m.classify(n)
-        if (g.label == p.intent || setOf(g.label, p.intent) in SAME_ACTION) return p
+        if (g.label == p.intent || setOf(g.label, p.intent) in SAME_ACTION) return if (p.confirm && g.label == p.intent && g.p >= 0.6) p.copy(confirm = false, altId = null, confidence = maxOf(p.confidence, g.p)) else p
         val rank = m.rank(n, 12); val mine = rank.filter { it.first == p.intent || setOf(it.first, p.intent) in SAME_ACTION }.sumOf { it.second }
         if (p.source == "rules") return if (g.p >= SAYS_TALK && mine < 0.1 && !p.isCompound && g.label.startsWith("_")) aside(g, n, text) else p
         // "Mom ko call mat karna": a no is a no. The model may only turn it into something that is itself a no.
         if (p.intent.startsWith("dialog.ask_")) return p // the sentence itself leaves the value open
         // Unless the "no" is about something else ("itna shor mat maar, sound band kar de"): what is left must say it alone.
         if (p.intent == "dialog.negated") {
+            // "Don't lock the doors by yourself", "AC band mat karna, main abhi aaya": the no is the setting itself.
+            if (g.p >= 0.5 && isSetting(g.label, text)) return take(g, n, text) ?: p
+            // "Don't lock the car when I walk away": the model may hear the feature and miss the no.
+            if (g.p >= 0.4 && g.label.endsWith(".on") && isSetting(g.label.removeSuffix("on") + "off", text)) return take(g.copy(label = g.label.removeSuffix("on") + "off", second = null), n, text) ?: p
             val rest = NEGATED_PART.replace(text, " ").trim(' ', ',', '.')
+            // "It may rain tomorrow, don't run the wipers now": the very thing that is not wanted.
+            if (!NOES.containsMatchIn(g.label) && NEGATED_PART.findAll(text).any { m -> Normalizer.normalize(m.value).tokens.any { it in COMPONENTS && it in vocab(g.label) } }) return p
             if (g.p < 0.4 || rest == text.trim() || rest.split(Regex("\\s+")).size < 3) return p
             // Nothing is opened or unlocked on such a reading ("darwaza mat kholo, bachche hain").
             if (!NOES.containsMatchIn(g.label) && (g.p < 0.55 || g.label.startsWith("_") || Regex("^(?:body|window|ivi|ice|ev)\\.").containsMatchIn(g.label))) return p
             return if (m.classify(Normalizer.normalize(rest)).let { it.label == g.label && it.p >= if (NOES.containsMatchIn(g.label)) 0.4 else 0.6 }) take(g, n, text) ?: p else p
         }
+        // "The trunk of that tree is huge": a part is named, nothing is asked for, and the model hears talk.
+        if (p.source == "grammar" && g.label.startsWith("_") && g.p >= 0.3 && ACTS.containsMatchIn(p.intent) && n.light.trim().split(' ').size >= 5 && !asks(n.light)) return aside(g, n, text)
         when (g.label) {
             IntentModel.CHATTER -> return if (g.p >= 0.45) aside(g, n, text) else p
             IntentModel.CONTEXT -> return if (g.p >= 0.65 && (p.intent.startsWith("media.content.") || p.intent == "ivi.destination" || p.intent == "ivi.call")) aside(g, n, text) else p
@@ -342,13 +377,35 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         when (g.label) {
             IntentModel.MANUAL, IntentModel.OUT_OF_SCOPE -> return if (g.p >= 0.6 && !p.isCompound) aside(g, n, text) else p
         }
-        if (p.isCompound) return p
+        if (p.isCompound) {
+            // "The boot light is still on, switch it off" is one wish. Two commands that undo each other were never meant,
+            // and where the whole sentence is clearly something else, its halves were misread.
+            // "Poori heating chala do, bahut thand hai": the cold is the reason.
+            p.parts.filterNot { it.intent.startsWith("comfort.") }.let { if (it.size == 1 && it[0].intent.startsWith("hvac.")) return it[0].copy(lang = n.lang, text = text) }
+            // "The back glass is dirty, throw some water": the whole names the glass that its second half leaves open.
+            if (g.p >= 0.5 && p.parts.any { it.intent != g.label && it.intent.replace("front", "rear") == g.label }) return take(g, n, text) ?: p
+            // "Gaana rok do, baad mein resume karunga": what the driver means to do later is not an order.
+            p.parts.filterNot { LATER_ON.containsMatchIn(it.text) }.let { if (it.size == 1) return it[0].copy(lang = n.lang, text = text) }
+            val parts = p.parts.map { it.intent }
+            // No "and" between them, and the model hears only one of the two: the other half was the reason for it.
+            if (g.p >= 0.9 && g.label in parts && p.parts.size == 2 && !JOINED.containsMatchIn(text)) return take(g, n, text) ?: p
+            if (g.p >= 0.8 && g.label in parts && p.parts.size == 2 && !JOINED.containsMatchIn(text) && p.parts.any { it.intent != g.label && GOING_ON.containsMatchIn(it.text) }) return take(g, n, text) ?: p
+            val against = p.parts.any { a -> p.parts.any { b -> a.zone == b.zone && OPPOSITES.any { (x, y) -> a.intent.endsWith(x) && a.intent.removeSuffix(x) + y == b.intent } } }
+            return if (!g.label.startsWith("_") && !g.label.startsWith("routine.") && (against && g.p >= 0.35 || g.p >= (if (JOINED.containsMatchIn(text)) 0.85 else 0.55) && g.label !in parts && parts.none { it.startsWith("light.") && g.label.startsWith("light.") && it.substringAfterLast('.') == g.label.substringAfterLast('.') })) take(g, n, text) ?: p else p
+        }
         val named = p.slots.any { (k, v) -> k !in setOf("mention", "level") && v.isNotBlank() }
         if (named && (area(g.label) == area(p.intent) || p.intent.startsWith("media.") && g.label.startsWith("media.")) && !(p.intent.startsWith("media.content.") && !g.label.startsWith("media.content.") && g.p >= SONG_IS_COMMAND)) return p
+        // "Set to 16": no word says of what, so the number alone decides, as the rules read it.
+        if (n.tokens.all { it in Grammar.FILLER || it in NO_THING || it.startsWith("#") || it.first().isDigit() }) return p
+        // A limit is the battery's only when charging is talked about.
+        if (g.label == "ev.limit.set" && !CHARGING.containsMatchIn(n.light)) return p
         // "Seat thandi karo" cools the seat; "seat thandi hai" complains that it is cold. The verb decides, not the model.
         if (p.intent == "seat.vent.on" && g.label == "seat.heat.on" && Regex("(?:thand[aie]|cool|ठंड[ाीे]) (?:kar|do\\b|कर|दो)").containsMatchIn(n.light)) return p
         // "It's raining outside" is said for the wipers; the forecast is asked for.
         if (p.intent == "wiper.front.auto" && g.label == "assistant.weather" && !Regex("\\b(?:will|weather|forecast|today|tomorrow|kal|aaj|kya|mausam|hogi|hoga)\\b|मौसम|क्या|होगी|कल|आज").containsMatchIn(n.light)) return p
+        // The model's command is the finer one, and the sentence says the finer word: "sliding door", "door light", "rear wiper".
+        val finer = !named && n.tokens.any { (it in SPECIFIC && it in vocab(g.label) || it in FINER && vocab(g.label).any { v -> v == it || v.length >= 5 && it.length >= 5 && v.take(4) == it.take(4) }) && it !in vocab(p.intent) }
+        if (finer && g.p >= OVER_A_COARSER) return take(g, n, text) ?: p
         // The sentence names the part the rules act on ("max seat heat"): it is about that part.
         if (NAMED.any { (word, a) -> word in n.tokens && p.intent.startsWith(a) && !g.label.startsWith(a) } && g.p < 0.93) return p
         // A name or a place the rules pulled out is worth something: it takes more to overrule them.
@@ -376,13 +433,28 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
 
     /** What the words themselves settle: a temperature said out loud is set, and a bare "headlights please" means on. */
     private fun settle(g: IntentModel.Guess, n: Normalized): IntentModel.Guess {
-        if (g.label.startsWith("security.keep_climate.") && !Regex("\\b(?:keep|leave|stay|park\\w*|away|rakh\\w*|chhod\\w*|jab tak|dog|pet)\\b|रख|पार्क").containsMatchIn(n.light)) return g.copy(label = g.label.replace("security.keep_climate", "hvac.climate"), second = null)
-        if (g.label == "seat.memory.recall" && Regex("\\b(?:save|store|remember|yaad rakh\\w*)\\b|सेव|याद रख").containsMatchIn(n.light)) return g.copy(label = "seat.memory.save", second = null)
+        if (g.label.startsWith("security.keep_climate.") && !Regex("\\b(?:keep|leave|stay|park\\w*|away|rakh\\w*|chhod\\w*|rehne|rahne|jab tak|dog|pet|jaane ke baad|mat|don'?t|don t|back in|ja rah[aei])\\b|रख|पार्क|रहने|जाने के बाद|मत|जा रह").containsMatchIn(n.light)) return g.copy(label = g.label.replace("security.keep_climate", "hvac.climate"), second = null)
+        if (g.label == "seat.memory.recall" && !Regex("\\b(?:saved|save (?:ki|kiya|kari|ki hui)|(?:i|we) (?:stored|set))\\b|सेव (?:की|किया|करी)").containsMatchIn(n.light) && Regex("\\b(?:save|store|remember|yaad rakh\\w*)\\b|सेव|याद रख").containsMatchIn(n.light)) return g.copy(label = "seat.memory.save", second = null)
+        // Two names for one thing ("fresh air" and "recirculation off"): together they are sure.
+        TWINS.firstOrNull { g.second != null && g.label in it && g.second in it }?.let { return settle(g.copy(p = g.p + g.p2, second = null, p2 = 0.0), n) }
+        // On or off of the same thing: the words say which, there is nothing to ask.
+        if (g.second != null && g.label.substringBeforeLast('.') == g.second.substringBeforeLast('.') && setOf(g.label.substringAfterLast('.'), g.second.substringAfterLast('.')) == setOf("on", "off")) {
+            val off = OFF_WORDS.containsMatchIn(" " + n.light + " "); val on = Regex("\\b(?:on|chalu|chaloo|start|activate|enable|laga\\w*|jala\\w*)\\b|चालू|ऑन|लगा|जला", RegexOption.IGNORE_CASE).containsMatchIn(n.light)
+            if (off != on) return g.copy(label = g.label.substringBeforeLast('.') + if (off) ".off" else ".on", p = g.p + g.p2, second = null, p2 = 0.0)
+        }
+        // "Band karo music" stops the music, "awaaz band karo" the sound; there is nothing to ask.
+        if (setOf(g.label, g.second) == setOf("media.pause", "media.mute")) return g.copy(label = if (Regex("\\b(?:music|songs?|gaan[aei]|gan[ae]|track|playback)\\b|गान|गाने|म्यूज़?िक|संगीत").containsMatchIn(n.light) && !Regex("\\b(?:mute|sound|awaa?z|volume)\\b|आवाज़?|म्यूट").containsMatchIn(n.light)) "media.pause" else "media.mute", p = g.p + g.p2, second = null)
+        // Open a little or open: either lets the air in, and the words for "a little" are read below.
+        if (g.label.startsWith("window.") && g.second?.startsWith("window.") == true && !g.label.endsWith("close") && g.second?.endsWith("close") != true) return g.copy(label = if (A_CRACK.containsMatchIn(n.light)) "window.vent" else if (g.label == "window.vent" && !Regex("\\b(?:gap|air|hawa|vent\\w*)\\b|हवा").containsMatchIn(n.light)) g.second!! else g.label, p = g.p + g.p2, second = null)
+        // "I don't want the daytime lights on", "no need to warm up the battery any more": off.
+        if (g.label.endsWith(".on") && NOT_WANTED.containsMatchIn(Text.fold(n.raw)) && entries.any { it.intent == g.label.removeSuffix("on") + "off" }) return g.copy(label = g.label.removeSuffix("on") + "off", second = null)
         // "It's too warm", "seat heat is too much": a complaint wants the opposite of what it names.
         COMPLAINTS.firstOrNull { (words, wrong) -> g.label in wrong && words.containsMatchIn(n.light) }?.let { return g.copy(label = it.second.getValue(g.label), second = null) }
         val q = n.quantities.firstOrNull { it.value in 15.0..30.0 } ?: n.quantities.firstOrNull()
         if (g.label in setOf("hvac.relative.cooler", "hvac.relative.warmer", "hvac.ac.on", "comfort.hot", "comfort.cold", "hvac.climate.on") && q != null && q.value in 15.0..30.0 && (q.unit == "degree" || q.unit == null || q.unit == "number"))
             return g.copy(label = "hvac.temp.set", second = null)
+        // "Driver temperature 100, set it within the limit": a number with it is a setting, and no charge limit.
+        if (q != null && (g.label in setOf("hvac.actual_temp.get", "hvac.temp.set") || g.label == "ev.limit.set" && !CHARGING.containsMatchIn(n.light) && TEMPERATURE.containsMatchIn(n.light)) && TEMPERATURE.containsMatchIn(n.light) && n.tokens.none { it in setOf("seat", "mirror", "steering", "cushion", "backrest", "vent", "window") } && !Regex("गद्द|\\bgadd").containsMatchIn(n.light)) return g.copy(label = "hvac.temp.set", p = maxOf(g.p, 0.6), second = null)
         if (g.label == "hvac.fan.set" && q == null && n.tokens.any { it in setOf("max", "full", "high", "fast", "up", "increase", "more") }) return g.copy(label = "hvac.relative.fan_up", second = null)
         val on = g.label.removeSuffix(".off") + ".on"
         if (g.label.endsWith(".off") && g.second == on && g.p2 >= 0.25 * g.p && !OFF_WORDS.containsMatchIn(" " + n.light + " ")) return g.copy(label = on, second = g.label, p = g.p + g.p2, p2 = 0.0)
@@ -405,6 +477,17 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     }
     /** The model's own first choices with their probabilities, for the evaluation scripts. */
     fun modelTop(text: String, k: Int = 3): String = model?.rank(Normalizer.normalize(text), k)?.joinToString(" ") { "${it.first}=${"%.3f".format(it.second)}" } ?: ""
+    /** What the car does of its own accord, or a limit: "don't …" is how these are set. */
+    fun isSetting(label: String, text: String): Boolean = BY_ITSELF.matches(label) && when (label) {
+        // "Don't turn the AC off, I'll be back" keeps it on; "don't turn on the AC yet" and "don't change the temperature" are plain noes.
+        "security.keep_climate.on" -> Regex("\\b(?:off|band|bandh|stop|rok\\w*)\\b|बंद|रोक", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        // "Don't lock the car" is just that; "don't lock it by yourself", "… when I walk off" is the setting.
+        "body.auto_lock.off", "body.walkaway_lock.off", "body.approach_unlock.off" -> Sense.fromNowOn(text)
+        "hvac.sync.off", "hvac.auto.off" -> Regex("\\b(?:sync\\w*|auto\\w*|same|link\\w*|separate|alag|khud|apne aap|itself|yourself)\\b|सिंक|अलग|खुद|अपने आप|ऑटो", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        else -> true
+    }
+    /** Some word in [text] says what to do; a part that is only named ("jisme sunroof hai") asks for nothing. */
+    fun asks(text: String): Boolean = SAYS.containsMatchIn(" " + Text.fold(text).lowercase() + " ") || WANTS.containsMatchIn(text)
     /** The model's own reading of [text], a command or a kind of talk, with its probability. */
     fun top(text: String): Pair<String, Double>? = model?.classify(Normalizer.normalize(text))?.let { it.label to it.p }
     /** What kind of talk the model takes [text] for, when it isn't a command, with its probability. */
@@ -454,7 +537,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
      * passenger up kar do", "AC aur gaana band karo". Each piece borrows what it left out, and all must make sense.
      */
     private fun shared(n: Normalized, text: String): Parse? {
-        val parts = n.raw.split(Regex("\\s*,\\s*(?:and\\s+|aur\\s+|और\\s+)?|\\s+(?:and then|and|aur|और|then|phir|फिर)\\s+", RegexOption.IGNORE_CASE)).map { it.trim() }.filter { it.isNotBlank() }
+        val parts = n.raw.split(Regex("\\s*,\\s*(?:and\\s+|aur\\s+|और\\s+)?|\\s+(?:and then|and|aur|और|then|phir(?! se\\b)|फिर(?! से))\\s+", RegexOption.IGNORE_CASE)).map { it.trim() }.filter { it.isNotBlank() }
         if (Regex("^(?:it'?s|it is|i'?m|i am|we'?re|there'?s|that'?s)\\b", RegexOption.IGNORE_CASE).containsMatchIn(parts.firstOrNull() ?: "")) return null
         if (parts.size !in 2..4 || parts.any { it.split(Regex("\\s+")).size > 6 } || Regex("\\b(?:call|message|text|send|tell|remind|note|play|navigate|bolo|bhejo)\\b|कॉल|मैसेज|भेज", RegexOption.IGNORE_CASE).containsMatchIn(n.raw)) return null
         val norm = parts.map { Normalizer.normalize(it) }
@@ -463,10 +546,12 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         fun says(p: String) = SAYS.containsMatchIn(" $p ")
         val own = Regex("\\b(?:washer|spray|camera|radio|video|horn|charger|screen|display|blind|sunshade|roof)\\b|वॉशर|कैमरा|रेडियो|हॉर्न", RegexOption.IGNORE_CASE)   // things that can't be "the same part, other one"
         val firstPart = norm.first().tokens.firstOrNull { it in COMPONENTS && it !in setOf("driver", "passenger", "front", "rear", "left", "right", "all") }
+        // "Passenger aur peeche ki windows khol do": the first names no part at all, so it is the last one's.
+        val part0 = firstPart ?: norm.last().tokens.firstOrNull { it in COMPONENTS && it !in setOf("driver", "passenger", "front", "rear", "left", "right", "all") }.takeIf { norm.first().tokens.isNotEmpty() && norm.first().tokens.all { it in setOf("driver", "passenger", "front", "rear", "left", "right") || it in Grammar.FILLER } }
         var borrowed = false
         val full = parts.mapIndexed { i, p ->
             var s = p
-            if (part(norm[i]).none { it !in setOf("driver", "passenger", "front", "rear", "left", "right", "all") } && firstPart != null && !own.containsMatchIn(p)) { s = "$s $firstPart"; borrowed = true }
+            if (part(norm[i]).none { it !in setOf("driver", "passenger", "front", "rear", "left", "right", "all") } && part0 != null && !own.containsMatchIn(p)) { s = "$s $part0"; borrowed = true }
             if (!says(p)) { if (lead != null && i > 0) { s = "$lead $s"; borrowed = true } else if (tail != null && i < parts.lastIndex) { s = "$s $tail"; borrowed = true } }
             s
         }
@@ -503,8 +588,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     private fun base(n: Normalized, text: String): Parse {
         // "call mom and play music": a title or place swallowed a second command after "and"
         Rules.match(n)?.takeIf { (it.intent.startsWith("media.") || it.intent in setOf("ivi.destination", "ivi.nearby", "ivi.route")) &&
-                Regex("\\s(?:and|aur|और|then|and then|phir|फिर)\\s").containsMatchIn(n.light) }?.let {
-            val pieces = n.light.split(Regex("\\s+(?:and then|and|aur|और|then|phir|फिर)\\s+")).filter { p -> p.isNotBlank() }
+                Regex("\\s(?:and|aur|और|then|and then|phir(?! se\\b)|फिर(?! से))\\s").containsMatchIn(n.light) }?.let {
+            val pieces = n.light.split(Regex("\\s+(?:and then|and|aur|और|then|phir(?! se\\b)|फिर(?! से))\\s+")).filter { p -> p.isNotBlank() }
             if (pieces.size == 2) {
                 val parsed = pieces.map { p -> parseSingle(Normalizer.normalize(p), p) }
                 if (parsed.all { p -> !p.isUnknown && !p.confirm && p.confidence >= THRESHOLD } && parsed[0].intent != parsed[1].intent &&
@@ -595,12 +680,15 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
      * they differ the word match is right under 10% of the time, however close the words, so it only firms up what the
      * model says (or stands in when no model is bundled). Below [TRUST] nothing is guessed: the brain offers choices.
      */
-    private fun consult(n: Normalized, text: String, r: Parse): Parse {
+    private fun consult(n: Normalized, text: String, r0: Parse): Parse {
+        // "Limit tak hi sahi" is no charge limit unless charging is talked about.
+        val r = if (r0.intent == "ev.limit.set" && !CHARGING.containsMatchIn(n.light)) Parse(Parse.UNKNOWN, lang = n.lang, text = text, quantities = n.quantities) else r0
         val m = model ?: return r
         if (n.tokens.isEmpty() || r.intent == "dialog.ask_seat") return r
         // "Turn it off", "close that": what "it" is comes from the conversation, never from the model.
         if (BARE.matches(n.light.trim())) return unsure(r, n, text)
         val g = settle(m.classify(n), n)
+        if (g.label == "ev.limit.set" && !CHARGING.containsMatchIn(n.light)) return unsure(r, n, text)
         if (!r.isUnknown && g.label == r.intent) return if (g.p >= TRUST || r.confidence >= SURE) r.copy(confirm = false, altId = null, confidence = maxOf(r.confidence, g.p), source = "retrieval+model") else r
         if (g.label.startsWith("_")) return if (g.p >= 0.45) aside(g, n, text) else unsure(r, n, text)
         if (g.p < TRUST) return if (!r.isUnknown && r.confidence >= SURE) r else unsure(r, n, text)
@@ -753,13 +841,22 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         private const val TOO = "(?:too|way too|so|bahut|bohot|kaafi|zyada|बहुत|काफी|ज़्यादा|ज्यादा)"
         private const val ENDS = "(?! (?:please )?(?:karo|kar|kardo|do|chahiye|करो|कर|दो|चाहिए))"
         /** What people complain about, with the reading that would make it worse and the one that helps. */
+        private val A_CRACK = Regex("\\b(?:tiny|small|slight|little) (?:gap|bit|crack|opening)|\\b(?:a crack|ventilat\\w*|vent)\\b|\\bthod[aie] s[aie]\\b|थोड़[ाीे] स[ाीे]", RegexOption.IGNORE_CASE)
+        /** Words that name a part or a kind more closely than the common command for its neighbour does (with [SPECIFIC]). */
+        private val FINER = setOf("sliding", "slide", "handle", "handles", "cover", "cargo", "panel", "shade", "sunshade", "blind", "lamp", "reading", "daytime", "drl", "indicator", "signal", "washer", "purifier", "eco", "sync", "synced", "schedule", "scheduled", "timer",
+            "guest", "valet", "camp", "privacy", "bluetooth", "podcast", "karaoke", "dashcam", "clips", "connector", "cable", "lumbar", "headrest", "cushion", "tilt", "recline", "automatic", "automatically", "auto", "treble", "bass", "balance", "fader", "sensor", "tailgate", "glovebox", "preconditioning", "precondition",
+            "वेलकम", "स्लाइडिंग", "हैंडल", "कवर", "रीडिंग", "इंडिकेटर", "वॉशर", "शेड्यूल", "ब्लूटूथ", "पॉडकास्ट", "डैशकैम", "ऑटोमैटिक")
+        private val TWINS = listOf(listOf("hvac.mode.fresh", "hvac.recirc.off"), listOf("light.low_beam.on", "light.high_beam.off"), listOf("body.trunk.open", "body.tailgate_lower.open"), listOf("body.trunk.close", "body.tailgate_lower.close"),
+            listOf("window.open", "window.lower"), listOf("window.close", "window.raise"), listOf("light.headlights.on", "light.low_beam.on"), listOf("light.headlights.off", "light.low_beam.off"), listOf("hvac.front_defrost.on", "hvac.mode.glass"),
+            listOf("media.like", "media.favorite"), listOf("ev.soc.get", "ev.range.get"), listOf("ice.fuel_level.get", "ice.petrol_level.get"), listOf("status.battery12.get", "ev.12v.get"))
+        private val NOT_WANTED = Regex("\\b(?:don'?t|do not|no longer) (?:want|need|have to|need to|like) (?:the |my |any |a |to )?(?!.*\\boff\\b)|\\bno (?:more )?need (?:for|to|of)\\b(?!.*\\boff\\b)|\\bno (?:more|automatic|auto)\\b(?! than| than\\b)(?!.*\\b(?:on|start|play)\\b)|\\b(?:ki )?zaroorat nahi|\\bnahi (?:chahiye|chaiye)|ज़रूरत नहीं|नहीं चाहिए|\\brehna band|रहना बंद|रहते रहना बंद", RegexOption.IGNORE_CASE)
         private val COMPLAINTS = listOf(
             Regex("\\b$TOO (?:zyada )?(?:warm|hot|garam|garmi|गर्म|गरम|गर्मी)$ENDS", RegexOption.IGNORE_CASE) to mapOf("hvac.relative.warmer" to "comfort.hot", "comfort.cold" to "comfort.hot", "seat.heat.on" to "seat.heat.off", "seat.heat.up" to "seat.heat.off"),
             Regex("\\b$TOO (?:zyada )?(?:cold|chilly|thand[aie]?|ठंड[ाीे]?)$ENDS", RegexOption.IGNORE_CASE) to mapOf("hvac.relative.cooler" to "comfort.cold", "comfort.hot" to "comfort.cold", "seat.vent.on" to "seat.vent.off"),
             Regex("\\b(?:too|way too|bahut|bohot|बहुत) (?:much|strong|high|zyada|ज़्यादा|ज्यादा)$ENDS", RegexOption.IGNORE_CASE) to mapOf("seat.heat.on" to "seat.heat.off", "seat.vent.on" to "seat.vent.off", "steering.heat.on" to "steering.heat.off",
                 "hvac.relative.fan_up" to "hvac.relative.fan_down", "media.volume_up" to "media.volume_down"),
             Regex("\\b$TOO (?:zyada )?(?:loud|noisy|tez|तेज़|तेज)$ENDS", RegexOption.IGNORE_CASE) to mapOf("media.volume_up" to "media.volume_down", "hvac.relative.fan_up" to "hvac.relative.fan_down"),
-            Regex("\\b$TOO (?:quiet|soft|low|dheem[aie]|धीम[ाीे])$ENDS", RegexOption.IGNORE_CASE) to mapOf("media.volume_down" to "media.volume_up", "hvac.relative.fan_down" to "hvac.relative.fan_up"),
+            Regex("\\b$TOO (?:quiet|soft|low|dheem[aie]|धीम[ाीे])$ENDS", RegexOption.IGNORE_CASE) to mapOf("media.volume_down" to "media.volume_up", "media.play" to "media.volume_up", "hvac.relative.fan_down" to "hvac.relative.fan_up"),
         )
         /** Commands the rules handle that have no catalogue entry but need no slot, so the model may name them directly. */
         private val CAR_NOUNS = Regex("\\b(?:glass|windows?|windshield|windscreen|shisha|sheesha|fog|mist|seat|door|darwaza|ac|temperature|temp|wiper|mirror|boot|trunk|dikki|sunroof|headlights?)\\b|शीशा|शीशे|खिडकी|दरवाजा|सीट|वाइपर")
@@ -771,11 +868,14 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         private val LEAD_VERB = Regex("^(?:(?:please|can you|could you|gem) )*(?:turn on|switch on|turn off|switch off|open|close|shut|start|stop|fold|unfold|lock|unlock|enable|disable)(?= )", RegexOption.IGNORE_CASE)
         private val TAIL_VERB = Regex(" (?:(?:on|off)(?= please| now|$)|(?:on|off|band|bandh|chalu|open|close|lock|unlock) (?:karo|kar do|kardo|kar dena|kijiye)|kholo|khol do|chalu|band|(?:चालू|बंद|ऑन|ऑफ|लॉक) (?:करो|कर दो|कर देना|कीजिए|कर दीजिए)|खोलो|खोल दो)(?: (?:please|na|yaar|ना|यार))*$", RegexOption.IGNORE_CASE)
         private val SAYS = Regex(" (?:on|off|up|down|open|close|shut|closed|turn|switch|start|stop|set|to|fold|unfold|lock|unlock|kholo|khol|band|chalu|karo|kar|high|low|max|full|more|less|neeche|upar|badhao|kam|ऊपर|नीचे|खोलो|खोल|बंद|चालू|ऑन|ऑफ|करो|कर|कम|बढ़ाओ|\\d+) ", RegexOption.IGNORE_CASE)
+        private val WANTS = Regex("\\b(?:please|need|want|chahiye|do|de|dena|dijiye|laga\\w*|chala\\w*|jala\\w*|hata\\w*|rok\\w*|give|get|put|let|make|bring|take|raise|lower|roll|wipe|warm|cool|heat|show|too|so hot|so cold|cold|hot|thand\\w*|garam|garmi)\\b|चाहिए|दो|दीजिए|लगा|चला|जला|हटा|रोक|ठंड|गर", RegexOption.IGNORE_CASE)
         /** Whole-sentence rules that read better than the model (they carry a name or a time). */
         private val WHOLE = setOf("ivi.eta", "ivi.read", "ivi.calendar", "ivi.where", "status.speed.get", "ivi.answer", "ivi.hangup", "ivi.recent_calls")
         private val NAMED = listOf("seat" to "seat.", "window" to "window.", "sunroof" to "body.sun", "door" to "body.door", "wiper" to "wiper.", "mirror" to "mirror.", "steering" to "steering.", "trunk" to "body.trunk", "frunk" to "body.frunk", "fan" to "hvac.")
         private val BARE = Regex("(?:(?:please|now|and|then|ab|ok|okay|just|gem|अब|प्लीज) )*(?:turn|switch|put|shut|close|open|stop|start|lock|unlock|keep|leave|play|pause) (?:it|this|that|them|these|those)(?: (?:on|off|up|down|open|closed|back|again|now|please|too|also))*|(?:(?:please|ab|ise|isko|usko|ye|इसे|इसको|अब) )*(?:band|chalu|khol|बंद|चालू|खोल)(?: (?:karo|kar|do|dena|करो|कर|दो|देना))*")
-        private val OFF_WORDS = Regex(" (?:off|stop|close|shut|kill|cut|end|disable|remove|no|not|without|less|enough|band|bandh|bujha\\w*|hata\\w*|nahi|nahin|mat|rok\\w*|kam|बंद|बुझा\\S*|हटा\\S*|नहीं|मत|रोक\\S*|कम|ऑफ|ओफ) ")
+        private val OFF_WORDS = Regex(" (?:off|don'?t|dont|never|stop|close|shut|kill|cut|end|disable|remove|no|not|without|less|enough|band|bandh|bujha\\w*|hata\\w*|nahi|nahin|mat|rok\\w*|kam|बंद|बुझा\\S*|हटा\\S*|नहीं|मत|रोक\\S*|कम|ऑफ|ओफ) ")
+        /** Over a reading that leaves out a word the model's command is made of. */
+        private const val OVER_A_COARSER = 0.45
         /** …and over a reading of the word rules it disagrees with (see [audit]): on its own, … */
         private const val OVER_THE_RULES = 0.55
         /** … when it finds their reading possible too, … */

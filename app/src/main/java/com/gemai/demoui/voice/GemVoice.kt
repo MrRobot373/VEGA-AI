@@ -112,6 +112,8 @@ class GemVoice(private val m: Cockpit) {
                         else -> m.playMusic(true)
                     }
                 }
+                "seek" -> m.seekTo((value ?: 0).toFloat().coerceIn(0f, m.track.duration))
+                "seek_by" -> m.seekTo((m.elapsed + (value ?: 0)).coerceIn(0f, m.track.duration))
                 "shuffle", "repeat", "like" -> return if (m.ext != null) com.gemai.demoui.platform.MediaHub.custom(action, (value ?: 1) == 1) else m.playMode(action, (value ?: 1) == 1)
                 else -> return false
             }
@@ -128,7 +130,7 @@ class GemVoice(private val m: Cockpit) {
                     wanted == null -> { m.playMusic(true); "" }
                     i >= 0 -> { m.selectSong(i); "" }
                     com.gemai.demoui.platform.MediaHub.ext != null -> { com.gemai.demoui.platform.MediaHub.playSearch(wanted); m.ext?.app ?: "" }
-                    else -> I.defaultMusicApp(ctx)?.let { I.play(ctx, it, wanted, kind) } ?: run { m.playMusic(true); "" }
+                    else -> I.defaultMusicApp(ctx)?.let { I.play(ctx, it, wanted, kind) } ?: if (kind == "podcast") null else { m.playMusic(true); BrainEnv.OTHER_MUSIC }
                 }
             }
             return I.play(ctx, provider, query, kind)

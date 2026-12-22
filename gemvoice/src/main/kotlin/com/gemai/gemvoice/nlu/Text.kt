@@ -2,6 +2,9 @@ package com.gemai.gemvoice.nlu
 
 /** Script folding, Devanagari→Roman transliteration and fuzzy-match helpers. Pure Kotlin. */
 object Text {
+    /** A pattern to be matched against [fold]ed text, which has no dots below the letters (ड़ → ड): the pattern loses them too. */
+    fun pattern(re: String): String = re.replace("\u093c?", "").replace("\u093c", "").replace('\u095c', '\u0921').replace('\u095d', '\u0922').replace('\u095b', '\u091c').replace('\u095e', '\u092b').replace('\u0901', '\u0902')
+
     private const val NUKTA = '़'
 
     // Precomposed nukta letters U+0958..U+095F map to their base consonant.

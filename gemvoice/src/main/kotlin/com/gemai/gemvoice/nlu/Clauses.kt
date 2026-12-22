@@ -63,6 +63,8 @@ object Clauses {
     private val HINDI_TAIL = Regex("(?:\\b(?:hai|hain|hoon|hun|raha|rahi|rahe|gaya|gayi|gaye)|है|हैं|हूँ|हूं|रहा|रही|रहे|गया|गई|गयी|गए)$", opt)
 
     /** Every way to cut [text] into a reason and a request, the longest request first. */
+    /** "Main door jaaun to gaadi khud | lock ho jaye": the first half is no reason, it is when. */
+    private val BY_ITSELF = Regex("\\b(?:khud|khudse|apne aap|automatically|by (?:your|it)self)\\s*$|(?:खुद|ख़ुद|अपने आप)\\s*$", opt)
     fun requests(text: String): List<Pair<String, String>> {
         val s = text.trim()
         val at = sortedSetOf<Int>()
@@ -71,7 +73,7 @@ object Clauses {
         for (m in HINDI_END.findAll(s)) at += m.range.last + 1
         return at.mapNotNull { i ->
             val head = s.substring(0, i).trim(' ', ',', ';', '.', '!', '-', '–', '—'); val tail = s.substring(i).trim(' ', ',', ';', '.', '!', '-', '–', '—')
-            if (head.split(' ').size < 2 && head.length < 6 || tail.length < 4 || tail.split(' ').size < 2 || REPORT.containsMatchIn(head) || LATER.containsMatchIn(tail)) null else head to fill(head, tail)
+            if (head.split(' ').size < 2 && head.length < 6 || tail.length < 4 || tail.split(' ').size < 2 || REPORT.containsMatchIn(head) || LATER.containsMatchIn(tail) || BY_ITSELF.containsMatchIn(head)) null else head to fill(head, tail)
         }
     }
 
@@ -82,7 +84,11 @@ object Clauses {
     private val AIR = Regex("\\b(?:cool|warm|heat|chill)\\b", opt)
     private val IT = Regex("\\b(?:it|them|that)\\b", opt)
     /** "The passenger seat is cold, heat it": "it" is the seat. */
-    private fun fill(head: String, tail: String): String {
+    private val REARWARD = Regex("\\b(?:out (?:of )?the (?:back|rear)|behind(?: me| us)?|rear|back (?:glass|window|screen|windscreen)|pee?che|pichh?l[aei])\\b|पीछे|पिछल", opt)
+    private val WIPING = Regex("\\b(?:wipers?|glass|windscreen|windshield)\\b|वाइपर", opt)
+    private fun fill(head: String, tail0: String): String {
+        // "I can't see out the back, run that wiper": the one at the back.
+        val tail = if (REARWARD.containsMatchIn(head) && !REARWARD.containsMatchIn(tail0)) WIPING.find(tail0)?.let { m -> tail0.replaceRange(m.range, (if (m.value.first() > '\u0900') "रियर " else "rear ") + m.value) } ?: tail0 else tail0
         // "Too distracting, get rid of them": them is whatever was switched on just now.
         RID.matchEntire(tail)?.let { return "turn it off" }
         // "I want to get out, open the door": whoever is talking means their own door.

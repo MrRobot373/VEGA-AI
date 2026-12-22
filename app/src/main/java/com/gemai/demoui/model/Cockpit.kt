@@ -237,7 +237,9 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         when (action) {
             "shuffle" -> shuffle = on
             "repeat" -> repeatOne = on
-            "like" -> library.getOrNull(songIndex)?.title?.let { if (it !in liked) liked.add(it) } ?: return false
+            // The heart in the player shows it too.
+            "like" -> { val t = library.getOrNull(songIndex)?.title ?: return false
+                if (on) { if (t !in liked) liked.add(t); if (songIndex !in favorites) favorites.add(songIndex) } else { liked.remove(t); favorites.remove(songIndex) } }
             else -> return false
         }
         return true
