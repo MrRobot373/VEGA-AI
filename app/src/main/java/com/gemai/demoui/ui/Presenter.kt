@@ -26,6 +26,9 @@ import com.gemai.demoui.model.Cockpit
 import com.gemai.gemcar.Gear
 import com.gemai.gemcar.Tyres
 
+/** Height of one row of the car tab. */
+private const val ROW = 66
+
 /**
  * Hidden demo controls (long-press the gear letter). They set what a real car would measure:
  * gear and speed, battery, charger, tyres, seat belt, outside temperature, washer fluid.
@@ -37,7 +40,9 @@ fun PresenterPanel(m: Cockpit) {
     val v = m.vehicle
     val c = m.car
     Abs(0, 0, st.w, st.h, Modifier.background(css("#000000aa")).tap { m.presenterOpen = false })
-    Abs((st.w - 1000) / 2, (st.stageH - 800) / 2, 1000, 800, Modifier.background(css("#1b1d20"), RoundedCornerShape(24f.dpx)).tap { }) {
+    // Eleven rows on the car tab need the taller panel.
+    val panelH = if (m.presenterTab == 0) 870 else 800
+    Abs((st.w - 1000) / 2, (st.stageH - panelH) / 2, 1000, panelH, Modifier.background(css("#1b1d20"), RoundedCornerShape(24f.dpx)).tap { }) {
         Txt(if (m.presenterTab == 0 || m.presenterTab == 2) "Presenter controls" else "Management", 40, 28, ts(30f, weight = 500, lineHeight = 36f))
         Txt("Hidden from clients. Long-press the gear letter to open.", 40, 70, ts(17f, Color(0x80FFFFFF), lineHeight = 22f))
         for ((k, label) in listOf("Car", "Vehicles", "Phone", "Gem AI").withIndex()) {
@@ -49,7 +54,7 @@ fun PresenterPanel(m: Cockpit) {
         if (m.presenterTab == 3) { Management(m); return@Abs }
         var row = 0
         @Composable fun line(label: String, vararg items: Pair<String, () -> Unit>) {
-            val y = 120 + row * 80; row++
+            val y = 120 + row * ROW; row++
             Txt(label, 40, y + 14, ts(20f, Color(0xB3FFFFFF), lineHeight = 26f))
             var x = 250f
             for ((t, f) in items) {
@@ -70,10 +75,15 @@ fun PresenterPanel(m: Cockpit) {
         line("Washer", "Refill" to { v.setWasherFluid(100) }, "Empty" to { v.setWasherFluid(0) })
         line("Hey Gem", "Off" to { m.voice.switchHandsFree(false) }, "On" to { m.voice.switchHandsFree(true) })
         Txt(if (m.voice.handsFree) "Hands-free on: Gem listens for \"Hey Gem\" (Google may beep)." else "Hands-free off: tap Ask Gem to talk.",
-            530, 120 + (row - 1) * 80 + 14, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 440)
+            530, 120 + (row - 1) * ROW + 14, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 440)
         line("Speech", "Auto" to { m.voice.setEar(com.gemai.demoui.voice.EarMode.AUTO) }, "Google" to { m.voice.setEar(com.gemai.demoui.voice.EarMode.GOOGLE) },
             "Offline" to { m.voice.setEar(com.gemai.demoui.voice.EarMode.OFFLINE) })
-        Txt(m.voice.earStatus, 660, 120 + (row - 1) * 80 + 4, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 340)
+        Txt(m.voice.earStatus, 660, 120 + (row - 1) * ROW + 4, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 340)
+        var logging by remember { mutableStateOf(m.voice.voiceLog.on) }
+        val kept = remember(logging, m.presenterOpen) { m.voice.voiceLog.summary() }
+        line("Voice log", "Off" to { m.voice.voiceLog.on = false; logging = false }, "On" to { m.voice.voiceLog.on = true; logging = true }, "Clear" to { m.voice.voiceLog.clear() })
+        Txt(if (logging) "Keeping what is said to Gem. Tell everyone in the car. $kept." else "Off: nothing said to Gem is kept. $kept.",
+            660, 120 + (row - 1) * ROW + 4, ts(17f, Color(0x80FFFFFF), lineHeight = 22f), w = 340)
     }
 }
 

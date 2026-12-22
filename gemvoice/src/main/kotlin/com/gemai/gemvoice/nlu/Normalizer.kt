@@ -63,6 +63,18 @@ object Normalizer {
     private val WAKE_NAMES = listOf("gem", "jem", "gym", "jim", "jam", "जेम", "जैम", "जिम")
 
     /** Removes a leading "hey Gem". The regex only runs when the text could contain the name (index build is hot). */
+    private val EDGE_LEAD = Regex("^(?:(?:hmm+|umm*|uhh*|uh|er|erm|ahh*|oh|achha|accha|acha|kindly|matlab|हम्म|उम्म|अच्छा|मतलब|अह|उह)[\\s,]+)+", RegexOption.IGNORE_CASE)
+    private val EDGE_TAIL = Regex("(?:[\\s,]+(?:hmm+|umm*|uhh*|uh|er|erm|haan|han|matlab|yaar|arre|oh|accha yaar|achha yaar|achha|accha|हाँ|हां|उम्म|ओह|अरे|मतलब|यार|अच्छा यार|अच्छा|उह))+[\\s.!?]*$", RegexOption.IGNORE_CASE)
+    /**
+     * "DRL band haan", "hmm fan kam karo umm": hesitations at either end are not part of the request (and a trailing
+     * "haan" is not a yes). Short answers ("haan", "achha", "haan karo") are left alone.
+     */
+    fun stripFillers(s: String): String {
+        val t = EDGE_LEAD.replace(s.trim(), "").ifBlank { return s }
+        val u = EDGE_TAIL.replace(t, "").trim()
+        return if (u.split(Regex("\\s+")).size >= 2) u else if (t.split(Regex("\\s+")).size >= 2) t else s
+    }
+
     fun stripWake(s: String): String {
         val t = s.trim()
         val lower = t.lowercase()
@@ -141,7 +153,7 @@ object Normalizer {
     /** "Umm", "ok so", "well": hesitation before a command carries no meaning. */
     private val FILLER_LEAD = Regex("^(?:(?:u+m+|u+h+|h+m+|e+r+|ok(?:ay)? so|so|well|listen|acha so|achha so|to|bhai|bhaiya|yaar|yar|arre|arey|अरे|भाई|यार)[\\s,.]+)+", RegexOption.IGNORE_CASE)
     /** "Can you call mom", "could you please open the boot", "I want you to…": a polite request is a request. */
-    private val POLITE_LEAD = Regex("^(?:(?:can|could|would|will) you(?: please| kindly)?|(?:please )?kindly|i (?:want|need|would like|'d like) you to|i'd like you to)\\s+(?=\\S+\\s+\\S)", RegexOption.IGNORE_CASE)
+    private val POLITE_LEAD = Regex("^(?:(?:can|could|would|will) you(?: please| kindly)?|(?:please )?kindly|i (?:want|need|would like|'d like) you to|i'd like you to|i (?:was|am) wondering if you (?:could|can)|do you think you (?:could|can)|is it possible (?:for you )?to|mind if you)\\s+(?=\\S+\\s+\\S)", RegexOption.IGNORE_CASE)
     fun stripLead(s0: String, allowed: Boolean): String {
         var s = PREFIX.replace(s0, "").ifBlank { s0 }
         FILLER_LEAD.find(s.trim())?.let { m -> val rest = s.trim().substring(m.range.last + 1).trim(); if (rest.split(Regex("\\s+")).size >= 2) s = rest }

@@ -30,7 +30,20 @@ class IntentModel private constructor(
     data class Guess(val label: String, val p: Double, val second: String?, val p2: Double)
 
     /** The most likely class for [n] and how sure the model is. */
-    fun classify(n: Normalized): Guess {
+    fun classify(n: Normalized): Guess = rank(n, 2).let { r -> Guess(r[0].first, r[0].second, r.getOrNull(1)?.first, r.getOrNull(1)?.second ?: 0.0) }
+
+    /** The [k] most likely classes with their probabilities, best first. */
+    fun rank(n: Normalized, k: Int): List<Pair<String, Double>> {
+        last?.let { (light, r) -> if (light == n.raw && r.size >= k) return r.take(k) }
+        val e = probabilities(n)
+        val r = e.indices.sortedByDescending { e[it] }.take(maxOf(k, 8)).map { classes[it] to e[it] }
+        last = n.raw to r
+        return r.take(k)
+    }
+    /** One turn asks about the same sentence several times. */
+    @Volatile private var last: Pair<String, List<Pair<String, Double>>>? = null
+
+    private fun probabilities(n: Normalized): DoubleArray {
         val f = features(n).map { Math.floorMod(hash(it), dim) }.distinct()
         val s = bias.copyOf()
         if (f.isNotEmpty()) {
@@ -40,16 +53,16 @@ class IntentModel private constructor(
         val max = s.max()
         var sum = 0.0
         val e = DoubleArray(s.size) { exp((s[it] - max).toDouble()).also { x -> sum += x } }
-        var b = 0; var b2 = -1
-        for (i in e.indices) if (e[i] > e[b]) b = i
-        for (i in e.indices) if (i != b && (b2 < 0 || e[i] > e[b2])) b2 = i
-        return Guess(classes[b], e[b] / sum, b2.takeIf { it >= 0 }?.let { classes[it] }, if (b2 >= 0) e[b2] / sum else 0.0)
+        for (i in e.indices) e[i] /= sum
+        return e
     }
 
     companion object {
         const val MANUAL = "_manual"
         const val CHATTER = "_chatter"
         const val OUT_OF_SCOPE = "_oos"
+        /** An answer or correction that only makes sense in a running conversation ("the second one", "no, the left"). */
+        const val CONTEXT = "_context"
 
         fun load(input: InputStream): IntentModel {
             val bytes = input.readBytes()
@@ -82,10 +95,16 @@ class IntentModel private constructor(
             for (x in t) out += "w:$x"
             for (i in 0 until t.size - 1) out += "b:${t[i]}_${t[i + 1]}"
             if (t.isNotEmpty()) { out += "s:${t.first()}"; out += "e:${t.last()}" }
-            val latin = Loanwords.toLatin(n.light).first
-            for (word in latin.split(' ')) {
+            // The words as said, in one spelling for every script ([Roman]): whole words, their pairs, and letter groups.
+            var prev = ""
+            for (word in Loanwords.toLatin(n.light).first.split(' ')) {
                 if (word.isEmpty() || word.any { it.isDigit() }) continue
-                val g = "<$word>"
+                val r = Roman.canon(word)
+                if (r.isEmpty()) continue
+                out += "r:$r"
+                if (prev.isNotEmpty()) out += "q:${prev}_$r"
+                prev = r
+                val g = "<$r>"
                 for (len in 3..4) for (i in 0..g.length - len) out += "c:" + g.substring(i, i + len)
             }
             return out

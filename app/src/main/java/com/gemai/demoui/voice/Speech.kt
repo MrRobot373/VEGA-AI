@@ -42,6 +42,18 @@ class SpeechInput(private val context: Context) {
     var onFinal: (String) -> Unit = {}
     /** Set by the controller: does the command engine already understand this partial transcript confidently? */
     var understood: (String) -> Boolean = { false }
+    /** Set by the controller: which of several transcripts of the same speech makes sense to Gem, and how much. */
+    var pick: (List<String>) -> Int = { 0 }
+    var sense: (String) -> Double = { 0.0 }
+    /** Names and car words the recogniser should expect (Android 13+). */
+    var expected: () -> List<String> = { emptyList() }
+    /** The last command as every recogniser guessed it, and which guess was used (for the voice log). */
+    var lastAlternatives: List<String> = emptyList(); private set
+    private val judge = object : OfflineEar.Judge {
+        override fun understood(text: String) = this@SpeechInput.understood(text)
+        override fun sense(text: String) = this@SpeechInput.sense(text)
+        override fun pick(heard: List<String>) = this@SpeechInput.pick(heard)
+    }
     /** True when the last final transcript was committed early by [Endpoint] (for the turn timing log). */
     var lastWasEarly = false; private set
     private val main = android.os.Handler(android.os.Looper.getMainLooper())
@@ -91,6 +103,28 @@ class SpeechInput(private val context: Context) {
         override fun run() { if (_state.value == MicState.LISTENING) { _level.value = offline.level; main.postDelayed(this, 50) } }
     }
 
+    /** "Hey Gem" without a connection (and without Google's beeps). */
+    private fun waitOffline() {
+        wakeMode = true
+        runCatching { recognizer?.cancel() }
+        _state.value = MicState.WAKE_LISTENING
+        if (waitingOffline) return
+        waitingOffline = true
+        Thread({
+            val rest = runCatching { offline.waitForName(judge) }.onFailure { android.util.Log.w(OfflineEar.TAG, "waiting for the name failed", it) }.getOrNull()
+            main.post {
+                waitingOffline = false
+                if (_state.value != MicState.WAKE_LISTENING) return@post
+                if (rest != null) { lastEar = "IndicConformer"; lastHeard = null; lastAlternatives = emptyList(); fromOffline = true; _state.value = MicState.PROCESSING; onWake(rest) }
+                // The microphone was busy or gone (another app, a call): try again shortly rather than going deaf.
+                else main.postDelayed({ if (_state.value == MicState.WAKE_LISTENING) listenForWake() }, 2000)
+            }
+        }, "gem-ear-wake").start()
+    }
+    private var waitingOffline = false
+    /** Whether the last words came from the offline ear, whose transcripts are rougher. */
+    var fromOffline = false; private set
+
     private fun listenOffline() {
         wakeMode = false; committed = false; lastWasEarly = false
         main.removeCallbacks(endpointCheck)
@@ -99,11 +133,11 @@ class SpeechInput(private val context: Context) {
         _state.value = MicState.LISTENING
         main.post(levelPoll)
         Thread({
-            val h = runCatching { offline.hear(understood) }.getOrNull()
+            val h = runCatching { offline.hear(judge) }.onFailure { android.util.Log.w(OfflineEar.TAG, "listening failed", it) }.getOrNull()
             main.post {
                 main.removeCallbacks(levelPoll); _level.value = 0f
                 if (_state.value != MicState.LISTENING) return@post     // stopped meanwhile
-                lastHeard = h; lastEar = h?.ear ?: "offline"
+                lastHeard = h; fromOffline = h != null; lastEar = h?.ear ?: "offline"; lastAlternatives = h?.alternatives.orEmpty()
                 if (h == null || h.text.isBlank()) { _state.value = MicState.IDLE; onError("nomatch"); return@post }
                 _state.value = MicState.PROCESSING
                 _partial.value = h.text
@@ -124,7 +158,11 @@ class SpeechInput(private val context: Context) {
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, languageTag)
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !wakeMode) {
+            putStringArrayListExtra(RecognizerIntent.EXTRA_BIASING_STRINGS, ArrayList(expected()))
+            putExtra(RecognizerIntent.EXTRA_ENABLE_BIASING_DEVICE_CONTEXT, true)
+        }
         putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
         if (allowLanguageSwitch && android.os.Build.VERSION.SDK_INT >= 34) {
             // Official API (replaces an unofficial extra Google ignored): detect / switch between Indian English and Hindi
@@ -140,7 +178,7 @@ class SpeechInput(private val context: Context) {
     /** Push-to-talk: one command. */
     fun listen() {
         if (offlineNow()) { listenOffline(); return }
-        lastEar = "Google"; lastHeard = null
+        lastEar = "Google"; lastHeard = null; fromOffline = false; lastAlternatives = emptyList()
         val r = ensure() ?: return
         wakeMode = false
         committed = false; lastWasEarly = false
@@ -153,10 +191,9 @@ class SpeechInput(private val context: Context) {
 
     /** Hands-free: listen for "Hey Gem …" in a loop. Restarted after each session by the controller. */
     fun listenForWake() {
-        // The offline ear listens on the voice button or the steering-wheel key; the "Hey Gem" loop needs Google.
-        if (offlineNow()) { _state.value = MicState.IDLE; return }
+        if (offlineNow()) { waitOffline(); return }
         val r = ensure() ?: return
-        wakeMode = true
+        wakeMode = true; fromOffline = false
         _partial.value = ""
         _state.value = MicState.WAKE_LISTENING
         runCatching { r.startListening(intent()) }
@@ -245,8 +282,12 @@ class SpeechInput(private val context: Context) {
             if (committed) return // already handed over by the early end-of-speech check
             main.removeCallbacks(endpointCheck)
             _state.value = MicState.PROCESSING
-            _partial.value = text
-            onFinal(text)
+            // Google's first guess is not always the one that makes sense: "call Aarav" can come second to "call a love".
+            val all = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty().filter { it.isNotBlank() }.distinct()
+            lastAlternatives = all; lastHeard = null; fromOffline = false; lastEar = "Google"
+            val best = if (all.size > 1) all[runCatching { pick(all) }.getOrDefault(0)] else text
+            _partial.value = best
+            onFinal(best)
         }
         override fun onPartialResults(partialResults: Bundle?) {
             partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let {
@@ -288,7 +329,7 @@ class AssistantAudio(context: Context) {
         .build()
     var holding = false; private set
 
-    /** Call before speaking. */
+    /** Call before speaking, and while listening: music under the driver's voice is noise to the recogniser. */
     fun begin() { if (!holding) holding = am.requestAudioFocus(request) == AudioManager.AUDIOFOCUS_REQUEST_GRANTED }
 
     /** Call when the reply has finished (or was stopped): the ducked audio returns to full volume. */

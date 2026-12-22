@@ -56,6 +56,28 @@ object Rules {
     private val WHEEL_COLD = Regex("\\b(?:steering|wheel)\\b.*\\b(?:ice cold|so cold|too cold|very cold|freezing|cold|thanda|ठंडा)\\b|(?:my )?hands are (?:so |very |really )?(?:cold|freezing)\\b|(?:स्टीयरिंग).*(?:ठंडा)", opt)
     private val SHIVER = Regex("\\b(?:shivering|shiver|shaking from the cold|teeth are chattering|kaanp raha|kaanp rahi|kanp raha|kanp rahi|thithur)\\b|काँप|कांप|ठिठुर|\\bfreezing\\b(?! point)", opt)
     private val COOL_IT = Regex("^(?:thoda |zara |aur )?(?:thanda|thandak|ठंडा|ठंडक) (?:kar do|karo|kardo|करो|कर दो)$", opt)
+    /** "No music please", "I don't want the AC", "AC nahi chahiye" as a plain "turn off …", or null. */
+    fun unwanted(n: Normalized): String? {
+        val m = NO_THING.matchEntire(n.light) ?: THING_NAHI.matchEntire(n.light) ?: return null
+        val thing = m.groupValues[1]
+        return if (Regex("music|songs?|radio|ga+na|गाना|म्यू").containsMatchIn(thing)) "stop the music" else "turn off the $thing"
+    }
+    private const val THING = "(ac|a c|air con(?:ditioning|ditioner)?|fan|blower|heat(?:er|ing)?|(?:driver |passenger )?seat (?:heat(?:er|ing)?|cooling|ventilation|massage)|massage|" +
+        "steering (?:wheel )?heat(?:er|ing)?|music|songs?|radio|wipers?|(?:mood |ambient |cabin |fog |hazard )?lights?|headlights?|high beams?|hazards?|defrost(?:er)?|ga+na|pankha|एसी|पंखा|गाना|म्यूज़िक|म्यूजिक|हीटर|लाइट)"
+    private val NO_THING = Regex("^(?:no(?: more)?|(?:i|we) (?:don'?t|don t|do not) (?:want|need)(?: the| any| more| this)?) $THING(?: on| now| right now| anymore| today| please| thanks| thank you)*$", opt)
+    private val THING_NAHI = Regex("^(?:mujhe |hame |hamein |humein |मुझे |हमें )?$THING(?: abhi| अभी)? (?:nahi|nahin|नहीं|नही) (?:chahiye|chahie|chaiye|चाहिए|चाहिये)$", opt)
+
+    /** Said about the song playing now: on to the next one, and certainly not into the favourites. */
+    private val DISLIKE = Regex("\\b(?:don'?t|don t|do not|didn'?t|never) (?:really |even )?(?:like|love|want) (?:this|that) (?:song|track|music)\\b|\\b(?:hate|dislike|can'?t stand|sick of|change) (?:this|that) (?:song|track|music)\\b|" +
+        "(?:\\bthis|\\byeh?|\\byah|ये|यह) (?:song|track|ga+na|गाना|सॉन्ग) (?:(?:is |mujhe |मुझे |bilkul )*(?:a[ch]+a|pasand|good|अच्छा|पसंद) (?:nahi|nahin|नहीं|नही)|(?:is |bahut |बहुत )*(?:not good|bad|awful|boring|bakwa+s|beka+r|terrible|बकवास|बेकार|बोरिंग))", opt)
+    private val RAIN_OVER = Regex("^(?:(?:oh|look|good|okay|finally|i think|looks like|seems like) )*(?:(?:the )?rain(?:'s| has| is)?(?: finally)? (?:stopped|over|gone)|it(?:'s| s| has)?(?: finally)? stopped raining|" +
+        "(?:baa?rish|बारिश) (?:ruk ga(?:yi|i)|band ho ga(?:yi|i)|khatam|tham ga(?:yi|i)|रुक गई|रुक गयी|बंद हो गई|थम गई|खत्म)(?: hai| है| ho ga(?:yi|i))?)(?: now)?$", opt)
+    private val ROAD_DARK = Regex("(?:\\b(?:road|highway|raa?sta|sadak)\\b|सड़क|रोड|रास्ता).*(?:\\bdark\\b|\\bandhera\\b|अंधेरा|अँधेरा)", opt)
+    private val TOO_QUIET = Regex("^(?:(?:it'?s |it is |it s )?(?:way |far |so |a bit )?too quiet(?: in here| here)?(?: (?:please )?(?:put|play) (?:something|some music|a song)(?: on)?)?|(?:please )?put (?:something|some music|some songs|a song) on|(?:please )?put on something|(?:mujhe |मुझे )?(?:ga+na|gaane|music|गाना|गाने|म्यूज़िक|म्यूजिक) (?:chahiye|chahie|sunna hai|चाहिए|सुनना है))$", opt)
+    private val FIND_CHARGER = Regex("(?:low|kam|khatam|empty|down|कम|खत्म|ख़त्म)\\b.*(?:(?:\\bcharger|\\bcharging station|\\bcharge point|चार्जर|चार्जिंग स्टेशन) (?:dikhao|dikha do|dhoo?n?dh?o|batao|le chalo|kahan hai|दिखाओ|दिखा दो|ढूंढो|ढूँढो|बताओ|ले चलो|कहाँ है|कहां है)|\\b(?:find|show|take|get|need)\\b.*\\b(?:charger|charging station|charge point))$", opt)
+    private val KIDS = Regex("\\b(?:kids?|child|children|baby|bach?ch?e|bach?ch?on)\\b|बच्चे|बच्चों", opt)
+    private val LOCK_REAR = Regex("\\block\\b.*\\b(?:rear|back) doors?\\b|(?:pee?che|पीछे).*(?:door|darwaz|दरवाज़|दरवाज|gate|गेट).*(?:\\block\\b|लॉक)", opt)
+
     fun early(n: Normalized): Parse? {
         val s = TRAILING_POLITE.replace(n.light, "").ifBlank { n.light }
         if (Regex("\\b(?:what|how|why|kya|kyun|kaise)\\b|क्या|क्यों|कैसे").containsMatchIn(s)) return null
@@ -65,6 +87,12 @@ object Rules {
             SEAT_COLD.containsMatchIn(s) -> Parse("seat.heat.on", zone = "driver")
             SHIVER.containsMatchIn(s) -> Parse("comfort.cold")
             COOL_IT.matches(s) -> Parse("hvac.relative.cooler")
+            DISLIKE.containsMatchIn(s) && s.length < 60 -> Parse("media.next")
+            RAIN_OVER.matches(s) -> Parse("wiper.front.off")
+            ROAD_DARK.containsMatchIn(s) -> Parse("light.auto_high.on")
+            TOO_QUIET.matches(s) -> Parse("media.play")
+            FIND_CHARGER.containsMatchIn(s) -> Parse("ivi.charge")
+            KIDS.containsMatchIn(s) && LOCK_REAR.containsMatchIn(s) -> Parse("body.child_lock.on")
             else -> null
         }
     }
@@ -448,8 +476,8 @@ object Rules {
     private fun navigate(s: String): Parse? {
         // "jaipur nav", "lucknow ka rasta", "hyderabad directions please", "मुंबई हवाई अड्डा चलें"
         Regex("^(?:please )?(.{2,40}?) (?:nav|navigation|directions|direction|ka rasta|ka raasta|ka route|का रास्ता|का रूट|chalen|chalein|chalo|चलें|चलो|le chalo|ले चलो)(?: (?:please|batao|bataiye|dikhao|बताओ|दिखाओ|chahiye|चाहिए))?$", opt).matchEntire(s)?.let { m ->
-            val place = m.groupValues[1].trim()
-            if (place.split(' ').size <= 4 && !Regex("\\b(?:aage|peeche|age|piche|seedha|left|right|back|ghoom|wapas|chalte|chal|kahin|jaldi|abhi|the car|car|gaadi)\\b|आगे|पीछे|सीधा|वापस", opt).containsMatchIn(place)) {
+            val place = cleanPlace(m.groupValues[1].trim())
+            if (place.isNotBlank() && place.split(' ').size <= 4 && !Regex("\\b(?:aage|peeche|age|piche|seedha|left|right|back|ghoom|wapas|chalte|chal|kahin|jaldi|abhi|the car|car|gaadi)\\b|आगे|पीछे|सीधा|वापस", opt).containsMatchIn(place)) {
                 placeKind(place)?.let { return it }
                 return when (place.lowercase()) {
                     "home", "ghar", "घर", "mere ghar", "मेरे घर" -> Parse("ivi.home")
@@ -479,7 +507,7 @@ object Rules {
     }
 
     /** "kisi achhe hotel" → "hotel"; "नेविगेशन एयरपोर्ट पर" → "एयरपोर्ट"; "नजदीक चार्जिंग स्टेशन" → "चार्जिंग स्टेशन". */
-    private fun cleanPlace(p: String): String = p.replace(Regex("^(?:नेविगेशन|नैविगेशन|navigation|nav)\\s+", opt), "")
+    private fun cleanPlace(p0: String): String = p0.replace(Regex("^(?:(?:mujhe|mujhko|humein|hame|hum|ab|chalo|zara|please|मुझे|मुझको|हमें|हम|अब|चलो|ज़रा|जरा|प्लीज)\\s+)+", opt), "").replace(Regex("^(?:नेविगेशन|नैविगेशन|navigation|nav)\\s+", opt), "")
         .replace(Regex("^(?:kisi |koi |ek |a |an |some |any )?(?:achhe|achha|acchi|achhi|accha|acha|good|nice|nearest|nearby|nazdeeki|najdeek|nazdeek|paas ke?|पास के?|नजदीक|नज़दीक|नजदीकी|निकटतम|किसी|कोई|अच्छे|अच्छा)\\s+", opt), "")
         .replace(Regex("^(?:kisi |koi |किसी |कोई )", opt), "")
         .replace(Regex("\\s+(?:par|pe|पर|tak|तक)$", opt), "").trim()

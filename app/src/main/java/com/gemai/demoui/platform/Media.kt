@@ -177,11 +177,15 @@ class LocalMusic(private val ctx: Context) {
                 setOnCompletionListener { onDone?.invoke() }
                 prepare()
                 if (fromMs > 0) seekTo(fromMs)
+                setVolume(loud, loud)
                 start()
             }
         }.getOrNull()
     }
 
+    /** Quieter while the driver talks to Gem. */
+    fun duck(on: Boolean) { loud = if (on) .12f else 1f; runCatching { player?.setVolume(loud, loud) } }
+    private var loud = 1f
     fun pause() = runCatching { player?.pause() }
     fun resume() = runCatching { player?.start() }
     fun seek(ms: Int) = runCatching { player?.seekTo(ms) }

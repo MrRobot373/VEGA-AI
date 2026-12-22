@@ -33,7 +33,7 @@ object AsrRepair {
     /** Words the catalogue uses: they are real words, never "repaired". */
     fun learn(words: Collection<String>) { learned = words.map(Text::fold).filter(Text::hasDevanagari).toSet() }
 
-    private fun isKnown(w: String) = w in known || w in learned
+    private fun isKnown(w: String) = w in known || w in learned || DevaEnglish.bundled?.isForm(w) == true
 
     private fun nearest(key: String): String? {
         var best: String? = null; var bestD = Int.MAX_VALUE; var tie = false

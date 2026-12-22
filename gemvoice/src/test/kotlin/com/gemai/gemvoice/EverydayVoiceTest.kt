@@ -48,6 +48,41 @@ class EverydayVoiceTest {
         talk("kal 8 baje meeting yaad dilana", intent = "note.reminder", has = "tomorrow")
     }
 
+    /** "No AC" must never turn the AC on. */
+    @Test fun unwantedThingsGoOff() {
+        talk("no AC please", intent = "hvac.ac.off", has = "A/C off")
+        talk("I don't want the AC", intent = "hvac.ac.off")
+        talk("एसी नहीं चाहिए", intent = "hvac.ac.off")
+        talk("no fan", intent = "hvac.fan.set", has = "off")
+        talk("mujhe pankha nahi chahiye", intent = "hvac.fan.set", has = "off")
+        talk("no music please", intent = "media.pause")
+        talk("turn on the seat heating", "no seat heating please", intent = "seat.heat.off")
+        talk("turn on the fan", "no the AC", intent = "hvac.ac.on")
+        talk("no parking here", intent = "assistant.chatter")
+        talk("no lights on in the building", intent = "assistant.chatter")
+    }
+
+    @Test fun remarksThatAreRequests() {
+        talk("I don't like this song", intent = "media.next")
+        talk("yeh gaana achha nahi hai", intent = "media.next")
+        talk("I like this song", intent = "media.like")
+        talk("turn on the wipers", "the rain has stopped", intent = "wiper.front.off", has = "Wipers off")
+        talk("how much charge do I have", intent = "ev.soc.get", has = "%")
+        talk("battery low hai charger dikhao", intent = "ivi.charge")
+        talk("the kids are in the back, lock the rear doors", intent = "body.child_lock.on")
+        talk("it's too quiet in here, put something on", intent = "media.play")
+        talk("the road was very dark last night", intent = "assistant.chatter")
+    }
+
+    /** Gem looks at the car before and after, and doesn't claim to have moved something that didn't move. */
+    @Test fun saysWhenNothingChanged() {
+        talk("close all windows", intent = "window.close", has = "already closed")
+        talk("open the boot", "open the boot", intent = "body.trunk.open", has = "already open")
+        talk("turn on the wipers", "turn off the wipers", "turn off the wipers", intent = "wiper.front.off", has = "are already off")
+        talk("open all windows", "close all windows", intent = "window.close", has = "Closing")
+        talk("open all windows", "open all windows", "undo", intent = "assistant.undo", has = "window")
+    }
+
     @Test fun stopAndNeverMind() {
         talk("stop", intent = "assistant.cancel")
         talk("rehne do", intent = "assistant.cancel")
@@ -109,7 +144,7 @@ class EverydayVoiceTest {
     @Test fun yesNoQuestionsNeverAct() {
         talk("ac on hai ya off", intent = "hvac.ac.get")
         talk("एसी चालू है या बंद", intent = "hvac.ac.get")
-        talk("windows khule hain ya band", intent = "status.live", has = "closed")
+        talk("windows khule hain ya band", intent = "window.status.get", has = "closed")
         talk("could you please tell me if the doors are locked", intent = "body.lock.get")
     }
 

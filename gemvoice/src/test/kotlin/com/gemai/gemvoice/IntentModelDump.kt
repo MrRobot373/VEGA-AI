@@ -11,11 +11,11 @@ import java.io.File
 
 /**
  * Step 1 of training the intent model (see qa/train_intent.py): turns labelled sentences into the hashed features the
- * app computes, so training and the device see exactly the same input. Runs only with -Dintent.train=<sentences.jsonl>.
+ * app computes, so training and the device see exactly the same input. Runs only when INTENT_TRAIN names the sentences file.
  */
 class IntentModelDump {
     @Test fun dump() {
-        val src = System.getProperty("intent.train")?.takeIf { it.isNotBlank() } ?: return
+        val src = (System.getProperty("intent.train")?.takeIf { it.isNotBlank() } ?: System.getenv("INTENT_TRAIN"))?.takeIf { it.isNotBlank() } ?: return
         val dim = 1 shl 18
         val out = StringBuilder()
         fun row(label: String, text: String, origin: String) {
@@ -33,6 +33,6 @@ class IntentModelDump {
             val o = Json.parseToJsonElement(line).jsonObject
             row(o["intent"]!!.jsonPrimitive.content, o["text"]!!.jsonPrimitive.content, o["origin"]?.jsonPrimitive?.content ?: "gen")
         }
-        File(System.getProperty("intent.out") ?: "build/intent-features.tsv").writeText(out.toString())
+        File(System.getProperty("intent.out")?.takeIf { it.isNotBlank() } ?: System.getenv("INTENT_OUT") ?: "build/intent-features.tsv").writeText(out.toString())
     }
 }

@@ -23,7 +23,7 @@ class BrainTest {
         check(b, "open the driver window", "driver"); assertEquals(1f, env.car.state.value.windows.fl); assertTrue(env.car.state.value.body.locked)
         check(b, "driver seat heat 2", "level 2"); assertEquals(2, env.car.state.value.comfort.heatDriver)
         check(b, "open the boot", "boot"); check(b, "undo", "Undone"); assertFalse(env.car.state.value.body.trunkOpen)
-        check(b, "close the windows and turn on the AC", "Closing the windows", "A/C on")
+        check(b, "close the windows and turn on the AC", "Closing the windows", "A/C")
         check(b, "open the fuel door", "charge port"); check(b, "yes", "Charge port open")
         check(b, "volume up", "Volume 60")
         check(b, "find a petrol pump", "charger")

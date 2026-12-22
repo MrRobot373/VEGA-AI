@@ -61,6 +61,7 @@ class QaMatrixTest {
         override fun agenda() = listOf("Design review at 3:00 PM", "Dinner with Priya at 8:00 PM")
         override fun sos(): Boolean { log += "sos"; return true }
         override fun cancelSos(): Boolean { log += "sos:cancel"; return true }
+        override fun later(delayMs: Long, command: String): Boolean { log += "later:${delayMs / 1000}s:$command"; return true }
         override fun addReminder(text: String, at: LocalDateTime?): Boolean { log += "remind:$text@${at ?: ""}"; return true }
         override fun addNote(text: String): Boolean { log += "note:$text"; return true }
         override fun removeLastNote(): Boolean { val i = log.indexOfLast { it.startsWith("note:") }; if (i < 0) return false; log.removeAt(i); return true }

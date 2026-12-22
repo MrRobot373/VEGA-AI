@@ -19,6 +19,12 @@ interface GemCar {
     /** One-off things worth a chime or a spoken note (lock, charge started, a warning, a refusal). */
     val events: SharedFlow<CarEvent>
 
+    /**
+     * The driver is talking to the assistant ([on]) or has finished: a car with a real blower should drop its fan a step
+     * or two meanwhile (fan noise costs far more understanding than road noise). The simulated car has nothing to quieten.
+     */
+    fun hush(on: Boolean) {}
+
     // Body
     fun setLocked(locked: Boolean): Outcome
     /** Opens or closes all four doors. */

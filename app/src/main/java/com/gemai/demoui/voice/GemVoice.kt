@@ -145,6 +145,7 @@ class GemVoice(private val m: Cockpit) {
             when (name.lowercase()) {
                 "notes", "phone", "messages", "manual" -> { m.goHome(); m.builtInApp = name.lowercase(); return true }
                 "music" -> { m.goHome(); m.musicOpen = true; return true }
+                "home" -> { m.goHome(); return true }
                 "settings" -> { m.goHome(); m.settingsOpen = true; return true }
                 "maps", "calendar" -> { m.goHome(); return true }
             }
@@ -189,6 +190,8 @@ class GemVoice(private val m: Cockpit) {
             "${e.title} at ${t.format(java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH))}$day"
         }
         override fun sos(): Boolean { m.startSos(); return true }
+        override fun later(delayMs: Long, command: String): Boolean = runLater(delayMs, command)
+        override fun cancelLater(): Boolean = laterJobs.any { it.isActive }.also { laterJobs.forEach { j -> j.cancel() }; laterJobs.clear() }
         override fun cancelSos(): Boolean = (m.sosAt != null).also { if (it) m.cancelSos() }
     }
 
@@ -215,10 +218,13 @@ class GemVoice(private val m: Cockpit) {
     private fun micAllowed() = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
     fun start() {
-        input.onFinal = { text -> handle(text) }
-        input.onWake = { rest -> if (rest.isBlank()) listen(greet = true) else handle(rest) }
+        input.onFinal = { text -> lastSpoken = text; handle(text) }
+        input.onWake = { rest -> if (rest.isBlank()) listen(greet = true) else { lastSpoken = rest; handle(rest) } }
         // Ends listening early once the words already make a complete, confident command.
         input.understood = { t -> brain.confident(t) }
+        input.pick = { l -> brain.pick(l) }
+        input.sense = { t -> brain.sense(t) }
+        input.expected = { expectedWords() }
         input.onError = { e ->
             when (e) {
                 "wake-restart" -> scheduleWake(400)
@@ -227,12 +233,12 @@ class GemVoice(private val m: Cockpit) {
                     // Silence after Gem asked something (or after a tap): ask once more and keep listening, then stop quietly.
                     misses++
                     if (misses == 1) say(Reply(if (awaiting) "Sorry, I didn't hear you. Go ahead." else "I didn't catch that. Go ahead.", "सुन नहीं पाई, फिर से बोलिए।"), listenAfter = true)
-                    else { misses = 0; awaiting = false; phase = VoicePhase.IDLE; level = 0f; brain.cancelPending(); scheduleHide(1500); scheduleWake(800) }
+                    else { misses = 0; awaiting = false; phase = VoicePhase.IDLE; level = 0f; quiet(false); brain.cancelPending(); scheduleHide(1500); scheduleWake(800) }
                 }
-                "network" -> { lastError = "Speech recognition needs the offline language pack or a connection."; phase = VoicePhase.IDLE; scheduleHide(4000) }
+                "network" -> { lastError = "Speech recognition needs the offline language pack or a connection."; phase = VoicePhase.IDLE; quiet(false); scheduleHide(4000) }
                 // Google lost the connection mid-command: the offline ear takes the next turns, starting now.
                 "network-offline" -> { lastError = "No connection: listening offline now, please say it again."; phase = VoicePhase.LISTENING; input.listen() }
-                else -> { phase = VoicePhase.IDLE; scheduleHide(2500); scheduleWake(1000) }
+                else -> { phase = VoicePhase.IDLE; quiet(false); scheduleHide(2500); scheduleWake(1000) }
             }
         }
         output.onWord = { n -> m.viewModelScope.launch { wordSize = n; wordTick++ } }
@@ -259,7 +265,7 @@ class GemVoice(private val m: Cockpit) {
     fun stop() {
         turnId++ // an answer still on its way is dropped
         mutedJob?.cancel()
-        input.stop(); output.stop(); phase = VoicePhase.IDLE; level = 0f; scheduleHide(1500); scheduleWake(800)
+        input.stop(); output.stop(); phase = VoicePhase.IDLE; level = 0f; quiet(false); scheduleHide(1500); scheduleWake(800)
     }
 
     private fun listen(greet: Boolean) {
@@ -268,8 +274,17 @@ class GemVoice(private val m: Cockpit) {
         returnJob?.cancel(); hideJob?.cancel()
         lastError = null; heard = ""; if (!greet) reply = null
         visible = true; phase = VoicePhase.LISTENING
-        output.stop(); input.listen()
+        output.stop(); quiet(true); input.listen()
     }
+
+    /** While the driver talks: other audio is turned down, Gem's own music with it, and a real car may slow its fan. */
+    private fun quiet(on: Boolean) {
+        if (on) output.audio.begin() else if (phase != VoicePhase.SPEAKING) output.audio.end()
+        m.localMusic.duck(on); m.vehicle.hush(on)
+    }
+
+    /** What the recogniser should expect to hear: the driver's own contacts and apps, and the car's words. */
+    private fun expectedWords(): List<String> = (m.contacts.map { it.name } + m.appList.filter { it.installed }.map { it.label } + mapPlaces.map { it.name } + CAR_WORDS).distinct().take(300)
 
     /** Text from the microphone, the presenter panel or tests. */
     fun handle(text: String) {
@@ -280,6 +295,9 @@ class GemVoice(private val m: Cockpit) {
             val r = Reply("SOS cancelled.", "SOS रद्द कर दिया।"); reply = r; say(r, listenAfter = false); return
         }
         visible = true; heard = text; phase = VoicePhase.THINKING; hideJob?.cancel(); misses = 0
+        m.vehicle.hush(false)          // the music stays down until Gem has answered
+        brain.unsureHearing = input.fromOffline && text == lastSpoken
+        val began = android.os.SystemClock.elapsedRealtime()
         val id = ++turnId
         m.viewModelScope.launch {
             modeCommand(text)?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
@@ -292,6 +310,7 @@ class GemVoice(private val m: Cockpit) {
             if (id != turnId) { m.syncCar(); return@launch }
             answeredBy = assistant.lastSource
             m.syncCar()
+            log(text, r, android.os.SystemClock.elapsedRealtime() - began)
             show(r)
             // A question back to the driver keeps the microphone open for the answer.
             say(r, listenAfter = r.expectReply || r.text.trimEnd().endsWith("?"))
@@ -325,6 +344,41 @@ class GemVoice(private val m: Cockpit) {
         val a = runCatching { cloud.answer("Reply with one short friendly sentence.", "", emptyList(), "Say hello as Gem, the car's assistant.") }.getOrNull()
         if (a.isNullOrBlank()) false to "Failed: ${cloud.lastError ?: "no answer"}"
         else true to "${System.currentTimeMillis() - t} ms · ${CloudAi.NVIDIA_MODELS.firstOrNull { it.id == cloud.lastModel }?.label ?: cloud.lastModel}: $a"
+    }
+
+    /** A tapped "Did you mean…" option: the same as saying "the second one". */
+    fun choose(i: Int) {
+        val r = reply ?: return
+        if (i !in r.choices.indices) return
+        input.stop(); output.stop()
+        handle(if (r.choices.size == 1) "yes" else listOf("first", "second", "third")[i])
+    }
+
+    /** Commands to run later ("in five minutes turn off the AC"). */
+    private val laterJobs = mutableListOf<Job>()
+    private fun runLater(ms: Long, command: String): Boolean {
+        laterJobs += m.viewModelScope.launch {
+            delay(ms)
+            // Not while the driver is mid-conversation with Gem, but not much later than promised either.
+            for (i in 1..30) { if (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE) break; delay(1000) }
+            brain.unsureHearing = false
+            val r = brain.handle(command); m.syncCar()
+            if (r.kind == com.gemai.gemvoice.Kind.ACTION) announce("As you asked: ${r.en}", "जैसा आपने कहा था: ${r.hi}")
+        }
+        return true
+    }
+
+    /** The last thing that came from a microphone (not typed or tapped). */
+    private var lastSpoken: String? = null
+    val voiceLog = VoiceLog(ctx)
+
+    /** Times for every spoken command (adb logcat -s GemPerf); words and sound only while the voice log is on. */
+    private fun log(text: String, r: Reply, engineMs: Long) {
+        if (text != lastSpoken) return
+        val h = input.lastHeard?.takeIf { it.text == text }
+        val j = org.json.JSONObject().put("ear", input.lastEar).put("speech_ms", h?.speechMs ?: -1).put("wait_ms", h?.waitMs ?: -1).put("hindi_ms", h?.hindiMs ?: -1)
+            .put("english_ms", h?.englishMs ?: -1).put("engine_ms", engineMs).put("early", input.lastWasEarly).put("kind", r.kind.name).put("intent", r.intent)
+        voiceLog.add(j, text, input.lastAlternatives, r.text, h?.pcm)
     }
 
     private var listenAfterSpeech = false
@@ -386,6 +440,7 @@ class GemVoice(private val m: Cockpit) {
         if (listenAfterSpeech) { listenAfterSpeech = false; awaiting = true; delay(250); listen(greet = true); return }
         awaiting = false
         phase = VoicePhase.IDLE
+        quiet(false)
         val s = reply?.screen.orEmpty()
         scheduleReturn(if (s.startsWith("manual:")) 8000 else if (s == "notes" || s.startsWith("messages")) 3500 else 1500)
         scheduleHide(4500)
@@ -413,7 +468,7 @@ class GemVoice(private val m: Cockpit) {
         input.offline.failed != null -> "Offline ear failed to load."
         !input.offline.ready -> "Offline ear loading…"
         earMode == EarMode.AUTO -> "Google online, offline ear without a connection. Last: ${input.lastEar}."
-        earMode == EarMode.OFFLINE -> "Offline ear (IndicConformer + Whisper). Press Ask Gem to talk."
+        earMode == EarMode.OFFLINE -> input.lastHeard?.let { "Last: ${it.ear}. End of speech ${it.waitMs} ms, recognising ${it.hindiMs + it.englishMs} ms." } ?: "Offline ear (IndicConformer + Whisper)."
         else -> "Google only."
     }
 
@@ -462,6 +517,12 @@ class GemVoice(private val m: Cockpit) {
             }
             snapshot = null; shown = null
         }
+    }
+
+    private companion object {
+        val CAR_WORDS = listOf("Gem", "AC", "defrost", "demist", "sunroof", "boot", "dikki", "frunk", "hazard lights", "fog lights", "headlights", "high beam", "wipers", "seat heating", "seat ventilation", "recirculation",
+            "ambient light", "tyre pressure", "charge port", "child lock", "driver window", "passenger window", "rear left window", "rear right window", "steering heat", "volume", "navigation",
+            "एसी", "खिड़की", "सनरूफ", "डिक्की", "वाइपर", "हेडलाइट", "डीफ़्रॉस्ट", "तापमान", "सीट हीट", "दरवाज़ा")
     }
 
     fun destroy() { runCatching { input.destroy(); output.shutdown() } }

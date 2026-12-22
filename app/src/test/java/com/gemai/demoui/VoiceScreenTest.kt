@@ -56,4 +56,33 @@ class VoiceScreenTest {
         say(m, "open the car manual")
         assertEquals("manual", m.builtInApp)
     }
+
+    @Test fun tappedOptionIsDone() {
+        val m = Cockpit(app)
+        val volume = m.volume; val fan = m.vehicle.state.value.climate.fan
+        say(m, "make it lower")
+        val options = m.voice.reply!!.choices
+        assertTrue("two or three options to tap, got ${m.voice.reply!!.en}", options.size in 2..3)
+        assertEquals("nothing changes before the driver has chosen", volume, m.volume)
+        assertEquals(fan, m.vehicle.state.value.climate.fan)
+        m.voice.choose(options.indexOfFirst { it.intent == "media.volume_down" }); settle()
+        assertTrue("the tapped option is carried out: ${m.voice.reply!!.en}", m.volume < volume)
+        assertEquals("and only that one", fan, m.vehicle.state.value.climate.fan)
+    }
+
+    @Test fun commandForLaterRunsLater() {
+        val m = Cockpit(app)
+        say(m, "turn on the ac")
+        say(m, "turn off the ac in five minutes")
+        assertTrue("still on while it waits", m.vehicle.state.value.climate.ac)
+        ShadowLooper.idleMainLooper(6, TimeUnit.MINUTES); settle()
+        assertTrue("off once the time is up", !m.vehicle.state.value.climate.ac)
+    }
+
+    @Test fun storiesMoveNothing() {
+        val m = Cockpit(app)
+        val before = m.vehicle.state.value.windows
+        say(m, "my uncle opened the window and the dog jumped out")
+        assertEquals(before, m.vehicle.state.value.windows)
+    }
 }

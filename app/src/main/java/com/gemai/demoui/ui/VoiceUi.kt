@@ -116,7 +116,9 @@ fun VoiceOverlay(m: Cockpit) {
     val x = VIZ_NORMAL + (st.mapW - w) / 2f
     val len = r?.text?.length ?: 0
     val lines = when { len > 190 -> 4; len > 70 || v.lastError != null -> 3; else -> 2 }
-    val h by animateFloatAsState(146f + (lines - 2) * 26f, tween(260, easing = EaseOutCubic), label = "vh")
+    // "Did you mean…": each option is also a button, for when saying it again won't help.
+    val options = if (thinking || v.lastError != null) emptyList() else r?.choices.orEmpty()
+    val h by animateFloatAsState(146f + (lines - 2) * 26f + if (options.isEmpty()) 0f else 60f, tween(260, easing = EaseOutCubic), label = "vh")
     val status = when (v.phase) {
         VoicePhase.LISTENING -> if (hi) "सुन रही हूँ…" else "Listening…"
         VoicePhase.THINKING -> if (hi) "सोच रही हूँ…" else "Thinking…"
@@ -145,8 +147,16 @@ fun VoiceOverlay(m: Cockpit) {
             }
             when {
                 v.lastError != null -> BasicText(v.lastError!!, style = ts(19f, Color(0xFFFFB4A0), lineHeight = 25f, tabular = false), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                status != null && (r == null || listening || thinking) -> BasicText(status, style = ts(20f, Color.White, 500, lineHeight = 26f, tabular = false))
+                status != null && (r == null || listening && options.isEmpty() || thinking) -> BasicText(status, style = ts(20f, Color.White, 500, lineHeight = 26f, tabular = false))
                 r != null -> BasicText(r.text, style = ts(19f, Color.White, lineHeight = 25f, tabular = false), maxLines = lines, overflow = TextOverflow.Ellipsis)
+            }
+        }
+        if (options.isNotEmpty()) Row(Modifier.at(18, h - 116f, w - 36, 48), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+            options.forEachIndexed { i, o ->
+                Box(Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(24f.dpx)).background(Color(0x2EFFFFFF)).border(1.dp, Color.White.copy(alpha = .22f), RoundedCornerShape(24f.dpx))
+                    .press(pressed = .96f) { v.choose(i) }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                    BasicText((if (hi) o.hi else o.en).replaceFirstChar { it.uppercase() }, style = ts(16f, Color.White, 500, lineHeight = 20f, tabular = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
             }
         }
         // Controls on the glow: talk (when the wake word isn't used), mic on/off, speaker on/off.
