@@ -56,6 +56,7 @@ class QaMatrixTest {
             val q = spoken.lowercase().replace(Regex("\\b(ko|se|ka|ki|to|the)\\b"), "").trim()
             val alias = mapOf("माँ" to "mom", "मॉम" to "mom", "mummy" to "mom", "प्रिया" to "priya", "राहुल" to "rahul", "आरव" to "aarav")
             val k = alias[q] ?: q
+            if (k.isBlank()) return null
             return people.firstOrNull { p -> p.lowercase() == k || p.lowercase().split(' ').any { it == k } || p.lowercase().startsWith(k) }
         }
         override fun call(name: String): Boolean { log += "call:$name"; inCall = true; return true }

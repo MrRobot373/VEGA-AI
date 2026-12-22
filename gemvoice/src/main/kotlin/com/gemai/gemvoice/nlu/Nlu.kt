@@ -234,7 +234,15 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         // "No music please", "I don't want the AC", "पंखा नहीं चाहिए": off, never on.
         Rules.unwanted(n)?.let { off -> val p = Normalizer.normalize(off).let { audit(it, off, parseWords(it, off)) }
             if (OFF.containsMatchIn(p.intent) || p.intent == "hvac.fan.set") return p.copy(text = if (p.intent == "hvac.fan.set") off else text, lang = n.lang, confirm = false) }
-        return named(n, text, audit(n, text, parseWords(n, text)))
+        return sensible(n, text, named(n, text, audit(n, text, parseWords(n, text))))
+    }
+    private fun sensible(n: Normalized, text: String, p: Parse): Parse {
+        if (p.isUnknown || p.isCompound) return p
+        if (p.intent.startsWith("media.content.") && p.slots["kind"].let { it == null || it == "song" } && !Names.title(p.slots["query"], 4)) return p.copy(intent = "media.play", slots = emptyMap(), confidence = 0.8, source = "names")
+        if (p.source == "rules" && p.intent != "media.volume.set") return p
+        if (Sense.nothingToDoWith(p.intent, text)) return model?.classify(n)?.takeIf { it.label != p.intent && it.p >= TRUST && !it.label.startsWith("_") }?.let { take(it, n, text) } ?: p
+        val i = Sense.instead(p.intent, text) ?: return p
+        return fromModel(IntentModel.Guess(i, maxOf(p.confidence, 0.8), null, 0.0), n, text)?.copy(confirm = false) ?: p
     }
 
     /**
@@ -289,6 +297,11 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     private val CAR_WORDS = setOf("ac", "fan", "wiper", "light", "heat", "seat", "door", "window", "headlight", "hazard", "indicator", "defrost", "sunroof", "trunk", "climate", "horn", "engine", "mirror", "volume", "brightness", "temperature", "mode", "screen", "gear")
     private val PLACED = setOf("ivi.destination", "ivi.nearby", "ivi.add_stop", "ivi.route")
 
+    /** Two answers to the same wish: "stuffy in here" is fresh air or a cooler cabin, and either will do. */
+    private fun related(a: String, b: String): Boolean = field(a) == field(b)
+    private fun field(i: String) = i.substringBefore('.').let { if (it == "comfort") "hvac" else it }
+    /** Readings that move or change something. */
+    private val ACTS = Regex("^(?:body|window|seat|mirror|light|cabin|hvac|steering|wiper|washer|media\\.(?!now|content)|ev|security)\\.(?!.*\\.get$)")
     private val NOES = Regex("\\.(?:off|close|stop|pause|mute|lock|volume_down|fan_down|fan_off)$|recirc\\.on$")
     private val NEGATED_PART = Regex("\\b(?:please )?(?:don'?t|do not|never|no need to)\\s+\\S+(?:\\s+\\S+){0,5}?(?=\\s*[,.;]|\\s+(?:so|just|but|and|only|instead)\\b|$)|(?:\\S+\\s+)?(?:\\bmat\\b|मत)\\s+\\S+", RegexOption.IGNORE_CASE)
     private val OFF = Regex("(?:\\.off|\\.pause|\\.stop|fan_off)$")
@@ -315,8 +328,10 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         // Unless the "no" is about something else ("itna shor mat maar, sound band kar de"): what is left must say it alone.
         if (p.intent == "dialog.negated") {
             val rest = NEGATED_PART.replace(text, " ").trim(' ', ',', '.')
-            if (g.p < 0.4 || !NOES.containsMatchIn(g.label) || rest == text.trim() || rest.split(Regex("\\s+")).size < 3) return p
-            return if (m.classify(Normalizer.normalize(rest)).let { it.label == g.label && it.p >= 0.4 }) take(g, n, text) ?: p else p
+            if (g.p < 0.4 || rest == text.trim() || rest.split(Regex("\\s+")).size < 3) return p
+            // Nothing is opened or unlocked on such a reading ("darwaza mat kholo, bachche hain").
+            if (!NOES.containsMatchIn(g.label) && (g.p < 0.55 || g.label.startsWith("_") || Regex("^(?:body|window|ivi|ice|ev)\\.").containsMatchIn(g.label))) return p
+            return if (m.classify(Normalizer.normalize(rest)).let { it.label == g.label && it.p >= if (NOES.containsMatchIn(g.label)) 0.4 else 0.6 }) take(g, n, text) ?: p else p
         }
         when (g.label) {
             IntentModel.CHATTER -> return if (g.p >= 0.45) aside(g, n, text) else p
@@ -342,7 +357,12 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         // "How far is the airport": the rules have the place, the model's "distance" would lose it.
         if ("place" in p.slots && g.label.startsWith("ivi.") && g.label !in setOf("ivi.send", "ivi.call", "ivi.sos", "ivi.share_location")) return p
         val need = if (named) OVER_A_NAME else if (mine >= 0.1) OVER_A_SHARED_VIEW else OVER_THE_RULES
-        return if (g.p >= need) take(g, n, text) ?: p else p
+        if (g.p >= need) return take(g, n, text) ?: p
+        // The model finds the rules' reading next to impossible, without being sure of another: they are right in under a
+        // third of such sentences and do something else as often. A question is better than a guess.
+        if (mine < 0.05 && !named && p.source in setOf("grammar", "rule") && n.tokens.size >= 4 && !p.confirm && ACTS.containsMatchIn(p.intent) && !related(g.label, p.intent))
+            return p.copy(confirm = true, confidence = 0.45, altId = g.label.takeIf { !it.startsWith("_") && g.p >= 0.12 }?.let { l -> entries.firstOrNull { it.intent == l }?.id })
+        return p
     }
     private fun area(i: String) = i.split('.').let { s -> if (s[0] in setOf("body", "media", "ev", "ivi")) s.take(2).joinToString(".") else s[0] }
     private fun aside(g: IntentModel.Guess, n: Normalized, text: String) =
@@ -590,6 +610,9 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         if (r.isUnknown) r else Parse(Parse.UNKNOWN, confidence = r.confidence, source = "model", lang = n.lang, text = text, quantities = n.quantities, color = n.color)
 
     private fun fromModel(g: IntentModel.Guess, n: Normalized, text: String): Parse? {
+        // Shuffle and repeat are switched, on unless the sentence says off.
+        if (g.label == "media.shuffle" || g.label == "media.repeat") return Parse(g.label, confidence = g.p, source = "model", lang = n.lang, text = text, confirm = g.p < 0.5,
+            slots = mapOf("on" to (!Regex("\\b(?:off|stop|disable|band|bandh|hatao|mat|no)\\b|बंद|हटा|मत|ऑफ").containsMatchIn(n.light)).toString()))
         val es = entries.filter { it.intent == g.label }
         if (es.isEmpty()) return if (g.label in MODEL_ONLY) Parse(g.label, confidence = g.p, source = "model", lang = n.lang, text = text, quantities = n.quantities, color = n.color) else null
         val mention = mentionOf(n.tokens)
@@ -773,7 +796,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         const val OOV_DF = 3.0
         /** Commands catalogued without per-window variants that still act on one window ("which window?"). */
         /** Slot commands that [Rules] extract themselves (place / contact). */
-        val RULE_SLOTTED = setOf("ivi.destination", "ivi.call", "ivi.send")
+        val RULE_SLOTTED = setOf("ivi.destination", "ivi.call", "ivi.send", "ivi.nearby", "ivi.route", "ivi.share_location", "ivi.reply", "note.add")
         /** Catalogue commands that do the same thing as the grammar's (the grammar's version is kept). */
         val SAME_ACTION = setOf(setOf("washer.front.spray", "wiper.front.single"), setOf("note.reminder", "ivi.reminder"), setOf("window.lower", "window.open"), setOf("window.raise", "window.close"))
         val ZONE_LIKE = mapOf("window.lower" to "window.open", "window.raise" to "window.close")

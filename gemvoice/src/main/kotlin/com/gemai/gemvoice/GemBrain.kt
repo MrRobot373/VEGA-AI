@@ -407,7 +407,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (DID_I.containsMatchIn(folded)) liveFact(raw, tokens)?.let { return it }
         // A story, not a request ("they turned off the lights during the match"): nothing in the car moves for it.
         if (SOME_OTHER_TIME.containsMatchIn(folded.trim().trimEnd('.', '!')) && !parse.intent.startsWith("note.") && !A_REQUEST.containsMatchIn(" $folded ")) return listening(raw)
-        if (AT_HOME.containsMatchIn(folded) && !HOME_OK.containsMatchIn(folded) && !isQuestion(raw, tokens))
+        if (AT_HOME.containsMatchIn(folded) && !Regex("follow[ -]me").containsMatchIn(folded) && !HOME_OK.containsMatchIn(folded) && !isQuestion(raw, tokens))
             return say("I can only control this car, not things at home.", "मैं सिर्फ़ इस गाड़ी की चीज़ें चला सकती हूँ, घर की नहीं।", Kind.UNSUPPORTED, intent = "assistant.outofscope")
         if (story(folded) && !(parse.source == "rules" && parse.intent == "wiper.front.off") && !parse.isCompound && nlu.sure(parse) < 0.5) return listening(raw)
         // "No parking here", "no signal": a remark. ("No music" and "no AC" were understood above.)
@@ -418,7 +418,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (s.speedKmh > 0 && Regex("\\b(video|movie|film|youtube|netflix|वीडियो|मूवी|फ़िल्म)\\b", RegexOption.IGNORE_CASE).containsMatchIn(folded) && !isQuestion(raw, tokens))
             return say("I can't play video while the car is moving. I'll keep the driver screen clear.", "गाड़ी चलते समय वीडियो नहीं चला सकती। ड्राइवर स्क्रीन साफ़ रहेगी।", Kind.REFUSED, intent = "media.video")
         // Drive modes belong to the drive selector, not to voice.
-        if (DRIVE_MODE_SET.containsMatchIn(folded) && !isQuestion(raw, tokens))
+        if (DRIVE_MODE_SET.containsMatchIn(folded) && !Regex("\\b(?:pet|dog|camp|night|hybrid|nap|rest|sleep|guest|cabin|seat|passenger)\\b").containsMatchIn(folded) && !isQuestion(raw, tokens))
             return say("Drive modes are changed with the drive mode button, not by voice, so the car's behaviour never changes unexpectedly. Right now it's in Standard.",
                 "ड्राइव मोड बटन से बदलता है, आवाज़ से नहीं। अभी स्टैंडर्ड मोड है।", Kind.UNSUPPORTED, intent = "drive.mode.set", screen = "car")
         // Shopping, ordering and bookings are outside what a car assistant does: say so instead of guessing.
@@ -552,6 +552,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private val IT_NAMES = linkedMapOf("seat." to "seat", "window." to "window", "body.sunroof" to "sunroof", "body.trunk" to "boot", "body.door" to "door", "mirror." to "mirrors", "media.volume" to "volume",
         "hvac.relative.fan" to "fan", "hvac.fan" to "fan", "hvac.temp" to "temperature", "hvac.relative" to "temperature", "light.headlights" to "headlights", "wiper." to "wipers", "ui.brightness" to "screen brightness")
 
+    /** What a note is to say: whatever follows "that", "ki" or a colon ("likh lo ki doodh lana hai"). */
+    private val NOTE_BODY = Regex("(?:\\b(?:that|ki|saying)\\b|(?<!\\S)कि(?!\\S)|:)\\s+(\\S+\\s+\\S.*)$", RegexOption.IGNORE_CASE)
+
     private fun listening(raw: String) = say("I didn't hear a request there, so I left everything as it is.", "इसमें कोई काम नहीं लगा, इसलिए मैंने कुछ नहीं बदला।", Kind.CHAT, intent = "assistant.chatter")
         .copy(needsAi = true, aiContext = aiContext(raw))
 
@@ -577,12 +580,20 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         }
         // "We are getting late, take us to the airport": the place is what follows "to".
         val asked = if (i.startsWith("ivi.")) Regex("\\b(?:take|drive|bring|get) (?:me|us) (?:back )?to (?:the )?(.+)$|\\b(?:navigate|directions?|route|way|go|going|head) to (?:the )?(.+)$").find(Text.fold(raw))?.let { m -> m.groupValues.drop(1).first { it.isNotBlank() } } else null
+        if (i == "ivi.nearby" || i == "ivi.route") {
+            val place = com.gemai.gemvoice.nlu.Names.place(raw)
+            if (place == null) { pending = Pending.Place(ttl()); return say("What should I look for?", "क्या ढूँढूँ?", Kind.ASK, intent = i, expect = true) }
+            return execute(Parse(i, slots = mapOf("place" to place), lang = p.lang, text = raw), raw, tokens)
+        }
+        if (i == "ivi.reply" || i == "ivi.share_location") return people(raw) ?: execute(Parse(i, lang = p.lang, text = raw), raw, tokens)
         val rest = asked?.trim(' ', '.', '!', '?') ?: Text.fold(Normalizer.stripWake(raw)).split(Regex("[\\s,.!?।]+")).filter { it.isNotBlank() && it !in LEFTOVER_STOP && Loanwords.english(it) !in LEFTOVER_STOP }.joinToString(" ")
         return when {
             i == "ivi.destination" || i == "ivi.add_stop" || i == "ivi.route" || i == "ivi.distance" -> if (rest.isBlank() || rest.split(' ').size > 5) execute(Parse(if (i == "ivi.destination" || i == "ivi.route") "ivi.destination" else i, lang = p.lang, text = raw), raw, tokens)
                 else execute(Parse(i, slots = mapOf("place" to rest), lang = p.lang, text = raw), raw, tokens)
             i.startsWith("media.") -> execute(if (rest.isBlank() || rest.split(' ').size > 6) Parse("media.play", lang = p.lang, text = raw) else Parse("media.content.search", slots = mapOf("query" to rest), lang = p.lang, text = raw), raw, tokens)
+            i == "app.open" && Rules.appIn(raw) != null -> openApp(Parse(i, slots = mapOf("app" to Rules.appIn(raw)!!), lang = p.lang, text = raw), raw)
             i == "app.open" -> rest.split(' ').firstOrNull { it.length > 2 && env.openApp(it) }?.let { say("Opening ${APP_NAMES[it]?.first ?: it}.", "${APP_NAMES[it]?.second ?: it} खोल रही हूँ।", intent = i, screen = "stay") } ?: execute(Parse(i, lang = p.lang, text = raw), raw, tokens)
+            i == "note.add" -> note(Parse(i, slots = mapOf("body" to (NOTE_BODY.find(raw)?.groupValues?.get(1)?.trim() ?: "")), lang = p.lang, text = raw), "")
             i.startsWith("note.") -> note(Parse(i, slots = mapOf("body" to ""), lang = p.lang, text = raw), if (i == "note.reminder") raw else "")
             else -> execute(p.copy(slots = p.slots - "missing"), raw, tokens)
         }
@@ -1190,7 +1201,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private fun later(raw: String): Reply? {
         val f = " " + Text.fold(raw) + " "
         if (Regex("\\b(?:remind|reminder|yaad|alarm|wake|navigate|reach|eta|charge|charging|ready|leave)\\b|याद|रिमाइंडर|अलार्म|चार्ज").containsMatchIn(f) || isQuestion(raw, emptyList())) return null
-        if (story(f.trim())) return null
+        if (story(f.trim()) || Regex("\\b(?:since|last|past|ago|pichhl[aei]|pichl[aei]|pehle|for the)\\b|पिछले|पहले").containsMatchIn(f)) return null
         val m = DELAY.find(f) ?: return null
         val command = f.removeRange(m.range).replace(Regex("\\s+"), " ").trim().ifBlank { return null }
         val p = nlu.parse(command)
@@ -1249,6 +1260,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 "ज़रूर। मैनुअल से क्या जानना है? जैसे टायर प्रेशर, चार्जिंग टाइम या सर्विस शेड्यूल।", Kind.ASK, Tier.MANUAL, "manual.ask", "manual:", expect = true)
         }
         val m = ABOUT.matchEntire(f) ?: return null
+        // "Tell me about the fuel level" asks for a reading, not for a chapter.
+        if (READING.containsMatchIn(f) && nlu.parse(raw).let { it.intent.endsWith(".get") && !it.confirm && it.confidence >= 0.5 }) return null
         val what = m.groupValues.drop(1).firstOrNull { it.isNotBlank() }?.trim()?.replace(Regex("^(?:the|my|car's|car|gaadi ke|gaadi ki)\\s+"), "") ?: return null
         val hv = if (env.powertrain == "EV" && Regex("^(?:the )?(?:battery|batteries|बैटरी)$").matches(what)) env.manual.topics.firstOrNull { it.title.startsWith("High-voltage") } else null
         val topic = hv ?: env.manual.search(what).firstOrNull { !it.title.startsWith("Voice") } ?: env.manual.related(what, 1).firstOrNull() ?: return null
@@ -1584,15 +1597,17 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         var at = -1; var len = 0; var name: String? = null
         for (i in words.indices) {
             if (words[i].length < 2 || words[i] in PEOPLE_STOP) continue
-            if (i + 1 < words.size) env.contact(words[i] + " " + words[i + 1])?.let { name = it; at = i; len = 2 }
-            if (name == null) env.contact(words[i])?.let { name = it; at = i; len = 1 }
+            if (i + 1 < words.size && words[i + 1] !in PEOPLE_STOP) env.contact(words[i] + " " + words[i + 1])?.let { name = it; at = i; len = 2 }
+            // "Aa rahi hai" is not Aarav: a short word has to be the name itself.
+            if (name == null) env.contact(words[i])?.takeIf { hit -> words[i].length >= (if (words[i][0] in '\u0900'..'\u097f') 3 else 4) || hit.lowercase().split(' ').any { it == words[i] } || MOTHER.matches(words[i]) }?.let { name = it; at = i; len = 1 }
             if (name != null) break
         }
         val pronoun = Regex("\\b(?:him|her|them|usko|use|unko|unhe)\\b|उसे|उसको|उनको|उन्हें").containsMatchIn(t)
         val who = name ?: (if (pronoun) lastContact else null) ?: return null
         val ask = Regex("^(?:what|kya|क्या)(?= )|(?:^| )(?:kya|क्या) (?:message|msg|मैसेज|bheja|भेजा|likha|लिखा)|\\b(?:did|has) \\S+ (?:send|sent|text|texted|message|messaged|write|wrote|say|said)\\b").containsMatchIn(t)
         val msgCue = Regex("\\b(?:message|messaged|msg|text|texted|sms|send|sent|reply|bhej\\S*|likh\\S*|tell)\\b|मैसेज|भेज|लिख").containsMatchIn(t)
-        val callCue = Regex("\\b(?:call|dial|phone|ring|reach|baat)\\b|कॉल|फोन|फ़ोन|बात").containsMatchIn(t)
+        // "Mere phone pe awaaz nahi aa rahi" mentions a phone; "Priya ko phone karo" and "phone Priya" call.
+        val callCue = Regex("\\b(?:call|dial|ring|reach)\\b|\\bphone (?:kar|laga|mila|ghuma)\\w*|\\bbaat (?:kar|kara|karwa|karni|karna)\\w*|कॉल|(?:फोन|फ़ोन) (?:कर|लगा|मिला|घुमा)|बात कर").containsMatchIn(t) || at > 0 && words[at - 1] in setOf("phone", "फोन", "फ़ोन")
         if (ask && (msgCue || Regex("\\bdid \\S+ (?:say|write)\\b|(?:kya|क्या) (?:bola|boli|bol|kaha|कहा|बोला|बोली)").containsMatchIn(t))) {
             val from = env.messages(null).filter { it.first.equals(who, true) || it.first.lowercase().startsWith(who.lowercase().substringBefore(' ')) }
             if (from.isEmpty()) return say("No new messages from $who.", "$who का कोई नया मैसेज नहीं है।", Kind.ANSWER, intent = "ivi.read")
@@ -1606,13 +1621,19 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (callCue && !ask && name == null) return call(who)
         if (msgCue && !ask) {
             val after = words.drop(at + len).joinToString(" ").replace(Regex("^(?:(?:a|an|the) )?(?:message|msg|text|sms)(?: (?:that|saying))? ?|^(?:that|saying) "), "").trim()
+            // Nothing is sent on a guess: only "send", "bhejo", "tell" ask for it ("paise bhejne ke liye phone uthana padta hai" doesn't).
+            if (after.isNotBlank() && !Regex("\\b(?:message|text|sms|send|tell|reply|bhejo|bhej (?:do|de|dena|dijiye)|likh(?:o| do| de| dena))\\b|मैसेज|भेजो|भेज दो|भेज दीजिए|लिखो|लिख दो").containsMatchIn(t)) {
+                pending = Pending.Confirm(Parse("ivi.send", slots = mapOf("contact" to who, "body" to after)), null, ttl())
+                return say("Should I send $who this message: \"$after\"?", "$who को यह मैसेज भेजूँ: \"$after\"?", Kind.ASK, intent = "dialog.confirm", expect = true)
+            }
             return message(who, after.ifBlank { null }, null)
         }
         if (callCue && !ask) return call(who)
         return null
     }
     private var lastContact: String? = null
-    private val PEOPLE_STOP = setOf("call", "dial", "text", "send", "message", "msg", "the", "and", "can", "reach", "what", "did", "kya", "ne", "ko", "को", "ने", "क्या", "yaar", "bhai", "karo", "please", "my", "to", "me", "i", "a", "is", "do", "se", "से", "reply", "no", "him", "her", "them", "instead", "actually")
+    private val MOTHER = Regex("mom|mum|maa|dad|माँ|मां|मॉम|पापा", RegexOption.IGNORE_CASE)
+    private val PEOPLE_STOP = setOf("ki", "ka", "ke", "aa", "ja", "jo", "wo", "woh", "ye", "yeh", "hai", "ho", "na", "of", "on", "in", "it", "he", "she", "call", "dial", "text", "send", "message", "msg", "the", "and", "can", "reach", "what", "did", "kya", "ne", "ko", "को", "ने", "क्या", "yaar", "bhai", "karo", "please", "my", "to", "me", "i", "a", "is", "do", "se", "से", "reply", "no", "him", "her", "them", "instead", "actually")
 
     private val BODY_CANCEL = Regex("(?:no|nah|nope|cancel|cancel it|forget it|forget that|forget about it|never ?mind|leave it|don'?t send(?: it| that)?|do not send(?: it)?|rehne do|rahne do|chhodo|chhod do|kuch nahi|mat bhejo|nahi bhejna|रहने दो|छोड़ो|छोड़ दो|मत भेजो|कुछ नहीं)(?: (?:it|that|please|yaar|gem|actually))*")
     private fun findContact(spoken: String): String? {
@@ -2351,7 +2372,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "ivi.avoid_tolls" -> say("Opening the map. You can choose Avoid tolls in the route options there.", "मैप खोल रही हूँ। रूट के विकल्पों में टोल से बचने वाला विकल्प चुनिए।", intent = i, screen = "map")
             "ivi.distance", "ivi.traffic", "ivi.overview", "ivi.alternate" -> say("Here's the route on the map.", "रास्ता मैप पर दिखा रही हूँ।", intent = i, screen = "map")
             "ivi.reminder" -> say("Opening notes and reminders.", "नोट्स और रिमाइंडर खोल रही हूँ।", intent = i, screen = "notes")
-            "ivi.service" -> manualReply("maintenance schedule", emptyList()) ?: say("Opening service.", "सर्विस खोल रही हूँ।", intent = i, screen = "settings")
+            "ivi.service" -> (if (Regex("cent(?:er|re)|station|garage|workshop|mechanic|सेंटर|गैराज|मैकेनिक", RegexOption.IGNORE_CASE).containsMatchIn(raw) && env.navigate("nearby", "service centre")) say("Looking for a service centre nearby.", "आसपास सर्विस सेंटर ढूँढ रही हूँ।", intent = i, screen = "map") else null) ?: manualReply("maintenance schedule", emptyList()) ?: say("Opening service.", "सर्विस खोल रही हूँ।", intent = i, screen = "settings")
             else -> say("Opening the map.", "मैप खोल रही हूँ।", intent = i, screen = "map")
         }
         val q = p.slots["place"] ?: p.slots["destination"] ?: p.slots.values.firstOrNull()
@@ -2409,6 +2430,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private fun note(p: Parse, raw: String): Reply {
         val body0 = p.slots["body"] ?: raw
         if (p.intent == "note.add") {
+            // "Cancel that note I just said": it goes, and no new one is written.
+            if (Regex("^(?:please )?(?:cancel|delete|remove|forget|discard|scratch)\\b.*\\bnotes?\\b|\\bnote (?:ko )?(?:hata|mita|delete|cancel)\\w*|नोट (?:को )?(?:हटा|मिटा|डिलीट|कैंसिल)", RegexOption.IGNORE_CASE).containsMatchIn(p.text.ifBlank { raw }))
+                return if (env.removeLastNote()) say("Removed your last note.", "आखिरी नोट हटा दिया।", intent = p.intent, screen = "notes") else say("There's no note to remove.", "हटाने के लिए कोई नोट नहीं है।", Kind.REFUSED, intent = p.intent)
             val text = body0.trim().trimEnd('.').replaceFirstChar { it.uppercase() }
             if (text.isBlank()) return say("What should the note say?", "नोट में क्या लिखूँ?", Kind.ASK, intent = p.intent, expect = true).also { pending = Pending.Note(p.intent, "", ttl()) }
             return if (env.addNote(text)) say("Noted: \"$text\".", "नोट कर लिया: \"$text\"।", intent = p.intent, screen = "notes")
@@ -2594,6 +2618,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val PRONOUN_FLIP = Regex("^(?:please )?(?:close|shut|open|turn|switch|lock|unlock)(?: (?:it|them|that|those|these))(?: (?:off|on|back|again|up|down|too))*$|^(?:turn|switch) (?:off|on) (?:it|them|that|those)$|^(?:ise|use|inhe|unhe|इसे|उसे|इन्हें|उन्हें) (?:band|bandh|khol|बंद|खोल) (?:karo|kar do|do|करो|कर दो|दो)$")
         private val MOODS = setOf("romantic", "sad", "happy", "relaxing", "party", "chill", "upbeat", "calm", "lofi", "devotional", "bollywood", "punjabi", "jazz", "rock", "classical", "workout", "retro", "old", "love", "soft", "peaceful", "energetic", "dance", "sufi", "ghazal", "english", "hindi", "trending", "90s", "80s")
         private val MANUAL_VAGUE = Regex("(?:hey gem )?(?:what does|what's in|what is in|what do you know from|tell me (?:something )?(?:from|about)|read(?: me)?|explain|summari[sz]e) (?:the|my|this)? ?(?:car'?s? |owner'?s? )?manual(?: say| says)?|(?:the |car )?manual (?:mein kya hai|me kya hai|padho|padh ke sunao|batao|sunao)|मैनुअल (?:में क्या है|पढ़ो|पढ़ के सुनाओ|बताओ|सुनाओ)")
+        private val READING = Regex("\\b(?:status|level|temperature|temp|pressures?|range|speed|percentage|positions?|warnings?|mode|life|wear|occupancy|quality|codes?|distance)\\b|स्थिति|तापमान|दबाव|स्तर")
         private val ABOUT = Regex("(?:please )?(?:tell me (?:something |more |a bit )?about|what about|explain|talk about|what should i know about|info on|information about) (?:the |my |this car's |the car's )?([\\p{L} ]{3,30})|([\\p{L} ]{3,30}) (?:ke|ki|का|के|की) (?:baare|bare|बारे) (?:mein|me|में) (?:batao|bataiye|बताओ|बताइए|samjhao|समझाओ)")
         private val PROVIDER_NAMES = mapOf("spotify" to "Spotify", "ytmusic" to "YouTube Music", "youtube" to "YouTube", "jiosaavn" to "JioSaavn",
             "amazonmusic" to "Amazon Music", "wynk" to "Wynk Music", "radio" to "the radio")

@@ -10,6 +10,7 @@ object Everyday {
     /** Anywhere in the sentence: only these words change. */
     private val WORDS: List<Pair<Regex, String>> = listOf(
         "\\bbolt $THE(doors?|car)\\b" to "lock the $1",
+        "\\b(?:condensation|moisture|mist) (?=(?:on|off|from)\\b)" to "fog ", "\\bmy (?:toes|soles|ankles)\\b" to "my feet",
         "\\b(?:bum|bun|bottom|butt|seat) warmers?\\b" to "seat heating",
         "\\bparty lights?\\b" to "mood light",
         "\\btake the (?:chill|cold|edge) off(?: (?:a (?:bit|little)|in here))*" to "make it a bit warmer",
@@ -47,6 +48,8 @@ object Everyday {
         "^(?:are|is) (?:the|my|our|all)(?: the)? (?:wheels?|tyres?|tires?) (?:properly |fully |correctly |well )?(?:inflated|pumped(?: up)?|filled|flat)(?: (?:properly|enough|okay|ok))?$" to "check the tyre pressure",
         "^(?:what'?s|what is|tell me) (?:my|our) (?:pace|velocity)(?: (?:right )?now)?$" to "what's my speed",
         "^(?:am i|are we) (?:free|busy|booked|available)\\b.*" to "what's on my calendar",
+        "^(?:how (?:far|long|much (?:further|farther|longer|time))|kitni door|kitna door|kitna time)(?: is it| more| left)? (?:to|till|until|from) $THE(?:destination|end)(?: from here)?$" to "when will we arrive",
+        "^(?:(?:meri|hamari|humari) )?(?:manzil|destination) (?:abhi |aur )?(?:kitn[aei] (?:door|dur)).*" to "when will we arrive", "^(?:मेरी |हमारी )?(?:मंज़िल|मंजिल|डेस्टिनेशन) (?:अभी |और )?कितन[ाीे] दूर.*" to "कितनी देर में पहुँचेंगे",
         "^(?:how'?s|how is) (?:life|it going|everything|your day)(?: (?:going|gem|today|with you))*$" to "how are you",
         // "My toddler keeps pulling the rear door handle, stop him from opening it"
         "^(?=.*\\b(?:kids?|child(?:ren)?|toddler|baby|son|daughter|bachch?[ae]|bachch?on)\\b)(?=.*\\b(?:doors?|handles?|darwa+za)\\b)(?=.*\\b(?:stop|keep|prevent|can'?t|cannot|don'?t let|won'?t|not be able)\\b.*\\bopen(?:ing)?\\b).*" to "turn on the child lock",
@@ -58,13 +61,27 @@ object Everyday {
     /** Telling Gem off is not telling it to do the thing. */
     private val COMPLAINT = Regex("^(?:please )?(?:stop asking(?: me)?|quit asking(?: me)?|nobody (?:asked|told|wanted) you|no one (?:asked|told|wanted) you|(?:i|we) (?:didn'?t|never|did not) (?:ask|tell) you|who (?:asked|told) you)\\b|^(?:you|gem,? you) (?:sound|look|seem) (?:tired|sleepy|sad|happy|bored|angry|cold|hot)\\b", opt)
 
+    private val LEAD_IN = Regex("^(?:(?:please|zara|bhai|arre|are|suno|yaar|acha|achha|hey|ok|okay|so|umm?|प्लीज़|ज़रा|सुनो|अरे|भाई|यार|अच्छा)[ ,]+)+", opt)
+
     fun tellingOff(t: String): Boolean = COMPLAINT.containsMatchIn(t.trim())
 
+    /** "Can you open the sunroof?" is a request, question mark or not; "can you tell me …?", "can you drive by yourself?" ask. */
+    private val POLITE_QUESTION = Regex("^((?:(?:hey|hi|please|okay|ok|so|gem|yaar|bhai)[ ,]+)*(?:can|could|will|would|can'?t|won'?t) (?:you|u|we) (?:please |kindly |just |possibly |maybe )*(?!(?:tell|say|explain|describe|hear|understand|see|drive|park|remember|speak|talk|do|be|help|help me|feel|think|know|recommend|suggest|swim|fly|tow)\\b)[a-z]+\\b.*?)\\s*\\?+$", opt)
+
+    /** "Select ocean theme?": a recogniser's question mark after a command. */
+    private val COMMAND_WITH_MARK = Regex("^((?:please )?(?:select|move|find|show|mute|turn|switch|set|activate|enable|disable|open|close|play|start|stop|increase|decrease|raise|lower|fold|unfold|lock|unlock|vent|put|make|call|navigate|take)\\b(?!.*\\b(?:or|right|correct|okay|ok|na|kya)\\s*\\?).*?)\\s*\\?+$", opt)
+    private const val VERB = "kar|khol|chala|laga|baja|badha|ghata|hata|rok|dikha|bata|suna|bhej|rakh|jala|bujha"
+    /** "AC on kar sakte ho kya?", "khidki khol doge?": asked for, however politely ("khud" asks about the car). */
+    private val KAR_SAKTE_HO = Regex("(?<!khud )(?<!madad )(?<!help )(?<!\\S)($VERB) (?:sakt[ei] (?:ho|hain)|do ?g[ei]|denge|dengi|paoge|sakog[ei])(?: kya| na| please| yaar)*\\s*\\??$", opt)
+    private val KAR_SAKTE_HO_HI = Regex("(?<!ख़ुद )(?<!खुद )(?<!मदद )(?<!हेल्प )(?<!\\S)(कर|खोल|चला|लगा|बजा|बढ़ा|घटा|हटा|रोक|दिखा|बता|सुना|भेज|रख|जला|बुझा) (?:सकत[ेी] (?:हो|हैं)|दोग[ेी]|देंग[ेी]|पाओग[ेी])(?: क्या| ना| प्लीज़)*\\s*\\??$")
+
     fun plain(t0: String): String {
-        var t = t0
+        var t = POLITE_QUESTION.replace(t0.trim(), "$1")
+        t = COMMAND_WITH_MARK.replace(t, "$1")
+        t = KAR_SAKTE_HO.replace(t) { m -> "${m.groupValues[1]} do" }; t = KAR_SAKTE_HO_HI.replace(t) { m -> "${m.groupValues[1]} दो" }
         for ((r, to) in WORDS) t = r.replace(t, to)
         BOTH.find(t.trim())?.let { m -> val (a, b, verb) = m.destructured; t = "$a $verb ${if (Regex("[\\u0900-\\u097f]").containsMatchIn(verb)) "और" else "aur"} $b $verb" }
-        val s = t.trim().trimEnd('.', '!', '?')
+        val s = LEAD_IN.replace(t.trim().trimEnd('.', '!', '?', '।', ' '), "")
         for ((r, to) in WHOLE) if (r.containsMatchIn(s)) return r.replace(s, to)
         return t
     }

@@ -99,7 +99,7 @@ class WordingTest {
             if (replies.all { it != null }) claims += "$said → ${replies[0]!!.en}"
         }
         // These describe a state that already holds in both cars above, and say so in words the pattern doesn't know.
-        val fine = listOf("Climate on", "Air to the face", "Camp mode on", "Use the vent sliders")
+        val fine = listOf("Climate on", "Air to the face", "Camp mode on", "Pet mode on", "Use the vent sliders")
         assertEquals("", claims.filter { c -> fine.none { it in c } }.joinToString("\n"))
     }
 
@@ -169,5 +169,27 @@ class WordingTest {
         for (t in listOf("stop asking me if I want to unlock the doors", "nobody asked you to close the window", "you sound tired")) {
             val e = env("windowsOpen"); val was = e.car.state.value; val r = talk(e, t); assertEquals("$t → ${r.en}", was, e.car.state.value)
         }
+    }
+
+    /** A question mark, "please" or "for me" changes nothing about what is wanted. */
+    @Test fun politeIsStillARequest() {
+        same("window.open", "Can you open the driver window?", "could you please open my window?", "khidki khol sakte ho kya?", "क्या आप मेरी खिड़की खोल सकते हैं?", zone = "driver")
+        same("body.trunk.open", "Can you open the trunk?", "Would you open the boot?"); same("body.sunroof.open", "Can you open the sunroof?")
+        same("hvac.ac.on", "Can you turn on the AC?", "AC on kar doge?", setup = "acOff")
+        same("app.open", "please youtube kholo", "open YouTube for me", "Open YouTube.")
+        assertTrue(talk(env(), "can you drive by yourself?").kind != Kind.ACTION)
+        val e = env(); assertEquals(Kind.ANSWER, talk(e, "Tell me about battery charge percentage").kind); assertEquals(Kind.ANSWER, talk(e, "is the window open?").kind)
+    }
+
+    /** What the sentence asks for, not what it complains about. */
+    @Test fun theWishNotTheComplaint() {
+        same("media.volume_up", "गाना धीमा है इसे तेज़ कर दीजिए"); same("media.volume_down", "music thoda dheema kar na yaar bahut tez hai")
+        same("body.child_lock.on", "bachche peeche ke darwaze khol denge, lock kar do"); same("hvac.front_defrost.on", "aage ka sheesha saaf kar de please it is fogged up badly")
+        same("body.charge_flap.close", "चार्जिंग पोर्ट ढक दो"); same("note.add", "ek note likh do please"); same("media.shuffle", "शफल मोड ऑन कर दो"); same("ivi.eta", "bhai destination kitna door hai")
+    }
+
+    /** Nobody is called or written to because a word sounds like the start of a name. */
+    @Test fun nobodyIsCalledByAccident() = listOf("mere phone pe awaaz nahi aa rahi", "phone dead ho gaya hai yaar", "mummy ko paise bhejne ke liye phone hi uthana padta hai", "office mein phone bhool gaya").forEach { t ->
+        val e = env(); val r = talk(e, t); assertTrue("$t → ${e.log} ${r.en}", e.log.none { it.startsWith("call:") || it.startsWith("send:") })
     }
 }

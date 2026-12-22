@@ -260,7 +260,7 @@ internal object Grammar {
         if (t == listOf("navigate") || t == listOf("on", "navigate") || say("start navigation", "navigation shuru")) return Hit("ivi.destination")
 
         // ---------------------------------------------------------------- media
-        if (has("mute") || say("silence", "myoot", "awaaz band", "आवाज़ बंद", "sound off")) return Hit(if (say("unmute")) "media.unmute" else "media.mute")
+        if (has("mute") || say("silence") && !Regex("\\b(?:play|music|song|gaan[ae]|beat|daal|laga|chala|baja)").containsMatchIn("$light$raw") || say( "myoot", "awaaz band", "आवाज़ बंद", "sound off")) return Hit(if (say("unmute")) "media.unmute" else "media.mute")
         // "Gem volume" / "voice volume" is the assistant's own voice, not the music.
         if (has("gem", "voice", "speech", "assistant") && has("volume")) return null
         if (has("music", "song", "gaana", "gaane", "sound", "awaaz", "audio") && (up || down) && !has("fan", "temperature", "temp", "next", "previous"))
@@ -340,7 +340,7 @@ internal object Grammar {
         if ((has("fog") || say("कोहरे", "कोहरा", "कोहरे वाली", "kohre", "kohra", "dhundh wali", "धुंध")) && (has("light") || say("lamp", "lamps", "लाइट", "लाइट्स", "बत्ती"))) return Hit(if (has("rear")) (if (off) "light.rear_fog.off" else "light.rear_fog.on") else if (off) "light.front_fog.off" else "light.front_fog.on")
         if (has("fog") && has("outside") && !has("glass", "window")) return Hit("light.front_fog.on")
         val moodTalk = say("mood kharab", "mood kharaab", "bad mood", "mood off", "mood theek nahi", "mood thik nahi", "mood achha nahi", "mood acha nahi", "मूड खराब", "मूड ठीक नहीं")
-        if (moodTalk || has("ambient") && has("music", "song", "play", "bajao", "gaana", "gaane", "party", "joke") && !LIGHTISH.containsMatchIn("$light$raw")) return null
+        if (moodTalk || Regex("\\b(?:ka|ki|full|mera|uska) mood\\b|\\bmood (?:kharab|kaisa|theek|off hai)").containsMatchIn("$light$raw") || has("ambient") && has("music", "song", "play", "bajao", "gaana", "gaane", "party", "joke") && !LIGHTISH.containsMatchIn("$light$raw")) return null
         if (say("dome light", "reading light", "roof light", "map light", "courtesy light")) return null
         if (has("ambient") || say("interior light", "interior lighting", "cabin light", "cabin lighting") ) {
             if (n.color != null) return Hit("cabin.color.ambient.set")
@@ -359,6 +359,7 @@ internal object Grammar {
             off || say("halt") -> "wiper.front.off"; has("auto") || BY_ITSELF.containsMatchIn("$light$raw") -> "wiper.front.auto"; up -> "wiper.front.high"; has("slow") -> "wiper.front.low"
             has("once", "single") -> "wiper.front.single"; else -> "wiper.front.on" })
         if (has("rain") && !has("window", "sunroof")) return Hit(if (say("stopped", "rain stop", "baarish ruk", "no more rain")) "wiper.front.off" else "wiper.front.auto")
+        if (has("fog") && has("glass", "window", "windscreen", "windshield") && has("wipe", "clean", "wash", "clear")) return Hit(if (has("rear")) "hvac.rear_defrost.on" else "hvac.front_defrost.on")
         if (has("washer") && !say("pyaas", "peene", "drink", "thirsty", "chahiye", "प्यास", "पीने", "चाहिए", "bill", "बिल") || has("wash") && has("glass", "window") || has("glass", "window") && has("wipe", "dirty", "clean") && !has("fog") || say("spray washer"))
             return Hit("washer.front.spray")
 

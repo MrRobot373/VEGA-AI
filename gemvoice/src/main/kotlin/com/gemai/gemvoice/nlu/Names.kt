@@ -43,8 +43,12 @@ internal object Names {
         val name = strip(inner, SONG_HEAD, SONG_TAIL).replace(Regex("\\b(?:ke|ki|ka)\\s+(?:$SONG)$", opt), "").trim()
         return name.takeIf { it.length > 1 && it.split(' ').size <= 9 && !NOT_A_NAME.matches(it) }
     }
+    /** Half a sentence is no title: "yaar bhookh se pareshaan hoon galti se music bol diya koi". */
+    private val TALK = Regex("(?<!\\S)(?:raha|rahi|rahe|hai|hain|hoon|nahi|nahin|mujhe|diya|kyunki|isliye|please|because|है|हैं|हूँ|रहा|रही|रहे|नहीं|मुझे|इसलिए)(?!\\S)", opt)
+    fun title(q: String?, words: Int = 4) = q == null || !(q.split(' ').size > words && TALK.containsMatchIn(q) || GENERIC.matches(q))
+    private val GENERIC = Regex("(?:(?:de|kar|laga|baja) )?(?:wapas|dobara|phir se)|from (?:anywhere|the start|the beginning)|dhun|धुन|geet|गीत|at all|you like|be a dear.*", opt)
     private val NOT_A_NAME = Regex("(?:$SONG|it|that|this|them|one|there|here|more|again|else|radio|fm|video|videos|movie|news|" +
-        "(?:something|anything) ?(?:else|new|nice|good)?|kuch|yeh|ye|isko|usko|wahi|wohi|achha|accha|naya|यह|ये|वही|अच्छा|नया|दोबारा|phir se)", opt)
+        "(?:something|anything|whatever)(?: (?:else|new|nice|good|at all|you like|you want))?|at all|kuch(?: bhi)?|yeh|ye|isko|usko|wahi|wohi|achha|accha|naya|यह|ये|वही|अच्छा|नया|दोबारा|phir se)", opt)
 
     // ---------------------------------------------------------------- places
     private val GO_EN = Regex("^.{0,70}?\\b(?:(?:take|drive|guide|get|bring|drop|lead|direct|send) (?:me|us)(?: (?:off|over|back|straight))? (?:to|at)|(?:head|go|drive|get|going|heading|headed|driving|travel|return)(?: (?:over|on|out|down|back|up|straight))? (?:to|for)|navigate(?: me| us)? to|" +
@@ -81,7 +85,7 @@ internal object Names {
     fun noPlace(p: String) = NOT_A_PLACE.matches(p)
     fun noPlaceIn(text: String) = GO_EN.find(words(text))?.let { noPlace(it.groupValues[1]) } == true
     private val ASKS_WHERE = Regex("(?:^| )(?:kahan|kahaan|kidhar|kaun|kaunsi|kab|kyun|कहाँ|कहां|किधर|कौन|कब|क्यों)(?= |$)", opt)
-    private val NOWHERE = Regex("(?:it|there|here|that|this|somewhere|anywhere|where|place|places|one|home|work|office|ghar|kahin|kahan|wahan|yahan|aage|peeche|घर|ऑफिस|कहीं|कहाँ|कहां|वहाँ|वहां|यहाँ|यहां|आगे|पीछे)(?: place)?", opt)
+    private val NOWHERE = Regex("(?:it|the (?:destination|route)|destination|manzil|मंज़िल|मंजिल|there|here|that|this|somewhere|anywhere|where|place|places|one|home|work|office|ghar|kahin|kahan|wahan|yahan|aage|peeche|घर|ऑफिस|कहीं|कहाँ|कहां|वहाँ|वहां|यहाँ|यहां|आगे|पीछे)(?: place)?", opt)
 
     /** "… close by", "koi … dhoondo", "is there a …": which one doesn't matter, so the map searches around the car. */
     private val AROUND = Regex("\\b(?:near(?:by|est)?|closest|close ?by|(?:close )?to (?:me|us|here)|around(?: here)?|in the area|any|is there|are there|find|looking for|look for|locate|aas ?paas|paas (?:mein|me|ka|ki)|nazdeek\\w*|dhoond\\w*|dhund\\w*|koi)\\b|पास में|आसपास|नज़दीक|नजदीक|ढूंढ|ढूँढ|कोई", opt)

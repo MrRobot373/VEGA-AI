@@ -643,6 +643,8 @@ object Rules {
     // ---------------------------------------------------------------- apps
     private val OPEN1 = Regex("^(?:please )?(?:open|launch|start|show|go to|switch to)(?: the)? ($APP_ALT)(?: app| application)?$", opt)
     private val OPEN2 = Regex("^($APP_ALT)(?: app| ऐप)? (?:kholo|खोलो|open karo|open kar do|open|chalao|चलाओ|dikhao|दिखाओ|start karo|launch karo)$", opt)
+    /** The app a sentence names, wherever it stands ("zara YouTube khol do na"). */
+    fun appIn(text: String): String? = Regex("(?<![\\p{L}\\p{M}])($APP_ALT)(?![\\p{L}\\p{M}])", opt).find(text)?.let { APPS[it.groupValues[1].lowercase()] }
     private fun openApp(s: String): Parse? {
         val m = OPEN1.matchEntire(s) ?: OPEN2.matchEntire(s) ?: return null
         val app = APPS[m.groupValues[1].lowercase()] ?: return null
