@@ -427,6 +427,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         if (simSet(id, value)) { if (id == "headlights" && value in listOf("Off", "Parking")) { prefs["frontFog"] = false; prefs["rearFog"] = false }; return }
         if (id == "doorsLocked") { act(vehicle.setLocked(value == true)); return }
         prefs[id] = value
+        if (id == "brightness") prefs["autoBrightness"] = false // a level chosen by hand is a level to keep
         if (id == "ambientLights" && value == false) moodOn = false
         if (id == "headlights" && value in listOf("Off", "Parking")) { prefs["frontFog"] = false; prefs["rearFog"] = false }
         if (id == "speedLimit" && value == true) prefs["acceleration"] = "Chill"

@@ -43,7 +43,7 @@ object Rules {
     )
     private val STRONG_PLAY = Regex("\\b(?:play|bajao|bajaao|sunao|put on)\\b|बजाओ|सुनाओ|प्ले", opt)
     private val MUSIC_WORD = Regex("\\b(?:songs?|music|gaane|gaana|gane|gana|bhajan|track|album|playlist|chalisa|aarti)\\b|गाने|गाना|संगीत|भजन|चालीसा|आरती", opt)
-    private val PLAY_VERB = Regex("\\b(?:play|chalao|chalaao|bajao|bajaao|lagao|sunao|start|put on|baja do|bajado|bajaa do|laga do|lagado|chala do|chalado|suna do|sunado)\\b|चलाओ|बजाओ|लगाओ|सुनाओ|प्ले|बजा दो|लगा दो|चला दो|सुना दो", opt)
+    private val PLAY_VERB = Regex("\\b(?:play|chalao|chalaao|bajao|bajaao|lagao|sunao|start|put on|stick on|chuck on|whack on|pop on|get some|baja do|bajado|bajaa do|laga do|lagado|chala do|chalado|suna do|sunado)\\b|चलाओ|बजाओ|लगाओ|सुनाओ|प्ले|बजा दो|लगा दो|चला दो|सुना दो", opt)
     private val VEHICLE_WORDS = setOf("ac", "fan", "wiper", "light", "heat", "seat", "door", "window", "headlight", "hazard",
         "indicator", "defrost", "ambient", "sunroof", "trunk", "climate", "horn", "engine", "charge", "massage", "ventilation", "washer", "cng", "petrol", "diesel", "demo")
 
@@ -64,8 +64,8 @@ object Rules {
     }
     private const val THING = "(ac|a c|air con(?:ditioning|ditioner)?|fan|blower|heat(?:er|ing)?|(?:driver |passenger )?seat (?:heat(?:er|ing)?|cooling|ventilation|massage)|massage|" +
         "steering (?:wheel )?heat(?:er|ing)?|music|songs?|radio|wipers?|(?:mood |ambient |cabin |fog |hazard )?lights?|headlights?|high beams?|hazards?|defrost(?:er)?|ga+na|pankha|एसी|पंखा|गाना|म्यूज़िक|म्यूजिक|हीटर|लाइट)"
-    private val NO_THING = Regex("^(?:no(?: more)?|(?:i|we) (?:don'?t|don t|do not) (?:want|need)(?: the| any| more| this)?) $THING(?: on| now| right now| anymore| today| please| thanks| thank you)*$", opt)
-    private val THING_NAHI = Regex("^(?:mujhe |hame |hamein |humein |मुझे |हमें )?$THING(?: abhi| अभी)? (?:nahi|nahin|नहीं|नही) (?:chahiye|chahie|chaiye|चाहिए|चाहिये)$", opt)
+    private val NO_THING = Regex("^(?:no(?: more)?|(?:i|we) (?:don'?t|don t|do not) (?:want|need)(?: the| any| more| this)?|(?:there'?s |there is )?no need (?:for|of)(?: the| any| more)?) $THING(?: on| now| right now| anymore| today| please| thanks| thank you)*$", opt)
+    private val THING_NAHI = Regex("^(?:mujhe |hame |hamein |humein |मुझे |हमें )?$THING(?: abhi| अभी)? (?:ki (?:zaroorat|zarurat|jarurat|jaroorat) nahi(?:n)?(?: hai| ab| abhi)?|की (?:ज़रूरत|जरूरत) नहीं(?: है)?|(?:nahi|nahin|नहीं|नही) (?:chahiye|chahie|chaiye|चाहिए|चाहिये))$", opt)
 
     /** Said about the song playing now: on to the next one, and certainly not into the favourites. */
     private val DISLIKE = Regex("\\b(?:don'?t|don t|do not|didn'?t|never) (?:really |even )?(?:like|love|want) (?:this|that) (?:song|track|music)\\b|\\b(?:hate|dislike|can'?t stand|sick of|change) (?:this|that) (?:song|track|music)\\b|" +
@@ -76,23 +76,49 @@ object Rules {
     private val TOO_QUIET = Regex("^(?:(?:it'?s |it is |it s )?(?:way |far |so |a bit )?too quiet(?: in here| here)?(?: (?:please )?(?:put|play) (?:something|some music|a song)(?: on)?)?|(?:please )?put (?:something|some music|some songs|a song) on|(?:please )?put on something|(?:mujhe |मुझे )?(?:ga+na|gaane|music|गाना|गाने|म्यूज़िक|म्यूजिक) (?:chahiye|chahie|sunna hai|चाहिए|सुनना है))$", opt)
     private val FIND_CHARGER = Regex("(?:low|kam|khatam|empty|down|कम|खत्म|ख़त्म)\\b.*(?:(?:\\bcharger|\\bcharging station|\\bcharge point|चार्जर|चार्जिंग स्टेशन) (?:dikhao|dikha do|dhoo?n?dh?o|batao|le chalo|kahan hai|दिखाओ|दिखा दो|ढूंढो|ढूँढो|बताओ|ले चलो|कहाँ है|कहां है)|\\b(?:find|show|take|get|need)\\b.*\\b(?:charger|charging station|charge point))$", opt)
     private val KIDS = Regex("\\b(?:kids?|child|children|baby|bach?ch?e|bach?ch?on)\\b|बच्चे|बच्चों", opt)
-    private val LOCK_REAR = Regex("\\block\\b.*\\b(?:rear|back) doors?\\b|(?:pee?che|पीछे).*(?:door|darwaz|दरवाज़|दरवाज|gate|गेट).*(?:\\block\\b|लॉक)", opt)
+    private val LOCK_REAR = Regex("\\block\\b.*\\b(?:rear|back) doors?\\b|(?:pee?che|pichh?l[aei]|पीछे|पिछल[ाीे]).*(?:door|darwaz|दरवाज़|दरवाज|gate|गेट).*(?:\\block\\b|(?<!अन)लॉक)", opt)
+    /** "Make sure the back doors can't be opened from inside". */
+    private val FROM_INSIDE = Regex("(?:rear|back) doors?.*(?:can'?t|cannot|can not|don'?t|won'?t|not) (?:be )?open\\w*.*inside|(?:pee?che|pichh?l[aei]|पीछे|पिछल[ाीे]).*(?:door|darwaz|दरवाज|gate|गेट).*(?:andar|अंदर) se.*(?:na|nahi|nahin|ना|न|नहीं) (?:khul|khol|खुल|खोल)", opt)
+    private val MASSAGE = Regex("massag|maalish|malish|vibrat|मसाज|मालिश|वाइब्रे", opt)
+    private val WARMING = Regex("garmahat|गर्माहट|\\bheat(?:er|ing)?\\b|हीट", opt)
+    /** "Don't let the outside air in", "bahar ki hawa mat aane do", "no outside air": keep the cabin's own air. */
+    private val NO_OUTSIDE = Regex("\\b(?:don'?t|don t|do not|stop|block|cut|shut|close|no|not|never|keep)\\b(?: \\S+){0,3} (?:outside|outdoor|fresh) air\\b(?!.*\\bon\\b)|\\b(?:outside|fresh) air(?: intake)? (?:off|band|bandh|rok\\w*|out)\\b|\\bband (?:karo|kar do|kardo) (?:the )?(?:outside|fresh) air|\\b(?:bahar|baahar) (?:ki|ka|wali) (?:hawa|air|dhool|smell|badboo)(?: \\S+){0,2} (?:mat|nahi|nahin|na|band|rok\\w*)\\b|बाहर (?:की|वाली) (?:हवा|धूल|बदबू)(?: \\S+){0,2} (?:मत|नहीं|न|बंद|रोक\\S*)", opt)
+
+    /** "Don't charge past 80", "charge it only till 70", "80 percent pe charging rok dena": a limit, not a refusal. */
+    private val CAP = Regex("\\b(?:don'?t|don t|do not|never)(?: let it)? charge (?:it |the car |the battery )?(?:past|beyond|over|above|more than|after)\\b|\\b(?:charge|charging) (?:it |the car |the battery )?(?:only )?(?:till|until|up ?to|to)(?: only)? \\S+|" +
+        "\\b(?:\\d+|[a-z]+) (?:percent|per cent|%|pratishat)? ?(?:pe|par|tak|ke baad) (?:hi )?(?:charging |charge )?(?:rok|band|stop|charge)|\\bstop (?:the )?charging (?:at|when it (?:hits|reaches|gets to))\\b|(?:प्रतिशत|परसेंट) (?:पर|तक|पे) (?:ही )?(?:चार्ज|चार्जिंग|रोक|बंद)", opt)
+    fun isCap(f: String): Boolean = CAP.containsMatchIn(f) && Regex("charg|चार्ज", opt).containsMatchIn(f) && Regex("\\d|percent|per cent|%|प्रतिशत|परसेंट|seventy|eighty|ninety|sixty|fifty|sattar|assi|nabbe").containsMatchIn(f)
+    private val NAV_DROP = Regex("\\b(?:forget|drop|ditch|lose|cancel|stop|end|quit|(?:don'?t|don t|do not) need)(?: about)? (?:the |my |any |these |this |that )?(?:directions?|navigation|nav|route|guidance|trip guidance)\\b", opt)
+    fun keepsAirOut(f: String): Boolean = NO_OUTSIDE.containsMatchIn(f)
+    fun isNavDrop(f: String): Boolean = NAV_DROP.containsMatchIn(f)
 
     fun early(n: Normalized): Parse? {
         val s = TRAILING_POLITE.replace(n.light, "").ifBlank { n.light }
         if (Regex("\\b(?:what|how|why|kya|kyun|kaise)\\b|क्या|क्यों|कैसे").containsMatchIn(s)) return null
+        val massage = MASSAGE.containsMatchIn(s)
         return when {
-            SEAT_TOO_HOT.containsMatchIn(s) -> Parse("seat.vent.on", zone = "driver")
+            KIDS.containsMatchIn(s) && LOCK_REAR.containsMatchIn(s) || FROM_INSIDE.containsMatchIn(s) -> Parse("body.child_lock.on")
+            NO_OUTSIDE.containsMatchIn(s) -> Parse("hvac.recirc.on")
+            Regex("\\bseat\\b.* (?:to|towards?) (?:the )?(?:rear|back)(?: side)?\\b", opt).containsMatchIn(s) && !Regex("\\b(?:rear|back) seat|normal|before|usual|saved", opt).containsMatchIn(s) -> Parse("seat.back", zone = if (Regex("passenger", opt).containsMatchIn(s)) "passenger" else "driver")
+            massage && (SEAT_COLD.containsMatchIn(s) || SEAT_TOO_HOT.containsMatchIn(s)) -> null
+            SEAT_TOO_HOT.containsMatchIn(s) && !WARMING.containsMatchIn(s) -> Parse("seat.vent.on", zone = "driver")
             WHEEL_COLD.containsMatchIn(s) -> Parse("steering.heat.on")
-            SEAT_COLD.containsMatchIn(s) -> Parse("seat.heat.on", zone = "driver")
-            SHIVER.containsMatchIn(s) -> Parse("comfort.cold")
+            SEAT_COLD.containsMatchIn(s) -> Parse("seat.heat.on", zone = if (Regex("\\b(?:passenger|her|his)\\b", opt).containsMatchIn(s)) "passenger" else "driver")
+            Regex("\\bmake it (?:\\S+ )?(?:freezing|ice cold|icy|chilly|cold|cool)\\b", opt).containsMatchIn(s) && n.quantities.isEmpty() -> Parse("hvac.relative.cooler")
+            // "Feet are freezing, send the air down", "make it 25, I'm freezing": the request says more than the complaint.
+            SHIVER.containsMatchIn(s) && n.quantities.isEmpty() && !Regex("\\b(?:air|hawa|window|feet|foot|soles|toes|seat|steering)\\b|हवा|पैर|खिड़की", opt).containsMatchIn(s) -> Parse("comfort.cold")
             COOL_IT.matches(s) -> Parse("hvac.relative.cooler")
             DISLIKE.containsMatchIn(s) && s.length < 60 -> Parse("media.next")
             RAIN_OVER.matches(s) -> Parse("wiper.front.off")
             ROAD_DARK.containsMatchIn(s) -> Parse("light.auto_high.on")
             TOO_QUIET.matches(s) -> Parse("media.play")
             FIND_CHARGER.containsMatchIn(s) -> Parse("ivi.charge")
-            KIDS.containsMatchIn(s) && LOCK_REAR.containsMatchIn(s) -> Parse("body.child_lock.on")
+            isCap(s) && n.quantities.isNotEmpty() -> Parse("ev.limit.set")
+            Regex("^(?:please )?(?:send|put|let)(?: it| this| them| him| her| the call| that)?(?: go)? (?:to|on) voice ?mail$", opt).matches(s) -> Parse("ivi.reject")
+            Regex("^(?:please )?(?:end|finish|close|stop) (?:this|the|my) (?:conversation|phone call|call)(?: now| please)?$", opt).matches(s) -> Parse("ivi.hangup")
+            Regex("^(?:please )?(?:pump|crank) it up$", opt).matches(s) -> Parse("media.volume_up")
+            Regex("\\b(?:petrol|diesel|cng|fuel|tel) (?:bharwana|bharana|dalwana|bharwa lete|bharwa le|dalwa le|lena|bharwao)\\b|(?:पेट्रोल|डीज़ल|डीजल|सीएनजी|तेल) (?:भरवाना|भराना|डलवाना|भरवा)", opt).containsMatchIn(s) -> Parse("ivi.fuel")
+            isNavDrop(s) && s.split(' ').size <= 12 -> Parse("ivi.stop")
             else -> null
         }
     }
@@ -100,7 +126,7 @@ object Rules {
     fun match(n: Normalized): Parse? {
         val s = TRAILING_POLITE.replace(n.light, "").ifBlank { n.light }
         // "Call someone", "text a contact": the who comes next.
-        if (Regex("^(?:please )?(?:call|phone|ring|dial|make a call to) (?:a contact|someone|somebody|a friend|anyone|my contact)$|^(?:kisi ko|किसी को) (?:call|phone|कॉल|फोन) (?:karo|करो|kar do|कर दो)$", opt).matches(s)) return Parse("ivi.call")
+        if (Regex("^(?:please )?(?:call|phone|ring|dial|make a call to) (?:a contact|someone|somebody|a friend|anyone|my contact)(?: for me| please)?$|^(?:kisi ko|किसी को) (?:call|phone|कॉल|फोन) (?:karo|करो|kar do|कर दो)$", opt).matches(s)) return Parse("ivi.call")
         if (Regex("^(?:please )?(?:text|message|msg|whatsapp|send a (?:message|text) to) (?:a contact|someone|somebody|a friend|anyone)$|^(?:send a (?:message|text))$|^(?:kisi ko|किसी को) (?:message|मैसेज) (?:bhejo|भेजो|karo|करो)$", opt).matches(s)) return Parse("ivi.send")
         if (Regex("^(?:(?:call|phone|कॉल|फोन|फ़ोन) (?:lift|utha|uthao|utha lo|utha do|receive|pick|उठाओ|उठा लो|उठा दो|रिसीव)(?: (?:karo|kar do|करो|कर दो|lo|लो))?|(?:pick up|answer|receive|take)(?: the| this)? (?:call|phone))$", opt).matches(s)) return Parse("ivi.answer")
         if (Regex("^(?:(?:call|phone|कॉल|फोन|फ़ोन) (?:khatam|khatm|khtm|kaat|kat|cut|band|end|खत्म|ख़त्म|काट|काटो|बंद)(?: (?:karo|kar do|do|करो|कर दो|दो|dijiye|कीजिए))?|cut it|cut the (?:call|phone)|end it|end the call now|kaat do|काट दो|disconnect(?: (?:it|the call))?)$", opt).matches(s)) return Parse("ivi.hangup")
@@ -113,7 +139,7 @@ object Rules {
         if (Regex("^(?:eta|time|how long)(?: to| for| till) (?:home|ghar|work|office|the office|there|destination)$|(?:पहुंचने|पहुँचने|pahunchne) (?:में|mein|me) (?:कितने|कितना|kitne|kitna|kitni) (?:मिनट|समय|टाइम|minute|time|der)|(?:कितनी|kitni) (?:देर|der) (?:लगेगी|lagegi)", opt).containsMatchIn(s)) return Parse("ivi.eta")
         if (Regex("(?:^|\\b)(?:current position|current location|my position|where am i|where are we)\\b|(?:मैं|मेरे पास|हम) (?:कहां|कहाँ) (?:हूं|हूँ|हैं)|(?:main|mai|hum) (?:kahan|kaha) (?:hoon|hu|hain)", opt).containsMatchIn(s) && !Regex("\\b(?:send|share|bhej|tell (?:mom|dad|\\w+ )|to \\w+$)|भेज", opt).containsMatchIn(s.replace("tell me", ""))) return Parse("ivi.where")
         // "what do I have this afternoon", "आज का शेड्यूल बताओ", "who am I having dinner with": the calendar.
-        if (Regex("\\b(?:what(?:'s| is| do i have)?(?: i have)? (?:planned|on|coming up|scheduled)|what do i have|planned today|plan(?:s)? (?:for )?(?:today|tonight|aaj)|(?:aaj|aaj raat|kal)(?: ka| ki)? (?:plan|schedule|program)|plan aaj|my (?:schedule|agenda|plans)|anything (?:important|planned|on) (?:today|tonight|tomorrow)|coming up today|having dinner with|dinner with whom|meeting kab|kya plan hai)\\b|शेड्यूल|कार्यक्रम|(?:डिनर|मीटिंग) (?:किसके|किस) |आज का प्लान|आज क्या है", opt).containsMatchIn(s) && !Regex("\\b(?:radio|music|song|ac|climate|seat|window)\\b", opt).containsMatchIn(s)) return Parse("ivi.calendar")
+        if (!TO_SOMEONE.containsMatchIn(s)) if (Regex("\\b(?:what(?:'s| is| do i have)?(?: i have)? (?:planned|on|coming up|scheduled)|what do i have|planned today|plan(?:s)? (?:for )?(?:today|tonight|aaj)|(?:aaj|aaj raat|kal)(?: ka| ki)? (?:plan|schedule|program)|plan aaj|my (?:schedule|agenda|plans)|anything (?:important|planned|on) (?:today|tonight|tomorrow)|coming up today|having dinner with|dinner with whom|meeting kab|kya plan hai)\\b|शेड्यूल|कार्यक्रम|(?:डिनर|मीटिंग) (?:किसके|किस) |आज का प्लान|आज क्या है", opt).containsMatchIn(s) && !Regex("\\b(?:radio|music|song|ac|climate|seat|window)\\b", opt).containsMatchIn(s)) return Parse("ivi.calendar")
         if (Regex("^what(?:'s| is) (?:at|on at) \\d{1,2}(?::\\d{2})? ?(?:am|pm|a m|p m|o'clock)?$", opt).matches(s)) return Parse("ivi.calendar")
         if (Regex("^(?:cancel|cancel the|don't open the|dont open the) (?:frunk|front trunk|trunk|boot|dikki|sunroof|bonnet|hood|charge port|charge flap)$", opt).matches(s)) return Parse("dialog.negated")
         if (Regex("^(?:(?:gaadi|gadi|car) ki |गाड़ी की )?(?:gati|गति|स्पीड|speed)(?: (?:kya|क्या|kitni|कितनी))(?: (?:hai|है))?$", opt).matches(s)) return Parse("status.speed.get")
@@ -265,11 +291,15 @@ object Rules {
     }
 
     private const val MSGW = "(?:whatsapp|telegram|sms|text|message|msg|मैसेज|संदेश|व्हाट्सएप|टेलीग्राम)"
+    private val TO_SOMEONE = Regex("^(?:please )?(?:ping|shoot|drop|text|tell|message|whatsapp|send|let|note|remind)\\b|\\b(?:ko|को) (?:bolo|bata|message|text|bhej|bol)", opt)
+    /** The words come before the person. */
+    private val SEND_TO = r("(?:please )?send $ANY to $NAME(?: on (?:whatsapp|telegram|sms))?")
     private val SEND = listOf(
         r("(?:please )?(?:send |write )?(?:an? |a new )?$MSGW(?: message)?(?: (?:to|for))? $NAME (?:that|saying|ki|कि|and say|bolo ki) $ANY"),
         r("(?:please )?(?:send |write )?(?:an? )?$MSGW(?: message)?(?: on (?:whatsapp|telegram))?(?: (?:to|for))? ($W) $ANY"),
-        r("(?:please )?tell $NAME (?:that )?$ANY"),
-        r("(?:please )?send $ANY to $NAME(?: on (?:whatsapp|telegram|sms))?"),
+        r("(?:please )?(?:tell|ping|let) $NAME (?:know )?(?:that )?$ANY"),
+        r("(?:please )?(?:drop|shoot|give|send) $NAME (?:a|an) (?:quick )?(?:message|text|line|msg|sms)(?: that| saying)? $ANY"),
+        SEND_TO,
         r("(?:please )?send ($W) (?!(?:a|an|the|my|me|location|message|msg|text|money)\\b)$ANY"),
         r("$NAME (?:ko|को) (?:(?:whatsapp|telegram|sms|व्हाट्सएप|टेलीग्राम) (?:par |pe |पर )?)?(?:$MSGW )?(?:bhejo|भेजो|karo|करो|kar do|कर दो|likho|लिखो)? ?(?:ki|कि) $ANY"),
         r("$NAME (?:ko|को) $ANY (?:ka |का )?(?:message|msg|text|मैसेज) (?:bhejo|भेजो|karo|करो|bhej do|भेज दो|bhejna|भेजना)"),
@@ -290,9 +320,9 @@ object Rules {
             Regex("\\bsms\\b|\\btext\\b", opt).containsMatchIn(s) -> "sms"
             else -> null
         }
-        for ((i, re) in SEND.withIndex()) {
+        for (re in SEND) {
             val m = re.matchEntire(s) ?: continue
-            var (name, body) = if (i == 3) m.groupValues[2] to m.groupValues[1] else m.groupValues[1] to m.groupValues[2]
+            var (name, body) = if (re === SEND_TO) m.groupValues[2] to m.groupValues[1] else m.groupValues[1] to m.groupValues[2]
             name = cleanName(name) ?: continue
             body = body.replace(Regex("\\s*(?:on|par|pe|पर) (?:whatsapp|telegram|व्हाट्सएप|टेलीग्राम)\\b", opt), "")
                 .replace(Regex("^(?:on|par|pe) (?:whatsapp|telegram) ", opt), "").trim()
@@ -308,7 +338,7 @@ object Rules {
         return null
     }
 
-    private val NOT_A_NAME = setOf("the", "a", "uthao", "उठाओ", "cut", "end", "back", "reject", "kaat", "काटो", "my", "me", "him",
+    private val NOT_A_NAME = setOf("some", "more", "all", "air", "cold", "hot", "warm", "cool", "fresh", "water", "music", "the", "a", "uthao", "उठाओ", "cut", "end", "back", "reject", "kaat", "काटो", "my", "me", "him",
         "her", "it", "this", "that", "latest", "last", "message", "messages", "call", "phone", "notification", "notifications",
         "answer", "karo", "kar", "do", "please", "dikhao", "batao", "history", "log", "logs", "waiting", "hold", "mute", "to", "for", "on", "par", "pe", "पर", "in")
     private val CALL_CONTROL = Regex("\\b(?:reject|kaat|uthao|answer|hang ?up|end|cut|decline|mute|hold)\\b|उठाओ|काटो|काट", opt)
@@ -372,6 +402,24 @@ object Rules {
         r("$PLACE (?:near me|nearby|near by|around here|around me|close by|close to me)"),
         r("(?:paas mein|aas paas|aaspaas|nazdeek|nazdiki|नज़दीक|नजदीक|पास में|आसपास)(?: (?:ka|ki|koi|कोई|का|की))? $PLACE (?:dikhao|दिखाओ|dhundo|ढूंढो|ढूँढो|batao|बताओ)"),
     )
+    /** Kinds of place, in every language, with the word the map understands. */
+    private val KINDS = linkedMapOf(
+        "hospital" to "hospitals?|emergency room|nursing home|aspatal|haspatal|अस्पताल|हॉस्पिटल|हस्पताल", "clinic" to "clinics?|doctor|daktar|क्लिनिक|डॉक्टर",
+        "pharmacy" to "pharmac(?:y|ies)|chemist(?: shop)?|medical (?:store|shop)|dawai ki dukaan|dawa ki dukaan|dawakhana|फार्मेसी|मेडिकल (?:स्टोर|शॉप)|केमिस्ट|दवाई? की दुकान",
+        "toilet" to "toilets?|washrooms?|restrooms?|bathrooms?|loo|susu|shauchalay|वॉशरूम|वाशरूम|टॉयलेट|शौचालय|बाथरूम", "ATM" to "atms?|cash machine|एटीएम", "bank" to "banks?|बैंक", "police station" to "police (?:station|chowki)|thana|पुलिस (?:स्टेशन|चौकी)|थाना",
+        "mechanic" to "mechanics?|garage|puncture (?:shop|wala|waala)|tyre shop|मैकेनिक|गैरेज|पंचर (?:वाला|की दुकान)", "supermarket" to "supermarkets?|grocery (?:store|shop)|kirana(?: store)?|सुपरमार्केट|किराना(?: स्टोर)?", "temple" to "temples?|mandir|मंदिर", "mosque" to "mosque|masjid|मस्जिद", "church" to "church|चर्च", "gurudwara" to "gurud?wara|गुरुद्वारा")
+    /** These have a name of their own near you, so "take me to the mall" is a destination; only "nearby" makes them a search. */
+    private val PLACES = linkedMapOf("hotel" to "hotels?|होटल", "mall" to "malls?|मॉल", "park" to "parks?|पार्क", "airport" to "airport|एयरपोर्ट|हवाई अड्डा", "metro station" to "metro(?: station)?|मेट्रो(?: स्टेशन)?", "railway station" to "railway station|रेलवे स्टेशन")
+    private val NEAR = Regex("\\b(?:near(?:by|est)?|close(?:st| by)|around here|paas (?:mein|me|ka|ki|wala|wali)|aas ?paas|nazdeek\\w*)\\b|पास|नज़दीक|नजदीक|आसपास", opt)
+    private val ROUTE = Regex("\\b(?:rasta|raasta|route|directions?|navigate|navigation|way to)\\b|रास्ता|रूट|नेविगेट", opt)
+    private val SEEK = Regex("\\b(?:near(?:by|est)?|close(?:st| by)|around(?: here)?|find|search|locate|looking for|look for|need (?:a|an|the|to find|to go)|take me to (?:a|an|the)|where(?:'s| is| can i find)?|paas (?:mein|me|ka|ki|wala|wali)|aas ?paas|nazdeek\\w*|dhoondh?\\w*|dhundh?\\w*|kahan|kidhar|jaana|jana|chahiye|le chalo|dikhao|batao)\\b|पास|नज़दीक|नजदीक|आसपास|ढूंढ|ढूँढ|कहाँ|कहां|किधर|जाना|चाहिए|ले चलो|दिखाओ|बताओ|खोजो", opt)
+    private fun kind(s: String): Parse? {
+        if (s.split(' ').size > 12 || !SEEK.containsMatchIn(s) || Regex("\\b(?:call|message|text|remind|note|play|did|was|were|went|gaya|gayi|gaye|tha|thi|insurance|appointment)\\b|याद|नोट|कॉल|गया|गई|था|थी", opt).containsMatchIn(s)) return null
+        if (ROUTE.containsMatchIn(s)) return null
+        for ((place, words) in if (NEAR.containsMatchIn(s)) KINDS + PLACES else KINDS) if (Regex("(?:^|\\s)(?:$words)(?=\\s|$)", opt).containsMatchIn(s)) return Parse("ivi.nearby", slots = mapOf("place" to place))
+        return null
+    }
+
     private fun nearby(s: String): Parse? {
         for (re in NEARBY) {
             val m = re.matchEntire(s) ?: continue
@@ -379,10 +427,10 @@ object Rules {
             if (what.isBlank() || what.contains('{')) continue
             return placeKind(what) ?: Parse("ivi.nearby", slots = mapOf("place" to what))
         }
-        return null
+        return kind(s)
     }
     /** Charger, fuel, food and parking have their own map searches. */
-    private fun placeKind(place: String): Parse? {
+    internal fun placeKind(place: String): Parse? {
         val p = place.lowercase().replace(Regex("^(?:the |a |an )?(?:nearest |nearby |closest )?"), "").trim()
         return when {
             Regex("^(?:petrol (?:pump|station)|gas station|fuel(?: station| pump)?|filling station|diesel pump|cng (?:pump|station)|पेट्रोल पंप)s?$", opt).matches(p) -> Parse("ivi.fuel")
@@ -467,7 +515,7 @@ object Rules {
     private const val PLACE = "(.+?)"
     private val NAV = listOf(
         r("(?:please )?(?:open |show )?(?:the )?(?:google )?(?:maps?|navigation)(?: and)?(?: navigate| directions| route)?(?: from (?:my |the )?(?:current )?location)? (?:to|for|till|towards) $PLACE"),
-        r("(?:(?:i (?:want|wanna|would like|need|have) to|i'd like to|let's|lets|can we|can you|we need to|we have to) )?(?:please )?(?:navigate|navigation|directions|route|drive|take me|take us|go|get me|get us|guide me|show me the way|show the way|show me directions|show directions)(?: me| us)? (?:to|towards|till|for) $PLACE"),
+        r("(?:(?:i (?:want|wanna|would like|need|have) to|i'd like to|let's|lets|can we|can you|we need to|we have to) )?(?:please )?(?:navigate|navigation|directions|route|drive|plot a course|plot a route|set a course|set course|chart a course|take me|take us|go|get me|get us|guide me|show me the way|show the way|show me directions|show directions)(?: me| us)? (?:to|towards|till|for) $PLACE"),
         r("(?:please )?navigate $PLACE"),
         r("(?:please )?(?:from )?(?:my |the )?(?:current )?location (?:to|se|से) $PLACE(?: (?:tak|तक))?(?: (?:ka|का) (?:rasta|raasta|रास्ता|route))?(?: (?:dikhao|दिखाओ|batao|बताओ))?"),
         r("(?:mujhe |मुझे )?$PLACE (?:jana hai|जाना है|le chalo|ले चलो|chalo|चलो|navigate karo|navigate|नेविगेट करो|tak le chalo|तक ले चलो|pahuncha do|पहुंचा दो)"),
@@ -492,7 +540,7 @@ object Rules {
             place = place.replace(Regex("^(?:my |the )?(?:current )?location (?:to|se|से) ", opt), "")
             place = place.replace(Regex("\\s+(?:using|on|via|in|with|par|pe|से) (?:the )?(?:google )?(?:maps?|navigation|gps)(?: app)?$", opt), "").trim()
             place = cleanPlace(place)
-            if (place.isBlank() || place.contains('{')) continue
+            if (place.isBlank() || place.contains('{') || Names.noPlace(place)) continue
             // "navigate to where": no place was said.
             if (place.lowercase() in setOf("where", "somewhere", "there", "it", "kahin", "kahan", "कहीं", "कहां")) return Parse("ivi.destination")
             placeKind(place)?.let { return it }
@@ -532,11 +580,14 @@ object Rules {
     private fun play(n: Normalized): Parse? {
         val s = n.light
         val full = Text.fold(n.raw).lowercase().replace(Regex("[?!.,]"), " ").replace(Regex("\\s+"), " ").trim()
-        if (!PLAY_VERB.containsMatchIn(s)) return null
+        if (!PLAY_VERB.containsMatchIn(s) || Regex("\\bplay(?:ing)? (?:around )?with (?:the|my|it)\\b").containsMatchIn(full)) return null
         val provider = PROVIDERS.firstOrNull { it.first.containsMatchIn(s) }?.second
         if (provider == null && n.tokens.any { it in VEHICLE_WORDS }) return null
         if (provider == null && !STRONG_PLAY.containsMatchIn(s) && !MUSIC_WORD.containsMatchIn(s)) return null
         if (n.tokens.any { it in setOf("next", "previous", "pause", "resume", "again") }) return null
+        if (Regex("\\b(?:don'?t|do not|not|never|mat)(?: \\S+)? (?:play|start|put on)\\b|\\b(?:play|chalao|bajao) mat\\b|मत (?:चला|बजा|लगा)", opt).containsMatchIn(full)) return null
+        if (Regex("\\bjokes?\\b|चुटकुला", opt).containsMatchIn(full)) return Parse("assistant.joke")
+        if (Regex("\\bfrom where (?:it|we|i)\\b|\\bwhere (?:it|we|i) (?:was|were|left|stopped)|\\bleft off\\b|\\b(?:jo|jahan|jaha|wahi+n?)\\b.*\\b(?:ruk\\w*|band hu\\w*|chho+d\\w*|chhut\\w*)\\b|(?:जो|जहाँ|जहां|वहीं).*(?:रुक|बंद हु|छूट|छोड़)", opt).containsMatchIn(full)) return Parse("media.resume")
         var q = if (PLAY_VERB.containsMatchIn(full)) full else s
         PROVIDERS.forEach { (re, _) -> q = re.replace(q, " ") }
         q = PLAY_VERB.replace(q, " ")
@@ -549,6 +600,7 @@ object Rules {
             else -> "song"
         }
         q = cleanQuery(q)
+        LOUDNESS.matchEntire(q)?.let { return Parse(if (it.groupValues[1].isNotEmpty()) "media.volume_down" else "media.volume_up") }
         if (kind == "liked") q = "liked songs"
         if (kind == "podcast" && q.isBlank()) q = "podcasts"
         val slots = buildMap {
@@ -575,7 +627,12 @@ object Rules {
         "mera", "मेरा", "track", "tracks", "app", "ऐप", "zara", "jara", "ज़रा", "जरा", "ji", "जी", "now", "abhi", "अभी", "mujhe", "मुझे", "using", "via", "with",
         "and", "few", "any", "something", "kuch", "कुछ", "koi", "कोई", "wala", "wale", "वाला", "वाले", "chahiye", "चाहिए", "sunna", "sunni", "सुनना", "hai", "है", "radio", "station", "channel")
     private val LEAD_ONLY = setOf("can", "could", "would", "will", "you", "u", "me", "for", "hey", "gem", "ok", "okay", "just")
-    private fun cleanQuery(raw: String): String {
+    /** "Thoda dheema bajao", "loud bajao": how, not what. */
+    private val LOUDNESS = Regex("(?:(?:thoda|thodi|zara|bahut|a bit|a little|थोड़ा|ज़रा|ga+na|music|songs?|गाना|isko|ise|it|इसे|इसको)\\s+)*(?:(dheem[ae]|dheere|dhire|halk[ae]|softly|quietly|quieter|slow|धीमा|धीमे|धीरे|हल्का)|(?:tez|loud|louder|zor se|jor se|तेज़|तेज|ज़ोर से|जोर से))(?:\\s+(?:se|से|awaaz mein|volume pe))?", opt)
+    /** Said about the request, not the music: "jaldi music chalao" is not a song called Jaldi. */
+    private val HURRY = Regex("^(?:(?:jaldi|jaldi se|fatafat|quickly|abhi|bas|ab|bhai|yaar|arre|arey|chalo|phir|wapas|zara|जल्दी|जल्दी से|अभी|बस|अब|भाई|यार|अरे|चलो|ज़रा)\\s+)+", opt)
+    private fun cleanQuery(raw0: String): String {
+        val raw = HURRY.replace(raw0.trim(), "")
         var w = raw.replace(Regex("[?!.,]"), " ").split(Regex("\\s+")).filter { it.isNotBlank() }.toMutableList()
         while (w.isNotEmpty() && (w.first().lowercase() in EDGE_FILLER || w.first().lowercase() in LEAD_ONLY)) w.removeAt(0)
         while (w.isNotEmpty() && w.last().lowercase() in EDGE_FILLER) w.removeAt(w.size - 1)

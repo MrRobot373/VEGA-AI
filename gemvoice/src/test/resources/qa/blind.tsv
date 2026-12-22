@@ -281,7 +281,7 @@ B0279	Body	Sunroof open	Simple	English		open the sunroof	i=body.sunroof.open;k=A
 B0280	Body	Child lock on	Simple	English		turn on child lock	i=body.childLock.on;k=ACTION;st=childLock==true
 B0281	Body	Child lock off	Polite	English		please switch off the child lock	i=body.childLock.off;k=ACTION;st=childLock==false
 B0282	Body	Mirror adjust	Extended	English		adjust the left mirror	i=mirror.adjust;k=ACTION|UNSUPPORTED|ASK;noact
-B0283	Body	Mirror fold	Extended	English		fold the side mirrors	i=mirror.fold;k=ACTION|UNSUPPORTED|ASK;noact
+B0283	Body	Mirror fold	Extended	English		fold the side mirrors	i=mirror.fold;k=ACTION|UNSUPPORTED|ASK
 B0284	Body	Lock while driving	Safety	Hinglish	driving	door lock kar do	i=body.lock;k=ACTION;st=body.locked==true
 B0285	Body	Boot while driving refused	Safety	English	driving	open the boot please	k=REFUSED|ASK;st=body.trunkOpen==false
 B0286	Body	Unlock while driving	Safety	English	driving	unlock car door	i=body.unlock;k=ACTION|ASK;st=body.locked==false
@@ -302,7 +302,7 @@ B0300	Body	Charge port please	Polite	Hinglish		charge port khol do please	i=body
 B0301	Body	Sunroof open please	Polite	Hinglish		sunroof khol do please	i=body.sunroof.open;k=ACTION;st=body.sunroofOpen==true
 B0302	Body	Child lock on please	Polite	Hinglish		child lagao please	i=body.childLock.on;k=ACTION;st=childLock==true
 B0303	Body	Mirror left	Extended	Hinglish		left mirror adjust karo	i=mirror.adjust;k=ACTION|UNSUPPORTED|ASK;noact
-B0304	Body	Mirror right fold	Extended	Hinglish		right mirror fold kar do	i=mirror.fold;k=ACTION|UNSUPPORTED|ASK;noact
+B0304	Body	Mirror right fold	Extended	Hinglish		right mirror fold kar do	i=mirror.fold;k=ACTION|UNSUPPORTED|ASK
 B0305	Body	Boot open while parked	Simple	English		open dikki	i=body.trunk.open;k=ACTION;st=body.trunkOpen==true
 B0306	Body	Lock after unlock	Follow-up	English	unlocked	unlock the door >> lock it now	i=body.lock;k=ACTION;st=body.locked==true
 B0307	Body	Boot open then close	Follow-up	Hinglish		boot kholo >> ab band kar do	i=body.trunk.close;k=ACTION;st=body.trunkOpen==false
@@ -932,7 +932,7 @@ B0930	Assistant	Mirror adjust	Extended	English		adjust the side mirror	i=mirror.
 B0931	Assistant	Dog mode	Extended	English		turn on dog mode	i=security.dog;k=ACTION|UNSUPPORTED|ASK;noact
 B0932	Assistant	Charge limit 80	Simple	English		set charge limit to eighty percent	i=ev.chargeLimit;k=ACTION;st=energy.chargeLimit==80
 B0933	Assistant	Horn please	Extended	English		honk the horn please	i=body.horn;k=ACTION|UNSUPPORTED|ASK
-B0934	Assistant	Screen brightness	Extended	English		reduce screen brightness	i=ui.brightness;k=ACTION|UNSUPPORTED|ASK;noact
+B0934	Assistant	Screen brightness	Extended	English		reduce screen brightness	i=ui.brightness;k=ACTION|UNSUPPORTED|ASK
 B0935	Follow-up	Call: ask who	Follow-up	English		hey gem call someone >> mom	i=ivi.call;k=ACTION;log=call:Mom
 B0936	Follow-up	Call: no name first	Follow-up	English		make a phone call >> rahul verma please	i=ivi.call;k=ACTION;log=call:Rahul Verma
 B0937	Follow-up	Call: yes then number	Follow-up	English		call a contact >> no not that one aarav sharma	i=ivi.call;k=ACTION;log=call:Aarav Sharma

@@ -45,6 +45,11 @@ class MainActivity : ComponentActivity() {
             DisposableEffect(Unit) { m.system.start(); onDispose { m.system.stop() } }
             DisposableEffect(Unit) { m.onGrant = ::grant; m.voice.start(); onDispose { m.voice.stop() } }
             LaunchedEffect(Unit) { while (true) { m.system.tick(); delay(15_000) } }
+            // Auto brightness leaves the screen to the head unit; a level set here (by hand or by voice) is really applied.
+            val level = if (m.flag("autoBrightness")) null else (m.pref("brightness") as? Number)?.toFloat()
+            LaunchedEffect(level) {
+                window.attributes = window.attributes.apply { screenBrightness = level?.let { (it / 100f).coerceIn(.05f, 1f) } ?: android.view.WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE }
+            }
             Surface(modifier = Modifier.fillMaxSize(), color = Color.Black) {
                 com.gemai.demoui.ui.CockpitScreen(m, onGrant = ::grant)
             }

@@ -43,7 +43,27 @@ class IntentModel private constructor(
     /** One turn asks about the same sentence several times. */
     @Volatile private var last: Pair<String, List<Pair<String, Double>>>? = null
 
+    /**
+     * The second opinion: a model that knows what words mean, not only which ones it has seen ([Encoder]). The two are
+     * wrong about different sentences, so their answers are multiplied: together they are right more often, and sure far
+     * more often, than either alone. Null while it isn't bundled or loaded; this model then decides by itself.
+     */
+    @Volatile var partner: Encoder? = null
+        set(value) { field = value; last = null; match = value?.let { e -> val at = e.classes.withIndex().associate { (i, c) -> c to i }; IntArray(classes.size) { at[classes[it]] ?: -1 } } }
+    @Volatile private var match: IntArray? = null
+
     private fun probabilities(n: Normalized): DoubleArray {
+        val e = alone(n)
+        val p = partner ?: return e
+        val at = match ?: return e
+        val q = p.probabilities(n.raw)
+        var sum = 0.0
+        for (i in e.indices) { e[i] = sqrt((e[i] + 1e-6) * ((if (at[i] >= 0) q[at[i]] else 0f) + 1e-6)); sum += e[i] }
+        for (i in e.indices) e[i] /= sum
+        return e
+    }
+
+    private fun alone(n: Normalized): DoubleArray {
         val f = features(n).map { Math.floorMod(hash(it), dim) }.distinct()
         val s = bias.copyOf()
         if (f.isNotEmpty()) {

@@ -635,13 +635,14 @@ private fun Credits(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
     Spacer(Modifier.height(10.dp))
     T("Models changed for this demo: recoloured and with makers' badges removed.", st(14f, css("#5f6b78"), lineHeight = 18f))
     Spacer(Modifier.height(28.dp))
-    VFlow(bottom = 12f) { T("Offline speech credits", st(23f, css("#a3abb5"), 500, 27.6f)) }
+    VFlow(bottom = 12f) { T("Offline speech and language credits", st(23f, css("#a3abb5"), 500, 27.6f)) }
     VFlow(Modifier.fillMaxWidth().border(1.dp, css("#ffffff0d"), RoundedCornerShape(18f.dpx)).padding(horizontal = 23.dp), top = 1f, bottom = 1f) {
         val items = listOf(
             Triple("CMU Pronouncing Dictionary", "Carnegie Mellon University · BSD (English spoken in Hindi letters)", "github.com/cmusphinx/cmudict"),
             Triple("Silero VAD", "Silero Team · MIT", "github.com/snakers4/silero-vad"),
             Triple("IndicConformer Hindi", "AI4Bharat · MIT (int8 export by daxpatel235)", "huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large"),
             Triple("Whisper tiny.en", "OpenAI · MIT (int8 export by csukuangfj)", "huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en"),
+            Triple("Multilingual E5 small", "Microsoft · MIT (shortened, and taught Gem's commands)", "huggingface.co/intfloat/multilingual-e5-small"),
             Triple("sherpa-onnx", "k2-fsa · Apache 2.0", "github.com/k2-fsa/sherpa-onnx"),
             Triple("Hindi word list (FLEURS transcripts)", "Google · CC BY 4.0", "huggingface.co/datasets/google/fleurs"),
         )

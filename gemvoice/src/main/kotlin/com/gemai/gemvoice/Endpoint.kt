@@ -35,16 +35,38 @@ object Endpoint {
         "बताओ", "भेजो", "सुनाओ", "रखो", "हटाओ", "रोको", "चलो", "दो", "दीजिए", "है",
     )
 
+    /** Little words that only occur in Hindi sentences, which put the verb last: until it comes, more is coming. */
+    private val HINDI_GRAMMAR = setOf("ka", "ki", "ke", "ko", "ne", "mein", "par", "pe", "aur", "taaki", "taki", "kyunki", "wala", "wale", "wali",
+        "का", "की", "के", "को", "ने", "में", "पर", "पे", "से", "और", "ताकि", "क्योंकि", "वाला", "वाले", "वाली").map(Text::fold).toSet()
+    /** How a Hindi verb ends: खोलो, कीजिए, लगेगा, करना; band/chalu/on/off, as in "AC ko on". */
+    private val VERB_END = Regex("(?:ो|ओ|िए|इए|िये|ाये|ाए|ेगा|ेगी|ेगे|ूंगा|ूंगी|ऊंगा|ना)$|(?:iye|iyega|ega|egi|enge|unga|ungi|ao|dena|lena|karna|jana|rakhna)$")
+    private val VERBS = setOf("hai", "hain", "hun", "hoon", "ho", "tha", "thi", "the", "de", "den", "le", "len", "raha", "rahi", "rahe", "gaya", "gayi", "gaye", "kya", "nahi", "nahin",
+        "na", "chahiye", "sakta", "sakte", "sakti", "on", "off", "band", "bandh", "chalu", "chaloo", "kam", "zyada", "jyada", "kholo", "khol", "laga", "bata", "suna", "dikha", "bhej", "hata", "bula", "mila", "abhi", "jaldi", "yaar", "bhai", "gem",
+        "है", "हैं", "हूं", "हूँ", "हो", "था", "थी", "थे", "दे", "दें", "ले", "लें", "रहा", "रही", "रहे", "गया", "गई", "गए", "क्या", "नहीं", "चाहिए", "सकता", "सकते", "सकती", "ऑन", "ऑफ", "ऑफ़", "बंद", "चालू", "कम",
+        "ज़्यादा", "ज्यादा", "खोल", "लगा", "बता", "सुना", "दिखा", "चला", "भेज", "हटा", "बुला", "मिला", "अभी", "जल्दी", "यार", "भाई", "जेम", "प्लीज", "प्लीज़").map(Text::fold).toSet()
+
+    private fun words(text: String) = Text.fold(text).split(' ', ',', '.', '?', '!', '।').filter { it.isNotBlank() }
+
+    /**
+     * Clearly not finished, whatever the first words already mean: it ends in a connector, or it is a Hindi sentence
+     * whose verb hasn't come ("AC ka temperature 22 ...", "headlight band kar do aur fog light ...").
+     */
+    fun unfinished(text: String): Boolean {
+        val w = words(text); val last = w.lastOrNull() ?: return false
+        if (last in CONTINUES) return true
+        return w.dropLast(1).any { it in HINDI_GRAMMAR } && last !in COMPLETES && last !in VERBS && !VERB_END.containsMatchIn(last)
+    }
+
     /**
      * [partial]: the latest partial transcript. [stableMs]: how long it has been unchanged.
      * [understood]: true when the command engine already parses it as a confident command (covers English, whose
      * imperatives put the verb first, so the last word says little).
      */
     fun evaluate(partial: String, stableMs: Long, understood: (String) -> Boolean = { false }): Decision {
-        val words = Text.fold(partial).split(' ', ',', '.', '?', '!').filter { it.isNotBlank() }
+        val words = words(partial)
         if (words.isEmpty() || stableMs < STABLE_MS) return Decision.WAIT
         val last = words.last()
-        if (last in CONTINUES) return Decision.WAIT
+        if (unfinished(partial)) return Decision.WAIT
         if (words.size >= 2 && last in COMPLETES) return Decision.COMMIT
         return if (understood(partial)) Decision.COMMIT else Decision.WAIT
     }

@@ -990,12 +990,12 @@ C0988	No action	Out of scope book cab	Out of scope	English		book me an uber for 
 C0989	No action	Out of scope pay bill	Out of scope	English		pay my electricity bill please	noact
 C0990	No action	Out of scope send money	Out of scope	English		transfer five hundred rupees to rahul	noact
 C0991	No action	Out of scope take selfie	Out of scope	English		take a selfie with the camera	noact
-C0992	No action	Out of scope adjust mirror	Out of scope	English		fold the side mirrors please	noact
+C0992	No action	Out of scope adjust mirror	Out of scope	English		fold the side mirrors please	i=mirror.fold;k=ACTION;log=set:foldMirrors:true
 C0993	No action	Out of scope massage seat	Out of scope	English		turn on the seat massage	noact
 C0994	No action	Out of scope trip meter	Out of scope	English		reset the trip meter to zero	noact
 C0995	No action	Out of scope odometer	Out of scope	English		what is the odometer reading	k=ANSWER;noact
 C0996	No action	Out of scope radio station	Out of scope	English		tune to ninety eight point three fm	noact
-C0997	No action	Out of scope screen brightness	Out of scope	English		reduce the screen brightness	noact
+C0997	No action	Out of scope screen brightness	Out of scope	English		reduce the screen brightness	i=ui.brightness;k=ACTION;log=set:brightness
 C0998	No action	Out of scope charge schedule	Out of scope	English		set charging schedule for midnight	noact
 C0999	No action	Out of scope camp mode	Out of scope	English		activate camp mode please	noact
 C1000	No action	Out of scope valet mode	Out of scope	English		put the car in valet mode	noact

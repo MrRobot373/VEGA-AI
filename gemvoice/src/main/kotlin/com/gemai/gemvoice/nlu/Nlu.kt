@@ -228,44 +228,120 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     }
 
     // ------------------------------------------------------------------ public API
-    @Synchronized fun parse(text: String): Parse {
+    @Synchronized fun parse(text0: String): Parse {
+        val text = if (MESSAGING.containsMatchIn(text0)) text0 else KARKE.replace(text0) { if (it.value.contains("क")) " करो और " else " karo aur " }
         val n = Normalizer.normalize(text)
         // "No music please", "I don't want the AC", "पंखा नहीं चाहिए": off, never on.
         Rules.unwanted(n)?.let { off -> val p = Normalizer.normalize(off).let { audit(it, off, parseWords(it, off)) }
             if (OFF.containsMatchIn(p.intent) || p.intent == "hvac.fan.set") return p.copy(text = if (p.intent == "hvac.fan.set") off else text, lang = n.lang, confirm = false) }
-        return audit(n, text, parseWords(n, text))
+        return named(n, text, audit(n, text, parseWords(n, text)))
     }
 
+    /**
+     * A song or a place whose name is still missing (or never looked for): [Names] takes it out of the sentence. The
+     * model's several readings of the same kind count together: song .24, artist .20 and search .15 are one "play this".
+     */
+    private fun named(n: Normalized, text: String, p: Parse): Parse {
+        val m = model ?: return p
+        if (p.isCompound || p.intent.startsWith("dialog.") || "body" in p.slots || "contact" in p.slots || "provider" in p.slots && "query" in p.slots) return p
+        val rank = m.rank(n, 12)
+        fun sum(of: (String) -> Boolean) = rank.filter { of(it.first) }.sumOf { it.second }
+        val here = p.intent.startsWith("media.content.") || p.intent in PLACED
+        fun made(intent: String, slots: Map<String, String>) = Parse(intent, confidence = maxOf(p.confidence, 0.8), source = "names", lang = n.lang, text = text, quantities = n.quantities, slots = slots)
+        if (p.intent in PLACED && (p.slots["place"]?.let { Names.noPlace(it) } ?: Names.noPlaceIn(text))) return Parse(Parse.UNKNOWN, confidence = 0.0, source = "names", lang = n.lang, text = text)
+        // The rules' place, better cut out: "is there a decathlon", "reliance digital kahan hai", any bank instead of HDFC.
+        if (p.intent == "ivi.destination" || p.intent == "ivi.route") p.slots["place"]?.let { old ->
+            Names.place(text)?.takeIf { it.length >= 4 && it.length < old.length && old.contains(it, ignoreCase = true) && Rules.placeKind(it) == null }?.let { return p.copy(slots = p.slots + ("place" to it)) }
+            return p.copy(slots = p.slots + ("place" to Names.tidy(old))) }
+        if (p.intent == "ivi.nearby" || p.intent == "ivi.food") {
+            val old = p.slots["place"]; val x = Names.place(text) ?: return if (old != null) p.copy(slots = p.slots + ("place" to Names.tidy(old))) else p
+            if (Names.CUISINE.matches(x) && Rules.placeKind(x) == null || old != null && x != old && (old.contains(x, ignoreCase = true) && x.length >= 4 || Names.BRANDED.matches(x))) return made("ivi.nearby", mapOf("place" to x))
+            if (p.intent == "ivi.food") return p
+            if (old != null) return p.copy(slots = p.slots + ("place" to Names.tidy(old)))
+        }
+        // The model is sure that it is about music, or "play … by …" says so: "play red light by …" is no lamp.
+        if (!p.intent.startsWith("media.") && (sum { it.startsWith("media.content.") } >= 0.5 || Regex("^(?:(?:please|can you|could you)\\s+)*play .+ by .+", RegexOption.IGNORE_CASE).containsMatchIn(text)))
+            Names.title(text)?.let { return made("media.content.song", mapOf("query" to it, "kind" to "song")) }
+        if (!here && !p.isUnknown && !p.confirm && p.confidence >= 0.6) return p
+        // The model isn't sure, but the sentence says it outright: "can we listen to …", "raste mein … par rukna hai".
+        val (top, sure) = rank.firstOrNull() ?: return p
+        if (p.isUnknown && (p.slots["kind"] == null && sure < 0.6 || p.slots["kind"] in setOf(IntentModel.CHATTER, IntentModel.MANUAL) && sure < 0.8 && (Names.takeMe(text) || Names.listening(text) && sum { it.startsWith("media.") } >= 0.05))) {
+            if (Names.listening(text) && sum { it.startsWith("media.") } >= 0.1 && (n.tokens.none { it in CAR_WORDS } || " by " in text)) Names.title(text)?.let { return made("media.content.song", mapOf("query" to it, "kind" to "song")) }
+            if (Names.going(text) && n.tokens.none { it in CAR_WORDS } && (top in PLACED || top.startsWith("_") || sum { it in PLACED } >= 0.05)) Names.place(text)?.let { x ->
+                return Rules.placeKind(x)?.copy(confidence = 0.8, source = "names", lang = n.lang, text = text) ?: made(if (Names.aStop(text)) "ivi.add_stop" else "ivi.destination", mapOf("place" to x)) }
+        }
+        if (p.intent.startsWith("media.content.") || p.intent !in PLACED && sum { it.startsWith("media.content.") || it == "media.provider.play" } >= 0.35) {
+            val q = Names.title(text) ?: return p
+            val old = p.slots["query"]
+            if (old != null && old.length <= q.length) return p
+            val kind = p.slots["kind"] ?: if (rank.firstOrNull { it.first.startsWith("media.content.") }?.first == "media.content.album") "album" else "song"
+            return Parse(if (p.intent.startsWith("media.content.")) p.intent else "media.content.song", confidence = maxOf(p.confidence, 0.8), source = "names", lang = n.lang, text = text, quantities = n.quantities,
+                slots = p.slots - "missing" + mapOf("query" to q, "kind" to kind))
+        }
+        if (p.intent in PLACED && "place" !in p.slots || p.intent !in PLACED && sum { it in PLACED } >= 0.5) {
+            val where = Names.place(text) ?: return p
+            Rules.placeKind(where)?.let { return it.copy(confidence = 0.8, source = "names", lang = n.lang, text = text) }
+            val intent = when { Names.aStop(text) -> "ivi.add_stop"; Names.anyOfThem(text) -> "ivi.nearby"; else -> "ivi.destination" }
+            return Parse(intent, confidence = maxOf(p.confidence, 0.8), source = "names", lang = n.lang, text = text, quantities = n.quantities, slots = p.slots - "missing" + ("place" to where))
+        }
+        return p
+    }
+    private val CAR_WORDS = setOf("ac", "fan", "wiper", "light", "heat", "seat", "door", "window", "headlight", "hazard", "indicator", "defrost", "sunroof", "trunk", "climate", "horn", "engine", "mirror", "volume", "brightness", "temperature", "mode", "screen", "gear")
+    private val PLACED = setOf("ivi.destination", "ivi.nearby", "ivi.add_stop", "ivi.route")
+
+    private val NOES = Regex("\\.(?:off|close|stop|pause|mute|lock|volume_down|fan_down|fan_off)$|recirc\\.on$")
+    private val NEGATED_PART = Regex("\\b(?:please )?(?:don'?t|do not|never|no need to)\\s+\\S+(?:\\s+\\S+){0,5}?(?=\\s*[,.;]|\\s+(?:so|just|but|and|only|instead)\\b|$)|(?:\\S+\\s+)?(?:\\bmat\\b|मत)\\s+\\S+", RegexOption.IGNORE_CASE)
     private val OFF = Regex("(?:\\.off|\\.pause|\\.stop|fan_off)$")
 
     /**
-     * Who is right when the word rules and the trained model read a sentence differently? Measured on 9,907 sentences the
-     * model had never seen a paraphrase of: from 65% certainty up the model is right over 90% of the time and the rules
-     * under 5%. (Below that the rules, written for the everyday phrasings, do better on those.) So the model decides, and the rules keep what only they can do: pull out names, places, songs and
-     * numbers, and read the sentences the model isn't sure about. A sentence the model takes for ordinary talk ("my
-     * brother's new car has a big sunroof") does nothing, whatever words it contains.
+     * Who is right when the word rules and the trained model read a sentence differently? Measured on 6,000 sentences of
+     * a kind the model had never seen: where the two disagree, the model is right far more often than the rules from
+     * about 40% certainty up (72% against 9 to 13%). So the model decides, a little later than that where a wrong turn
+     * costs more, and the rules keep what only they can do: names, places, songs and numbers, and the sentences the
+     * model isn't sure about. A sentence it takes for ordinary talk ("my brother's new car has a big sunroof") does
+     * nothing, whatever words it contains.
      */
     private fun audit(n: Normalized, text: String, p: Parse): Parse {
         val m = model ?: return p
-        if (p.isUnknown || n.tokens.isEmpty() || p.source.startsWith("model") || p.source.startsWith("retrieval") || p.source == "rules" || p.intent.startsWith("note.") || p.intent == "ivi.sos") return p
+        if (p.isUnknown || n.tokens.isEmpty() || p.source.startsWith("model") || p.source.startsWith("retrieval") || p.intent.startsWith("note.") || p.intent == "ivi.sos") return p
         // Small talk, "when do we arrive", "read my messages": whole-sentence patterns, right whenever they match.
         if (p.source == "rule" && (p.intent.startsWith("assistant.") || p.intent in WHOLE)) return p
         val g = m.classify(n)
         if (g.label == p.intent || setOf(g.label, p.intent) in SAME_ACTION) return p
+        val rank = m.rank(n, 12); val mine = rank.filter { it.first == p.intent || setOf(it.first, p.intent) in SAME_ACTION }.sumOf { it.second }
+        if (p.source == "rules") return if (g.p >= SAYS_TALK && mine < 0.1 && !p.isCompound && g.label.startsWith("_")) aside(g, n, text) else p
+        // "Mom ko call mat karna": a no is a no. The model may only turn it into something that is itself a no.
+        if (p.intent.startsWith("dialog.ask_")) return p // the sentence itself leaves the value open
+        // Unless the "no" is about something else ("itna shor mat maar, sound band kar de"): what is left must say it alone.
+        if (p.intent == "dialog.negated") {
+            val rest = NEGATED_PART.replace(text, " ").trim(' ', ',', '.')
+            if (g.p < 0.4 || !NOES.containsMatchIn(g.label) || rest == text.trim() || rest.split(Regex("\\s+")).size < 3) return p
+            return if (m.classify(Normalizer.normalize(rest)).let { it.label == g.label && it.p >= 0.4 }) take(g, n, text) ?: p else p
+        }
         when (g.label) {
             IntentModel.CHATTER -> return if (g.p >= 0.45) aside(g, n, text) else p
             IntentModel.CONTEXT -> return if (g.p >= 0.65 && (p.intent.startsWith("media.content.") || p.intent == "ivi.destination" || p.intent == "ivi.call")) aside(g, n, text) else p
+            // "Fuel kitne litre bacha hai" is about this tank now, not about fuel in general.
+            IntentModel.MANUAL -> if (p.intent.endsWith(".get") && Regex("\\b(?:kitn[aei]|bach[aie]|left|remaining|right now|abhi)\\b|कितन[ाीे]|बच[ाीे]|अभी").containsMatchIn(n.light)) return p
+        }
+        when (g.label) {
             IntentModel.MANUAL, IntentModel.OUT_OF_SCOPE -> return if (g.p >= 0.6 && !p.isCompound) aside(g, n, text) else p
         }
         if (p.isCompound) return p
         val named = p.slots.any { (k, v) -> k !in setOf("mention", "level") && v.isNotBlank() }
-        if (named && (area(g.label) == area(p.intent) || p.intent.startsWith("media.") && g.label.startsWith("media."))) return p
+        if (named && (area(g.label) == area(p.intent) || p.intent.startsWith("media.") && g.label.startsWith("media.")) && !(p.intent.startsWith("media.content.") && !g.label.startsWith("media.content.") && g.p >= SONG_IS_COMMAND)) return p
         // "Seat thandi karo" cools the seat; "seat thandi hai" complains that it is cold. The verb decides, not the model.
         if (p.intent == "seat.vent.on" && g.label == "seat.heat.on" && Regex("(?:thand[aie]|cool|ठंड[ाीे]) (?:kar|do\\b|कर|दो)").containsMatchIn(n.light)) return p
+        // "It's raining outside" is said for the wipers; the forecast is asked for.
+        if (p.intent == "wiper.front.auto" && g.label == "assistant.weather" && !Regex("\\b(?:will|weather|forecast|today|tomorrow|kal|aaj|kya|mausam|hogi|hoga)\\b|मौसम|क्या|होगी|कल|आज").containsMatchIn(n.light)) return p
         // The sentence names the part the rules act on ("max seat heat"): it is about that part.
         if (NAMED.any { (word, a) -> word in n.tokens && p.intent.startsWith(a) && !g.label.startsWith(a) } && g.p < 0.93) return p
         // A name or a place the rules pulled out is worth something: it takes more to overrule them.
-        val need = if (named) 0.85 else OVERRULE
+        // A command that still lacks its name or place ("where to?") is no better than one that is complete.
+        if (g.label in needsSlot && p.intent !in needsSlot && g.p < 0.85) return p
+        // "How far is the airport": the rules have the place, the model's "distance" would lose it.
+        if ("place" in p.slots && g.label.startsWith("ivi.") && g.label !in setOf("ivi.send", "ivi.call", "ivi.sos", "ivi.share_location")) return p
+        val need = if (named) OVER_A_NAME else if (mine >= 0.1) OVER_A_SHARED_VIEW else OVER_THE_RULES
         return if (g.p >= need) take(g, n, text) ?: p else p
     }
     private fun area(i: String) = i.split('.').let { s -> if (s[0] in setOf("body", "media", "ev", "ivi")) s.take(2).joinToString(".") else s[0] }
@@ -280,6 +356,10 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
 
     /** What the words themselves settle: a temperature said out loud is set, and a bare "headlights please" means on. */
     private fun settle(g: IntentModel.Guess, n: Normalized): IntentModel.Guess {
+        if (g.label.startsWith("security.keep_climate.") && !Regex("\\b(?:keep|leave|stay|park\\w*|away|rakh\\w*|chhod\\w*|jab tak|dog|pet)\\b|रख|पार्क").containsMatchIn(n.light)) return g.copy(label = g.label.replace("security.keep_climate", "hvac.climate"), second = null)
+        if (g.label == "seat.memory.recall" && Regex("\\b(?:save|store|remember|yaad rakh\\w*)\\b|सेव|याद रख").containsMatchIn(n.light)) return g.copy(label = "seat.memory.save", second = null)
+        // "It's too warm", "seat heat is too much": a complaint wants the opposite of what it names.
+        COMPLAINTS.firstOrNull { (words, wrong) -> g.label in wrong && words.containsMatchIn(n.light) }?.let { return g.copy(label = it.second.getValue(g.label), second = null) }
         val q = n.quantities.firstOrNull { it.value in 15.0..30.0 } ?: n.quantities.firstOrNull()
         if (g.label in setOf("hvac.relative.cooler", "hvac.relative.warmer", "hvac.ac.on", "comfort.hot", "comfort.cold", "hvac.climate.on") && q != null && q.value in 15.0..30.0 && (q.unit == "degree" || q.unit == null || q.unit == "number"))
             return g.copy(label = "hvac.temp.set", second = null)
@@ -303,6 +383,10 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         }
         return out
     }
+    /** The model's own first choices with their probabilities, for the evaluation scripts. */
+    fun modelTop(text: String, k: Int = 3): String = model?.rank(Normalizer.normalize(text), k)?.joinToString(" ") { "${it.first}=${"%.3f".format(it.second)}" } ?: ""
+    /** The model's own reading of [text], a command or a kind of talk, with its probability. */
+    fun top(text: String): Pair<String, Double>? = model?.classify(Normalizer.normalize(text))?.let { it.label to it.p }
     /** What kind of talk the model takes [text] for, when it isn't a command, with its probability. */
     fun kindOf(text: String): Pair<String, Double>? = model?.classify(Normalizer.normalize(text))?.let { g -> (g.label to g.p).takeIf { g.label.startsWith("_") } }
 
@@ -317,7 +401,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     fun isBare(text: String) = BARE.matches(Normalizer.normalize(text).light.trim())
 
     /** How sure the model is of [p]'s own meaning, 0 to 1; 1 when there is no model to ask. */
-    fun sure(p: Parse): Double = model?.rank(Normalizer.normalize(p.text), 6)?.let { r -> r.firstOrNull { it.first == p.intent }?.second ?: 0.0 } ?: 1.0
+    fun sure(p: Parse): Double = model?.rank(Normalizer.normalize(p.text), 6)?.let { r -> r.filter { it.first == p.intent || setOf(it.first, p.intent) in SAME_ACTION }.sumOf { it.second } } ?: 1.0
 
     /** Do the word rules and the model read [p] the same way, or is the model alone very sure? */
     fun agreed(p: Parse): Boolean = model?.classify(Normalizer.normalize(p.text))?.let { g -> (g.label == p.intent || setOf(g.label, p.intent) in SAME_ACTION || area(g.label) == area(p.intent) && g.label.substringAfterLast('.') == p.intent.substringAfterLast('.')) && (g.p >= 0.75 || p.source in setOf("grammar", "rule", "rules", "retrieval+model") && g.p >= 0.3) } ?: true
@@ -351,6 +435,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
      */
     private fun shared(n: Normalized, text: String): Parse? {
         val parts = n.raw.split(Regex("\\s*,\\s*(?:and\\s+|aur\\s+|और\\s+)?|\\s+(?:and then|and|aur|और|then|phir|फिर)\\s+", RegexOption.IGNORE_CASE)).map { it.trim() }.filter { it.isNotBlank() }
+        if (Regex("^(?:it'?s|it is|i'?m|i am|we'?re|there'?s|that'?s)\\b", RegexOption.IGNORE_CASE).containsMatchIn(parts.firstOrNull() ?: "")) return null
         if (parts.size !in 2..4 || parts.any { it.split(Regex("\\s+")).size > 6 } || Regex("\\b(?:call|message|text|send|tell|remind|note|play|navigate|bolo|bhejo)\\b|कॉल|मैसेज|भेज", RegexOption.IGNORE_CASE).containsMatchIn(n.raw)) return null
         val norm = parts.map { Normalizer.normalize(it) }
         fun part(x: Normalized) = x.tokens.filter { it in COMPONENTS }.toSet()
@@ -450,6 +535,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         return pieces.size >= 2 && pieces.count { p -> val pn = Normalizer.normalize(p); Grammar.match(pn) != null || pn.tokens.any { it in COMPONENTS } || Rules.match(pn) != null } >= 2
     }
 
+    /** "Mere side ka gate", "mujhe utarna hai", "the driver's side door": the driver is the one talking. */
+    private val MY_DOOR = Regex("\\b(?:my|mere|mera|meri|driver'?s?|mujhe (?:utarna|bahar)|i(?: want| need|'d like)? to get out|let me out)\\b|मेरे|मेरा|मेरी|मुझे (?:उतरना|बाहर)|ड्राइवर", RegexOption.IGNORE_CASE)
     /** The deterministic command frames ([Grammar]), as a parse. */
     private fun grammar(n: Normalized, text: String): Parse? {
         var g = Grammar.match(n) ?: return null
@@ -460,6 +547,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         // Seats, doors and fans: the zone named ("rear left seat") is resolved the same way as everywhere else.
         if (side != null && side != ZoneMention.MY && !g.intent.startsWith("window.") && zonesByIntent[g.intent]?.isNotEmpty() == true)
             resolveZone(g.intent, side)?.let { g = g.copy(zone = it) }
+        if (g.zone == null && g.intent.startsWith("body.door.") && MY_DOOR.containsMatchIn(n.light)) g = g.copy(zone = "driver")
+        if (g.zone == null && g.intent.startsWith("body.door.")) g = g.copy(needsZone = true) // "which door?" is the brain's question
         val q = g.slots["level"]?.toDoubleOrNull()?.let { listOf(Quantity(it, "level")) } ?: n.quantities
         return Parse(g.intent, zone = g.zone, needsZone = g.needsZone, slots = g.slots - "level", quantities = q, color = n.color,
             confidence = g.confidence, source = "grammar", catalogueId = entries.firstOrNull { it.intent == g.intent && (g.zone == null || it.zone == g.zone) }?.id
@@ -638,23 +727,49 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
 
     companion object {
         const val THRESHOLD = 0.36
+        private const val TOO = "(?:too|way too|so|bahut|bohot|kaafi|zyada|बहुत|काफी|ज़्यादा|ज्यादा)"
+        private const val ENDS = "(?! (?:please )?(?:karo|kar|kardo|do|chahiye|करो|कर|दो|चाहिए))"
+        /** What people complain about, with the reading that would make it worse and the one that helps. */
+        private val COMPLAINTS = listOf(
+            Regex("\\b$TOO (?:zyada )?(?:warm|hot|garam|garmi|गर्म|गरम|गर्मी)$ENDS", RegexOption.IGNORE_CASE) to mapOf("hvac.relative.warmer" to "comfort.hot", "comfort.cold" to "comfort.hot", "seat.heat.on" to "seat.heat.off", "seat.heat.up" to "seat.heat.off"),
+            Regex("\\b$TOO (?:zyada )?(?:cold|chilly|thand[aie]?|ठंड[ाीे]?)$ENDS", RegexOption.IGNORE_CASE) to mapOf("hvac.relative.cooler" to "comfort.cold", "comfort.hot" to "comfort.cold", "seat.vent.on" to "seat.vent.off"),
+            Regex("\\b(?:too|way too|bahut|bohot|बहुत) (?:much|strong|high|zyada|ज़्यादा|ज्यादा)$ENDS", RegexOption.IGNORE_CASE) to mapOf("seat.heat.on" to "seat.heat.off", "seat.vent.on" to "seat.vent.off", "steering.heat.on" to "steering.heat.off",
+                "hvac.relative.fan_up" to "hvac.relative.fan_down", "media.volume_up" to "media.volume_down"),
+            Regex("\\b$TOO (?:zyada )?(?:loud|noisy|tez|तेज़|तेज)$ENDS", RegexOption.IGNORE_CASE) to mapOf("media.volume_up" to "media.volume_down", "hvac.relative.fan_up" to "hvac.relative.fan_down"),
+            Regex("\\b$TOO (?:quiet|soft|low|dheem[aie]|धीम[ाीे])$ENDS", RegexOption.IGNORE_CASE) to mapOf("media.volume_down" to "media.volume_up", "hvac.relative.fan_down" to "hvac.relative.fan_up"),
+        )
         /** Commands the rules handle that have no catalogue entry but need no slot, so the model may name them directly. */
         private val CAR_NOUNS = Regex("\\b(?:glass|windows?|windshield|windscreen|shisha|sheesha|fog|mist|seat|door|darwaza|ac|temperature|temp|wiper|mirror|boot|trunk|dikki|sunroof|headlights?)\\b|शीशा|शीशे|खिडकी|दरवाजा|सीट|वाइपर")
         /** From this certainty the trained model's reading is taken over the word rules'. */
         const val TRUST = 0.35
+        /** "Dikki band karke gaadi lock karo": do one, then the other. */
+        private val MESSAGING = Regex("\\b(?:message|text|send|tell|remind|reminder|note|yaad|bolo|bol do|bata do|likho)\\b|मैसेज|याद|नोट|बता दो|बोल दो", RegexOption.IGNORE_CASE)
+        private val KARKE = Regex(" (?:karke|kar ke|करके|कर के) (?=\\S+ \\S+)", RegexOption.IGNORE_CASE)
         private val LEAD_VERB = Regex("^(?:(?:please|can you|could you|gem) )*(?:turn on|switch on|turn off|switch off|open|close|shut|start|stop|fold|unfold|lock|unlock|enable|disable)(?= )", RegexOption.IGNORE_CASE)
-        private val TAIL_VERB = Regex(" (?:(?:on|off|band|bandh|chalu|open|close|lock|unlock) (?:karo|kar do|kardo|kar dena|kijiye)|kholo|khol do|chalu|band|(?:चालू|बंद|ऑन|ऑफ|लॉक) (?:करो|कर दो|कर देना|कीजिए|कर दीजिए)|खोलो|खोल दो)(?: (?:please|na|yaar|ना|यार))*$", RegexOption.IGNORE_CASE)
+        private val TAIL_VERB = Regex(" (?:(?:on|off)(?= please| now|$)|(?:on|off|band|bandh|chalu|open|close|lock|unlock) (?:karo|kar do|kardo|kar dena|kijiye)|kholo|khol do|chalu|band|(?:चालू|बंद|ऑन|ऑफ|लॉक) (?:करो|कर दो|कर देना|कीजिए|कर दीजिए)|खोलो|खोल दो)(?: (?:please|na|yaar|ना|यार))*$", RegexOption.IGNORE_CASE)
         private val SAYS = Regex(" (?:on|off|up|down|open|close|shut|closed|turn|switch|start|stop|set|to|fold|unfold|lock|unlock|kholo|khol|band|chalu|karo|kar|high|low|max|full|more|less|neeche|upar|badhao|kam|ऊपर|नीचे|खोलो|खोल|बंद|चालू|ऑन|ऑफ|करो|कर|कम|बढ़ाओ|\\d+) ", RegexOption.IGNORE_CASE)
         /** Whole-sentence rules that read better than the model (they carry a name or a time). */
         private val WHOLE = setOf("ivi.eta", "ivi.read", "ivi.calendar", "ivi.where", "status.speed.get", "ivi.answer", "ivi.hangup", "ivi.recent_calls")
         private val NAMED = listOf("seat" to "seat.", "window" to "window.", "sunroof" to "body.sun", "door" to "body.door", "wiper" to "wiper.", "mirror" to "mirror.", "steering" to "steering.", "trunk" to "body.trunk", "frunk" to "body.frunk", "fan" to "hvac.")
         private val BARE = Regex("(?:(?:please|now|and|then|ab|ok|okay|just|gem|अब|प्लीज) )*(?:turn|switch|put|shut|close|open|stop|start|lock|unlock|keep|leave|play|pause) (?:it|this|that|them|these|those)(?: (?:on|off|up|down|open|closed|back|again|now|please|too|also))*|(?:(?:please|ab|ise|isko|usko|ye|इसे|इसको|अब) )*(?:band|chalu|khol|बंद|चालू|खोल)(?: (?:karo|kar|do|dena|करो|कर|दो|देना))*")
         private val OFF_WORDS = Regex(" (?:off|stop|close|shut|kill|cut|end|disable|remove|no|not|without|less|enough|band|bandh|bujha\\w*|hata\\w*|nahi|nahin|mat|rok\\w*|kam|बंद|बुझा\\S*|हटा\\S*|नहीं|मत|रोक\\S*|कम|ऑफ|ओफ) ")
-        /** …and over a command frame of the grammar, which is precise about the phrasings it knows. */
-        const val OVERRULE = 0.65
+        /** …and over a reading of the word rules it disagrees with (see [audit]): on its own, … */
+        private const val OVER_THE_RULES = 0.55
+        /** … when it finds their reading possible too, … */
+        private const val OVER_A_SHARED_VIEW = 0.65
+        /** … when they pulled out a name, a place or a number, … */
+        private const val OVER_A_NAME = 0.85
+        /** … when a song title may really be a command ("play … louder"), … */
+        private const val SONG_IS_COMMAND = 0.6
+        /** … and when a sentence known by heart would be mere talk. */
+        private const val SAYS_TALK = 0.9
         val MODEL_ONLY = setOf("assistant.weather", "comfort.cold", "comfort.hot", "comfort.tired", "dialog.ask_help", "dialog.ask_off",
             "ivi.call_back", "ivi.recent_calls", "ivi.where", "media.like", "media.now_playing", "app.close", "app.home", "app.settings", "hvac.ac.get")
-        val bundledModel: IntentModel? by lazy { Nlu::class.java.getResourceAsStream("/nlu/intent-model.bin")?.use { IntentModel.load(it) } }
+        val bundledModel: IntentModel? by lazy {
+            Nlu::class.java.getResourceAsStream("/nlu/intent-model.bin")?.use { IntentModel.load(it) }?.also { m ->
+                m.partner = runCatching { Nlu::class.java.getResourceAsStream("/nlu/encoder.bin")?.use { Encoder.load(it) } }.getOrNull()
+            }
+        }
         const val OOV_DF = 3.0
         /** Commands catalogued without per-window variants that still act on one window ("which window?"). */
         /** Slot commands that [Rules] extract themselves (place / contact). */

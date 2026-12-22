@@ -43,6 +43,11 @@ class QaMatrixTest {
             return true
         }
         override fun volume() = vol
+        /** The settings screens, as the app keeps them. */
+        val settings = mutableMapOf<String, Any>("sentry" to false, "dashcam" to "Auto", "securityAlarm" to true, "frontFog" to false, "rearFog" to false, "adaptiveLights" to true,
+            "headlightExit" to true, "domeLights" to "Auto", "glovebox" to false, "foldMirrors" to false, "washMode" to false, "appearance" to "Dark", "brightness" to 80f, "profile" to "Driver 1")
+        override fun setting(id: String): Any? = settings[id]
+        override fun changeSetting(id: String, value: Any): Boolean { log += "set:$id:$value"; settings[id] = value; return true }
         override fun nowPlaying() = "Under Mount Fuji by Eason Chan"
         override fun navigate(kind: String, query: String?): Boolean { log += "nav:$kind:${query ?: ""}"; return true }
         override fun openApp(name: String): Boolean { log += "app:$name"; return name.lowercase() in setOf("notes", "music", "settings", "phone", "messages", "manual", "maps", "youtube", "spotify") }
@@ -122,6 +127,10 @@ class QaMatrixTest {
     @Test fun blind2() { if (File("src/test/resources/qa/blind2.tsv").exists()) run("blind2", "blind2_results", "QA blind2", enforce = false, outcome = true) }
     /** Blind set written by another model, never seen while tuning: the accuracy scorecard (reported, not enforced). */
     @Test fun blind() { if (File("src/test/resources/qa/blind.tsv").exists()) run("blind", "blind_results", "QA blind", enforce = false, outcome = true) }
+
+    /** 554 sentences said in unusual ways, one half studied and fixed (A), the other never looked at while fixing (B). Reported, not enforced. */
+    @Test fun freshA() { if (File("src/test/resources/qa/fresh_a.tsv").exists()) run("fresh_a", "fresh_a_results", "QA fresh A", enforce = false, outcome = true) }
+    @Test fun freshB() { if (File("src/test/resources/qa/fresh_b.tsv").exists()) run("fresh_b", "fresh_b_results", "QA fresh B", enforce = false, outcome = true) }
 
     /** Generated sets (qa/import.py writes them to src/test/resources/qa/external): reported, not enforced. */
     @Test fun external() {

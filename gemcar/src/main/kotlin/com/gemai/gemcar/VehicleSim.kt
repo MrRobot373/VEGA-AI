@@ -144,6 +144,8 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         return Outcome.Done
     }
 
+    override fun wipeOnce(): Outcome { flow.update { it.copy(wipers = it.wipers.copy(wipeEvents = it.wipers.wipeEvents + 1)) }; return Outcome.Done }
+
     override fun setChildLock(on: Boolean): Outcome { flow.update { it.copy(childLock = on) }; return Outcome.Done }
 
     // ---- Charging

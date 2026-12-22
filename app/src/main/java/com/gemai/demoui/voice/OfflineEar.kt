@@ -33,7 +33,7 @@ import kotlin.math.sqrt
  * - **Whisper tiny.en** (103 MB, MIT) is asked only when neither reading makes enough sense.
  *
  * The first pause is transcribed straight away: a command that is already complete is answered without waiting out the
- * rest of the silence. Google's online recogniser stays the default while the car is online.
+ * rest of the silence, and one that has clearly only paused ("AC ka temperature ...") gets longer. Google's online recogniser stays the default while the car is online.
  */
 class OfflineEar(context: Context) {
     private val ctx = context.applicationContext
@@ -106,7 +106,11 @@ class OfflineEar(context: Context) {
                 // A pause: if what was said is already a whole command, stop here.
                 val t = hindi(soFar); early = t to soFar.size
                 val eng = DevaEnglish.bundled?.english(AsrRepair.fix(t))
-                Endpoint.evaluate(eng ?: t, Endpoint.STABLE_MS) { judge.understood(it) } == Endpoint.Decision.COMMIT && judge.sense(eng ?: t) >= CLEAR
+                when {
+                    Endpoint.evaluate(eng ?: t, Endpoint.STABLE_MS) { judge.understood(it) } == Endpoint.Decision.COMMIT && judge.sense(eng ?: t) >= CLEAR -> 0
+                    Endpoint.unfinished(eng ?: t) -> THINKING_MS
+                    else -> END_MS
+                }
             } ?: return null
             val hi = early?.takeIf { it.second == clip.pcm.size }?.first ?: hindi(clip.pcm)
             // Two readings of the same sounds: as Hindi, and as English spelled out in Hindi letters.
@@ -141,7 +145,7 @@ class OfflineEar(context: Context) {
             // A command waiting for the microphone always goes first.
             fun open() = waiting && !turn.hasQueuedThreads()
             while (open()) {
-                val clip = record(MAX_SEC, 450, Int.MAX_VALUE, keepOpen = { open() }) { false } ?: return null
+                val clip = record(MAX_SEC, 450, Int.MAX_VALUE, keepOpen = { open() }) { 450 } ?: return null
                 if (!open()) return null
                 val start = decode(hindi!!, if (clip.pcm.size > NAME_SAMPLES) clip.pcm.copyOf(NAME_SAMPLES) else clip.pcm)
                 if (Wake.after(start) == null) continue
@@ -166,11 +170,12 @@ class OfflineEar(context: Context) {
     private class Clip(val pcm: FloatArray, val waitMs: Long)
 
     /**
-     * Records until [quietMs] after the last speech (or [maxSec]). At the first pause of [PAUSE_MS], [whole] is asked
-     * once whether the words so far are a complete command; the microphone's own buffer keeps recording meanwhile.
+     * Records until [quietMs] after the last speech (or [maxSec]). At each pause of [PAUSE_MS], [wait] is asked once how
+     * long a silence ends the command, given the words so far (0: they are complete, stop now); the microphone's own
+     * buffer keeps recording meanwhile.
      */
     @SuppressLint("MissingPermission")
-    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, whole: (FloatArray) -> Boolean): Clip? {
+    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, wait: (FloatArray) -> Int): Clip? {
         val v = vad ?: return null
         val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         fun open(src: Int) = AudioRecord(src, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE * 2 * 2))   // 2 s
@@ -181,7 +186,7 @@ class OfflineEar(context: Context) {
         val ring = FloatArray(PREROLL); var ringN = 0
         val out = FloatArray(maxSec * RATE); var n = 0
         val buf = ShortArray(WINDOW); val win = FloatArray(WINDOW)
-        var heard = false; var lastSpeech = 0; var asked = -1; var total = 0L
+        var heard = false; var lastSpeech = 0; var asked = -1; var total = 0L; var ends = quietMs
         v.reset(); v.clear(); running = true; rec.startRecording()
         try {
             while (running && keepOpen()) {
@@ -198,8 +203,8 @@ class OfflineEar(context: Context) {
                 val room = minOf(k, out.size - n); System.arraycopy(win, 0, out, n, room); n += room
                 if (speech) lastSpeech = n
                 val quiet = (n - lastSpeech) * 1000 / RATE
-                if (n >= out.size || quiet >= quietMs) break
-                if (quiet >= PAUSE_MS && asked != lastSpeech) { asked = lastSpeech; if (whole(out.copyOf(minOf(n, lastSpeech + TAIL)))) break }
+                if (n >= out.size || quiet >= ends) break
+                if (quiet >= PAUSE_MS && asked != lastSpeech) { asked = lastSpeech; ends = wait(out.copyOf(minOf(n, lastSpeech + TAIL))); if (ends == 0) break }
             }
         } finally { runCatching { rec.stop() }; runCatching { ns?.release() }; rec.release(); level = 0f }
         if (!heard || !running) return null
@@ -216,6 +221,8 @@ class OfflineEar(context: Context) {
         private const val MAX_SEC = 12
         /** Silence that ends a command, the shorter pause at which Gem checks whether it is complete, and giving up on silence. */
         private const val END_MS = 800
+        /** The silence allowed in the middle of a sentence, while the driver looks for the word or at the road. */
+        private const val THINKING_MS = 1600
         private const val PAUSE_MS = 320
         private const val GIVE_UP_MS = 6000
         private const val PREROLL = 4800          // 300 ms before speech was noticed

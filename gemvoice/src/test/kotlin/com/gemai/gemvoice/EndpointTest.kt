@@ -26,6 +26,14 @@ class EndpointTest {
         assertEquals(WAIT, e("umm"))
     }
 
+    /** A Hindi command whose verb hasn't come is not finished, however clear its beginning is. */
+    @Test fun hindiWithoutItsVerbIsNotFinished() {
+        listOf("एसी का तापमान बाईस", "हेडलाइट बंद कर दो और फॉग लाइट", "सीट को थोड़ा पीछे कर दो ताकि मैं", "पीछे वाले दरवाज़े पर चाइल्ड", "टायर में हवा", "AC ka temperature 22", "gaane ki awaaz")
+            .forEach { assertEquals(it, WAIT, e(it, understood = true)); assertEquals(it, true, Endpoint.unfinished(it)) }
+        listOf("पीछे वाले दरवाज़े पर चाइल्ड लॉक लगा दो", "घर पहुँचने में कितना समय लगेगा", "अगला गाना", "AC ko band kar do", "volume thoda kam", "turn on the AC", "next song", "मुझे गाना सुनना है")
+            .forEach { assertEquals(it, false, Endpoint.unfinished(it)) }
+    }
+
     @Test fun waitsForTheTranscriptToSettle() {
         assertEquals(WAIT, e("AC band karo", ms = 150))
         assertEquals(WAIT, e("", ms = 2000))

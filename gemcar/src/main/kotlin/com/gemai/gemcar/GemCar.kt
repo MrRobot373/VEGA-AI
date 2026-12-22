@@ -65,6 +65,8 @@ interface GemCar {
     fun setWipers(mode: WiperMode): Outcome
     /** One squirt of washer fluid with a wipe. */
     fun washWindshield(): Outcome
+    /** One wipe without washer fluid. */
+    fun wipeOnce(): Outcome
     /** Rear doors can only be opened from outside and rear windows are locked from the rear. */
     fun setChildLock(on: Boolean): Outcome
 
@@ -104,7 +106,7 @@ data class Windows(val fl: Float = 0f, val fr: Float = 0f, val rl: Float = 0f, v
 
 data class Lights(val hazard: Boolean = false, val headlights: HeadlightMode = HeadlightMode.AUTO, val highBeam: Boolean = false)
 
-data class Wipers(val mode: WiperMode = WiperMode.OFF, val washEvents: Int = 0, val fluidPct: Int = 80)
+data class Wipers(val mode: WiperMode = WiperMode.OFF, val washEvents: Int = 0, val wipeEvents: Int = 0, val fluidPct: Int = 80)
 
 data class Energy(
     val batteryPct: Float = 100f,

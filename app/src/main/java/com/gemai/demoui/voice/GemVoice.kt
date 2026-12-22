@@ -78,6 +78,19 @@ class GemVoice(private val m: Cockpit) {
         override val powertrain: String get() = m.spec.powertrain.name
         override val tankLitres: Int get() = m.profile.energy.optInt("tank_l")
         override fun has(feature: String): Boolean = m.has(feature)
+        override fun setting(id: String): Any? = when (id) {
+            "profile" -> m.profileName
+            "glovebox", "washMode" -> m.flag(id)
+            else -> m.pref(id)
+        }
+        override fun changeSetting(id: String, value: Any): Boolean {
+            when (id) {
+                "profile" -> m.switchProfile(value as String)
+                "washMode" -> m.saveSettings(mapOf(id to value), null)
+                else -> m.changeSetting(id, value)
+            }
+            return setting(id) == value
+        }
         override val manual: ManualIndex get() = manualIndex?.takeIf { it.first == m.vehicleId }?.second
             ?: ManualIndex(m.manual).also { manualIndex = m.vehicleId to it }
         override fun media(action: String, value: Int?, query: String?): Boolean {
@@ -492,6 +505,7 @@ class GemVoice(private val m: Cockpit) {
             target == "cabin" -> { m.goHome(); m.seatView = "cabin"; m.seatOpen = true }
             target == "seats" -> { m.goHome(); m.seatView = "seats"; m.seatOpen = true }
             target == "lights" -> page("Lights")
+            target.startsWith("page:") -> page(target.removePrefix("page:"))
             target == "energy" -> page("Energy")
             target == "settings" -> page("Controls")
             target == "music" -> { m.goHome(); m.musicOpen = true }

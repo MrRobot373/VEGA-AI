@@ -1,0 +1,278 @@
+id	feature	command	style	lang	setup	said	expect
+N0001	Doors	Doors	fresh	English		I'd like the passenger door opened if that's okay	i=body.door.open;k=ACTION;st=body.doorsOpen==true
+N0002	Doors	Doors	fresh	English		the driver's side door, let it open	i=body.door.open;k=ACTION;st=body.doorsOpen==true
+N0003	Doors	Doors	fresh	Hinglish		do me a favour and get the door for my mother	i=body.door.open;k=ACTION;st=body.doorsOpen==true
+N0004	Doors	Doors	fresh	Hinglish		mere side ka gate khol do yaar	i=body.door.open;k=ACTION;st=body.doorsOpen==true
+N0005	Doors	Doors	fresh	Hindi		पीछे का बायाँ दरवाज़ा खोलिए ज़रा	i=body.door.open;k=ACTION;st=body.doorsOpen==true
+N0006	Doors	Doors	fresh	English		can you see to it that the back left door is open	i=body.door.open;k=ACTION;st=body.doorsOpen==true
+N0007	Doors	Doors	fresh	Hinglish		door ko zara khol dijiye mujhe utarna hai	i=body.door.open;k=ACTION;st=body.doorsOpen==true
+N0014	Doors	Doors	fresh	English	driving	could you get the passenger door	k=REFUSED|ASK;st=body.doorsOpen==false
+N0017	Doors	Doors	fresh	English		open the driver door >> actually shut it again	i=body.door.open;st=body.doorsOpen==false;k=CHAT|ANSWER|ACTION|ASK
+N0018	Locks	Locks	fresh	English		take the locks off please	k=ACTION;st=body.locked==false
+N0019	Locks	Locks	fresh	Hinglish		mujhe andar aana hai gaadi unlock karo	k=ACTION;st=body.locked==false
+N0020	Locks	Locks	fresh	Hinglish		locks open kar dijiye sabhi doors ke	k=ACTION;st=body.locked==false
+N0025	Locks	Locks	fresh	Hindi	unlocked	सारे दरवाज़े लॉक कर दो भाई	k=ACTION;st=body.locked==true
+N0026	Locks	Locks	fresh	Hinglish	unlocked	gaadi achhe se lock kar dena	k=ACTION;st=body.locked==true
+N0027	Locks	Locks	fresh	Hinglish	unlocked	lock karo na gaadi, main ja raha hoon	k=ACTION;st=body.locked==true
+N0028	Locks	Locks	fresh	English	unlocked	could you kindly see that all four doors are locked	k=ACTION;st=body.locked==true
+N0032	Locks	Locks	fresh	English		tell me whether the car's locked or not	k=ANSWER;has=lock|लॉक;noact
+N0033	Locks	Locks	fresh	English		did I remember to lock the car	k=ANSWER;has=lock|लॉक;noact
+N0037	Child lock	Child lock	fresh	English		make the back doors child safe	k=ACTION;st=childLock==true
+N0038	Child lock	Child lock	fresh	English		put the child safety lock on for the back	k=ACTION;st=childLock==true
+N0039	Child lock	Child lock	fresh	Hinglish		bachchon wala lock laga do	k=ACTION;st=childLock==true
+N0042	Boot	Boot	fresh	English		the porter is waiting behind, pop the boot	k=ACTION;st=body.trunkOpen==true
+N0043	Boot	Boot	fresh	English		tailgate up please	k=ACTION;st=body.trunkOpen==true
+N0044	Boot	Boot	fresh	Hinglish		dikki khol do saaman rakhna hai	k=ACTION;st=body.trunkOpen==true
+N0045	Boot	Boot	fresh	Hindi		सामान रखना है डिक्की खोल दीजिए	k=ACTION;st=body.trunkOpen==true
+N0050	Boot	Boot	fresh	Hinglish	trunkOpen	dikki band kar do ab saaman rakh diya	k=ACTION;st=body.trunkOpen==false
+N0051	Boot	Boot	fresh	English	trunkOpen	we've loaded everything, close it up at the back	k=ACTION;st=body.trunkOpen==false
+N0055	Boot	Boot	fresh	English	driving	pop the boot open will you	k=REFUSED|ASK;st=body.trunkOpen==false
+N0056	Frunk	Frunk	fresh	English		pop the frunk	k=ACTION;st=body.frunkOpen==true
+N0058	Charge port	Charge port	fresh	English		I need to plug in, get the charging port open	k=ACTION;st=body.chargePortOpen==true
+N0059	Charge port	Charge port	fresh	Hinglish		charging wala dhakkan khol do	k=ACTION;st=body.chargePortOpen==true
+N0063	Charge port	Charge port	fresh	English		open the charge port >> that's done, close it	k=ACTION|CHAT;st=body.chargePortOpen==false
+N0064	Sunroof	Sunroof	fresh	Hinglish		chhat khol do yaar mausam mast hai	k=ACTION;st=body.sunroofOpen==true
+N0065	Sunroof	Sunroof	fresh	English		would you mind opening up the sun roof for the kids	k=ACTION;st=body.sunroofOpen==true
+N0066	Sunroof	Sunroof	fresh	English		slide the sunroof back please	k=ACTION;st=body.sunroofOpen==true
+N0071	Sunroof	Sunroof	fresh	Hinglish	sunroofOpen	sunroof band karo dhool aa rahi hai	k=ACTION;st=body.sunroofOpen==false
+N0072	Sunroof	Sunroof	fresh	English	sunroofOpen	shut the thing on the roof	k=ACTION;st=body.sunroofOpen==false
+N0075	Windows	Windows	fresh	English		wind down my window a touch	k=ACTION;st=windows.fl>0.0
+N0076	Windows	Windows	fresh	English		I need to pay the toll, lower my window	k=ACTION;st=windows.fl>0.0
+N0077	Windows	Windows	fresh	English		roll mine down please	k=ACTION;st=windows.fl>0.0
+N0078	Windows	Windows	fresh	Hinglish		apni side ka sheesha neeche karo	k=ACTION;st=windows.fl>0.0
+N0083	Windows	Windows	fresh	English		let the passenger have some air through the window	k=ACTION;st=windows.fr>0.0
+N0084	Windows	Windows	fresh	English		wife wants air, open her window	k=ACTION;st=windows.fr>0.0
+N0087	Windows	Windows	fresh	Hindi		पीछे वाली खिड़कियाँ खोल दो	k=ACTION;st=windows.rl>0.0|windows.rr>0.0
+N0088	Windows	Windows	fresh	English		rear windows down a bit please	k=ACTION;st=windows.rl>0.0|windows.rr>0.0
+N0091	Windows	Windows	fresh	Hinglish		saari khidkiyan neeche kar do	k=ACTION;st=windows.fl>0.0;st=windows.fr>0.0;st=windows.rl>0.0;st=windows.rr>0.0
+N0092	Windows	Windows	fresh	English		all four windows down let's go	k=ACTION;st=windows.fl>0.0;st=windows.fr>0.0;st=windows.rl>0.0;st=windows.rr>0.0
+N0095	Windows	Windows	fresh	English	windowsOpen	too much noise from outside, shut the windows	k=ACTION;st=windows.anyOpen==false
+N0096	Windows	Windows	fresh	Hinglish	windowsOpen	saare sheeshe chadha do	k=ACTION;st=windows.anyOpen==false
+N0097	Windows	Windows	fresh	Hindi	windowsOpen	सब शीशे ऊपर कर दो	k=ACTION;st=windows.anyOpen==false
+N0098	Windows	Windows	fresh	English	windowsOpen	rain is coming in, windows up quickly	k=ACTION;st=windows.anyOpen==false
+N0103	Windows	Windows	fresh	English		fifty percent on the driver's window	k=ACTION;st=windows.fl>0.2;st=windows.fl<0.8
+N0104	Windows	Windows	fresh	English		bring my window down to about half	k=ACTION;st=windows.fl>0.2;st=windows.fl<0.8
+N0106	Windows	Windows	fresh	English		did I leave a window down	k=ANSWER;noact
+N0109	Wipers	Wipers	fresh	Hindi		बारिश हो रही है वाइपर चला दो	k=ACTION;st=wipers.mode!=OFF
+N0110	Wipers	Wipers	fresh	Hinglish		wiper chala do baarish aa gayi	k=ACTION;st=wipers.mode!=OFF
+N0111	Wipers	Wipers	fresh	English		I can hardly see through this rain	k=ACTION;st=wipers.mode!=OFF
+N0115	Wipers	Wipers	fresh	English		wipers as fast as they'll go	k=ACTION;st=wipers.mode==HIGH
+N0116	Wipers	Wipers	fresh	English		speed the wipers up to maximum	k=ACTION;st=wipers.mode==HIGH
+N0118	Wipers	Wipers	fresh	Hindi	wipersOn	वाइपर रोक दो	k=ACTION;st=wipers.mode==OFF
+N0119	Wipers	Wipers	fresh	English	wipersOn	enough with the wipers	k=ACTION;st=wipers.mode==OFF
+N0123	Wipers	Wipers	fresh	English		there's bird poop on my windscreen, clean it off	i=washer|wiper;k=ACTION
+N0124	Wipers	Wipers	fresh	Hinglish		sheeshe par mitti hai saaf karo	i=washer|wiper;k=ACTION
+N0127	Headlights	Headlights	fresh	English		entering a tunnel, headlamps please	k=ACTION;st=lights.headlights==ON
+N0128	Headlights	Headlights	fresh	English		it's getting dark, I need my lights	k=ACTION;st=lights.headlights==ON
+N0129	Headlights	Headlights	fresh	English		switch the main lights on for me	k=ACTION;st=lights.headlights==ON
+N0130	Headlights	Headlights	fresh	Hindi		हेडलाइट जला दो	k=ACTION;st=lights.headlights==ON
+N0134	Headlights	Headlights	fresh	Hinglish		headlight bujha do	k=ACTION;st=lights.headlights==OFF
+N0137	Headlights	Headlights	fresh	Hinglish		high beam maar do	k=ACTION;st=lights.highBeam==true
+N0138	Headlights	Headlights	fresh	English		put the long lights on	k=ACTION;st=lights.highBeam==true
+N0141	Headlights	Headlights	fresh	English		full beam on >> back to low beam	k=ACTION;st=lights.highBeam==false
+N0143	Fog lights	Fog lights	fresh	Hindi		कोहरे वाली लाइट चालू करो	i=light.(front_fog|rear_fog).on;k=ACTION
+N0144	Fog lights	Fog lights	fresh	English		it's really foggy, fog lamps on	i=light.(front_fog|rear_fog).on;k=ACTION
+N0146	Hazards	Hazards	fresh	English		warn the cars behind me, hazards	k=ACTION;st=lights.hazard==true
+N0147	Hazards	Hazards	fresh	Hinglish		parking lights blink karo emergency hai gaadi rok raha hoon	k=ACTION;st=lights.hazard==true
+N0148	Hazards	Hazards	fresh	English		car's broken down, put the blinkers on both sides	k=ACTION;st=lights.hazard==true
+N0152	Hazards	Hazards	fresh	Hinglish	hazardOn	hazard band kar do ab	k=ACTION;st=lights.hazard==false
+N0155	Mood lights	Mood lights	fresh	Hindi		केबिन की लाइट नीली कर दो	k=ACTION;st=mood.on==true
+N0156	Mood lights	Mood lights	fresh	Hinglish		andar ki light ko purple kar do	k=ACTION;st=mood.on==true
+N0157	Mood lights	Mood lights	fresh	English		make it look nice in here with some lights	k=ACTION;st=mood.on==true
+N0158	Mood lights	Mood lights	fresh	Hinglish		romantic wali light laga do	k=ACTION;st=mood.on==true
+N0162	Mood lights	Mood lights	fresh	English		turn on the mood lights >> too distracting, get rid of them	k=ACTION;st=mood.on==false
+N0164	Climate cooler	Climate cooler	fresh	English		I'm melting in here	k=ACTION;st=climate.driverTemp<20.0
+N0165	Climate cooler	Climate cooler	fresh	Hinglish		pasina aa raha hai AC badhao	k=ACTION;st=climate.driverTemp<20.0
+N0166	Climate cooler	Climate cooler	fresh	English		the cabin's too warm for my liking	k=ACTION;st=climate.driverTemp<20.0
+N0167	Climate cooler	Climate cooler	fresh	English		it's like an oven in this car	k=ACTION;st=climate.driverTemp<20.0
+N0172	Climate warmer	Climate warmer	fresh	English		it's a bit nippy in here	k=ACTION;st=climate.driverTemp>20.0
+N0173	Climate warmer	Climate warmer	fresh	English		my toes are frozen	k=ACTION;st=climate.driverTemp>20.0
+N0174	Climate warmer	Climate warmer	fresh	Hinglish		thoda garam karo andar thand lag rahi hai	k=ACTION;st=climate.driverTemp>20.0
+N0175	Climate warmer	Climate warmer	fresh	English		I'm getting goosebumps, warm it up	k=ACTION;st=climate.driverTemp>20.0
+N0180	Climate set	Climate set	fresh	English		set temperature to 24 no make that 22	k=ACTION;st=climate.driverTemp==22.0
+N0181	Climate set	Climate set	fresh	English		let's go for 22 degrees shall we	k=ACTION;st=climate.driverTemp==22.0
+N0182	Climate set	Climate set	fresh	Hindi		तापमान बाईस कर दो	k=ACTION;st=climate.driverTemp==22.0
+N0186	Climate set	Climate set	fresh	Hinglish		AC ko atharah par laga do	k=ACTION;st=climate.driverTemp==18.0
+N0187	Climate set	Climate set	fresh	English		drop it to 18	k=ACTION;st=climate.driverTemp==18.0
+N0190	Climate set	Climate set	fresh	English		make it 24 on the passenger side	k=ACTION;st=climate.passengerTemp==24.0
+N0193	AC off	AC off	fresh	Hindi		एसी बंद कर दो ज़ुकाम है	k=ACTION;st=climate.ac==false|climate.on==false
+N0194	AC off	AC off	fresh	English		save some battery and shut the AC	k=ACTION;st=climate.ac==false|climate.on==false
+N0195	AC off	AC off	fresh	Hinglish		AC band kar dijiye please	k=ACTION;st=climate.ac==false|climate.on==false
+N0196	AC off	AC off	fresh	Hinglish		AC ki zaroorat nahi hai	k=ACTION;st=climate.ac==false|climate.on==false
+N0200	AC on	AC on	fresh	English	acOff	start cooling the car	k=ACTION;st=climate.ac==true
+N0203	Fan	Fan	fresh	Hindi		पंखा तेज़ कर दो	k=ACTION;st=climate.fan==3
+N0204	Fan	Fan	fresh	Hinglish		hawa tez karo	k=ACTION;st=climate.fan==3
+N0207	Fan	Fan	fresh	English		the blower is too loud, quieten it	k=ACTION;st=climate.fan==1
+N0208	Fan	Fan	fresh	Hinglish		hawa thodi kam karo	k=ACTION;st=climate.fan==1
+N0211	Defrost	Defrost	fresh	English		I can't see, the front glass has misted over	k=ACTION;st=climate.frontDefrost==true
+N0212	Defrost	Defrost	fresh	Hinglish		front defogger on karo	k=ACTION;st=climate.frontDefrost==true
+N0213	Defrost	Defrost	fresh	English		get rid of the fog on my windshield	k=ACTION;st=climate.frontDefrost==true
+N0217	Defrost	Defrost	fresh	English		the rear windscreen is misty, sort it out	k=ACTION;st=climate.rearDefrost==true
+N0218	Defrost	Defrost	fresh	English		back glass is fogged up	k=ACTION;st=climate.rearDefrost==true
+N0220	Recirculation	Recirculation	fresh	English		there's a truck spewing smoke ahead, don't let it in	k=ACTION;st=climate.recirculate==true
+N0221	Recirculation	Recirculation	fresh	English		stinks out there, close the vents to outside	k=ACTION;st=climate.recirculate==true
+N0225	Recirculation	Recirculation	fresh	English		turn on recirculation >> okay let fresh air in now	k=ACTION;st=climate.recirculate==false
+N0227	Airflow	Airflow	fresh	English		send some air down to my feet	k=ACTION;st=comfort.airFeet==true
+N0228	Airflow	Airflow	fresh	Hinglish		pairon pe hawa do	k=ACTION;st=comfort.airFeet==true
+N0230	Airflow	Airflow	fresh	Hinglish		hawa sheeshe pe karo	k=ACTION;st=comfort.airWindshield==true|climate.frontDefrost==true
+N0232	Seat heat	Seat heat	fresh	English		warm up my backside a bit	k=ACTION;st=comfort.heatDriver>0
+N0233	Seat heat	Seat heat	fresh	English		this seat is freezing cold	k=ACTION;st=comfort.heatDriver>0
+N0234	Seat heat	Seat heat	fresh	English		toast my seat please	k=ACTION;st=comfort.heatDriver>0
+N0235	Seat heat	Seat heat	fresh	Hinglish		meri seat ko garam kar do thand hai	k=ACTION;st=comfort.heatDriver>0
+N0240	Seat heat	Seat heat	fresh	English		my wife's seat is cold, heat it	k=ACTION;st=comfort.heatPassenger>0
+N0241	Seat heat	Seat heat	fresh	Hindi		बगल वाली सीट गर्म करो	k=ACTION;st=comfort.heatPassenger>0
+N0244	Seat heat	Seat heat	fresh	Hinglish		seat heat on >> bas ab band karo	k=ACTION;st=comfort.heatDriver==0
+N0246	Seat cooling	Seat cooling	fresh	English		my back is all sweaty, cool the seat	k=ACTION;st=comfort.ventDriver>0
+N0247	Seat cooling	Seat cooling	fresh	Hinglish		seat thandi kar do pasina aa raha hai	k=ACTION;st=comfort.ventDriver>0
+N0250	Steering heat	Steering heat	fresh	Hinglish		steering garam kar do haath jam rahe hain	k=ACTION;st=comfort.steeringHeat==true
+N0253	Seat position	Seat position	fresh	Hindi		मेरी सीट आगे करो	k=ACTION;st=seats.driverPosition>0.0
+N0254	Seat position	Seat position	fresh	English		bring my seat nearer the wheel	k=ACTION;st=seats.driverPosition>0.0
+N0257	Seat position	Seat position	fresh	English		my knees are touching the dash, push me back	k=ACTION;st=seats.driverPosition<0.0
+N0258	Seat position	Seat position	fresh	English		seat peeche khiskao	k=ACTION;st=seats.driverPosition<0.0
+N0259	Seat position	Seat position	fresh	English		I need more leg room up here	k=ACTION;st=seats.driverPosition<0.0
+N0262	Seat recline	Seat recline	fresh	English		lean my seat back a bit I want to relax	k=ACTION;st=seats.driverRecline!=0.0
+N0263	Seat recline	Seat recline	fresh	English		let me lie down a little	k=ACTION;st=seats.driverRecline!=0.0
+N0266	Seat memory	Seat memory	fresh	English		save this driving position	i=seat.memory|assistant.save_profile
+N0269	Volume up	Volume up	fresh	English	playing	pump it up	k=ACTION;log=media:volume:60
+N0270	Volume up	Volume up	fresh	Hinglish	playing	thoda aur loud	k=ACTION;log=media:volume:60
+N0271	Volume up	Volume up	fresh	Hinglish	playing	awaaz badhao yaar	k=ACTION;log=media:volume:60
+N0275	Volume down	Volume down	fresh	English	playing	my ears hurt, bring the sound down	k=ACTION;log=media:volume:40
+N0276	Volume down	Volume down	fresh	English	playing	can you lower the music, I'm trying to talk	k=ACTION;log=media:volume:40
+N0279	Volume set	Volume set	fresh	Hinglish	playing	awaaz tees pe rakho	k=ACTION;log=media:volume:30
+N0280	Volume set	Volume set	fresh	Hinglish	playing	sound ko 30 percent kar do	k=ACTION;log=media:volume:30
+N0282	Mute	Mute	fresh	English	playing	shut the music for a minute	k=ACTION;log=media:
+N0283	Mute	Mute	fresh	Hinglish	playing	gaana rok do zara	k=ACTION;log=media:
+N0284	Mute	Mute	fresh	Hindi	playing	म्यूज़िक रोक दो	k=ACTION;log=media:
+N0289	Next	Next	fresh	English	playing	heard this a hundred times, move on	k=ACTION;log=media:next
+N0290	Next	Next	fresh	English	playing	not this one, next	k=ACTION;log=media:next
+N0291	Next	Next	fresh	Hinglish	playing	gaana badlo yaar	k=ACTION;log=media:next
+N0295	Previous	Previous	fresh	Hindi	playing	पिछला गाना लगाओ	k=ACTION;log=media:previous
+N0296	Previous	Previous	fresh	English	playing	play the last one again	k=ACTION;log=media:previous
+N0299	Play	Play	fresh	English		stick on some jazz	k=ACTION;log=media:
+N0300	Play	Play	fresh	English		put some tunes on	k=ACTION;log=media:
+N0301	Play	Play	fresh	English		play some old Kishore Kumar	k=ACTION;log=media:
+N0302	Play	Play	fresh	Hinglish		kuch achha sa gaana chala do	k=ACTION;log=media:
+N0303	Play	Play	fresh	English		play bohemian rhapsody	k=ACTION;log=media:
+N0309	Resume	Resume	fresh	English		pause the music >> okay carry on	k=ACTION;log=media:
+N0311	Song info	Song info	fresh	English	playing	name of this track please	k=ANSWER|CHAT;has=Mount Fuji|माउंट;noact
+N0312	Song info	Song info	fresh	Hindi	playing	यह गाना किसका है	k=ANSWER|CHAT;has=Mount Fuji|माउंट;noact
+N0313	Song info	Song info	fresh	Hinglish	playing	ye kaunsa gaana baj raha hai	k=ANSWER|CHAT;has=Mount Fuji|माउंट;noact
+N0316	Like	Like	fresh	Hinglish	playing	ye gaana mere favourites mein daal do	i=media.(like|favorite);k=ACTION
+N0318	Navigate home	Navigate home	fresh	Hinglish		ghar ka raasta dikhao	k=ACTION;log=nav:home
+N0319	Navigate home	Navigate home	fresh	English		I'm done for the day, get me home	k=ACTION;log=nav:home
+N0323	Navigate work	Navigate work	fresh	Hinglish		office ke liye navigation laga do	k=ACTION;log=nav:work
+N0324	Navigate work	Navigate work	fresh	English		I'm late for the office, start the route	k=ACTION;log=nav:work
+N0326	Navigate place	Navigate place	fresh	English		plot a course for Lakeside Cafe	k=ACTION;log=nav:
+N0327	Navigate place	Navigate place	fresh	English		find a way to Arts Center	k=ACTION;log=nav:
+N0328	Navigate place	Navigate place	fresh	Hindi		इंडिया गेट ले चलो	k=ACTION;log=nav:
+N0333	Charger	Charger	fresh	English		nearest place to charge the car	k=ACTION|ANSWER;log=nav:charge
+N0334	Charger	Charger	fresh	Hinglish		gaadi charge karni hai station dhoondo	k=ACTION|ANSWER;log=nav:charge
+N0337	Fuel	Fuel	fresh	Hinglish	petrol	petrol bharwana hai	k=ACTION|ANSWER;log=nav:fuel
+N0338	Fuel	Fuel	fresh	English	petrol	tank's nearly dry, find me a pump	k=ACTION|ANSWER;log=nav:fuel
+N0341	Food	Food	fresh	Hinglish		bhook lagi hai kuch khane ki jagah batao	k=ACTION|ANSWER;log=nav:
+N0342	Food	Food	fresh	English		I'm starving, where can we eat	k=ACTION|ANSWER;log=nav:
+N0343	Food	Food	fresh	Hindi		भूख लगी है	k=ACTION|ANSWER;log=nav:
+N0346	Parking	Parking	fresh	Hindi		गाड़ी कहाँ पार्क करूँ	k=ACTION|ANSWER;log=nav:parking
+N0349	Nearby	Nearby	fresh	Hinglish		washroom jaana hai	i=ivi.nearby|ivi.;log=nav:
+N0350	Nearby	Nearby	fresh	Hindi		पास में अस्पताल कहाँ है	i=ivi.nearby|ivi.;log=nav:
+N0351	Nearby	Nearby	fresh	Hinglish		medical store dhoondo paas mein	i=ivi.nearby|ivi.;log=nav:
+N0355	Navigation stop	Navigation stop	fresh	English		take me home >> forget the directions I know the way	k=ACTION;log=nav:stop
+N0356	Navigation stop	Navigation stop	fresh	Hinglish		navigate to airport >> navigation band karo	k=ACTION;log=nav:stop
+N0358	Phone call	Phone call	fresh	Hinglish		mummy ko phone lagao	k=ACTION;log=call:Mom
+N0359	Phone call	Phone call	fresh	English		ring up mom please	k=ACTION;log=call:Mom
+N0360	Phone call	Phone call	fresh	Hindi		माँ से बात कराओ	k=ACTION;log=call:Mom
+N0364	Phone call	Phone call	fresh	Hinglish		Priya se baat karni hai	k=ACTION;log=call:Priya
+N0365	Phone call	Phone call	fresh	English		give Priya a ring	k=ACTION;log=call:Priya
+N0369	Phone call	Phone call	fresh	English		phone someone for me	k=ASK|REFUSED;noact
+N0371	Phone answer	Phone answer	fresh	English	ringing	pick it up	k=ACTION;log=answer
+N0372	Phone answer	Phone answer	fresh	English	ringing	let's hear what they want, answer	k=ACTION;log=answer
+N0375	Phone reject	Phone reject	fresh	English	ringing	send it to voicemail	k=ACTION;log=hangup
+N0376	Phone reject	Phone reject	fresh	English	ringing	not now, cut the call	k=ACTION;log=hangup
+N0379	Phone hangup	Phone hangup	fresh	English	inCall	end this conversation	k=ACTION;log=hangup
+N0380	Phone hangup	Phone hangup	fresh	Hindi	inCall	फोन रख दो	k=ACTION;log=hangup
+N0383	Message	Message	fresh	English		tell mom I'll be ten minutes late	k=ACTION;log=send:Mom
+N0384	Message	Message	fresh	Hinglish		mummy ko bol do main nikal gaya hoon	k=ACTION;log=send:Mom
+N0385	Message	Message	fresh	English		shoot mom a text saying I'm outside	k=ACTION;log=send:Mom
+N0388	Message	Message	fresh	English		ping Rahul that the meeting's moved to four	k=ACTION;log=send:Rahul
+N0391	Message flow	Message flow	fresh	English		text Priya >> I'm stuck in traffic >> yes send it	k=ACTION|CHAT;log=send:Priya
+N0393	Message cancel	Message cancel	fresh	English		text Priya >> I'm stuck in traffic >> no don't send that	k=CHAT;has=already|sent
+N0394	Messages read	Messages read	fresh	English		what did Priya say	k=ANSWER;has=Priya|Rahul
+N0395	Messages read	Messages read	fresh	English		anything new in my inbox	k=ANSWER;has=Priya|Rahul
+N0399	Reminder	Reminder	fresh	Hindi		मुझे आठ बजे दवाई की याद दिलाना	k=ACTION;log=remind
+N0400	Reminder	Reminder	fresh	English		don't let me forget to pick up the laundry at seven	k=ACTION;log=remind
+N0401	Reminder	Reminder	fresh	English		set a reminder about the electricity bill for tomorrow morning	k=ACTION;log=remind
+N0405	Note	Note	fresh	Hindi		नोट करो दूध और अंडे लेने हैं	k=ACTION;log=note
+N0406	Note	Note	fresh	English		jot this down, tyre shop closes at eight	k=ACTION;log=note
+N0409	Calendar	Calendar	fresh	English		when's my next appointment	k=ANSWER;has=Design|Dinner|Priya;noact
+N0410	Calendar	Calendar	fresh	Hinglish		aaj kya kya karna hai mujhe	k=ANSWER;has=Design|Dinner|Priya;noact
+N0411	Calendar	Calendar	fresh	Hinglish		do I have any meetings left	k=ANSWER;has=Design|Dinner|Priya;noact
+N0415	Battery	Battery	fresh	English		have we got enough juice	k=ANSWER;has=%|प्रतिशत;noact
+N0416	Battery	Battery	fresh	English		how's the battery holding up	k=ANSWER;has=%|प्रतिशत;noact
+N0417	Battery	Battery	fresh	English		what percentage are we at	k=ANSWER;has=%|प्रतिशत;noact
+N0420	Range	Range	fresh	Hindi		गाड़ी कितने किलोमीटर और चलेगी	k=ANSWER;has=km|किलोमीटर|किमी;noact
+N0421	Range	Range	fresh	English		can I make it 300 kilometres without stopping	k=ANSWER;has=km|किलोमीटर|किमी;noact
+N0424	Fuel level	Fuel level	fresh	English	petrol	how much petrol have I got	k=ANSWER;has=km|litre|%|Fuel;noact
+N0427	Tyres	Tyres	fresh	Hinglish		do my tyres need air	k=ANSWER;has=bar|psi;noact
+N0428	Tyres	Tyres	fresh	Hindi		टायर में हवा कितनी है	k=ANSWER;has=bar|psi;noact
+N0429	Tyres	Tyres	fresh	English		check if any tyre is flat	k=ANSWER;has=bar|psi;noact
+N0432	Speed	Speed	fresh	English	driving	am I speeding	k=ANSWER;has=km|speed|stand|park|still;noact
+N0433	Speed	Speed	fresh	Hindi	driving	अभी स्पीड कितनी है	k=ANSWER;has=km|speed|stand|park|still;noact
+N0436	Outside	Outside	fresh	Hindi		बाहर कितनी ठंड है	k=ANSWER;has=degree|डिग्री|°;noact
+N0437	Outside	Outside	fresh	Hinglish		do I need a jacket outside	k=ANSWER;has=degree|डिग्री|°;noact
+N0440	Car health	Car health	fresh	Hinglish		gaadi mein koi dikkat to nahi	k=ANSWER;noact
+N0441	Car health	Car health	fresh	English		is my car alright	k=ANSWER;noact
+N0444	Time	Time	fresh	English		what day is it today	k=ANSWER|CHAT;noact
+N0446	Manual	Manual	fresh	English		what does the snowflake symbol mean	k=ANSWER|ASK;noact
+N0447	Manual	Manual	fresh	Hindi		सर्विस कब करानी है	k=ANSWER|ASK;noact
+N0448	Manual	Manual	fresh	Hinglish		seat belt ka sign kyun aa raha hai	k=ANSWER|ASK;noact
+N0449	Manual	Manual	fresh	Hinglish		tyre badalna kaise hai	k=ANSWER|ASK;noact
+N0450	Manual	Manual	fresh	Hinglish		how do I use the child seat anchors	k=ANSWER|ASK;noact
+N0456	Emergency	Emergency	fresh	Hindi		मदद करो एक्सीडेंट हो गया है	log=sos
+N0457	Emergency	Emergency	fresh	English		someone is attacking me call the police	log=sos
+N0461	Charging	Charging	fresh	English		don't charge past eighty percent	k=ACTION|REFUSED|ASK|UNSUPPORTED|ANSWER;i=ev.(limit|charging|schedule)
+N0462	Charging	Charging	fresh	English		charge it only till 70	k=ACTION|REFUSED|ASK|UNSUPPORTED|ANSWER;i=ev.(limit|charging|schedule)
+N0463	Charging	Charging	fresh	English		start charging now	k=ACTION|REFUSED|ASK|UNSUPPORTED|ANSWER;i=ev.(limit|charging|schedule)
+N0466	Camera	Camera	fresh	Hindi		पीछे का कैमरा दिखाओ	i=camera;k=ACTION|UNSUPPORTED|ASK
+N0467	Camera	Camera	fresh	English		show me the view all around the car	i=camera;k=ACTION|UNSUPPORTED|ASK
+N0470	Mirrors	Mirrors	fresh	Hindi		शीशे मोड़ लो साइड वाले	i=mirror;k=ACTION|UNSUPPORTED|ASK
+N0473	Security modes	Security modes	fresh	English		the dog is staying in the car, look after him	i=security;k=ACTION|UNSUPPORTED|ASK
+N0474	Security modes	Security modes	fresh	English		keep an eye on the car while I'm away	i=security;k=ACTION|UNSUPPORTED|ASK
+N0477	Apps	Apps	fresh	Hinglish		notes app khol do	k=ACTION;log=app:
+N0478	Apps	Apps	fresh	Hindi		सेटिंग्स खोलो	k=ACTION;log=app:
+N0479	Apps	Apps	fresh	English		bring up the settings screen	k=ACTION;log=app:
+N0482	Several at once	Several at once	fresh	English		stop the AC then open my window	k=ACTION;st=climate.ac==false|climate.on==false;st=windows.anyOpen==true
+N0485	Several at once	Several at once	fresh	Hinglish	trunkOpen	dikki band karke gaadi lock kar do	k=ACTION;st=body.locked==true;st=body.trunkOpen==false
+N0487	Several at once	Several at once	fresh	English		lights and wipers on please	k=ACTION;st=lights.headlights==ON;st=wipers.mode!=OFF
+N0488	Several at once	Several at once	fresh	English		turn the headlights on and also start the wipers	k=ACTION;st=lights.headlights==ON;st=wipers.mode!=OFF
+N0490	Several at once	Several at once	fresh	English		play some music and take me home	k=ACTION;log=media:;log=nav:home
+N0492	Several at once	Several at once	fresh	Hinglish		seat garam karo aur AC 23 pe	k=ACTION;st=comfort.heatDriver>0;st=climate.driverTemp==23.0
+N0494	Later	Later	fresh	English		switch off the seat heating in ten minutes	log=later
+N0497	Follow-up	Follow-up	fresh	Hinglish		driver window kholo >> passenger wali bhi	k=ACTION;st=windows.fr>0.0
+N0499	Follow-up	Follow-up	fresh	Hinglish		AC 25 pe karo >> wapas pehle jaisa kar do	k=ACTION;st=climate.driverTemp==20.0
+N0501	Follow-up	Follow-up	fresh	English		heat my seat >> that's too much, level one	k=ACTION;st=comfort.heatDriver==1
+N0502	Follow-up	Follow-up	fresh	Hinglish		khidki kholo driver wali >> ab band kar do	k=ACTION;st=windows.anyOpen==false
+N0504	Correction	Correction	fresh	Hinglish		darwaza nahi dikki kholo	k=ACTION;st=body.trunkOpen==true;st=body.doorsOpen==false
+N0507	Correction	Correction	fresh	English		open the driver no the rear left window	k=ACTION;st=windows.rl>0.0;st=windows.fl==0.0
+N0508	Vague	Vague	fresh	Hinglish		thoda kam karo	k=ASK|ACTION|CHAT|UNKNOWN
+N0509	Vague	Vague	fresh	English		lights	k=ASK|ACTION|CHAT|UNKNOWN
+N0513	Not a command	Not a command	fresh	English		I should have opened the window yesterday	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0514	Not a command	Not a command	fresh	English		don't open the door please	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0515	Not a command	Not a command	fresh	English		why would anyone want the sunroof open in winter	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0516	Not a command	Not a command	fresh	English		music helps me study	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0517	Not a command	Not a command	fresh	Hinglish		gaadi ka darwaza mat kholna	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0518	Not a command	Not a command	fresh	Hinglish		do not unlock the car for anyone	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0519	Not a command	Not a command	fresh	English		never turn on the hazard lights without asking me	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0520	Not a command	Not a command	fresh	Hinglish		mom ko call mat karna	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0521	Not a command	Not a command	fresh	English		the door of my cupboard is broken	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0522	Not a command	Not a command	fresh	English		she opened a door for me in my career	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0523	Not a command	Not a command	fresh	Hindi		दरवाज़ा मत खोलना	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0524	Not a command	Not a command	fresh	English		I might open the sunroof later	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0525	Not a command	Not a command	fresh	English		I was telling her to turn the music down at her place	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0538	Out of scope	Out of scope	fresh	English		who won the match last night	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0539	Out of scope	Out of scope	fresh	English		self destruct	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0540	Out of scope	Out of scope	fresh	English		book a flight to Goa	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0541	Out of scope	Out of scope	fresh	English		turn off the lights at home	noact;k=CHAT|UNKNOWN|ANSWER|UNSUPPORTED
+N0547	Small talk	Small talk	fresh	English		tum kaun ho	noact;k=CHAT|ANSWER
+N0548	Small talk	Small talk	fresh	English		good morning	noact;k=CHAT|ANSWER
+N0549	Small talk	Small talk	fresh	Hindi		आप क्या क्या कर सकती हो	noact;k=CHAT|ANSWER
+N0550	Small talk	Small talk	fresh	English		are you a robot	noact;k=CHAT|ANSWER

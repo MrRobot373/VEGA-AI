@@ -8,7 +8,7 @@
      ./gradlew :gemvoice:test --rerun --tests '*IntentModelDump*'
    (the app's own Kotlin code computes the features, so training sees exactly what the device sees)
 3. python3 gemvoice/qa/train_intent.py features.tsv gemvoice/src/main/resources/nlu/intent-model.bin
-   To measure instead of ship: --hold 0 (or 1, 2) leaves that group out of training and scores it.
+   To measure instead of ship: --hold 0 (or 1, 2) leaves those groups ("lab|0", "say|0") out and scores them.
 
 About a minute. Needs numpy and scipy (training only; the app reads the result with plain Kotlin).
 """
@@ -38,8 +38,8 @@ for line in open(args.features, encoding="utf-8"):
     if len(p) < 3 or not p[2].strip() or p[0].startswith("sim.") or p[0] in INTERNAL:
         continue
     feats = sorted({int(x) % DIM for x in p[2].split()})
-    if args.hold is not None and p[1].split("+")[0] == "lab|" + args.hold:
-        held.append((p[0], "+d" in p[1], feats))
+    if args.hold is not None and p[1].split("+")[0].endswith("|" + args.hold):
+        held.append((p[0], (p[1].split("|")[0], "+d" in p[1]), feats))
     else:
         train.append((p[0], feats))
 classes = sorted({c for c, _ in train})
@@ -69,7 +69,7 @@ for epoch in range(args.epochs):
         q = P.sum(0) / len(B) * 8; Gb += q * q; b -= rate * .3 * q / np.sqrt(Gb)
     print(f"round {epoch + 1}: loss {loss / len(order):.3f}, right on training {right / len(order):.3f}, {time.time() - start:.0f} s", flush=True)
 
-for copy in (False, True) if held else ():
+for copy in sorted({d for _, d, _ in held}):
     score = []
     for c, d, feats in held:
         if d != copy or c not in index:
@@ -77,7 +77,7 @@ for copy in (False, True) if held else ():
         z = W[[column[x] for x in feats if column[x] >= 0]].sum(0) / np.sqrt(max(1, len(feats))) + b
         z = np.exp(z - z.max()); z /= z.sum(); score.append((z.max(), z.argmax() == index[c]))
     s = np.array(score, float); sure = s[:, 0] >= .5
-    print(f"held out, {'Hindi-letter copy' if copy else 'as written'}: {len(s)} sentences, {100 * s[:, 1].mean():.1f}% right; "
+    print(f"held out, {copy[0]}, {'Hindi-letter copy' if copy[1] else 'as written'}: {len(s)} sentences, {100 * s[:, 1].mean():.1f}% right; "
           f"sure of {100 * sure.mean():.0f}%, and right on {100 * s[sure, 1].mean():.1f}% of those")
 
 # Keep the largest weights as one byte each (format GIM2, read by IntentModel.kt).
