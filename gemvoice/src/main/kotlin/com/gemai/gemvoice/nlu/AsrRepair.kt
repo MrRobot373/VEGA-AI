@@ -51,7 +51,7 @@ object AsrRepair {
     fun fix(text: String): String {
         if (!enabled || !Text.hasDevanagari(text)) return text
         // Only repaired words change; everything else (case, punctuation, a message's own words) stays as said.
-        val w = text.trim().split(Regex("\\s+")).toMutableList()
+        val w = PASSENGER_SIDE.replace(text.trim(), "$1पैसेंजर $2").split(Regex("\\s+")).toMutableList()
         fun core(s: String) = Text.fold(s).trim(',', '।', '.', '!', '?', '"', '\'')
         val before = w.toList()
         // "ए सी", "ए स" → एसी; "ऐसी"/"इसी" next to a climate word: the A/C.
@@ -80,6 +80,8 @@ object AsrRepair {
         return if (w == before) text else w.joinToString(" ")
     }
 
+    /** "एसमज़र साइड", "सोंसर साइड", "एसंज़र वली": the start of "passenger" is often lost. */
+    private val PASSENGER_SIDE = Regex("(^|\\s)(?!पैसें)\\S{0,4}(?:ं|म|न|ां)(?:ज|ज़|ज\\u093c)र्?व?\\s+((?:साइड|साइट|साइक|सीट|विंडो|विंदो|विंदू|खिड़की|वाली|वली|वाला|वला)(?=\\s|$))")
     private val HINDI_ENDING = Regex("(?:ाएं|ाएँ|ाओ|ाना|ानी|ाने|ेगा|ेगी|ेंगे|िए|िये|ियां|ियों|ाइए|ाइये|ता|ती|ते|ें|ों|कर)$")
     /** Car words that a recogniser tends to split in two. */
     private val MERGE_OK = setOf("wiper", "wipers", "sunroof", "unlock", "headlights", "hazard", "music", "message", "defrost", "temperature")

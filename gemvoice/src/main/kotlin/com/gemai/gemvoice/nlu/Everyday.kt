@@ -19,6 +19,10 @@ object Everyday {
         "\\b(?:condensation|moisture|mist) (?=(?:on|off|from)\\b)" to "fog ", "\\bmy (?:toes|soles|ankles)\\b" to "my feet",
         "\\b(?:bum|bun|bottom|butt|seat) warmers?\\b" to "seat heating",
         "\\bparty lights?\\b" to "mood light",
+        // "Put on some Arijit Singh": a name or a kind of music, unless it is something the car itself puts on.
+        "^((?:please |can you |could you |gem,? )*)(?:put|throw|stick) on (?:some |a bit of |a little |a few )(?!(?:\\w+ )?(?:lights?|lighting|lamps?|heat\\w*|warmth|air|ac|a/c|cool\\w*|fan|speed|weight|wipers?|weather|clothes|make ?up|shoes|coffee|tea|brakes?|glass\\w*|music|songs?|tunes?|gaan[ae]|sunscreen|volume)\\b)(?=\\S)" to "$1play some ",
+        // Heard so by the offline ears: "passenger side", "in dus minute".
+        "\\b(?:sonsor|sunser|sanser|sanjar|pasinjar) (?=(?:side|site|seat|window|khidki|wal[aei])\\b)" to "passenger ", "\\b(?:dust|thus|dus|das) (?=minutes?\\b)" to "10 ",
         "\\btake the (?:chill|cold|edge) off(?: (?:a (?:bit|little)|in here))*" to "make it a bit warmer",
         "\\bthe other front seat\\b" to "the passenger seat",
         "\\b(?:bagal|bagl|side) ?wal[aei] (?=khidki|window|seat|sheesha|shisha)" to "passenger ", "बगल वाल[ाीे] (?=खिड़की|खिडकी|सीट|शीशा|शीशे)" to "पैसेंजर ",
@@ -34,6 +38,12 @@ object Everyday {
 
     /** The whole sentence says it, in whatever words come around it. */
     private val WHOLE: List<Pair<Regex, String>> = listOf(
+        // Children and the rear windows or doors: to stop them is to lock, to let them is to unlock.
+        "^(?:please )?(?:stop|prevent|block|keep|don'?t let|do not let|never let|don'?t allow|make sure) (?:my |the |our |mere |meri |hamare )?(?:kids?|child|children|baby|babies|toddlers?|son|daughter|little ones?|bachch?(?:on|o|e|a|i)|bacho+n?|bacche|baccho+n?) (?:can'?t |cannot |don'?t |do not )?(?:from )?(?:\\w+ ){0,6}?(?:windows?|khidk\\w+)\\b.*$" to "turn on the window lock",
+        "^(?:please )?(?:stop|prevent|block|keep|don'?t let|do not let|never let|don'?t allow|make sure) (?:my |the |our |mere |meri |hamare )?(?:kids?|child|children|baby|babies|toddlers?|son|daughter|little ones?|bachch?(?:on|o|e|a|i)|bacho+n?|bacche|baccho+n?) (?:can'?t |cannot |don'?t |do not )?(?:from )?(?:\\w+ ){0,6}?(?:doors?|darwa+z\\w*)\\b.*$" to "turn on the child lock",
+        "^(?:please )?(?:let|allow) (?:my |the |our |mere |meri |hamare )?(?:kids?|child|children|baby|babies|toddlers?|son|daughter|little ones?|bachch?(?:on|o|e|a|i)|bacho+n?|bacche|baccho+n?) (?:to )?(?:use|open|close|operate|control|play with|work) (?:\\w+ ){0,4}?windows?\\b(?: (?:buttons?|switch(?:es)?|controls?|too|again|now|themselves))*$" to "turn off the window lock",
+        "^(?:my |the |our |mere |meri |hamare )?(?:kids?|child|children|baby|babies|toddlers?|son|daughter|little ones?|bachch?(?:on|o|e|a|i)|bacho+n?|bacche|baccho+n?) ko (?:peeche (?:ki|wali) )?khidk\\w+ (?:ke button )?\\w+ (?:mat|na) d(?:o|ena|ijiye|ijiyega)$" to "turn on the window lock", "^(?:मेरे |हमारे )?बच्च\\S+ को (?:पीछे की )?खिड\\S+ \\S+ (?:मत|ना|न) द(?:ो|ेना|ीजिए)$" to "विंडो लॉक चालू करो",
+        "^(?:my |the |our |mere |meri |hamare )?(?:kids?|child|children|baby|babies|toddlers?|son|daughter|little ones?|bachch?(?:on|o|e|a|i)|bacho+n?|bacche|baccho+n?) ko darwa+z\\w* \\w+ (?:mat|na) d(?:o|ena|ijiye|ijiyega)$" to "turn on the child lock", "^(?:मेरे |हमारे )?बच्च\\S+ को दरवाज\\S+ \\S+ (?:मत|ना|न) द(?:ो|ेना|ीजिए)$" to "चाइल्ड लॉक चालू करो",
         // "No need for the hazards any more", "I don't need the air conditioning any longer"
         "^(?:there'?s |there is )?no (?:more )?need (?:for|of) $THE(.+?)(?: any ?(?:more|longer)| now)?$" to "turn off the $1",
         "^(?:i|we) (?:don'?t|do not|no longer) (?:need|want) $THE(ac|air ?con(?:ditioning|ditioner)?|fan|heat(?:er|ing)?|seat heating|hazards?(?: lights?)?|(?:head|fog|reading|mood)? ?lights?|wipers?|music|defrost(?:er)?)(?: on)?(?: any ?(?:more|longer)| now| running)?$" to "turn off the $1",

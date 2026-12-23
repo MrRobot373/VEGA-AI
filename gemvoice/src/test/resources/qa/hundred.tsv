@@ -1,0 +1,101 @@
+n	feature	lang	car	setup	say	check	want
+1	Doors and locks	English	EV		could you pop the boot for me	body.trunkOpen=true	Boot opens
+2	Doors and locks	Hinglish	EV		aage wala bonnet khol do	body.frunkOpen=true	Front boot opens
+3	Doors and locks	Hindi	EV	unlock the car	गाड़ी लॉक कर दो	body.locked=true	Car locks
+4	Doors and locks	English	EV		let my friends in, unlock everything	body.locked=false	Car unlocks
+5	Doors and locks	Hinglish	EV		peeche ka left darwaza kholo	body.openDoors~REAR_LEFT	Rear left door opens, no other
+6	Doors and locks	English	EV	open the boot	you can shut the boot now	body.trunkOpen=false	Boot closes
+7	Doors and locks	Hinglish	EV		bachchon wala lock laga do	childLock=true	Child lock on
+8	Doors and locks	English	EV		stop the kids from using the rear window buttons	set.windowLock=true	Window lock on
+9	Doors and locks	English	EV		open the glove compartment	set.glovebox=true	Glovebox opens
+10	Doors and locks	English	EV		don't lock the car by itself when I walk away	set.walkAway=false	Walk-away lock off
+11	Sunroof	Hindi	EV		सनरूफ खोल दीजिए	body.sunroofOpen=true	Sunroof opens
+12	Sunroof	Hinglish	EV	open the sunroof	upar wala sheesha band kar do	body.sunroofOpen=false	Sunroof closes
+13	Windows	Hinglish	EV		meri khidki thodi si neeche karo	windows.fl>0 ; windows.fl<1 ; windows.fr=0	Driver's window opens a little
+14	Windows	English	EV	open all the windows	roll everything up please	windows.anyOpen=false	All windows close
+15	Windows	Hindi	EV		पीछे की दोनों खिड़कियाँ खोलो	windows.rl>0 ; windows.rr>0 ; windows.fl=0	Both rear windows open
+16	Windows	English	EV		set the passenger window to 30 percent	windows.fr=0.3	Passenger window 30% open
+17	Windows	Hinglish	EV	open the driver window	khidkiyan khuli hain kya	kind=ANSWER ; say~driver ; windows.fl>0	Says which are open, moves nothing
+18	Mirrors	English	EV		tuck the mirrors in	set.foldMirrors=true	Mirrors fold
+19	Mirrors	Hindi	EV	fold the mirrors	साइड मिरर वापस खोल दो	set.foldMirrors=false	Mirrors unfold
+20	Outside lights	Hinglish	EV		headlight jala do	lights.headlights=ON	Headlights on
+21	Outside lights	English	EV		flick on the high beam	lights.highBeam=true	High beam on
+22	Outside lights	Hindi	EV		हैज़र्ड लाइट चालू करो	lights.hazard=true	Hazard lights on
+23	Outside lights	English	EV		front fog lamps on please	set.frontFog=true	Front fog lights on
+24	Outside lights	Hinglish	EV	turn on the headlights	headlights ko auto pe rakho	lights.headlights=AUTO	Headlights automatic
+25	Wipers	English	EV		it's pouring, wipers at full speed	wipers.mode=HIGH	Wipers fast
+26	Wipers	Hindi	EV	turn on the wipers	बारिश रुक गई, वाइपर बंद कर दो	wipers.mode=OFF	Wipers off
+27	Wipers	Hinglish	EV		saamne ka sheesha dho do	wipers.washEvents>0	Windscreen washed
+28	Cabin lights	English	EV		make the ambient lighting purple	mood.on=true ; say~purple	Mood light purple
+29	Cabin lights	Hinglish	EV		chhat wali light jala do	set.domeLights=On	Cabin light on
+30	Cabin lights	English	EV	turn on the ambient light	kill the mood lighting	mood.on=false	Mood light off
+31	Climate	English	EV		set it to 23 degrees	climate.driverTemp=23	23 degrees
+32	Climate	Hindi	EV		एसी बंद कर दो	climate.ac=false	A/C off
+33	Climate	Hinglish	EV		pankha full kar do	climate.fan=3	Fan at the highest speed
+34	Climate	English	EV		I'm freezing back here	climate.driverTemp>20	Warmer
+35	Climate	Hinglish	EV		bahut garmi hai yaar	climate.driverTemp<20	Cooler
+36	Climate	English	EV		clear the fog on the windscreen	climate.frontDefrost=true	Front defrost on
+37	Climate	Hindi	EV		पीछे वाले शीशे की धुंध हटाओ	climate.rearDefrost=true	Rear defrost on
+38	Climate	Hinglish	EV		bahar ki hawa andar mat aane do	climate.recirculate=true	Recirculation on
+39	Climate	English	EV		blow the air at my feet	comfort.airFeet=true	Air to the feet
+40	Climate	Hinglish	EV		passenger side ka temperature 24 karo	climate.passengerTemp=24 ; climate.driverTemp=20	Passenger 24, driver unchanged
+41	Climate	Hindi	EV		क्लाइमेट को ऑटो पर कर दो	comfort.auto=true	Auto climate on
+42	Climate	English	EV		how cold is it outside	kind=ANSWER ; say~17	Says 17 degrees
+43	Seats and steering	English	EV		warm up my seat	comfort.heatDriver>0	Driver seat heating on
+44	Seats and steering	Hinglish	EV		passenger seat ki heating level 2 karo	comfort.heatPassenger=2	Passenger seat heat 2
+45	Seats and steering	Hindi	EV		मेरी सीट ठंडी करो	comfort.ventDriver>0	Driver seat cooling on
+46	Seats and steering	English	EV		slide my seat back a little	seats.driverPosition<0	Seat moves back
+47	Seats and steering	Hinglish	EV		seat ko thoda lita do	seats.driverRecline!=0	Backrest reclines
+48	Seats and steering	English	EV		save this seating position as number one	say~memory 1	Seat memory 1 saved
+49	Seats and steering	Hinglish	EV		steering garam karo, haath thande hain	comfort.steeringHeat=true	Steering heating on
+50	Battery and charging	Hinglish	EV		battery kitni bachi hai	kind=ANSWER ; say~100	Says 100%
+51	Battery and charging	English	EV		how far can I go on this charge	kind=ANSWER ; say~440	Says 440 km
+52	Battery and charging	English	EV		cap the charging at 80	energy.chargeLimit=80	Charge limit 80%
+53	Battery and charging	Hindi	EV		चार्जिंग पोर्ट खोलो	body.chargePortOpen=true	Charge port opens
+54	Battery and charging	Hinglish	EV		abhi charge ho rahi hai kya	kind=ANSWER ; say~not	Says it isn't charging
+55	Petrol and hybrid cars	Hinglish	PETROL		petrol kitna bacha hai	kind=ANSWER ; say~litre|%	Says the fuel level
+56	Petrol and hybrid cars	English	PETROL		take me to a petrol pump	log~nav:fuel	Goes to a petrol pump
+57	Petrol and hybrid cars	English	PETROL		what engine oil does it need	kind=ANSWER ; say~[0-9]W	Names the oil grade
+58	Petrol and hybrid cars	English	EV		what engine oil does it need	say~electric	Says it has no engine
+59	Petrol and hybrid cars	English	HYBRID		how much fuel is left	kind=ANSWER ; say~litre|%	Says the fuel level
+60	Car status	English	EV		check my tyre pressure	kind=ANSWER ; say~2.97|3.0	Reads the pressures
+61	Car status	Hinglish	EV		gaadi mein koi dikkat toh nahi	kind=ANSWER ; still	Reports warnings, changes nothing
+62	Car status	English	EV		is everyone buckled up	kind=ANSWER ; say~buckled|belt	Seat belt status
+63	Car status	Hindi	DRIVING		अभी हमारी स्पीड कितनी है	kind=ANSWER ; say~50	Says 50 km/h
+64	Car status	English	EV		is the car locked	kind=ANSWER ; say~locked ; still	Says locked, changes nothing
+65	Owner's manual	English	EV		how do I change a flat tyre	kind=ANSWER ; say~tyre|kit|jack|triangle	Explains from the manual
+66	Owner's manual	Hinglish	EV		brake fluid kaunsa daalna hai	kind=ANSWER ; say~DOT	Names the brake fluid
+67	Music	English	EV		put on some Arijit Singh	log~arijit	Plays Arijit Singh
+68	Music	Hinglish	EV	play music	gaana rok do	log~media:pause	Music pauses
+69	Music	Hindi	EV		अगला गाना लगाओ	log~media:next	Next song
+70	Music	English	EV		crank up the volume	vol>50	Louder
+71	Music	Hinglish	EV		volume 30 karo	vol=30	Volume 30
+72	Music	English	EV		what song is this	say~Mount Fuji ; still	Names the song
+73	Music	Hinglish	EV		ye gaana mujhe pasand hai, save kar lo	log~media:like	Song liked
+74	Music	English	EV		skip ahead 30 seconds	log~seek	Song jumps 30 s
+75	Music	English	EV		give me more bass	kind=UNSUPPORTED ; say~bass ; still	Honest: can't, and offers what it can
+76	Navigation	Hinglish	EV		chalo ghar chalte hain	log~nav:home	Route home
+77	Navigation	English	EV		navigate to India Gate	log~india gate	Route to India Gate
+78	Navigation	Hindi	EV		पास में कोई अच्छा रेस्टोरेंट ढूँढो	log~food|restaurant|रेस्टोरेंट	Restaurants nearby
+79	Navigation	English	EV	take me home	cancel the route	log~nav:stop	Navigation ends
+80	Navigation	Hinglish	EV		sabse paas ka ATM dikhao	log~atm	ATMs nearby
+81	Navigation	English	EV		I need to charge the car soon, find me a place	log~nav:charge	Charging stations
+82	Calls and messages	English	EV		ring Priya	log~call:Priya Mehta	Calls Priya
+83	Calls and messages	Hinglish	EV		Rahul ko message karo ki main late ho jaunga	log~send:Rahul Verma	Sends Rahul the message
+84	Calls and messages	Hindi	EV		मेरे मैसेज पढ़कर सुनाओ	say~Priya ; kind=ANSWER	Reads messages
+85	Calls and messages	English	EV	call Mom	hang up	log~hangup	Call ends
+86	Emergency	English	EV		call an ambulance	log~sos	SOS starts
+87	Notes and calendar	English	EV		remind me to pick up milk at 7 pm	log~milk@2026-12-07T19:00	Reminder at 7 pm
+88	Notes and calendar	Hinglish	EV		note kar lo parking level 3 pillar B	log~note: ; log~pillar b|पिलर बी	Note saved
+89	Notes and calendar	Hindi	EV		आज मेरे कैलेंडर में क्या है	kind=ANSWER ; say~Design review	Reads appointments
+90	Security and modes	Hinglish	EV		sentry mode chalu karo	set.sentry=true	Sentry mode on
+91	Security and modes	English	EV		I'm driving into the car wash, get it ready	set.washMode=true	Car wash mode on
+92	Security and modes	Hindi	EV		मेरा कुत्ता गाड़ी में रहेगा, डॉग मोड चालू करो	say~pet|dog	Pet mode on
+93	Screen and cameras	English	EV		show me what's behind the car	say~camera|rear	Rear camera
+94	Screen and cameras	Hindi	EV		स्क्रीन की रोशनी कम करो	set.brightness<80	Screen dimmer
+95	Screen and cameras	English	EV		switch the display to light mode	set.appearance=Light	Light theme
+96	Conversation	English	EV		turn off the AC and open my window	climate.ac=false ; windows.fl>0	Both are done
+97	Conversation	Hinglish	EV	open the driver window	passenger wali bhi	windows.fr>0	Understands "the passenger one too"
+98	Conversation	English	EV	set the temperature to 25	no, undo that	climate.driverTemp=20	Goes back to 20
+99	Conversation	English	EV		in 10 minutes turn off the AC	log~later:600s ; climate.ac=true	Done later, not now
+100	Conversation	English	EV		open the sunroof, actually no, leave it	body.sunroofOpen=false	Nothing opens

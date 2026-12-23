@@ -462,6 +462,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (CAL_ADD.containsMatchIn(Text.fold(raw)) && !isQuestion(raw, tokens)) return calendarAdd(raw)
         if (CALENDAR.containsMatchIn(Text.fold(raw)) && !Regex("charg|चार्ज").containsMatchIn(Text.fold(raw)) && !MESSAGING.containsMatchIn(Text.fold(raw)) && !Regex("\\b(?:remind|reminder|yaad|note|notes)\\b|याद|नोट").containsMatchIn(Text.fold(raw)) && !Regex("\\b(?:app|screen)\\b|ऐप|स्क्रीन").containsMatchIn(Text.fold(raw))) return agenda()
         chargeOrService(raw)?.let { return it }
+        if (!PLAY_FIRST.containsMatchIn(raw.trim()) && !isQuestion(raw, tokens) && tokens.size <= 9 && TONE_CHANGE.containsMatchIn(Text.fold(raw))) TONE.find(Text.fold(raw))?.let { m ->
+            return execute(Parse(if (m.value.lowercase() in setOf("bass", "बेस")) "media.bass.set" else "media.treble.set", confidence = 1.0, source = "rules", lang = lang, text = raw), raw, tokens) }
+        // Only a CNG car has a gas pressure; anywhere else "the pressure" is the tyres'.
+        if (env.powertrain != "CNG" && PRESSURE.containsMatchIn(Text.fold(raw)) && nlu.parse(raw).intent.startsWith("cng.")) return execute(Parse("status.tpms.get", confidence = 1.0, source = "rules", lang = lang, text = raw), raw, tokens)
         if (!PLAY_FIRST.containsMatchIn(raw.trim())) manualTalk(raw)?.let { return it }
         fineReading(raw, tokens)?.let { return it }
         // "Is there any other way to get there?": asked, but there is something to show.
@@ -660,6 +664,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     /** Dictated, quoted or searched for: these words aren't the driver's own ("tell Mom I'm not breathing well", "play Die for You"). */
     private val SOMEONES_WORDS = Regex("^(?:please |gem |hey )*(?:send|message|text|whatsapp|msg|tell (?!me\\b|us\\b)|note|remind|search|play|write|reply|add|(?:set|make|create|take|put)(?: me)?(?: a| an| the)? (?:reminder|note|memo|alarm)|reminder)\\b|\\b(?:yaad dila\\w*|note (?:kar|likh|bana)\\w*|reminder (?:laga|set|bana)\\w*)\\b|नोट|याद दिला|रिमाइंडर|\\b(?:ko|को) (?:message|msg|text|whatsapp|bol\\w*|bata\\w*|likh\\w*|मैसेज|बोल|बता|लिख)|\\b(?:bajao|gaana (?:chala|laga|baja)\\w*)\\b|(?:बजाओ|गाना (?:चला|लगा|सुना))")
     /** Said about something else that only shares a word with a command. */
+    private val PRESSURE = Regex(Text.pattern("^(?!.*\\b(?:cng|gas|cylinder|oil|fuel|brake|boost|turbo|coolant|blood)\\b)(?!.*(?:सीएनजी|गैस|सिलेंडर|ऑयल|ब्रेक)).*(?:\\bpressure\\b|प्रेशर)"), RegexOption.IGNORE_CASE)
     private val EMAIL = Regex("^(?:please |gem |hey )*(?:send|write|check|read) (?:an? |my |me )?e-?mails?\\b", RegexOption.IGNORE_CASE)
     private val WANTED = Regex("\\b(?:remember|save|remind me (?!of\\b)|schedule|next (?:song|track|one|station|gaana))\\b|याद रख")
     private val NOT_ASKED = Regex("\\b(?:we|you|they|i) (?:also )?get to (?:meet|see|know|interact|learn|do|play|have|be|enjoy|spend|hear|watch)\\b|\\b(?:he|she|they) (?:is|are|was|were)\\b.*\\bgo(?:ing)? home\\b|\\bin black and white\\b|\\bnext (?:day|week|month|year|time|image|picture|photo|question|slide|page|morning|door to)\\b(?!.*\\b(?:remind|charge|book|call|meeting|appointment|reminder)\\b)|\\bwhat (?:to do|happens|happened|comes) next\\b|\\b(?:neighbou?r|padosi)\\w*(?:'s)?\\b.*\\b(?:horn|music|dog|car|gaadi)\\b|\\bremind(?:s|ed)? me of\\b|\\b(?:mirror|tiles?|light|door|tap|curtain) (?:for|in) (?:my|the|our) (?:bathroom|washroom|toilet)\\b|^(?:i|we)(?:'ve| have)?(?: just)? (?:finished|had|came from|left|attended|sat through)\\b.*\\bmeetings?\\b|^(?:they|he|she|we|i) (?:locked|unlocked) (?!the car\\b|my car\\b|it\\b)")
@@ -668,6 +673,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private val A_FIRE = Regex(Text.pattern("^(?:help )?(?:there'?s|there is|it'?s|i see|we have) (?:a |an )?fire(?: here| in here| outside| ahead)?[.! ]*$|^fire(?:[ !]+fire)*[.! ]*$|^(?:yahan |yaha )?aag (?:lag (?:gayi|gai|rahi)|hai)(?: hai)?[.! ]*$|^(?:यहां |यहाँ )?आग (?:लग (?:गई|गयी|रही)|है)(?: है)?[.!। ]*$"), RegexOption.IGNORE_CASE)
     private val CALL_OFF = Regex("(?:(?:no|nahi|nahin|please|sorry|wait|stop|cancel|gem|नहीं|मत)[ ,]+)*(?:cancel(?: (?:it|that|sos|the call))?|stop(?: (?:it|that|sos))?|no|don'?t(?: call)?|do not(?: call)?|abort|false alarm|by mistake|never ?mind|ruko|ruk jao|mat karo|nahi|nahin|band karo|rehne do|i'?m (?:fine|okay|ok)|we'?re (?:fine|okay)|रुको|रुक जाओ|मत करो|नहीं|बंद करो|कैंसल(?: करो)?|रहने दो|गलती से)(?: (?:please|gem|yaar|now))*", RegexOption.IGNORE_CASE)
     private val SAYS_NO = Regex("(?:no|nope|nah|not now|no thanks|no thank you|leave it|don'?t|nahi|nahin|nai|rehne do|नहीं|रहने दो|मत करो)(?:[ ,]+(?:thanks|thank you|please|gem|yaar|नहीं|nahi))*", RegexOption.IGNORE_CASE)
+    private val TO_SOMETHING = Regex(Text.pattern("\\b(?:to|tu|percent|per ?cent)\\b(?! (?:close|open|the|me|a|be)\\b)|(?:^|\\s)(?:टू|परसेंट|प्रतिशत)(?=\\s)"), RegexOption.IGNORE_CASE)
+    private val HALFWAY = Regex(Text.pattern("\\b(?:half|halfway|mid|middle|aadh[aie]|adh[aie]|partly|partially|part|crack|bit|little|tho[dr][aie])\\b|आध|थोड़|हाफ"), RegexOption.IGNORE_CASE)
+    private val HALF_A_TIME = Regex("\\b(?:at|by|for|on)\\s+(?:a\\.?m\\.?|p\\.?m\\.?|o'?clock)(?=\\s|$)", RegexOption.IGNORE_CASE)
+    /** Bass and treble are the head unit's own; "more bass" is not "louder". */
+    private val TONE = Regex(Text.pattern("\\b(bass|treble)\\b|(बेस|ट्रेबल)(?=\\s|$)"), RegexOption.IGNORE_CASE)
+    private val TONE_CHANGE = Regex(Text.pattern("\\b(?:more|less|up|down|boost|increase|decrease|reduce|raise|lower|higher|full|max\\w*|badha\\w*|kam|zyada|jyada|tez|heavy|heavier|extra|deeper|turn|bump)\\b|बढ़ा|कम|ज्यादा|ज़्यादा|तेज"), RegexOption.IGNORE_CASE)
     private val STUFFY = Regex("^(?:gem )?i can'?t breathe|\\bsaans\\b|सांस")
     private val CALLS_OUT = Regex("\\b(?:police|help|madad|bachao|attack\\w*|gun|knife|weapon)\\b(?! station)|पुलिस|मदद|बचाओ|हमला")
     /** An order somewhere in the sentence, in so many words. */
@@ -2317,6 +2328,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val positions = windowPositions(p.zone)
         val (en, hi) = windowName(p.zone)
         if (i == "window.stop") return say("Stopped.", "रोक दिया।", intent = i, screen = "cabin")
+        if (i == "window.set" && percent(p) == null && TO_SOMETHING.containsMatchIn(Text.fold(p.text)) && !HALFWAY.containsMatchIn(Text.fold(p.text))) { pending = Pending.Zone(p.copy(needsZone = false), ttl())
+            return say("How far open? Give me a percentage, like 30.", "कितना खोलूँ? प्रतिशत में बताइए, जैसे 30।", Kind.ASK, intent = i, expect = true) }
         val target: Float = when (i) {
             // "All four windows down" counts windows, not percent.
             "window.open", "window.lower" -> percent(p)?.takeIf { v -> v > 10 || p.quantities.any { it.unit == "percent" } }?.div(100)?.toFloat() ?: 1f
@@ -2372,6 +2385,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "hvac.temp.set" -> {
                 val v = number(p)?.toFloat()
                 if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("What temperature would you like?", "कितना तापमान चाहिए?", Kind.ASK, intent = i, expect = true) }
+                // Two degrees, heard by an ear that isn't sure: more likely "twenty-three" than a wish. Asked, not turned into the coldest setting.
+                else if (unsureHearing && v < 60f && (v < 14f || v > 30f)) { pending = Pending.Zone(p.copy(needsZone = false, quantities = emptyList()), ttl())
+                    say("I can do 15 to 28 degrees. What would you like?", "मैं 15 से 28 डिग्री तक कर सकती हूँ। कितना रखूँ?", Kind.ASK, intent = i, expect = true) }
                 else temp(p.zone, if (v >= 60f) (v - 32f) * 5f / 9f else v)
             }
             "hvac.relative.warmer" -> temp(p.zone ?: "all", cl.driverTemp + 1f)
@@ -2769,6 +2785,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         // Reminders read the whole sentence: Hindi puts the task before the verb ("बिल भरने का रिमाइंडर लगा दो 6 बजे").
         val src = if (p.intent == "note.reminder" && raw.isNotBlank() && !body0.startsWith("wake-up alarm")) reminderWords(raw) else body0
         val (at0, rest) = whenOf(src)
+        // "... at pm": a time was said, but not which.
+        if (at0 == null && HALF_A_TIME.containsMatchIn(Text.fold(src))) { val what = HALF_A_TIME.replace(Text.fold(src), " ").trim()
+            pending = Pending.Note(p.intent, what, ttl()); return say("At what time?", "किस समय?", Kind.ASK, intent = p.intent, expect = true) }
         // No time given: an hour from now, and the reply says so.
         val at = at0 ?: env.now().plusHours(1)
         val text = rest.replace(Regex("^(?:to |about |ki |ke )"), "").replace(Regex("\\b(?:mujhe|yaad dila(?:na|o|do|dena)?|hai|please)\\b|^i (?:need|have|want) to remember (?:to )?|^don'?t let me forget (?:to )?|मुझे|याद दिला\\S*|रिमाइंडर (?:सेट|लगा)\\S*(?: करो| कर दो| दो)?|(?:^| )(?:कि|है|का|की|के)(?= |$)"), " ")
@@ -3010,7 +3029,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val CARRY_ON = Regex("(?:(?:ok|okay|now|ab|alright|please|you can)[ ,]+)*(?:carry on|continue|keep going|go on|resume|go ahead|start (?:it )?again|play (?:it )?again|phir se (?:chalu|chala|shuru|laga|baja)\\w*(?: \\w+){0,2}|(?:wapas |vapas )(?:chalu|chala|laga)\\w*(?: \\w+){0,2}|फिर से (?:चालू|चला|लगा|बजा)\\S*(?: \\S+){0,2})(?: please| now)?")
         private val KIDDING = Regex("\\b(?:just kidding|kidding|only joking|just joking|i was joking|mazaak kar raha|mazak kar raha|मज़ाक)\\b")
         private val DROP_REQUEST = Regex("^(?:please )?(?:never ?mind(?: the| about| that)?|forget (?:about )?(?:the|that|my)|cancel (?:that|this) [a-z ]*(?:request|thing|idea|command)|don'?t|do not|never|mat)\\b")
-        private val MEDIA_WORDS = Regex("\\b(?:play|plays|playing|baja|bajao|bajado|chala|chalao|chalado|laga|lagao|lagado|suna|sunao|listen|music|song|songs|gaana|gaane|gana|gane|geet|track|tracks|album|playlist|artist|radio|podcast|spotify|youtube|jiosaavn|gaana app|resume|unpause|tune|tunes|beats|mix|bhajan|ghazal|qawwali)\\b|बजा|चला|लगा|सुना|गाना|गाने|म्यूज़िक|म्यूजिक|संगीत|प्ले|गीत")
+        private val MEDIA_WORDS = Regex("\\b(?:play|plays|playing|baja|bajao|bajado|chala|chalao|chalado|laga|lagao|lagado|suna|sunao|listen|music|song|songs|gaana|gaane|gana|gane|geet|track|tracks|album|playlist|artist|radio|podcast|spotify|youtube|jiosaavn|gaana app|resume|unpause|tune|tunes|beats|mix|bhajan|ghazal|qawwali)\\b|बजा|चला|लगा|सुना|गाना|गाने|म्यूज़िक|म्यूजिक|संगीत|(?<!स्)प्ले|गीत")
         private val YES_NO = Regex("\\b(?:hai|hain|he)\\s+(?:ya|kya)\\b|\\bya\\s+(?:nahi|nahin|nhi|band|bandh|off|on|khula|khuli|khule|open|closed|lock|locked)\\b|\\b(?:on|off|band|bandh|khula|khuli|khule|chalu|chal raha|chal rahi|locked|unlocked|open|closed)\\s+(?:hai|hain|he|h)(?:\\s+(?:kya|na|ki nahi|ya nahi))?\\s*$|\\b(?:hai|hain) na\\s*$|\\btoh nahi\\b|\\btell me (?:if|whether)\\b|\\bcheck (?:if|whether)\\b|\\bdo you know if\\b|है या|हैं या|या नहीं|या बंद|या ऑफ|या ऑन|(?:चालू|बंद|खुला|खुली|खुले|लॉक|ऑन|ऑफ)\\s+(?:है|हैं)(?:\\s*(?:क्या|ना|न))?\\s*$|^क्या\\s")
         private val DO_IT = Regex("\\b(?:karo|kar do|kardo|kar dijiye|kijiye|kholo|khol do|lagao|chalao|band kar|chalu kar)\\b|करो|कर दो|खोलो|लगाओ|चलाओ")
         /** Reversible actions that are fine to just do when the reading is likely but not certain. */
