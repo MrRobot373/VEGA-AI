@@ -42,6 +42,9 @@ object Normalizer {
     /** Hindi number words in Devanagari, folded (for repairing what a recogniser half-heard). */
     fun hindiNumberWords(): Set<String> = HI_NUM.keys.filter(Text::hasDevanagari).toSet()
 
+    /** "Do number pe save karo", "heating teen pe karo": here even a short word is a number. */
+    private val NUMBER_WORD = setOf("number", "nambar", "no", "नंबर", "नम्बर").map(Text::fold).toSet()
+    private val ON_IT = setOf("pe", "par", "पर", "पे").map(Text::fold).toSet()
     private val UNIT_WORDS: Map<String, String> = buildMap {
         fun p(u: String, vararg w: String) = w.forEach { put(Text.fold(it), u) }
         p("degree", "degree", "degrees", "डिग्री", "digri", "°", "°c", "celsius")
@@ -194,7 +197,7 @@ object Normalizer {
                     val units = next?.let { EN_NUM[it] }
                     if (base in 20..90 && base % 10 == 0 && units != null && units in 1..9) { i++; (base + units).toDouble() } else base.toDouble()
                 }
-                ?: HI_NUM[w]?.takeIf { nextUnit != null || prevIsLevel || (w.length > 3 && w != "saath" && w != "साठ") }?.toDouble()
+                ?: HI_NUM[w]?.takeIf { nextUnit != null || prevIsLevel || next in NUMBER_WORD || next in ON_IT && w != "do" && w != "दो" && w != "ek" && w != "एक" || (w.length > 3 && w != "saath" && w != "साठ") }?.toDouble()
             if (n0 == null && Lexicon.singles[w]?.firstOrNull() == "half") quantities += Quantity(50.0, "percent")
             // "twenty three point five", "22 point 5": one decimal place
             var n1 = n0

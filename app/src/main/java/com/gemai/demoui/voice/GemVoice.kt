@@ -176,7 +176,7 @@ class GemVoice(private val m: Cockpit) {
         override fun addNote(text: String): Boolean { m.addNote(text); m.notesTab = 0; return true }
         override fun removeLastNote(): Boolean { val n = m.notes.firstOrNull() ?: return false; m.deleteNote(n.id); return true }
         override fun removeLastReminder(): Boolean { val r = m.reminders.maxByOrNull { it.id } ?: return false; m.deleteReminder(r.id); return true }
-        override fun contact(spoken: String): String? = m.findContact(spoken)?.name
+        override fun contact(spoken: String): String? = com.gemai.gemvoice.PeopleNames.find(spoken, m.contacts.map { it.name }) ?: m.findContact(spoken)?.name
         override fun call(name: String): Boolean {
             val c = m.findContact(name) ?: return false
             m.startCall(c.name, c.number); return true

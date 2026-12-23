@@ -53,9 +53,9 @@ class QaMatrixTest {
         override fun openApp(name: String): Boolean { log += "app:$name"; return name.lowercase() in setOf("notes", "music", "settings", "phone", "messages", "manual", "maps", "youtube", "spotify") }
         val people = listOf("Mom", "Priya Mehta", "Rahul Verma", "Aarav Sharma")
         override fun contact(spoken: String): String? {
-            val q = spoken.lowercase().replace(Regex("\\b(ko|se|ka|ki|to|the)\\b"), "").trim()
-            val alias = mapOf("माँ" to "mom", "मॉम" to "mom", "mummy" to "mom", "प्रिया" to "priya", "राहुल" to "rahul", "आरव" to "aarav")
-            val k = alias[q] ?: q
+            // As the app does it: by sound and family word first, then by spelling.
+            PeopleNames.find(spoken, people)?.let { return it }
+            val k = spoken.lowercase().replace(Regex("\\b(ko|se|ka|ki|to|the)\\b"), "").trim()
             if (k.isBlank()) return null
             return people.firstOrNull { p -> p.lowercase() == k || p.lowercase().split(' ').any { it == k } || p.lowercase().startsWith(k) }
         }
