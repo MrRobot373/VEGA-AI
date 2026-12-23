@@ -20,7 +20,9 @@ android {
 
     // The offline ear (sherpa-onnx + IndicConformer, Shruti and Parakeet) comes from fetch_ear.sh, not from git.
     sourceSets["main"].assets.srcDir("ear/assets")
-    androidResources { noCompress += listOf("onnx") }
+    // The speech models are compressed (75 MB less to download); they are unpacked once, in the background, at start.
+    // The speech engine's C and C++ interfaces aren't used from Kotlin.
+    packaging { jniLibs { excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so") } }
 
     buildTypes {
         release {
