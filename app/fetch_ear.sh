@@ -3,11 +3,12 @@
 #   sherpa-onnx 2.0.4 (Apache-2.0)                      https://github.com/k2-fsa/sherpa-onnx
 #   AI4Bharat IndicConformer Hindi, CTC int8 (MIT)      https://huggingface.co/daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8
 #   Silero VAD (MIT)                                    https://github.com/snakers4/silero-vad
-#   OpenAI Whisper tiny.en, int8 (MIT)                  https://huggingface.co/csukuangfj/sherpa-onnx-whisper-tiny.en
+#   Udgam Labs Shruti Hindi, int8 (Apache-2.0)          https://huggingface.co/udgamlabs/Shruti-ONNX
+#   NVIDIA Parakeet TDT-CTC 110M, int8 (CC BY 4.0)      https://huggingface.co/nvidia/parakeet-tdt_ctc-110m (k2-fsa's export)
 # Each file is checked against its SHA-256 so a changed upstream file is noticed, not shipped.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-lib="$here/ear/libs"; a="$here/ear/assets/ear"; mkdir -p "$lib" "$a/hi" "$a/en"
+lib="$here/ear/libs"; a="$here/ear/assets/ear"; mkdir -p "$lib" "$a/hi" "$a/en" "$a/mix"
 hf=https://huggingface.co
 get() { # url file sha256
   if [ -s "$2" ] && echo "$3  $2" | sha256sum -c --status; then return; fi
@@ -18,7 +19,23 @@ get https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2
 get "$hf/daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8/resolve/main/model.int8.onnx" "$a/hi/model.int8.onnx" 00da0b531b40ca5e85047d228be4737d3d2b2a7c3b02cb47b43c74a512a7db3e
 get "$hf/daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8/resolve/main/tokens.txt" "$a/hi/tokens.txt" 152e58dc9469feb8f74fb006245616ad7cd91b3f7a5ace72ec53f970db10c981
 get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx "$a/silero_vad.onnx" "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
-get "$hf/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/main/tiny.en-encoder.int8.onnx" "$a/en/tiny.en-encoder.int8.onnx" "0ce578b827c94a961aacb8fa14b02f096504b337e5c94be37c36238cbe3e8bc6"
-get "$hf/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/main/tiny.en-decoder.int8.onnx" "$a/en/tiny.en-decoder.int8.onnx" "06c0e6ff6348d427e51839219d1c886c18cfdf411e629e33f5e1679bff9c1527"
-get "$hf/csukuangfj/sherpa-onnx-whisper-tiny.en/resolve/main/tiny.en-tokens.txt" "$a/en/tiny.en-tokens.txt" "306cd27f03c1a714eca7108e03d66b7dc042abe8c258b44c199a7ed9838dd930"
+get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/preprocess.onnx" "$a/mix/preprocess.onnx" 859b1bac985a6c0a9bff5b0ee520779e5ed14adbdcbe9188c664d3e918fb2203
+get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/encode.onnx" "$a/mix/encode.onnx" 7ea1ff910d43a70463bc1938cc8dc75438df851787de9bd0ada84c9d6e427754
+get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/uncached_decode.onnx" "$a/mix/uncached_decode.onnx" e28312e760ac79dad7e28046ba4dabfb9b1adb6d8b01bef8059bd9c71b5242be
+get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/cached_decode.onnx" "$a/mix/cached_decode.onnx" 5bf4a6cd95a15bea7506f1bc6c159a42c4ef9a8ed3fc1239e66ee19de4e1b0b3
+get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/tokens.txt" "$a/mix/tokens.txt" 7dde32df5c450b1cc7440bd614625d9ba57aaedcb9c6d4dc0e3fedbca2f116c8
+# Parakeet comes as one archive; its files are checked one by one, before and after.
+en="
+0f35509ddeb9b39002fb077d979a9fe74f06eb0bc4dd5c34f512f82e5111d657  encoder.int8.onnx
+f7c331c5504c2e593c76ed22b728e3f554af6c4a383dde862e719ced08b1da19  decoder.int8.onnx
+bf7dff69e9f2cdbe9943d70da358f38b361c115ba0105bae7e908e0d6ec782f6  joiner.int8.onnx
+450e56bd2f036fe5b6aa821865838cc5aa9d8b0106134ce9a9ba0664abe6cd10  tokens.txt"
+if ! (cd "$a/en" && echo "$en" | sed 1d | sha256sum -c --status 2>/dev/null); then
+  get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet_tdt_transducer_110m-en-36000-int8.tar.bz2 "$here/ear/parakeet.tar.bz2" f628312e9fdf8686374cb01a69425c41732529d540860311f16f37cbc32cfe9b
+  t="$(mktemp -d)"; tar xjf "$here/ear/parakeet.tar.bz2" -C "$t"
+  for f in encoder.int8.onnx decoder.int8.onnx joiner.int8.onnx tokens.txt; do mv "$(find "$t" -name "$f" | head -1)" "$a/en/$f"; done
+  rm -rf "$t" "$here/ear/parakeet.tar.bz2"
+  (cd "$a/en" && echo "$en" | sed 1d | sha256sum -c --status) || { echo "checksum mismatch: Parakeet" >&2; exit 1; }
+fi
+rm -f "$a"/en/tiny.en-*          # the English ear of earlier builds
 echo "offline ear ready: $(du -sh "$here/ear" | cut -f1)"

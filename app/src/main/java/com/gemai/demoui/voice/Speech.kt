@@ -45,6 +45,7 @@ class SpeechInput(private val context: Context) {
     /** Set by the controller: which of several transcripts of the same speech makes sense to Gem, and how much. */
     var pick: (List<String>) -> Int = { 0 }
     var sense: (String) -> Double = { 0.0 }
+    var weigh: (List<List<String>>) -> com.gemai.gemvoice.GemBrain.Choice = { com.gemai.gemvoice.GemBrain.Choice(0, 0, false) }
     /** Names and car words the recogniser should expect (Android 13+). */
     var expected: () -> List<String> = { emptyList() }
     /** The last command as every recogniser guessed it, and which guess was used (for the voice log). */
@@ -53,6 +54,7 @@ class SpeechInput(private val context: Context) {
         override fun understood(text: String) = this@SpeechInput.understood(text)
         override fun sense(text: String) = this@SpeechInput.sense(text)
         override fun pick(heard: List<String>) = this@SpeechInput.pick(heard)
+        override fun weigh(ears: List<List<String>>) = this@SpeechInput.weigh(ears)
     }
     /** True when the last final transcript was committed early by [Endpoint] (for the turn timing log). */
     var lastWasEarly = false; private set
@@ -115,7 +117,7 @@ class SpeechInput(private val context: Context) {
             main.post {
                 waitingOffline = false
                 if (_state.value != MicState.WAKE_LISTENING) return@post
-                if (rest != null) { lastEar = "IndicConformer"; lastHeard = null; lastAlternatives = emptyList(); fromOffline = true; _state.value = MicState.PROCESSING; onWake(rest) }
+                if (rest != null) { lastEar = rest.ear; lastHeard = rest; lastAlternatives = rest.alternatives; fromOffline = true; _state.value = MicState.PROCESSING; onWake(rest.text) }
                 // The microphone was busy or gone (another app, a call): try again shortly rather than going deaf.
                 else main.postDelayed({ if (_state.value == MicState.WAKE_LISTENING) listenForWake() }, 2000)
             }

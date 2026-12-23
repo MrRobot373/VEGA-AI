@@ -63,8 +63,8 @@ object Normalizer {
     private val WAKE_NAMES = listOf("gem", "jem", "gym", "jim", "jam", "जेम", "जैम", "जिम")
 
     /** Removes a leading "hey Gem". The regex only runs when the text could contain the name (index build is hot). */
-    private val EDGE_LEAD = Regex("^(?:(?:hmm+|umm*|uhh*|uh|er|erm|ahh*|oh|achha|accha|acha|kindly|matlab|हम्म|उम्म|अच्छा|मतलब|अह|उह)[\\s,]+)+", RegexOption.IGNORE_CASE)
-    private val EDGE_TAIL = Regex("(?:[\\s,]+(?:hmm+|umm*|uhh*|uh|er|erm|haan|han|matlab|yaar|arre|oh|accha yaar|achha yaar|achha|accha|हाँ|हां|उम्म|ओह|अरे|मतलब|यार|अच्छा यार|अच्छा|उह))+[\\s.!?]*$", RegexOption.IGNORE_CASE)
+    private val EDGE_LEAD = Regex("^(?:(?:hmm+|umm*|uhh*|uh|er|erm|ahh*|oh|achha|accha|acha|kindly|matlab|हम्म|ह्म|उम(?:्म?)?|अम(?:्म?)?|अच्छा|मतलब|अह|उह)[\\s,]+)+", RegexOption.IGNORE_CASE)
+    private val EDGE_TAIL = Regex("(?:[\\s,]+(?:hmm+|umm*|uhh*|uh|er|erm|haan|han|matlab|yaar|arre|oh|accha yaar|achha yaar|achha|accha|हाँ|हां|हम्म|ह्म|उम(?:्म?)?|अम(?:्म?)?|ओह|अरे|मतलब|यार|अच्छा यार|अच्छा|उह))+[\\s.!?]*$", RegexOption.IGNORE_CASE)
     /**
      * "DRL band haan", "hmm fan kam karo umm": hesitations at either end are not part of the request (and a trailing
      * "haan" is not a yes). Short answers ("haan", "achha", "haan karo") are left alone.

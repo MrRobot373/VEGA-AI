@@ -46,7 +46,7 @@ def report(d):
     print(f"{len(r)} commands")
     for ear in sorted({x["ear"] for x in r}):
         e = [x for x in r if x["ear"] == ear]
-        wait = [x["wait_ms"] + x["hindi_ms"] + x["english_ms"] + x["engine_ms"] for x in e if x["wait_ms"] >= 0]
+        wait = [x["wait_ms"] + x["hindi_ms"] + x.get("others_ms", x.get("english_ms", 0)) + x["engine_ms"] for x in e if x["wait_ms"] >= 0]
         if wait:
             print(f"  {ear}: {len(e)}, silence to answer {st.median(wait):.0f} ms (slowest {max(wait)} ms)")
         else:

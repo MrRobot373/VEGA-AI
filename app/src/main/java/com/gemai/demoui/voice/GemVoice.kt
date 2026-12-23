@@ -239,6 +239,7 @@ class GemVoice(private val m: Cockpit) {
         input.understood = { t -> brain.confident(t) }
         input.pick = { l -> brain.pick(l) }
         input.sense = { t -> brain.sense(t) }
+        input.weigh = { l -> brain.weigh(l) }
         input.expected = { expectedWords() }
         input.onError = { e ->
             when (e) {
@@ -312,6 +313,8 @@ class GemVoice(private val m: Cockpit) {
         visible = true; heard = text; phase = VoicePhase.THINKING; hideJob?.cancel(); misses = 0
         m.vehicle.hush(false)          // the music stays down until Gem has answered
         brain.unsureHearing = input.fromOffline && text == lastSpoken
+        val h = input.lastHeard?.takeIf { brain.unsureHearing && it.text == text }
+        brain.loneHearing = h?.alone == true; brain.alsoHeard = h?.alternatives.orEmpty()
         val began = android.os.SystemClock.elapsedRealtime()
         val id = ++turnId
         m.viewModelScope.launch {
@@ -376,7 +379,7 @@ class GemVoice(private val m: Cockpit) {
             delay(ms)
             // Not while the driver is mid-conversation with Gem, but not much later than promised either.
             for (i in 1..30) { if (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE) break; delay(1000) }
-            brain.unsureHearing = false
+            brain.unsureHearing = false; brain.loneHearing = false; brain.alsoHeard = emptyList()
             val r = brain.handle(command); m.syncCar()
             if (r.kind == com.gemai.gemvoice.Kind.ACTION) announce("As you asked: ${r.en}", "जैसा आपने कहा था: ${r.hi}")
         }
@@ -392,7 +395,7 @@ class GemVoice(private val m: Cockpit) {
         if (text != lastSpoken) return
         val h = input.lastHeard?.takeIf { it.text == text }
         val j = org.json.JSONObject().put("ear", input.lastEar).put("speech_ms", h?.speechMs ?: -1).put("wait_ms", h?.waitMs ?: -1).put("hindi_ms", h?.hindiMs ?: -1)
-            .put("english_ms", h?.englishMs ?: -1).put("engine_ms", engineMs).put("early", input.lastWasEarly).put("kind", r.kind.name).put("intent", r.intent)
+            .put("others_ms", h?.othersMs ?: -1).put("alone", h?.alone == true).put("engine_ms", engineMs).put("early", input.lastWasEarly).put("kind", r.kind.name).put("intent", r.intent)
         voiceLog.add(j, text, input.lastAlternatives, r.text, h?.pcm)
     }
 
@@ -483,7 +486,7 @@ class GemVoice(private val m: Cockpit) {
         input.offline.failed != null -> "Offline ear failed to load."
         !input.offline.ready -> "Offline ear loading…"
         earMode == EarMode.AUTO -> "Google online, offline ear without a connection. Last: ${input.lastEar}."
-        earMode == EarMode.OFFLINE -> input.lastHeard?.let { "Last: ${it.ear}. End of speech ${it.waitMs} ms, recognising ${it.hindiMs + it.englishMs} ms." } ?: "Offline ear (IndicConformer + Whisper)."
+        earMode == EarMode.OFFLINE -> input.lastHeard?.let { "Last: ${it.ear}. End of speech ${it.waitMs} ms, recognising ${it.hindiMs + it.othersMs} ms." } ?: "Offline ear (IndicConformer, Shruti, Parakeet)."
         else -> "Google only."
     }
 

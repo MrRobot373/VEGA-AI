@@ -513,8 +513,8 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
      * How much sense [text] makes to Gem, 0 to 1: used to pick between what several recognisers (or one recogniser's
      * several guesses) heard. A sentence Gem can act on or answer beats one it can't place.
      */
-    fun sense(text: String): Double {
-        val p = parse(text)
+    fun sense(text: String): Double = sense(text, parse(text))
+    private fun sense(text: String, p: Parse): Double {
         val g = model?.classify(Normalizer.normalize(text))
         return when {
             !p.isUnknown && !p.confirm -> 0.5 + 0.5 * maxOf(p.confidence.coerceAtMost(1.0), g?.p ?: 0.0)
@@ -522,6 +522,16 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
             p.slots["kind"] != null -> 0.2 + 0.2 * (g?.p ?: 0.0)
             else -> 0.6 * (g?.p ?: 0.0)
         }
+    }
+
+    /** One reading of what was said: how much sense it makes, what it asks for, and what else the model hears in it. */
+    class Reading(val sense: Double, val intent: String, val sure: Boolean, private val top: Map<String, Double>) {
+        /** How far this reading backs [other]'s: 1 when it asks for the same. */
+        fun backs(other: Reading): Double = if (sure && intent == other.intent && intent != Parse.UNKNOWN) 1.0 else top[other.intent] ?: 0.0
+    }
+    fun reading(text: String): Reading {
+        val p = parse(text)
+        return Reading(sense(text, p), p.intent, !p.isUnknown && !p.confirm, model?.rank(Normalizer.normalize(text), 6).orEmpty().toMap())
     }
 
     internal fun parseWords(n: Normalized, text: String): Parse {

@@ -18,7 +18,7 @@ android {
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
-    // The offline ear (sherpa-onnx + IndicConformer + Whisper tiny.en) comes from fetch_ear.sh, not from git.
+    // The offline ear (sherpa-onnx + IndicConformer, Shruti and Parakeet) comes from fetch_ear.sh, not from git.
     sourceSets["main"].assets.srcDir("ear/assets")
     androidResources { noCompress += listOf("onnx") }
 
@@ -77,6 +77,6 @@ dependencies {
 val fetchEar by tasks.registering(Exec::class) {
     workingDir = projectDir
     commandLine("bash", "fetch_ear.sh")
-    onlyIf { !file("ear/libs/sherpa-onnx-2.0.4.aar").exists() || !file("ear/assets/ear/hi/model.int8.onnx").exists() || !file("ear/assets/ear/en/tiny.en-decoder.int8.onnx").exists() }
+    onlyIf { !file("ear/libs/sherpa-onnx-2.0.4.aar").exists() || !file("ear/assets/ear/hi/model.int8.onnx").exists() || !file("ear/assets/ear/mix/cached_decode.onnx").exists() || !file("ear/assets/ear/en/encoder.int8.onnx").exists() }
 }
 tasks.named("preBuild") { dependsOn(fetchEar) }
