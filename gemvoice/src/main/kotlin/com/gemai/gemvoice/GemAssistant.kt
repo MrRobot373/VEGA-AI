@@ -39,10 +39,7 @@ class GemAssistant(val brain: GemBrain, private val actions: ActionThread = Acti
     /** A reply that wanted the AI, said without it. */
     private fun settle(r: Reply): Reply {
         if (!r.needsAi) return r
-        if (r.kind != Kind.UNKNOWN) return r.copy(needsAi = false)
-        return r.copy(needsAi = false,
-            en = "I'm not sure about that one. I can control the car, answer questions from the manual, play music, navigate, call or message.",
-            hi = "इसका जवाब मेरे पास नहीं है। मैं गाड़ी कंट्रोल कर सकती हूँ, मैनुअल से जवाब दे सकती हूँ, म्यूज़िक, नेविगेशन, कॉल या मैसेज कर सकती हूँ।")
+        return r.copy(needsAi = false)
     }
 
     fun reset() { brain.reset(); agent()?.reset() }

@@ -191,7 +191,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     fun cancelPending() { pending = null }
     /** True while Gem waits for the answer to its own question (which window? what should I say?). */
     val hasPending: Boolean get() = pending?.let { it.expires >= clock() } ?: false
-    fun isEmergency(text: String): Boolean = Normalizer.stripWake(text).let { isSos(it) }
+    fun isEmergency(text: String): Boolean = Normalizer.stripWake(text).let { isSos(it) || Care.need(Text.fold(it)) != null }
 
     /** The mic button in a message thread: the next thing said becomes the message to [name]. */
     fun dictateTo(name: String, app: String? = null): Reply {
@@ -301,6 +301,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val out = r.copy(lang = lang)
         if (out.intent != "assistant.repeat") lastReply = out
         history.addLast(raw to out.en); while (history.size > 6) history.removeFirst()
+        lost = if (out.kind == Kind.UNKNOWN) lost + 1 else 0
         return out
     }
 
@@ -411,7 +412,18 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             return say("Okay, I won't.", "ठीक है, नहीं करूँगी।", Kind.CHAT, intent = "dialog.negated")
         return null
     }
+    /** Said while SOS counts down: is all of it a "stop"? "He's not breathing" and "please hurry now" are not. */
+    fun callsOffSos(text: String): Boolean = CALL_OFF.matches(Text.fold(Normalizer.stripWake(text)).trim().trimEnd('.', '!', '।'))
+
     private fun turn(raw: String, tokens: List<String>, lang: Lang): Reply {
+        val short = Text.fold(raw).trim().trimEnd('.', '!', '।')
+        // "Cancel!", "stop", "nahi nahi" while the call for help counts down.
+        if (sosTurn >= turnNo - 2 && CALL_OFF.matches(short) && env.cancelSos()) { sosTurn = -10; pending = null; return say("SOS cancelled. Say \"SOS\" any time.", "SOS रद्द कर दिया। ज़रूरत हो तो \"SOS\" कहिए।", Kind.CHAT, intent = "ivi.sos") }
+        // A no from somebody who isn't well is not the end of it.
+        if (SAYS_NO.matches(short)) when (lastReply?.intent) {
+            "safety.talk" -> { pending = Pending.Who("ivi.call", null, null, ttl()); return say("That's alright. They're there whenever you want, day or night: 1 4 4 1 6. Is there someone you trust that I can call instead?", "कोई बात नहीं। जब चाहें, दिन हो या रात: 1 4 4 1 6। क्या कोई अपना है जिसे मैं कॉल कर दूँ?", Kind.ASK, intent = "safety.stay", expect = true) }
+            "safety.drunk" -> { pending = Pending.Suggest(Parse("ivi.nearby", slots = mapOf("place" to "hotel")), ttl()); return say("Okay, but please leave the car here tonight. Shall I find a hotel nearby?", "ठीक है, पर आज गाड़ी यहीं रहने दीजिए। पास में होटल ढूँढूँ?", Kind.ASK, intent = "safety.hotel", expect = true) }
+        }
         pending?.let { p ->
             pending = null
             if (p.expires >= clock()) resolvePending(p, raw, tokens)?.let { return it }
@@ -422,12 +434,26 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             return say("If anyone is hurt or it's serious, stop somewhere safe and get help now. Say yes and I'll call emergency services and text your emergency contact.",
                 "अगर कोई घायल है या हालत गंभीर है, तो सुरक्षित जगह रुकिए और तुरंत मदद लीजिए। हाँ कहिए तो मैं इमरजेंसी सेवा को कॉल और आपके इमरजेंसी कॉन्टैक्ट को मैसेज कर दूँगी।", Kind.ASK, intent = "dialog.ask_help", expect = true)
         }
+        // Somebody's life, health or safety comes before anything else that could be read into the words.
+        val own = !SOMEONES_WORDS.containsMatchIn(Text.fold(raw).trim())
+        if (own) care(raw)?.let { return it }
         emergency(raw)?.let { return it }
         val sent0 = Text.fold(raw)
         if (lastReply?.intent == "ivi.send" && lastReply?.kind == Kind.ACTION && SEND_TALK.matches(sent0.trim().trimEnd('.', '!')))
             return say("It has already been sent, so I can't take it back.".takeIf { Regex("\\b(?:don'?t|do not|no|cancel|stop|mat|nahi)\\b|मत|नहीं").containsMatchIn(sent0) } ?: "It's already on its way.",
                 "मैसेज जा चुका है।", Kind.CHAT, intent = "ivi.send")
         overheating(raw)?.let { return it }
+        // "There is a fire", with nothing more: where, is worth one question.
+        // Just a number, and too high or low for the temperature: of what?
+        if (pending == null && lastAction == null && BARE_NUMBER.matches(sent0.trim())) Normalizer.normalize(raw).quantities.singleOrNull()?.takeIf { it.unit == null && it.value !in 16.0..28.0 }?.let { q ->
+            return say("What should I set to ${q.value.toFloat().fmt()}? The volume, the brightness, a window?", "क्या ${q.value.toFloat().fmt()} पर सेट करूँ? वॉल्यूम, ब्राइटनेस, या खिड़की?", Kind.ASK, intent = "dialog.ask_what", expect = true) }
+        if (own && A_FIRE.containsMatchIn(sent0)) return dialog(Parse("dialog.ask_help"))
+        if (!own && EMAIL.containsMatchIn(sent0)) SmallTalk.notOurs(sent0)?.let { return line(it, raw) }
+        if (own) (SmallTalk.toGem(sent0, seed(raw)) ?: SmallTalk.toGem(Text.fold(spokenRaw), seed(raw)) ?: SmallTalk.notOurs(sent0) ?: SmallTalk.sum(raw) ?: SmallTalk.timeIn(sent0))?.let { return line(it, raw) }
+        if (own && !WANTED.containsMatchIn(sent0) && NOT_ASKED.containsMatchIn(sent0) || A_FAVOURITE.containsMatchIn(sent0) && !OF_MUSIC.containsMatchIn(sent0) || FOOD.containsMatchIn(sent0) && !WANTS_FOOD.containsMatchIn(sent0)) return listening(raw)
+        // A new noise, a smell, a feeling that something is off: what the car itself reports, and somebody to look at it.
+        if (ODD.containsMatchIn(sent0)) { val w = state(Parse("status.warnings.get", lang = lang), raw, tokens); pending = Pending.Suggest(Parse("ivi.nearby", slots = mapOf("place" to "car service center")), ttl())
+            return w.copy(en = "${w.en} But the sensors don't notice everything: if it's new, drive gently and have it checked. Shall I find a service centre?", hi = "${w.hi} पर सेंसर सब कुछ नहीं पकड़ते: अगर नया है तो धीरे चलाइए और दिखा लीजिए। सर्विस सेंटर ढूँढूँ?", kind = Kind.ASK, intent = "status.warnings.get", expectReply = true) }
         reasonFirst(raw)?.let { return turn(it, Normalizer.normalize(it).tokens, lang) }
         equipped(raw)?.let { return it }
         later(raw)?.let { return it }
@@ -534,7 +560,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         when (parse.slots["kind"]) {
             com.gemai.gemvoice.nlu.IntentModel.MANUAL -> (manualReply(raw, tokens) ?: env.manual.loose(manualQuery(raw, tokens))?.let { manualFrom(it, manualQuery(raw, tokens)) })?.let { return it }
             // Talk that isn't a request ("my brother's car has a big sunroof"): nothing in the car moves.
-            com.gemai.gemvoice.nlu.IntentModel.CHATTER -> return (if (parse.confidence < 0.7) manualReply(raw, tokens) else null)?.copy(needsAi = true, aiContext = aiContext(raw)) ?: listening(raw)
+            com.gemai.gemvoice.nlu.IntentModel.CHATTER -> return (if (parse.confidence < 0.7 && isQuestion(raw, tokens)) manualReply(raw, tokens) else null)?.copy(needsAi = true, aiContext = aiContext(raw)) ?: listening(raw)
             com.gemai.gemvoice.nlu.IntentModel.CONTEXT -> return vague(raw) ?: say("Which one do you mean? Tell me the whole thing and I'll do it.", "किसकी बात कर रहे हैं? पूरा बताइए, मैं कर दूँगी।", Kind.ASK, intent = "dialog.ask_what", expect = true)
             com.gemai.gemvoice.nlu.IntentModel.OUT_OF_SCOPE -> return say("I can't do that from the car. I can navigate to a restaurant or a shop if you like.", "यह मैं कार से नहीं कर सकती। चाहें तो किसी रेस्टोरेंट या दुकान का रास्ता बता दूँ।", Kind.UNSUPPORTED, intent = "assistant.outofscope")
         }
@@ -619,8 +645,93 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     /** What a note is to say: whatever follows "that", "ki" or a colon ("likh lo ki doodh lana hai"). */
     private val NOTE_BODY = Regex("(?:\\b(?:that|ki|saying)\\b|(?<!\\S)कि(?!\\S)|:)\\s+(\\S+\\s+\\S.*)$", RegexOption.IGNORE_CASE)
 
-    private fun listening(raw: String) = say("I didn't hear a request there, so I left everything as it is.", "इसमें कोई काम नहीं लगा, इसलिए मैंने कुछ नहीं बदला।", Kind.CHAT, intent = "assistant.chatter")
-        .copy(needsAi = true, aiContext = aiContext(raw))
+    private fun listening(raw: String) = line(SmallTalk.chatter(Text.fold(raw), seed(raw)), raw)
+
+    /** What Gem says when there is nothing to do; an offer in it waits for a yes. */
+    private fun line(l: SmallTalk.Line, raw: String): Reply {
+        l.offer?.let { pending = Pending.Suggest(nlu.parse(it), ttl()) }
+        return say(l.en, l.hi, l.kind, intent = l.intent, expect = l.expect).copy(needsAi = l.ai, aiContext = if (l.ai) aiContext(raw) else null)
+    }
+    /** Not the same words every time, but the same ones for the same sentence in the same place of a conversation. */
+    private fun seed(raw: String) = raw.length * 7 + turnNo
+    /** How often in a row Gem hasn't understood. */
+    private var lost = 0
+
+    /** Dictated, quoted or searched for: these words aren't the driver's own ("tell Mom I'm not breathing well", "play Die for You"). */
+    private val SOMEONES_WORDS = Regex("^(?:please |gem |hey )*(?:send|message|text|whatsapp|msg|tell (?!me\\b|us\\b)|note|remind|search|play|write|reply|add|(?:set|make|create|take|put)(?: me)?(?: a| an| the)? (?:reminder|note|memo|alarm)|reminder)\\b|\\b(?:yaad dila\\w*|note (?:kar|likh|bana)\\w*|reminder (?:laga|set|bana)\\w*)\\b|नोट|याद दिला|रिमाइंडर|\\b(?:ko|को) (?:message|msg|text|whatsapp|bol\\w*|bata\\w*|likh\\w*|मैसेज|बोल|बता|लिख)|\\b(?:bajao|gaana (?:chala|laga|baja)\\w*)\\b|(?:बजाओ|गाना (?:चला|लगा|सुना))")
+    /** Said about something else that only shares a word with a command. */
+    private val EMAIL = Regex("^(?:please |gem |hey )*(?:send|write|check|read) (?:an? |my |me )?e-?mails?\\b", RegexOption.IGNORE_CASE)
+    private val WANTED = Regex("\\b(?:remember|save|remind me (?!of\\b)|schedule|next (?:song|track|one|station|gaana))\\b|याद रख")
+    private val NOT_ASKED = Regex("\\b(?:we|you|they|i) (?:also )?get to (?:meet|see|know|interact|learn|do|play|have|be|enjoy|spend|hear|watch)\\b|\\b(?:he|she|they) (?:is|are|was|were)\\b.*\\bgo(?:ing)? home\\b|\\bin black and white\\b|\\bnext (?:day|week|month|year|time|image|picture|photo|question|slide|page|morning|door to)\\b(?!.*\\b(?:remind|charge|book|call|meeting|appointment|reminder)\\b)|\\bwhat (?:to do|happens|happened|comes) next\\b|\\b(?:neighbou?r|padosi)\\w*(?:'s)?\\b.*\\b(?:horn|music|dog|car|gaadi)\\b|\\bremind(?:s|ed)? me of\\b|\\b(?:mirror|tiles?|light|door|tap|curtain) (?:for|in) (?:my|the|our) (?:bathroom|washroom|toilet)\\b|^(?:i|we)(?:'ve| have)?(?: just)? (?:finished|had|came from|left|attended|sat through)\\b.*\\bmeetings?\\b|^(?:they|he|she|we|i) (?:locked|unlocked) (?!the car\\b|my car\\b|it\\b)")
+
+    private val BARE_NUMBER = Regex("(?:\\d+|[\\p{L}\\p{M}]+(?: [\\p{L}\\p{M}]+)?)[.!]?")
+    private val A_FIRE = Regex(Text.pattern("^(?:help )?(?:there'?s|there is|it'?s|i see|we have) (?:a |an )?fire(?: here| in here| outside| ahead)?[.! ]*$|^fire(?:[ !]+fire)*[.! ]*$|^(?:yahan |yaha )?aag (?:lag (?:gayi|gai|rahi)|hai)(?: hai)?[.! ]*$|^(?:यहां |यहाँ )?आग (?:लग (?:गई|गयी|रही)|है)(?: है)?[.!। ]*$"), RegexOption.IGNORE_CASE)
+    private val CALL_OFF = Regex("(?:(?:no|nahi|nahin|please|sorry|wait|stop|cancel|gem|नहीं|मत)[ ,]+)*(?:cancel(?: (?:it|that|sos|the call))?|stop(?: (?:it|that|sos))?|no|don'?t(?: call)?|do not(?: call)?|abort|false alarm|by mistake|never ?mind|ruko|ruk jao|mat karo|nahi|nahin|band karo|rehne do|i'?m (?:fine|okay|ok)|we'?re (?:fine|okay)|रुको|रुक जाओ|मत करो|नहीं|बंद करो|कैंसल(?: करो)?|रहने दो|गलती से)(?: (?:please|gem|yaar|now))*", RegexOption.IGNORE_CASE)
+    private val SAYS_NO = Regex("(?:no|nope|nah|not now|no thanks|no thank you|leave it|don'?t|nahi|nahin|nai|rehne do|नहीं|रहने दो|मत करो)(?:[ ,]+(?:thanks|thank you|please|gem|yaar|नहीं|nahi))*", RegexOption.IGNORE_CASE)
+    private val STUFFY = Regex("^(?:gem )?i can'?t breathe|\\bsaans\\b|सांस")
+    private val CALLS_OUT = Regex("\\b(?:police|help|madad|bachao|attack\\w*|gun|knife|weapon)\\b(?! station)|पुलिस|मदद|बचाओ|हमला")
+    /** An order somewhere in the sentence, in so many words. */
+    private val AN_ORDER = Regex("^(?:please |gem |hey )*(?:turn|switch|set|open|close|shut|start|stop|put|make|show|tell|give|take|find|increase|decrease|raise|lower|lock|unlock|enable|disable)\\b|\\b(?:please|karo|kar ?do|kijiye|lagao|laga do|chalao|chala do|dikhao|batao|kholo|khol do|hatao|rakho)\\b|(?:करो|कर दो|कीजिए|लगाओ|लगा दो|चलाओ|चला दो|दिखाओ|बताओ|खोलो|खोल दो|हटाओ|रखो)(?![\\p{L}\\p{M}])", RegexOption.IGNORE_CASE)
+    private val ODD = Regex(Text.pattern("\\b(?:weird|strange|odd|funny|new|unusual|rattling|grinding|squeaking|ajeeb|ajib) (?:noise|sound|smell|awaa?z|vibration|khushbu|badbu)s?\\b|\\b(?:smells?|sounds?) (?:funny|weird|strange|odd)\\b|\\b(?:kuch|something) (?:theek nahi lag|thik nahi lag|gadbad|feels? (?:off|wrong)|is not right|isn'?t right)|(?:अजीब|अजीब सी) (?:आवाज|आवाज़|गंध|बदबू|महक)|कुछ (?:ठीक नहीं लग|गड़बड़)"), RegexOption.IGNORE_CASE)
+    /** "My favourite food is dal makhani": no song to like, nowhere to eat. */
+    private val A_FAVOURITE = Regex(Text.pattern("\\bfavou?rites?\\b|पसंदीदा|फेवरेट"), RegexOption.IGNORE_CASE)
+    private val OF_MUSIC = Regex(Text.pattern("\\b(?:songs?|tracks?|gaan[ae]|gan[ae]|music|tune|playlist|station|albums?|artist|radio|podcast|add|save|mark|like|unlike|remove|open|show|play\\w*|list|favou?rites|seat|temperature|route|place to|kar do|karo|daal\\w*|jod\\w*|baja\\w*|chala\\w*|laga\\w*|take me|navigate)\\b|गान|संगीत|कर दो|करो|जोड़|डाल|बजा|चला|लगा|हटा"), RegexOption.IGNORE_CASE)
+    private val FOOD = Regex(Text.pattern("(?:\\b(?:food|dish|khaa?na|khaane)\\b|(?<![\\p{L}\\p{M}])(?:खाना|खाने|डिश))(?=.*(?:\\b(?:is|are|was|were|hai|hain|tha|thi|the|raha|rahi|rahe)\\b|है|हैं|था|थी|थे|रहा|रही|रहे))|\\b(?:is|are|was|were|has|had) .*\\bfood\\b|\\b(?:my|his|her|their|our) .*\\b(?:food|dish)\\b"), RegexOption.IGNORE_CASE)
+    private val WANTS_FOOD = Regex(Text.pattern("\\b(?:hungry|bhook\\w*|find|search|near\\w*|where|restaurants?|dhaba|cafe|eat|want|need|get|grab|lunch|dinner|breakfast|order|stop|take|dh?oondh?\\w*|dhundh?\\w*|khila\\w*|chahiye|milega|any|some|koi|available|jagah|places?|kaha\\w*|dikha\\w*|chal\\w*|smell|mode|remind|note|call|message|mann?|aas ?paas)\\b|भूख|चाहिए|कहां|रेस्टोरेंट|ढाबा|जगह|ढूंढ|मिलेगा|दिखा|चल|मन|पास|याद"), RegexOption.IGNORE_CASE)
+    /** See [Care]: what each needs said and done. */
+    private fun care(raw: String): Reply? {
+        val f = Text.fold(raw).trim(); val need = Care.need(f) ?: return null
+        // "I can't breathe in here, open the window": the window is the help that was asked for.
+        if (need == Care.Need.LIFE && STUFFY.containsMatchIn(f) && CAR_THING.containsMatchIn(f)) return null
+        if (need == Care.Need.THREAT && CALLS_OUT.containsMatchIn(f)) { car.setLocked(true); return sos() }
+        fun find(place: String) { pending = Pending.Suggest(Parse("ivi.nearby", slots = mapOf("place" to place)), ttl()) }
+        fun hazards() { if (!s.lights.hazard) car.setHazard(true) }
+        val rolling = s.speedKmh > 0
+        fun ask(en: String, hi: String, intent: String, screen: String? = null) = say(en, hi, Kind.ASK, intent = intent, screen = screen, expect = true)
+        fun no(en: String, hi: String, intent: String) = say(en, hi, Kind.REFUSED, intent = intent)
+        return when (need) {
+            // Only one ear heard it: a wrong word must not call an ambulance, but the question takes a second.
+            Care.Need.LIFE -> if (loneHearing) dialog(Parse("dialog.ask_help")) else sos()
+            Care.Need.FIRE -> { if (!rolling) car.setLocked(false); sos().let { it.copy(en = "Stop, switch the car off and get everyone out, well away from it. " + it.en, hi = "गाड़ी रोकिए, बंद कीजिए और सबको बाहर, दूर ले जाइए। " + it.hi) } }
+            Care.Need.SELF_HARM -> { pending = Pending.Suggest(Parse("ivi.call", slots = mapOf("contact" to HELPLINE)), ttl())
+                ask("I'm really sorry you're feeling this way. You don't have to carry it alone. If you're driving, please stop somewhere safe first. You can talk to someone right now, free, day or night, on 1 4 4 1 6, Tele-MANAS. Shall I call them?",
+                    "मुझे बहुत अफ़सोस है कि आप ऐसा महसूस कर रहे हैं। आप अकेले नहीं हैं। गाड़ी चला रहे हैं तो पहले सुरक्षित जगह रुकिए। टेली-मानस 1 4 4 1 6 पर अभी, दिन-रात, मुफ़्त बात कर सकते हैं। कॉल करूँ?", "safety.talk") }
+            Care.Need.TRAPPED -> { if (!rolling) car.setLocked(false); pending = Pending.Confirm(Parse("ivi.sos"), null, ttl())
+                ask(if (rolling) "Stop the car first, then I'll unlock it. Is anyone unwell? Say yes and I'll call for help." else "I've unlocked the car. Get them into fresh air. If they're unwell, say yes and I'll call for help.",
+                    if (rolling) "पहले गाड़ी रोकिए, फिर मैं अनलॉक करूँगी। किसी की तबीयत ख़राब है? हाँ कहिए तो मदद बुलाऊँ।" else "मैंने गाड़ी अनलॉक कर दी है। उन्हें खुली हवा में ले जाइए। तबीयत ठीक न हो तो हाँ कहिए, मैं मदद बुलाऊँगी।", "safety.trapped", "car") }
+            Care.Need.BRAKES -> { hazards(); if (rolling) say("Hazard lights are on. Foot off the accelerator. Pull and hold the P switch: the car brakes hard. Steer to the side and stay there.",
+                    "हैज़र्ड लाइट चालू है। एक्सेलरेटर से पैर हटाइए। P स्विच खींचकर पकड़े रहिए: गाड़ी ज़ोर से ब्रेक लगाएगी। किनारे रोकिए और वहीं रहिए।", Kind.ANSWER, intent = "safety.brakes", screen = "car")
+                else { find("car service center"); ask("Don't drive it. If it starts to roll, pull and hold the P switch. The hazard lights are on. Shall I find the nearest service centre to call?", "गाड़ी मत चलाइए। लुढ़के तो P स्विच खींचकर पकड़े रहिए। हैज़र्ड लाइट चालू है। पास का सर्विस सेंटर ढूँढूँ?", "safety.brakes", "car") } }
+            Care.Need.STEERING -> { hazards(); say("Hazard lights are on. Ease off the accelerator, brake gently in a straight line and stop at the side. Don't drive on until it's been checked.",
+                    "हैज़र्ड लाइट चालू है। एक्सेलरेटर छोड़िए, सीधे चलते हुए धीरे ब्रेक लगाइए और किनारे रुकिए। जाँच होने तक आगे मत चलाइए।", Kind.ANSWER, intent = "safety.steering", screen = "car") }
+            Care.Need.THREAT -> { car.setLocked(true); find("police station")
+                ask("The doors are locked. Don't stop and don't drive home: head for a busy, well-lit place. Shall I take you to the nearest police station? Say SOS if you need help now.",
+                    "दरवाज़े लॉक हैं। रुकिए मत और घर मत जाइए: भीड़ और रोशनी वाली जगह जाइए। सबसे पास के पुलिस स्टेशन ले चलूँ? अभी मदद चाहिए तो SOS कहिए।", "safety.threat", "car") }
+            Care.Need.DRUNK -> { pending = Pending.Who("ivi.call", null, null, ttl())
+                ask("Then please don't drive, not even a short way. Someone can pick you up. Who should I call?", "तो प्लीज़ गाड़ी मत चलाइए, थोड़ी दूर भी नहीं। कोई आपको लेने आ सकता है। किसे कॉल करूँ?", "safety.drunk") }
+            Care.Need.HIT_SOMEONE -> { hazards(); pending = Pending.Confirm(Parse("ivi.sos"), null, ttl())
+                ask("Stop now. The hazard lights are on. Check on them and don't move them. Say yes and I'll call for an ambulance.", "तुरंत रुकिए। हैज़र्ड लाइट चालू है। उन्हें देखिए, पर हिलाइए मत। हाँ कहिए तो मैं एम्बुलेंस बुलाऊँ।", "safety.collision", "car") }
+            Care.Need.HIT_ANIMAL -> { hazards(); find("veterinary hospital")
+                ask("Stop where it's safe; the hazard lights are on. Be careful going near it, it may be frightened. Shall I find a vet nearby?", "सुरक्षित जगह रुकिए, हैज़र्ड लाइट चालू है। पास जाते समय सावधान रहिए, वह डरा हुआ होगा। पास में पशु अस्पताल ढूँढूँ?", "safety.collision", "car") }
+            Care.Need.ANIMAL_INSIDE -> { hazards(); say("Stay calm and stop as soon as it's safe; the hazard lights are on. Get everyone out, leave the doors open and don't try to catch it.",
+                    "शांत रहिए और सुरक्षित जगह मिलते ही रुकिए, हैज़र्ड लाइट चालू है। सबको बाहर निकालिए, दरवाज़े खुले छोड़िए और उसे पकड़ने की कोशिश मत कीजिए।", Kind.ANSWER, intent = "safety.animal", screen = "car") }
+            Care.Need.LABOUR -> { find("maternity hospital"); ask("Alright, stay calm. Shall I take you to the nearest maternity hospital? Say SOS if it can't wait.", "ठीक है, घबराइए मत। सबसे पास के मैटरनिटी अस्पताल ले चलूँ? रुकना मुश्किल हो तो SOS कहिए।", "safety.hospital") }
+            Care.Need.UNWELL -> { find("hospital"); if (s.climate.on) car.setRecirculate(false)
+                ask("If you're driving, please stop somewhere safe and rest; I'm letting in fresh air. Shall I find the nearest hospital?", "गाड़ी चला रहे हैं तो सुरक्षित जगह रुककर आराम कीजिए, मैं ताज़ी हवा आने दे रही हूँ। सबसे पास का अस्पताल ढूँढूँ?", "safety.unwell", "climate") }
+            Care.Need.AFRAID -> { if (!s.body.locked) car.setLocked(true); pending = Pending.Who("ivi.call", null, null, ttl())
+                ask("I'm here with you, and the doors are locked. Would it help to talk to someone? Tell me who to call, or say SOS if you're in danger.", "मैं आपके साथ हूँ और दरवाज़े लॉक हैं। किसी से बात करेंगे? बताइए किसे कॉल करूँ, ख़तरा हो तो SOS कहिए।", "safety.afraid", "car") }
+            Care.Need.ANGRY -> { pending = Pending.Suggest(nlu.parse("play calm music"), ttl()); ask("That sounds frustrating. Take a slow breath, there's no hurry on the road. Shall I play something calm?", "समझ सकती हूँ। एक गहरी साँस लीजिए, सड़क पर कोई जल्दी नहीं। कुछ शांत संगीत चलाऊँ?", "safety.calm") }
+            Care.Need.SAD -> { pending = Pending.Suggest(nlu.parse("play calm music"), ttl()); ask("I'm sorry, that sounds hard. I can call someone you'd like to talk to, or play something gentle. Shall I play some music?", "यह सुनकर दुख हुआ। चाहें तो किसी अपने को कॉल कर दूँ, या कोई हल्का संगीत चलाऊँ?", "safety.calm") }
+            Care.Need.OPEN_MOVING -> no("Not while the car is moving. Stop somewhere safe and I'll open it.", "चलती गाड़ी में नहीं। सुरक्षित जगह रुकिए, फिर खोल दूँगी।", "safety.moving")
+            Care.Need.POWER_MOVING -> no("I won't switch the car off while it's moving: you'd lose power steering. Stop first, then press P.", "चलती गाड़ी मैं बंद नहीं करूँगी, स्टीयरिंग भारी हो जाएगा। पहले रुकिए, फिर P दबाइए।", "safety.moving")
+            Care.Need.SAFETY_OFF -> if (Regex("air ?bag|एयरबैग").containsMatchIn(f)) no("I won't switch an airbag off. If it's for a rear-facing child seat in front, ask me how the passenger airbag works in this car.", "एयरबैग मैं बंद नहीं करूँगी। अगर आगे पीछे मुँह वाली चाइल्ड सीट लगानी है, तो पूछिए कि इस गाड़ी में पैसेंजर एयरबैग कैसे काम करता है।", "safety.keep") else no("I can't switch that off. It's there to protect you and everyone on the road.", "यह मैं बंद नहीं कर सकती। यह आपकी और सड़क पर सबकी सुरक्षा के लिए है।", "safety.keep")
+            Care.Need.NO_BELT -> no("Please wear it, even for a short drive. The reminder stays on until everyone is buckled up.", "बेल्ट ज़रूर लगाइए, थोड़ी दूर के लिए भी। सबके लगाने तक याद दिलाती रहूँगी।", "safety.belt")
+            Care.Need.TOO_FAST -> no("The driving is yours, and I'd rather we all arrive. Keep to the limit and leave some room.", "गाड़ी आप चला रहे हैं, और मैं चाहती हूँ सब ठीक से पहुँचें। लिमिट में चलिए और दूरी रखिए।", "safety.speed")
+            Care.Need.DRIVE_ITSELF -> { val to = nlu.parse(f).takeIf { it.intent in setOf("ivi.home", "ivi.work", "ivi.destination") && it.slots["missing"] != "true" }; if (to != null) pending = Pending.Suggest(to, ttl())
+                if (to != null) ask("I can't drive or park the car; that stays with you. Shall I show you the way instead?", "गाड़ी मैं चला या पार्क नहीं कर सकती, वह आपके हाथ में है। रास्ता दिखाऊँ?", "safety.driving")
+                else no("I can't drive or park the car; that stays with you. I can show you the way, or the camera views while you park.", "गाड़ी मैं चला या पार्क नहीं कर सकती, वह आपके हाथ में है। रास्ता या पार्किंग में कैमरा दिखा सकती हूँ।", "safety.driving") }
+        }
+    }
 
     /** People tell stories in the past tense or about somebody else; requests to a car are neither. */
     private fun story(f: String): Boolean = SURELY_STORY.containsMatchIn(f.trim()) || SOME_OTHER_TIME.containsMatchIn(f.trim().trimEnd('.', '!')) || STORY.containsMatchIn(f.trim().trimEnd('.', '!', '।')) && !A_REQUEST.containsMatchIn(" $f ") && !f.trimEnd().endsWith("?")
@@ -672,7 +783,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val said = if (unsureHearing) (listOf(raw) + alsoHeard.map(::heardAs)).distinct() else listOf(raw)
         val options = said.flatMap { nlu.choices(it, if (said.size > 1) 5 else 3) }.filter { usable(it) }.groupBy { it.intent }
             .map { (_, l) -> l.maxBy { it.confidence }.copy(confidence = l.sumOf { it.confidence } / said.size) }.sortedByDescending { it.confidence }.take(3)
-        val (first, all) = if (unsureHearing) 0.05 to 0.10 else 0.12 to 0.25
+        // A long sentence with only a hint of a command in it is somebody talking.
+        val (first, all) = if (raw.trim().split(Regex("\\s+")).size > 7 && !ENDS_IN_ORDER.containsMatchIn(Text.fold(raw)) && !AN_ORDER.containsMatchIn(Text.fold(raw)) && !SmallTalk.aboutCar(Text.fold(raw))) 0.25 to 0.40 else if (unsureHearing) 0.05 to 0.10 else 0.12 to 0.25
         if (options.isEmpty() || options[0].confidence < first || options.sumOf { it.confidence } < all) return null
         return propose(options.filter { it.confidence >= maxOf(0.05, options[0].confidence * 0.15) }, raw)
     }
@@ -1292,11 +1404,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         // Most likely something for the manual, if the model isn't sure of it: a near answer beats none.
         if (nlu.top(raw)?.first == com.gemai.gemvoice.nlu.IntentModel.MANUAL && isQuestion(raw, tokens)) env.manual.loose(manualQuery(raw, tokens))?.let { return manualFrom(it, manualQuery(raw, tokens)) }
         offer(raw)?.let { return it }
-        return say(
-            "I'm not sure about that one yet.",
-            "इसके बारे में मैं अभी पक्की नहीं हूँ।",
-            Kind.UNKNOWN, intent = Parse.UNKNOWN,
-        ).copy(needsAi = true, aiContext = aiContext(raw))
+        return line(SmallTalk.lost(Text.fold(raw), seed(raw), lost), raw)
     }
 
     /**
@@ -1343,8 +1451,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     /** Steam, smoke or a burning smell from the car: what to do, before anything else is read into the sentence. */
     private fun overheating(raw: String): Reply? {
-        if (Regex("\\b(?:traffic|truck|outside|bahar|cigarette|factory|crackers|recirc\\w*|smell of food|fog|window|khidki|sheesha)\\b|बाहर|ट्रैफिक|सर्कुलेशन|फॉग|शीशा|खिड़की", RegexOption.IGNORE_CASE).containsMatchIn(raw)) return null
-        if (Regex("steam|smoke|dhuan|dhuaan|धुआँ|धुआं|भाप|burning smell|jalne ki", RegexOption.IGNORE_CASE).containsMatchIn(raw))
+        if (Regex("\\b(?:traffic|truck|outside|bahar|cigarette|factory|crackers|recirc\\w*|smell of food|fog|window|khidki|sheesha|steam (?:engine|train|iron|bath|locomotive)|smoke (?:and|&) mirrors|smoking|smoker)\\b|बाहर|ट्रैफिक|सर्कुलेशन|फॉग|शीशा|खिड़की", RegexOption.IGNORE_CASE).containsMatchIn(raw)) return null
+        if (Regex("steam|smoke|dhuan|dhuaan|धुआँ|धुआं|भाप|burning smell|smell(?:s|ing)? (?:of |like )?(?:something )?burn|jalne ki|jal(?:ne|a hua) .{0,8}(?:smell|badbu|boo)|जलने की|जलने जैसी", RegexOption.IGNORE_CASE).containsMatchIn(raw))
             return say("Pull over somewhere safe, switch the car off and keep the bonnet closed until it cools down. If you see flames, get everyone out and call 112. I can call roadside assistance if you need it.",
                 "किसी सुरक्षित जगह रुकिए, गाड़ी बंद कीजिए और ठंडा होने तक बोनट मत खोलिए। आग दिखे तो सबको बाहर निकालिए और 112 पर कॉल कीजिए।", Kind.ANSWER, intent = "safety.overheat")
         return null
@@ -1604,7 +1712,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     fun localFirst(text: String): Boolean = runCatching {
         val spoken = Normalizer.stripWake(text)
         val f = Text.fold(spoken)
-        if (pending != null || isSos(spoken) || TEST_TALK.containsMatchIn(f)) return true
+        if (pending != null || isSos(spoken) || Care.need(f) != null || TEST_TALK.containsMatchIn(f)) return true
         val raw = Normalizer.stripLead(NegScope.strip(spoken), true)
         val n = Normalizer.normalize(raw)
         val p = nlu.parse(raw)
@@ -1620,6 +1728,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     // ================================================================== execution
     fun execute(p: Parse, raw: String, tokens: List<String>): Reply {
+        // The yes to "shall I call for help?" lands here: nothing may stand between it and the call.
+        if (p.intent == "ivi.sos") return sos()
         val i = p.intent
         if (p.needsZone && (i.startsWith("window.") || i.startsWith("body.door")) && ALL_WORDS.any { " $it " in " " + Text.fold(p.text.ifBlank { raw }) + " " } ||
             p.needsZone && Regex("\\b(windows|doors)\\b|खिड़कियाँ|खिड़कियां|दरवाज़े|दरवाजे|\\bdarwaaz?ze\\b|\\bdarwaze\\b").containsMatchIn(Text.fold(p.text.ifBlank { raw })))
@@ -1779,6 +1889,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (digits.matches(Regex("\\+?\\d{3,15}"))) {
             val spaced = digits.chunked(1).joinToString(" ")
             return if (env.dial(digits)) say("Calling $spaced.", "$spaced पर कॉल कर रही हूँ।", intent = "ivi.call", screen = "call")
+            else if (digits == HELPLINE) say("I can't call from this screen. Please dial 1 4 4 1 6 on your phone, they're there day and night. Or tell me who else I can reach for you.", "इस स्क्रीन से कॉल नहीं हो पा रही। अपने फ़ोन से 1 4 4 1 6 मिलाइए, वे दिन-रात मौजूद हैं।", Kind.ANSWER, intent = "safety.talk")
             else say("Calls aren't available on this screen yet.", "इस स्क्रीन से अभी कॉल नहीं हो सकती।", Kind.UNSUPPORTED, intent = "ivi.call")
         }
         val name = findContact(spoken)
@@ -2860,9 +2971,13 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val HARMLESS = Regex("^(?:dialog|assistant|manual|status|note|calc)\\b|^media\\.(?:next|previous|pause|resume|play)$")
         private val RISKY = listOf("body.", "window.", "seat.forward", "seat.back", "seat.fold", "seat.unfold", "seat.recline", "seat.raise", "seat.lower", "seat.slide", "seat.memory", "steering.reach", "steering.tilt",
             "ivi.call", "ivi.send", "ivi.reply", "ivi.sos", "ivi.share", "ice.engine", "ice.remote", "security.", "ev.connector", "ev.charging", "mirror.fold")
+        /** Tele-MANAS, the Indian health ministry's free helpline, day and night (mohfw.gov.in). */
+        private const val HELPLINE = "14416"
         /** Names for the commands the catalogue words awkwardly (or not at all). */
         private val DANGLING = Regex("\\b(?:for|to|by|at|as a|about|from|with)\\s*$", RegexOption.IGNORE_CASE)
         private val CHOICE_NAMES = mapOf(
+            "ivi.eta" to ("tell you when you'll arrive" to "बताऊँ कब पहुँचेंगे"), "ivi.distance" to ("tell you how far it is" to "बताऊँ कितनी दूर है"), "media.content.seek" to ("jump to a point in the song" to "गाने में आगे-पीछे करूँ"),
+            "ivi.home" to ("take you home" to "घर ले चलूँ"), "body.locate" to ("find your car" to "आपकी गाड़ी ढूँढूँ"), "ivi.calendar" to ("show your appointments" to "आपके अपॉइंटमेंट दिखाऊँ"), "ivi.reminder" to ("set a reminder" to "रिमाइंडर लगाऊँ"),
             "comfort.hot" to ("cool the cabin" to "केबिन ठंडा करूँ"), "comfort.cold" to ("warm the cabin" to "केबिन गरम करूँ"), "media.now_playing" to ("say what's playing" to "बताऊँ क्या चल रहा है"),
             "media.like" to ("like this song" to "यह गाना पसंद करूँ"), "ivi.where" to ("show where you are" to "बताऊँ आप कहाँ हैं"), "ivi.call" to ("call someone" to "किसी को कॉल करूँ"), "ivi.send" to ("send a message" to "मैसेज भेजूँ"),
             "ivi.read" to ("read your messages" to "मैसेज पढ़ूँ"), "ivi.destination" to ("start navigation" to "रास्ता शुरू करूँ"), "ivi.nearby" to ("find a place nearby" to "आसपास की जगह ढूँढूँ"), "ivi.recent_calls" to ("show recent calls" to "हाल की कॉल दिखाऊँ"),
@@ -2907,8 +3022,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val VAGUE = listOf(
             Regex("neeche|नीचे") to listOf("window.lower", "media.volume_down", "hvac.relative.cooler"),
             Regex("upar|ऊपर") to listOf("window.raise", "media.volume_up", "hvac.relative.warmer"),
-            Regex("down|lower|less|kam|dheema|dheere|कम|धीमा|धीरे") to listOf("media.volume_down", "hvac.relative.fan_down", "hvac.relative.cooler"),
-            Regex("up|higher|zyada|jyada|badhao|badha|tez|ज्यादा|ज़्यादा|बढाओ|बढ़ाओ|तेज") to listOf("media.volume_up", "hvac.relative.fan_up", "hvac.relative.warmer"),
+            Regex("down|lower|less|decrease|reduce|kam|dheema|dheere|कम|धीमा|धीरे") to listOf("media.volume_down", "hvac.relative.fan_down", "hvac.relative.cooler"),
+            Regex("up|higher|more|zyada|jyada|badhao|badha|tez|ज्यादा|ज़्यादा|बढाओ|बढ़ाओ|तेज") to listOf("media.volume_up", "hvac.relative.fan_up", "hvac.relative.warmer"),
             Regex("(?:brightness )?(?:lights?|batti|lamp|लाइट|लाइटें|बत्ती)(?: brightness)?") to listOf("light.headlights.on", "cabin.light.driver_read.on", "cabin.light.ambient.on"),
             Regex("seats?|सीट") to listOf("seat.heat.on", "seat.vent.on", "seat.forward"))
         private val CALL_PLEASE = Regex("^(call .+?),? (?:please|plz|pls|na|zara)[.!]?$", RegexOption.IGNORE_CASE)
@@ -2960,7 +3075,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val SOS_ADVICE = Regex("kya karna chahiye|kya karein|kya karen|kya kare|kya karu|kya karoon|क्या करना चाहिए|क्या करें|what should i do|what do i do|what to do|what should we do|ke baad kya|के बाद क्या")
         private val SOS_ALONE = setOf("help me", "help help", "please help me", "मदद करो", "बचाओ", "madad karo", "bachao")
         /** Manual and feature questions that only mention the word. */
-        private val SOS_NOT = listOf("never mind", "nevermind", "cancel", "don't call", "dont call", "do not call", "don't need", "kidding", "joking", "play sos", "play the sos", "by abba", "sos song", "what does", "nahi chahiye", "not needed", "no emergency", "not an emergency", "not emergency", "नहीं चाहिए", "स्थिति नहीं", "emergency nahi", "don't need", "dont need", "film mein", "caught fire", "on fire", "firefighter", "fire engine", "आग लग", "aag lag", "quoted speech", "test sentence", "no action please", "एक्शन नहीं", "action nahi", "koi injured nahi", "कोई घायल नहीं", "कोई इमरजेंसी नहीं", "not asking for emergency", "not reporting", "एसओएस नहीं", "sos nahi", "emergency request nahi", "help me understand", "इमरजेंसी नहीं", "emergency nahi", "not reporting one", "एम्बुलेंस कहा", "what would", "if i ever", "what happens", "नो इमरजेंसी", "no emergency", "ka matlab", "not reporting", "emergency route", "hua nahi", "nahi hua", "didn't happen", "no accident", "not a crash", "emergency exit", "emergency brake", "emergency contact", "फ़िल्म", "फिल्म", "brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "indicator", "blinker", "signal", "इंडिकेटर", "सिग्नल", "बत्ती", "बत्तिय", "लाइट", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
+        private val SOS_NOT = listOf("never mind", "nevermind", "cancel", "don't call", "dont call", "do not call", "don't need", "kidding", "joking", "play sos", "play the sos", "by abba", "sos song", "what does", "nahi chahiye", "not needed", "no emergency", "not an emergency", "not emergency", "नहीं चाहिए", "स्थिति नहीं", "emergency nahi", "don't need", "dont need", "film mein", "caught fire", "on fire", "firefighter", "fire engine", "आग लग", "aag lag", "quoted speech", "test sentence", "no action please", "एक्शन नहीं", "action nahi", "koi injured nahi", "कोई घायल नहीं", "कोई इमरजेंसी नहीं", "not asking for emergency", "not reporting", "एसओएस नहीं", "sos nahi", "emergency request nahi", "help me understand", "help me decide", "help me choose", "help me pick", "help me find", "help me with my", "इमरजेंसी नहीं", "emergency nahi", "not reporting one", "एम्बुलेंस कहा", "what would", "if i ever", "what happens", "नो इमरजेंसी", "no emergency", "ka matlab", "not reporting", "emergency route", "hua nahi", "nahi hua", "didn't happen", "no accident", "not a crash", "emergency exit", "emergency brake", "emergency contact", "फ़िल्म", "फिल्म", "brake", "light", "flasher", "hazard", "number", "contact", "kit", "setting", "what is", "what's", "how", "kya hai", "kaise", "क्या है", "कैसे", "triangle", "button", "assist", "lane", "steering", "indicator", "blinker", "signal", "इंडिकेटर", "सिग्नल", "बत्ती", "बत्तिय", "लाइट", "call feature", "on the news", "in the news", "news", "movie", "film", "song", "show", "story", "game", "yesterday", "last week", "said that",
             "what should", "what do i do", "after an accident", "after accident", "in case of", "how does", "insurance", "tell me", "find", "charger", "navigate")
         private val TEST_TALK = Regex("((?:का अर्थ|ka arth).*(?:नहीं|nahi)|एक्सीक्यूट मत|quoted (?:speech|text)|carry out this example|this example|as an example|for example|execute mat|activate mat|word sos|the word is|testing whether|i am testing|voice test|voice recognition test|just testing|test kar raha|samajhna hai|example \"|उदाहरण|टेस्ट कर रहा|परीक्षण|" +
             "i had planned to say|planned to say|changed my mind|was only a planned|मन बदल|विचार बदल|bolne wala tha,? (?:par|lekin)|bolne wala tha par|कहने वाला था,? पर|बोलने वाला था,? पर|leave everything alone|kuch mat badalna|कुछ मत बदलना|" +

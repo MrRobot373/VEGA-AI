@@ -305,7 +305,7 @@ class GemVoice(private val m: Cockpit) {
     /** Text from the microphone, the presenter panel or tests. */
     fun handle(text: String) {
         if (text.isBlank()) { stop(); return }
-        if (m.sosAt != null && Regex("(?i)cancel|stop|no|false alarm|ruko|nahi|mat|रुको|नहीं|मत|कैंसल").containsMatchIn(text)) {
+        if (m.sosAt != null && brain.callsOffSos(text)) {
             m.cancelSos(); brain.cancelPending()
             visible = true; heard = text
             val r = Reply("SOS cancelled.", "SOS रद्द कर दिया।"); reply = r; say(r, listenAfter = false); return

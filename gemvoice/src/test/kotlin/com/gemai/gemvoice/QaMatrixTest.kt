@@ -60,6 +60,7 @@ class QaMatrixTest {
             return people.firstOrNull { p -> p.lowercase() == k || p.lowercase().split(' ').any { it == k } || p.lowercase().startsWith(k) }
         }
         override fun call(name: String): Boolean { log += "call:$name"; inCall = true; return true }
+        override fun dial(number: String): Boolean { log += "dial:$number"; return true }
         override fun answerCall(): Boolean = ringing.also { if (it) { log += "answer"; ringing = false; inCall = true } }
         override fun hangUp(): Boolean = (inCall || ringing).also { if (it) log += "hangup"; inCall = false; ringing = false }
         override fun sendMessage(name: String, body: String, app: String?): String { log += "send:$name:$body"; return app ?: "sms" }
