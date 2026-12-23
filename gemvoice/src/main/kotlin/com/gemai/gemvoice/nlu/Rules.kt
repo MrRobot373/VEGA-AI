@@ -384,7 +384,10 @@ object Rules {
     private val READ2 = Regex("\\b(?:notification|notifications|message|messages|msg)\\b.*\\b(?:read|padho|padh|sunao|kya|aaya|aya|hai)\\b", opt)
     private val READ4 = Regex("^(?:who|kisne|किसने) (?:has |just )?(?:messaged|texted|sent me|wrote to|message kiya|msg kiya|मैसेज किया|मैसेज भेजा)", opt)
     private val READ3 = Regex("^(?:what(?:'s| is| are)|any|do i have|check)(?: the| my| new| any)* ?(?:latest |new |unread )?(?:notification|notifications|message|messages)\\b", opt)
+    /** "Rahul ko message karo gaadi aa gayi hai": one to send, though it ends like "message aaya hai". */
+    private val TO_SOMEBODY = Regex("\\b(?!mujhe\\b)\\S+ ko (?:ek |whatsapp (?:pe |par )?|telegram (?:pe |par )?|sms )*(?:message|messages|msg)\\b(?! (?:padh|read|sunao))|\\bko (?:message|msg) (?:kar|bhej|likh|de)\\w*|(?:को) (?:एक |व्हाट्सएप (?:पर )?|टेलीग्राम (?:पर )?)*(?:मैसेज|संदेश) (?:कर|भेज|लिख|दे)", opt)
     private fun readNotifications(s: String): Parse? {
+        if (TO_SOMEBODY.containsMatchIn(s)) return null
         if (SEND_WORD.containsMatchIn(s)) return null
         if (READ1.containsMatchIn(s) || READ2.containsMatchIn(s) || READ3.containsMatchIn(s) || READ4.containsMatchIn(s)) {
             val app = when {

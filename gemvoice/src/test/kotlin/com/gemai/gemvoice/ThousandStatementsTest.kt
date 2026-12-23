@@ -17,6 +17,13 @@ class ThousandStatementsTest {
     /** Written after the thousand had been worked through, and scored once before anything was changed for it: 227 of 249. */
     @Test fun theCheckOnIt() = score("thousand_check", "thousand check", 244)
 
+    /** Ten kinds of mistake the thousand had in common, each in new words; the second half was scored once: 97 of 100, 48 before. */
+    @Test fun lookAlikes() = score("lookalikes", "look-alikes", 193)
+    @Test fun aMessageThatEndsInHaiIsSent() {
+        for (t in listOf("rahul ko message karo gaadi aa gayi hai", "rahul ko keh do gaadi ready hai", "राहुल को मैसेज करो कि गाड़ी आ गई है")) org.junit.Assert.assertTrue(t, run(listOf("1", "", "", "EV", "", t, "log~send:Rahul Verma", ""))[7] == "ivi.send")
+        for (t in listOf("koi naya message hai", "message aaya hai kya", "कोई मैसेज आया है क्या")) org.junit.Assert.assertTrue(t, run(listOf("1", "", "", "EV", "", t, "log!~send", ""))[7] == "ivi.read")
+    }
+
     private fun score(file: String, name: String, floor: Int) {
         val out = File("src/test/resources/qa/$file.tsv").readLines().drop(1).filter { it.isNotBlank() }.map { it.split('\t') }.map(::run)
         File("build/qa").mkdirs(); File("build/qa/${file}_results.tsv").writeText(out.joinToString("\n") { it.joinToString("\t") } + "\n")

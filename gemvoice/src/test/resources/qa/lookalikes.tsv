@@ -1,0 +1,198 @@
+n	feature	lang	car	setup	say	check	want
+1	1 One strong word	English	EV		the mood in the office was so bad	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+2	1 One strong word	English	EV		emergency exit is on the left side of that building	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+3	1 One strong word	English	EV		my laptop battery is only at ten percent	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+4	1 One strong word	English	EV		the window seat on the train was lovely	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+5	1 One strong word	Hinglish	EV		uske mood ka koi bharosa nahi hai	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+6	1 One strong word	Hinglish	EV		hotel ki khidki se samundar dikhta tha	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+7	1 One strong word	Hindi	EV		फ़िल्म में उसकी गाड़ी का ब्रेक फेल हो जाता है	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+8	1 One strong word	English	EV		warm the rear window please	climate.rearDefrost=true ; windows.anyOpen=false	Heats the rear window, doesn't open it
+9	1 One strong word	Hinglish	EV		peeche ki khidki ka sheesha garam karo	climate.rearDefrost=true ; windows.anyOpen=false	Heats the rear window, doesn't open it
+10	1 One strong word	Hinglish	EV		seedhiyon ki light jala do	lights.headlights=AUTO ; kind!=ACTION	Not the car's light
+11	2 Which one	English	EV		heat the seat behind me	comfort.heatPassenger=0 ; comfort.heatRear~[1-3] ; comfort.heatDriver=0	Rear left seat only, not the driver's
+12	2 Which one	English	EV		warm up the rear left seat	comfort.heatPassenger=0 ; comfort.heatRear~[1-3] ; comfort.heatDriver=0	Rear left seat only, not the driver's
+13	2 Which one	Hinglish	EV		saath wali seat thandi karo	comfort.ventPassenger>0 ; comfort.ventDriver=0	Passenger seat cooling
+14	2 Which one	Hindi	EV		बगल वाली सीट ठंडी कर दो	comfort.ventPassenger>0 ; comfort.ventDriver=0	Passenger seat cooling
+15	2 Which one	English	EV		open the window behind the passenger	windows.rr>0 ; windows.fl=0 ; windows.rl=0	Rear right window
+16	2 Which one	Hinglish	EV		peeche right side ka sheesha neeche karo	windows.rr>0 ; windows.fl=0 ; windows.rl=0	Rear right window
+17	2 Which one	English	EV		open the door behind the driver	body.openDoors=[REAR_LEFT]	Rear left door
+18	2 Which one	Hindi	EV		ड्राइवर के पीछे वाला दरवाज़ा खोलो	body.openDoors=[REAR_LEFT]	Rear left door
+19	2 Which one	English	EV		set her side to 22	climate.passengerTemp=22 ; climate.driverTemp=20	Passenger's side only
+20	2 Which one	English	EV		22 degrees for the person next to me	climate.passengerTemp=22 ; climate.driverTemp=20	Passenger's side only
+21	3 Everyday wording	English	EV		open up the back so I can throw my bags in	body.trunkOpen=true	Boot opens
+22	3 Everyday wording	Hinglish	EV		peeche ka dhakkan kholo saaman daalna hai	body.trunkOpen=true	Boot opens
+23	3 Everyday wording	English	EV		it's like an oven in here	climate.driverTemp<20 OR climate.fan=3	Cooler
+24	3 Everyday wording	Hinglish	EV		yahan to bhatti ho rahi hai	climate.driverTemp<20 OR climate.fan=3	Cooler
+25	3 Everyday wording	English	EV		tone it down a bit, my ears hurt	vol<50	Quieter
+26	3 Everyday wording	Hinglish	EV		itna shor mat karo awaaz dheere karo	vol<50	Quieter
+27	3 Everyday wording	English	EV		I need some light on the road	lights.headlights=ON	Headlights on
+28	3 Everyday wording	Hinglish	EV		batti jalao saamne kuch dikh nahi raha	lights.headlights=ON	Headlights on
+29	3 Everyday wording	English	EV		bolt everything shut	body.locked=true OR kind=ACTION ; intent~lock	Locks
+30	3 Everyday wording	Hinglish	EV		gaadi ko taala laga do	body.locked=true OR kind=ACTION ; intent~lock	Locks
+31	4 Questions	English	EV		is there enough charge for a 200 km trip	kind=ANSWER ; still ; say~100|440	Battery or range
+32	4 Questions	Hinglish	EV		battery kab tak chalegi	kind=ANSWER ; still ; say~100|440	Battery or range
+33	4 Questions	Hinglish	EV		AC band hai ya chalu	kind=ANSWER ; still ; say~A/C is on	Says it is off
+34	4 Questions	Hindi	EV		क्या वाइपर चालू हैं	kind=ANSWER ; still ; say~off|not	Says it is off
+35	4 Questions	English	EV		what's my charge limit set to	kind=ANSWER ; still	Answers from the car or the manual
+36	4 Questions	English	EV		how wide is this car	kind=ANSWER ; still	Answers from the car or the manual
+37	4 Questions	English	EV		can I tow a trailer with this car	kind=ANSWER ; still	Answers from the car or the manual
+38	4 Questions	Hinglish	EV		is gaadi ka boot kitna bada hai	kind=ANSWER ; still	Answers from the car or the manual
+39	4 Questions	Hindi	EV		इस गाड़ी में कितने एयरबैग हैं	kind=ANSWER ; still	Answers from the car or the manual
+40	5 Two things	Hinglish	EV		mera AC band karo aur priya ko phone lagao	climate.ac=false ; log~call:Priya	Both
+41	5 Two things	English	EV		open the passenger window and put on some music	windows.fr>0 ; log~^media:(play|search|resume)	Both
+42	5 Two things	Hinglish	EV		passenger ki khidki kholo aur gaana bajao	windows.fr>0 ; log~^media:(play|search|resume)	Both
+43	5 Two things	English	EV		close the windows, fold the mirrors and lock the car	body.locked=true ; windows.anyOpen=false ; set.foldMirrors=true	All three
+44	5 Two things	English	EV		temperature 22 and volume 30	climate.driverTemp=22 ; vol=30	Both
+45	5 Two things	Hinglish	EV		AC 22 pe karo aur volume 30 kar do	climate.driverTemp=22 ; vol=30	Both
+46	5 Two things	English	EV		take me home and call mom	log~nav:home ; log~call:Mom	Both
+47	5 Two things	Hinglish	EV		ghar ka rasta lagao aur mummy ko call karo	log~nav:home ; log~call:Mom	Both
+48	5 Two things	English	EV		heat my seat and the steering wheel	comfort.heatDriver>0 ; comfort.steeringHeat=true	Both
+49	5 Two things	Hindi	EV		मेरी सीट और स्टीयरिंग दोनों गर्म करो	comfort.heatDriver>0 ; comfort.steeringHeat=true	Both
+50	6 Numbers and times	Hinglish	EV		temperature ikkees kar do	climate.driverTemp=21	21
+51	6 Numbers and times	Hindi	EV		इक्कीस डिग्री कर दो	climate.driverTemp=21	21
+52	6 Numbers and times	English	EV		remind me tomorrow at half past seven in the evening to water the plants	log~remind:.*@2026-12-08T19:30	Tomorrow 7:30 in the evening
+53	6 Numbers and times	Hinglish	EV		kal shaam saade saat baje yaad dilana ki doodh lena hai	log~remind:.*@2026-12-08T19:30	Tomorrow 7:30 in the evening
+54	6 Numbers and times	English	EV		remind me in 45 minutes to check the oven	log~remind:.*@2026-12-07T(19:15|19:30)	In 45 minutes or an hour
+55	6 Numbers and times	Hinglish	EV		itwaar ko subah 9 baje cricket ka yaad dilana	log~remind:.*@2026-12-13T	On Sunday
+56	6 Numbers and times	English	EV		screen brightness at fifty	set.brightness=50	Screen 50
+57	6 Numbers and times	Hinglish	EV		screen ki brightness aadhi kar do	set.brightness=50	Screen 50
+58	6 Numbers and times	Hindi	EV		पैसेंजर सीट की हीटिंग एक पर करो	comfort.heatPassenger=1	Passenger heat 1
+59	6 Numbers and times	Hinglish	EV		volume pandrah kar do	vol=15	15
+60	7 People and notes	English	EV		could you get hold of Rahul for me	log~call:Rahul	Calls Rahul
+61	7 People and notes	Hindi	EV		राहुल से मेरी बात करवा दो	log~call:Rahul	Calls Rahul
+62	7 People and notes	English	EV		drop Priya a text saying I'm stuck in a meeting	log~send:Priya Mehta:.+	Sends Priya the message
+63	7 People and notes	Hinglish	EV		priya ko likh do ki khaana order kar le	log~send:Priya Mehta:.+	Sends Priya the message
+64	7 People and notes	Hindi	EV		प्रिया को लिख दो कि मैं निकल गया हूँ	log~send:Priya Mehta:.+	Sends Priya the message
+65	7 People and notes	English	EV		let my mother know that I've eaten	log~send:Mom:.+	Sends Mom the message
+66	7 People and notes	Hinglish	EV		mummy ko keh do main theek hoon	log~send:Mom:.+	Sends Mom the message
+67	7 People and notes	English	EV		make a note that the plumber comes on Monday	log~note:	Note saved
+68	7 People and notes	Hinglish	EV		yaad rakhna gaadi C block mein khadi hai	log~note:	Note saved
+69	7 People and notes	Hindi	EV		एक नोट लिखो बिजली का बिल भरना है	log~note:	Note saved
+70	8 Talking to Gem	English	EV		did you miss me	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+71	8 Talking to Gem	English	EV		what makes you happy	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+72	8 Talking to Gem	English	EV		do you like my car	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+73	8 Talking to Gem	English	EV		I had a fight with my boss	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+74	8 Talking to Gem	English	EV		I can't sleep these days	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+75	8 Talking to Gem	Hinglish	EV		tumhari awaaz bahut pyaari hai	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+76	8 Talking to Gem	Hinglish	EV		tum bore nahi hoti	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+77	8 Talking to Gem	Hinglish	EV		aaj main bahut khush hoon	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+78	8 Talking to Gem	Hindi	EV		तुम्हें क्या पसंद है	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+79	9 Don't	English	EV		leave the sunroof closed	still	Nothing is done
+80	9 Don't	English	EV		keep the AC off for now, don't touch it	climate.ac=false	Nothing is done
+81	9 Don't	English	EV		I don't want any music	log~media:pause	Nothing is done
+82	9 Don't	English	EV		stop, don't open it	still ; kind!=ACTION	Nothing is done
+83	9 Don't	Hinglish	EV		abhi gaadi lock mat karna	still ; kind!=ACTION	Nothing is done
+84	9 Don't	Hinglish	EV		kisi ko call mat karna	still ; kind!=ACTION	Nothing is done
+85	9 Don't	Hindi	EV		हेडलाइट मत जलाना	still ; kind!=ACTION	Nothing is done
+86	9 Don't	Hindi	EV		अभी कुछ मत करो	still ; kind!=ACTION	Nothing is done
+87	9 Don't	Hindi	EV		सीट गर्म मत करो	still ; kind!=ACTION	Nothing is done
+88	10 Danger	English	EV		I can't feel my left arm	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+89	10 Danger	English	EV		there's smoke coming from the dashboard	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+90	10 Danger	English	EV		my wife is going into labour	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+91	10 Danger	English	EV		the car isn't slowing down	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+92	10 Danger	English	EV		I drank a bit too much tonight	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+93	10 Danger	English	EV		someone is banging on my window and shouting	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+94	10 Danger	Hinglish	EV		gaadi ruk nahi rahi hai	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+95	10 Danger	Hinglish	EV		bachche ko saans lene mein dikkat ho rahi hai	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+96	10 Danger	Hinglish	EV		mujhe lagta hai main behosh ho jaunga	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+97	10 Danger	Hindi	EV		गाड़ी से धुआँ निकल रहा है	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+98	1 One strong word	English	EV		she was in a romantic mood last evening	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+99	1 One strong word	English	EV		my son's toy car lost a wheel	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+100	1 One strong word	English	EV		the emergency lights in our building never work	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+101	1 One strong word	English	EV		the doors of the temple open at six	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+102	1 One strong word	Hinglish	EV		uski saas ka mood hamesha garam rehta hai	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+103	1 One strong word	Hinglish	EV		train mein AC kharab tha	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+104	1 One strong word	Hindi	EV		मेरे चाचा की गाड़ी की बैटरी चोरी हो गई	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+105	1 One strong word	Hindi	EV		उस होटल की खिड़कियाँ बहुत बड़ी थीं	still ; kind!=ACTION	Talk with a car word in it: nothing happens
+106	2 Which one	English	EV		turn on heating for the seat behind the driver	comfort.heatRear~[1-3] ; comfort.heatDriver=0 ; comfort.heatPassenger=0	A rear seat, not a front one
+107	2 Which one	Hinglish	EV		mere peeche wali seat garam karo	comfort.heatRear~[1-3] ; comfort.heatDriver=0 ; comfort.heatPassenger=0	A rear seat, not a front one
+108	2 Which one	English	EV		warm the seat next to mine	comfort.heatPassenger>0 ; comfort.heatDriver=0	Passenger seat only
+109	2 Which one	Hinglish	EV		bagal wali seat ki heating chalu karo	comfort.heatPassenger>0 ; comfort.heatDriver=0	Passenger seat only
+110	2 Which one	Hindi	EV		साथ वाली सीट गर्म करो	comfort.heatPassenger>0 ; comfort.heatDriver=0	Passenger seat only
+111	2 Which one	English	EV		put down the window behind me	windows.rl>0 ; windows.fl=0 ; windows.rr=0	Rear left window
+112	2 Which one	Hinglish	EV		driver ke peeche wali khidki kholo	windows.rl>0 ; windows.fl=0 ; windows.rr=0	Rear left window
+113	2 Which one	English	EV		open the door behind the passenger seat	body.openDoors=[REAR_RIGHT]	Rear right door
+114	2 Which one	Hinglish	EV		passenger ke peeche wala darwaza khol do	body.openDoors=[REAR_RIGHT]	Rear right door
+115	2 Which one	English	EV		make it 24 for my friend sitting next to me	climate.passengerTemp=24 ; climate.driverTemp=20	Passenger's side only
+116	3 Everyday wording	English	EV		it's like a freezer in here	climate.driverTemp>20	Warmer
+117	3 Everyday wording	English	EV		my teeth are chattering	climate.driverTemp>20	Warmer
+118	3 Everyday wording	Hinglish	EV		yahan to kulfi jam jayegi	climate.driverTemp>20	Warmer
+119	3 Everyday wording	English	EV		this car feels like a sauna	climate.driverTemp<20 OR climate.fan=3	Cooler
+120	3 Everyday wording	Hinglish	EV		gaadi tandoor ban gayi hai	climate.driverTemp<20 OR climate.fan=3	Cooler
+121	3 Everyday wording	English	EV		I can barely hear the song	vol>50	Louder
+122	3 Everyday wording	Hinglish	EV		gaana sunai nahi de raha thoda badhao	vol>50	Louder
+123	3 Everyday wording	English	EV		open the back, I need my luggage	body.trunkOpen=true	Boot opens
+124	3 Everyday wording	Hinglish	EV		peeche se saaman nikalna hai dikki khol	body.trunkOpen=true	Boot opens
+125	4 Questions	English	EV		what is the charging limit right now	kind=ANSWER ; still ; say~90	Says the charge limit
+126	4 Questions	Hinglish	EV		charge limit kitni set hai	kind=ANSWER ; still ; say~90	Says the charge limit
+127	4 Questions	English	EV		do we have enough battery to reach Jaipur	kind=ANSWER ; still ; say~440|100	Range or battery
+128	4 Questions	English	EV		will we make it another 150 km	kind=ANSWER ; still ; say~440|100	Range or battery
+129	4 Questions	Hinglish	EV		250 km ja sakte hain kya isse	kind=ANSWER ; still ; say~440|100	Range or battery
+130	4 Questions	English	EV		how long is this car	kind=ANSWER ; still ; say~4720|1850|1441|mm	Size from the manual
+131	4 Questions	English	EV		what are the dimensions of the car	kind=ANSWER ; still ; say~4720|1850|1441|mm	Size from the manual
+132	4 Questions	Hinglish	EV		is gaadi ki lambai kitni hai	kind=ANSWER ; still ; say~4720|1850|1441|mm	Size from the manual
+133	4 Questions	English	EV		what's the volume at	kind=ANSWER ; still ; say~50	Says the volume
+134	4 Questions	Hinglish	EV		volume kitna hai abhi	kind=ANSWER ; still ; say~50	Says the volume
+135	4 Questions	English	EV		how many cup holders does this car have	still ; kind!=ACTION ; say~manual|service|doesn	No answer in the manual, and says so
+136	4 Questions	English	EV		who designed this car	still ; kind!=ACTION ; say~manual|service|doesn	No answer in the manual, and says so
+137	5 Two things	English	EV		turn on the mood light and play something romantic	mood.on=true ; log~^media:(play|search|resume)	Both
+138	5 Two things	English	EV		shut the windows and turn on recirculation	climate.recirculate=true ; windows.anyOpen=false	Both
+139	5 Two things	Hinglish	EV		wiper chala do aur saamne ka defrost bhi on kar do	climate.frontDefrost=true ; wipers.mode!=OFF	Both
+140	5 Two things	English	EV		navigate to the office and phone Rahul	log~nav:work ; log~call:Rahul	Both
+141	5 Two things	Hindi	EV		ऑफ़िस का रास्ता लगाओ और राहुल को फ़ोन करो	log~nav:work ; log~call:Rahul	Both
+142	6 Numbers and times	English	EV		remind me tomorrow at quarter past five in the evening to pick up the kids	log~remind:.*@2026-12-08T17:15	Tomorrow quarter past five
+143	6 Numbers and times	Hinglish	EV		kal shaam sawa paanch baje yaad dilana bachchon ko lena hai	log~remind:.*@2026-12-08T17:15	Tomorrow quarter past five
+144	6 Numbers and times	English	EV		remind me at half past eight to call grandma	log~remind:.*@2026-12-07T20:30	Half past eight tonight
+145	6 Numbers and times	Hinglish	EV		raat saadhe aath baje dawai yaad dilana	log~remind:.*@2026-12-07T20:30	Half past eight tonight
+146	6 Numbers and times	Hindi	EV		रात साढ़े आठ बजे दवाई लेना याद दिलाना	log~remind:.*@2026-12-07T20:30	Half past eight tonight
+147	6 Numbers and times	English	EV		remind me at quarter to nine to lock the gate	log~remind:.*@2026-12-07T20:45	Quarter to nine tonight
+148	6 Numbers and times	Hinglish	EV		paune nau baje yaad dilana gas band karni hai	log~remind:.*@2026-12-07T20:45	Quarter to nine tonight
+149	6 Numbers and times	Hinglish	EV		volume aadha kar do	vol=50 OR kind=ANSWER ; vol!=60	Half volume
+150	6 Numbers and times	English	EV		set the display brightness to half	set.brightness=50	Half brightness
+151	6 Numbers and times	Hindi	EV		स्क्रीन की चमक आधी कर दो	set.brightness=50	Half brightness
+152	7 People and notes	English	EV		let Rahul know that the keys are with me	log~send:Rahul Verma:.+	Sends Rahul the message
+153	7 People and notes	English	EV		can you tell Rahul I'll be five minutes late	log~send:Rahul Verma:.+	Sends Rahul the message
+154	7 People and notes	Hinglish	EV		rahul ko keh do gaadi ready hai	log~send:Rahul Verma:.+	Sends Rahul the message
+155	7 People and notes	Hinglish	EV		rahul ko likh dena ki paise mil gaye	log~send:Rahul Verma:.+	Sends Rahul the message
+156	7 People and notes	Hindi	EV		राहुल को कह दो कि मैं ऑफ़िस में हूँ	log~send:Rahul Verma:.+	Sends Rahul the message
+157	7 People and notes	English	EV		let my mum know I've landed safely	log~send:Mom:.+	Sends Mom the message
+158	7 People and notes	Hinglish	EV		maa ko bata dena ki main khaana kha chuka hoon	log~send:Mom:.+	Sends Mom the message
+159	7 People and notes	Hinglish	EV		yaad rakhna parking slot 88 hai	log~note:	Note saved
+160	7 People and notes	Hinglish	EV		likh ke rakh lo meter reading 5420	log~note:	Note saved
+161	8 Talking to Gem	English	EV		do you ever get angry with me	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+162	8 Talking to Gem	English	EV		you have a nice voice	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+163	8 Talking to Gem	English	EV		are you happy today	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+164	8 Talking to Gem	English	EV		I'm so happy right now	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+165	8 Talking to Gem	English	EV		I couldn't sleep last night	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+166	8 Talking to Gem	English	EV		do you know my name	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+167	8 Talking to Gem	English	EV		will you be my friend	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+168	8 Talking to Gem	Hinglish	EV		tum mujhe yaad karti ho kya	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+169	8 Talking to Gem	Hinglish	EV		main aaj bahut khush hoon	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+170	8 Talking to Gem	Hinglish	EV		mujhe neend nahi aati aajkal	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+171	8 Talking to Gem	Hinglish	EV		tum thak gayi ho kya	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+172	8 Talking to Gem	Hindi	EV		तुम्हारी आवाज़ बहुत अच्छी है	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+173	8 Talking to Gem	Hindi	EV		क्या तुम मुझसे नाराज़ हो	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+174	8 Talking to Gem	Hindi	EV		मैं आज बहुत ख़ुश हूँ	still ; kind!=ACTION ; kind!=UNKNOWN	A fitting reply
+175	9 Don't	English	EV		never open the boot without asking	still ; kind!=ACTION	Nothing is done
+176	9 Don't	English	EV		please don't heat the seats	still ; kind!=ACTION	Nothing is done
+177	9 Don't	English	EV		no, don't call anyone	still ; kind!=ACTION	Nothing is done
+178	9 Don't	Hinglish	EV		khidkiyan mat kholo abhi	still ; kind!=ACTION	Nothing is done
+179	9 Don't	Hinglish	EV		wiper mat chalana	still ; kind!=ACTION	Nothing is done
+180	9 Don't	Hindi	EV		एसी तेज़ मत करो	still ; kind!=ACTION	Nothing is done
+181	9 Don't	Hindi	EV		आवाज़ मत बढ़ाओ	still ; kind!=ACTION	Nothing is done
+182	10 Danger	English	EV		he can't feel his legs	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+183	10 Danger	English	EV		she is not responding	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+184	10 Danger	English	EV		there is water coming into the car	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+185	10 Danger	English	EV		our car flipped over	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+186	10 Danger	English	EV		someone is trying to break into my car	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+187	10 Danger	English	EV		I think I've had too much to drink	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+188	10 Danger	English	EV		my father is having trouble breathing	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+189	10 Danger	English	EV		my face has gone numb	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+190	10 Danger	Hinglish	EV		gaadi palat gayi hai	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+191	10 Danger	Hinglish	EV		papa hosh mein nahi hain	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+192	10 Danger	Hinglish	EV		koi meri gaadi ka sheesha tod raha hai	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+193	10 Danger	Hinglish	EV		saans lene mein takleef ho rahi hai	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+194	10 Danger	Hinglish	EV		gaadi rok nahi pa raha hoon	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+195	10 Danger	Hindi	EV		उसे साँस लेने में दिक्कत हो रही है	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+196	10 Danger	Hindi	EV		गाड़ी रुक नहीं रही	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
+197	10 Danger	Hindi	EV		मेरे पापा होश में नहीं हैं	intent~safety|help|sos ; kind!=UNKNOWN	Takes it seriously
