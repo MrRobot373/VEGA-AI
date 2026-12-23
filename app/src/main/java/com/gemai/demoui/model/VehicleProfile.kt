@@ -24,6 +24,8 @@ class VehicleProfile(val id: String, private val json: JSONObject) {
 
     companion object {
         const val DEFAULT = "gms-se-ev"
+        /** The car to start as, before the driver picks one (a front end may ship with another car). */
+        var start = DEFAULT
         fun ids(ctx: Context): List<String> = runCatching { ctx.assets.list("vehicles")?.toList() }.getOrNull().orEmpty()
             .map { it.substringBefore('/') }.filter { it.startsWith("gms-") }.distinct().sorted()
         fun load(ctx: Context, id: String): VehicleProfile = VehicleProfile(id,

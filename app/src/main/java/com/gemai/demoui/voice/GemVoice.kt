@@ -78,6 +78,7 @@ class GemVoice(private val m: Cockpit) {
         override val powertrain: String get() = m.spec.powertrain.name
         override val tankLitres: Int get() = m.profile.energy.optInt("tank_l")
         override fun has(feature: String): Boolean = m.has(feature)
+        override val rightHandDrive: Boolean get() = m.shell?.rightHandDrive == true
         override fun setting(id: String): Any? = when (id) {
             "profile" -> m.profileName
             "glovebox", "washMode" -> m.flag(id)
@@ -94,6 +95,7 @@ class GemVoice(private val m: Cockpit) {
         override val manual: ManualIndex get() = manualIndex?.takeIf { it.first == m.vehicleId }?.second
             ?: ManualIndex(m.manual).also { manualIndex = m.vehicleId to it }
         override fun media(action: String, value: Int?, query: String?): Boolean {
+            m.shell?.media(action, value, query)?.let { return it }
             when (action) {
                 "play" -> m.playMusic(true)
                 "pause" -> m.playMusic(false)
@@ -120,6 +122,7 @@ class GemVoice(private val m: Cockpit) {
             return true
         }
         override fun play(query: String?, provider: String?, kind: String): String? {
+            m.shell?.play(query, provider, kind)?.let { return it.on }
             val I = com.gemai.demoui.platform.Integrations
             val q = query?.lowercase()?.trim()
             if (provider == null || provider == "radio") {
@@ -136,8 +139,9 @@ class GemVoice(private val m: Cockpit) {
             return I.play(ctx, provider, query, kind)
         }
         override fun volume(): Int = m.volume
-        override fun nowPlaying(): String? = m.track.let { t -> "${t.title}${if (t.artist.isNotBlank()) " by ${t.artist}" else ""}" + if (t.external) " (${t.source.removePrefix("Playing from ").let { "on $it" }})" else "" }
+        override fun nowPlaying(): String? = if (m.shell?.samples == false) m.shell?.nowPlaying() else m.track.let { t -> "${t.title}${if (t.artist.isNotBlank()) " by ${t.artist}" else ""}" + if (t.external) " (${t.source.removePrefix("Playing from ").let { "on $it" }})" else "" }
         override fun navigate(kind: String, query: String?): Boolean {
+            m.shell?.navigate(kind, query)?.let { return it }
             if (kind == "stop") { m.resetNavigation(); return true }
             if (kind == "nearby") return !query.isNullOrBlank() && com.gemai.demoui.platform.Integrations.nearby(ctx, query)
             if (kind == "route") return !query.isNullOrBlank() && (mapPlaces.firstOrNull { query.lowercase() in it.name.lowercase() }?.let { m.goHome(); m.choosePlace(it); true }
@@ -157,6 +161,7 @@ class GemVoice(private val m: Cockpit) {
             return true
         }
         override fun openApp(name: String): Boolean {
+            m.shell?.openApp(name)?.let { return it }
             when (name.lowercase()) {
                 "notes", "phone", "messages", "manual" -> { m.goHome(); m.builtInApp = name.lowercase(); return true }
                 "music" -> { m.goHome(); m.musicOpen = true; return true }
@@ -179,20 +184,20 @@ class GemVoice(private val m: Cockpit) {
         override fun contact(spoken: String): String? = com.gemai.gemvoice.PeopleNames.find(spoken, m.contacts.map { it.name }) ?: m.findContact(spoken)?.name
         override fun call(name: String): Boolean {
             val c = m.findContact(name) ?: return false
-            m.startCall(c.name, c.number); return true
+            return m.startCall(c.name, c.number)
         }
         override fun callOn(name: String, app: String?, video: Boolean): Boolean =
             com.gemai.demoui.platform.Integrations.call(ctx, m.findContact(name)?.name ?: name, app ?: "whatsapp", video)
-        override fun dial(number: String): Boolean { m.startCall(number, number); return true }
-        override fun recentCalls(): List<Pair<String, Boolean>> = m.recentCalls.map { it.name to it.incoming }
+        override fun dial(number: String): Boolean = m.startCall(number, number)
+        override fun recentCalls(): List<Pair<String, Boolean>> = m.shell?.recentCalls() ?: m.recentCalls.map { it.name to it.incoming }
         override fun locationLink(): String? = m.phone.whereAmI()
         override fun eta(): String? = m.etaText()
         override fun setAlarm(at: java.time.LocalDateTime): Boolean =
             com.gemai.demoui.platform.Integrations.alarm(ctx, at.hour, at.minute, "Wake up") || addReminder("Wake-up alarm", at)
         override fun answerCall(): Boolean = m.answerCall()
-        override fun hangUp(): Boolean = (m.call != null).also { m.hangUp() }
-        override fun sendMessage(name: String, body: String, app: String?): String =
-            m.sendMessage(name, m.findContact(name)?.number, body, app).lowercase().let {
+        override fun hangUp(): Boolean = m.shell?.hangUp() ?: (m.call != null).also { m.hangUp() }
+        override fun sendMessage(name: String, body: String, app: String?): String? =
+            m.sendMessage(name, m.findContact(name)?.number, body, app).lowercase().takeIf { it != "demo" || m.shell?.samples != false }?.let {
                 val draft = if ("draft" in it) "_draft" else ""
                 if (it == "demo" || it == "sms") it else if ("whats" in it) "whatsapp$draft" else if ("telegram" in it) "telegram$draft" else it
             }
@@ -213,6 +218,8 @@ class GemVoice(private val m: Cockpit) {
     private val brain: GemBrain by lazy {
         GemBrain(Nlu.load(GemBrain::class.java.getResourceAsStream("/nlu/catalogue.json")!!.bufferedReader().readText()), env)
     }
+    /** Loads the command engine ahead of the first command (it takes a moment on a head unit); any thread. */
+    fun warmUp() { brain }
     /** Car and app actions run on the main thread even when the AI model is answering on a worker thread. */
     private val mainThread = object : ActionThread {
         override fun <T> run(block: () -> T): T =
@@ -223,7 +230,7 @@ class GemVoice(private val m: Cockpit) {
     private val assistant by lazy { GemAssistant(brain, mainThread) { agent.takeIf { aiSettings.hasKey } } }
     /** Who answered the last request, for the overlay: "engine" or "ai". */
     var answeredBy by mutableStateOf(""); private set
-    private val input by lazy { SpeechInput(ctx).also { it.earMode = runCatching { EarMode.valueOf(ctx.getSharedPreferences("gem_voice", 0).getString("ear", "AUTO")!!) }.getOrDefault(EarMode.AUTO) } }
+    private val input by lazy { SpeechInput(ctx).also { it.wakeOffline = m.shell?.offlineWake == true; it.earMode = runCatching { EarMode.valueOf(ctx.getSharedPreferences("gem_voice", 0).getString("ear", "AUTO")!!) }.getOrDefault(EarMode.AUTO) } }
     private val output by lazy { SpeechOutput(ctx) }
     private var returnJob: Job? = null
     private var hideJob: Job? = null
@@ -255,6 +262,7 @@ class GemVoice(private val m: Cockpit) {
                 "network" -> { lastError = "Speech recognition needs the offline language pack or a connection."; phase = VoicePhase.IDLE; quiet(false); scheduleHide(4000) }
                 // Google lost the connection mid-command: the offline ear takes the next turns, starting now.
                 "network-offline" -> { lastError = "No connection: listening offline now, please say it again."; phase = VoicePhase.LISTENING; input.listen() }
+                "unavailable" -> { lastError = "This unit can't hear commands yet: no speech recognition is installed."; phase = VoicePhase.IDLE; level = 0f; awaiting = false; quiet(false); scheduleHide(4000) }
                 else -> { phase = VoicePhase.IDLE; quiet(false); scheduleHide(2500); scheduleWake(1000) }
             }
         }
@@ -319,6 +327,7 @@ class GemVoice(private val m: Cockpit) {
         val began = android.os.SystemClock.elapsedRealtime()
         val id = ++turnId
         m.viewModelScope.launch {
+            m.shell?.intercept(text)?.let { r -> reply = r; say(r, listenAfter = r.expectReply); return@launch }
             modeCommand(text)?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
             assistant.mode = aiSettings.mode
             // Offline the engine answers in milliseconds on this thread; the AI model's network round trip runs on a worker.
@@ -428,11 +437,11 @@ class GemVoice(private val m: Cockpit) {
     }
 
     /** Reads something out without being asked (an incoming message), unless Gem is busy or muted. */
-    fun announce(en: String, hi: String) {
+    fun announce(en: String, hi: String, listenAfter: Boolean = false) {
         if (!speakerOn || phase != VoicePhase.IDLE && phase != VoicePhase.WAKE) return
         visible = true; hideJob?.cancel(); heard = ""
         val r = Reply(en, hi); reply = r
-        say(r, listenAfter = false)
+        say(r, listenAfter = listenAfter)
     }
 
     /** Mic switch: off stops any listening and the "Hey Gem" loop until it is turned back on. */
@@ -461,6 +470,7 @@ class GemVoice(private val m: Cockpit) {
         phase = VoicePhase.IDLE
         quiet(false)
         val s = reply?.screen.orEmpty()
+        m.shell?.settle(if (s.startsWith("manual:")) 8000 else if (s == "notes" || s.startsWith("messages")) 5000 else 2600)
         scheduleReturn(if (s.startsWith("manual:")) 8000 else if (s == "notes" || s.startsWith("messages")) 3500 else 1500)
         scheduleHide(4500)
         scheduleWake(800)
@@ -500,6 +510,7 @@ class GemVoice(private val m: Cockpit) {
     private fun snap() = Snapshot(m.climateOpen, m.seatOpen, m.seatView, m.settingsOpen, m.settingsPage, m.musicOpen, m.builtInApp, m.manualQuery, m.navMode)
 
     private fun show(r: Reply) {
+        if (m.shell?.show(r) == true) return
         val target = r.screen ?: return
         returnJob?.cancel()
         // The app opened, the call screen and the SOS countdown are where the driver wants to be: no return.

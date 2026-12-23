@@ -70,6 +70,8 @@ interface BrainEnv {
     val powertrain: String
     /** Feature switches from the vehicle profile (app_controls): a missing key means the car does not have it. */
     fun has(feature: String): Boolean
+    /** The driver sits on the right (India), so "front left" is the passenger's side. */
+    val rightHandDrive: Boolean get() = false
     /** Fuel tank size in litres (0 on an electric car). */
     val tankLitres: Int get() = 0
     val manual: ManualIndex
@@ -182,7 +184,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     /** Recent turns for an AI model's context (user, assistant). */
     val history = ArrayDeque<Pair<String, String>>()
 
-    init { nlu.steering = SteeringSide.LHD }
+    init { nlu.steering = if (env.rightHandDrive) SteeringSide.RHD else SteeringSide.LHD }
 
     private val car get() = env.car
     private val s: CarState get() = env.car.state.value
@@ -294,7 +296,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private var asSaid = ""
     fun handle(text: String): Reply {
         turnNo++; asSaid = text
-        val (spoken, corr) = crossTurn(selfCorrect(whose(everyday(Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(text)))).replace(RING, "call ").replace(CALL_PLEASE, "$1").replace(Regex("^(?:please )?(?:don'?t|do not) let me forget (?:to )?", RegexOption.IGNORE_CASE), "remind me to ").replace(MIND_CHANGED, "").replace(POSSIBLE, "can you ").let(::notForgotten))))
+        val (spoken, corr) = crossTurn(selfCorrect(whose(everyday(com.gemai.gemvoice.nlu.Videos.plain(Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(text))))).replace(RING, "call ").replace(CALL_PLEASE, "$1").replace(Regex("^(?:please )?(?:don'?t|do not) let me forget (?:to )?", RegexOption.IGNORE_CASE), "remind me to ").replace(MIND_CHANGED, "").replace(POSSIBLE, "can you ").let(::notForgotten))))
         correcting = corr
         spokenRaw = spoken
         val raw = Normalizer.stripLead(NegScope.strip(spoken), pending == null)
@@ -2110,11 +2112,26 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         "rear_left" -> listOf(WindowPos.REAR_LEFT); "rear_right" -> listOf(WindowPos.REAR_RIGHT)
         "rear", "rear_all" -> listOf(WindowPos.REAR_LEFT, WindowPos.REAR_RIGHT)
         "front" -> listOf(WindowPos.FRONT_LEFT, WindowPos.FRONT_RIGHT)
+        "left_side" -> listOf(if (env.rightHandDrive) WindowPos.FRONT_RIGHT else WindowPos.FRONT_LEFT, WindowPos.REAR_LEFT)
+        "right_side" -> listOf(if (env.rightHandDrive) WindowPos.FRONT_LEFT else WindowPos.FRONT_RIGHT, WindowPos.REAR_RIGHT)
         else -> WindowPos.entries
     }
 
+    /** "The left windows" are the two on that side and "the left window" the front one: never all four. */
+    private fun sided(p: Parse): Parse {
+        if (p.zone != null && p.zone !in setOf("all", "left_side", "right_side")) return p
+        val text = p.text.ifBlank { spokenRaw }
+        val t = Normalizer.normalize(text).tokens.toSet()
+        val left = if (p.zone == "left_side") true else if (p.zone == "right_side") false else "left" in t
+        if (p.zone == null || p.zone == "all") if (left == ("right" in t) || listOf("all", "front", "rear", "driver", "passenger", "my").any { it in t }) return p
+        if (MANY.containsMatchIn(Text.fold(text))) return p.copy(zone = if (left) "left_side" else "right_side")
+        return p.copy(zone = if (left == env.rightHandDrive) "front_passenger" else "driver")
+    }
+    private val MANY = Regex("\\b(?:windows|doors|glasses|side|both|dono|taraf|khidkiyan|khidkiyaan|khidkiya|khidkiyon|darwaze)\\b|साइड|तरफ|दोनों|खिड़कियाँ|खिड़कियां|खिड़कियाँ|दरवाज़े|दरवाजे", RegexOption.IGNORE_CASE)
+
     /** One door ("open the driver's door") or all of them; the screen shows the car with that door moving. */
-    private fun doors(p: Parse, open: Boolean): Reply {
+    private fun doors(p0: Parse, open: Boolean): Reply {
+        val p = sided(p0)
         val which = windowPositions(p.zone)
         val i = p.intent
         if (which.size == WindowPos.entries.size) {
@@ -2146,6 +2163,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     private fun doorName(zone: String?): Pair<String, String> = when (zone) {
         "driver" -> "driver's door" to "ड्राइवर का दरवाज़ा"; "front_passenger" -> "passenger door" to "पैसेंजर का दरवाज़ा"
+        "left_side" -> "left doors" to "बाईं तरफ़ के दरवाज़े"; "right_side" -> "right doors" to "दाईं तरफ़ के दरवाज़े"
         "rear_left" -> "rear left door" to "पीछे बायाँ दरवाज़ा"; "rear_right" -> "rear right door" to "पीछे दायाँ दरवाज़ा"
         "rear", "rear_all" -> "rear doors" to "पीछे के दरवाज़े"; "front" -> "front doors" to "आगे के दरवाज़े"
         else -> "doors" to "दरवाज़े"
@@ -2154,6 +2172,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private fun windowName(zone: String?): Pair<String, String> = when (zone) {
         "driver" -> "driver's window" to "ड्राइवर की खिड़की"; "front_passenger" -> "passenger window" to "पैसेंजर की खिड़की"
         "rear_left" -> "rear left window" to "पीछे बाईं खिड़की"; "rear_right" -> "rear right window" to "पीछे दाईं खिड़की"
+        "left_side" -> "left windows" to "बाईं तरफ़ की खिड़कियाँ"; "right_side" -> "right windows" to "दाईं तरफ़ की खिड़कियाँ"
         else -> "windows" to "सभी खिड़कियाँ"
     }
 
@@ -2404,8 +2423,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return say(en, hi, intent = i, screen = screen)
     }
 
-    private fun windows(p: Parse): Reply {
-        val i = p.intent; val c = s
+    private fun windows(p0: Parse): Reply {
+        val p = sided(p0); val i = p.intent; val c = s
         val positions = windowPositions(p.zone)
         val (en, hi) = windowName(p.zone)
         if (i == "window.stop") return say("Stopped.", "रोक दिया।", intent = i, screen = "cabin")
@@ -2814,7 +2833,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             if (q.isNullOrBlank()) say("Where would you like to go?", "कहाँ जाना है?", Kind.ASK, intent = i, expect = true)
             else if (started) say("Navigating to ${q.split(' ').joinToString(" ") { w -> if (w.length > 2 && w.all { it.isLowerCase() }) w.replaceFirstChar { it.uppercase() } else w }}.", "$q का रास्ता दिखा रही हूँ।", intent = i, screen = "map")
             else say("I couldn't find $q on the offline map.", "ऑफ़लाइन मैप पर $q नहीं मिला।", Kind.REFUSED, intent = i, screen = "map")
-        } else say(en!!, hi!!, intent = i, screen = "map")
+        } else if (!started && (kind == "home" || kind == "work"))
+            say("I don't know where ${if (kind == "home") "home" else "your office"} is yet. Save it on the map screen, or tell me the address.", "मुझे ${if (kind == "home") "घर" else "ऑफ़िस"} का पता नहीं मालूम। मैप स्क्रीन पर सेव कीजिए, या पता बताइए।", Kind.REFUSED, intent = i, screen = "map")
+        else if (!started && kind != "stop") say("I couldn't open the map right now.", "मैप अभी नहीं खुल पाया।", Kind.REFUSED, intent = i)
+        else say(en!!, hi!!, intent = i, screen = "map")
     }
 
     private fun openApp(p: Parse, raw: String): Reply {

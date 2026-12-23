@@ -1,0 +1,43 @@
+package com.gemai.demoui.platform
+
+import com.gemai.gemvoice.Reply
+
+/**
+ * What another front end does its own way: placing calls, playing videos, opening maps, choosing the screen to show.
+ * The primary look sets none ([com.gemai.demoui.model.Cockpit.shell] stays null) and every default here means
+ * "not handled": the code then does exactly what it always did.
+ */
+interface Shell {
+    /** The driver sits on the right, so "front left" is the passenger. */
+    val rightHandDrive: Boolean get() = false
+    /** False: never invent people, songs, places or calls when the real ones are missing. */
+    val samples: Boolean get() = true
+
+    /** The result of [play]: [on] is the app's name, "" for the screen's own player, null when it could not be played. */
+    class Played(val on: String?)
+    fun play(query: String?, provider: String?, kind: String): Played? = null
+    /** play, pause, next, previous, search, seek, … (see BrainEnv.media); null when not handled here. */
+    fun media(action: String, value: Int?, query: String?): Boolean? = null
+    /** What is playing, asked only when [samples] is false. */
+    fun nowPlaying(): String? = null
+    /** "Hey Gem" is always heard on this screen itself, also while online. */
+    val offlineWake: Boolean get() = false
+    fun volumeChanged(percent: Int) {}
+
+    /** null: not handled here. */
+    fun navigate(kind: String, query: String?): Boolean? = null
+    fun eta(): String? = null
+    fun openApp(name: String): Boolean? = null
+
+    fun call(name: String, number: String): Boolean? = null
+    fun answer(): Boolean? = null
+    fun hangUp(): Boolean? = null
+    fun recentCalls(): List<Pair<String, Boolean>>? = null
+
+    /** Answers something said before the command engine sees it (yes or no to an incoming call). */
+    fun intercept(text: String): Reply? = null
+    /** Shows the screen that goes with [r]; true when done here. */
+    fun show(r: Reply): Boolean = false
+    /** Gem has finished speaking: go back to where the driver was, after [ms]. */
+    fun settle(ms: Long) {}
+}

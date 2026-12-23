@@ -89,6 +89,8 @@ class SpeechInput(private val context: Context) {
     // ---------------------------------------------------------------- offline ear
     val offline = OfflineEar(context).also { ear -> ear.load { ok -> main.post { if (!ok && !available) _state.value = MicState.UNAVAILABLE } } }
     var earMode = EarMode.AUTO
+    /** Wait for "Hey Gem" with the offline ear even when Google hears the commands (no beeps, nothing sent anywhere). */
+    var wakeOffline = false
     /** Which recogniser heard the last command, and its timings (for the voice log and settings). */
     var lastHeard: OfflineEar.Heard? = null; private set
     var lastEar = "Google"; private set
@@ -183,7 +185,8 @@ class SpeechInput(private val context: Context) {
     fun listen() {
         if (offlineNow()) { listenOffline(); return }
         lastEar = "Google"; lastHeard = null; fromOffline = false; lastAlternatives = emptyList()
-        val r = ensure() ?: return
+        // No recogniser on this unit: the offline ear is all there is, and right after the start it may still be loading.
+        val r = ensure() ?: run { if (earComing) { _state.value = MicState.LISTENING; whenEarReady(MicState.LISTENING) { listenOffline() } } else { _state.value = MicState.IDLE; onError("unavailable") }; return }
         wakeMode = false
         committed = false; lastWasEarly = false
         main.removeCallbacks(endpointCheck)
@@ -193,9 +196,17 @@ class SpeechInput(private val context: Context) {
         runCatching { r.startListening(intent()) }.onFailure { _state.value = MicState.IDLE; onError("Microphone busy") }
     }
 
+    /** The offline ear is part of this build and still on its way. */
+    private val earComing get() = offline.bundled && !offline.ready && offline.failed == null
+    /** Runs [then] once the ear is there, as long as nothing else happened meanwhile. */
+    private fun whenEarReady(during: MicState, then: () -> Unit) {
+        main.postDelayed({ if (_state.value == during) when { offline.ready -> then(); earComing -> whenEarReady(during, then); else -> { _state.value = MicState.IDLE; onError("unavailable") } } }, 400)
+    }
+
     /** Hands-free: listen for "Hey Gem …" in a loop. Restarted after each session by the controller. */
     fun listenForWake() {
-        if (offlineNow()) { waitOffline(); return }
+        if (offlineNow() || wakeOffline && offline.ready) { waitOffline(); return }
+        if (earComing && (wakeOffline || !available)) { wakeMode = true; _state.value = MicState.WAKE_LISTENING; whenEarReady(MicState.WAKE_LISTENING) { waitOffline() }; return }
         val r = ensure() ?: return
         wakeMode = true; fromOffline = false
         _partial.value = ""

@@ -718,6 +718,8 @@ object Rules {
         q = cleanQuery(q)
         LOUDNESS.matchEntire(q)?.let { return Parse(if (it.groupValues[1].isNotEmpty()) "media.volume_down" else "media.volume_up") }
         if (kind == "liked") q = "liked songs"
+        // YouTube searches by words: "old hindi" alone finds something else than "old hindi songs".
+        else if (provider == "youtube" && q.isNotBlank() && Regex("\\b(?:songs?|gaane|gaana|gane|gana)\\b|गाने|गाना", opt).containsMatchIn(full) && !Regex("\\bsongs?\\b|गाने", opt).containsMatchIn(q)) q += if (q.any { it in '\u0900'..'\u097F' }) " के गाने" else " songs"
         if (kind == "podcast") q = q.replace(Regex("^(?:about|on|ke baare (?:mein|me)) | (?:ke|par) (?:baare (?:mein|me))?$", opt), "").trim().ifBlank { "podcasts" }
         val slots = buildMap {
             provider?.let { put("provider", it) }

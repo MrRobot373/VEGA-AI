@@ -24,7 +24,8 @@ class CockpitStore(context: Context) {
     private val sp = context.getSharedPreferences("cockpit", Context.MODE_PRIVATE)
 
     fun read(): JSONObject? = sp.getString(KEY, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
-    fun write(doc: JSONObject) { sp.edit().putString(KEY, doc.toString()).apply() }
+    /** [text] is the whole document. */
+    fun write(text: String) { sp.edit().putString(KEY, text).apply() }
 
     companion object {
         private const val KEY = "state.v1"
@@ -120,6 +121,8 @@ class CockpitStore(context: Context) {
                 }
                 if (v != null) out[k] = v
             }
+            // Free text without a default: who and what SOS calls.
+            for (k in listOf("sosNumber", "sosContact")) o.optString(k).takeIf { it.isNotBlank() }?.let { out[k] = it }
             return out
         }
     }

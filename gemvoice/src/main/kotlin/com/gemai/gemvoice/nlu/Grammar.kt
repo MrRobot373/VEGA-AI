@@ -473,6 +473,8 @@ internal object Grammar {
     private fun windowZone(T: Set<String>, light: String, raw: String): String? {
         fun s(vararg p: String) = p.any { " $it " in light || " $it " in raw }
         return when {
+            // Only a side was named: which windows those are depends on the car (see GemBrain.sided).
+            ("left" in T) != ("right" in T) && listOf("rear", "front", "driver", "passenger", "my").none { it in T } -> if ("left" in T) "left_side" else "right_side"
             "all" in T || s("windows", "every window", "khidkiyan", "खिड़कियाँ", "खिड़कियां", "saari", "sari", "sare", "saare", "dono") -> if ("rear" in T) "rear" else "all"
             "driver" in T || "my" in T || s("meri", "mera", "मेरी") -> "driver"
             "passenger" in T && "rear" !in T -> "front_passenger"

@@ -663,7 +663,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
         if (side != null && side != ZoneMention.MY && !g.intent.startsWith("window.") && zonesByIntent[g.intent]?.isNotEmpty() == true)
             resolveZone(g.intent, side)?.let { g = g.copy(zone = it) }
         if (g.zone == null && g.intent.startsWith("body.door.") && MY_DOOR.containsMatchIn(n.light)) g = g.copy(zone = "driver")
-        if (g.zone == null && g.intent.startsWith("body.door.")) g = g.copy(needsZone = true) // "which door?" is the brain's question
+        if (g.zone == null && g.intent.startsWith("body.door.") && side != ZoneMention.LEFT && side != ZoneMention.RIGHT) g = g.copy(needsZone = true) // "which door?" is the brain's question
         val q = g.slots["level"]?.toDoubleOrNull()?.let { listOf(Quantity(it, "level")) } ?: n.quantities
         return Parse(g.intent, zone = g.zone, needsZone = g.needsZone, slots = g.slots - "level", quantities = q, color = n.color,
             confidence = g.confidence, source = "grammar", catalogueId = entries.firstOrNull { it.intent == g.intent && (g.zone == null || it.zone == g.zone) }?.id

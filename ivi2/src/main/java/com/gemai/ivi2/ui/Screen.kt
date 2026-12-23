@@ -1,0 +1,185 @@
+package com.gemai.ivi2.ui
+
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import com.gemai.demoui.platform.Note
+import com.gemai.demoui.platform.Notifications
+import com.gemai.demoui.voice.VoicePhase
+import com.gemai.ivi2.core.Calls
+import com.gemai.ivi2.core.CallPhase
+import com.gemai.ivi2.core.From
+import com.gemai.ivi2.core.Ivi
+import com.gemai.ivi2.core.Shot
+import com.gemai.ivi2.core.Tab
+import kotlinx.coroutines.delay
+
+val RAIL = listOf(Triple(Tab.CAR, "car-front", "Car"), Triple(Tab.CLIMATE, "fan", "Climate"), Triple(Tab.SEATS, "armchair", "Seats"), Triple(Tab.LIGHTS, "lightbulb", "Lights"), Triple(Tab.MEDIA, "music", "Media"), Triple(Tab.MAP, "navigation", "Map"), Triple(Tab.PHONE, "phone", "Phone"))
+
+/** This look's own full screen: the car, the panel beside the driver, the rail. */
+@Composable
+fun Screen(ivi: Ivi, still: Boolean = false) = Stage(Modifier.background(C.ink)) {
+    val m = ivi.m
+    val video = ivi.tab == Tab.MEDIA && ivi.tube.onScreen
+    CarView(Look(ivi.shot, ivi.tab, m.car, ivi.fog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' ')), Modifier.fillMaxSize(), still)
+    Shade()
+    val dark by animateFloatAsState(if (video) 1f else 0f, tween(350), label = "dark")
+    if (dark > 0f) Box(Modifier.fillMaxSize().alpha(dark).background(C.ink))
+    val full = video && ivi.wide
+    if (!full) {
+        Top(ivi)
+        Dock(ivi, Modifier.align(Alignment.BottomStart).offset(40.dp, (-28).dp))
+        Panel(ivi, Modifier.align(Alignment.TopEnd).offset((-104).dp, 84.dp))
+    }
+    if (!still) Video(ivi, video)
+    Rail(ivi, Modifier.align(Alignment.TopEnd))
+}
+
+/** YouTube's player: beside the panel, over the panel's place when widened, or small while another screen is open. */
+@Composable
+private fun BoxScope.Video(ivi: Ivi, main: Boolean) {
+    val tube = ivi.tube
+    if (!tube.onScreen) return
+    val small = !main
+    if (small && !tube.playing) return
+    val w by animateDpAsState(if (small) 356.dp else if (ivi.wide) 1152.dp else 788.dp, tween(320), label = "w")
+    val x by animateDpAsState(if (small) 40.dp else if (ivi.wide) 22.dp else 22.dp, tween(320), label = "x")
+    val y by animateDpAsState(if (small) 420.dp else if (ivi.wide) 36.dp else 84.dp, tween(320), label = "y")
+    Box(Modifier.offset(x, y).size(w, w * 9 / 16).clip(RoundedCornerShape(if (small) 16.dp else 22.dp))) {
+        androidx.compose.runtime.key(ivi.starts) { AndroidView({ tube.detached() }, Modifier.fillMaxSize()) }
+        if (small) Box(Modifier.fillMaxSize().tap("Show the video") { ivi.open(Tab.MEDIA) })
+    }
+}
+
+/** Time and temperature; while Gem listens or answers, its words take their place. */
+@Composable
+private fun BoxScope.Top(ivi: Ivi) {
+    val m = ivi.m; val words = wordsOf(ivi)
+    val busy by animateFloatAsState(if (words != null || banner(ivi) != null) 1f else 0f, tween(220), label = "words")
+    Row(Modifier.offset(40.dp, 26.dp).alpha(1f - busy), Arrangement.spacedBy(16.dp), Alignment.Bottom) {
+        T(m.system.clock.substringBefore(' '), 22f, weight = 500); T("${m.car.outsideTemp.toInt()}° outside", 18f, C.t2)
+    }
+    Box(Modifier.offset(40.dp, 20.dp).width(770.dp)) { if (words != null) Words(ivi, words) else banner(ivi)?.let { Banner(ivi, it) } }
+    T(if (m.car.body.locked) "Locked" else "Unlocked", 18f, C.t2, modifier = Modifier.align(Alignment.TopEnd).offset((-112).dp, 31.dp))
+}
+
+data class Said(val heard: String, val answer: String, val listening: Boolean, val choices: List<String>)
+/** What Gem is hearing or saying right now, or a line from the screen itself. */
+fun wordsOf(ivi: Ivi): Said? {
+    val v = ivi.m.voice
+    if (v.visible) {
+        val r = v.reply
+        val answer = if (v.phase == VoicePhase.LISTENING || v.phase == VoicePhase.THINKING) "" else v.lastError ?: r?.let { it.text }.orEmpty()
+        if (v.heard.isNotBlank() || answer.isNotBlank() || v.phase == VoicePhase.LISTENING) return Said(v.heard, answer, v.phase == VoicePhase.LISTENING, r?.choices?.map { if (r.lang == com.gemai.gemvoice.nlu.Lang.HI) it.hi else it.en }.orEmpty())
+    }
+    (ivi.notice ?: ivi.m.feedback)?.let { return Said("", it, false, emptyList()) }
+    return null
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun Words(ivi: Ivi, s: Said) = Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+    if (s.heard.isNotBlank()) T(s.heard, 27f, lines = 2) else if (s.listening) T("Listening", 27f, C.t2)
+    if (s.answer.isNotBlank()) T(s.answer, if (s.heard.isBlank()) 22f else 18f, if (s.heard.isBlank()) C.t else C.t2, lines = 3, line = 1.35f)
+    if (s.choices.isNotEmpty() && !s.listening) FlowRow(Modifier.padding(top = 8.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(8.dp)) { s.choices.forEachIndexed { i, c -> Pill(c, fill = Color(0xF02B2F33)) { ivi.m.voice.choose(i) } } }
+}
+
+// ---------------------------------------------------------------- a message that just came in
+
+fun banner(ivi: Ivi): Note? = Notifications.incoming?.takeIf { it.kind == Note.Kind.MESSAGE }
+
+@Composable
+fun Banner(ivi: Ivi, n: Note) {
+    LaunchedEffect(n.key, n.text) { delay(9000); if (Notifications.incoming?.key == n.key) Notifications.incoming = null }
+    Row(Modifier.widthIn(max = 760.dp).clip(RoundedCornerShape(22.dp)).background(Color(0xF21C1F21)).padding(14.dp, 11.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        Face(n.title, 44)
+        Column(Modifier.weight(1f, fill = false)) { T(n.title + "  ·  " + n.app, 15f, C.t2); T(n.text, 19f, lines = 2) }
+        Pill("Read") { Notifications.incoming = null; ivi.m.voice.announce("${n.title} says: ${n.text}", "${n.title}: ${n.text}") }
+        Pill("Reply", true) { Notifications.incoming = null; ivi.m.voice.dictate(n.title) }
+    }
+}
+
+// ---------------------------------------------------------------- bottom left: what is playing, and the temperature
+
+@Composable
+private fun Dock(ivi: Ivi, modifier: Modifier) = Row(modifier.width(752.dp).height(56.dp), Arrangement.spacedBy(15.dp), Alignment.CenterVertically) {
+    val n = ivi.now
+    Row(Modifier.weight(1f).tap("Media") { ivi.open(Tab.MEDIA) }, Arrangement.spacedBy(15.dp), Alignment.CenterVertically) {
+        Cover(n.art, 56.dp, 56.dp, if (n.from == From.TUBE) "youtube" else "music")
+        if (n.from == From.NONE) Column { T("Play something", 17f); T("Say \"play old songs\"", 15f, C.t2) }
+        else Column { T(n.title, 17f); T(n.source + if (n.playing) "" else ", paused", 15f, C.t2) }
+    }
+    if (n.from != From.NONE) Round(if (n.playing) "pause" else "play", if (n.playing) "Pause" else "Play", 50.dp, Color.Transparent) { ivi.playPause() }
+    val t = ivi.m.car.climate.driverTemp
+    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Round("minus", "Cooler", 50.dp, Color.Transparent) { ivi.warmer(-.5f) }
+        T(degrees(t), 27f, weight = 300, align = TextAlign.Center, modifier = Modifier.width(76.dp))
+        Round("plus", "Warmer", 50.dp, Color.Transparent) { ivi.warmer(.5f) }
+    }
+}
+
+// ---------------------------------------------------------------- the rail
+
+@Composable
+fun Rail(ivi: Ivi, modifier: Modifier = Modifier, over: Boolean = false) = Box(modifier.width(104.dp).height(720.dp)) {
+    val open = !over || ivi.panelOpen
+    Box(Modifier.offset(20.dp, 14.dp).size(64.dp, 58.dp)) { val on = open && ivi.tab !in RAIL.map { it.first }
+        Box(Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)).background(if (on) C.on else Color.Transparent).semantics { contentDescription = "Apps" }.tap("Apps") { ivi.open(Tab.APPS) }, Alignment.Center) { Icon("layout-grid", if (on) C.onInk else C.t2, 26.dp) } }
+    val live = Calls.main
+    Column(Modifier.offset(20.dp, 84.dp).size(64.dp, 552.dp), Arrangement.SpaceBetween) {
+        for ((t, icon, name) in RAIL) {
+            val on = open && ivi.tab == t && Calls.ringing == null && ivi.m.sosAt == null
+            val call = t == Tab.PHONE && live != null && live.phase != CallPhase.ENDED
+            Column(Modifier.size(64.dp, 72.dp).clip(RoundedCornerShape(20.dp)).background(if (call) (if (live!!.phase == CallPhase.RINGING) C.answer else if (on) C.on else C.answer) else if (on) C.on else Color.Transparent)
+                .semantics { contentDescription = name }.tap(name) { ivi.open(t) }, Arrangement.spacedBy(5.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+                val ink = if (call && !(on && live!!.phase != CallPhase.RINGING)) Color.White else if (on) C.onInk else C.t2
+                Icon(icon, ink, 26.dp)
+                T(if (call && live!!.phase == CallPhase.TALKING && live.since > 0) timer(live.since, maxOf(ivi.clock, live.since)) else name, 13.5f, ink, even = call)
+            }
+        }
+    }
+    Mic(ivi, Modifier.offset(20.dp, 648.dp))
+}
+
+@Composable
+private fun Mic(ivi: Ivi, modifier: Modifier) {
+    val v = ivi.m.voice
+    val on = v.phase == VoicePhase.LISTENING
+    val s by animateFloatAsState(if (on) 1f + v.level * .22f else 1f, tween(90), label = "mic")
+    Box(modifier.size(64.dp), Alignment.Center) {
+        if (on) Box(Modifier.size(60.dp).scale(s).clip(CircleShape).background(Color(0x33FFFFFF)))
+        Box(Modifier.size(52.dp).clip(CircleShape).background(if (on) C.on else C.key).semantics { contentDescription = "Talk to Gem" }.tap("Talk to Gem") { v.tap() }, Alignment.Center) { Icon(if (v.micOn) "mic" else "mic-off", if (on) C.onInk else C.t, 23.dp) }
+    }
+}

@@ -55,6 +55,9 @@ class GemListener : NotificationListenerService() {
 }
 
 object Notifications {
+    /** Sees every notification first (a front end reads the next turn from the maps app here); true: not for the list. */
+    var tap: (StatusBarNotification) -> Boolean = { false }
+    var gone: (String) -> Unit = {}
     /** Newest first. */
     val list = mutableStateListOf<Note>()
     /** The newest message or call that has not been shown as a banner yet. */
@@ -74,6 +77,7 @@ object Notifications {
 
     internal fun post(ctx: Context, sbn: StatusBarNotification, banner: Boolean = true) {
         if (sbn.packageName == ctx.packageName) return
+        if (tap(sbn)) return
         val n = sbn.notification ?: return
         if (n.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         val ex = n.extras ?: Bundle()
@@ -107,6 +111,7 @@ object Notifications {
     }
 
     internal fun remove(key: String) {
+        gone(key)
         list.removeAll { it.key == key }
         if (incoming?.key == key) incoming = null
     }
@@ -151,7 +156,10 @@ data class Contact(val name: String, val number: String, val starred: Boolean = 
 
 /** The tablet's contacts (with permission), or a small demo list so the phone screens can be shown anywhere. */
 object Contacts {
-    val demo = listOf(
+    /** Off in a front end that must never show or call an invented person. */
+    var samples = true
+    val demo get() = if (samples) sample else emptyList()
+    private val sample = listOf(
         Contact("Aarav Sharma", "+91 98100 11223", true), Contact("Priya Mehta", "+91 98200 44556", true), Contact("Rahul Verma", "+91 99100 77889"),
         Contact("Mom", "+91 98110 22334", true), Contact("Office", "+91 11 4050 6070"), Contact("Service centre", "+91 1800 200 3000"),
         Contact("Neha Gupta", "+91 98730 55667"), Contact("Vikram Singh", "+91 98990 33445"),

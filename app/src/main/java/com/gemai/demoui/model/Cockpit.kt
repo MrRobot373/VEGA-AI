@@ -99,14 +99,17 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     // actions, so taps (and later Gem's voice commands) follow the same rules.
     val vehicle = VehicleSim()
 
+    /** Set by a front end other than the primary look; null here (see [com.gemai.demoui.platform.Shell]). */
+    var shell: com.gemai.demoui.platform.Shell? = null
+
     // ---- Which GMS car this is. Switching changes the simulated car's features, the pictures, the manual and Gem.
-    val vehicleIds: List<String> = VehicleProfile.ids(app).ifEmpty { listOf(VehicleProfile.DEFAULT) }
-    var profile by mutableStateOf(VehicleProfile.load(app, VehicleProfile.DEFAULT)); private set
+    val vehicleIds: List<String> = VehicleProfile.ids(app).ifEmpty { listOf(VehicleProfile.start) }
+    var profile by mutableStateOf(VehicleProfile.load(app, VehicleProfile.start)); private set
     val vehicleId: String get() = profile.id
     /** The active car's spec: what it is and which features its screens may offer. */
     val spec get() = profile.spec
     fun has(feature: String) = profile.has(feature)
-    var manual: List<ManualTopic> by mutableStateOf(ManualStore.load(app, VehicleProfile.DEFAULT)); private set
+    var manual: List<ManualTopic> by mutableStateOf(ManualStore.load(app, VehicleProfile.start)); private set
 
     /** Becomes another GMS car: as delivered (parked, locked, full), with its own manual and features. */
     fun switchVehicle(id: String, fresh: Boolean = true) {
@@ -123,6 +126,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     var car by mutableStateOf(vehicle.state.value)
         private set
     fun act2(o: Outcome) { act(o) }
+    /** The car's state without changes too small to see. */
+    private fun steady(c: com.gemai.gemcar.CarState) = c.copy(energy = c.energy.copy(batteryPct = Math.round(c.energy.batteryPct * 10) / 10f), cabinTemp = Math.round(c.cabinTemp * 10) / 10f)
     /** Refreshes the screens after Gem's voice changed the car directly. */
     fun syncCar() { car = vehicle.state.value }
 
@@ -556,7 +561,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     private fun restore() {
         val doc = store.read() ?: return
         vehicle.restore(CockpitStore.carFromJson(doc.optJSONObject("car")))
-        switchVehicle(doc.optString("vehicle", VehicleProfile.DEFAULT).takeIf { it in vehicleIds } ?: VehicleProfile.DEFAULT, fresh = false)
+        switchVehicle(doc.optString("vehicle", VehicleProfile.start).takeIf { it in vehicleIds } ?: VehicleProfile.start, fresh = false)
         car = vehicle.state.value
         prefs.putAll(CockpitStore.prefsFromJson(doc.optJSONObject("prefs")))
         doc.optJSONArray("keys")?.let { a ->
@@ -593,9 +598,14 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         if (recentPkg.isNotEmpty()) recentApp = apps.entries().firstOrNull { it.id == recentPkg && it.installed && !it.builtIn }
         Log.i("Cockpit", "Device: ${caps.summary()}")
         // Save half a second after anything a real car would remember changes.
-        viewModelScope.launch { snapshotFlow { snapshot().toString() }.drop(1).debounce(500).collect { store.write(JSONObject(it)) } }
+        viewModelScope.launch {
+            var last = ""
+            snapshotFlow { snapshot() }.drop(1).debounce(500).collect { doc -> doc.toString().let { if (it != last) { last = it; store.write(it) } } }
+        }
         // Changes that do not come from these screens (Gem, the presenter panel) still reach them.
-        viewModelScope.launch { vehicle.state.collect { car = it } }
+        // Charge and cabin temperature creep by thousandths every second: the screens follow the steps one can see,
+        // not every tick, or everything that shows the car would be redrawn (and saved) once a second for nothing.
+        viewModelScope.launch { vehicle.state.collect { if (steady(it) != steady(car)) car = it } }
         // The simulated car lives on: charging, battery use and the cabin temperature move with time.
         viewModelScope.launch { while (isActive) { delay(1000); vehicle.tick(if (system.fixed) 0f else 1f); checkReminders() } }
         viewModelScope.launch {
@@ -692,20 +702,24 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     data class Recent(val name: String, val number: String, val time: Long, val incoming: Boolean)
     val recentCalls = mutableStateListOf<Recent>()
 
-    fun startCall(name: String, number: String) {
+    fun startCall(name: String, number: String): Boolean {
+        shell?.call(name, number)?.let { return it }
         recentCalls.add(0, Recent(name, number, System.currentTimeMillis(), false))
         val real = phone.call(number, caps)
         call = CallState(name, number, demo = !real)
         if (!real) viewModelScope.launch { delay(2200); call?.takeIf { it.number == number && it.connectedAt == null }?.let { call = it.copy(connectedAt = System.currentTimeMillis()) } }
+        return true
     }
 
     fun hangUp() {
+        if (shell?.hangUp() != null) return
         val c = call
         if (c != null && !c.demo || c == null) com.gemai.demoui.platform.Notifications.callAction(answer = false)
         call = null
     }
 
     fun answerCall(): Boolean {
+        shell?.answer()?.let { return it }
         call?.takeIf { it.incoming }?.let { call = it.copy(connectedAt = System.currentTimeMillis()); if (!it.demo) com.gemai.demoui.platform.Notifications.callAction(true); return true }
         return com.gemai.demoui.platform.Notifications.callAction(answer = true)
     }
@@ -743,12 +757,12 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
             app == null && I.hasChat(ctx, name, "whatsapp") -> chat("whatsapp") ?: "demo"
             else -> "demo"
         }
-        sent.add(0, Sent(name, text, System.currentTimeMillis(), via))
+        if (via != "demo" || shell?.samples != false) sent.add(0, Sent(name, text, System.currentTimeMillis(), via))
         return via
     }
 
     /** "Connaught Place in about 25 minutes" while a route is running, else null. */
-    fun etaText(): String? = destination?.takeIf { navMode == NavigationMode.Navigating }?.let { d -> route?.let { "${d.name} in about ${it.minutes} minutes" } ?: d.name }
+    fun etaText(): String? = if (shell?.samples == false) shell?.eta() else destination?.takeIf { navMode == NavigationMode.Navigating }?.let { d -> route?.let { "${d.name} in about ${it.minutes} minutes" } ?: d.name }
 
     fun startSos() { sosSent = null; sosAt = System.currentTimeMillis() }
     fun cancelSos() { sosAt = null; sosSent = null }
@@ -759,10 +773,10 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         val text = "SOS from ${profile.name}: I need help." + (where?.let { " Location: $it" } ?: "")
         val contact = emergencyContact.takeIf { it.isNotBlank() }?.let { findContact(it) ?: com.gemai.demoui.platform.Contact(it, it) }
         val via = contact?.let { sendMessage(it.name, it.number, text) }
-        val dialled = phone.dialEmergency(emergencyNumber, caps)
+        val dialled = shell?.call("Emergency", emergencyNumber) ?: phone.dialEmergency(emergencyNumber, caps)
         sosSent = buildString {
-            append(if (dialled) "Dialling $emergencyNumber" else "Demo: would call $emergencyNumber")
-            if (contact != null) append(if (via == "demo") " · demo SMS to ${contact.name}" else " · message sent to ${contact.name} via $via")
+            append(if (dialled) "Dialling $emergencyNumber" else if (shell?.samples == false) "This screen can't call. Dial $emergencyNumber on your phone now." else "Demo: would call $emergencyNumber")
+            if (contact != null) append(if (via == "demo") (if (shell?.samples == false) " · no message sent to ${contact.name}" else " · demo SMS to ${contact.name}") else " · message sent to ${contact.name} via $via")
             if (where == null) append(" · location off")
         }
     }
@@ -784,8 +798,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         feedbackJob?.cancel()
         feedbackJob = viewModelScope.launch { delay(1800); feedback = null }
     }
-    fun setVol(v: Int) { volume = v.coerceIn(0, 100) }
-    fun toggleMute() { if (volume > 0) { previousVolume = volume; volume = 0 } else volume = previousVolume }
+    fun setVol(v: Int) { volume = v.coerceIn(0, 100); shell?.volumeChanged(volume) }
+    fun toggleMute() { if (volume > 0) { previousVolume = volume; volume = 0 } else volume = previousVolume; shell?.volumeChanged(volume) }
 
     // ---- Music
     fun skip(direction: Int) {

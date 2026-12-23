@@ -1,0 +1,509 @@
+package com.gemai.ivi2.core
+
+import android.Manifest
+import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.media.AudioManager
+import android.provider.Settings
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.core.content.ContextCompat
+import com.gemai.demoui.model.Cockpit
+import com.gemai.demoui.model.VehicleProfile
+import com.gemai.demoui.platform.AppEntry
+import com.gemai.demoui.platform.Contacts
+import com.gemai.demoui.platform.Integrations
+import com.gemai.demoui.platform.MediaHub
+import com.gemai.demoui.platform.Notifications
+import com.gemai.demoui.platform.Shell
+import com.gemai.gemcar.CarState
+import com.gemai.gemcar.WindowPos
+import com.gemai.gemvoice.Kind
+import com.gemai.gemvoice.Reply
+import com.gemai.ivi2.MainActivity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
+/** What the panel shows. The first seven are on the rail; the rest open from the app grid. */
+enum class Tab { CAR, CLIMATE, SEATS, LIGHTS, MEDIA, MAP, PHONE, APPS, MESSAGES, NOTES, MANUAL, STATUS, SETTINGS }
+/** Which picture of the car fills the screen. WR and WL are the driver's (right) and passenger's (left) windows. */
+enum class Shot { HERO, WR, WL, TOP, REAR, FRONT, CABIN, SEAT, SEATP }
+
+enum class From { TUBE, APP, LOCAL, NONE }
+data class Now(val from: From, val source: String, val title: String, val artist: String, val playing: Boolean, val pos: Float, val length: Float, val art: ImageBitmap?)
+
+/**
+ * The one state behind every screen of this look: the activity, the rail and panels over other apps, the call
+ * screens and Gem's voice all read and change this. It lives as long as the app does.
+ */
+class Ivi private constructor(val app: Application, live: Boolean) : Shell {
+    /** This look's own settings, kept across restarts. */
+    private val store = app.getSharedPreferences("ivi2", Context.MODE_PRIVATE)
+    private val kept = mutableStateMapOf<String, Any>().apply { store.all.forEach { (k, v) -> if (v != null) put(k, v) } }
+    fun option(id: String, default: Boolean) = kept[id] as? Boolean ?: default
+    fun text(id: String) = kept[id] as? String ?: ""
+    fun keep(id: String, v: Any) { kept[id] = v; store.edit().apply { when (v) { is Boolean -> putBoolean(id, v); is Float -> putFloat(id, v); else -> putString(id, v.toString()) } }.apply(); if (id == "heyGem") m.voice.switchHandsFree(v == true) }
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    fun later(ms: Long, block: () -> Unit): Job = scope.launch { delay(ms); block() }
+    fun ui(block: () -> Unit) { scope.launch(Dispatchers.Main) { block() } }
+    fun io(block: () -> Unit) { scope.launch(Dispatchers.IO) { block() } }
+
+    val m: Cockpit
+    val tube = Tube(this)
+    val maps = Maps(this)
+    val setup = Setup(this)
+
+    var tab by mutableStateOf(Tab.CAR)
+    var shot by mutableStateOf(Shot.HERO)
+    /** This app's own screen is in front (otherwise the rail floats over another app). */
+    var visible: Boolean get() = inFront
+        set(v) {
+            if (v == inFront) return
+            val wasPlaying = tube.playing
+            inFront = v; if (v) starts++
+            // Moving the player between this screen and the small window over other apps can pause it: it plays on.
+            if (wasPlaying) later(1200) { if (tube.state == Tube.State.PAUSED && Calls.live.isEmpty()) tube.resume() }
+        }
+    private var inFront by mutableStateOf(false)
+    /** Counts how often this screen came to the front: each time it takes the video player back from the small window. */
+    var starts by mutableIntStateOf(0); private set
+    /** Over another app: the panel is open, or the rail is tucked away. */
+    var panelOpen by mutableStateOf(false)
+    var railHidden by mutableStateOf(false)
+    /** The video uses the panel's place too. */
+    var wide by mutableStateOf(false)
+    /** The package of the app under the rail. */
+    var frontApp by mutableStateOf<String?>(null); private set
+    /** What to look up in the car manual, a contact or number to show, the message thread that is open. */
+    var manualQuery by mutableStateOf("")
+    var dialled by mutableStateOf("")
+    var phonePage by mutableStateOf(0)
+    var thread by mutableStateOf<String?>(null)
+    var typing by mutableStateOf<String?>(null)
+    /** The window being dragged now: its picture follows the finger, not the motor. */
+    var dragging by mutableStateOf<WindowPos?>(null)
+    val fog: Boolean get() = m.flag("frontFog") || m.flag("rearFog")
+    var moodLevel: Float get() = kept["moodLevel"] as? Float ?: .8f; set(v) = keep("moodLevel", v)
+    /** Both front seats together; "passenger 24 degrees" by voice sets one side. */
+    fun warmer(by: Float) { val t = m.driverTemp + by; m.driverTemp = t; m.passengerTemp = t; if (!m.climatePowered) m.climatePowered = true }
+    /** A line the screen says by itself ("This unit can't place calls"). */
+    var notice by mutableStateOf<String?>(null); private set
+    private var noticeJob: Job? = null
+    fun tell(text: String) { notice = text; noticeJob?.cancel(); noticeJob = later(4500) { notice = null } }
+    var clock by mutableLongStateOf(System.currentTimeMillis()); private set
+
+    override val rightHandDrive get() = true
+    override val samples get() = false
+    override val offlineWake get() = true
+
+    init {
+        VehicleProfile.start = CAR
+        Contacts.samples = false
+        m = Cockpit(app)
+        m.shell = this
+        Calls.attach(this)
+        m.playing = false           // the shared player starts with the primary look's sample song "on"
+        if (!option("outsideSet", false)) { m.vehicle.setOutsideTemp(31f); keep("outsideSet", true) }
+        Notifications.tap = { maps.read(it) }
+        Notifications.gone = { k -> maps.gone(k); Calls.notificationGone(k) }
+        if (live) start()
+    }
+
+    private val audio get() = app.getSystemService(AudioManager::class.java)
+
+    private fun start() {
+        m.system.start(); m.system.tick()
+        readVolume()
+        ContextCompat.registerReceiver(app, object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) = readVolume() }, IntentFilter("android.media.VOLUME_CHANGED_ACTION"), ContextCompat.RECEIVER_EXPORTED)
+        ContextCompat.registerReceiver(app, object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) = m.refreshApps() },
+            IntentFilter().apply { addAction(Intent.ACTION_PACKAGE_ADDED); addAction(Intent.ACTION_PACKAGE_REMOVED); addDataScheme("package") }, ContextCompat.RECEIVER_EXPORTED)
+        io { val list = m.apps.entries(); ui { if (m.appList.isEmpty()) m.refreshApps().also { list.size } } }
+        m.voice.start()
+        m.voice.switchHandsFree(option("heyGem", true))
+        Frame(this).watch(scope)
+        io { m.voice.warmUp() }
+        scope.launch { while (isActive) { delay(500); val t = System.currentTimeMillis(); if (now.playing || Calls.live.isNotEmpty() || m.sosAt != null || t / 15_000 != clock / 15_000) { clock = t; m.system.tick() }; sos(t) } }
+        scope.launch { snapshotFlow { Notifications.list.toList() }.collect { l -> l.forEach(Calls::fromNotification) } }
+        scope.launch { snapshotFlow { MediaHub.ext?.takeIf { it.playing }?.pkg }.collect { pkg -> if (pkg != null && pkg == waitingFor) { waitingFor = null; later(900) { back(Tab.MEDIA) } } } }
+        // The car starts to move: moving pictures stop, as in any car.
+        scope.launch { snapshotFlow { m.car.speedKmh > 0 }.collect { moving -> if (moving && tube.playing) { tube.pause(); tell("The video is paused while the car moves") } } }
+    }
+
+    private fun sos(t: Long) { m.sosAt?.let { if (t - it >= 5000) m.fireSos() } }
+
+    // ------------------------------------------------------------------ moving between screens
+
+    private data class Place(val tab: Tab, val shot: Shot, val panel: Boolean)
+    private var before: Place? = null
+    private var shown: Place? = null
+    private var settleJob: Job? = null
+    private fun here() = Place(tab, shot, panelOpen)
+
+    /** The picture that belongs to the car screen now: whatever stands open is what you see. */
+    fun carShot(c: CarState = m.car): Shot = when {
+        c.body.doorsOpen || c.body.sunroofOpen -> Shot.TOP
+        c.body.trunkOpen -> Shot.REAR
+        c.windows.fl > 0 || c.windows.rr > 0 -> Shot.WR
+        c.windows.fr > 0 || c.windows.rl > 0 -> Shot.WL
+        else -> Shot.HERO
+    }
+    private fun shotFor(t: Tab) = when (t) { Tab.CLIMATE -> Shot.CABIN; Tab.SEATS -> Shot.SEAT; Tab.LIGHTS -> Shot.FRONT; else -> carShot() }
+
+    /** A tap on the rail or the app grid. */
+    fun open(t: Tab) {
+        touched()
+        if (!visible) { over(t); return }
+        if (t == Tab.MAP) { tab = Tab.MAP; if (maps.installed) maps.open(); return }
+        if (t == Tab.MEDIA && tab == Tab.MEDIA) wide = !wide && tube.onScreen else wide = false
+        tab = t; shot = shotFor(t)
+        if (t == Tab.PHONE) Calls.loadRecent()
+    }
+
+    /** The same tap while another app is in front: Car goes home, Map opens the map, the rest open over the app. */
+    private fun over(t: Tab) {
+        when {
+            t == Tab.CAR -> back(Tab.CAR)
+            t == Tab.MAP && frontApp != Maps.PKG && maps.installed -> { tab = Tab.MAP; maps.open() }
+            tab == t && panelOpen -> panelOpen = false
+            else -> { tab = t; shot = shotFor(t); panelOpen = true; if (t == Tab.PHONE) Calls.loadRecent() }
+        }
+    }
+
+    /** Anything the driver touches cancels Gem's own "go back to where you were". */
+    fun touched() { settleJob?.cancel(); before = null; shown = null; closeSoon?.cancel() }
+
+    /** Starts typing something ("contact", "tube", "place", "home", …) on this app's own screen, where there is a keyboard. */
+    fun type(what: String) { touched(); if (!visible) back(tab); typing = what }
+    /** Asks Android for one thing from the set-up list; needs this app's screen. */
+    var asking by mutableStateOf<Setup.Need?>(null)
+    fun askFor(n: Setup.Need) { if (!visible) back(); asking = n }
+
+    /** Brings this app's screen to the front. */
+    fun back(t: Tab? = null) {
+        if (t != null) { tab = t; shot = shotFor(t); if (t != Tab.MEDIA) wide = false }
+        panelOpen = false; frontApp = null
+        if (visible) return
+        runCatching { app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
+    }
+    fun front(t: Tab) { touched(); back(t) }
+
+    /** Opens another app under the rail. */
+    fun launch(i: Intent): Boolean {
+        val pkg = i.`package` ?: i.component?.packageName ?: i.resolveActivity(app.packageManager)?.packageName
+        return runCatching { app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)); true }.getOrDefault(false).also {
+            if (it) { frontApp = pkg; panelOpen = pkg == Maps.PKG; if (pkg == Maps.PKG) { tab = Tab.MAP; collapse(9000) } }
+        }
+    }
+    fun launchApp(e: AppEntry): Boolean = e.pkg?.let { app.packageManager.getLaunchIntentForPackage(it) }?.let { it.setPackage(e.pkg); launch(it) } == true
+
+    /** The panel over another app closes by itself after a while, unless it is being used. */
+    private var closeSoon: Job? = null
+    fun collapse(ms: Long) { closeSoon?.cancel(); closeSoon = later(ms) { if (Calls.ringing == null && m.sosAt == null) panelOpen = false } }
+
+    // ------------------------------------------------------------------ calls
+
+    private var beforeCall: Place? = null
+    private var announceJob: Job? = null
+    /** A call comes in: its panel shows at once, on this screen or over the app in front. */
+    fun ringing(c: LiveCall) {
+        if (beforeCall == null) beforeCall = here()
+        railHidden = false
+        if (tube.playing) { tube.pause(); videoWaits = true }
+        if (!visible) { if (Settings.canDrawOverlays(app)) panelOpen = true else KeepAlive.ring(app, c) }
+        announceJob?.cancel()
+        if (option("sayCaller", true)) announceJob = later(3200) {
+            if (Calls.ringing?.id == c.id) { Calls.silence(); m.voice.announce("${c.name} is calling. Shall I answer?", "${c.name} का कॉल आ रहा है। उठाऊँ?", listenAfter = true) }
+        }
+    }
+    private var videoWaits = false
+    fun callStarted() {
+        announceJob?.cancel()
+        // The other side should be heard, not Gem or a song; Gem's button still works during a call.
+        if (tube.playing) { tube.pause(); videoWaits = true }
+        m.voice.switchHandsFree(false)
+        if (m.voice.phase != com.gemai.demoui.voice.VoicePhase.IDLE) m.voice.stop()
+        if (beforeCall == null) beforeCall = here(); settleJob?.cancel(); before = null; tab = Tab.PHONE; if (!visible) { panelOpen = true; collapse(8000) }
+        KeepAlive.quiet(app)
+    }
+    fun callsOver() {
+        announceJob?.cancel(); KeepAlive.quiet(app)
+        if (option("heyGem", true)) m.voice.switchHandsFree(true)
+        if (videoWaits) { videoWaits = false; tube.resume() }
+        beforeCall?.let { if (tab == Tab.PHONE) { tab = it.tab; shot = it.shot }; if (!visible) panelOpen = it.panel }
+        beforeCall = null
+    }
+
+    override fun call(name: String, number: String): Boolean {
+        if (Calls.place(name, number)) { tab = Tab.PHONE; return true }
+        tell(if (Calls.isPhoneApp()) "No SIM or paired phone line on this unit" else "Allow calls in Settings on this screen first")
+        return false
+    }
+    override fun answer(): Boolean = Calls.answer()
+    override fun hangUp(): Boolean = Calls.end()
+    override fun recentCalls(): List<Pair<String, Boolean>> = Calls.recent.map { it.name to (it.kind != PastCall.Kind.OUT) }
+
+    /** While the phone rings, a plain "yes" or "no" is about the call. */
+    override fun intercept(text: String): Reply? {
+        heard()
+        val t = text.lowercase().trim(' ', '.', '!', '?', '।')
+        if (Calls.ringing == null) return aboutVideo(t)
+        return when {
+            NO.containsMatchIn(t) -> { Calls.end(Calls.ringing?.id); Reply("Declined.", "कॉल काट दी।", kind = Kind.ACTION, intent = "ivi.reject") }
+            YES.containsMatchIn(t) -> { Calls.answer(); Reply("Connecting.", "जोड़ रही हूँ।", kind = Kind.ACTION, intent = "ivi.answer") }
+            else -> null
+        }
+    }
+
+    /** With YouTube open: "close the video", "play the third one". */
+    private fun aboutVideo(t: String): Reply? {
+        if (tube.state == Tube.State.OFF) return null
+        if (CLOSE_VIDEO.containsMatchIn(t)) { tube.close(); wide = false; return Reply("YouTube is closed.", "यूट्यूब बंद कर दिया।", kind = Kind.ACTION, intent = "media.stop") }
+        if (PICK.containsMatchIn(t) && t.split(' ').size <= 7) {
+            val i = ORDINALS.indexOfFirst { it.containsMatchIn(t) }
+            tube.results.getOrNull(i)?.let { v -> tube.play(i); return Reply("Playing ${v.title.take(60)}.", "चला रही हूँ।", kind = Kind.ACTION, intent = "media.play") }
+        }
+        return null
+    }
+
+    // ------------------------------------------------------------------ voice: show what changed
+
+    private var carBefore: CarState? = null
+    private fun heard() { carBefore = m.vehicle.state.value; settleJob?.cancel() }
+
+    override fun show(r: Reply): Boolean {
+        val now = m.vehicle.state.value
+        val moved = carBefore?.let { moved(it, now, carShot(now), shot) }
+        carBefore = now
+        val s = r.screen.orEmpty()
+        val to: Pair<Tab, Shot>? = moved ?: when {
+            s == "stay" || s == "call" || s == "sos" || s == "map" && !visible -> null
+            s == "climate" -> Tab.CLIMATE to Shot.CABIN
+            s == "seats" -> Tab.SEATS to Shot.SEAT
+            s == "lights" -> Tab.LIGHTS to Shot.FRONT
+            s == "music" -> Tab.MEDIA to shot
+            s == "phone" -> { Calls.loadRecent(); Tab.PHONE to shot }
+            s == "notes" -> Tab.NOTES to shot
+            s.startsWith("messages") -> { thread = s.substringAfter(':', "").ifBlank { null }; Tab.MESSAGES to shot }
+            s.startsWith("manual:") -> { manualQuery = s.removePrefix("manual:"); Tab.MANUAL to shot }
+            s == "energy" -> Tab.STATUS to shot
+            s == "settings" || s.startsWith("page:") -> Tab.SETTINGS to shot
+            s == "car" || s == "cabin" -> Tab.CAR to when { "window" in r.intent -> if (shot == Shot.WL) Shot.WL else Shot.WR; "door" in r.intent -> Shot.TOP; "trunk" in r.intent || "boot" in r.intent -> Shot.REAR; else -> carShot(now) }
+            else -> null
+        }
+        if (to == null) { if (s == "call") tab = Tab.PHONE; return true }
+        if (before == null) before = here()
+        tab = to.first; shot = to.second; wide = false
+        if (!visible) { panelOpen = true; closeSoon?.cancel() }
+        shown = here()
+        return true
+    }
+
+    override fun settle(ms: Long) {
+        val b = before ?: return
+        settleJob?.cancel()
+        settleJob = later(ms) {
+            // Only when the driver hasn't gone somewhere else meanwhile.
+            if (here() == shown) { tab = b.tab; shot = if (b.tab == Tab.CAR) carShot() else b.shot; panelOpen = b.panel && !visible }
+            before = null; shown = null
+        }
+    }
+
+    // ------------------------------------------------------------------ media
+
+    /** What is playing, wherever it plays: the video here, another app, or the unit's own songs. */
+    val now: Now get() {
+        val v = tube.current.takeIf { tube.onScreen }
+        val e = MediaHub.ext
+        val s = m.library.getOrNull(m.songIndex)?.takeIf { it.local != null && m.localMusic.active }
+        fun ofTube() = Now(From.TUBE, "YouTube", v!!.title, v.by, tube.playing, tube.pos, tube.duration, tube.covers[v.id])
+        clock       // read, so that whoever shows the position is redrawn as it moves
+        fun ofApp() = Now(From.APP, e!!.app, e.title, e.artist, e.playing, e.positionNow() / 1000f, e.durationMs / 1000f, e.art)
+        fun ofSong() = Now(From.LOCAL, "My music", s!!.title, s.artist, m.playing, m.localMusic.positionMs / 1000f, s.duration.toFloat(), null)
+        return when {
+            v != null && tube.playing -> ofTube()
+            e?.playing == true -> ofApp()
+            s != null && m.playing -> ofSong()
+            v != null -> ofTube()
+            e != null -> ofApp()
+            s != null -> ofSong()
+            else -> Now(From.NONE, "", "", "", false, 0f, 0f, null)
+        }
+    }
+    override fun nowPlaying(): String? = now.takeIf { it.from != From.NONE }?.let { it.title + (if (it.artist.isNotBlank()) " by ${it.artist}" else "") }
+
+    fun videoStarted() {
+        // One sound at a time.
+        if (MediaHub.ext?.playing == true) MediaHub.pause()
+        if (m.localMusic.active && m.playing) m.playMusic(false)
+    }
+
+    fun playPause() { touched(); if (now.from == From.NONE) media("play", null, null) else media(if (now.playing) "pause" else "play", null, null) }
+
+    override fun media(action: String, value: Int?, query: String?): Boolean? {
+        val n = now
+        return when (action) {
+            "play" -> when (n.from) {
+                From.TUBE -> { tube.resume(); true }
+                From.APP -> { MediaHub.play(); true }
+                From.LOCAL -> { m.playMusic(true); true }
+                From.NONE -> if (m.hasLocalMusic) { m.selectSong(m.songIndex); true } else Integrations.defaultMusicApp(app)?.let { music(it, null, "song") != null } ?: false
+            }
+            "pause" -> when (n.from) { From.TUBE -> { tube.pause(); true }; From.APP -> { MediaHub.pause(); true }; From.LOCAL -> { m.playMusic(false); true }; From.NONE -> false }
+            "next" -> when (n.from) { From.TUBE -> tube.next(); From.APP -> { MediaHub.next(); true }; From.LOCAL -> { m.skip(1); true }; From.NONE -> false }
+            "previous" -> when (n.from) { From.TUBE -> { tube.previous(); true }; From.APP -> { MediaHub.previous(); true }; From.LOCAL -> { m.skip(-1); true }; From.NONE -> false }
+            "search" -> play(query, null, "song").on != null
+            "seek" -> seek((value ?: 0).toFloat())
+            "seek_by" -> seek(n.pos + (value ?: 0))
+            "shuffle", "repeat", "like" -> when (n.from) { From.APP -> MediaHub.custom(action, (value ?: 1) == 1); From.LOCAL -> m.playMode(action, (value ?: 1) == 1); else -> false }
+            else -> null       // volume and mute: the ordinary way
+        }
+    }
+    fun seek(to: Float): Boolean {
+        when (now.from) { From.TUBE -> tube.seek(to); From.APP -> MediaHub.seek((to.coerceAtLeast(0f) * 1000).toLong()); From.LOCAL -> m.seekTo(to.coerceAtLeast(0f)); From.NONE -> return false }
+        return true
+    }
+
+    override fun play(query: String?, provider: String?, kind: String): Shell.Played {
+        val q = query?.trim()?.takeIf { it.isNotEmpty() }
+        if (provider == "youtube") return Shell.Played(if (youtube(q)) "YouTube" else null)
+        if (provider != null && provider != "radio") return Shell.Played(music(provider, q, kind))
+        if (q == null) return Shell.Played(if (media("play", null, null) == true) "" else null)
+        val want = if (provider == "radio") "$q radio" else q
+        val w = want.lowercase()
+        val i = if (m.hasLocalMusic) m.library.indexOfFirst { w in it.title.lowercase() || w in it.artist.lowercase() || it.title.lowercase() in w } else -1
+        if (i >= 0) { if (tube.onScreen) tube.close(); m.selectSong(i); return Shell.Played("") }
+        MediaHub.ext?.let { if (tube.playing) tube.pause(); MediaHub.playSearch(want); return Shell.Played(it.app) }
+        Integrations.defaultMusicApp(app)?.let { p -> music(p, want, kind)?.let { return Shell.Played(it) } }
+        return Shell.Played(if (youtube(want)) "YouTube" else null)
+    }
+
+    /** YouTube on this screen; its own app only where the unit has no WebView. */
+    fun youtube(q: String?): Boolean {
+        if (!tube.available) return Integrations.play(app, "youtube", q, "song") != null
+        front(Tab.MEDIA)
+        if (q != null) tube.search(q, play = true)
+        return true
+    }
+
+    /** A music app starts the song in its own screen; once it plays, this screen comes back with its title and picture. */
+    private var waitingFor: String? = null
+    private fun music(provider: String, q: String?, kind: String): String? {
+        val pkg = Integrations.MUSIC_APPS[provider]?.second ?: return null
+        val label = Integrations.play(app, provider, q, kind) ?: return null
+        if (tube.playing) tube.pause()
+        frontApp = pkg; panelOpen = false; waitingFor = pkg
+        later(12_000) { if (waitingFor == pkg) waitingFor = null }
+        return label
+    }
+
+    private fun readVolume() {
+        val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC).coerceAtLeast(1)
+        val v = (audio.getStreamVolume(AudioManager.STREAM_MUSIC) * 100f / max).roundToInt()
+        // Several percent share one step of the unit's volume: keep the finer number the driver set.
+        if (kotlin.math.abs(v - m.volume) > 100 / max || v == 0 != (m.volume == 0)) { settingVolume = true; m.setVol(v); settingVolume = false }
+    }
+    private var settingVolume = false
+    override fun volumeChanged(percent: Int) {
+        if (settingVolume) return
+        val max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        val step = (percent * max / 100f).roundToInt().coerceIn(if (percent > 0) 1 else 0, max)
+        runCatching { audio.setStreamVolume(AudioManager.STREAM_MUSIC, step, 0) }
+    }
+
+    // ------------------------------------------------------------------ maps and apps
+
+    override fun navigate(kind: String, query: String?): Boolean = when (kind) {
+        "stop" -> maps.stop()
+        "home" -> maps.home.isNotBlank() && maps.go(maps.home)
+        "work" -> maps.office.isNotBlank() && maps.go(maps.office)
+        "fuel" -> maps.nearby("petrol pump")
+        "charge" -> maps.nearby("EV charging station")
+        "food" -> maps.nearby("restaurants")
+        "parking" -> maps.nearby("parking")
+        "nearby" -> !query.isNullOrBlank() && maps.nearby(query)
+        "route" -> !query.isNullOrBlank() && maps.route(query)
+        else -> !query.isNullOrBlank() && maps.go(query)
+    }
+    override fun eta(): String? = maps.eta()
+
+    override fun openApp(name: String): Boolean {
+        when (name.lowercase()) {
+            "youtube" -> return youtube(null)
+            "maps" -> return maps.open()
+            "home" -> { front(Tab.CAR); return true }
+            "music" -> { front(Tab.MEDIA); return true }
+            "phone" -> { front(Tab.PHONE); Calls.loadRecent(); return true }
+            "messages" -> { front(Tab.MESSAGES); return true }
+            "notes" -> { front(Tab.NOTES); return true }
+            "manual" -> { front(Tab.MANUAL); return true }
+            "settings" -> { front(Tab.SETTINGS); return true }
+        }
+        if (m.appList.isEmpty()) m.refreshApps()
+        val n = name.lowercase().replace(" ", "")
+        val list = m.appList.filter { it.installed && it.pkg != null }
+        fun key(e: AppEntry) = e.label.lowercase().replace(" ", "")
+        val e = list.firstOrNull { it.id == n || key(it) == n } ?: list.firstOrNull { key(it).contains(n) } ?: list.firstOrNull { key(it).length > 2 && n.contains(key(it)) } ?: return false
+        return launchApp(e)
+    }
+
+    /** This app's screen is in front again: what may have changed outside is read again. */
+    fun resumed() { frontApp = null; Calls.loadRecent(); if (option("heyGem", true) && micAllowed()) m.voice.switchHandsFree(true) }
+
+    fun micAllowed() = ContextCompat.checkSelfPermission(app, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
+
+    companion object {
+        /** The car in this look's pictures. */
+        const val CAR = "gms-se-pet"
+        private val YES = Regex("\\b(yes|yeah|yep|ok|okay|sure|answer|accept|pick up|pick it up|receive|haan|haa|ha|han|uthao|utha lo|utha|le lo|theek hai)\\b|(^|\\s)(हाँ|हां|हा|उठाओ|उठा लो|उठाइए|उठा|ठीक है|जी)(?=\\s|$)")
+        private val NO = Regex("\\b(no|nope|don'?t|do not|decline|reject|cut|ignore|not now|later|nahi|nahin|mat|kaat|kaato|kaat do|baad mein)\\b|(^|\\s)(नहीं|नही|मत|काट|काटो|काट दो|बाद में|रहने दो)(?=\\s|$)")
+
+        private val CLOSE_VIDEO = Regex("\\b(?:close|stop|exit|quit|turn off|switch off|hide)\\b.*\\b(?:you ?tube|video)\\b|\\b(?:you ?tube|video)\\b.*\\b(?:band|close|hata|hatao)\\b|(?:यूट्यूब|वीडियो).*(?:बंद|हटा)")
+        private val PICK = Regex("\\b(?:play|open|start|chala|chalao|lagao|wala|wali|one|video)\\b|चलाओ|लगाओ|वाला|वाली|वीडियो")
+        private val ORDINALS = listOf("first|1st|pehla|pahla|pehle|पहला|पहले|पहली", "second|2nd|doosra|dusra|doosre|दूसरा|दूसरी|दूसरे", "third|3rd|teesra|tisra|तीसरा|तीसरी|तीसरे", "fourth|4th|chautha|चौथा|चौथी", "fifth|5th|paanchva|panchva|पाँचवाँ|पांचवां").map { Regex("(?:^|\\s)(?:$it)(?=\\s|$)") }
+
+        @Volatile private var one: Ivi? = null
+        val current: Ivi? get() = one
+        fun get(c: Context): Ivi = one ?: Ivi(c.applicationContext as Application, live = !android.os.Build.FINGERPRINT.contains("robolectric")).also { one = it }
+        /** Tests start fresh. */
+        internal fun forget() { one = null }
+
+        /** What a voice command changed on the car, as the screen that shows it. */
+        fun moved(a: CarState, b: CarState, open: Shot, now: Shot): Pair<Tab, Shot>? {
+            if (a.body.openDoors != b.body.openDoors) return Tab.CAR to Shot.TOP
+            if (a.body.trunkOpen != b.body.trunkOpen) return Tab.CAR to Shot.REAR
+            if (a.windows != b.windows) {
+                val w = WindowPos.entries.filter { a.windows.of(it) != b.windows.of(it) }
+                val right = w.any { it == WindowPos.FRONT_LEFT || it == WindowPos.REAR_RIGHT }
+                val left = w.any { it == WindowPos.FRONT_RIGHT || it == WindowPos.REAR_LEFT }
+                return Tab.CAR to if (left && (!right || now == Shot.WL)) Shot.WL else Shot.WR
+            }
+            if (a.body.sunroofOpen != b.body.sunroofOpen) return Tab.CAR to Shot.TOP
+            if (a.lights != b.lights) return Tab.LIGHTS to Shot.FRONT
+            if (a.mood != b.mood) return Tab.LIGHTS to Shot.CABIN
+            val ca = a.comfort; val cb = b.comfort
+            if (ca.heatPassenger != cb.heatPassenger || ca.ventPassenger != cb.ventPassenger || a.seats.passengerPosition != b.seats.passengerPosition || a.seats.passengerRecline != b.seats.passengerRecline) return Tab.SEATS to Shot.SEATP
+            if (ca.heatDriver != cb.heatDriver || ca.ventDriver != cb.ventDriver || a.seats != b.seats || ca.steeringHeat != cb.steeringHeat || ca.heatRear != cb.heatRear) return Tab.SEATS to Shot.SEAT
+            if (a.climate != b.climate || ca.auto != cb.auto || ca.maxAc != cb.maxAc || ca.airFace != cb.airFace || ca.airFeet != cb.airFeet || ca.airWindshield != cb.airWindshield || ca.tempSync != cb.tempSync) return Tab.CLIMATE to Shot.CABIN
+            if (a.wipers != b.wipers) return Tab.CAR to Shot.FRONT
+            if (a.body.locked != b.body.locked || a.childLock != b.childLock) return Tab.CAR to open
+            return null
+        }
+    }
+}
