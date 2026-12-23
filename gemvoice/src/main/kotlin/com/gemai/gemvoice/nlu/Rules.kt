@@ -469,7 +469,10 @@ object Rules {
     )
     private fun reply(s: String): Parse? {
         REPLY[0].matchEntire(s)?.let { m -> cleanName(m.groupValues[1])?.let { return Parse("ivi.send", slots = mapOf("contact" to it, "body" to m.groupValues[2].trim())) } }
-        for (re in REPLY.drop(1)) re.matchEntire(s)?.let { m -> val b = m.groupValues[1].trim(); if (b.isNotBlank() && !b.startsWith("to ")) return Parse("ivi.reply", slots = mapOf("body" to b)) }
+        for (re in REPLY.drop(1)) re.matchEntire(s)?.let { m -> val b = m.groupValues[1].trim().trimEnd('.')
+            // "Reply with": the rest was not heard, so there is nothing to send yet.
+            if (b in setOf("with", "saying", "that", "back", "to", "by")) return Parse("ivi.reply")
+            if (b.isNotBlank() && !b.startsWith("to ")) return Parse("ivi.reply", slots = mapOf("body" to b)) }
         return null
     }
 

@@ -230,9 +230,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
      * Several recognisers heard the same speech; each entry holds one recogniser's readings of it (as Hindi, and as the
      * English behind it). What makes sense counts, and so does what the others heard: measured on 656 commands, all three
      * asking for the same thing are right 72% of the time, one against the others 29%. However sensible a lone reading
-     * looks, asking first costs nothing that was right and takes a third off the wrong actions in a noisy car.
+     * looks, asking first costs nothing that was right and takes a third off the wrong actions in a noisy car. The exception:
+     * [steady], an ear that wrote the same again when the sound came a second time with silence around it.
      */
-    fun weigh(ears: List<List<String>>): Choice {
+    fun weigh(ears: List<List<String>>, steady: Set<Int> = emptySet()): Choice {
         val all = ears.flatMapIndexed { e, l -> l.mapIndexedNotNull { i, t -> if (t.isBlank()) null else Triple(e, i, t) } }
         if (all.isEmpty()) return Choice(0, 0, false)
         // While Gem waits for an answer (a name, a message, yes or no), the first ear's own words stand.
@@ -242,7 +243,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val support = all.indices.map { i ->
             if (others == 0) 1.0 else all.indices.filter { all[it].first != all[i].first }.groupBy { all[it].first }.values.sumOf { l -> l.maxOf { read[it].backs(read[i]) } } / others
         }
-        val best = all.indices.maxBy { read[it].sense + AGREE * support[it] - 0.02 * it }
+        .mapIndexed { i, s -> if (all[i].first in steady && read[i].sense > 0 && !TO_OTHERS.containsMatchIn(read[i].intent)) maxOf(s, if (read[i].sure) STEADY else STEADY / 2) else s }
+        // "थे सोंग" gives "song": an English word or two saved from a longer sentence is a scrap, not what was said.
+        val scrap = all.map { (e, i, t) -> ears[e].size > 1 && i == 0 && t.trim().split(' ').size * 2 <= ears[e][1].trim().split(' ').size }
+        val best = all.indices.maxBy { read[it].sense + AGREE * support[it] - 0.02 * it - if (scrap[it]) SCRAP else 0.0 }
         val alone = support[best] < LONE
         // Agreed on the command: names, places and numbers come from the ear that writes this language best. English is
         // the last ear's, a mix of both the second's, plain Hindi the first's.
@@ -254,6 +258,13 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return Choice(all[words].first, all[words].second, alone)
     }
     private fun heardAs(t: String) = Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(t)))
+
+    /**
+     * A single word is easily a command by accident ("सताईस", twenty-seven, was somebody saying "today's date"): with so
+     * little to go on, the other recognisers are asked as well. Not for a yes, a no or a stop, which nobody should wait for.
+     */
+    fun tooShortToBeSure(heard: String): Boolean = Text.fold(heardAs(heard)).trim().split(' ').let { w -> w.size == 1 && w[0] !in QUICK }
+    private val QUICK = "yes no yeah yep nope stop cancel ok okay haan han ha ji nahi nahin na ruko roko bas chup next pause play mute हां हाँ जी नहीं ना रुको रोको बस चुप स्टॉप कैंसल यस नो ओके नेक्स्ट प्ले पॉज म्यूट अगला".split(' ').map(Text::fold).toSet()
 
     /** How much sense a transcript makes, 0 to 1 (see [pick]). */
     fun sense(heard: String): Double = runCatching { nlu.sense(Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(heard)))) }.getOrDefault(0.0)
@@ -603,12 +614,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             // Heard through noise or by the offline ear: a window, a door or a call needs two readings that agree, or a yes.
             unsureHearing && !parse.isCompound && RISKY.any { parse.intent.startsWith(it) } && !parse.intent.endsWith(".get") && !nlu.agreed(parse) -> {
                 pending = Pending.Confirm(parse, null, ttl())
-                say("Did you say to ${choiceName(parse, Lang.EN)}?", "क्या आपने कहा: ${choiceName(parse, Lang.HI)}?", Kind.ASK, intent = "dialog.confirm", expect = true).copy(choices = listOf(choice(parse)))
+                didYouSay(parse, raw)
             }
             // The recognisers heard different things: ask, unless it only shows something or is undone with a word.
             loneHearing && !parse.isCompound && !parse.intent.endsWith(".get") && !HARMLESS.containsMatchIn(parse.intent) && !ONLY_SHOWS.matches(parse.intent) -> {
                 pending = Pending.Confirm(parse, null, ttl())
-                say("Did you say to ${choiceName(parse, Lang.EN)}?", "क्या आपने कहा: ${choiceName(parse, Lang.HI)}?", Kind.ASK, intent = "dialog.confirm", expect = true).copy(choices = listOf(choice(parse)))
+                didYouSay(parse, raw)
             }
             else -> execute(parse, raw, tokens)
         }
@@ -853,6 +864,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             .copy(needsAi = true, aiContext = aiContext(raw), choices = list.map(::choice))
     }
     private fun choice(p: Parse) = Reply.Choice(choiceName(p, Lang.EN).replaceFirstChar { it.uppercase() }, choiceName(p, Lang.HI), p.intent)
+    /**
+     * "Did you say to close the windows?" For a song, a name or a place the words themselves are the question ("Did you say
+     * "play pop"?"): "Did you say to play a song?" would leave open which one.
+     */
+    private fun didYouSay(p: Parse, raw: String): Reply {
+        val en = choiceName(p, Lang.EN); val words = raw.trim().trimEnd('.', '?', '!', '।', ' ')
+        val quote = FREE_WORDS.containsMatchIn(p.intent) && words.split(' ').size in 2..9 || '.' in en
+        return say(if (quote) "Did you say \"$words\"?" else "Did you say to $en?", if (quote) "क्या आपने कहा: \"$words\"?" else "क्या आपने कहा: ${choiceName(p, Lang.HI)}?", Kind.ASK, intent = "dialog.confirm", expect = true).copy(choices = listOf(choice(p)))
+    }
     private fun choiceName(p: Parse, l: Lang): String = CHOICE_NAMES[p.intent]?.let { if (l == Lang.HI) it.second else it.first } ?: nlu.describe(p, l).let { d ->
         if (l == Lang.HI) d else d.lowercase().replace(Regex("^(?:please|can you|could you)\\s+"), "").replace(Regex("\\s+(?:to|at|for|by)$"), "") }
     /** Only things this car has are worth offering. */
@@ -2887,7 +2907,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val numAlt = nums.keys.sortedByDescending { it.length }.joinToString("|")
         // "seven pm", "paanch baje", "दस मिनट": number words become digits first.
         var s = " " + Regex("(?<=^|\\s)($numAlt)(?=\\s*(?:am|pm|a m|p m|baje|बजे|o'clock|oclock|thirty|in the (?:morning|evening)|minutes?|mins?|hours?|minute|मिनट|घंटे|घंटा|ghante|ghanta)(?:\\s|$))")
-            .replace(s0.lowercase().replace(Regex("[,!?]"), " ")) { nums.getValue(it.value).toString() } + " "
+            .replace(s0.lowercase().replace(Regex("(?<=[ap])\\.(?=m\\b)"), "").replace(Regex("[,!?।]|\\.(?=\\s|$)"), " ").replace(Regex("\\s+"), " ").trim()) { nums.getValue(it.value).toString() } + " "
         // "Half past seven", "saade saat baje", "सवा पाँच बजे", "paune nau": minutes before the hour is read.
         fun n(w: String) = w.toIntOrNull() ?: nums[w]
         fun clock(h: Int, m: Int) = if (m < 0) " at ${if (h == 1) 12 else h - 1}:${60 + m} " else " at $h:%02d ".format(Locale.US, m)
@@ -3053,10 +3073,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val DELAY = Regex("(?<= )(?<! for )(?:in |after )?(\\d+(?:\\.\\d+)?|a couple of|a few|half an|an?|aadhe|आधे|[a-z]+|[\\u0900-\\u097f]+) (seconds?|secs?|minutes?|mins?|hours?|minat|ghante|ghanta|सेकंड|सेकेंड|मिनट|घंटे|घंटा)(?: (?:baad|mein|me|ke baad|later|from now|बाद|में|के बाद))?(?= )")
         private val THIRD = setOf("third", "3", "3rd", "three", "teesra", "teesri", "tisra", "tisri", "teen", "last", "aakhri", "तीसरा", "तीसरी", "तीसरे", "तीन", "आखिरी")
         /** What agreement between the recognisers is worth, and the support below which a reading stands alone (see [weigh]). */
-        private const val AGREE = 0.6; private const val LONE = 0.2
+        private const val AGREE = 0.6; private const val LONE = 0.2; private const val STEADY = 0.6; private const val SCRAP = 0.4
         private val NOTHING = Nlu.Reading(0.0, "unknown", false, emptyMap())
         private val LATIN = Regex("[a-z]{3}", RegexOption.IGNORE_CASE)
         /** Commands that carry somebody's own words: a name, a place, a song, a message, a note. */
+        /** What reaches somebody else is asked about, however steadily it was heard. */
+        private val TO_OTHERS = Regex("^ivi\\.(?:call|send|reply|share|sos)")
         private val FREE_WORDS = Regex("^(?:ivi\\.(?:destination|nearby|call|send|reply|stopover|search)|media\\.content|note|app\\.open|assistant\\.(?:weather|calc))")
         private val HARMLESS = Regex("^(?:dialog|assistant|manual|status|note|calc)\\b|^media\\.(?:next|previous|pause|resume|play)$")
         private val RISKY = listOf("body.", "window.", "seat.forward", "seat.back", "seat.fold", "seat.unfold", "seat.recline", "seat.raise", "seat.lower", "seat.slide", "seat.memory", "steering.reach", "steering.tilt",
@@ -3065,7 +3087,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private const val HELPLINE = "14416"
         /** Names for the commands the catalogue words awkwardly (or not at all). */
         private val DANGLING = Regex("\\b(?:for|to|by|at|as a|about|from|with)\\s*$", RegexOption.IGNORE_CASE)
+        /** The same words, whatever the capitals and full stops. */
+        fun sameWords(a: String, b: String): Boolean = bare(a).let { it.isNotEmpty() && it == bare(b) }
+        private fun bare(s: String) = Text.fold(s).filter { it.isLetterOrDigit() || it.code in 0x0900..0x0963 }
         private val CHOICE_NAMES = mapOf(
+            "media.repeat" to ("repeat this song" to "यह गाना दोहराऊँ"), "media.shuffle" to ("shuffle the songs" to "गाने शफ़ल करूँ"), "media.video" to ("play a video" to "वीडियो चलाऊँ"), "media.radio.on" to ("turn on the radio" to "रेडियो चलाऊँ"), "media.source.am" to ("play AM radio" to "एएम रेडियो लगाऊँ"),
+            "comfort.tired" to ("help you stay alert" to "आपको चुस्त रखूँ"), "ivi.sos" to ("call for help" to "मदद के लिए कॉल करूँ"), "ivi.share_location" to ("share where you are" to "आपकी लोकेशन भेजूँ"), "ivi.reply" to ("reply to the message" to "मैसेज का जवाब दूँ"), "note.alarm" to ("set an alarm" to "अलार्म लगाऊँ"),
             "ivi.eta" to ("tell you when you'll arrive" to "बताऊँ कब पहुँचेंगे"), "ivi.distance" to ("tell you how far it is" to "बताऊँ कितनी दूर है"), "media.content.seek" to ("jump to a point in the song" to "गाने में आगे-पीछे करूँ"),
             "ivi.home" to ("take you home" to "घर ले चलूँ"), "body.locate" to ("find your car" to "आपकी गाड़ी ढूँढूँ"), "ivi.calendar" to ("show your appointments" to "आपके अपॉइंटमेंट दिखाऊँ"), "ivi.reminder" to ("set a reminder" to "रिमाइंडर लगाऊँ"),
             "comfort.hot" to ("cool the cabin" to "केबिन ठंडा करूँ"), "comfort.cold" to ("warm the cabin" to "केबिन गरम करूँ"), "media.now_playing" to ("say what's playing" to "बताऊँ क्या चल रहा है"),

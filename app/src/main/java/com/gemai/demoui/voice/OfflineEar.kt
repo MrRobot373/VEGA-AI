@@ -40,6 +40,8 @@ import kotlin.math.sqrt
  *   that way it got 11.5% of the letters wrong, IndicConformer 15.5%. **NVIDIA Parakeet 110M** (136 MB, CC BY 4.0) for
  *   English: of short sentences by 74 Indian speakers it wrote 66% without a mistake, Whisper tiny.en 37%.
  *   Gem then weighs what makes sense and what they agree on, and asks when they don't.
+ * - Before it asks, Parakeet listens a second time, with silence around the words. Of short commands by real speakers it
+ *   had right 73% of those it wrote the same way twice, and 16% of the others: the same twice is believed.
  *
  * The first pause is transcribed straight away: a command that is already complete is answered without waiting out the
  * rest of the silence, and one that has clearly only paused ("AC ka temperature ...") gets longer. Google's online recogniser stays the default while the car is online.
@@ -67,8 +69,10 @@ class OfflineEar(context: Context) {
         fun sense(text: String): Double
         /** Which of these readings of the same speech to use. */
         fun pick(heard: List<String>): Int
-        /** The same when several recognisers listened: one list of readings for each of them. */
-        fun weigh(ears: List<List<String>>): GemBrain.Choice
+        /** The same when several recognisers listened: one list of readings for each of them; [steady]: those that wrote the same twice. */
+        fun weigh(ears: List<List<String>>, steady: Set<Int> = emptySet()): GemBrain.Choice
+        /** Too little was said for one recogniser to be sure of it. */
+        fun tooShortToBeSure(text: String): Boolean
     }
 
     /**
@@ -120,9 +124,18 @@ class OfflineEar(context: Context) {
     private inner class Asked(val pcm: FloatArray) {
         @Volatile private var dropped = false
         private val work: List<Future<String>?> = listOf(mixed, english).map { s -> s?.run { thread.submit(Callable { if (dropped) "" else decode(ear, pcm) }) } }
+        /** Parakeet once more, with silence around the words, straight after the first time: ready by the time Gem would answer. */
+        private val again: Future<String>? = english?.takeIf { pcm.size <= SHORT }?.run { thread.submit(Callable { if (dropped) "" else decode(ear, FloatArray(pcm.size + 2 * HUSH).also { System.arraycopy(pcm, 0, it, HUSH, pcm.size) }) }) }
         val any get() = work.any { it != null }
-        private val finished get() = work.count { it?.isDone != false }
-        val done get() = finished == work.size
+        private val finished get() = work.count { it?.isDone != false } + if (again?.isDone == true) 1 else 0
+        val done get() = work.all { it?.isDone != false }
+        /** The ears that wrote the same both times ([wait]: until that is known). */
+        fun steady(wait: Boolean): Set<Int> {
+            val r = again ?: return emptySet()
+            if (!wait && !r.isDone) return emptySet()
+            val second = runCatching { r.get() }.getOrNull().orEmpty()
+            return if (GemBrain.sameWords(answers().getOrElse(1) { "" }, second)) setOf(2) else emptySet()
+        }
         private var seen = work.count { it == null }
         /** Has another one finished since the last look? */
         fun news(): Boolean = (finished > seen).also { if (it) seen = finished }
@@ -134,7 +147,9 @@ class OfflineEar(context: Context) {
         fun settled(judge: Judge, first: List<String>, strip: (String) -> String = { it }, whole: (String) -> Boolean): Boolean {
             val ears = listOf(first) + answers().map { readings(strip(it)) }
             if (first.isEmpty() || ears.drop(1).all { it.isEmpty() }) return false
-            val c = judge.weigh(ears); val t = ears.getOrNull(c.ear)?.getOrNull(c.reading).orEmpty()
+            var c = judge.weigh(ears)
+            if (c.alone) steady(wait = false).takeIf { it.isNotEmpty() }?.let { c = judge.weigh(ears, it) }
+            val t = ears.getOrNull(c.ear)?.getOrNull(c.reading).orEmpty()
             return !c.alone && judge.sense(t) >= SURE && whole(t)
         }
     }
@@ -160,7 +175,7 @@ class OfflineEar(context: Context) {
                 val t = hindi(soFar); early = t to soFar.size
                 val eng = DevaEnglish.bundled?.english(AsrRepair.fix(t))
                 when {
-                    eng == null && Endpoint.evaluate(t, Endpoint.STABLE_MS) { judge.understood(it) } == Endpoint.Decision.COMMIT && judge.sense(t) >= SURE -> 0
+                    eng == null && !judge.tooShortToBeSure(t) && Endpoint.evaluate(t, Endpoint.STABLE_MS) { judge.understood(it) } == Endpoint.Decision.COMMIT && judge.sense(t) >= SURE -> 0
                     else -> { asked = Asked(soFar); if (Endpoint.unfinished(eng ?: t)) THINKING_MS else END_MS }
                 }
             } ?: return null
@@ -178,13 +193,14 @@ class OfflineEar(context: Context) {
         fun name(reading: Int) = if (first.size > 1 && reading == 0) "IndicConformer (English)" else "IndicConformer"
         val i = if (first.isEmpty()) 0 else judge.pick(first)
         var text = first.getOrElse(i) { "" }; var ear = name(i); var othersMs = 0L; var options = first; var alone = false
-        if (text.isBlank() || first.size > 1 && i == 0 || judge.sense(text) < SURE) {
+        if (text.isBlank() || first.size > 1 && i == 0 || judge.sense(text) < SURE || judge.tooShortToBeSure(text)) {
             val t = SystemClock.elapsedRealtime()
             val o = asked?.takeIf { it.pcm.size == clip.pcm.size } ?: Asked(clip.pcm).also { asked?.drop() }
             if (o.any) {
                 while (!o.settled(judge, first, strip) { true } && !o.done) { while (!o.news() && !o.done) Thread.sleep(8) }
                 val ears = listOf(first) + o.answers().map { readings(strip(it)) }
-                val c = judge.weigh(ears)
+                var c = judge.weigh(ears)
+                if (c.alone) o.steady(wait = true).takeIf { it.isNotEmpty() }?.let { c = judge.weigh(ears, it) }
                 val chosen = ears.getOrNull(c.ear)?.getOrNull(c.reading).orEmpty()
                 if (chosen.isNotBlank()) { text = chosen; ear = when (c.ear) { 1 -> "Shruti"; 2 -> "Parakeet"; else -> name(c.reading) } }
                 options = ears.flatten(); alone = c.alone
@@ -296,6 +312,8 @@ class OfflineEar(context: Context) {
         private const val PREROLL = 4800          // 300 ms before speech was noticed
         private const val TAIL = 3200             // 200 ms after it ended
         private const val NAME_SAMPLES = 35200    // 2.2 s
+        private const val HUSH = 6400             // 400 ms
+        private const val SHORT = 80000           // 5 s: longer than that, listening twice takes too long
         /** Sense above which the first ear's reading is clear enough not to wait for the other two. */
         private const val SURE = 0.8
         /** Memory a head unit needs for all three (4 GB units report a little under 4). */

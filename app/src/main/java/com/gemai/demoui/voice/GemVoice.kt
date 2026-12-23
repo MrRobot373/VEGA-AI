@@ -239,7 +239,8 @@ class GemVoice(private val m: Cockpit) {
         input.understood = { t -> brain.confident(t) }
         input.pick = { l -> brain.pick(l) }
         input.sense = { t -> brain.sense(t) }
-        input.weigh = { l -> brain.weigh(l) }
+        input.weigh = { l, steady -> brain.weigh(l, steady) }
+        input.tooShortToBeSure = { t -> brain.tooShortToBeSure(t) }
         input.expected = { expectedWords() }
         input.onError = { e ->
             when (e) {

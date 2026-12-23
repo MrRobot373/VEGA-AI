@@ -45,7 +45,8 @@ class SpeechInput(private val context: Context) {
     /** Set by the controller: which of several transcripts of the same speech makes sense to Gem, and how much. */
     var pick: (List<String>) -> Int = { 0 }
     var sense: (String) -> Double = { 0.0 }
-    var weigh: (List<List<String>>) -> com.gemai.gemvoice.GemBrain.Choice = { com.gemai.gemvoice.GemBrain.Choice(0, 0, false) }
+    var weigh: (List<List<String>>, Set<Int>) -> com.gemai.gemvoice.GemBrain.Choice = { _, _ -> com.gemai.gemvoice.GemBrain.Choice(0, 0, false) }
+    var tooShortToBeSure: (String) -> Boolean = { false }
     /** Names and car words the recogniser should expect (Android 13+). */
     var expected: () -> List<String> = { emptyList() }
     /** The last command as every recogniser guessed it, and which guess was used (for the voice log). */
@@ -54,7 +55,8 @@ class SpeechInput(private val context: Context) {
         override fun understood(text: String) = this@SpeechInput.understood(text)
         override fun sense(text: String) = this@SpeechInput.sense(text)
         override fun pick(heard: List<String>) = this@SpeechInput.pick(heard)
-        override fun weigh(ears: List<List<String>>) = this@SpeechInput.weigh(ears)
+        override fun weigh(ears: List<List<String>>, steady: Set<Int>) = this@SpeechInput.weigh(ears, steady)
+        override fun tooShortToBeSure(text: String) = this@SpeechInput.tooShortToBeSure(text)
     }
     /** True when the last final transcript was committed early by [Endpoint] (for the turn timing log). */
     var lastWasEarly = false; private set
