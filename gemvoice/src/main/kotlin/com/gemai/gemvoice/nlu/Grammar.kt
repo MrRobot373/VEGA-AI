@@ -52,6 +52,8 @@ internal object Grammar {
     /** Things with a lid: "laga do" shuts them. */
     private val COVERED = Regex(" (?:boot|trunk|dikki|diggi|dikhi|tailgate|frunk|bonnet|hood|flap|lid|cover|dhakkan|port|hatch|door|darwaza|darwaaza|gate|sunroof|storage|compartment|dabba|box|बूट|ट्रंक|डिक्की|टेलगेट|फ्रंक|बोनट|फ्लैप|लिड|ढक्कन|पोर्ट|दरवाज़ा|दरवाजा|दरवाज़े|दरवाजे|सनरूफ|स्टोरेज|डिब्बा|डिब्बे) ")
     /** Things that run until they are ended: "cut the high beam", "wiper hata do". */
+    /** "पंखा चलाओ", "blower on karo", "turn on the fan": running, at whatever speed. */
+    private val FAN_ON = Regex(" (?:pankh[ae]|fan|blower|पंखा|पंखे|फैन|ब्लोअर|ब्लोवर)(?: ko| को)? (?:chala|chalao|chalaao|chalaiye|chalu|chaalu|on|start|shuru|चला|चलाओ|चलाइए|चलाना|चालू|ऑन|स्टार्ट|शुरू)(?: (?:do|dijiye|dena|kar|karo|kijiye|na|please|yaar|bhai|दो|दीजिए|देना|कर|करो|कीजिए|ना|प्लीज|यार|भाई))* | (?:turn|switch|put) on (?:the |my )?(?:ac |a c |climate |air |cabin )?(?:fan|blower) | (?:turn|switch) (?:the )?(?:fan|blower) on | (?:start|run) (?:the )?(?:ac |climate )?(?:fan|blower) ")
     private val ENDABLE = Regex(" (?:high ?beams?|highbeam|low ?beams?|full beam|headlights?|headlamps?|lights?|lamps?|batti|wipers?|blinkers?|hazards?|heater|heating|fan|blower|हाई बीम|बीम|हेडलाइट|हेडलाइट्स|लाइट|लाइट्स|बत्ती|बत्तियाँ|वाइपर|वाइपर्स|पंखा|हीटर) ")
     /** The boot at the front: "agla dabba", "bonnet ke neeche wala storage", "nose trunk". */
     private val FRONT_BOOT = Regex(" (?:frunk|फ्रंक) | (?:front|nose|agla|agle|agli|aage (?:ka|ki|wala|wali)|saamne (?:ka|ki|wala|wali)|samne (?:ka|wala|wali)|अगला|अगले|अगली|आगे (?:का|की|वाला|वाली)|सामने (?:का|की|वाला|वाली|के)|फ्रंट) (?:\\S+ ){0,3}(?:trunk|boot|dikki|dabba|compartment|storage|hatch|dikki|ट्रंक|बूट|डिक्की|डिब्बा|डिब्बे|कम्पार्टमेंट|कंपार्टमेंट|स्टोरेज) | (?:bonnet|hood|बोनट|bonat) (?:ke|के) (?:neeche|niche|नीचे|andar|अंदर) |storage under the (?:bonnet|hood)|(?:compartment|storage|trunk|space) (?:under|beneath|below) the (?:bonnet|hood)")
@@ -427,6 +429,7 @@ internal object Grammar {
             if (on || t.size <= 2) return Hit("hvac.ac.on")
         }
         // fan
+        if (num == null && !off && !up && !down && !has("seat", "rear", "back") && FAN_ON.containsMatchIn("$light$raw")) return Hit("hvac.fan.set", zone = "all", slots = mapOf("on" to "true"))
         if (has("fan", "blower") || has("air") && (up || down || say("too much air", "more air", "less air"))  || say("blow harder")) {
             if (num != null) return Hit("hvac.fan.set", zone = "all")
             if (off && has("fan") && !up && !down) return Hit("hvac.fan.set", zone = "all", slots = mapOf("level" to "0"))

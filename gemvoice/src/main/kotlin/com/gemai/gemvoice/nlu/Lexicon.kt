@@ -47,7 +47,7 @@ object Lexicon {
         heat = heat | heating | heater | heated | हीटिंग | हीटर | garmi | गर्मी
         cool = cool | cooling | cooler | colder | thanda | thandi | ठंडा | ठंडी | ठंडक
         warm = warm | warmer | garam | गर्म | गरम
-        fan = fan | fans | blower | pankha | पंखा | पंखे | pankhe
+        fan = fan | fans | blower | pankha | पंखा | पंखे | pankhe | ब्लोअर | ब्लोवर
         temperature = temperature | temp | तापमान | taapmaan | tapman
         degree = degree | degrees | डिग्री | digri | celsius | °c | °
         percent = percent | percentage | प्रतिशत | pratishat | %

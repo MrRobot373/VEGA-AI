@@ -111,6 +111,8 @@ object Everyday {
 
     /** The whole sentence says it, in whatever words come around it. */
     private val WHOLE: List<Pair<Regex, String>> = listOf(
+        // "Can you speak louder?" is meant for Gem, not a question about the music.
+        "^(?:(?:can|could|will|would) (?:you|i|u) )?(?:please )?(?:speak|talk)(?: to me)?(?: a (?:bit|little))? (?:up|louder|loudly|more loudly)(?: please)?$" to "increase the volume", "^(?:(?:can|could|will|would) (?:you|i|u) )?(?:please )?(?:speak|talk)(?: to me)?(?: a (?:bit|little))? (?:softer|softly|quieter|quietly|more softly|more quietly|lower)(?: please)?$" to "decrease the volume",
         "^(?:mujhe )?kisi ko (?:ek )?(?:message|msg|text) (?:bhejna|karna|likhna) hai$" to "send a message", "^(?:mujhe )?kisi ko (?:ek )?(?:call|phone) (?:karna|lagana) hai$" to "make a phone call",
         "^(?:and |so |tell me )?(?:how (?:wide|long|tall|high|big|broad) is (?:the|this|my|our) (?:car|vehicle)|what(?:'?s| is| are) (?:the )?(?:width|length|height|size|dimensions?) of (?:the|this|my|our) (?:car|vehicle)|(?:car|vehicle) (?:dimensions?|size|length|width|height))(?: exactly)?$" to "length width height",
         "^(?:is |iss |hamari |meri )?(?:gaadi|gadi|car) (?:ki|ka) (?:lambai|lambaai|chaudai|chaudaai|oonchai|unchai|size|length|width|height)\\b.*$" to "length width height",

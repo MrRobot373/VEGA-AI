@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.util.Log
 import com.gemai.gemvoice.Endpoint
 import com.gemai.gemvoice.GemBrain
+import com.gemai.gemvoice.VoiceGate
 import com.gemai.gemvoice.Wake
 import com.gemai.gemvoice.nlu.AsrRepair
 import com.gemai.gemvoice.nlu.DevaEnglish
@@ -19,7 +20,11 @@ import com.k2fsa.sherpa.onnx.OfflineMoonshineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineNemoEncDecCtcModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
+import com.k2fsa.sherpa.onnx.OfflineSpeechDenoiserGtcrnModelConfig
+import com.k2fsa.sherpa.onnx.OfflineSpeechDenoiserModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig
+import com.k2fsa.sherpa.onnx.OnlineSpeechDenoiser
+import com.k2fsa.sherpa.onnx.OnlineSpeechDenoiserConfig
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
 import com.k2fsa.sherpa.onnx.Vad
 import com.k2fsa.sherpa.onnx.VadModelConfig
@@ -31,8 +36,9 @@ import kotlin.math.sqrt
 /**
  * Gem's offline ear: no network, nothing leaves the car.
  *
- * - **Silero VAD** hears where speech starts and ends. With loud fan noise a loudness threshold cut 38 of 45 test
- *   sentences short; this gets 44 of 45 right.
+ * - **Silero VAD** hears where speech starts and ends, in sound that **GTCRN** (0.5 MB, MIT) has cleaned of the car's noise
+ *   first. With the noise of moving cars 4 dB below the voice it otherwise missed 80 of 150 commands altogether and cut
+ *   46 short; now it misses none and cuts 14. The recognisers still get the sound as it was: cleaning costs them words.
  * - **AI4Bharat IndicConformer** (Hindi, 137 MB, MIT) hears every command first. It writes everything in Devanagari;
  *   English in it is turned back into English by [DevaEnglish]. When what it wrote is clearly a command, that is that.
  * - Otherwise two more listen to the same words, side by side, while Gem waits out the pause:
@@ -40,8 +46,9 @@ import kotlin.math.sqrt
  *   that way it got 11.5% of the letters wrong, IndicConformer 15.5%. **NVIDIA Parakeet 110M** (136 MB, CC BY 4.0) for
  *   English: of short sentences by 74 Indian speakers it wrote 66% without a mistake, Whisper tiny.en 37%.
  *   Gem then weighs what makes sense and what they agree on, and asks when they don't.
- * - Before it asks, Parakeet listens a second time, with silence around the words. Of short commands by real speakers it
- *   had right 73% of those it wrote the same way twice, and 16% of the others: the same twice is believed.
+ * - Before it asks, Parakeet listens a second time, with silence around the words and, in a noisy car, half the noise. Of
+ *   short commands by real speakers it had right 73% of those it wrote the same way twice, and 16% of the others: the same
+ *   twice is believed, and what it wrote differently counts as one more guess.
  *
  * The first pause is transcribed straight away: a command that is already complete is answered without waiting out the
  * rest of the silence, and one that has clearly only paused ("AC ka temperature ...") gets longer. Google's online recogniser stays the default while the car is online.
@@ -58,6 +65,8 @@ class OfflineEar(context: Context) {
     @Volatile private var mixed: Second? = null
     @Volatile private var english: Second? = null
     private var vad: Vad? = null
+    /** Takes the car's noise out, so that the VAD hears the voice; null when it won't load (the VAD then gets the sound as it is). */
+    private var cleaner: OnlineSpeechDenoiser? = null
     /** One user of the microphone and the recognisers at a time (a command, or the wait for "Hey Gem"). */
     private val turn = java.util.concurrent.locks.ReentrantLock()
 
@@ -99,6 +108,7 @@ class OfflineEar(context: Context) {
                         tokens = "ear/hi/tokens.txt", numThreads = threads, debug = false, provider = "cpu")))
                 vad = Vad(am, VadModelConfig(sileroVadModelConfig = SileroVadModelConfig(model = "ear/silero_vad.onnx", threshold = 0.5f,
                     minSilenceDuration = 0.1f, minSpeechDuration = 0.15f, windowSize = WINDOW), sampleRate = RATE, numThreads = 1, provider = "cpu"))
+                cleaner = runCatching { cleaner(am) }.onFailure { Log.w(TAG, "the noise remover failed to load", it) }.getOrNull()
                 // The English reader's word list, so the first command doesn't pay for loading it.
                 DevaEnglish.bundled?.english("ओपन द विंडो")
                 // The first decode is the slow one (memory, caches): do it now, on silence.
@@ -120,12 +130,23 @@ class OfflineEar(context: Context) {
     private fun second(name: String, make: () -> OfflineRecognizer): Second? =
         runCatching { Second(name, make()).also { decode(it.ear, FloatArray(RATE)) } }.onFailure { Log.w(TAG, "$name failed to load", it) }.getOrNull()
 
+    /** The noise remover; null on a unit too slow for it, where it would fall behind the microphone. */
+    private fun cleaner(am: android.content.res.AssetManager): OnlineSpeechDenoiser? {
+        val c = OnlineSpeechDenoiser(am, OnlineSpeechDenoiserConfig(OfflineSpeechDenoiserModelConfig(gtcrn = OfflineSpeechDenoiserGtcrnModelConfig("ear/clean.onnx"), numThreads = 1, debug = false, provider = "cpu")))
+        // The best of four tries at half a second: the recognisers may be loading at the same time.
+        val ms = (0 until 4).minOf { val t = SystemClock.elapsedRealtime(); c.run(FloatArray(RATE / 2), RATE); SystemClock.elapsedRealtime() - t }
+        Log.i(TAG, "noise remover: $ms ms for half a second of sound")
+        if (ms > 250) { c.release(); return null }
+        c.reset(); return c
+    }
+
     /** What the other two make of [pcm], under way on their own threads: Shruti's words, then Parakeet's (blank from one that isn't there). */
-    private inner class Asked(val pcm: FloatArray) {
+    private inner class Asked(val clip: Clip) {
+        val pcm get() = clip.pcm
         @Volatile private var dropped = false
-        private val work: List<Future<String>?> = listOf(mixed, english).map { s -> s?.run { thread.submit(Callable { if (dropped) "" else decode(ear, pcm) }) } }
-        /** Parakeet once more, with silence around the words, straight after the first time: ready by the time Gem would answer. */
-        private val again: Future<String>? = english?.takeIf { pcm.size <= SHORT }?.run { thread.submit(Callable { if (dropped) "" else decode(ear, FloatArray(pcm.size + 2 * HUSH).also { System.arraycopy(pcm, 0, it, HUSH, pcm.size) }) }) }
+        private val work: List<Future<String>?> = listOf(mixed, english).map { s -> s?.run { thread.submit(Callable { if (dropped) "" else decode(ear, clip.pcm) }) } }
+        /** Parakeet once more, with less noise and silence around the words, straight after the first time: ready by the time Gem would answer. */
+        private val again: Future<String>? = english?.takeIf { clip.pcm.size <= SHORT }?.run { thread.submit(Callable { if (dropped) "" else decode(ear, clip.softened()) }) }
         val any get() = work.any { it != null }
         private val finished get() = work.count { it?.isDone != false } + if (again?.isDone == true) 1 else 0
         val done get() = work.all { it?.isDone != false }
@@ -143,12 +164,18 @@ class OfflineEar(context: Context) {
         fun drop() { dropped = true }
         /** Shruti's words, then Parakeet's: blank from one that isn't there or isn't done. */
         fun answers(): List<String> = work.map { f -> if (f?.isDone == true) runCatching { f.get() }.getOrNull().orEmpty() else "" }
+        /** All readings, one list for each ear; [twice]: with what Parakeet wrote the second time, where that differs. */
+        fun ears(first: List<String>, strip: (String) -> String, twice: Boolean): List<List<String>> {
+            val l = listOf(first) + answers().map { readings(strip(it)) }
+            val more = if (twice) again?.takeIf { it.isDone }?.let { f -> runCatching { f.get() }.getOrNull() }.orEmpty() else ""
+            return if (more.isBlank() || GemBrain.sameWords(more, answers().last())) l else l.dropLast(1) + listOf(l.last() + readings(strip(more)))
+        }
         /** Has one of those that are done heard the same command as the first ear, clearly enough to act on? */
         fun settled(judge: Judge, first: List<String>, strip: (String) -> String = { it }, whole: (String) -> Boolean): Boolean {
-            val ears = listOf(first) + answers().map { readings(strip(it)) }
+            var ears = ears(first, strip, twice = false)
             if (first.isEmpty() || ears.drop(1).all { it.isEmpty() }) return false
             var c = judge.weigh(ears)
-            if (c.alone) steady(wait = false).takeIf { it.isNotEmpty() }?.let { c = judge.weigh(ears, it) }
+            if (c.alone && again?.isDone == true) { ears = ears(first, strip, twice = true); c = judge.weigh(ears, steady(wait = false)) }
             val t = ears.getOrNull(c.ear)?.getOrNull(c.reading).orEmpty()
             return !c.alone && judge.sense(t) >= SURE && whole(t)
         }
@@ -172,7 +199,7 @@ class OfflineEar(context: Context) {
             }) { soFar ->
                 // A pause: if what was said is already a whole command, stop here. If not, ask the other two meanwhile.
                 asked?.drop(); asked = null
-                val t = hindi(soFar); early = t to soFar.size
+                val t = hindi(soFar.pcm); early = t to soFar.pcm.size
                 val eng = DevaEnglish.bundled?.english(AsrRepair.fix(t))
                 when {
                     eng == null && !judge.tooShortToBeSure(t) && Endpoint.evaluate(t, Endpoint.STABLE_MS) { judge.understood(it) } == Endpoint.Decision.COMMIT && judge.sense(t) >= SURE -> 0
@@ -195,12 +222,12 @@ class OfflineEar(context: Context) {
         var text = first.getOrElse(i) { "" }; var ear = name(i); var othersMs = 0L; var options = first; var alone = false
         if (text.isBlank() || first.size > 1 && i == 0 || judge.sense(text) < SURE || judge.tooShortToBeSure(text)) {
             val t = SystemClock.elapsedRealtime()
-            val o = asked?.takeIf { it.pcm.size == clip.pcm.size } ?: Asked(clip.pcm).also { asked?.drop() }
+            val o = asked?.takeIf { it.pcm.size == clip.pcm.size } ?: Asked(clip).also { asked?.drop() }
             if (o.any) {
                 while (!o.settled(judge, first, strip) { true } && !o.done) { while (!o.news() && !o.done) Thread.sleep(8) }
-                val ears = listOf(first) + o.answers().map { readings(strip(it)) }
+                var ears = o.ears(first, strip, twice = false)
                 var c = judge.weigh(ears)
-                if (c.alone) o.steady(wait = true).takeIf { it.isNotEmpty() }?.let { c = judge.weigh(ears, it) }
+                if (c.alone) { val same = o.steady(wait = true); ears = o.ears(first, strip, twice = true); c = judge.weigh(ears, same) }
                 val chosen = ears.getOrNull(c.ear)?.getOrNull(c.reading).orEmpty()
                 if (chosen.isNotBlank()) { text = chosen; ear = when (c.ear) { 1 -> "Shruti"; 2 -> "Parakeet"; else -> name(c.reading) } }
                 options = ears.flatten(); alone = c.alone
@@ -222,10 +249,13 @@ class OfflineEar(context: Context) {
             // A command waiting for the microphone always goes first.
             fun open() = waiting && !turn.hasQueuedThreads()
             while (open()) {
-                val clip = record(MAX_SEC, 450, Int.MAX_VALUE, keepOpen = { open() }) { 450 } ?: return null
+                val clip = record(MAX_SEC, 450, Int.MAX_VALUE, keepOpen = { open() }, idle = true) { 450 } ?: return null
                 if (!open()) return null
                 val t = SystemClock.elapsedRealtime()
-                val start = decode(hindi!!, if (clip.pcm.size > NAME_SAMPLES) clip.pcm.copyOf(NAME_SAMPLES) else clip.pcm)
+                val begin = if (clip.pcm.size > NAME_SAMPLES) Clip(clip.pcm.copyOf(NAME_SAMPLES), 0, clip.clean?.copyOf(NAME_SAMPLES)) else clip
+                var start = decode(hindi!!, begin.pcm)
+                // Almost the name: once more, with silence around it and half the noise.
+                if (Wake.after(start) == null && Wake.nearly(start)) decode(hindi!!, begin.softened()).takeIf { Wake.after(it) != null }?.let { start = it }
                 if (Wake.after(start) == null) continue
                 val all = if (clip.pcm.size > NAME_SAMPLES) decode(hindi!!, clip.pcm) else start
                 val rest = Wake.after(all) ?: Wake.after(start)!!
@@ -244,15 +274,29 @@ class OfflineEar(context: Context) {
         try { s.acceptWaveform(pcm, RATE); r.decode(s); return r.getResult(s).text.trim() } finally { s.release() }
     }
 
-    private class Clip(val pcm: FloatArray, val waitMs: Long)
+    /** What was said, as it sounded and cleaned of noise ([clean] is the same moment, sample for sample). */
+    private class Clip(val pcm: FloatArray, val waitMs: Long, val clean: FloatArray? = null) {
+        /** The engine, the road or the fan can be heard in it. */
+        val noisy: Boolean by lazy { clean != null && VoiceGate.voiceAboveNoise(pcm, clean) < VoiceGate.NOISY }
+        /** Between two stretches of silence; in a noisy car half as it was and half cleaned. */
+        fun softened(): FloatArray = FloatArray(pcm.size + 2 * HUSH).also { o -> for (i in pcm.indices) o[HUSH + i] = if (clean == null || !noisy) pcm[i] else (pcm[i] + clean[i]) / 2 }
+    }
+
+    /** The last [CAPACITY] samples, found by how many came before them since the start. */
+    private class Tape { val s = FloatArray(CAPACITY); var n = 0L
+        fun add(x: FloatArray, k: Int = x.size) { for (i in 0 until k) { s[(n % CAPACITY).toInt()] = x[i]; n++ } }
+        /** Samples [from] up to [to]; silence where there are none (yet). */
+        fun cut(from: Long, to: Long) = FloatArray((to - from).toInt()) { i -> val p = from + i; if (p < n && p >= n - CAPACITY) s[(p % CAPACITY).toInt()] else 0f }
+    }
 
     /**
      * Records until [quietMs] after the last speech (or [maxSec]). At each pause of [PAUSE_MS], [wait] is asked once how
      * long a silence ends the command, given the words so far (0: they are complete, stop now); the microphone's own
-     * buffer keeps recording meanwhile. [enough] is asked all through the pause and may end it sooner.
+     * buffer keeps recording meanwhile. [enough] is asked all through the pause and may end it sooner. [idle]: nobody has
+     * asked for anything yet, so noise remover and VAD sleep until something could be a voice.
      */
     @SuppressLint("MissingPermission")
-    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, enough: () -> Boolean = { false }, wait: (FloatArray) -> Int): Clip? {
+    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, idle: Boolean = false, enough: () -> Boolean = { false }, wait: (Clip) -> Int): Clip? {
         val v = vad ?: return null
         val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         fun open(src: Int) = AudioRecord(src, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE * 2 * 2))   // 2 s
@@ -260,37 +304,56 @@ class OfflineEar(context: Context) {
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); rec = open(MediaRecorder.AudioSource.MIC) }   // some head units only offer the plain microphone
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return null }
         val ns = if (NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = false } }.getOrNull() else null   // the recogniser prefers the raw sound
-        val ring = FloatArray(PREROLL); var ringN = 0
-        val out = FloatArray(maxSec * RATE); var n = 0
-        val buf = ShortArray(WINDOW); val win = FloatArray(WINDOW)
-        var heard = false; var lastSpeech = 0; var asked = -1; var total = 0L; var ends = quietMs
-        v.reset(); v.clear(); running = true; rec.startRecording()
+        val raw = Tape(); val clean = Tape(); val gate = if (idle) VoiceGate() else null; var awake = !idle
+        val buf = ShortArray(WINDOW); val win = FloatArray(WINDOW); val due = FloatArray(WINDOW)
+        var start = -1L; var lastSpeech = 0L; var asked = -1L; var ends = quietMs; var shown = 0L
+        /** Cleans what was recorded and shows it to the VAD in whole windows; [shown] is how far that has come (the cleaner holds back some 30 ms). */
+        fun look(x: FloatArray) {
+            val c = cleaner
+            if (c == null) clean.add(x) else c.run(x, RATE).samples.let { clean.add(it) }
+            while (clean.n - shown >= WINDOW) {
+                var e = 0.0; for (i in 0 until WINDOW) { due[i] = clean.s[((shown + i) % CAPACITY).toInt()]; e += due[i] * due[i] }
+                shown += WINDOW; level = (sqrt(e / WINDOW) * 12).toFloat().coerceIn(0f, 1f)
+                v.acceptWaveform(due.copyOf()); while (!v.empty()) v.pop()
+            }
+        }
+        fun clip(until: Long) = Clip(raw.cut(start, until), 0, if (cleaner == null) null else clean.cut(start, until))
+        cleaner?.reset(); v.reset(); v.clear(); running = true; rec.startRecording()
         try {
             while (running && keepOpen()) {
                 val k = rec.read(buf, 0, WINDOW); if (k <= 0) { if (k < 0) return null; continue }
-                var e = 0.0; for (i in 0 until k) { win[i] = buf[i] / 32768f; e += win[i] * win[i] }
-                total += k; level = (sqrt(e / k) * 12).toFloat().coerceIn(0f, 1f)
-                if (k == WINDOW) v.acceptWaveform(win)
-                val speech = v.isSpeechDetected(); while (!v.empty()) v.pop()
-                if (!heard) {
-                    if (speech) { heard = true; val m = minOf(ringN, PREROLL); for (i in 0 until m) out[i] = ring[(ringN - m + i) % PREROLL]; n = m }
-                    else { for (i in 0 until k) ring[(ringN + i) % PREROLL] = win[i]; ringN += k; if (ringN > PREROLL * 1000) ringN = PREROLL + ringN % PREROLL
-                        if (total * 1000 / RATE >= giveUpMs) return null; continue }
+                for (i in 0 until k) win[i] = buf[i] / 32768f
+                if (k < WINDOW) win.fill(0f, k)
+                raw.add(win, k)
+                if (gate != null && start < 0) {
+                    val could = gate.voice(win)
+                    if (!could) { awake = false; level = 0f; continue }
+                    if (!awake) {
+                        // Something: listen, starting a little before it so that the noise remover has settled when the word comes.
+                        awake = true; cleaner?.reset(); v.reset(); v.clear()
+                        val from = maxOf(0L, raw.n - RUN_UP); clean.n = from; shown = from
+                        look(raw.cut(from, raw.n - k))
+                    }
                 }
-                val room = minOf(k, out.size - n); System.arraycopy(win, 0, out, n, room); n += room
-                if (speech) lastSpeech = n
-                val quiet = (n - lastSpeech) * 1000 / RATE
-                if (n >= out.size || quiet >= ends) break
-                if (quiet >= PAUSE_MS && asked != lastSpeech) { asked = lastSpeech; ends = wait(out.copyOf(minOf(n, lastSpeech + TAIL))); if (ends == 0) break }
+                look(if (k == WINDOW) win.copyOf() else win.copyOf(k))
+                val speech = v.isSpeechDetected()
+                if (start < 0) {
+                    if (speech) start = maxOf(0L, shown - WINDOW - PREROLL)
+                    else { if (raw.n * 1000 / RATE >= giveUpMs) return null; continue }
+                }
+                if (speech) lastSpeech = shown
+                val quiet = ((shown - lastSpeech) * 1000 / RATE).toInt()
+                if (raw.n - start >= maxSec * RATE || quiet >= ends) break
+                if (quiet >= PAUSE_MS && asked != lastSpeech) { asked = lastSpeech; ends = wait(clip(minOf(raw.n, lastSpeech + TAIL))); if (ends == 0) break }
                 if (quiet >= PAUSE_MS && asked == lastSpeech && enough()) break
             }
         } finally { runCatching { rec.stop() }; runCatching { ns?.release() }; rec.release(); level = 0f }
-        if (!heard || !running) return null
-        val end = minOf(n, lastSpeech + TAIL)
-        return Clip(out.copyOf(end), (n - lastSpeech) * 1000L / RATE)
+        if (start < 0 || !running) return null
+        val c = clip(minOf(raw.n, lastSpeech + TAIL))
+        return Clip(c.pcm, (raw.n - lastSpeech) * 1000L / RATE, c.clean)
     }
 
-    fun release() { stop(); Thread({ turn.lock(); try { ready = false; hindi?.release(); listOfNotNull(mixed, english).forEach { s -> s.thread.submit { s.ear.release() }; s.thread.shutdown() }; vad?.release(); hindi = null; mixed = null; english = null; vad = null } finally { turn.unlock() } }, "gem-ear-release").start() }
+    fun release() { stop(); Thread({ turn.lock(); try { ready = false; hindi?.release(); listOfNotNull(mixed, english).forEach { s -> s.thread.submit { s.ear.release() }; s.thread.shutdown() }; vad?.release(); cleaner?.release(); cleaner = null; hindi = null; mixed = null; english = null; vad = null } finally { turn.unlock() } }, "gem-ear-release").start() }
 
     companion object {
         const val TAG = "GemEar"
@@ -310,6 +373,8 @@ class OfflineEar(context: Context) {
         private const val PAUSE_MS = 320
         private const val GIVE_UP_MS = 6000
         private const val PREROLL = 4800          // 300 ms before speech was noticed
+        private const val RUN_UP = 12800          // 800 ms for the noise remover to get used to the noise
+        private const val CAPACITY = 14 * 16000   // the longest command and what comes around it
         private const val TAIL = 3200             // 200 ms after it ended
         private const val NAME_SAMPLES = 35200    // 2.2 s
         private const val HUSH = 6400             // 400 ms

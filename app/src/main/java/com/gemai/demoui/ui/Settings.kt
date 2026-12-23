@@ -640,6 +640,7 @@ private fun Credits(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
         val items = listOf(
             Triple("CMU Pronouncing Dictionary", "Carnegie Mellon University · BSD (English spoken in Hindi letters)", "github.com/cmusphinx/cmudict"),
             Triple("Silero VAD", "Silero Team · MIT", "github.com/snakers4/silero-vad"),
+            Triple("GTCRN noise remover", "Rong Xiaobin · MIT", "github.com/Xiaobin-Rong/gtcrn"),
             Triple("IndicConformer Hindi", "AI4Bharat · MIT (int8 export by daxpatel235)", "huggingface.co/ai4bharat/indicconformer_stt_hi_hybrid_ctc_rnnt_large"),
             Triple("Shruti Hindi", "Udgam Labs, on Cactus Compute's Whistle · Apache 2.0", "huggingface.co/udgamlabs/Shruti-ONNX"),
             Triple("Parakeet TDT-CTC 110M", "NVIDIA · CC BY 4.0 (int8 export by k2-fsa)", "huggingface.co/nvidia/parakeet-tdt_ctc-110m"),

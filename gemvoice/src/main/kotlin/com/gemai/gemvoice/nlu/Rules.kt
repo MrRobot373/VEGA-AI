@@ -641,6 +641,8 @@ object Rules {
             if (place.isNotBlank() && place.split(' ').size <= 4 && !Regex("\\b(?:aage|peeche|age|piche|seedha|left|right|back|ghoom|wapas|chalte|chal|kahin|jaldi|abhi|the car|car|gaadi)\\b|आगे|पीछे|सीधा|वापस", opt).containsMatchIn(place)) {
                 placeKind(place)?.let { return it }
                 return when (place.lowercase()) {
+                    // "प्लीज़ चलो": let's go, but where to?
+                    in NOWHERE -> Parse("ivi.destination")
                     "home", "ghar", "घर", "mere ghar", "मेरे घर" -> Parse("ivi.home")
                     "work", "office", "daftar", "ऑफिस", "दफ्तर", "वर्क" -> Parse("ivi.work")
                     else -> Parse("ivi.destination", slots = mapOf("place" to cleanPlace(place)))
@@ -667,6 +669,7 @@ object Rules {
         return null
     }
 
+    private val NOWHERE = "please plz haan han ok okay theek hai thik hai yaar bhai arre are accha achha ab zara jaldi abhi प्लीज प्लीज़ प्लीस हाँ हां ओके यार भाई अरे अच्छा अब ज़रा जरा जल्दी अभी बस ठीक है".split(' ').toSet() + setOf("theek hai", "thik hai", "ठीक है", "जल्दी से", "jaldi se")
     /** "kisi achhe hotel" → "hotel"; "नेविगेशन एयरपोर्ट पर" → "एयरपोर्ट"; "नजदीक चार्जिंग स्टेशन" → "चार्जिंग स्टेशन". */
     private fun cleanPlace(p0: String): String = p0.replace(Regex("^(?:(?:mujhe|mujhko|humein|hame|hum|ab|chalo|zara|please|मुझे|मुझको|हमें|हम|अब|चलो|ज़रा|जरा|प्लीज)\\s+)+", opt), "").replace(Regex("^(?:नेविगेशन|नैविगेशन|navigation|nav)\\s+", opt), "")
         .replace(Regex("^(?:kisi |koi |ek |a |an |some |any )?(?:achhe|achha|acchi|achhi|accha|acha|good|nice|nearest|nearby|nazdeeki|najdeek|nazdeek|paas ke?|पास के?|नजदीक|नज़दीक|नजदीकी|निकटतम|किसी|कोई|अच्छे|अच्छा)\\s+", opt), "")

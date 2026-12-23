@@ -48,7 +48,19 @@ object AsrRepair {
     /** Off only for measuring what the repair is worth. */
     @Volatile var enabled = true
 
-    fun fix(text: String): String {
+    /**
+     * "गाने चलो", "pankha chalo", "wiper chalo": the short second vowel of चलाओ (run it) is the first thing to go in a noisy
+     * car, and what is left means "let's go". Nobody drives to a song or a fan. A message keeps its words.
+     */
+    private val RUNS_NOT_GOES = Regex("(?<=^|\\s)((?:गान[ेा]|गीत|भजन|सॉन्ग|सोंग|म्यूज़?िक|संगीत|रेडियो|एफ ?एम|पॉडकास्ट|प्लेलिस्ट|पंख[ाे]|फैन|ए ?सी|हीटर|ब्लोअर|वाइपर|मसाज|डिफॉगर|डीफॉगर)(?: को)?) (?:चलो|चलाे|चलो ना)(?=\\s*(?:ना|न|प्लीज़?|प्लीस|यार|भाई|अब|ज़?रा|जल्दी|[.!।])*\\s*$)")
+    private val RUNS_NOT_GOES_LATIN = Regex("(?<=^|\\s)((?:gaan[ae]|gan[ae]|geet|bhajan|songs?|music|radio|fm|podcast|playlist|pankh[ae]|fan|a ?c|heater|blower|wipers?|massage|defogger)(?: ko)?) chalo(?=\\s*(?:na|please|plz|yaar|yar|bhai|ab|zara|jaldi|[.!])*\\s*$)", RegexOption.IGNORE_CASE)
+    private val SOMEONES_WORDS = Regex("\\b(?:message|msg|sms|whatsapp|text|bolo|bol do|likho|note|yaad|remind)\\b|मैसेज|मेसेज|संदेश|बोलो|बोल दो|कह दो|लिखो|नोट|याद|रिमाइंड", RegexOption.IGNORE_CASE)
+    private val PLEASE = Regex("(?<=^|\\s)(?:प्लीस|प्लिस|पलीज़?|प्लिज़?)(?=\\s|$)")
+    private val USB = Regex("(?<=^|\\s)यू ?एस ?बी(?=\\s|$)")
+    private fun runs(t: String): String = if (SOMEONES_WORDS.containsMatchIn(t)) t else RUNS_NOT_GOES_LATIN.replace(RUNS_NOT_GOES.replace(PLEASE.replace(USB.replace(t, "यूएसबी"), "प्लीज़"), "$1 चलाओ"), "$1 chalao")
+
+    fun fix(text0: String): String {
+        val text = if (enabled) runs(text0) else text0
         if (!enabled || !Text.hasDevanagari(text)) return text
         // Only repaired words change; everything else (case, punctuation, a message's own words) stays as said.
         val w = PASSENGER_SIDE.replace(text.trim(), "$1पैसेंजर $2").split(Regex("\\s+")).toMutableList()

@@ -616,6 +616,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 pending = Pending.Confirm(parse, null, ttl())
                 didYouSay(parse, raw)
             }
+            // "अलॉक", "अलोक": close to अनलॉक, but the car isn't unlocked on a guess.
+            unsureHearing && parse.intent == "body.lock.unlock" && !UNLOCK_SAID.containsMatchIn(Text.fold(asSaid)) -> {
+                pending = Pending.Confirm(parse, null, ttl())
+                didYouSay(parse, raw)
+            }
             // The recognisers heard different things: ask, unless it only shows something or is undone with a word.
             loneHearing && !parse.isCompound && !parse.intent.endsWith(".get") && !HARMLESS.containsMatchIn(parse.intent) && !ONLY_SHOWS.matches(parse.intent) -> {
                 pending = Pending.Confirm(parse, null, ttl())
@@ -820,7 +825,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val rest = asked?.trim(' ', '.', '!', '?') ?: Text.fold(Normalizer.stripWake(raw)).split(Regex("[\\s,.!?।]+")).filter { it.isNotBlank() && it !in LEFTOVER_STOP && Loanwords.english(it) !in LEFTOVER_STOP }.joinToString(" ")
         return when {
             i == "ivi.destination" || i == "ivi.add_stop" || i == "ivi.route" || i == "ivi.distance" -> if (rest.isBlank() || rest.split(' ').size > 5) execute(Parse(if (i == "ivi.destination" || i == "ivi.route") "ivi.destination" else i, lang = p.lang, text = raw), raw, tokens)
-                else execute(Parse(i, slots = mapOf("place" to rest), lang = p.lang, text = raw), raw, tokens)
+                else Parse(i, slots = mapOf("place" to rest), lang = p.lang, text = raw).let { to ->
+                    // A place only one recogniser heard, and nothing else around it: a question costs less than the wrong road.
+                    if (loneHearing) { pending = Pending.Confirm(to, null, ttl()); didYouSay(to, raw) } else execute(to, raw, tokens)
+                }
             i.startsWith("media.") -> execute(if (rest.isBlank() || rest.split(' ').size > 6) Parse("media.play", lang = p.lang, text = raw) else Parse("media.content.search", slots = mapOf("query" to rest), lang = p.lang, text = raw), raw, tokens)
             i == "app.open" && Rules.appIn(raw) != null -> openApp(Parse(i, slots = mapOf("app" to Rules.appIn(raw)!!), lang = p.lang, text = raw), raw)
             i == "app.open" -> rest.split(' ').firstOrNull { it.length > 2 && env.openApp(it) }?.let { say("Opening ${APP_NAMES[it]?.first ?: it}.", "${APP_NAMES[it]?.second ?: it} खोल रही हूँ।", intent = i, screen = "stay") } ?: execute(Parse(i, lang = p.lang, text = raw), raw, tokens)
@@ -869,6 +877,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
      * "play pop"?"): "Did you say to play a song?" would leave open which one.
      */
     private fun didYouSay(p: Parse, raw: String): Reply {
+        val place = p.slots["place"].orEmpty()
+        if (p.intent == "ivi.destination" && place.isNotBlank() && raw.trim().split(' ').size == 1)
+            return say("Did you say to go to ${place.replaceFirstChar { it.uppercase() }}?", "क्या आपने $place जाने को कहा?", Kind.ASK, intent = "dialog.confirm", expect = true).copy(choices = listOf(choice(p)))
         val en = choiceName(p, Lang.EN); val words = raw.trim().trimEnd('.', '?', '!', '।', ' ')
         val quote = FREE_WORDS.containsMatchIn(p.intent) && words.split(' ').size in 2..9 || '.' in en
         return say(if (quote) "Did you say \"$words\"?" else "Did you say to $en?", if (quote) "क्या आपने कहा: \"$words\"?" else "क्या आपने कहा: ${choiceName(p, Lang.HI)}?", Kind.ASK, intent = "dialog.confirm", expect = true).copy(choices = listOf(choice(p)))
@@ -2464,7 +2475,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "hvac.relative.cooler" -> temp(p.zone ?: "all", cl.driverTemp - 1f)
             "hvac.fan.set" -> {
                 val v = number(p)?.roundToInt()
-                if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("Which fan speed, 1 to 3?", "फैन स्पीड कितनी, 1 से 3?", Kind.ASK, intent = i, expect = true) }
+                if (v == null && p.slots["on"] == "true") { if (cl.on && cl.fan > 0) say("The fan is already on, at ${cl.fan}.", "फैन पहले से चल रहा है, ${cl.fan} पर।", intent = i, screen = "climate")
+                    else { car.setClimateOn(true); val f = cl.fan.coerceAtLeast(1); done(car.setFan(f), "Fan on, at $f.", "फैन चालू, $f पर।", "climate", i, undoFn = restore) } }
+                else if (v == null) { pending = Pending.Zone(p.copy(needsZone = false), ttl()); say("Which fan speed, 1 to 3?", "फैन स्पीड कितनी, 1 से 3?", Kind.ASK, intent = i, expect = true) }
                 else { val f = v.coerceIn(0, com.gemai.gemcar.Climate.FAN_MAX); if (!cl.on && f > 0) car.setClimateOn(true)
                     done(car.setFan(f), if (f == 0) "Fan off." else "Fan speed $f." + if (v > f) " That's the maximum." else "", if (f == 0) "फैन बंद।" else "फैन स्पीड $f।", "climate", i, undoFn = restore) }
             }
@@ -3077,6 +3090,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val NOTHING = Nlu.Reading(0.0, "unknown", false, emptyMap())
         private val LATIN = Regex("[a-z]{3}", RegexOption.IGNORE_CASE)
         /** Commands that carry somebody's own words: a name, a place, a song, a message, a note. */
+        private val UNLOCK_SAID = Regex("\\b(?:un ?lock\\w*|open|khol\\w*|khul\\w*|release)\\b|(?:अन|आन|उन) ?लॉक|खोल|खुल|ओपन", RegexOption.IGNORE_CASE)
         /** What reaches somebody else is asked about, however steadily it was heard. */
         private val TO_OTHERS = Regex("^ivi\\.(?:call|send|reply|share|sos)")
         private val FREE_WORDS = Regex("^(?:ivi\\.(?:destination|nearby|call|send|reply|stopover|search)|media\\.content|note|app\\.open|assistant\\.(?:weather|calc))")

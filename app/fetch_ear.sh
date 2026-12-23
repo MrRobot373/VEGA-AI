@@ -3,6 +3,7 @@
 #   sherpa-onnx 2.0.4 (Apache-2.0)                      https://github.com/k2-fsa/sherpa-onnx
 #   AI4Bharat IndicConformer Hindi, CTC int8 (MIT)      https://huggingface.co/daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8
 #   Silero VAD (MIT)                                    https://github.com/snakers4/silero-vad
+#   GTCRN noise remover (MIT)                           https://github.com/Xiaobin-Rong/gtcrn (k2-fsa's export)
 #   Udgam Labs Shruti Hindi, int8 (Apache-2.0)          https://huggingface.co/udgamlabs/Shruti-ONNX
 #   NVIDIA Parakeet TDT-CTC 110M, int8 (CC BY 4.0)      https://huggingface.co/nvidia/parakeet-tdt_ctc-110m (k2-fsa's export)
 # Each file is checked against its SHA-256 so a changed upstream file is noticed, not shipped.
@@ -19,6 +20,7 @@ get https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-2
 get "$hf/daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8/resolve/main/model.int8.onnx" "$a/hi/model.int8.onnx" 00da0b531b40ca5e85047d228be4737d3d2b2a7c3b02cb47b43c74a512a7db3e
 get "$hf/daxpatel235/sherpa-onnx-indicconformer-hi-ctc-int8/resolve/main/tokens.txt" "$a/hi/tokens.txt" 152e58dc9469feb8f74fb006245616ad7cd91b3f7a5ace72ec53f970db10c981
 get https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx "$a/silero_vad.onnx" "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+get https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/gtcrn_simple.onnx "$a/clean.onnx" e77603ac0c23dac3227dd2d7135b3a585cbee2679048aecfa886657d3ae1b534
 get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/preprocess.onnx" "$a/mix/preprocess.onnx" 859b1bac985a6c0a9bff5b0ee520779e5ed14adbdcbe9188c664d3e918fb2203
 get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/encode.onnx" "$a/mix/encode.onnx" 7ea1ff910d43a70463bc1938cc8dc75438df851787de9bd0ada84c9d6e427754
 get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/uncached_decode.onnx" "$a/mix/uncached_decode.onnx" e28312e760ac79dad7e28046ba4dabfb9b1adb6d8b01bef8059bd9c71b5242be
