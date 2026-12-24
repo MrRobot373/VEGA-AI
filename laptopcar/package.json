@@ -1,0 +1,19 @@
+{
+  "name": "gem-laptop-car",
+  "private": true,
+  "type": "module",
+  "description": "The simulated car on the laptop: one HTML file, moved by CAN messages through a USB-CAN adapter",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "draco3dgltf": "1.5.9",
+    "esbuild": "0.28.2",
+    "meshoptimizer": "1.3.0",
+    "three": "0.186.0"
+  }
+}

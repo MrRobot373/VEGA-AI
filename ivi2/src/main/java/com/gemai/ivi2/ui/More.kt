@@ -47,6 +47,7 @@ import com.gemai.demoui.apps.ManualStore
 import com.gemai.demoui.platform.AppEntry
 import com.gemai.demoui.platform.Note
 import com.gemai.demoui.platform.Notifications
+import com.gemai.ivi2.core.CarLink
 import com.gemai.ivi2.core.Ivi
 import com.gemai.ivi2.core.Setup
 import com.gemai.ivi2.core.Tab
@@ -171,6 +172,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     val missing = su.missing()
     var credits by remember { mutableStateOf(false) }
     if (credits) { Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("arrow-left", "Back", 38.dp, glyph = 18.dp) { credits = false }; T("Credits", 22f, weight = 500) }; Scroll(12) { for (l in CREDITS) T(l, 15.5f, C.t2, lines = 8, line = 1.4f) }; return }
+    if (ivi.busOpen) { BusPage(ivi); return }
     Head(if (missing.isNotEmpty()) "Set up this unit" else "Settings")
     if (missing.isNotEmpty()) T("Android asks you to allow each of these once. After that calls, maps and messages all stay in this look.", 16f, C.t2, lines = 4, line = 1.35f)
     Scroll(8) {
@@ -184,6 +186,8 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         Head("Screen", Modifier.padding(top = 10.dp))
         Switch(ivi, "rail", true, "Rail over other apps")
         Switch(ivi, "startWithCar", false, "Open when the unit starts")
+        Head("Car", Modifier.padding(top = 10.dp))
+        Item("CAN bus", ivi.link.words, if (ivi.link.state == CarLink.State.LINKED) "check" else "car-front", height = 58.dp, subLines = 2) { ivi.busOpen = true; ivi.link.look(ask = true) }
         Head("Emergency", Modifier.padding(top = 10.dp))
         Item("Number", ivi.m.emergencyNumber, height = 54.dp) { ivi.type("sosNumber") }
         Item("Person to message", ivi.m.emergencyContact.ifBlank { "Nobody yet" }, height = 54.dp) { ivi.type("sosContact") }
@@ -191,6 +195,21 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     }
 }
 @Composable private fun Switch(ivi: Ivi, id: String, default: Boolean, name: String) { val on = ivi.option(id, default); State(name, if (on) "On" else "Off", on, Modifier.fillMaxWidth(), 54.dp) { ivi.keep(id, !on) } }
+
+/** The messages between this screen and the car, newest first. */
+@Composable
+private fun ColumnScope.BusPage(ivi: Ivi) {
+    val l = ivi.link
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("arrow-left", "Back", 38.dp, glyph = 18.dp) { ivi.busOpen = false }; T("CAN bus", 22f, weight = 500) }
+    Item(l.words, if (l.adapter.isEmpty()) "Plug a USB-CAN adapter into this unit" else "${l.adapter}, ${CarLink.SPEED}", if (l.state == CarLink.State.LINKED) "check" else if (l.state == CarLink.State.FAILED || l.state == CarLink.State.ASK) "circle-alert" else null, height = 58.dp, subLines = 2) { l.look(ask = true) }
+    if (l.lines.isEmpty()) T("Change something in the car and its message appears here, also without an adapter.", 16f, C.t2, lines = 3, line = 1.35f)
+    Scroll(12) {
+        for (x in l.lines) Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) { T("${x.id}  ${x.data}", 15.5f, even = true); T(if (x.out) "sent" else "car", 15f, if (x.out) C.t3 else C.answer) }
+            T(x.words, 15f, C.t2, lines = 2)
+        }
+    }
+}
 
 private val CREDITS = listOf(
     "Car model by geyges on Sketchfab, free standard licence.",

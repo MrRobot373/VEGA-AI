@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" font-family="Geist, system-ui, sans-serif" fill="#f3f5f6">
+<title>Infotainment, USB-CAN adapter, two wires and ground, USB-CAN adapter, laptop</title>
+<defs>
+  <g id="board">
+    <rect width="250" height="150" rx="14" fill="#1b1e20" stroke="#3a3f44" stroke-width="2"/>
+    <rect x="-14" y="52" width="40" height="46" rx="10" fill="#9aa1a8"/>
+    <rect x="206" y="12" width="44" height="126" rx="8" fill="#2f8f4e"/>
+    <g fill="#d5dadd"><circle cx="228" cy="34" r="12"/><circle cx="228" cy="75" r="12"/><circle cx="228" cy="116" r="12"/></g>
+  </g>
+</defs>
+<rect width="1200" height="560" fill="#0b0c0d"/>
+<text x="60" y="66" font-size="30" font-weight="500">Wiring</text>
+<!-- the two ends -->
+<rect x="60" y="150" width="190" height="112" rx="14" fill="#16181a" stroke="#3a3f44" stroke-width="2"/><rect x="72" y="162" width="166" height="88" rx="6" fill="#212427"/><text x="155" y="213" font-size="18" text-anchor="middle">Infotainment</text>
+<path d="M968 262h172l18 18a6 6 0 0 1-5 10H955a6 6 0 0 1-5-10z" fill="#3a3f44"/><rect x="968" y="150" width="172" height="112" rx="10" fill="#16181a" stroke="#3a3f44" stroke-width="2"/><text x="1054" y="213" font-size="18" text-anchor="middle">Laptop</text>
+<!-- usb cables -->
+<g fill="none" stroke="#a2a9b0" stroke-width="5" stroke-linecap="round"><path d="M155 262v150q0 26 26 26h15"/><path d="M1054 290v122q0 26-26 26h-24"/></g>
+<text x="60" y="352" font-size="17" fill="#a2a9b0"><tspan x="60">USB cable</tspan></text><text x="1070" y="352" font-size="17" fill="#a2a9b0">USB cable</text>
+<!-- adapters -->
+<use href="#board" x="210" y="364"/><use href="#board" transform="translate(990 364) scale(-1 1)" x="0" y="0"/>
+<g font-size="17" fill="#a2a9b0"><text x="250" y="445">USB-C</text><text x="950" y="445" text-anchor="end">USB-C</text></g>
+<g font-size="20" font-weight="500" text-anchor="middle"><text x="402" y="405">L</text><text x="402" y="446">H</text><text x="402" y="487">G</text><text x="798" y="405">L</text><text x="798" y="446">H</text><text x="798" y="487">G</text></g>
+<!-- the wires -->
+<g fill="none" stroke-width="6" stroke-linecap="round"><path d="M450 398H750" stroke="#62b4ff"/><path d="M450 439H750" stroke="#ffb44a"/><path d="M450 480H750" stroke="#7d858d"/></g>
+<text x="600" y="385" font-size="17" text-anchor="middle" fill="#62b4ff">CAN L to L</text><text x="600" y="427" font-size="17" text-anchor="middle" fill="#ffb44a">CAN H to H</text><text x="600" y="504" font-size="17" text-anchor="middle" fill="#a2a9b0">Ground to G</text>
+<!-- the cap -->
+<g><g transform="translate(300 380)"><rect width="78" height="30" rx="7" fill="none" stroke="#2fbf71" stroke-width="2.5"/><text x="39" y="21" font-size="16" text-anchor="middle" fill="#2fbf71">120R</text></g><g transform="translate(822 380)"><rect width="78" height="30" rx="7" fill="none" stroke="#2fbf71" stroke-width="2.5"/><text x="39" y="21" font-size="16" text-anchor="middle" fill="#2fbf71">120R</text></g></g>
+<path d="M339 376V318H861V376" fill="none" stroke="#2fbf71" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="600" y="276" font-size="20" text-anchor="middle">Put the small cap on the two <tspan fill="#2fbf71">120R</tspan> pins, on both boards</text>
+<text x="600" y="303" font-size="17" text-anchor="middle" fill="#a2a9b0">Leave the BOOT pins empty</text>
+</svg>

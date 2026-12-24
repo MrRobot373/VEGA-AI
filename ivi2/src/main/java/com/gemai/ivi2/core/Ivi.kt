@@ -69,6 +69,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     val tube = Tube(this)
     val maps = Maps(this)
     val setup = Setup(this)
+    val link = CarLink(this)
 
     var tab by mutableStateOf(Tab.CAR)
     var shot by mutableStateOf(Shot.HERO)
@@ -97,6 +98,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     var phonePage by mutableStateOf(0)
     var thread by mutableStateOf<String?>(null)
     var typing by mutableStateOf<String?>(null)
+    /** Settings shows the messages on the CAN bus. */
+    var busOpen by mutableStateOf(false)
     /** The window being dragged now: its picture follows the finger, not the motor. */
     var dragging by mutableStateOf<WindowPos?>(null)
     val fog: Boolean get() = m.flag("frontFog") || m.flag("rearFog")
@@ -138,6 +141,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         m.voice.start()
         m.voice.switchHandsFree(option("heyGem", true))
         Frame(this).watch(scope)
+        link.start(scope)
         io { m.voice.warmUp() }
         scope.launch { while (isActive) { delay(500); val t = System.currentTimeMillis(); if (now.playing || Calls.live.isNotEmpty() || m.sosAt != null || t / 15_000 != clock / 15_000) { clock = t; m.system.tick() }; sos(t) } }
         scope.launch { snapshotFlow { Notifications.list.toList() }.collect { l -> l.forEach(Calls::fromNotification) } }
@@ -323,6 +327,12 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             if (here() == shown) { tab = b.tab; shot = if (b.tab == Tab.CAR) carShot() else b.shot; panelOpen = b.panel && !visible }
             before = null; shown = null
         }
+    }
+
+    /** The car itself did something (a door opened by hand): the car screen shows the side where it happened. */
+    fun carChanged(was: CarState) {
+        val now = m.vehicle.state.value
+        if (tab == Tab.CAR && dragging == null) moved(was, now, carShot(now), shot)?.let { (t, s) -> if (t == Tab.CAR) shot = s }
     }
 
     // ------------------------------------------------------------------ media

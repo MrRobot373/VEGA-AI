@@ -55,6 +55,9 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     private fun needsPark(opening: Boolean, what: String): Outcome? =
         if (opening && !now.parked) Outcome.Refused("Shift to Park to open the $what").also { bus.tryEmit(CarEvent.REFUSED) } else null
 
+    /** A real or simulated car on the bus reports itself: that is how it is, whatever the rules here would have allowed. */
+    fun accept(s: CarState) { flow.value = s }
+
     // ---- Body
     override fun setLocked(locked: Boolean): Outcome {
         // Locking from the screen or by voice also closes windows and sunroof, like comfort-close.

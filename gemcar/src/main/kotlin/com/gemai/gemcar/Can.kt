@@ -1,0 +1,163 @@
+package com.gemai.gemcar
+
+/** One message on the car's bus: an 11-bit number and eight bytes. Byte 7 counts 0..15, byte 8 is the sum of the others. */
+class CanFrame(val id: Int, val data: IntArray) {
+    val counter get() = data[6]
+    val ok get() = data.size == 8 && data[7] == (0..6).sumOf { data[it] } and 255
+    /** "2A0#0146000000000350", the way CAN tools write it. */
+    override fun toString() = "%03X#".format(id) + data.joinToString("") { "%02X".format(it) }
+    override fun equals(other: Any?) = other is CanFrame && id == other.id && data.contentEquals(other.data)
+    override fun hashCode() = id * 31 + data.contentHashCode()
+
+    companion object {
+        fun of(id: Int, payload: IntArray, counter: Int): CanFrame {
+            val d = IntArray(8); for (i in 0 until minOf(6, payload.size)) d[i] = payload[i] and 255
+            d[6] = counter and 15; d[7] = (0..6).sumOf { d[it] } and 255
+            return CanFrame(id, d)
+        }
+        fun parse(text: String): CanFrame? {
+            val m = Regex("^([0-9A-Fa-f]{3})#([0-9A-Fa-f]{16})$").matchEntire(text.trim()) ?: return null
+            return CanFrame(m.groupValues[1].toInt(16), IntArray(8) { m.groupValues[2].substring(it * 2, it * 2 + 2).toInt(16) })
+        }
+    }
+}
+
+/** What travels on the bus: the car, and the switches the screens keep next to it ([CanMap.SWITCHES] that are on). */
+data class BusCar(val car: CarState = CarState(), val on: Set<String> = emptySet())
+
+/**
+ * How this car's controls look on the bus. The screen sends a control's message when it should change (its number as
+ * listed), and the car reports the same layout back [REPORT] higher, once a second and at every change. The numbers are
+ * our own samples until the car maker gives theirs: they are written only here, and [dbc] makes the list for CAN tools.
+ */
+object CanMap {
+    /** One value inside a message: [at] is its byte, [bits] and [bit] for flags that share one. */
+    class Signal(val name: String, val at: Int, val unit: String = "", val scale: Float = 1f, val offset: Float = 0f, val max: Int = 255, val bit: Int = -1, val words: List<String> = emptyList(), val get: (BusCar) -> Float, val set: (BusCar, Float) -> BusCar) {
+        /** "Driver window", for people. */
+        val label: String = WHO.matchEntire(name)?.let { (it.groupValues[2] + " " + (THING[it.groupValues[1]] ?: it.groupValues[1])).replace(BUMP, " ") }?.lowercase()?.replaceFirstChar { it.uppercase() } ?: LABELS[name] ?: name
+    }
+    /** [fromCar]: only the car says this (how it drives); the screen never asks for it. */
+    class Message(val id: Int, val name: String, val signals: List<Signal>, val fromCar: Boolean = false)
+
+    const val REPORT = 0x400
+    /** "I am here", once a second from both sides. The car sets bit 0 of its first byte when it doesn't know its state yet. */
+    const val ALIVE = 0x100
+    val SWITCHES = setOf("frontFog", "rearFog", "foldMirrors")
+    private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest)(Driver|Passenger|RearLeft|RearRight)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
+    private val THING = mapOf("Temp" to "temperature", "Heat" to "seat heat", "Cool" to "seat cooling", "Slide" to "seat position")
+    private val LABELS = mapOf("Locked" to "Car", "ChildLock" to "Child lock", "ClimateOn" to "Climate", "AC" to "A/C", "Recirculate" to "Recirculation", "Auto" to "Auto climate", "MaxAC" to "Max A/C", "DefrostFront" to "Front defrost", "DefrostRear" to "Rear defrost",
+        "AirFace" to "Air to the face", "AirFeet" to "Air to the feet", "AirWindscreen" to "Air to the windscreen", "HeatWheel" to "Steering wheel heat", "HighBeam" to "High beam", "Hazard" to "Hazard lights", "FogFront" to "Front fog lights", "FogRear" to "Rear fog light",
+        "MirrorsFolded" to "Mirrors", "MoodOn" to "Mood light", "MoodRed" to "Red", "MoodGreen" to "Green", "MoodBlue" to "Blue", "WiperMode" to "Wipers", "Washes" to "Screen washes", "Wipes" to "Single wipes")
+    private fun b(v: Boolean) = if (v) 1f else 0f
+    private fun value(name: String, at: Int, unit: String = "", scale: Float = 1f, offset: Float = 0f, max: Int = 255, words: List<String> = emptyList(), get: (CarState) -> Float, set: (CarState, Float) -> CarState) = Signal(name, at, unit, scale, offset, max, words = words, get = { get(it.car) }, set = { s, v -> s.copy(car = set(s.car, v)) })
+    private val ON = listOf("off", "on"); private val OPEN = listOf("closed", "open"); private val LOCKED = listOf("unlocked", "locked")
+    private fun flag(name: String, at: Int, bit: Int, get: (CarState) -> Boolean, words: List<String>, set: (CarState, Boolean) -> CarState) = Signal(name, at, bit = bit, max = 1, words = words, get = { b(get(it.car)) }, set = { s, v -> s.copy(car = set(s.car, v > 0f)) })
+    private fun flag(name: String, at: Int, bit: Int, get: (CarState) -> Boolean, set: (CarState, Boolean) -> CarState) = flag(name, at, bit, get, ON, set)
+    private fun switch(name: String, at: Int, bit: Int, id: String, words: List<String> = ON) = Signal(name, at, bit = bit, max = 1, words = words, get = { b(id in it.on) }, set = { s, v -> s.copy(on = if (v > 0f) s.on + id else s.on - id) })
+    private fun door(s: CarState, p: WindowPos, open: Boolean) = s.copy(body = s.body.copy(openDoors = if (open) s.body.openDoors + p else s.body.openDoors - p))
+    private val NAMES = mapOf(WindowPos.FRONT_LEFT to "Driver", WindowPos.FRONT_RIGHT to "Passenger", WindowPos.REAR_LEFT to "RearLeft", WindowPos.REAR_RIGHT to "RearRight")
+
+    val messages = listOf(
+        Message(0x2A0, "Windows", WindowPos.entries.map { p -> value("Window${NAMES[p]}", p.ordinal, "%", get = { it.windows.of(p) * 100 }, max = 100, set = { s, v -> s.copy(windows = s.windows.with(p, v / 100)) }) }),
+        Message(0x2B0, "Doors", WindowPos.entries.map { p -> flag("Door${NAMES[p]}", 0, p.ordinal, { it.body.doorOpen(p) }, OPEN, { s, v -> door(s, p, v) }) }),
+        Message(0x2B4, "Lock", listOf(flag("Locked", 0, 0, { it.body.locked }, LOCKED, { s, v -> s.copy(body = s.body.copy(locked = v)) }), flag("ChildLock", 0, 1, { it.childLock }, { s, v -> s.copy(childLock = v) }))),
+        Message(0x2C0, "Openings", listOf(flag("Boot", 0, 0, { it.body.trunkOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(trunkOpen = v)) }), flag("Sunroof", 0, 1, { it.body.sunroofOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(sunroofOpen = v)) }))),
+        Message(0x310, "Climate", listOf(
+            value("TempDriver", 0, "C", .5f, get = { it.climate.driverTemp }, set = { s, v -> s.copy(climate = s.climate.copy(driverTemp = v)) }),
+            value("TempPassenger", 1, "C", .5f, get = { it.climate.passengerTemp }, set = { s, v -> s.copy(climate = s.climate.copy(passengerTemp = v)) }),
+            value("Fan", 2, max = Climate.FAN_MAX, get = { it.climate.fan.toFloat() }, set = { s, v -> s.copy(climate = s.climate.copy(fan = v.toInt())) }),
+            flag("ClimateOn", 3, 0, { it.climate.on }, { s, v -> s.copy(climate = s.climate.copy(on = v)) }), flag("AC", 3, 1, { it.climate.ac }, { s, v -> s.copy(climate = s.climate.copy(ac = v)) }),
+            flag("Recirculate", 3, 2, { it.climate.recirculate }, { s, v -> s.copy(climate = s.climate.copy(recirculate = v)) }), flag("Auto", 3, 3, { it.comfort.auto }, { s, v -> s.copy(comfort = s.comfort.copy(auto = v)) }),
+            flag("DefrostFront", 3, 4, { it.climate.frontDefrost }, { s, v -> s.copy(climate = s.climate.copy(frontDefrost = v)) }), flag("DefrostRear", 3, 5, { it.climate.rearDefrost }, { s, v -> s.copy(climate = s.climate.copy(rearDefrost = v)) }),
+            flag("MaxAC", 3, 6, { it.comfort.maxAc }, { s, v -> s.copy(comfort = s.comfort.copy(maxAc = v)) }),
+            flag("AirFace", 4, 0, { it.comfort.airFace }, { s, v -> s.copy(comfort = s.comfort.copy(airFace = v)) }), flag("AirFeet", 4, 1, { it.comfort.airFeet }, { s, v -> s.copy(comfort = s.comfort.copy(airFeet = v)) }),
+            flag("AirWindscreen", 4, 2, { it.comfort.airWindshield }, { s, v -> s.copy(comfort = s.comfort.copy(airWindshield = v)) }))),
+        Message(0x350, "Seats", listOf(
+            value("HeatDriver", 0, max = 3, get = { it.comfort.heatDriver.toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(heatDriver = v.toInt())) }),
+            value("HeatPassenger", 1, max = 3, get = { it.comfort.heatPassenger.toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(heatPassenger = v.toInt())) }),
+            value("CoolDriver", 2, max = 3, get = { it.comfort.ventDriver.toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(ventDriver = v.toInt())) }),
+            value("CoolPassenger", 3, max = 3, get = { it.comfort.ventPassenger.toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(ventPassenger = v.toInt())) }),
+            flag("HeatWheel", 4, 0, { it.comfort.steeringHeat }, { s, v -> s.copy(comfort = s.comfort.copy(steeringHeat = v)) }))),
+        Message(0x354, "SeatPosition", listOf(
+            value("SlideDriver", 0, "%", get = { (it.seats.driverPosition + 1) * 50 }, max = 100, set = { s, v -> s.copy(seats = s.seats.copy(driverPosition = v / 50 - 1)) }),
+            value("SlidePassenger", 1, "%", get = { (it.seats.passengerPosition + 1) * 50 }, max = 100, set = { s, v -> s.copy(seats = s.seats.copy(passengerPosition = v / 50 - 1)) }),
+            value("BackrestDriver", 2, "deg", get = { Math.toDegrees(it.seats.driverRecline.toDouble()).toFloat() }, offset = -40f, set = { s, v -> s.copy(seats = s.seats.copy(driverRecline = Math.toRadians(v.toDouble()).toFloat())) }),
+            value("BackrestPassenger", 3, "deg", get = { Math.toDegrees(it.seats.passengerRecline.toDouble()).toFloat() }, offset = -40f, set = { s, v -> s.copy(seats = s.seats.copy(passengerRecline = Math.toRadians(v.toDouble()).toFloat())) }))),
+        Message(0x220, "Lights", listOf(
+            value("Headlights", 0, max = 3, words = listOf("off", "parking", "auto", "on"), get = { it.lights.headlights.ordinal.toFloat() }, set = { s, v -> s.copy(lights = s.lights.copy(headlights = HeadlightMode.entries[v.toInt().coerceIn(0, 3)])) }),
+            flag("HighBeam", 1, 0, { it.lights.highBeam }, { s, v -> s.copy(lights = s.lights.copy(highBeam = v)) }), flag("Hazard", 1, 1, { it.lights.hazard }, { s, v -> s.copy(lights = s.lights.copy(hazard = v)) }),
+            switch("FogFront", 1, 2, "frontFog"), switch("FogRear", 1, 3, "rearFog"))),
+        Message(0x2D0, "Mirrors", listOf(switch("MirrorsFolded", 0, 0, "foldMirrors", listOf("unfolded", "folded")))),
+        Message(0x230, "MoodLight", listOf(
+            flag("MoodOn", 0, 0, { it.mood.on }, { s, v -> s.copy(mood = s.mood.copy(on = v)) }),
+            value("MoodRed", 1, get = { (it.mood.rgb shr 16 and 255).toFloat() }, set = { s, v -> s.copy(mood = s.mood.copy(rgb = s.mood.rgb and 0x00FFFF or (v.toInt() shl 16))) }),
+            value("MoodGreen", 2, get = { (it.mood.rgb shr 8 and 255).toFloat() }, set = { s, v -> s.copy(mood = s.mood.copy(rgb = s.mood.rgb and 0xFF00FF or (v.toInt() shl 8))) }),
+            value("MoodBlue", 3, get = { (it.mood.rgb and 255).toFloat() }, set = { s, v -> s.copy(mood = s.mood.copy(rgb = s.mood.rgb and 0xFFFF00 or v.toInt())) }))),
+        Message(0x240, "Wipers", listOf(
+            value("WiperMode", 0, max = 3, words = listOf("off", "auto", "slow", "fast"), get = { it.wipers.mode.ordinal.toFloat() }, set = { s, v -> s.copy(wipers = s.wipers.copy(mode = WiperMode.entries[v.toInt().coerceIn(0, 3)])) }),
+            value("Washes", 1, get = { (it.wipers.washEvents and 255).toFloat() }, set = { s, v -> s.copy(wipers = s.wipers.copy(washEvents = v.toInt())) }),
+            value("Wipes", 2, get = { (it.wipers.wipeEvents and 255).toFloat() }, set = { s, v -> s.copy(wipers = s.wipers.copy(wipeEvents = v.toInt())) }))),
+        Message(0x210, "Driving", fromCar = true, signals = listOf(
+            value("Gear", 0, max = 3, words = Gear.entries.map { it.name }, get = { it.gear.ordinal.toFloat() }, set = { s, v -> s.copy(gear = Gear.entries[v.toInt().coerceIn(0, 3)]) }),
+            value("Speed", 1, "km/h", get = { it.speedKmh.toFloat() }, set = { s, v -> s.copy(speedKmh = v.toInt()) }),
+            value("Outside", 2, "C", .5f, -40f, get = { it.outsideTemp }, set = { s, v -> s.copy(outsideTemp = v) }),
+            value("Fuel", 3, "%", max = 100, get = { it.energy.batteryPct }, set = { s, v -> s.copy(energy = s.energy.copy(batteryPct = v)) }))),
+    )
+    private val byId = messages.associateBy { it.id }
+    /** The message [id] belongs to, as a control or as a report. */
+    fun message(id: Int): Message? = byId[if (id >= REPORT) id - REPORT else id]
+
+    /** The six payload bytes of [m] for a car in state [s]. */
+    fun payload(m: Message, s: BusCar): IntArray {
+        val d = IntArray(6)
+        for (x in m.signals) {
+            val raw = Math.round((x.get(s) - x.offset) / x.scale).coerceIn(0, x.max)
+            if (x.bit >= 0) d[x.at] = d[x.at] or (raw shl x.bit) else d[x.at] = raw
+        }
+        return d
+    }
+
+    /** The messages that turn a car in state [a] into [b]: one for every group of controls that differs. */
+    fun changes(a: BusCar, b: BusCar, counter: () -> Int): List<CanFrame> = messages.filter { !it.fromCar }.mapNotNull { m -> payload(m, b).let { if (it.contentEquals(payload(m, a))) null else CanFrame.of(m.id, it, counter()) } }
+
+    /** Every control at once, for a car that has just come onto the bus and asks. */
+    fun all(s: BusCar, counter: () -> Int): List<CanFrame> = messages.filter { !it.fromCar }.map { CanFrame.of(it.id, payload(it, s), counter()) }
+
+    /** Everything the car says about itself, as it repeats it once a second. */
+    fun report(s: BusCar, counter: () -> Int): List<CanFrame> = messages.map { CanFrame.of(it.id + REPORT, payload(it, s), counter()) }
+
+    /** [s] after [f] arrived, whether it is a control or a report; null when the message is unknown or damaged. */
+    fun apply(s: BusCar, f: CanFrame): BusCar? {
+        if (!f.ok) return null
+        val m = message(f.id) ?: return null
+        return m.signals.fold(s) { c, x -> x.set(c, (if (x.bit >= 0) f.data[x.at] shr x.bit and 1 else f.data[x.at].coerceAtMost(x.max)) * x.scale + x.offset) }
+    }
+
+    /** What a message says, for people: "Windows: WindowDriver 70 %". Only what differs from [before]. */
+    fun describe(f: CanFrame, before: BusCar): String {
+        if (f.id == ALIVE || f.id == ALIVE + REPORT) return if (f.id == ALIVE) "The screen is here" else if (f.data[0] and 1 == 1) "The car is here and asks for its settings" else "The car is here"
+        val m = message(f.id) ?: return "Unknown message"
+        val after = apply(before, f) ?: return m.name + ": damaged message"
+        val said = m.signals.filter { Math.round((it.get(before) - it.offset) / it.scale) != Math.round((it.get(after) - it.offset) / it.scale) }
+        fun value(x: Signal): String { val v = x.get(after); return x.words.getOrNull(v.toInt()) ?: ("%.1f".format(java.util.Locale.US, v).removeSuffix(".0") + when (x.unit) { "" -> ""; "%" -> "%"; "C" -> "°C"; "deg" -> "°"; else -> " " + x.unit }) }
+        return if (said.isEmpty()) m.name + ": no change" else said.joinToString(", ") { it.label + " " + value(it) }.replaceFirstChar { it.uppercase() }
+    }
+
+    /** The same table as a DBC file, the list CAN tools (and car makers) read. */
+    fun dbc(): String = buildString {
+        append("VERSION \"1\"\n\nBU_: SCREEN CAR\n\n")
+        for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) append("BO_ ${ALIVE + plus} Alive${if (plus > 0) "Report" else ""}: 8 $from\n SG_ NeedsState : 0|1@1+ (1,0) [0|1] \"\" ${if (plus > 0) "SCREEN" else "CAR"}\n\n")
+        for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) for (m in messages) {
+            if (m.fromCar && plus == 0) continue
+            append("BO_ ${m.id + plus} ${m.name}${if (plus > 0) "Report" else ""}: 8 $from\n")
+            for (x in m.signals) append(" SG_ ${x.name} : ${x.at * 8 + maxOf(0, x.bit)}|${if (x.bit >= 0) 1 else 8}@1+ (${x.scale.toDouble()},${x.offset.toDouble()}) [${x.offset.toDouble()}|${(x.max * x.scale + x.offset).toDouble()}] \"${x.unit}\" ${if (plus > 0) "SCREEN" else "CAR"}\n")
+            append(" SG_ Counter : 48|4@1+ (1,0) [0|15] \"\" Vector__XXX\n SG_ Checksum : 56|8@1+ (1,0) [0|255] \"\" Vector__XXX\n\n")
+        }
+        for (plus in listOf(0, REPORT)) for (m in messages) if (!(m.fromCar && plus == 0)) for (x in m.signals) if (x.words.isNotEmpty()) append("VAL_ ${m.id + plus} ${x.name} ${x.words.withIndex().reversed().joinToString(" ") { "${it.index} \"${it.value}\"" }} ;\n")
+    }
+
+    /** The same table for the laptop car's page (laptopcar/can-table.json; a test keeps the two equal). */
+    fun json(): String = messages.joinToString(",\n", "{\"report\":$REPORT,\"alive\":$ALIVE,\"messages\":[\n", "\n]}\n") { m ->
+        "{\"id\":${m.id},\"name\":\"${m.name}\",\"fromCar\":${m.fromCar},\"signals\":[" + m.signals.joinToString(",") { x -> "{\"name\":\"${x.name}\",\"at\":${x.at},\"bit\":${x.bit},\"max\":${x.max},\"scale\":${x.scale},\"offset\":${x.offset},\"unit\":\"${x.unit}\",\"label\":\"${x.label}\",\"words\":[${x.words.joinToString(",") { "\"$it\"" }}]}" } + "]}"
+    }
+}

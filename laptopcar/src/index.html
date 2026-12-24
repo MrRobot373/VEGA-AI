@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMS SE PET on the CAN bus</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="view" aria-label="The car. Click a door, a window, the boot or the roof to move it by hand. Drag to look around."></canvas>
+<div id="shade"></div><div id="dim"></div>
+<header>
+  <h1>GMS SE PET</h1>
+  <p id="state" role="status">Loading the car</p>
+  <button id="connect" class="main" hidden>Connect adapter</button>
+</header>
+<aside aria-label="Messages on the CAN bus">
+  <div class="head"><h2>CAN bus</h2><a id="dbc" download="gem-car.dbc">DBC file</a></div>
+  <p id="empty">Messages appear here as soon as something moves. Click a door, a window, the boot or the roof to try it.</p>
+  <ol id="list"></ol>
+</aside>
+<footer>
+  <div class="gears" role="radiogroup" aria-label="Gear"><button data-gear="0">P</button><button data-gear="1">R</button><button data-gear="2">N</button><button data-gear="3">D</button></div>
+  <label class="speed"><span><b id="speed">0</b> km/h</span><input id="throttle" type="range" min="0" max="140" value="0" aria-label="Speed"></label>
+  <div class="views" role="group" aria-label="View"><button data-view="auto">Follow</button><button data-view="car">Outside</button><button data-view="top">Above</button><button data-view="cabin">Inside</button></div>
+</footer>
+<dialog id="dialog">
+  <h2>Connect the adapter</h2>
+  <p id="hint">Plug the USB-CAN adapter into this laptop, then choose the kind you have.</p>
+  <button id="usb"><b>candleLight</b><span>The usual one on MKS CANable 2.0 boards</span></button>
+  <button id="serial"><b>slcan</b><span>Shows up as a COM port</span></button>
+  <p class="small">Not sure? Try the first. If its list is empty, take the second.</p>
+  <p id="error" role="alert"></p>
+  <button id="close" class="quiet">Close</button>
+</dialog>
+<script type="application/octet-stream" id="model">/*MODEL*/</script>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

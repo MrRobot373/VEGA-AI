@@ -1303,7 +1303,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             }
         }
         val sameFamily = last != null && !parse.isUnknown && parse.intent.substringBefore('.') == last.intent.substringBefore('.')
-        val zoneOnly = (parse.source != "grammar" || parse.confirm || parse.needsZone) && tokens.filterNot { it in ZONE_FILLER || it.startsWith("#") }.size <= 2 && nlu.mentionOf(tokens) != null
+        // "Move my seat forward" then "recline the driver seat": a new action was named, it isn't the same one for that seat.
+        val named = last != null && !parse.isUnknown && !parse.confirm && !parse.needsZone && sameFamily && parse.intent != last.intent
+        val zoneOnly = !named && (parse.source != "grammar" || parse.confirm || parse.needsZone) && tokens.filterNot { it in ZONE_FILLER || it.startsWith("#") }.size <= 2 && nlu.mentionOf(tokens) != null
         val weak = parse.isUnknown && tokens.size <= 4 || zoneOnly || (parse.confirm || parse.needsZone) && sameFamily
         val setIt0 = Regex("^(?:make it|set it(?: to| at)?|put it(?: on| at| to)?|keep it(?: at| on)?|to|at|isko|ise|इसे)\\b").containsMatchIn(bare) && Normalizer.normalize(raw).quantities.isNotEmpty()
         // "AC to 24" then "and fan speed three": a different control was named, so the number is its own.
@@ -1314,7 +1316,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             if (Regex("^(?:fast|faster|fast speed|high|tez|tez karo|full|max|जल्दी|तेज़|तेज)$").matches(w)) return execute(Parse("wiper.front.high"), raw, tokens)
             if (Regex("^(?:slow|slower|low|dheere|dheema|धीमा|धीरे)$").matches(w)) return execute(Parse("wiper.front.low"), raw, tokens)
         }
-        if (last != null && !otherThing && (cue || weak || setIt0 || sameFamily && parse.zone == null && tokens.size <= 4)) {
+        if (last != null && !otherThing && (cue || weak || setIt0 || parse.intent == last.intent && parse.zone == null && tokens.size <= 4)) {
             val m = nlu.mentionOf(tokens)
             val zone = m?.let { nlu.resolveZone(last.intent, it) }
             val n = Normalizer.normalize(raw)

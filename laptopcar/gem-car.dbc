@@ -1,0 +1,255 @@
+VERSION "1"
+
+BU_: SCREEN CAR
+
+BO_ 256 Alive: 8 SCREEN
+ SG_ NeedsState : 0|1@1+ (1,0) [0|1] "" CAR
+
+BO_ 1280 AliveReport: 8 CAR
+ SG_ NeedsState : 0|1@1+ (1,0) [0|1] "" SCREEN
+
+BO_ 672 Windows: 8 SCREEN
+ SG_ WindowDriver : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ WindowPassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ WindowRearLeft : 16|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ WindowRearRight : 24|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 688 Doors: 8 SCREEN
+ SG_ DoorDriver : 0|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ DoorPassenger : 1|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ DoorRearLeft : 2|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ DoorRearRight : 3|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 692 Lock: 8 SCREEN
+ SG_ Locked : 0|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ ChildLock : 1|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 704 Openings: 8 SCREEN
+ SG_ Boot : 0|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Sunroof : 1|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 784 Climate: 8 SCREEN
+ SG_ TempDriver : 0|8@1+ (0.5,0.0) [0.0|127.5] "C" CAR
+ SG_ TempPassenger : 8|8@1+ (0.5,0.0) [0.0|127.5] "C" CAR
+ SG_ Fan : 16|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ ClimateOn : 24|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ AC : 25|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Recirculate : 26|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Auto : 27|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ DefrostFront : 28|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ DefrostRear : 29|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ MaxAC : 30|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ AirFace : 32|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ AirFeet : 33|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ AirWindscreen : 34|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 848 Seats: 8 SCREEN
+ SG_ HeatDriver : 0|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ HeatPassenger : 8|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ CoolDriver : 16|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ CoolPassenger : 24|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ HeatWheel : 32|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 852 SeatPosition: 8 SCREEN
+ SG_ SlideDriver : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ SlidePassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ BackrestDriver : 16|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" CAR
+ SG_ BackrestPassenger : 24|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 544 Lights: 8 SCREEN
+ SG_ Headlights : 0|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ HighBeam : 8|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Hazard : 9|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ FogFront : 10|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ FogRear : 11|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 720 Mirrors: 8 SCREEN
+ SG_ MirrorsFolded : 0|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 560 MoodLight: 8 SCREEN
+ SG_ MoodOn : 0|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ MoodRed : 8|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ MoodGreen : 16|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ MoodBlue : 24|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 576 Wipers: 8 SCREEN
+ SG_ WiperMode : 0|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ Washes : 8|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ Wipes : 16|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1696 WindowsReport: 8 CAR
+ SG_ WindowDriver : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ WindowPassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ WindowRearLeft : 16|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ WindowRearRight : 24|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1712 DoorsReport: 8 CAR
+ SG_ DoorDriver : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ DoorPassenger : 1|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ DoorRearLeft : 2|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ DoorRearRight : 3|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1716 LockReport: 8 CAR
+ SG_ Locked : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ ChildLock : 1|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1728 OpeningsReport: 8 CAR
+ SG_ Boot : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Sunroof : 1|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1808 ClimateReport: 8 CAR
+ SG_ TempDriver : 0|8@1+ (0.5,0.0) [0.0|127.5] "C" SCREEN
+ SG_ TempPassenger : 8|8@1+ (0.5,0.0) [0.0|127.5] "C" SCREEN
+ SG_ Fan : 16|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ ClimateOn : 24|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ AC : 25|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Recirculate : 26|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Auto : 27|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ DefrostFront : 28|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ DefrostRear : 29|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ MaxAC : 30|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ AirFace : 32|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ AirFeet : 33|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ AirWindscreen : 34|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1872 SeatsReport: 8 CAR
+ SG_ HeatDriver : 0|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ HeatPassenger : 8|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ CoolDriver : 16|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ CoolPassenger : 24|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ HeatWheel : 32|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1876 SeatPositionReport: 8 CAR
+ SG_ SlideDriver : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ SlidePassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ BackrestDriver : 16|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" SCREEN
+ SG_ BackrestPassenger : 24|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1568 LightsReport: 8 CAR
+ SG_ Headlights : 0|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ HighBeam : 8|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Hazard : 9|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ FogFront : 10|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ FogRear : 11|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1744 MirrorsReport: 8 CAR
+ SG_ MirrorsFolded : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1584 MoodLightReport: 8 CAR
+ SG_ MoodOn : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ MoodRed : 8|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ MoodGreen : 16|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ MoodBlue : 24|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1600 WipersReport: 8 CAR
+ SG_ WiperMode : 0|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ Washes : 8|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ Wipes : 16|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1552 DrivingReport: 8 CAR
+ SG_ Gear : 0|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ Speed : 8|8@1+ (1.0,0.0) [0.0|255.0] "km/h" SCREEN
+ SG_ Outside : 16|8@1+ (0.5,-40.0) [-40.0|87.5] "C" SCREEN
+ SG_ Fuel : 24|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+VAL_ 688 DoorDriver 1 "open" 0 "closed" ;
+VAL_ 688 DoorPassenger 1 "open" 0 "closed" ;
+VAL_ 688 DoorRearLeft 1 "open" 0 "closed" ;
+VAL_ 688 DoorRearRight 1 "open" 0 "closed" ;
+VAL_ 692 Locked 1 "locked" 0 "unlocked" ;
+VAL_ 692 ChildLock 1 "on" 0 "off" ;
+VAL_ 704 Boot 1 "open" 0 "closed" ;
+VAL_ 704 Sunroof 1 "open" 0 "closed" ;
+VAL_ 784 ClimateOn 1 "on" 0 "off" ;
+VAL_ 784 AC 1 "on" 0 "off" ;
+VAL_ 784 Recirculate 1 "on" 0 "off" ;
+VAL_ 784 Auto 1 "on" 0 "off" ;
+VAL_ 784 DefrostFront 1 "on" 0 "off" ;
+VAL_ 784 DefrostRear 1 "on" 0 "off" ;
+VAL_ 784 MaxAC 1 "on" 0 "off" ;
+VAL_ 784 AirFace 1 "on" 0 "off" ;
+VAL_ 784 AirFeet 1 "on" 0 "off" ;
+VAL_ 784 AirWindscreen 1 "on" 0 "off" ;
+VAL_ 848 HeatWheel 1 "on" 0 "off" ;
+VAL_ 544 Headlights 3 "on" 2 "auto" 1 "parking" 0 "off" ;
+VAL_ 544 HighBeam 1 "on" 0 "off" ;
+VAL_ 544 Hazard 1 "on" 0 "off" ;
+VAL_ 544 FogFront 1 "on" 0 "off" ;
+VAL_ 544 FogRear 1 "on" 0 "off" ;
+VAL_ 720 MirrorsFolded 1 "folded" 0 "unfolded" ;
+VAL_ 560 MoodOn 1 "on" 0 "off" ;
+VAL_ 576 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;
+VAL_ 1712 DoorDriver 1 "open" 0 "closed" ;
+VAL_ 1712 DoorPassenger 1 "open" 0 "closed" ;
+VAL_ 1712 DoorRearLeft 1 "open" 0 "closed" ;
+VAL_ 1712 DoorRearRight 1 "open" 0 "closed" ;
+VAL_ 1716 Locked 1 "locked" 0 "unlocked" ;
+VAL_ 1716 ChildLock 1 "on" 0 "off" ;
+VAL_ 1728 Boot 1 "open" 0 "closed" ;
+VAL_ 1728 Sunroof 1 "open" 0 "closed" ;
+VAL_ 1808 ClimateOn 1 "on" 0 "off" ;
+VAL_ 1808 AC 1 "on" 0 "off" ;
+VAL_ 1808 Recirculate 1 "on" 0 "off" ;
+VAL_ 1808 Auto 1 "on" 0 "off" ;
+VAL_ 1808 DefrostFront 1 "on" 0 "off" ;
+VAL_ 1808 DefrostRear 1 "on" 0 "off" ;
+VAL_ 1808 MaxAC 1 "on" 0 "off" ;
+VAL_ 1808 AirFace 1 "on" 0 "off" ;
+VAL_ 1808 AirFeet 1 "on" 0 "off" ;
+VAL_ 1808 AirWindscreen 1 "on" 0 "off" ;
+VAL_ 1872 HeatWheel 1 "on" 0 "off" ;
+VAL_ 1568 Headlights 3 "on" 2 "auto" 1 "parking" 0 "off" ;
+VAL_ 1568 HighBeam 1 "on" 0 "off" ;
+VAL_ 1568 Hazard 1 "on" 0 "off" ;
+VAL_ 1568 FogFront 1 "on" 0 "off" ;
+VAL_ 1568 FogRear 1 "on" 0 "off" ;
+VAL_ 1744 MirrorsFolded 1 "folded" 0 "unfolded" ;
+VAL_ 1584 MoodOn 1 "on" 0 "off" ;
+VAL_ 1600 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;
+VAL_ 1552 Gear 3 "D" 2 "N" 1 "R" 0 "P" ;

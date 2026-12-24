@@ -7,6 +7,7 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
     <!-- Calls in this app's own screens: it can be chosen as the phone app. -->
     <uses-permission android:name="android.permission.CALL_PHONE" />
@@ -106,6 +107,11 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="tel" />
             </intent-filter>
+            <!-- A USB-CAN adapter is plugged in. -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/can_adapters" />
         </activity>
 
         <!-- Android hands every call to this service once the app is the phone app; the screens are ours. -->
