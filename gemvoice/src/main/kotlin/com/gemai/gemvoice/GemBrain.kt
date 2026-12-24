@@ -1558,7 +1558,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             return say("I can't switch $x from here. It's in this unit's own settings.", "$hi मैं यहाँ से चालू या बंद नहीं कर सकती। यह इस यूनिट की अपनी सेटिंग्स में है।", Kind.UNSUPPORTED, intent = "app.settings") }
         Moments.cabinLight(raw)?.let { on -> return execute(Parse(if (on) "cabin.light.roof.on" else "cabin.light.roof.off", text = raw), raw, tokens) }
         if (Moments.darkInside(raw)) return execute(Parse("cabin.light.roof.on", text = raw), raw, tokens)
-        if (Moments.closeEverything(raw)) return closeEverything()
+        // The words as they were said: plain wording makes "close everything" of the windows only.
+        if (Moments.closeEverything(raw) || Moments.closeEverything(asSaid)) return closeEverything()
         return null
     }
 

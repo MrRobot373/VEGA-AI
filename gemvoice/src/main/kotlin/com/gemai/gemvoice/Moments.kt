@@ -66,7 +66,7 @@ internal object Moments {
 
     private val CLOSE_ALL = re("\\b(?:close|shut) (?:everything|all of (?:it|them)|it all)\\b|\\bsab(?: ?kuch)? (?:band|bandh)\\b|\\bband(?:h)? (?:kar\\w*|kar do) sab\\b|सब(?: कुछ|कुछ)? बंद|बंद (?:करो|कर दो) सब")
     /** "It started raining, close everything", "close everything". */
-    fun closeEverything(said: String): Boolean { val f = Text.fold(said); return CLOSE_ALL.containsMatchIn(f) && (RAIN.containsMatchIn(f) || re("\\b(?:close|shut) everything\\b").containsMatchIn(f)) && !re("\\b(?:don'?t|do not|mat|nahi)\\b|मत|नहीं|\\bapps?\\b|ऐप").containsMatchIn(f) }
+    fun closeEverything(said: String): Boolean { val f = Text.fold(said); return CLOSE_ALL.containsMatchIn(f) && (RAIN.containsMatchIn(f) || re("\\b(?:close|shut) everything\\b").containsMatchIn(f)) && !re("\\b(?:don'?t|do not|mat|nahi)\\b|मत|नहीं|\\b(?:apps?|screen|tabs?|pages?)\\b|ऐप|स्क्रीन").containsMatchIn(f) }
 
     /** "Light chalo" is how "chalao" comes out in a hurry (and from a recogniser); nobody drives to Light. */
     private val GO = re("^(?:please |gem )?(lights?|batti|wipers?|heater|headlights?|लाइट|लाइटें|बत्ती|वाइपर|हीटर|हेडलाइट) (?:chalo|chalao na|चलो)(?: na| yaar| please| ना| यार)?$")

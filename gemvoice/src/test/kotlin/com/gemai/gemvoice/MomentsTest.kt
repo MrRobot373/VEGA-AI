@@ -63,9 +63,9 @@ class MomentsTest {
     }
 
     @Test fun rainClosesWhateverIsOpen() {
-        for (s in listOf("it started raining, close everything", "barish shuru ho gayi sab band kar do")) {
-            val env = FakeEnv(); env.car.setWindow(null, 1f); env.car.setLocked(false); env.car.setWindow(null, 1f); env.car.setTrunkOpen(true)
-            brain(env).handle(s); assertEquals(s, listOf(0f, 0f, 0f, 0f), open(env)); assertFalse(s, car(env).body.trunkOpen)
+        for (s in listOf("it started raining, close everything", "barish shuru ho gayi sab band kar do", "close everything", "please shut everything")) {
+            val env = FakeEnv(); env.car.setLocked(false); env.car.setWindow(null, 1f); env.car.setTrunkOpen(true); env.car.setDoorsOpen(true)
+            brain(env).handle(s); assertEquals(s, listOf(0f, 0f, 0f, 0f), open(env)); assertFalse(s, car(env).body.trunkOpen); assertFalse(s, car(env).body.doorsOpen)
         }
     }
 
