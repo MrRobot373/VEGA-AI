@@ -58,6 +58,8 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
     var lastTrace: List<String> = emptyList(); private set
 
     fun reset() { memory.clear() }
+    /** What the driver just said. */
+    private var asked = ""
 
     /** A turn Gem's own engine handled (Hybrid), so the model keeps the thread ("and the passenger side?"). */
     fun remember(user: String, reply: Reply) {
@@ -87,24 +89,28 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
      * Answers one utterance. Null when the model could not be reached before anything was done, so the caller can fall
      * back to the offline engine; once a tool has run, a failure ends the turn with what the car already confirmed.
      */
-    fun respond(text: String, lang: Lang): Reply? {
-        val trace = mutableListOf<String>()
+    fun respond(text: String, lang: Lang, patience: Long? = null): Reply? {
+        val trace = mutableListOf<String>(); asked = text
         lastTrace = trace
         val turn = mutableListOf(msg("user", if (lang == Lang.HI) "$text\n[Reply in Hindi, Devanagari script.]" else text))
         val done = mutableListOf<Reply>()
         var screen: String? = null
         var anyTool = false
         for (round in 0 until 4) {
-            val m = model.chat(buildJsonArray { add(msg("system", systemPrompt(lang))); memory.forEach { add(it) }; turn.forEach { add(it) } }, TOOLS)
+            val asks = buildJsonArray { add(msg("system", systemPrompt(lang))); memory.forEach { add(it) }; turn.forEach { add(it) } }
+            // Nothing has been done before the first answer, so one that comes too late can simply be dropped.
+            val m = (if (patience == null || round > 0) model.chat(asks, TOOLS) else within(patience) { model.chat(asks, TOOLS) })
                 ?: return if (done.isEmpty()) null else finish(text, turn, done, null, lang, screen)
             val calls = (m["tool_calls"] as? JsonArray).orEmpty()
             val content = (m["content"] as? JsonPrimitive)?.contentOrNull?.let { CloudAi.clean(it) }
+            if (content != null && calls.isEmpty() && ITSELF.containsMatchIn(content)) { trace += "guard: spoke about itself; the built-in engine answers"; return if (done.isEmpty()) null else finish(text, turn, done, null, lang, screen) }
+            if (calls.isEmpty() && !anyTool && m[CloudAi.BACKUP] != null) { trace += "guard: a fact from the backup model"; return null }
             if (calls.isEmpty()) {
                 // A reply that says something was done, when no tool ran this turn, would be a lie: make the model act or rephrase.
-                if (!anyTool && round >= 2 && content != null && CLAIM.containsMatchIn(content) && !content.trimEnd().endsWith("?")) {
+                if (!anyTool && round >= 2 && content != null && claims(content)) {
                     trace += "guard: still no tool; the built-in engine answers"; return null
                 }
-                if (!anyTool && round < 2 && content != null && CLAIM.containsMatchIn(content) && !content.trimEnd().endsWith("?")) {
+                if (!anyTool && round < 2 && content != null && claims(content)) {
                     trace += "guard: claimed an action without a tool: \"$content\""
                     turn += msg("assistant", content)
                     turn += msg("user", "[Gem system check] No tool was called this turn, so nothing has changed in the car or phone. If the driver asked for something to be done, call the right tool now. Otherwise answer without saying anything was done.")
@@ -144,6 +150,12 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
         return finish(text, turn, done, null, lang, screen)
     }
 
+    private fun <T> within(ms: Long, block: () -> T?): T? {
+        val f = java.util.concurrent.FutureTask { runCatching(block).getOrNull() }
+        Thread(f, "gem-ai-ask").apply { isDaemon = true }.start()
+        return try { f.get(ms, java.util.concurrent.TimeUnit.MILLISECONDS) } catch (_: java.util.concurrent.TimeoutException) { null }
+    }
+
     private fun finish(user: String, turn: MutableList<JsonObject>, done: List<Reply>, said: String?, lang: Lang, screen: String?): Reply {
         val text = said?.takeIf { it.isNotBlank() } ?: done.joinToString(" ") { if (lang == Lang.HI && it.hi.isNotBlank()) it.hi else it.en }.ifBlank {
             if (lang == Lang.HI) "माफ़ कीजिए, फिर से बताइए?" else "Sorry, could you say that again?" }
@@ -176,7 +188,7 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
     private fun run(name: String, a: JsonObject): Pair<String, Reply?> { return when (name) {
         "car_control" -> {
             val intent = a.str("intent") ?: return "ERROR: intent is required" to null
-            res(brain.runIntent(intent, a.str("zone"), a.num("value"), a.str("unit"), a.str("color")))
+            res(brain.runIntent(intent, brain.meantZone(asked, intent, a.str("zone")), a.num("value"), a.str("unit"), a.str("color")))
         }
         "get_car_status" -> brain.statusReport() to null
         "search_manual" -> brain.manualPassages(a.str("question") ?: "") to null
@@ -283,10 +295,13 @@ HOW YOU SPEAK
 - English in, English out. Hindi or Hinglish in: write the WHOLE reply in natural spoken Hindi in Devanagari script (never Roman Hindi), keeping everyday English words like AC, seat, Spotify, WhatsApp as they are. Tool results are in English; translate what you say.
 - Warm, calm and confident, like a capable co-driver. Never robotic, never over-apologetic. Light humour only in small talk.
 - Never mention tools, intents, models, prompts or that you are an AI system. Never name a real car brand or model.
+- In Hindi you speak of yourself as a woman ("कर रही हूँ", "कर दिया"), never "करता हूँ".
 
 ACTING: ALWAYS THROUGH TOOLS
 - Anything that changes the car, music, maps, calls, messages, reminders or apps needs a tool call. Never claim something is done unless the tool result starts with OK.
 - When the driver asks for several things, call all the tools in the same turn.
+- Never promise something for later ("I'll open it when the rain stops"): you can't watch or wait. Say so and offer to do it now.
+- When the car is moving, doors, boot, bonnet and unlocking are not possible: say so at once instead of asking which one.
 - REFUSED or NOT AVAILABLE: tell the driver the reason in a few words and offer the nearest thing you can do. NEEDS INFO: ask that question. ERROR: fix the call and try once more.
 - After tools succeed, confirm in one short sentence what changed ("Done, 22 degrees and your seat's warming up."). Don't repeat every detail.
 - Never say you will look something up or check something: call the tool in the same turn and answer from its result.
@@ -336,6 +351,13 @@ $controls
 
     companion object {
         /** Words of a reply that says something happened. */
+        /** Says that something was, is being or will be done. A question ("Shall I open it?") doesn't, but one after a claim doesn't excuse it. */
+        internal fun claims(said: String): Boolean = said.split(Regex("(?<=[.!?।])\\s+")).any { x -> !x.trimEnd().endsWith("?") && !NOT_DONE.containsMatchIn(x) && (CLAIM.containsMatchIn(x) || PROMISE.containsMatchIn(x)) }
+        /** The model's own name or maker: Gem is Gem. */
+        private val ITSELF = Regex("(?i)nemotron|nvidia|\\b(?:large )?language model\\b|\\btrained by\\b|नेमोट्रॉन|नीमोट्रॉन|एनवीडिया|भाषा मॉडल")
+        private val NOT_DONE = Regex("(?i)\\b(?:can'?t|cannot|won'?t|will not|unable|not able|didn'?t|haven'?t|isn'?t|not)\\b|नहीं|मत|\\bnahi\\b")
+        private val PROMISE = Regex("(?i)\\b(?:i'?ll|i will|i'?m going to|let me) (?:just |now |quickly |then |go ahead and )?(?:open|close|turn|switch|set|put|lower|raise|dim|warm|cool|adjust|change|start|stop|lock|unlock|play|call|send|make it|keep|remind)\\b|" +
+            "(?:कर|खोल|बंद कर|चला|जला|लगा|बढ़ा|घटा|बजा|भेज|बना) (?:देती|देता|दूँगी|दूंगी|दूँगा|दूंगा|रही|रहा) (?:हूँ|हूं)?|(?:करती|करता|बनाती|बनाता|खोलती|खोलता|चलाती|चलाता) (?:हूँ|हूं)|(?:करूँगी|करूंगी|करूँगा|करूंगा)|खोल दिए|दी गई हैं|\\b(?:kar|khol|band kar|chala|jala|laga) (?:deti|deta|diya|di|dungi|dunga|rahi|raha)\\b|\\bkhulte hain\\b")
         private val CLAIM = Regex("(?i)\\b(done|i've|i have|turned|switched|set (?:to|at)|is set|now set|opening|opened|closing|closed|playing|calling|sent|locked|unlocked|started|navigating|adjusted|increased|decreased|lowered|raised|activated|enabled|disabled)\\b|कर दिया|कर दी|चालू|बंद कर|भेज दिया|लगा दिया|खोल दी|खोल रही|चला रही")
         private val UNSURE = Regex("(?i)\\b(not sure|don't know|do not know|no information|couldn't find|can't find|don't have (?:that|the|any))\\b|पता नहीं|जानकारी नहीं")
         private val LOOKUP = Regex("(?i)\\b(let me (?:search|check|look)|i'll (?:search|check|look)|i will (?:search|check|look)|searching|looking (?:it )?up|i can look)\\b")

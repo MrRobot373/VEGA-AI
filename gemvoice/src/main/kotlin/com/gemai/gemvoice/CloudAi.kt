@@ -63,7 +63,8 @@ class CloudAi(
     fun chat(messages: kotlinx.serialization.json.JsonArray, tools: kotlinx.serialization.json.JsonArray?, maxTokens: Int = 400, timeout: Int = 12000): JsonObject? {
         val k = key()?.trim().orEmpty()
         if (k.isEmpty()) { lastError = "No API key"; return null }
-        for (model in models()) {
+        val all = models()
+        for (model in all) {
             val t0 = System.currentTimeMillis()
             val body = buildJsonObject {
                 put("model", model); put("temperature", 0.2); put("max_tokens", maxTokens)
@@ -71,8 +72,10 @@ class CloudAi(
                 put("messages", messages)
                 if (tools != null) { put("tools", tools); put("tool_choice", "auto") }
             }
-            val msg = runCatching { post(k, body, timeout) }.onFailure { lastError = it.message ?: it.javaClass.simpleName }.getOrNull()
-            if (msg != null) { lastModel = model; lastMillis = System.currentTimeMillis() - t0; lastError = null; return msg }
+            fun once() = runCatching { post(k, body, timeout) }.onFailure { lastError = it.message ?: it.javaClass.simpleName }.getOrNull()
+            // "Too many requests" is often over in a second: worth one more try before a lesser model answers.
+            val msg = once() ?: if (model == all.first() && lastError?.startsWith("HTTP 429") == true) { Thread.sleep(900); once() } else null
+            if (msg != null) { lastModel = model; lastMillis = System.currentTimeMillis() - t0; lastError = null; return if (model == all.first()) msg else JsonObject(msg + (BACKUP to kotlinx.serialization.json.JsonPrimitive(true))) }
         }
         return null
     }
@@ -126,10 +129,11 @@ class CloudAi(
     }
 
     companion object {
+        /** Marks a message of the backup model: fine for working the car, not to be trusted with facts. */
+        const val BACKUP = "gem_backup"
         const val NVIDIA_URL = "https://integrate.api.nvidia.com/v1"
         val NVIDIA_MODELS = listOf(
             AiModel("nvidia/nemotron-3.5-super-vl-120b-a12b", "Nemotron Super · best for Gem: smart tool use, about 1 s"),
-            AiModel("nvidia/nemotron-3-ultra-550b-a55b", "Nemotron Ultra · largest, slow (5–8 s)"),
             AiModel("nvidia/nemotron-3.5-lightning-30b-a3b", "Nemotron Lightning · fastest, also the automatic fallback"),
         )
 

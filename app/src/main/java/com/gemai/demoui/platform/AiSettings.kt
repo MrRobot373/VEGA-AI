@@ -23,7 +23,8 @@ class AiSettings(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("gem_ai", Context.MODE_PRIVATE)
 
     var enabled by mutableStateOf(prefs.getBoolean("enabled", true)); private set
-    var model by mutableStateOf(prefs.getString("model", null) ?: CloudAi.NVIDIA_MODELS.first().id); private set
+    /** A model saved earlier that is no longer offered gives way to the first one. */
+    var model by mutableStateOf(prefs.getString("model", null)?.takeIf { id -> CloudAi.NVIDIA_MODELS.any { it.id == id } } ?: CloudAi.NVIDIA_MODELS.first().id); private set
     /** True when a key is saved; the key itself is only read when a request is made. */
     var hasKey by mutableStateOf(prefs.contains("key")); private set
     /** The last four characters, so the presenter can tell which key is in. */

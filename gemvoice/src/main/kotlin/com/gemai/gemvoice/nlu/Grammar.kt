@@ -72,6 +72,8 @@ internal object Grammar {
     private val SCREEN_LIGHT = Regex(" (?:screen|display|स्क्रीन|डिस्प्ले)(?: \\S+){0,4} (?:bright\\w*|dim\\w*|dark|glar\\w*|blinding|roshni|chamak\\w*|ब्राइट\\S*|ब्राइटनेस|चमक\\S*|रोशनी) | (?:bright\\w*|dim|dimmer|darken|glare|roshni|chamak|ब्राइटनेस|चमक|रोशनी)(?: \\S+){0,4} (?:screen|display|स्क्रीन|डिस्प्ले) |^ (?:adjust|set|change|increase|decrease|reduce|lower|raise) (?:the )?brightness(?: \\S+){0,4} $|^ brightness (?:kam|zyada|badhao|badha do|ghatao|ghata do|up|down|full|\\d+)(?: \\S+){0,3} $|^ ब्राइटनेस (?:कम|ज़्यादा|बढ़ा|घटा)\\S*(?: \\S+){0,3} $")
     private val THEME = Regex(" (?:dark|light|night|day|डार्क|लाइट|नाइट) (?:mode|theme|मोड|थीम) ")
     private val DOME = Regex(" (?:dome|reading|map|courtesy|ceiling|chhat (?:ki|wali)|chat wali|padhne (?:ki|wali)|छत (?:की|वाली)|पढ़ने (?:की|वाली)|रीडिंग) (?:light|lights|lamp|batti|लाइट|बत्ती|लैंप) ")
+    /** The lamp to see by, not the coloured strips. */
+    private val CABIN_LIGHT = Regex("^(?!.*(?:mood|ambient|decorative|sajawat|glow|strip|मूड|एम्बिएंट|सजावट)).* (?:cabin (?:ki )?(?:light|lights|batti|lamp|lamps)|केबिन (?:की )?(?:लाइट|लाइट्स|बत्ती)) ")
     private val INSIDE_LIGHT = Regex(" (?:(?:inside|interior|andar (?:ki|wali)|cabin|mood|roof|decorative|sajawat wali|अंदर (?:की|वाली)|आंतरिक|सजावट वाली|मूड) (?:light|lights|lighting|batti|lamp|lamps|लाइट|लाइट्स|बत्ती)|(?:light|lights|लाइट|लाइट्स) (?:inside|in here|andar|अंदर)) ")
     private val FULL_BEAM = Regex(" (?:(?:long|big|full|upper|upar wali|far|फुल|ऊपर वाली|लॉन्ग) (?:light|lights|beam|beams|dipper|लाइट|लाइट्स|बीम)|high ?beams?|main beams?|हाई बीम|upper wala(?= on| laga| chalu)) ")
     private val DIP = Regex(" (?:dip|lower|drop) (?:the |my )?(?:headlights?|beams?|lights?) |(?:beam|बीम) (?:neeche|niche|नीचे)|^ (?:dipper|डिपर) ")
@@ -199,7 +201,7 @@ internal object Grammar {
         if (SCREEN_LIGHT.containsMatchIn(raw) && !has("ambient", "seat", "window")) return Hit("ui.brightness.set")
         if (!Regex(" (?:kya hota|kya hai|kya karta|matlab|means?|क्या होता|क्या है|मतलब) ").containsMatchIn(raw)) THEME.find(raw)?.let { return Hit(if (Regex("dark|night|डार्क|नाइट").containsMatchIn(it.value)) "ui.dark" else "ui.light") }
         if (DOME.containsMatchIn(raw)) return Hit(if (off) "cabin.light.roof.off" else "cabin.light.roof.on")
-        if (INSIDE_LIGHT.containsMatchIn(raw) || INSIDE_LIGHT.containsMatchIn(light)) return Hit(if (n.color != null) "cabin.color.ambient.set" else if (off) "cabin.light.ambient.off" else "cabin.light.ambient.on")
+        if (INSIDE_LIGHT.containsMatchIn(raw) || INSIDE_LIGHT.containsMatchIn(light)) return Hit(if (n.color != null) "cabin.color.ambient.set" else (if (CABIN_LIGHT.containsMatchIn(raw) || CABIN_LIGHT.containsMatchIn(light)) "cabin.light.roof." else "cabin.light.ambient.") + if (off) "off" else "on")
         if (FULL_BEAM.containsMatchIn(raw) || FULL_BEAM.containsMatchIn(light)) return Hit(if (off) "light.high_beam.off" else "light.high_beam.on")
         if (DIP.containsMatchIn(raw)) return Hit("light.low_beam.on")
         // What plays next, or anything at all.
@@ -350,7 +352,7 @@ internal object Grammar {
         if (say("dome light", "reading light", "roof light", "map light", "courtesy light")) return null
         if (has("ambient") || say("interior light", "interior lighting", "cabin light", "cabin lighting") ) {
             if (n.color != null) return Hit("cabin.color.ambient.set")
-            return Hit(if (off) "cabin.light.ambient.off" else "cabin.light.ambient.on")
+            return Hit((if (!has("ambient") && (CABIN_LIGHT.containsMatchIn(raw) || CABIN_LIGHT.containsMatchIn(light))) "cabin.light.roof." else "cabin.light.ambient.") + if (off) "off" else "on")
         }
         if (say("relaxing", "relax mode", "calm") && !has("music", "song", "songs", "play", "playlist", "gaana", "gaane")) return Hit("cabin.theme.relax")
         if ((has("headlight") || say("आगे की बत्तियाँ", "आगे की बत्ती", "front lights")) && has("auto") || say("स्वचालित", "khud decide") && (has("headlight") || say("बत्तियाँ", "बत्ती"))) return Hit("light.auto_headlights.on")

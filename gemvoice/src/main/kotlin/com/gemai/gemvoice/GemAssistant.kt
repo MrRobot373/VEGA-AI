@@ -17,7 +17,7 @@ class GemAssistant(val brain: GemBrain, private val actions: ActionThread = Acti
     fun respond(text: String): Reply {
         val a = agent().takeIf { mode != GemMode.OFFLINE }
         if (a == null) { lastSource = "engine"; return offline(text) }
-        val local = brain.localFirst(text)
+        val local = brain.localFirst(text) || brain.knowsBest(text)
         if (mode == GemMode.HYBRID && local || mode == GemMode.AI && mustStayLocal(text)) {
             val r = actions.run { brain.handle(text) }
             if (!r.needsAi && r.kind != Kind.UNKNOWN) { a.remember(text, r); lastSource = "engine"; return r }
@@ -26,13 +26,17 @@ class GemAssistant(val brain: GemBrain, private val actions: ActionThread = Acti
             lastSource = "engine (AI unreachable)"; return settle(r)
         }
         val lang = Normalizer.normalize(Normalizer.stripWake(text)).lang
-        a.respond(text, lang)?.let { lastSource = "ai"; return it }
+        // A clear command doesn't hang on the network: a few seconds for the model, none when it has just failed.
+        if (!local || clock() - failedAt > REST) {
+            a.respond(text, lang, if (local) PATIENCE else null)?.let { lastSource = "ai"; failedAt = Long.MIN_VALUE / 2; return it }
+            failedAt = clock()
+        }
         lastSource = "engine (AI unreachable)"
-        return offline(text)
+        return offline(text).let { if (it.kind != Kind.UNKNOWN && "AI mode" !in it.en) it else it.copy(en = "I can't look that up right now. Ask me again in a minute.", hi = "यह मैं अभी नहीं देख पा रही। एक मिनट बाद फिर पूछिए।") }
     }
 
-    /** Emergencies and answers to the engine's own questions never wait for the network. */
-    private fun mustStayLocal(text: String): Boolean = brain.hasPending || brain.isEmergency(text)
+    /** Emergencies and answers to the engine's own questions never wait for the network; delays and "when it rains" are the engine's too. */
+    private fun mustStayLocal(text: String): Boolean = brain.hasPending || brain.isEmergency(text) || brain.knowsBest(text)
 
     private fun offline(text: String): Reply = settle(actions.run { brain.handle(text) })
 
@@ -42,5 +46,14 @@ class GemAssistant(val brain: GemBrain, private val actions: ActionThread = Acti
         return r.copy(needsAi = false)
     }
 
+    private var failedAt = Long.MIN_VALUE / 2
+    private fun clock() = System.nanoTime() / 1_000_000
+
     fun reset() { brain.reset(); agent()?.reset() }
+
+    companion object {
+        /** How long a command Gem can do itself waits for the model, and how long the model is left alone after failing, ms. */
+        internal const val PATIENCE = 4000L
+        internal const val REST = 20_000L
+    }
 }

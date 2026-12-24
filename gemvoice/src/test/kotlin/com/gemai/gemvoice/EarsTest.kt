@@ -30,13 +30,13 @@ class EarsTest {
         assertFalse(none.alone)
     }
 
-    /** A doubtful reading that no other ear backs is asked about, and done on a yes. */
+    /** What opens the car, written by one ear only, is asked about, and done on a yes (see MomentsTest for the harmless rest). */
     @Test fun aloneAndDoubtfulIsAsked() {
         val b = brain(); b.unsureHearing = true; b.loneHearing = true
-        val r = b.handle("turn on the wipers")
+        val r = b.handle("open the boot")
         assertEquals(Kind.ASK, r.kind); assertTrue(env.log.isEmpty())
         b.unsureHearing = false; b.loneHearing = false
-        assertEquals("wiper.front.on", b.handle("yes").intent)
+        assertEquals("body.trunk.open", b.handle("yes").intent)
     }
 
     /** ... but a question, or a screen, needs no permission. */
