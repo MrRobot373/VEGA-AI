@@ -127,5 +127,11 @@ fun DrawScope.navGlyph(page: String, color: Color) {
             drawLine(color, o(25f, 26f), Offset((25f + 11f * sin(a).toFloat()) * k, (26f - 11f * cos(a).toFloat()) * k), st.width, StrokeCap.Round)
             drawCircle(color, 2.4f * k, o(25f, 26f))
         }
+        "CAN bus" -> {
+            // Two wires with a box on each end.
+            drawRoundRect(color, o(7f, 15f), Size(11f * k, 20f * k), CornerRadius(3f * k), style = st)
+            drawRoundRect(color, o(32f, 15f), Size(11f * k, 20f * k), CornerRadius(3f * k), style = st)
+            drawLine(color, o(18f, 21f), o(32f, 21f), st.width, StrokeCap.Round); drawLine(color, o(18f, 29f), o(32f, 29f), st.width, StrokeCap.Round)
+        }
     }
 }

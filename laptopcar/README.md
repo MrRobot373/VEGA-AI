@@ -16,15 +16,26 @@ infotainment opens the left windows on the laptop; a door opened on the laptop o
 
 1. Join the adapters: L to L, H to H, G to G. Put the small cap on the two **120R** pins of both boards. Leave **BOOT**
    empty (with a cap there the board waits for new firmware and is no adapter).
-2. Plug one adapter into the infotainment. Android asks whether Gem IVI may use it: allow it, and tick "always".
+2. Plug one adapter into the infotainment. Android asks whether Gem may use it: allow it, and tick "always". With both
+   Gem apps installed it asks which one to open.
 3. Open `laptop-car.html` on the laptop, plug in the other adapter, press **Connect adapter** and choose it.
 4. Both sides now say they are connected. The car takes over how everything stands on the infotainment.
 
-Infotainment: Settings, CAN bus shows the state and the last messages, also without an adapter.
+In both Gem apps, Settings, CAN bus shows the state and the last messages, also without an adapter.
+
+## Two apps, one adapter
+
+The primary app and Gem IVI both talk to the car, one at a time: the app on the screen has the adapter. When you open the
+other one it takes over within a second, and the laptop car then stands the way that app has it. The primary app's driver
+sits on the left and Gem IVI's on the right; the laptop car changes sides with them.
+
+The car on the laptop is always the GMS SE PET. What it doesn't have (front boot, charge port, rear seat heating, glovebox)
+is sent and listed, but nothing moves for it.
 
 | It says | What to look at |
 |---|---|
 | "Adapter ready, no car answers yet" / "waiting for the screen" | The other side isn't connected yet, or L and H are swapped |
+| "The other Gem app has the adapter" | Tap that line, or open this app again |
 | "No adapter plugged in", though it is | The unit's USB port only charges: try another one. Or a cap sits on BOOT |
 | The laptop's list of adapters is empty | Choose the other kind. The first shows candleLight boards, the second slcan boards |
 | "Another program is using this adapter" | Close other CAN tools |

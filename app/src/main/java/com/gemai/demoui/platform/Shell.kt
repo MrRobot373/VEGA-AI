@@ -24,6 +24,11 @@ interface Shell {
     val offlineWake: Boolean get() = false
     fun volumeChanged(percent: Int) {}
 
+    /** The car itself did something, by hand or because it drives; [was]: how it stood before. */
+    fun carMoved(was: com.gemai.gemcar.CarState) {}
+    /** A short line on the screen; false: not shown here. */
+    fun line(text: String): Boolean = false
+
     /** null: not handled here. */
     fun navigate(kind: String, query: String?): Boolean? = null
     fun eta(): String? = null

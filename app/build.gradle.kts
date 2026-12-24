@@ -12,8 +12,8 @@ android {
         applicationId = "com.gemai.demoui"
         minSdk = 28
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         // Head units are ARM: leaving out the x86 copies keeps the APK lean (the speech engine alone is 60 MB per ABI).
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
@@ -43,6 +43,8 @@ android {
         jvmTarget = "17"
     }
 
+    // The simulated USB port and car, used by the tests of both apps.
+    sourceSets["test"].java.srcDir("src/testShared/java")
     testOptions { unitTests { isIncludeAndroidResources = true } }
 
     buildFeatures {

@@ -10,7 +10,7 @@ const values = { Locked: 1, TempDriver: 22, TempPassenger: 22, Fan: 2, ClimateOn
 
 // ------------------------------------------------------------------ the bus
 let adapter = null, heard = 0, rate = 0
-const talk = new CarTalk(t, values, { put: f => { if (adapter) { heard++; adapter.send(f) } }, changed })
+const talk = new CarTalk(t, values, { put: f => { if (adapter) { heard++; adapter.send(f) } }, changed, screen: s => car?.side(s.left) })
 
 function got(f) { heard++; talk.heard(f) }
 async function connect(open) {
@@ -48,9 +48,9 @@ let follow = true, back = 0, touched = -1e9
 const has = (c, ...n) => n.some(x => x in c)
 function look(m, c) {
   if (!follow || performance.now() - touched < 12000) return
-  const v = { Windows: () => has(c, 'WindowDriver', 'WindowRearRight') ? 'driver' : 'passenger', Doors: () => 'doors', Openings: () => 'Boot' in c ? 'rear' : 'top', Climate: () => Object.keys(c).every(k => k === 'DefrostRear') ? 'rear' : 'cabin',
+  const v = { Windows: () => has(c, 'WindowDriver', 'WindowRearRight') ? 'driver' : 'passenger', Doors: () => 'doors', Openings: () => 'Boot' in c ? 'rear' : 'Sunroof' in c ? 'top' : 'Glovebox' in c ? 'cabin' : 'Frunk' in c ? 'front' : 'car', Climate: () => Object.keys(c).every(k => k === 'DefrostRear') ? 'rear' : 'cabin',
     Seats: () => 'HeatWheel' in c ? 'cabin' : has(c, 'HeatPassenger', 'CoolPassenger') && !has(c, 'HeatDriver', 'CoolDriver') ? 'seat2' : 'seat', SeatPosition: () => has(c, 'SlideDriver', 'BackrestDriver') ? 'seat' : 'seat2',
-    Lights: () => 'FogRear' in c && !has(c, 'FogFront', 'Headlights') ? 'rear' : 'front', MoodLight: () => 'cabin', Wipers: () => 'wipers', Mirrors: () => 'mirrors', Lock: () => 'car' }[m.name]?.()
+    Lights: () => 'DomeLight' in c ? 'cabin' : 'FogRear' in c && !has(c, 'FogFront', 'Headlights') ? 'rear' : 'front', MoodLight: () => 'cabin', Wipers: () => 'wipers', Mirrors: () => 'mirrors', Lock: () => 'car' }[m.name]?.()
   if (v) { car.view(v); back = performance.now() + 9000 }
 }
 
@@ -64,6 +64,12 @@ document.querySelectorAll('[data-gear]').forEach(b => b.onclick = () => { const 
 $('throttle').oninput = e => { const v = +e.target.value; talk.set({ Speed: v, ...(v > 0 && values.Gear !== 3 && !(values.Gear === 1 && v <= 20) ? { Gear: 3 } : {}) }); drive() }
 const views = on => document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === on))
 document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { const v = b.dataset.view; follow = v === 'auto'; touched = -1e9; back = 0; views(v); car.view(follow ? 'car' : v) })
+
+/** Once a second: charging fills the battery (11 kW into 75 kWh), driving empties it. */
+function level() {
+  const by = values.Charging ? 11 / 75 / 36 : values.Speed ? -values.Speed / 3600 / 5 : 0
+  if (by) { values.Fuel = Math.max(0, Math.min(100, values.Fuel + by)); car?.set({}) }
+}
 
 // ------------------------------------------------------------------ by hand: a click on the part itself
 function hand(p) {
@@ -104,7 +110,7 @@ let down = null
 $('view').addEventListener('pointerdown', e => down = [e.clientX, e.clientY]); $('view').addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) hand(car.pick(e.clientX, e.clientY)); down = null })
 let over = 0; $('view').addEventListener('pointermove', e => { if (e.buttons || performance.now() - over < 140) return; over = performance.now(); $('view').style.cursor = car.pick(e.clientX, e.clientY) ? 'pointer' : '' })
 new ResizeObserver(() => car.size()).observe($('view'))
-setInterval(() => { talk.tick() }, 200); setInterval(() => { rate = heard; heard = 0; state() }, 1000)
+setInterval(() => { talk.tick() }, 200); setInterval(() => { rate = heard; heard = 0; state(); level() }, 1000)
 let last = performance.now()
 function frame(now) {
   const dt = Math.min(.25, (now - last) / 1000); last = now

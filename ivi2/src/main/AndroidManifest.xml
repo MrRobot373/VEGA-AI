@@ -42,6 +42,8 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 
     <queries>
+        <!-- The primary Gem app: the two agree on who uses the CAN adapter. -->
+        <package android:name="com.gemai.demoui" />
         <package android:name="com.google.android.apps.maps" />
         <package android:name="com.google.android.youtube" />
         <package android:name="com.google.android.apps.youtube.music" />

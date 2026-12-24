@@ -102,6 +102,9 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     /** Set by a front end other than the primary look; null here (see [com.gemai.demoui.platform.Shell]). */
     var shell: com.gemai.demoui.platform.Shell? = null
 
+    /** The car on the CAN bus; started by the front end that shows it. */
+    val link = com.gemai.demoui.platform.CarLink(this, tell = { if (shell?.line(it) != true) flash(it) }, moved = { shell?.carMoved(it) })
+
     // ---- Which GMS car this is. Switching changes the simulated car's features, the pictures, the manual and Gem.
     val vehicleIds: List<String> = VehicleProfile.ids(app).ifEmpty { listOf(VehicleProfile.start) }
     var profile by mutableStateOf(VehicleProfile.load(app, VehicleProfile.start)); private set
@@ -607,7 +610,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         // not every tick, or everything that shows the car would be redrawn (and saved) once a second for nothing.
         viewModelScope.launch { vehicle.state.collect { if (steady(it) != steady(car)) car = it } }
         // The simulated car lives on: charging, battery use and the cabin temperature move with time.
-        viewModelScope.launch { while (isActive) { delay(1000); vehicle.tick(if (system.fixed) 0f else 1f); checkReminders() } }
+        viewModelScope.launch { while (isActive) { delay(1000); vehicle.tick(if (system.fixed) 0f else 1f, measured = link.linked); checkReminders() } }
         viewModelScope.launch {
             vehicle.events.collect { e ->
                 when (e) {
@@ -798,6 +801,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         feedbackJob?.cancel()
         feedbackJob = viewModelScope.launch { delay(1800); feedback = null }
     }
+    override fun onCleared() { link.stop() }
     fun setVol(v: Int) { volume = v.coerceIn(0, 100); shell?.volumeChanged(volume) }
     fun toggleMute() { if (volume > 0) { previousVolume = volume; volume = 0 } else volume = previousVolume; shell?.volumeChanged(volume) }
 

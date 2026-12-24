@@ -47,7 +47,7 @@ import com.gemai.demoui.apps.ManualStore
 import com.gemai.demoui.platform.AppEntry
 import com.gemai.demoui.platform.Note
 import com.gemai.demoui.platform.Notifications
-import com.gemai.ivi2.core.CarLink
+import com.gemai.demoui.platform.CarLink
 import com.gemai.ivi2.core.Ivi
 import com.gemai.ivi2.core.Setup
 import com.gemai.ivi2.core.Tab
@@ -201,7 +201,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
 private fun ColumnScope.BusPage(ivi: Ivi) {
     val l = ivi.link
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("arrow-left", "Back", 38.dp, glyph = 18.dp) { ivi.busOpen = false }; T("CAN bus", 22f, weight = 500) }
-    Item(l.words, if (l.adapter.isEmpty()) "Plug a USB-CAN adapter into this unit" else "${l.adapter}, ${CarLink.SPEED}", if (l.state == CarLink.State.LINKED) "check" else if (l.state == CarLink.State.FAILED || l.state == CarLink.State.ASK) "circle-alert" else null, height = 58.dp, subLines = 2) { l.look(ask = true) }
+    Item(l.words, l.hint, if (l.state == CarLink.State.LINKED) "check" else if (l.state in listOf(CarLink.State.FAILED, CarLink.State.ASK, CarLink.State.TAKEN)) "circle-alert" else null, height = 58.dp, subLines = 2) { l.look(ask = true) }
     if (l.lines.isEmpty()) T("Change something in the car and its message appears here, also without an adapter.", 16f, C.t2, lines = 3, line = 1.35f)
     Scroll(12) {
         for (x in l.lines) Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {

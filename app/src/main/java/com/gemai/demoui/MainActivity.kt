@@ -19,6 +19,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.gemai.demoui.model.Cockpit
 import kotlinx.coroutines.delay
@@ -43,6 +44,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val m: Cockpit = viewModel()
             DisposableEffect(Unit) { m.system.start(); onDispose { m.system.stop() } }
+            LaunchedEffect(Unit) { m.link.start(m.viewModelScope) }
             DisposableEffect(Unit) { m.onGrant = ::grant; m.voice.start(); onDispose { m.voice.stop() } }
             LaunchedEffect(Unit) { while (true) { m.system.tick(); delay(15_000) } }
             // Auto brightness leaves the screen to the head unit; a level set here (by hand or by voice) is really applied.
@@ -61,6 +63,8 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         if (intent.hasCategory(Intent.CATEGORY_HOME)) model.goHome()
         if (intent.getBooleanExtra(com.gemai.demoui.platform.OverlayDock.EXTRA_LISTEN, false)) model.voice.tap()
+        // Android opens this screen when a CAN adapter is plugged in, and with that allows its use.
+        if (intent.action == android.hardware.usb.UsbManager.ACTION_USB_DEVICE_ATTACHED) model.link.look(ask = true)
     }
 
     override fun onStart() { super.onStart(); dock.hide() }
@@ -71,10 +75,13 @@ class MainActivity : ComponentActivity() {
         if (!isChangingConfigurations && !isFinishing) dock.show()
     }
 
+    override fun onPause() { super.onPause(); model.link.inFront = false }
+
     override fun onDestroy() { dock.hide(); super.onDestroy() }
 
     override fun onResume() {
         super.onResume()
+        model.link.inFront = true
         model.refreshCaps()
         model.refreshDevice()
     }

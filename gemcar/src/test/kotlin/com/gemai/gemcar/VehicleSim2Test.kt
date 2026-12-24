@@ -124,4 +124,10 @@ class VehicleSim2Test {
         car.setOccupied(4, false); car.setSeatBelt(4, false)
         assertFalse("Fasten seat belt" in s.warnings)
     }
+
+    @Test fun `a measured battery only stops at its limit`() {
+        val v = VehicleSim(); v.setChargePortOpen(true); v.plug(true); v.setBattery(60f); v.setChargeLimit(65); v.setCharging(true)
+        v.tick(600f, measured = true); assertEquals(60f, v.state.value.energy.batteryPct); assertTrue(v.state.value.energy.charging)
+        v.setBattery(65.2f); v.tick(1f, measured = true); assertTrue(!v.state.value.energy.charging)
+    }
 }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- USB identities of open USB-CAN adapters; the same list as CanUsb in :gemcar. -->
+<resources>
+    <usb-device vendor-id="7504" product-id="24687" /> <!-- candleLight 1D50:606F -->
+    <usb-device vendor-id="4617" product-id="8995" /> <!-- candleLight 1209:2323 -->
+    <usb-device vendor-id="7378" product-id="24687" /> <!-- candleLight with CAN FD 1CD2:606F -->
+    <usb-device vendor-id="5840" product-id="4280" /> <!-- candleLight with CAN FD 16D0:10B8 -->
+    <usb-device vendor-id="5840" product-id="4478" /> <!-- slcan 16D0:117E -->
+    <usb-device vendor-id="44368" product-id="24772" /> <!-- slcan AD50:60C4 -->
+</resources>

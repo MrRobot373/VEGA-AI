@@ -272,18 +272,21 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         return Outcome.Done
     }
 
-    /** Advances the simulation by [seconds]: battery use or charging, and the cabin drifting toward its setting. */
-    fun tick(seconds: Float) {
+    /**
+     * Advances the simulation by [seconds]: battery use or charging, and the cabin drifting toward its setting.
+     * [measured]: a car on the bus tells the battery level, so only the charge limit is watched here.
+     */
+    fun tick(seconds: Float, measured: Boolean = false) {
         val s = now
         var pct = s.energy.batteryPct
         var charging = s.energy.charging
         var kw = s.energy.chargeKw
-        if (s.climate.on) pct -= 0.0004f * seconds
+        if (s.climate.on && !measured) pct -= 0.0004f * seconds
         if (charging) {
             // ~11 kW into a ~75 kWh pack.
-            pct += s.energy.chargeKw / 75f * seconds / 36f
+            if (!measured) pct += s.energy.chargeKw / 75f * seconds / 36f
             if (pct >= s.energy.chargeLimit) { pct = s.energy.chargeLimit.toFloat(); charging = false; kw = 0f; bus.tryEmit(CarEvent.CHARGE_DONE) }
-        } else if (s.speedKmh > 0) {
+        } else if (s.speedKmh > 0 && !measured) {
             pct -= s.speedKmh * seconds / 3600f / s.energy.kmPerPct
         }
         val target = if (s.climate.on) (s.climate.driverTemp + s.climate.passengerTemp) / 2f else s.outsideTemp

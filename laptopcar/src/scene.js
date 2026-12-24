@@ -10,7 +10,7 @@ const ease = t => t * t * (3 - 2 * t)
 // Where the camera goes to show something: position, what it looks at, lens angle.
 const VIEWS = {
   car: [[4.7, 1.55, -4.6], [0, .62, -.05], 27], driver: [[4.3, 1.45, -2.3], [.2, .82, .1], 27], passenger: [[-4.3, 1.45, -2.3], [-.2, .82, .1], 27],
-  doors: [[4.4, 3.4, -4.3], [0, .55, .1], 33], top: [[1.1, 6.0, -2.2], [0, .5, .1], 32], rear: [[3.7, 1.9, 5.1], [0, .8, .3], 29], front: [[2.9, 1.3, -6.2], [0, .5, -1.0], 27],
+  doors: [[4.4, 3.4, -4.3], [0, .55, .1], 33], top: [[1.1, 6.9, -2.4], [0, .4, .1], 32], rear: [[3.7, 1.9, 5.1], [0, .8, .3], 29], front: [[2.9, 1.3, -6.2], [0, .5, -1.0], 27],
   wipers: [[1.5, 2.35, -4.2], [0, 1.0, -.75], 25], mirrors: [[3.0, 1.75, -4.6], [.1, .9, -.7], 25],
   cabin: [[-.16, 1.18, .42], [.2, .9, -.65], 62], seat: [[-.5, 1.3, -.62], [.36, .66, .12], 58], seat2: [[.5, 1.3, -.62], [-.36, .66, .12], 58],
 }
@@ -33,7 +33,13 @@ export async function makeCar(canvas, model, { panel = 0 } = {}) {
 
   await MeshoptDecoder.ready
   const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model, '')
-  const c = build(g.scene, s)
+  // The car as built has its driver on the right (+x); for a screen with the driver on the left the whole car is mirrored.
+  const world = new T.Group(); s.add(world)
+  const c = build(g.scene, world)
+  let left = false
+  /** The model's part for a place in the car: mirrored, the rear doors change sides. */
+  const place4 = w => left ? { RearLeft: 'RearRight', RearRight: 'RearLeft' }[w] ?? w : w
+  function side(l) { if (l === left) return; left = l; world.scale.x = l ? -1 : 1; c.faces.forEach(t => { t.repeat.x = l ? 1 : -1; t.offset.x = l ? 0 : 1 }); trip = null; dim = 0; moved = false; place(spot(shown)); set({}, true) }
 
   // ------------------------------------------------------------------ values in, motion out
   const v = {}
@@ -49,7 +55,7 @@ export async function makeCar(canvas, model, { panel = 0 } = {}) {
       if ('Locked' in values) lockFlash = values.Locked ? 1.1 : .55
     }
     Object.assign(v, values)
-    for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { move('window' + w, num('Window' + w) / 100, 2.4); move('door' + w, num('Door' + w), 1.3) }
+    for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { move('window' + w, num('Window' + place4(w)) / 100, 2.4); move('door' + w, num('Door' + place4(w)), 1.3) }
     move('boot', num('Boot'), 1.9); move('roof', num('Sunroof'), 2.6); move('mirrors', num('MirrorsFolded'), 1.6)
     for (const w of ['Driver', 'Passenger']) { move('slide' + w, num('Slide' + w, 50) / 100, 3); move('back' + w, (num('Backrest' + w) + 40) / 100, 5) }
     if (instantly) for (const p of Object.values(parts)) p.at = p.to
@@ -89,6 +95,7 @@ export async function makeCar(canvas, model, { panel = 0 } = {}) {
     const mood = num('MoodOn') ? new T.Color(num('MoodRed') / 255, num('MoodGreen') / 255, num('MoodBlue') / 255).convertSRGBToLinear() : null
     c.mood.forEach(m => { m.emissive.copy(mood ?? BLACK); m.emissiveIntensity = mood ? 7 : 0 }); c.moodLamps.forEach(l => { l.intensity = mood ? .55 : 0; if (mood) l.color.copy(mood) })
     for (const w in c.pads) { const h = num('Heat' + w), k = num('Cool' + w); c.pads[w].forEach(m => m.color.copy(WHITE).lerp(h ? HOT : COLD, [0, .3, .55, .82][Math.max(h, k)])) }
+    c.dome.intensity = num('DomeLight') ? 1.5 : 0
     c.wheel.forEach(m => m.emissiveIntensity = num('HeatWheel') ? .5 : 0)
     c.wires.visible = num('DefrostRear') === 1
     const inside = INSIDE.has(shown), air = inside && num('ClimateOn', 1) === 1 && num('Fan') > 0, pace = .25 + .22 * num('Fan')
@@ -106,14 +113,14 @@ export async function makeCar(canvas, model, { panel = 0 } = {}) {
     // driving
     if (speed > 0) { const d = speed / 3.6 * dt * (gear === 1 ? -1 : 1); dist += d; c.wheels.forEach(w => w.rotation.x = -dist / .327); busy = true }
     road.userData.go(dist, speed, dt) && (busy = true)
-    const say = [speed, gear, num('TempDriver', 22), num('TempPassenger', 22), num('Fan'), num('Fuel', 78), num('Outside', 30), num('ClimateOn', 1)].join()
-    if (say !== dash) { dash = say; c.screens(v); busy = true }
+    const say = [speed, gear, num('TempDriver', 22), num('TempPassenger', 22), num('Fan'), Math.round(num('Fuel', 78)), num('Outside', 30), num('ClimateOn', 1), left].join()
+    if (say !== dash) { dash = say; c.screens(v, left); busy = true }
     return busy
   }
 
   // ------------------------------------------------------------------ camera
   let shown = 'car', trip = null, dim = 0
-  const spot = name => { const [p, t, f] = VIEWS[name]; const free = (canvas.clientWidth - (canvas.clientWidth > 900 ? panel : 0)) / canvas.clientHeight, k = INSIDE.has(name) ? 1 : Math.min(2, Math.max(.95, 1.66 / free)); return { p: V(...t).add(V(...p).sub(V(...t)).multiplyScalar(k)), t: V(...t), f } }
+  const spot = name => { let [p, t, f] = VIEWS[name]; const free = (canvas.clientWidth - (canvas.clientWidth > 900 ? panel : 0)) / canvas.clientHeight, k = INSIDE.has(name) ? 1 : Math.min(2, Math.max(.95, 1.66 / free)); if (left) { p = [-p[0], p[1], p[2]]; t = [-t[0], t[1], t[2]] } return { p: V(...t).add(V(...p).sub(V(...t)).multiplyScalar(k)), t: V(...t), f } }
   function view(name, instantly = false) {
     if (name === shown && !trip && !moved) return
     const to = spot(name), cut = INSIDE.has(name) !== INSIDE.has(shown)
@@ -145,7 +152,7 @@ export async function makeCar(canvas, model, { panel = 0 } = {}) {
     const q = canvas.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((x - q.left) / q.width * 2 - 1, 1 - (y - q.top) / q.height * 2), cam)
     for (const hit of ray.intersectObject(c.root, true)) {
       let o = hit.object; if (o.material.clippingPlanes?.length && hit.point.y < BELT) continue
-      for (; o; o = o.parent) if (o.userData.part) return o.userData.part
+      for (; o; o = o.parent) if (o.userData.part) { const p = { ...o.userData.part }; for (const k of ['door', 'window']) if (p[k]) p[k] = place4(p[k]); return p }
       return null
     }
     return null
@@ -184,7 +191,7 @@ export async function makeCar(canvas, model, { panel = 0 } = {}) {
     return true
   }
   size()
-  const api = { set, view, step, size, pick, get dim() { return dim }, get shown() { return shown }, get moved() { return moved }, wake: () => awake = 2, renderer: r, scene: s, camera: cam }
+  const api = { set, side, view, step, size, pick, get dim() { return dim }, get shown() { return shown }, get moved() { return moved }, get left() { return left }, wake: () => awake = 2, renderer: r, scene: s, camera: cam }
   return api
 }
 
@@ -330,6 +337,7 @@ function build(m, s) {
   const pads = {}; for (const w of ['Driver', 'Passenger']) { pads[w] = []; seat[w].traverse(o => { if (o.isMesh && /Perforated/.test(o.material.name)) { o.material = o.material.clone(); pads[w].push(o.material) } }) }
   const mood = own(/#Ambilight/, x => { x.emissiveMap = null; x.color.set('#1a1c1e') })
   const moodLamps = [[.62, .72, -.5], [-.62, .72, -.5], [0, .62, -.42], [0, .5, .5]].map(p => { const l = new T.PointLight(0xffffff, 0, 1.6, 1.6); l.position.set(...p); s.add(l); return l })
+  const dome = new T.PointLight('#ffe9c8', 0, 3, 1.5); dome.position.set(0, 1.22, -.2); s.add(dome)
   const wheel = own(/^Int_SW#Leather/, x => { x.emissive.set('#ff6a1c'); x.emissiveMap = null; x.emissiveIntensity = 0 })
   const flows = [], stream = (kind, side, pts, color, at, size = .0028, on) => { const geo = new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => p.isVector3 ? p : V(...p))), 48, size, 6); const o = new T.Mesh(geo, new T.MeshBasicMaterial({ color, transparent: true, opacity: kind === 'heat' || kind === 'cool' ? .85 : .34, blending: T.AdditiveBlending, toneMapped: false, depthWrite: false })); o.visible = false; (on ?? s).attach(o); flows.push({ kind, side, mesh: o, at: (at * 7.31) % 1, count: geo.index.count, n: flows.length }) }
   for (const [x, y, z] of [[.075, .853, -.58], [.665, .915, -.6], [-.07, .848, -.56], [-.665, .915, -.6]]) for (let i = 0; i < 7; i++) {
@@ -349,15 +357,16 @@ function build(m, s) {
   wires.visible = false
 
   // ------------------------------------------------------------------ the car's own displays
-  const screen = (re, w, h) => { const k = document.createElement('canvas'); k.width = w; k.height = h; const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.wrapS = T.RepeatWrapping; t.repeat.x = -1; t.offset.x = 1; t.anisotropy = 8; for (const o of meshes(re)) o.material = new T.MeshBasicMaterial({ map: t, toneMapped: false }); return draw => { const g = k.getContext('2d'); g.fillStyle = '#0b0d0e'; g.fillRect(0, 0, w, h); draw(g, w, h); t.needsUpdate = true } }
+  const faces = []
+  const screen = (re, w, h) => { const k = document.createElement('canvas'); k.width = w; k.height = h; const t = new T.CanvasTexture(k); t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.wrapS = T.RepeatWrapping; t.repeat.x = -1; t.offset.x = 1; t.anisotropy = 8; faces.push(t); for (const o of meshes(re)) o.material = new T.MeshBasicMaterial({ map: t, toneMapped: false }); return draw => { const g = k.getContext('2d'); g.fillStyle = '#0b0d0e'; g.fillRect(0, 0, w, h); draw(g, w, h); t.needsUpdate = true } }
   const speedo = screen(/^Int#IP_Screen_Welcome/, 1024, 384), middle = screen(/^Int#IP_Screen_\d/, 1280, 640)
   const put = (g, t, x, y, f, c = '#f3f5f6', a = 'center') => { g.font = f; g.fillStyle = c; g.textAlign = a; g.fillText(t, x, y) }
-  const screens = v => {
+  const screens = (v, left) => {
     const n = (k, d) => v[k] ?? d
     speedo((g, w, h) => { put(g, String(n('Speed', 0)), w / 2, h / 2 + 46, '500 170px Geist, sans-serif'); put(g, 'km/h', w / 2, h / 2 + 104, '34px Geist, sans-serif', '#a2a9b0'); 'PRND'.split('').forEach((x, i) => put(g, x, w / 2 - 330 + i * 46, h / 2 + 14, '500 40px Geist, sans-serif', i === n('Gear', 0) ? '#fff' : '#4a5157')); put(g, `${Math.round(n('Fuel', 78))}%`, w / 2 + 300, h / 2 + 14, '500 40px Geist, sans-serif') })
-    middle((g, w, h) => { const on = n('ClimateOn', 1); put(g, `${n('TempPassenger', 22)}°`, 250, 360, '300 150px Geist, sans-serif', on ? '#f3f5f6' : '#4a5157'); put(g, `${n('TempDriver', 22)}°`, w - 250, 360, '300 150px Geist, sans-serif', on ? '#f3f5f6' : '#4a5157'); put(g, on ? `Fan ${n('Fan', 0)}` : 'Air off', w / 2, 340, '46px Geist, sans-serif', '#a2a9b0'); put(g, `${n('Outside', 30)}° outside`, w / 2, 590, '38px Geist, sans-serif', '#a2a9b0') })
+    middle((g, w, h) => { const on = n('ClimateOn', 1); put(g, `${n('TempPassenger', 22)}°`, left ? w - 250 : 250, 360, '300 150px Geist, sans-serif', on ? '#f3f5f6' : '#4a5157'); put(g, `${n('TempDriver', 22)}°`, left ? 250 : w - 250, 360, '300 150px Geist, sans-serif', on ? '#f3f5f6' : '#4a5157'); put(g, on ? `Fan ${n('Fan', 0)}` : 'Air off', w / 2, 340, '46px Geist, sans-serif', '#a2a9b0'); put(g, `${n('Outside', 30)}° outside`, w / 2, 590, '38px Geist, sans-serif', '#a2a9b0') })
   }
-  return { root, door, glass, boot, roof, mirrors, wheels, seat, wipers, lamps, glow, day, tail, amber, rearFog, mood, moodLamps, wheel, pads, flows, wires, screens }
+  return { root, door, glass, boot, roof, mirrors, wheels, seat, wipers, lamps, glow, day, tail, amber, rearFog, mood, moodLamps, dome, faces, wheel, pads, flows, wires, screens }
 }
 const pane = opacity => new T.MeshPhysicalMaterial({ color: '#0d1417', transparent: true, opacity, roughness: .03, metalness: 0, envMapIntensity: 1.5, side: T.DoubleSide, depthWrite: false })
 function halo() { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(64, 64, 2, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.16, 'rgba(255,255,255,.7)'); q.addColorStop(.45, 'rgba(255,255,255,.14)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c) }

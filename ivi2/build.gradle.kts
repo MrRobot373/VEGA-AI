@@ -16,13 +16,14 @@ android {
         applicationId = "com.gemai.ivi2"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     sourceSets["main"].java.srcDirs("$shared/platform", "$shared/model", "$shared/voice", "$shared/apps")
     sourceSets["main"].assets.srcDirs("../app/ear/assets", layout.buildDirectory.dir("vehicle"))
+    sourceSets["test"].java.srcDir("../app/src/testShared/java")
     packaging { jniLibs { excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so") } }
 
     buildTypes { release { isMinifyEnabled = false } }

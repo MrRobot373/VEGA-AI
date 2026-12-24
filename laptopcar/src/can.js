@@ -45,21 +45,24 @@ export class Table {
 
 /** The car on the bus: does what the screen asks, reports it, and tells the screen what was done by hand. */
 export class CarTalk {
-  constructor(table, values, { put, changed, clock = () => performance.now() }) {
-    Object.assign(this, { t: table, v: values, put, changed, clock })
-    this.needs = true; this.got = new Set(); this.screenAt = -1e9; this.saidAt = -1e9; this.n = 0
+  /** screen({ left }): which side the connected screen's driver sits on. */
+  constructor(table, values, { put, changed, screen = () => {}, clock = () => performance.now() }) {
+    Object.assign(this, { t: table, v: values, put, changed, screen, clock })
+    this.needs = true; this.got = new Set(); this.gotAt = 0; this.visit = -1; this.screenAt = -1e9; this.saidAt = -1e9; this.n = 0
   }
   get linked() { return this.clock() - this.screenAt < 3000 }
   #send(id, payload) { this.put(Frame.of(id, payload, this.n++)) }
   report(m) { this.#send(m.id + this.t.report, this.t.payload(m, this.v)) }
-  #alive() { this.saidAt = this.clock(); this.#send(this.t.alive + this.t.report, [this.needs ? 1 : 0]) }
+  #alive() { this.saidAt = this.clock(); this.#send(this.t.alive + this.t.report, [this.needs ? 1 : 0, Math.max(0, this.visit)]) }
 
   /** Returns what a message changed, or null when it isn't one for the car. */
   heard(f) {
     if (!f.ok || f.id >= this.t.report) return null
     if (f.id === this.t.alive) {
-      // The screen is back after a silence: its settings count, so ask for all of them.
-      if (!this.linked) { this.needs = true; this.got.clear() }
+      // The screen is back after a silence, or it is another one (the second app): its settings count, so ask for all.
+      if (!this.linked || this.visit !== f.data[1]) { this.needs = true; this.got.clear(); this.visit = f.data[1]; this.screen({ left: (f.data[0] & 2) > 0 }) }
+      // An older app knows fewer messages than this page: once they stop coming, that was all of them.
+      else if (this.needs && this.got.size && this.clock() - this.gotAt > 1500) { this.needs = false; this.got.clear() }
       this.screenAt = this.clock()
       if (this.needs) this.#alive()
       return {}
@@ -67,6 +70,7 @@ export class CarTalk {
     const m = this.t.byId.get(f.id); if (!m || m.fromCar) return null
     const c = this.t.read(m, f.data, this.v)
     Object.assign(this.v, c)
+    this.gotAt = this.clock()
     if (this.needs && this.got.add(m.id).size === this.t.messages.filter(x => !x.fromCar).length) { this.needs = false; this.got.clear() }
     this.report(m)
     if (Object.keys(c).length) this.changed(c, m, 'screen')

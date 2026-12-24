@@ -282,6 +282,7 @@ private fun Workspace(m: Cockpit) {
                     section.fields.forEachIndexed { i, f -> Field(m, f, last = i == section.fields.lastIndex) }
                 }
                 if (page == "Service") Credits(m)
+                if (page == "CAN bus") CanBus(m)
                 // footer.settings-page-footer
                 Spacer(Modifier.height(35.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(css("#ffffff0a")))
@@ -606,6 +607,41 @@ private fun Keys(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
                     T(k.type, st(16f, css("#707d8c"), lineHeight = 19.2f))
                 }
                 T("›", st(30f, css("#777f89"), 300, 36f))
+            }
+        }
+    }
+}
+
+/** The USB-CAN adapter and the messages between this screen and the car, newest first. */
+@Composable
+private fun CanBus(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
+    val l = m.link
+    val card = Modifier.fillMaxWidth().border(1.dp, css("#ffffff0d"), RoundedCornerShape(18f.dpx)).padding(horizontal = 23.dp)
+    VFlow(bottom = 12f) { T("Adapter", st(23f, css("#a3abb5"), 500, 27.6f)) }
+    VFlow(card, top = 1f, bottom = 1f) {
+        HRow(Modifier.fillMaxWidth().button { l.look(ask = true) }, gap = 22f, top = 22f, bottom = 22f, flexIndex = 1) {
+            Canvas(Modifier.size(12.dp)) { drawCircle(css(when (l.state) { com.gemai.demoui.platform.CarLink.State.LINKED -> "#4fc08d"; com.gemai.demoui.platform.CarLink.State.OFF -> "#5f6b78"; else -> "#e0b04a" })) }
+            VFlow {
+                T(l.words, st(23f, lineHeight = 27.6f))
+                Spacer(Modifier.height(6.dp))
+                T(l.hint, st(17f, css("#8a96a4"), lineHeight = 21f))
+            }
+        }
+    }
+    Spacer(Modifier.height(36.dp))
+    VFlow(bottom = 12f) { T("Messages", st(23f, css("#a3abb5"), 500, 27.6f)) }
+    if (l.lines.isEmpty()) T("Change something in the car and its message appears here, also without an adapter.", st(19f, css("#8a96a4"), lineHeight = 27f))
+    else VFlow(card, top = 1f, bottom = 1f) {
+        val shown = l.lines.take(24)
+        shown.forEachIndexed { i, x ->
+            val divider = i < shown.lastIndex
+            HRow(Modifier.fillMaxWidth().then(if (divider) Modifier.drawBehind { drawRect(css("#ffffff0b"), Offset(0f, size.height - 1f), Size(size.width, 1f)) } else Modifier), gap = 22f, top = 16f, bottom = 16f) {
+                VFlow {
+                    T("${x.id}   ${x.data}", st(21f, lineHeight = 25f))
+                    Spacer(Modifier.height(5.dp))
+                    T(x.words, st(17f, css("#8a96a4"), lineHeight = 21f))
+                }
+                T(if (x.out) "Sent" else "From the car", st(17f, css(if (x.out) "#74818f" else "#4fc08d"), lineHeight = 21f))
             }
         }
     }

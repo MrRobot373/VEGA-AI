@@ -3,10 +3,12 @@ VERSION "1"
 BU_: SCREEN CAR
 
 BO_ 256 Alive: 8 SCREEN
- SG_ NeedsState : 0|1@1+ (1,0) [0|1] "" CAR
+ SG_ DriverLeft : 1|1@1+ (1,0) [0|1] "" CAR
+ SG_ Start : 8|8@1+ (1,0) [0|255] "" CAR
 
 BO_ 1280 AliveReport: 8 CAR
  SG_ NeedsState : 0|1@1+ (1,0) [0|1] "" SCREEN
+ SG_ StartHeard : 8|8@1+ (1,0) [0|255] "" SCREEN
 
 BO_ 672 Windows: 8 SCREEN
  SG_ WindowDriver : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
@@ -27,12 +29,22 @@ BO_ 688 Doors: 8 SCREEN
 BO_ 692 Lock: 8 SCREEN
  SG_ Locked : 0|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ ChildLock : 1|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ WindowLock : 2|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 704 Openings: 8 SCREEN
  SG_ Boot : 0|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ Sunroof : 1|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Frunk : 2|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ ChargePort : 3|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Glovebox : 4|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 736 Charging: 8 SCREEN
+ SG_ ChargeLimit : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ Charging : 8|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -62,6 +74,13 @@ BO_ 848 Seats: 8 SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
+BO_ 856 RearSeats: 8 SCREEN
+ SG_ HeatRearLeft : 0|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ HeatRearMiddle : 8|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ HeatRearRight : 16|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
 BO_ 852 SeatPosition: 8 SCREEN
  SG_ SlideDriver : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
  SG_ SlidePassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
@@ -76,6 +95,7 @@ BO_ 544 Lights: 8 SCREEN
  SG_ Hazard : 9|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ FogFront : 10|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ FogRear : 11|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ DomeLight : 12|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -118,12 +138,22 @@ BO_ 1712 DoorsReport: 8 CAR
 BO_ 1716 LockReport: 8 CAR
  SG_ Locked : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ ChildLock : 1|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ WindowLock : 2|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 1728 OpeningsReport: 8 CAR
  SG_ Boot : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ Sunroof : 1|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Frunk : 2|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ ChargePort : 3|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Glovebox : 4|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1760 ChargingReport: 8 CAR
+ SG_ ChargeLimit : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ Charging : 8|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -153,6 +183,13 @@ BO_ 1872 SeatsReport: 8 CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
+BO_ 1880 RearSeatsReport: 8 CAR
+ SG_ HeatRearLeft : 0|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ HeatRearMiddle : 8|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ HeatRearRight : 16|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
 BO_ 1876 SeatPositionReport: 8 CAR
  SG_ SlideDriver : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
  SG_ SlidePassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
@@ -167,6 +204,7 @@ BO_ 1568 LightsReport: 8 CAR
  SG_ Hazard : 9|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ FogFront : 10|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ FogRear : 11|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ DomeLight : 12|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -204,8 +242,13 @@ VAL_ 688 DoorRearLeft 1 "open" 0 "closed" ;
 VAL_ 688 DoorRearRight 1 "open" 0 "closed" ;
 VAL_ 692 Locked 1 "locked" 0 "unlocked" ;
 VAL_ 692 ChildLock 1 "on" 0 "off" ;
+VAL_ 692 WindowLock 1 "on" 0 "off" ;
 VAL_ 704 Boot 1 "open" 0 "closed" ;
 VAL_ 704 Sunroof 1 "open" 0 "closed" ;
+VAL_ 704 Frunk 1 "open" 0 "closed" ;
+VAL_ 704 ChargePort 1 "open" 0 "closed" ;
+VAL_ 704 Glovebox 1 "open" 0 "closed" ;
+VAL_ 736 Charging 1 "on" 0 "off" ;
 VAL_ 784 ClimateOn 1 "on" 0 "off" ;
 VAL_ 784 AC 1 "on" 0 "off" ;
 VAL_ 784 Recirculate 1 "on" 0 "off" ;
@@ -222,6 +265,7 @@ VAL_ 544 HighBeam 1 "on" 0 "off" ;
 VAL_ 544 Hazard 1 "on" 0 "off" ;
 VAL_ 544 FogFront 1 "on" 0 "off" ;
 VAL_ 544 FogRear 1 "on" 0 "off" ;
+VAL_ 544 DomeLight 1 "on" 0 "off" ;
 VAL_ 720 MirrorsFolded 1 "folded" 0 "unfolded" ;
 VAL_ 560 MoodOn 1 "on" 0 "off" ;
 VAL_ 576 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;
@@ -231,8 +275,13 @@ VAL_ 1712 DoorRearLeft 1 "open" 0 "closed" ;
 VAL_ 1712 DoorRearRight 1 "open" 0 "closed" ;
 VAL_ 1716 Locked 1 "locked" 0 "unlocked" ;
 VAL_ 1716 ChildLock 1 "on" 0 "off" ;
+VAL_ 1716 WindowLock 1 "on" 0 "off" ;
 VAL_ 1728 Boot 1 "open" 0 "closed" ;
 VAL_ 1728 Sunroof 1 "open" 0 "closed" ;
+VAL_ 1728 Frunk 1 "open" 0 "closed" ;
+VAL_ 1728 ChargePort 1 "open" 0 "closed" ;
+VAL_ 1728 Glovebox 1 "open" 0 "closed" ;
+VAL_ 1760 Charging 1 "on" 0 "off" ;
 VAL_ 1808 ClimateOn 1 "on" 0 "off" ;
 VAL_ 1808 AC 1 "on" 0 "off" ;
 VAL_ 1808 Recirculate 1 "on" 0 "off" ;
@@ -249,6 +298,7 @@ VAL_ 1568 HighBeam 1 "on" 0 "off" ;
 VAL_ 1568 Hazard 1 "on" 0 "off" ;
 VAL_ 1568 FogFront 1 "on" 0 "off" ;
 VAL_ 1568 FogRear 1 "on" 0 "off" ;
+VAL_ 1568 DomeLight 1 "on" 0 "off" ;
 VAL_ 1744 MirrorsFolded 1 "folded" 0 "unfolded" ;
 VAL_ 1584 MoodOn 1 "on" 0 "off" ;
 VAL_ 1600 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;

@@ -17,6 +17,7 @@
     <!-- Phone, messages and SOS (all optional; without a SIM they run as a labelled demo). -->
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.SEND_SMS" />
@@ -32,6 +33,8 @@
     <!-- Needed to list and open the real apps installed on the device. -->
     <queries>
         <!-- The driver's own music, chat and map apps that Gem hands requests to. -->
+        <!-- The second Gem app: the two agree on who uses the CAN adapter. -->
+        <package android:name="com.gemai.ivi2" />
         <package android:name="com.spotify.music" />
         <package android:name="com.google.android.apps.youtube.music" />
         <package android:name="com.google.android.youtube" />
@@ -102,6 +105,11 @@
                 <category android:name="android.intent.category.HOME" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
+            <!-- A USB-CAN adapter is plugged in. -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/can_adapters" />
         </activity>
     <receiver android:name=".apps.ReminderReceiver" android:exported="false" />
         <!-- Reads other apps' notifications and media sessions, once the user allows it in the setup wizard. -->

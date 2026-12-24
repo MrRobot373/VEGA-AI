@@ -40,14 +40,19 @@ object CanMap {
     class Message(val id: Int, val name: String, val signals: List<Signal>, val fromCar: Boolean = false)
 
     const val REPORT = 0x400
-    /** "I am here", once a second from both sides. The car sets bit 0 of its first byte when it doesn't know its state yet. */
+    /**
+     * "I am here", once a second from both sides. The car sets bit 0 of its first byte when it doesn't know its state yet.
+     * The screen sets bit 1 when its driver sits on the left, and its second byte is another number after every start, so
+     * the car notices that a different screen has taken over; the car's second byte repeats that number.
+     */
     const val ALIVE = 0x100
-    val SWITCHES = setOf("frontFog", "rearFog", "foldMirrors")
+    /** Switches the screens keep next to the car (settings by these names). */
+    val SWITCHES = setOf("frontFog", "rearFog", "foldMirrors", "windowLock", "glovebox", "domeLights")
     private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest)(Driver|Passenger|RearLeft|RearRight)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
     private val THING = mapOf("Temp" to "temperature", "Heat" to "seat heat", "Cool" to "seat cooling", "Slide" to "seat position")
     private val LABELS = mapOf("Locked" to "Car", "ChildLock" to "Child lock", "ClimateOn" to "Climate", "AC" to "A/C", "Recirculate" to "Recirculation", "Auto" to "Auto climate", "MaxAC" to "Max A/C", "DefrostFront" to "Front defrost", "DefrostRear" to "Rear defrost",
         "AirFace" to "Air to the face", "AirFeet" to "Air to the feet", "AirWindscreen" to "Air to the windscreen", "HeatWheel" to "Steering wheel heat", "HighBeam" to "High beam", "Hazard" to "Hazard lights", "FogFront" to "Front fog lights", "FogRear" to "Rear fog light",
-        "MirrorsFolded" to "Mirrors", "MoodOn" to "Mood light", "MoodRed" to "Red", "MoodGreen" to "Green", "MoodBlue" to "Blue", "WiperMode" to "Wipers", "Washes" to "Screen washes", "Wipes" to "Single wipes")
+        "MirrorsFolded" to "Mirrors", "WindowLock" to "Rear window switches locked", "DomeLight" to "Cabin light", "Frunk" to "Front boot", "ChargePort" to "Charge port", "HeatRearMiddle" to "Rear middle seat heat", "ChargeLimit" to "Charge limit", "Fuel" to "Fuel or battery", "MoodOn" to "Mood light", "MoodRed" to "Red", "MoodGreen" to "Green", "MoodBlue" to "Blue", "WiperMode" to "Wipers", "Washes" to "Screen washes", "Wipes" to "Single wipes")
     private fun b(v: Boolean) = if (v) 1f else 0f
     private fun value(name: String, at: Int, unit: String = "", scale: Float = 1f, offset: Float = 0f, max: Int = 255, words: List<String> = emptyList(), get: (CarState) -> Float, set: (CarState, Float) -> CarState) = Signal(name, at, unit, scale, offset, max, words = words, get = { get(it.car) }, set = { s, v -> s.copy(car = set(s.car, v)) })
     private val ON = listOf("off", "on"); private val OPEN = listOf("closed", "open"); private val LOCKED = listOf("unlocked", "locked")
@@ -60,8 +65,12 @@ object CanMap {
     val messages = listOf(
         Message(0x2A0, "Windows", WindowPos.entries.map { p -> value("Window${NAMES[p]}", p.ordinal, "%", get = { it.windows.of(p) * 100 }, max = 100, set = { s, v -> s.copy(windows = s.windows.with(p, v / 100)) }) }),
         Message(0x2B0, "Doors", WindowPos.entries.map { p -> flag("Door${NAMES[p]}", 0, p.ordinal, { it.body.doorOpen(p) }, OPEN, { s, v -> door(s, p, v) }) }),
-        Message(0x2B4, "Lock", listOf(flag("Locked", 0, 0, { it.body.locked }, LOCKED, { s, v -> s.copy(body = s.body.copy(locked = v)) }), flag("ChildLock", 0, 1, { it.childLock }, { s, v -> s.copy(childLock = v) }))),
-        Message(0x2C0, "Openings", listOf(flag("Boot", 0, 0, { it.body.trunkOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(trunkOpen = v)) }), flag("Sunroof", 0, 1, { it.body.sunroofOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(sunroofOpen = v)) }))),
+        Message(0x2B4, "Lock", listOf(flag("Locked", 0, 0, { it.body.locked }, LOCKED, { s, v -> s.copy(body = s.body.copy(locked = v)) }), flag("ChildLock", 0, 1, { it.childLock }, { s, v -> s.copy(childLock = v) }), switch("WindowLock", 0, 2, "windowLock"))),
+        Message(0x2C0, "Openings", listOf(flag("Boot", 0, 0, { it.body.trunkOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(trunkOpen = v)) }), flag("Sunroof", 0, 1, { it.body.sunroofOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(sunroofOpen = v)) }),
+            flag("Frunk", 0, 2, { it.body.frunkOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(frunkOpen = v)) }), flag("ChargePort", 0, 3, { it.body.chargePortOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(chargePortOpen = v)) }), switch("Glovebox", 0, 4, "glovebox", OPEN))),
+        Message(0x2E0, "Charging", listOf(
+            value("ChargeLimit", 0, "%", max = 100, get = { it.energy.chargeLimit.toFloat() }, set = { s, v -> s.copy(energy = s.energy.copy(chargeLimit = v.toInt())) }),
+            flag("Charging", 1, 0, { it.energy.charging }, { s, v -> s.copy(energy = s.energy.copy(charging = v, chargeKw = if (v) Energy.AC_KW else 0f)) }))),
         Message(0x310, "Climate", listOf(
             value("TempDriver", 0, "C", .5f, get = { it.climate.driverTemp }, set = { s, v -> s.copy(climate = s.climate.copy(driverTemp = v)) }),
             value("TempPassenger", 1, "C", .5f, get = { it.climate.passengerTemp }, set = { s, v -> s.copy(climate = s.climate.copy(passengerTemp = v)) }),
@@ -78,6 +87,7 @@ object CanMap {
             value("CoolDriver", 2, max = 3, get = { it.comfort.ventDriver.toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(ventDriver = v.toInt())) }),
             value("CoolPassenger", 3, max = 3, get = { it.comfort.ventPassenger.toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(ventPassenger = v.toInt())) }),
             flag("HeatWheel", 4, 0, { it.comfort.steeringHeat }, { s, v -> s.copy(comfort = s.comfort.copy(steeringHeat = v)) }))),
+        Message(0x358, "RearSeats", listOf("HeatRearLeft", "HeatRearMiddle", "HeatRearRight").mapIndexed { i, n -> value(n, i, max = 3, get = { it.comfort.heatRear[i].toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(heatRear = s.comfort.heatRear.toMutableList().also { it[i] = v.toInt() })) }) }),
         Message(0x354, "SeatPosition", listOf(
             value("SlideDriver", 0, "%", get = { (it.seats.driverPosition + 1) * 50 }, max = 100, set = { s, v -> s.copy(seats = s.seats.copy(driverPosition = v / 50 - 1)) }),
             value("SlidePassenger", 1, "%", get = { (it.seats.passengerPosition + 1) * 50 }, max = 100, set = { s, v -> s.copy(seats = s.seats.copy(passengerPosition = v / 50 - 1)) }),
@@ -86,7 +96,7 @@ object CanMap {
         Message(0x220, "Lights", listOf(
             value("Headlights", 0, max = 3, words = listOf("off", "parking", "auto", "on"), get = { it.lights.headlights.ordinal.toFloat() }, set = { s, v -> s.copy(lights = s.lights.copy(headlights = HeadlightMode.entries[v.toInt().coerceIn(0, 3)])) }),
             flag("HighBeam", 1, 0, { it.lights.highBeam }, { s, v -> s.copy(lights = s.lights.copy(highBeam = v)) }), flag("Hazard", 1, 1, { it.lights.hazard }, { s, v -> s.copy(lights = s.lights.copy(hazard = v)) }),
-            switch("FogFront", 1, 2, "frontFog"), switch("FogRear", 1, 3, "rearFog"))),
+            switch("FogFront", 1, 2, "frontFog"), switch("FogRear", 1, 3, "rearFog"), switch("DomeLight", 1, 4, "domeLights"))),
         Message(0x2D0, "Mirrors", listOf(switch("MirrorsFolded", 0, 0, "foldMirrors", listOf("unfolded", "folded")))),
         Message(0x230, "MoodLight", listOf(
             flag("MoodOn", 0, 0, { it.mood.on }, { s, v -> s.copy(mood = s.mood.copy(on = v)) }),
@@ -146,7 +156,7 @@ object CanMap {
     /** The same table as a DBC file, the list CAN tools (and car makers) read. */
     fun dbc(): String = buildString {
         append("VERSION \"1\"\n\nBU_: SCREEN CAR\n\n")
-        for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) append("BO_ ${ALIVE + plus} Alive${if (plus > 0) "Report" else ""}: 8 $from\n SG_ NeedsState : 0|1@1+ (1,0) [0|1] \"\" ${if (plus > 0) "SCREEN" else "CAR"}\n\n")
+        for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) append("BO_ ${ALIVE + plus} Alive${if (plus > 0) "Report" else ""}: 8 $from\n" + (if (plus > 0) " SG_ NeedsState : 0|1@1+ (1,0) [0|1] \"\" SCREEN\n SG_ StartHeard : 8|8@1+ (1,0) [0|255] \"\" SCREEN\n" else " SG_ DriverLeft : 1|1@1+ (1,0) [0|1] \"\" CAR\n SG_ Start : 8|8@1+ (1,0) [0|255] \"\" CAR\n") + "\n")
         for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) for (m in messages) {
             if (m.fromCar && plus == 0) continue
             append("BO_ ${m.id + plus} ${m.name}${if (plus > 0) "Report" else ""}: 8 $from\n")

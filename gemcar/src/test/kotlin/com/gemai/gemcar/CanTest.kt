@@ -21,17 +21,17 @@ class CanTest {
     /** Everything the voice and the panels can change on the car survives the trip over the bus. */
     @Test fun `the whole car survives the trip`() {
         val s = BusCar(CarState(
-            body = Body(locked = false, openDoors = setOf(WindowPos.FRONT_LEFT, WindowPos.REAR_RIGHT), trunkOpen = true, sunroofOpen = true),
+            body = Body(frunkOpen = true, chargePortOpen = true, locked = false, openDoors = setOf(WindowPos.FRONT_LEFT, WindowPos.REAR_RIGHT), trunkOpen = true, sunroofOpen = true),
             climate = Climate(on = true, driverTemp = 19.5f, passengerTemp = 24f, fan = 3, ac = false, recirculate = true, frontDefrost = true, rearDefrost = true),
             seats = Seats(.5f, 0f, -1f, 0f), mood = MoodLight(true, 0x4D9DFF), windows = Windows(.7f, 0f, 1f, .05f), wipers = Wipers(WiperMode.HIGH, 3),
             lights = Lights(true, HeadlightMode.ON, true), childLock = true,
-            comfort = Comfort(heatPassenger = 3, ventDriver = 2, steeringHeat = true, auto = true, maxAc = true, airFace = false, airFeet = true, airWindshield = true),
-            gear = Gear.D, speedKmh = 62, outsideTemp = 31.5f), setOf("rearFog", "foldMirrors"))
+            comfort = Comfort(heatRear = listOf(1, 0, 3), heatPassenger = 3, ventDriver = 2, steeringHeat = true, auto = true, maxAc = true, airFace = false, airFeet = true, airWindshield = true),
+            energy = Energy(charging = true, chargeLimit = 80, chargeKw = Energy.AC_KW), gear = Gear.D, speedKmh = 62, outsideTemp = 31.5f), setOf("rearFog", "foldMirrors", "glovebox", "domeLights"))
         val got = CanMap.report(s, count).fold(BusCar()) { c, f -> CanMap.apply(c, f)!! }
         for (m in CanMap.messages) assertEquals(m.name, CanMap.payload(m, s).toList(), CanMap.payload(m, got).toList())
         val (c, on) = s; val g = got.car
         assertEquals(c.climate, g.climate); assertEquals(c.lights, g.lights); assertEquals(c.mood, g.mood); assertEquals(c.windows, g.windows); assertEquals(c.body.openDoors, g.body.openDoors)
-        assertEquals(on, got.on); assertEquals(Gear.D, g.gear); assertEquals(62, g.speedKmh); assertEquals(31.5f, g.outsideTemp)
+        assertEquals(on, got.on); assertEquals(c.body, g.body); assertEquals(c.comfort.heatRear, g.comfort.heatRear); assertEquals(80, g.energy.chargeLimit); assertTrue(g.energy.charging); assertEquals(Gear.D, g.gear); assertEquals(62, g.speedKmh); assertEquals(31.5f, g.outsideTemp)
         assertTrue("nothing left to send", CanMap.changes(s, got, count).isEmpty())
     }
 
@@ -101,8 +101,8 @@ class CanUsbTest {
 class CanTalkTest {
     private var time = 0L; private var car = BusCar(); private val out = mutableListOf<CanFrame>(); private var n = 0
     private lateinit var talk: CanTalk
-    private fun make() { talk = CanTalk({ car }, { car = it; talk.changed() }, { out += it }, { time }) }
-    private fun alive(needs: Boolean = false) = talk.heard(CanFrame.of(0x500, intArrayOf(if (needs) 1 else 0), n++))
+    private fun make() { talk = CanTalk({ car }, { car = it; talk.changed() }, { out += it }, { intArrayOf(2, 77) }, { time }) }
+    private fun alive(needs: Boolean = false, heard: Int = 77) = talk.heard(CanFrame.of(0x500, intArrayOf(if (needs) 1 else 0, heard), n++))
     private fun report(id: Int, s: BusCar) = talk.heard(CanFrame.of(id + 0x400, CanMap.payload(CanMap.message(id)!!, s), n++))
     private fun windows(v: Float) = BusCar(car.car.copy(windows = Windows(fl = v)))
     private fun sent() = out.filter { it.id != CanMap.ALIVE }.also { out.clear() }
@@ -138,6 +138,25 @@ class CanTalkTest {
         assertEquals(car, all.fold(BusCar()) { c, f -> CanMap.apply(c, f)!! }); assertTrue(talk.linked)
         alive(needs = true); assertTrue("not twice in a row", sent().isEmpty())
         time += 3000; assertTrue(!talk.linked)
+    }
+
+    /** The other app had the adapter until now: the car still reports what that one wanted. */
+    @Test fun `reports meant for another screen don't count`() {
+        make(); val other = windows(1f)
+        alive(heard = 5); report(0x2A0, other); assertEquals(0f, car.car.windows.fl); assertTrue(talk.linked)
+        alive(needs = true); assertEquals("ours", 0, sent().first { it.id == 0x2A0 }.data[0]); report(0x2A0, other); assertEquals("an old report on its way", 0f, car.car.windows.fl)
+        report(0x2A0, car); report(0x2A0, other); assertEquals("now the car means us", 1f, car.car.windows.fl)
+    }
+
+    @Test fun `a real car that knows nothing of this is believed after a moment`() {
+        make(); val real = windows(.4f); report(0x2A0, real); assertEquals(0f, car.car.windows.fl)
+        repeat(26) { time += 100; report(0x2A0, real) }; assertEquals(.4f, car.car.windows.fl); assertTrue(sent().isEmpty())
+    }
+
+    @Test fun `it says who it is, and a new connection starts afresh`() {
+        make(); talk.tick(); assertEquals(listOf(2, 77), out.single().data.take(2)); alive(); assertTrue(talk.linked)
+        car = windows(.5f); talk.restart(); assertTrue(!talk.linked); talk.changed(); out.clear(); talk.tick(); assertEquals(CanMap.ALIVE, out.single().id)
+        out.clear(); alive(needs = true); assertEquals(.5f, sent().fold(BusCar()) { c, f -> CanMap.apply(c, f)!! }.car.windows.fl)
     }
 
     @Test fun `how the car drives reaches the screen and is never sent`() {

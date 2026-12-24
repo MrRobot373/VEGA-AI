@@ -69,7 +69,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     val tube = Tube(this)
     val maps = Maps(this)
     val setup = Setup(this)
-    val link = CarLink(this)
+    val link get() = m.link
 
     var tab by mutableStateOf(Tab.CAR)
     var shot by mutableStateOf(Shot.HERO)
@@ -79,6 +79,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             if (v == inFront) return
             val wasPlaying = tube.playing
             inFront = v; if (v) starts++
+            link.inFront = v
             // Moving the player between this screen and the small window over other apps can pause it: it plays on.
             if (wasPlaying) later(1200) { if (tube.state == Tube.State.PAUSED && Calls.live.isEmpty()) tube.resume() }
         }
@@ -115,6 +116,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override val rightHandDrive get() = true
     override val samples get() = false
     override val offlineWake get() = true
+    override fun line(text: String): Boolean { tell(text); return true }
 
     init {
         VehicleProfile.start = CAR
@@ -330,7 +332,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     }
 
     /** The car itself did something (a door opened by hand): the car screen shows the side where it happened. */
-    fun carChanged(was: CarState) {
+    override fun carMoved(was: CarState) {
         val now = m.vehicle.state.value
         if (tab == Tab.CAR && dragging == null) moved(was, now, carShot(now), shot)?.let { (t, s) -> if (t == Tab.CAR) shot = s }
     }

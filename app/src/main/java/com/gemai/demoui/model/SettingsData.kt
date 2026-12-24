@@ -1,7 +1,7 @@
 package com.gemai.demoui.model
 
 /** settingsData.ts */
-val pageNames = listOf("Controls", "Autopilot", "Lights", "Locks", "Display", "Dynamics", "Safety", "Service", "Comfort", "Windows", "Energy", "Monitor")
+val pageNames = listOf("Controls", "Autopilot", "Lights", "Locks", "Display", "Dynamics", "Safety", "Service", "Comfort", "Windows", "Energy", "Monitor", "CAN bus")
 
 enum class FieldKind { Toggle, Select, Range, Action, Info }
 
@@ -194,6 +194,7 @@ val pageDescriptions = mapOf(
     "Controls" to "Everyday controls within reach", "Autopilot" to "Set up assistance for the way you drive", "Lights" to "Exterior and cabin lighting", "Locks" to "Keys, doors and passenger protection",
     "Display" to "Adjust the display and information formats", "Dynamics" to "Customize the driving feel", "Safety" to "Parked protection and vehicle access", "Service" to "Vehicle status, maintenance and help",
     "Comfort" to "Seat heating, memory and climate options", "Windows" to "Windows, wipers and hazard lights", "Energy" to "Battery, range and charging", "Monitor" to "Alerts, tire pressure and conditions",
+    "CAN bus" to "The connection to the car and its messages",
 )
 
 val dialogDefaults: Map<String, Any> = mapOf(

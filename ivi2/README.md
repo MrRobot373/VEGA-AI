@@ -11,7 +11,7 @@ app's voice, car and device code; the screens are its own. The primary app and i
 | YouTube | YouTube's own search page and its official embedded player (`core/Tube.kt`). The panel beside it is ours. No account or key. |
 | Google Maps | The real Maps app under our rail and panel. The panel reads the next turn and arrival time from Maps' guidance notification (`core/Maps.kt`). |
 | Other apps | Any installed app opens under the rail (`core/Frame.kt`, windows drawn over other apps). |
-| The car | Every control is also a CAN message, sent through a USB-CAN adapter in the unit's USB port (`core/CarLink.kt`), and the car's reports come back onto the screen. The other end is the 3D car in `laptopcar`. Settings, CAN bus lists the messages. |
+| The car | Every control is also a CAN message, sent through a USB-CAN adapter in the unit's USB port (`CarLink.kt`, shared with the primary app), and the car's reports come back onto the screen. The other end is the 3D car in `laptopcar`. Settings, CAN bus lists the messages. |
 | Music | Whatever plays on the unit, through its media session; music apps start by voice and this screen comes back. |
 
 Nothing is invented: without a phone line, contacts or a maps app the screen says so.
