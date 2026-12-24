@@ -9,7 +9,7 @@
 <canvas id="view" aria-label="The car. Click a door, a window, the boot or the roof to move it by hand. Drag to look around."></canvas>
 <div id="shade"></div><div id="dim"></div>
 <header>
-  <h1>GMS SE PET</h1>
+  <h1><select id="car" aria-label="Car"></select></h1>
   <p id="state" role="status">Loading the car</p>
   <button id="connect" class="main" hidden>Connect adapter</button>
 </header>
@@ -32,7 +32,8 @@
   <p id="error" role="alert"></p>
   <button id="close" class="quiet">Close</button>
 </dialog>
-<script type="application/octet-stream" id="model">/*MODEL*/</script>
+<p id="credit"></p>
+<!--MODELS-->
 <script type="module">/*SCRIPT*/</script>
 </body>
 </html>

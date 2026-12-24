@@ -5,6 +5,7 @@ BU_: SCREEN CAR
 BO_ 256 Alive: 8 SCREEN
  SG_ DriverLeft : 1|1@1+ (1,0) [0|1] "" CAR
  SG_ Start : 8|8@1+ (1,0) [0|255] "" CAR
+ SG_ Car : 16|8@1+ (1,0) [0|255] "" CAR
 
 BO_ 1280 AliveReport: 8 CAR
  SG_ NeedsState : 0|1@1+ (1,0) [0|1] "" SCREEN
@@ -236,6 +237,7 @@ BO_ 1552 DrivingReport: 8 CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
+VAL_ 256 Car 5 "GMS SV HEV" 4 "GMS SV EV" 3 "GMS HT PET" 2 "GMS GT PET" 1 "GMS SE EV" 0 "GMS SE PET" ;
 VAL_ 688 DoorDriver 1 "open" 0 "closed" ;
 VAL_ 688 DoorPassenger 1 "open" 0 "closed" ;
 VAL_ 688 DoorRearLeft 1 "open" 0 "closed" ;

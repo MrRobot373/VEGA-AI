@@ -85,7 +85,7 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
     private var visit = 0
     /** The bus as the list knows it, to say what a message changes. */
     private var listed = BusCar()
-    private val talk by lazy { CanTalk(::here, ::take, ::put, { intArrayOf(if (m.shell?.rightHandDrive == true) 0 else 2, visit) }) }
+    private val talk by lazy { CanTalk(::here, ::take, ::put, { intArrayOf(if (m.shell?.rightHandDrive == true) 0 else 2, visit, CanMap.CARS.indexOf(m.vehicleId).coerceAtLeast(0)) }) }
 
     private fun on(id: String) = m.pref(id).let { it == true || it == "On" }
     private fun here() = BusCar(m.vehicle.state.value, CanMap.SWITCHES.filterTo(HashSet(), ::on))

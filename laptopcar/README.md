@@ -1,6 +1,6 @@
 # The laptop car
 
-The GMS SE PET in 3D on a laptop, moved by the infotainment over a real CAN bus. "Open the left windows" on the
+The GMS cars in 3D on a laptop, moved by the infotainment over a real CAN bus. "Open the left windows" on the
 infotainment opens the left windows on the laptop; a door opened on the laptop opens on the infotainment.
 
 ![Wiring](wiring.svg)
@@ -29,8 +29,20 @@ The primary app and Gem IVI both talk to the car, one at a time: the app on the 
 other one it takes over within a second, and the laptop car then stands the way that app has it. The primary app's driver
 sits on the left and Gem IVI's on the right; the laptop car changes sides with them.
 
-The car on the laptop is always the GMS SE PET. What it doesn't have (front boot, charge port, rear seat heating, glovebox)
-is sent and listed, but nothing moves for it.
+## Which car
+
+The laptop shows the car that is selected on the infotainment: the primary app's Vehicles page, or always the GMS SE PET
+for Gem IVI. Choosing another one changes the laptop car within a few seconds. Without an adapter, click the car's name on
+the page to choose one. Every command is sent and listed for every car; where a car has no such part, nothing moves:
+
+| Car | Parts that don't move |
+|---|---|
+| GMS SE EV | none of the listed doors, windows, boots, flap or roof |
+| GMS GT PET, HT PET, SE PET | front boot, charge port |
+| GMS SV EV | front boot, charge port, roof (fixed glass) |
+| GMS SV HEV | charge port, roof (none) |
+
+Rear seat heating and the glovebox are only listed.
 
 | It says | What to look at |
 |---|---|
@@ -57,4 +69,6 @@ These numbers are our own samples. When the car maker gives theirs, they change 
 
 ## Credits
 
-Car model by geyges on Sketchfab, free standard licence. three.js, meshoptimizer: MIT. Geist typeface: SIL OFL.
+Car models from Sketchfab, changed: makers' marks and pictures on the displays removed. GMS SE PET, GT PET and HT PET by
+geyges and GMS SV EV by koelkastasbers, free standard licence. GMS SE EV by aarajesh, CC BY 4.0. GMS SV HEV by ddiaz-design,
+CC BY-NC-SA 4.0: **not for commercial use**, so replace it before the page is sold or shipped with a product. three.js, meshoptimizer: MIT. Geist typeface: SIL OFL.

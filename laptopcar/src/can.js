@@ -45,7 +45,7 @@ export class Table {
 
 /** The car on the bus: does what the screen asks, reports it, and tells the screen what was done by hand. */
 export class CarTalk {
-  /** screen({ left }): which side the connected screen's driver sits on. */
+  /** screen({ left, car }): which side the connected screen's driver sits on, and the number of the car it shows. */
   constructor(table, values, { put, changed, screen = () => {}, clock = () => performance.now() }) {
     Object.assign(this, { t: table, v: values, put, changed, screen, clock })
     this.needs = true; this.got = new Set(); this.gotAt = 0; this.visit = -1; this.screenAt = -1e9; this.saidAt = -1e9; this.n = 0
@@ -60,7 +60,8 @@ export class CarTalk {
     if (!f.ok || f.id >= this.t.report) return null
     if (f.id === this.t.alive) {
       // The screen is back after a silence, or it is another one (the second app): its settings count, so ask for all.
-      if (!this.linked || this.visit !== f.data[1]) { this.needs = true; this.got.clear(); this.visit = f.data[1]; this.screen({ left: (f.data[0] & 2) > 0 }) }
+      if (!this.linked || this.visit !== f.data[1]) { this.needs = true; this.got.clear(); this.visit = f.data[1]; this.car = f.data[2]; this.screen({ left: (f.data[0] & 2) > 0, car: f.data[2] }) }
+      else if (this.car !== f.data[2]) { this.car = f.data[2]; this.screen({ left: (f.data[0] & 2) > 0, car: f.data[2] }) }
       // An older app knows fewer messages than this page: once they stop coming, that was all of them.
       else if (this.needs && this.got.size && this.clock() - this.gotAt > 1500) { this.needs = false; this.got.clear() }
       this.screenAt = this.clock()

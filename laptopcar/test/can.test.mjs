@@ -29,8 +29,9 @@ test('asks for the settings, takes them, then reports every second', () => {
   for (const [k, v] of Object.entries(want)) assert.equal(c.v[k], v, k)
   assert.equal(c.needs, false); assert.equal(take().length, t.messages.length - 1, 'each one answered'); assert.ok(did.length)
   go(1001); c.tick(); const r = take(); assert.equal(r[0].data[0], 0); assert.equal(r.length, t.messages.length + 1); c.tick(); assert.equal(take().length, 0)
-  go(200); take(); c.heard(Frame.of(0x100, [2, 9], 0)); assert.equal(c.needs, true, 'another app took over: its settings count now'); assert.deepEqual([...take()[0].data.slice(0, 2)], [1, 9], 'and it is told that it was heard'); assert.deepEqual(screens, [{ left: false }, { left: true }])
-  take(); c.heard(Frame.of(0x2A0, [0], 0)); go(900); c.heard(Frame.of(0x100, [2, 9], 0)); assert.equal(c.needs, true); go(900); c.heard(Frame.of(0x100, [2, 9], 0)); assert.equal(c.needs, false, 'an older app that knows fewer messages is enough')
+  go(200); take(); c.heard(Frame.of(0x100, [2, 9], 0)); assert.equal(c.needs, true, 'another app took over: its settings count now'); assert.deepEqual([...take()[0].data.slice(0, 2)], [1, 9], 'and it is told that it was heard'); assert.deepEqual(screens, [{ left: false, car: 0 }, { left: true, car: 0 }])
+  c.heard(Frame.of(0x100, [2, 9, 3], 0)); assert.deepEqual(screens.at(-1), { left: true, car: 3 }, 'another car was selected')
+  take(); c.heard(Frame.of(0x2A0, [0], 0)); go(900); c.heard(Frame.of(0x100, [2, 9, 3], 0)); assert.equal(c.needs, true); go(900); c.heard(Frame.of(0x100, [2, 9, 3], 0)); assert.equal(c.needs, false, 'an older app that knows fewer messages is enough')
   go(5000); assert.ok(!c.linked); c.heard(Frame.of(0x100, [0], 0)); assert.equal(c.needs, true, 'after a silence the screen\'s settings count again')
 })
 test('by hand at the car, and nonsense on the bus', () => {

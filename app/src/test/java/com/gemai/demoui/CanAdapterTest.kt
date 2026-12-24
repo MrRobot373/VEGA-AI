@@ -14,6 +14,7 @@ import com.gemai.demoui.can.PortRead
 import com.gemai.demoui.can.adapter
 import com.gemai.demoui.model.Cockpit
 import com.gemai.demoui.platform.CarLink.State
+import com.gemai.gemcar.CanMap
 import com.gemai.gemcar.WindowPos
 import com.gemai.gemcar.Windows
 import kotlinx.coroutines.CoroutineScope
@@ -78,6 +79,14 @@ class CanAdapterTest {
         for (id in listOf(0x2B4, 0x2B0, 0x220, 0x210)) c.report(id)
         soon("door") { m.car.body.openDoors == setOf(WindowPos.REAR_RIGHT) }; soon("light and battery") { m.pref("domeLights") == "On" && Math.round(m.car.energy.batteryPct) == 63 }
         c.state = c.state.copy(on = c.state.on - "domeLights"); c.report(0x220); soon("light off") { m.pref("domeLights") == "Off" }
+    }
+
+    @Test fun `the car hears which GMS car is selected`() {
+        val c = connected(); fun shown() = c.got.last { it.id == CanMap.ALIVE }.data[2]
+        soon("the electric car") { c.got.any { it.id == CanMap.ALIVE } && CanMap.CARS[shown()] == "gms-se-ev" }
+        assertEquals("every car of this app has a number", m.vehicleIds.toSet(), CanMap.CARS.toSet())
+        for (id in m.vehicleIds) { m.switchVehicle(id); soon(id) { CanMap.CARS[shown()] == id } }
+        say("open the boot"); soon("and still obeys") { c.state.car.body.trunkOpen }
     }
 
     /** The second Gem app, as far as this one can tell: installed, signed alike, and sending what [what] says. */

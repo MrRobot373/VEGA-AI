@@ -10,7 +10,7 @@ const values = { Locked: 1, TempDriver: 22, TempPassenger: 22, Fan: 2, ClimateOn
 
 // ------------------------------------------------------------------ the bus
 let adapter = null, heard = 0, rate = 0
-const talk = new CarTalk(t, values, { put: f => { if (adapter) { heard++; adapter.send(f) } }, changed, screen: s => car?.side(s.left) })
+const talk = new CarTalk(t, values, { put: f => { if (adapter) { heard++; adapter.send(f) } }, changed, screen: s => { car?.side(s.left); show(t.cars[s.car] ?? t.cars[0]) } })
 
 function got(f) { heard++; talk.heard(f) }
 async function connect(open) {
@@ -21,7 +21,7 @@ function state() {
   const e = $('state'), c = $('connect'), linked = adapter && talk.linked
   e.className = linked ? 'linked' : adapter ? 'on' : ''
   e.textContent = linked ? `Connected to the screen, ${rate} messages a second` : adapter ? `${adapter.name} ready, waiting for the screen` : 'No adapter connected'
-  c.hidden = !!adapter
+  c.hidden = !!adapter; $('car').disabled = !!linked
 }
 
 /** Something changed: move it, look at it, list it. */
@@ -42,6 +42,20 @@ function list(m, c, by) {
   li.querySelector('b').textContent = id; li.querySelector('code').append(d); li.querySelector('i').textContent = by === 'car' ? 'car' : 'screen'; li.querySelector('span').textContent = t.say(m, c)
   LIST.prepend(li); while (LIST.childElementCount > 40) LIST.lastChild.remove()
 }
+
+// ------------------------------------------------------------------ which car
+const CARS = { 'gms-se-pet': { name: 'GMS SE PET', mm: 4762, by: 'geyges, Sketchfab free standard licence' }, 'gms-se-ev': { name: 'GMS SE EV', mm: 4720, by: 'aarajesh, CC BY 4.0, changed' }, 'gms-gt-pet': { name: 'GMS GT PET', mm: 4866, by: 'geyges, Sketchfab free standard licence' }, 'gms-ht-pet': { name: 'GMS HT PET', mm: 4289, by: 'geyges, Sketchfab free standard licence' }, 'gms-sv-ev': { name: 'GMS SV EV', mm: 4690, by: 'koelkastasbers, Sketchfab free standard licence' }, 'gms-sv-hev': { name: 'GMS SV HEV', mm: 4600, by: 'ddiaz-design, CC BY-NC-SA 4.0, changed' } }
+const remembered = () => { try { const id = localStorage.getItem('car'); return id in CARS ? id : t.cars[0] } catch { return t.cars[0] } }
+function name(id) { $('car').value = $('car').dataset.id = id; document.title = CARS[id].name + ' on the CAN bus'; $('credit').textContent = 'Car model: ' + CARS[id].by }
+/** Shows a car: the one the screen has selected, or one chosen here while no screen is connected. */
+async function show(id) {
+  if (!car || id === car.car && id === $('car').value) return
+  if (id !== $('car').dataset.id) talk.set({ Speed: 0, Gear: 0, Charging: 0, Fuel: 100 }), drive() // another car: parked and full, as in the app
+  name(id); try { localStorage.setItem('car', id) } catch { }
+  await car.load(id)
+}
+for (const id of t.cars) $('car').append(new Option(CARS[id].name, id))
+$('car').onchange = e => show(e.target.value)
 
 // ------------------------------------------------------------------ where to look
 let follow = true, back = 0, touched = -1e9
@@ -77,6 +91,8 @@ function hand(p) {
   if (p.door) talk.set(values['Door' + p.door] ? { ['Door' + p.door]: 0 } : { ['Door' + p.door]: 1, Locked: 0 })
   else if (p.window) talk.set({ ['Window' + p.window]: values['Window' + p.window] ? 0 : 100 })
   else if (p.boot) talk.set({ Boot: values.Boot ? 0 : 1 })
+  else if (p.hood) talk.set({ Frunk: values.Frunk ? 0 : 1 })
+  else if (p.flap) talk.set({ ChargePort: values.ChargePort ? 0 : 1 })
   else if (p.roof) talk.set({ Sunroof: values.Sunroof ? 0 : 1 })
   else if (p.mirrors) talk.set({ MirrorsFolded: values.MirrorsFolded ? 0 : 1 })
   else if (p.lights) talk.set({ Headlights: values.Headlights === 3 ? 0 : 3 })
@@ -101,10 +117,10 @@ navigator.usb?.addEventListener('connect', () => setTimeout(again, 400)); naviga
 // ------------------------------------------------------------------ start
 $('dbc').href = URL.createObjectURL(new Blob([dbc], { type: 'text/plain' }))
 let car = null
-const bytes = Uint8Array.from(atob($('model').textContent), c => c.charCodeAt(0)); $('model').remove()
 await Promise.all([document.fonts.load('400 20px Geist'), document.fonts.load('500 20px Geist')]).catch(() => {})
-car = await makeCar($('view'), bytes.buffer, { panel: 372 })
-car.set(values, true); drive(); views('auto'); state(); again()
+const bytes = id => { const s = atob($(id).textContent), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b.buffer }
+car = await makeCar($('view'), { model: bytes, lengths: Object.fromEntries(Object.entries(CARS).map(([id, x]) => [id, x.mm])), first: remembered(), panel: 372 })
+car.set(values, true); name(car.car); drive(); views('auto'); state(); again()
 car.onTouch = () => { touched = performance.now(); back = 0 }
 let down = null
 $('view').addEventListener('pointerdown', e => down = [e.clientX, e.clientY]); $('view').addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) hand(car.pick(e.clientX, e.clientY)); down = null })

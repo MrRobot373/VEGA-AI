@@ -43,9 +43,12 @@ object CanMap {
     /**
      * "I am here", once a second from both sides. The car sets bit 0 of its first byte when it doesn't know its state yet.
      * The screen sets bit 1 when its driver sits on the left, and its second byte is another number after every start, so
-     * the car notices that a different screen has taken over; the car's second byte repeats that number.
+     * the car notices that a different screen has taken over; the car's second byte repeats that number. The screen's third
+     * byte is the car it shows, a number from [CARS].
      */
     const val ALIVE = 0x100
+    /** The GMS cars by their number on the bus. New ones go to the end. */
+    val CARS = listOf("gms-se-pet", "gms-se-ev", "gms-gt-pet", "gms-ht-pet", "gms-sv-ev", "gms-sv-hev")
     /** Switches the screens keep next to the car (settings by these names). */
     val SWITCHES = setOf("frontFog", "rearFog", "foldMirrors", "windowLock", "glovebox", "domeLights")
     private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest)(Driver|Passenger|RearLeft|RearRight)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
@@ -156,18 +159,19 @@ object CanMap {
     /** The same table as a DBC file, the list CAN tools (and car makers) read. */
     fun dbc(): String = buildString {
         append("VERSION \"1\"\n\nBU_: SCREEN CAR\n\n")
-        for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) append("BO_ ${ALIVE + plus} Alive${if (plus > 0) "Report" else ""}: 8 $from\n" + (if (plus > 0) " SG_ NeedsState : 0|1@1+ (1,0) [0|1] \"\" SCREEN\n SG_ StartHeard : 8|8@1+ (1,0) [0|255] \"\" SCREEN\n" else " SG_ DriverLeft : 1|1@1+ (1,0) [0|1] \"\" CAR\n SG_ Start : 8|8@1+ (1,0) [0|255] \"\" CAR\n") + "\n")
+        for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) append("BO_ ${ALIVE + plus} Alive${if (plus > 0) "Report" else ""}: 8 $from\n" + (if (plus > 0) " SG_ NeedsState : 0|1@1+ (1,0) [0|1] \"\" SCREEN\n SG_ StartHeard : 8|8@1+ (1,0) [0|255] \"\" SCREEN\n" else " SG_ DriverLeft : 1|1@1+ (1,0) [0|1] \"\" CAR\n SG_ Start : 8|8@1+ (1,0) [0|255] \"\" CAR\n SG_ Car : 16|8@1+ (1,0) [0|255] \"\" CAR\n") + "\n")
         for ((from, plus) in listOf("SCREEN" to 0, "CAR" to REPORT)) for (m in messages) {
             if (m.fromCar && plus == 0) continue
             append("BO_ ${m.id + plus} ${m.name}${if (plus > 0) "Report" else ""}: 8 $from\n")
             for (x in m.signals) append(" SG_ ${x.name} : ${x.at * 8 + maxOf(0, x.bit)}|${if (x.bit >= 0) 1 else 8}@1+ (${x.scale.toDouble()},${x.offset.toDouble()}) [${x.offset.toDouble()}|${(x.max * x.scale + x.offset).toDouble()}] \"${x.unit}\" ${if (plus > 0) "SCREEN" else "CAR"}\n")
             append(" SG_ Counter : 48|4@1+ (1,0) [0|15] \"\" Vector__XXX\n SG_ Checksum : 56|8@1+ (1,0) [0|255] \"\" Vector__XXX\n\n")
         }
+        append("VAL_ $ALIVE Car ${CARS.withIndex().reversed().joinToString(" ") { "${it.index} \"${it.value.uppercase().replace('-', ' ')}\"" }} ;\n")
         for (plus in listOf(0, REPORT)) for (m in messages) if (!(m.fromCar && plus == 0)) for (x in m.signals) if (x.words.isNotEmpty()) append("VAL_ ${m.id + plus} ${x.name} ${x.words.withIndex().reversed().joinToString(" ") { "${it.index} \"${it.value}\"" }} ;\n")
     }
 
     /** The same table for the laptop car's page (laptopcar/can-table.json; a test keeps the two equal). */
-    fun json(): String = messages.joinToString(",\n", "{\"report\":$REPORT,\"alive\":$ALIVE,\"messages\":[\n", "\n]}\n") { m ->
+    fun json(): String = messages.joinToString(",\n", "{\"report\":$REPORT,\"alive\":$ALIVE,\"cars\":[${CARS.joinToString(",") { "\"$it\"" }}],\"messages\":[\n", "\n]}\n") { m ->
         "{\"id\":${m.id},\"name\":\"${m.name}\",\"fromCar\":${m.fromCar},\"signals\":[" + m.signals.joinToString(",") { x -> "{\"name\":\"${x.name}\",\"at\":${x.at},\"bit\":${x.bit},\"max\":${x.max},\"scale\":${x.scale},\"offset\":${x.offset},\"unit\":\"${x.unit}\",\"label\":\"${x.label}\",\"words\":[${x.words.joinToString(",") { "\"$it\"" }}]}" } + "]}"
     }
 }
