@@ -35,6 +35,7 @@ test('by hand at the car, and nonsense on the bus', () => {
   const { c, take, did } = car(); c.set({ DoorDriver: 1, Locked: 0 }); assert.deepEqual(take().map(x => x.name), ['6B0', '6B4']); assert.equal(did[0][1], 'car')
   const bad = Frame.of(0x2A0, [70], 0); bad.data[0] = 1; assert.equal(c.heard(bad), null); assert.equal(c.heard(Frame.of(0x123, [1], 0)), null); assert.equal(c.heard(Frame.of(0x210, [3, 50], 0)), null)
 })
+test('a value nobody has set yet is zero, not the lowest one', () => { const t = T(), m = t.byId.get(0x354); assert.deepEqual([...t.payload(m, {})], [0, 0, 40, 40, 0, 0]) })
 test('words for people', () => { const t = T(); assert.equal(t.say(t.byId.get(0x2A0), { WindowDriver: 30 }), 'Driver window 30%'); assert.equal(t.say(t.byId.get(0x220), { Headlights: 3 }), 'Headlights on'); assert.equal(t.say(t.byId.get(0x310), { TempDriver: 22.5 }), 'Driver temperature 22.5°C') })
 
 test('a slow way out never falls behind', async () => {

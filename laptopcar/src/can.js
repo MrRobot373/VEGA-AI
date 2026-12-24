@@ -22,7 +22,7 @@ export class Table {
   payload(m, v) {
     const d = new Uint8Array(6)
     for (const x of m.signals) {
-      const raw = Math.max(0, Math.min(x.max, Math.round(((v[x.name] ?? x.offset) - x.offset) / x.scale)))
+      const raw = Math.max(0, Math.min(x.max, Math.round(((v[x.name] ?? 0) - x.offset) / x.scale)))
       if (x.bit >= 0) d[x.at] |= raw << x.bit; else d[x.at] = raw
     }
     return d

@@ -184,7 +184,7 @@ export async function makeCar(canvas, model, { panel = 0 } = {}) {
     return true
   }
   size()
-  const api = { set, view, step, size, pick, get dim() { return dim }, get shown() { return shown }, get moved() { return moved }, wake: () => awake = 2, renderer: r, scene: s }
+  const api = { set, view, step, size, pick, get dim() { return dim }, get shown() { return shown }, get moved() { return moved }, wake: () => awake = 2, renderer: r, scene: s, camera: cam }
   return api
 }
 
