@@ -44,6 +44,12 @@
     <queries>
         <!-- The primary Gem app: the two agree on who uses the CAN adapter. -->
         <package android:name="com.gemai.demoui" />
+        <!-- The phone apps of units we know, and the parts of the GT6 that carry its buttons and car data. -->
+        <package android:name="com.szchoiceway.btsuite" />
+        <package android:name="com.szchoiceway.eventcenter" />
+        <package android:name="com.szchoiceway.customerui" />
+        <package android:name="com.syu.bt" />
+        <package android:name="com.wits.ksw.bt" />
         <package android:name="com.google.android.apps.maps" />
         <package android:name="com.google.android.youtube" />
         <package android:name="com.google.android.apps.youtube.music" />

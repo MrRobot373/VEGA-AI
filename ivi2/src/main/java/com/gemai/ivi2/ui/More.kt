@@ -51,6 +51,7 @@ import com.gemai.demoui.platform.CarLink
 import com.gemai.ivi2.core.Ivi
 import com.gemai.ivi2.core.Setup
 import com.gemai.ivi2.core.Tab
+import com.gemai.ivi2.core.UnitPhone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -173,6 +174,8 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     var credits by remember { mutableStateOf(false) }
     if (credits) { Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("arrow-left", "Back", 38.dp, glyph = 18.dp) { credits = false }; T("Credits", 22f, weight = 500) }; Scroll(12) { for (l in CREDITS) T(l, 15.5f, C.t2, lines = 8, line = 1.4f) }; return }
     if (ivi.busOpen) { BusPage(ivi); return }
+    if (ivi.page == "phone") { PairedPage(ivi); return }
+    if (ivi.page == "check") { CheckPage(ivi); return }
     Head(if (missing.isNotEmpty()) "Set up this unit" else "Settings")
     if (missing.isNotEmpty()) T("Android asks you to allow each of these once. After that calls, maps and messages all stay in this look.", 16f, C.t2, lines = 4, line = 1.35f)
     Scroll(8) {
@@ -186,6 +189,9 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         Head("Screen", Modifier.padding(top = 10.dp))
         Switch(ivi, "rail", true, "Rail over other apps")
         Switch(ivi, "startWithCar", false, "Open when the unit starts")
+        Head("This unit", Modifier.padding(top = 10.dp))
+        Item("Check this unit", "What works here and what is missing", "gauge", height = 58.dp, subLines = 2) { ivi.page = "check" }
+        Item("Paired phone", if (UnitPhone.takes || UnitPhone.dials) "Its calls show in this look" else "Calls of a phone on the unit's Bluetooth", if (UnitPhone.takes && UnitPhone.dials) "check" else "phone", height = 58.dp, subLines = 2) { ivi.page = "phone" }
         Head("Car", Modifier.padding(top = 10.dp))
         Item("CAN bus", ivi.link.words, if (ivi.link.state == CarLink.State.LINKED) "check" else "car-front", height = 58.dp, subLines = 2) { ivi.busOpen = true; ivi.link.look(ask = true) }
         Head("Emergency", Modifier.padding(top = 10.dp))

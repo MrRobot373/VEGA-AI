@@ -50,7 +50,7 @@ val RAIL = listOf(Triple(Tab.CAR, "car-front", "Car"), Triple(Tab.CLIMATE, "fan"
 
 /** This look's own full screen: the car, the panel beside the driver, the rail. */
 @Composable
-fun Screen(ivi: Ivi, still: Boolean = false) = Stage(Modifier.background(C.ink)) {
+fun Screen(ivi: Ivi, still: Boolean = false, cover: Boolean = false) = Stage(Modifier.background(C.ink)) {
     val m = ivi.m
     val video = ivi.tab == Tab.MEDIA && ivi.tube.onScreen
     CarView(Look(ivi.shot, ivi.tab, m.car, ivi.fog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' ')), Modifier.fillMaxSize(), still)
@@ -63,7 +63,7 @@ fun Screen(ivi: Ivi, still: Boolean = false) = Stage(Modifier.background(C.ink))
         Dock(ivi, Modifier.align(Alignment.BottomStart).offset(40.dp, (-28).dp))
         Panel(ivi, Modifier.align(Alignment.TopEnd).offset((-104).dp, 84.dp))
     }
-    if (!still) Video(ivi, video)
+    if (!still && !cover) Video(ivi, video)
     Rail(ivi, Modifier.align(Alignment.TopEnd))
 }
 

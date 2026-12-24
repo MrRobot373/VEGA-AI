@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Gem IVI</string>
-    <string name="gem_access_label">Gem IVI: send messages for me</string>
-    <string name="gem_access_desc">When you dictate a WhatsApp or Telegram message to Gem, Gem opens the chat, presses Send for you and comes back, so your hands stay on the wheel. It only acts for a few seconds after a voice request, only in WhatsApp and Telegram, and reads nothing else.</string>
+    <string name="gem_access_label">Gem IVI: calls and messages</string>
+    <string name="gem_access_desc">When you dictate a WhatsApp or Telegram message to Gem, Gem opens the chat, presses Send for you and comes back, so your hands stay on the wheel. It does that for a few seconds after a voice request, only in WhatsApp and Telegram. If you set up this unit\'s own phone app in Settings, Gem also reads that app\'s call screen, shows the call in its own look and presses Answer, End and the number keys for you. It reads no other app and keeps nothing.</string>
     <color name="ink">#0B0C0D</color>
     <style name="Theme.Ivi" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/ink</item>

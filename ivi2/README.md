@@ -7,7 +7,8 @@ app's voice, car and device code; the screens are its own. The primary app and i
 
 | | How |
 |---|---|
-| Calls | The app is chosen as Android's phone app. Android then hands it every call (`core/Calls.kt`), so ringing, dialling and talking all show in this look: on its own screen, or as the panel over the app in front. WhatsApp calls come through the same way or through their notification. |
+| Calls, SIM in the unit | The app is chosen as Android's phone app. Android then hands it every call (`core/Calls.kt`), so ringing, dialling and talking all show in this look: on its own screen, or as the panel over the app in front. WhatsApp calls come through the same way or through their notification. |
+| Calls, paired phone | Units with a second Bluetooth chip keep these calls in a phone app of their own; Android never hears of them. This app follows that app's call screen through Android's accessibility access, lays its own screen over it and presses its buttons (`core/UnitPhone.kt`, `core/PhoneScreen.kt`). Calling out types the number into it. |
 | YouTube | YouTube's own search page and its official embedded player (`core/Tube.kt`). The panel beside it is ours. No account or key. |
 | Google Maps | The real Maps app under our rail and panel. The panel reads the next turn and arrival time from Maps' guidance notification (`core/Maps.kt`). |
 | Other apps | Any installed app opens under the rail (`core/Frame.kt`, windows drawn over other apps). |
@@ -21,10 +22,33 @@ Nothing is invented: without a phone line, contacts or a maps app the screen say
 Phone, contacts, microphone, location; phone app; show over other apps; notification access; no battery limit. The
 Settings panel ("Allow everything") goes through them one after another.
 
+## Setting up a unit
+
+1. Install the APK, open Gem IVI, tap **Allow everything** and follow Android's questions. If Android greys out a switch,
+   Settings here says what to tap ("Allow restricted settings").
+2. Settings, **Check this unit** lists what works and what is missing: SIM, paired phone, contacts, internet, YouTube,
+   Google Maps, the CAN adapter. Each line leads to where it is fixed.
+3. Contacts: add the driver's Google account in Android's settings, so "call Mummy" finds a number.
+4. Settings, **Paired phone** (only without a SIM for calls): pair the phone with the unit as usual, turn on Gem IVI
+   under Accessibility, tap **Show Gem how it works** and call that phone once from another one. Gem finds the number
+   keys, Answer and End by itself. Where it can't, it asks to touch them once.
+5. **Send the report** on the check page shares what the unit is and which of its apps handle calls, without names,
+   numbers or messages. It is what is needed to connect to that unit's phone app directly.
+
+## The GT6 (ZXW, Snapdragon 665, Android 13)
+
+Its phone app is `com.szchoiceway.btsuite`; it is recognised by name. Its Bluetooth for calls ("GT6-BT-…") is a separate
+chip, so calls of a paired phone go the way described above. Whether a SIM in the unit can call depends on the unit and the
+SIM; the check page shows it.
+
 ## Limits
 
-- A phone paired by Bluetooth rings here only when the unit hands its calls to Android. Units that keep their
-  Bluetooth phone in an app of their own do not.
+- A paired phone's call that goes on behind another app (Google Maps in front) can't be seen ending. Tapping Phone, or
+  "hang up", brings it back.
+- A phone app that draws its screen as one picture has no names or numbers to read: such a call shows as "Phone call".
+- If a press has no effect, the unit's own call screen is shown instead of ours, so a call can always be taken and ended.
+- The accessibility access reads only the chosen phone app and, for a few seconds after a voice message, WhatsApp and
+  Telegram.
 - Other apps stay whole-screen apps with our rail on top. Putting them *inside* a frame needs the unit maker's signature.
 - YouTube pauses when the car moves and has no signed-in account.
 

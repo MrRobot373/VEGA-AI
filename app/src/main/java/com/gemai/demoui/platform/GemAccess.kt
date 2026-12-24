@@ -17,11 +17,12 @@ import android.view.accessibility.AccessibilityNodeInfo
 class GemAccess : AccessibilityService() {
     private val main = Handler(Looper.getMainLooper())
 
-    override fun onServiceConnected() { instance = this }
-    override fun onDestroy() { if (instance === this) instance = null; super.onDestroy() }
+    override fun onServiceConnected() { instance = this; watch?.on(this) }
+    override fun onDestroy() { if (instance === this) { instance = null; watch?.off() }; super.onDestroy() }
     override fun onInterrupt() = Unit
 
     override fun onAccessibilityEvent(e: AccessibilityEvent?) {
+        if (e != null) watch?.event(e)
         val job = pending ?: return
         if (System.currentTimeMillis() > job.until) { pending = null; return }
         if (e?.packageName?.toString() != job.pkg) return
@@ -57,11 +58,15 @@ class GemAccess : AccessibilityService() {
         return null
     }
 
+    /** A part of the app that follows one other app the driver chose (the second look: the unit's own phone app). */
+    interface Watch { fun on(service: AccessibilityService); fun off(); fun event(e: AccessibilityEvent) }
+
     private data class Job(val pkg: String, val text: String?, val until: Long, val typed: Boolean = false)
 
     companion object {
         @Volatile private var instance: GemAccess? = null
         @Volatile private var pending: Job? = null
+        @Volatile var watch: Watch? = null; set(v) { field = v; instance?.let { v?.on(it) } }
         /** True when the driver has turned the access on. */
         val running: Boolean get() = instance != null
         /** Presses Send in [pkg]'s chat once it opens (typing [text] first when given); gives up after 8 seconds. */

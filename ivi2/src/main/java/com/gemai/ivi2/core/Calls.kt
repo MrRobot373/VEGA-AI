@@ -36,11 +36,12 @@ data class LiveCall(
     val phase: CallPhase,
     /** When it was answered (wall clock), for the timer. */
     val since: Long = 0,
-    /** "WhatsApp" for a call that belongs to another app. */
+    /** "WhatsApp" for a call that belongs to another app, "Phone" for one of the unit's own phone app. */
     val via: String? = null,
     val canHold: Boolean = false,
     val canMerge: Boolean = false,
     val canKeypad: Boolean = true,
+    val canMute: Boolean = true,
     val lines: List<String> = emptyList(),
     /** Why it ended, when that is worth showing ("Busy"). */
     val ended: String = "",
@@ -100,6 +101,7 @@ object Calls {
     private fun lines(): List<PhoneAccountHandle> = runCatching { if (granted(Manifest.permission.READ_PHONE_STATE)) telecom.callCapablePhoneAccounts.orEmpty() else emptyList() }.getOrDefault(emptyList())
     private fun lineName(h: PhoneAccountHandle) = runCatching { telecom.getPhoneAccount(h)?.label?.toString() }.getOrNull()?.takeIf { it.isNotBlank() } ?: "Phone"
     fun hasLine() = lines().isNotEmpty()
+    fun lineNames() = lines().map(::lineName)
 
     // ------------------------------------------------------------------ placing, answering, ending
 
@@ -108,9 +110,12 @@ object Calls {
         val digits = number.filter { it.isDigit() || it in "+*#" }
         if (digits.isEmpty()) return false
         val uri = Uri.fromParts("tel", digits, null)
+        val emergency = runCatching { ctx.getSystemService(android.telephony.TelephonyManager::class.java).isEmergencyNumber(digits) }.getOrDefault(false)
+        // The driver showed Gem the paired phone: calls go out from it, not from a SIM that may be there for data only.
+        val paired = UnitPhone.dials && (ivi.option("callPaired", true) || !hasLine())
+        if (paired && !(emergency && (hasLine() || isPhoneApp())) && UnitPhone.dial(name, number)) return true
         wanted = digits to name
         if (isPhoneApp() || hasLine() && granted(Manifest.permission.CALL_PHONE)) {
-            val emergency = runCatching { ctx.getSystemService(android.telephony.TelephonyManager::class.java).isEmergencyNumber(digits) }.getOrDefault(false)
             if (hasLine() || emergency) return runCatching { telecom.placeCall(uri, Bundle()); true }.getOrDefault(false)
         }
         // Many head units keep their Bluetooth phone in an app of their own that takes the ordinary "call" request.
@@ -124,12 +129,14 @@ object Calls {
 
     fun answer(id: String? = null): Boolean {
         val c = (if (id == null) ringing else live.firstOrNull { it.id == id }) ?: return false
+        if (c.id.startsWith("u:")) return UnitPhone.answer()
         real[c.id]?.let { runCatching { it.answer(VideoProfile.STATE_AUDIO_ONLY) }; return true }
         return Notifications.callAction(answer = true).also { if (it) ivi.back() }
     }
 
     fun end(id: String? = null): Boolean {
         val c = (if (id == null) main else live.firstOrNull { it.id == id }) ?: return false
+        if (c.id.startsWith("u:")) return UnitPhone.end()
         endedByUs += c.id
         val call = real[c.id] ?: return Notifications.callAction(answer = false)
         runCatching { if (c.phase == CallPhase.RINGING) call.reject(false, null) else call.disconnect() }
@@ -138,7 +145,7 @@ object Calls {
     /** Declines with a text message to the caller. */
     fun decline(id: String, text: String) { endedByUs += id; real[id]?.let { runCatching { it.reject(true, text) } } ?: end(id) }
 
-    fun mute(on: Boolean) { runCatching { service?.setMuted(on) } }
+    fun mute(on: Boolean) { if (main?.id?.startsWith("u:") == true) { UnitPhone.mute(); return }; runCatching { service?.setMuted(on) } }
     /** The next place the sound can go: the car's speaker, a paired headset or phone. */
     @Suppress("DEPRECATION") fun nextRoute() {
         val a = audio ?: return
@@ -237,7 +244,7 @@ object Calls {
 
     /** WhatsApp and others that keep their call to themselves still show it as a notification with buttons. */
     fun fromNotification(n: Note) {
-        if (n.kind != Note.Kind.CALL || n.pkg == "com.android.server.telecom" || real.isNotEmpty()) return
+        if (n.kind != Note.Kind.CALL || n.pkg == "com.android.server.telecom" || real.isNotEmpty() || live.any { it.id.startsWith("u:") } || UnitPhone.takes && n.pkg in UnitPhone.learnt?.all.orEmpty()) return
         val titles = n.actions.mapNotNull { it.title?.toString()?.lowercase() }
         val rings = titles.any { t -> ANSWER.any { it in t } }
         val id = "n:" + n.key
@@ -250,10 +257,27 @@ object Calls {
     fun notificationGone(key: String) { if (live.removeAll { it.id == "n:$key" } && live.isEmpty()) ivi.callsOver() }
     private val ANSWER = listOf("answer", "accept", "जवाब", "उठा", "स्वीकार")
 
+    // ------------------------------------------------------------------ calls of the unit's own phone app
+
+    internal val busyWithReal get() = real.isNotEmpty()
+    internal fun fromUnit(c: LiveCall) {
+        val i = live.indexOfFirst { it.id == c.id }; val before = live.getOrNull(i)
+        if (before == c) return
+        if (i >= 0) live[i] = c else live.add(0, c)
+        live.removeAll { it.id.startsWith("n:") }
+        if (c.phase == CallPhase.RINGING && before == null) ivi.ringing(c)
+        if (c.phase != CallPhase.RINGING && (before == null || before.phase == CallPhase.RINGING)) ivi.callStarted()
+    }
+    internal fun unitOver(id: String, why: String) {
+        val i = live.indexOfFirst { it.id == id }; if (i < 0) return
+        live[i] = live[i].copy(phase = CallPhase.ENDED, ended = why)
+        ivi.later(if (why.isEmpty()) 1200 else 3000) { live.removeAll { it.id == id }; if (live.isEmpty()) ivi.callsOver(); loadRecent() }
+    }
+
     // ------------------------------------------------------------------ names and history
 
     private fun same(a: String, b: String): Boolean { val x = a.filter(Char::isDigit); val y = b.filter(Char::isDigit); return x.isNotEmpty() && y.isNotEmpty() && (x == y || x.length >= 7 && y.length >= 7 && x.takeLast(9) == y.takeLast(9)) }
-    private fun byNumber(number: String): String? = number.takeIf { it.isNotBlank() }?.let { n -> ivi.m.contacts.firstOrNull { same(it.number, n) }?.name }
+    internal fun byNumber(number: String): String? = number.takeIf { it.isNotBlank() }?.let { n -> ivi.m.contacts.firstOrNull { same(it.number, n) }?.name }
     private fun appName(pkg: String) = runCatching { ctx.packageManager.let { it.getApplicationLabel(it.getApplicationInfo(pkg, 0)).toString() } }.getOrDefault(pkg.substringAfterLast('.'))
 
     /** The unit's own call history (reloaded after each call). */

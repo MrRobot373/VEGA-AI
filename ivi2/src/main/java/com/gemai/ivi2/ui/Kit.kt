@@ -1,5 +1,7 @@
 package com.gemai.ivi2.ui
 
+import android.accessibilityservice.AccessibilityServiceInfo
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -37,6 +39,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -52,6 +56,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.gemai.ivi2.core.UnitPhone
 import com.gemai.ivi2.R
 import kotlin.math.ceil
 import kotlin.math.min
@@ -85,9 +90,22 @@ fun T(text: String, size: Float = 17f, color: Color = C.t, weight: Int = 400, mo
 
 fun fieldStyle(size: Float = 18f) = TextStyle(color = C.t, fontSize = size.sp, fontFamily = geist)
 
+/**
+ * With any accessibility service on, Compose describes the whole screen for screen readers after every change, on the
+ * thread that draws. While that service is only Gem's own (it reads the unit's phone app, never this one) and nobody has
+ * a screen reader on, there is nothing to describe.
+ */
+@Composable
+fun Modifier.quiet(): Modifier {
+    if (!UnitPhone.allowed) return this
+    val c = LocalContext.current
+    val readers = remember(UnitPhone.allowed) { runCatching { c.getSystemService(AccessibilityManager::class.java).getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK).any { it.resolveInfo?.serviceInfo?.packageName != c.packageName } }.getOrDefault(true) }
+    return if (readers) this else clearAndSetSemantics { }
+}
+
 /** The design's pixels: 720 of them fill the height of the screen, whatever the unit's own density is. */
 @Composable
-fun Stage(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) = BoxWithConstraints(modifier.fillMaxSize()) {
+fun Stage(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) = BoxWithConstraints(modifier.quiet().fillMaxSize()) {
     val k = min(constraints.maxWidth / 1280f, constraints.maxHeight / 720f)
     CompositionLocalProvider(LocalDensity provides Density(k, 1f)) { Box(Modifier.fillMaxSize(), content = content) }
 }

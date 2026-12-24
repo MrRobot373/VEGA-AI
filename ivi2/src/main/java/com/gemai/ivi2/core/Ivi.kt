@@ -78,12 +78,16 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         set(v) {
             if (v == inFront) return
             val wasPlaying = tube.playing
-            inFront = v; if (v) starts++
+            inFront = v; if (v) starts++ else hiddenAt = android.os.SystemClock.elapsedRealtime()
             link.inFront = v
             // Moving the player between this screen and the small window over other apps can pause it: it plays on.
             if (wasPlaying) later(1200) { if (tube.state == Tube.State.PAUSED && Calls.live.isEmpty()) tube.resume() }
         }
     private var inFront by mutableStateOf(false)
+    /** When this screen last went behind another one, and when another app was last opened from here. */
+    internal var hiddenAt = -10_000L; internal var launchedAt = 0L
+    /** All of this app's screens are there to use, in the activity or in front of the unit's own call screen. */
+    private val here get() = visible || UnitPhone.covering
     /** Counts how often this screen came to the front: each time it takes the video player back from the small window. */
     var starts by mutableIntStateOf(0); private set
     /** Over another app: the panel is open, or the rail is tucked away. */
@@ -101,6 +105,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     var typing by mutableStateOf<String?>(null)
     /** Settings shows the messages on the CAN bus. */
     var busOpen by mutableStateOf(false)
+    /** The page of Settings that is open: "phone" (the paired phone), "check" (what works on this unit). */
+    var page by mutableStateOf("")
     /** The window being dragged now: its picture follows the finger, not the motor. */
     var dragging by mutableStateOf<WindowPos?>(null)
     val fog: Boolean get() = m.flag("frontFog") || m.flag("rearFog")
@@ -124,6 +130,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         m = Cockpit(app)
         m.shell = this
         Calls.attach(this)
+        UnitPhone.attach(this)
         m.playing = false           // the shared player starts with the primary look's sample song "on"
         if (!option("outsideSet", false)) { m.vehicle.setOutsideTemp(31f); keep("outsideSet", true) }
         Notifications.tap = { maps.read(it) }
@@ -175,17 +182,19 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     /** A tap on the rail or the app grid. */
     fun open(t: Tab) {
         touched()
-        if (!visible) { over(t); return }
+        if (!here) { over(t); return }
         if (t == Tab.MAP) { tab = Tab.MAP; if (maps.installed) maps.open(); return }
         if (t == Tab.MEDIA && tab == Tab.MEDIA) wide = !wide && tube.onScreen else wide = false
         tab = t; shot = shotFor(t)
         if (t == Tab.PHONE) Calls.loadRecent()
+        if (t == Tab.SETTINGS) page = ""
     }
 
     /** The same tap while another app is in front: Car goes home, Map opens the map, the rest open over the app. */
     private fun over(t: Tab) {
         when {
             t == Tab.CAR -> back(Tab.CAR)
+            t == Tab.PHONE && Calls.live.any { it.id.startsWith("u:") } -> { tab = t; UnitPhone.returnTo() }
             t == Tab.MAP && frontApp != Maps.PKG && maps.installed -> { tab = Tab.MAP; maps.open() }
             tab == t && panelOpen -> panelOpen = false
             else -> { tab = t; shot = shotFor(t); panelOpen = true; if (t == Tab.PHONE) Calls.loadRecent() }
@@ -196,22 +205,23 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     fun touched() { settleJob?.cancel(); before = null; shown = null; closeSoon?.cancel() }
 
     /** Starts typing something ("contact", "tube", "place", "home", …) on this app's own screen, where there is a keyboard. */
-    fun type(what: String) { touched(); if (!visible) back(tab); typing = what }
+    fun type(what: String) { touched(); if (!visible) back(tab, really = true); typing = what }
     /** Asks Android for one thing from the set-up list; needs this app's screen. */
     var asking by mutableStateOf<Setup.Need?>(null)
-    fun askFor(n: Setup.Need) { if (!visible) back(); asking = n }
+    fun askFor(n: Setup.Need) { if (!visible) back(really = true); asking = n }
 
     /** Brings this app's screen to the front. */
-    fun back(t: Tab? = null) {
+    fun back(t: Tab? = null, really: Boolean = false) {
         if (t != null) { tab = t; shot = shotFor(t); if (t != Tab.MEDIA) wide = false }
         panelOpen = false; frontApp = null
-        if (visible) return
+        if (visible || UnitPhone.covering && !really) return
         runCatching { app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
     }
     fun front(t: Tab) { touched(); back(t) }
 
     /** Opens another app under the rail. */
     fun launch(i: Intent): Boolean {
+        launchedAt = android.os.SystemClock.elapsedRealtime(); UnitPhone.stepAside()
         val pkg = i.`package` ?: i.component?.packageName ?: i.resolveActivity(app.packageManager)?.packageName
         return runCatching { app.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)); true }.getOrDefault(false).also {
             if (it) { frontApp = pkg; panelOpen = pkg == Maps.PKG; if (pkg == Maps.PKG) { tab = Tab.MAP; collapse(9000) } }
@@ -258,7 +268,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
 
     override fun call(name: String, number: String): Boolean {
         if (Calls.place(name, number)) { tab = Tab.PHONE; return true }
-        tell(if (Calls.isPhoneApp()) "No SIM or paired phone line on this unit" else "Allow calls in Settings on this screen first")
+        tell(if (UnitPhone.learnt == null && UnitPhone.candidates().isNotEmpty()) "Set up the paired phone in Settings first" else if (Calls.isPhoneApp()) "No SIM or paired phone line on this unit" else "Allow calls in Settings on this screen first")
         return false
     }
     override fun answer(): Boolean = Calls.answer()

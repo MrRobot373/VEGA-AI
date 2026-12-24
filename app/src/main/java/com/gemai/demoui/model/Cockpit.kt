@@ -677,9 +677,11 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun refreshDevice() {
         loadLocalMusic()
         viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+            // The people first: "call Mummy" doesn't wait for a slow calendar.
             val c = com.gemai.demoui.platform.Contacts.load(getApplication())
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { contacts = c }
             val e = com.gemai.demoui.platform.Agenda.upcoming(getApplication())
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { contacts = c; events = e }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { events = e }
         }
     }
 

@@ -98,8 +98,8 @@ fun ColumnScope.CallPanel(ivi: Ivi, c: LiveCall) {
         if (c.phase == CallPhase.CHOOSE_LINE) Column(Modifier, Arrangement.spacedBy(8.dp)) { c.lines.forEachIndexed { i, l -> Item(l, icon = "phone") { Calls.chooseLine(c.id, i) } } }
         for (o in others) Item(o.name, if (o.phase == CallPhase.HELD) "On hold, tap to switch" else "Also on the line", "phone", height = 54.dp) { Calls.swap() }
         if (c.phase in setOf(CallPhase.TALKING, CallPhase.HELD, CallPhase.DIALLING)) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
-            Big("mic-off", "Mute", Calls.muted, Modifier.weight(1f)) { Calls.mute(!Calls.muted) }
-            Big(if (Calls.routeName == "Bluetooth") "bluetooth" else "volume-2", Calls.routeName, false, Modifier.weight(1f)) { Calls.nextRoute() }
+            if (c.canMute) Big("mic-off", "Mute", Calls.muted, Modifier.weight(1f)) { Calls.mute(!Calls.muted) }
+            if (c.via != "Phone") Big(if (Calls.routeName == "Bluetooth") "bluetooth" else "volume-2", Calls.routeName, false, Modifier.weight(1f)) { Calls.nextRoute() }
             if (c.canMerge) Big("merge", "Join", false, Modifier.weight(1f)) { Calls.merge(c.id) }
             else if (c.canHold) Big("pause", "Hold", c.phase == CallPhase.HELD, Modifier.weight(1f)) { Calls.hold(c.id) }
             if (c.canKeypad) Big("grid-3x3", "Keys", false, Modifier.weight(1f)) { keys = true }
