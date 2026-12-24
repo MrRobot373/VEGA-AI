@@ -2050,7 +2050,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     private val EMERGENCY_LIGHTS = Regex(Text.pattern("(?:\\bemergency|इमरजेंसी|इमर्जेंसी|इमरजेन्सी)\\s+(?:wal[aei] )?(?:blink\\w*|indicators?|flash\\w*|lights?|batti|ब्लिंकर|इंडिकेटर|फ्लैशर|लाइट|बत्ती)"), RegexOption.IGNORE_CASE)
     /** "Meri khidki kholo aur mummy ko call karo": something for the car, then a call. */
-    private val THEN_CALL = Regex(Text.pattern("(.{6,60}?) (?:aur|and|phir|then|और|फिर) ((?:\\S+ ){1,3}(?:ko |को )(?:call|phone|कॉल|फोन)\\b?.*|(?:call|phone|ring) .+)"), RegexOption.IGNORE_CASE)
+    private val THEN_CALL = Regex(Text.pattern("(.{6,60}?) (?:aur|and|phir|then|और|फिर) ((?:\\S+ ){1,3}(?:ko |को )(?:call|phone|कॉल|फोन).*|(?:call|phone|ring) .+)"), RegexOption.IGNORE_CASE)
     private fun thenCall(raw: String): Parse? {
         val m = THEN_CALL.matchEntire(raw.trim().trimEnd('.', '!', '।')) ?: return null
         val a = nlu.parse(m.groupValues[1]); val b = nlu.parse(m.groupValues[2])

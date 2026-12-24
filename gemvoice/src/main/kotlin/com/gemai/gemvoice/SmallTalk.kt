@@ -150,7 +150,7 @@ internal object SmallTalk {
         val (a, b) = q; val hindiPercent = re("\\bk[ai] \\S+ (?:percent|pratishat|%)|का \\S+ (?:परसेंट|प्रतिशत|%)").containsMatchIn(f)
         val bare = f.trim().trimEnd('?', '.').split(' ').size <= 5
         val (r, en, hi) = when {
-            re("(?:percent|%|pratishat|परसेंट|प्रतिशत) (?:of|ka|का)\\b?").containsMatchIn(f) -> Triple(a * b / 100, "${n(a)} percent of ${n(b)} is", "${n(b)} का ${n(a)} प्रतिशत")
+            re("(?:percent|%|pratishat|परसेंट|प्रतिशत) (?:of|ka|का)").containsMatchIn(f) -> Triple(a * b / 100, "${n(a)} percent of ${n(b)} is", "${n(b)} का ${n(a)} प्रतिशत")
             hindiPercent -> Triple(b * a / 100, "${n(b)} percent of ${n(a)} is", "${n(a)} का ${n(b)} प्रतिशत")
             !SUM_ASKED.containsMatchIn(f) && !bare -> return null
             re("\\b(?:times|into|multiplied by|multiply|guna|gune|x)\\b|\\d ?[x*×] ?\\d|गुना|गुणा").containsMatchIn(f) -> Triple(a * b, "${n(a)} times ${n(b)} is", "${n(a)} गुना ${n(b)} होता है")
