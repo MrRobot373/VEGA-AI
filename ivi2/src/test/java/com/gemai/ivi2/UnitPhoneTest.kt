@@ -168,13 +168,42 @@ class UnitPhoneTest {
         unit(Style.PLAIN); f.caller = "Raj" to "98111 22233"; f.rings(); moved(); val id = Calls.ringing!!.id; assertEquals("98111 22233", Calls.ringing!!.number)
         f.blank = true; moved(); pass(900); f.blank = false; f.screen = "talk"; f.seconds = 1; moved()
         assertEquals("one call, not two", listOf(id), Calls.live.map { it.id }); assertEquals(CallPhase.TALKING, Calls.main!!.phase)
-        f.blank = true; pass(1200); assertEquals("not yet", CallPhase.TALKING, Calls.main!!.phase); pass(3800); assertTrue("nothing there for a while: over", Calls.live.isEmpty())
+        f.blank = true; pass(1200); assertTrue(UnitPhone.covering); pass(2500); assertFalse("the driver sees for themselves", UnitPhone.covering); assertEquals("not called over", CallPhase.TALKING, Calls.main!!.phase)
+        f.blank = false; pass(900); assertTrue(UnitPhone.covering); f.screen = "home"; pass(3500); assertTrue(Calls.live.isEmpty())
     }
 
     @Test fun `a phone app that doesn't answer for a while keeps its call`() {
         unit(Style.PLAIN); f.rings(); moved(); ivi.answer(); pass(900); assertEquals(CallPhase.TALKING, Calls.main!!.phase); val id = Calls.main!!.id
         f.mute = true; pass(9000); assertEquals("still the call", CallPhase.TALKING, Calls.main!!.phase); f.mute = false; pass(900); assertEquals(id, Calls.main!!.id)
         f.screen = "home"; pass(3500); assertTrue(Calls.live.isEmpty())
+    }
+
+    @Test fun `a call is never called over while it goes on`() {
+        // Just when the driver wants to hang up the phone app can't be read: the button is pressed where it was.
+        unit(Style.PLAIN); f.rings(); moved(); ivi.answer(); pass(900); f.mute = true; pass(700)
+        ivi.hangUp(); pass(6000); assertEquals("pressed all the same", 1, f.ended); f.mute = false; pass(3500); assertTrue(Calls.live.isEmpty())
+        // And when even that has no effect, the call stays on the screen, on the unit's own.
+        unit(Style.PLAIN); f.rings(); moved(); ivi.answer(); pass(900); f.mute = true; f.deaf = true; pass(700)
+        ivi.hangUp(); pass(16_000); assertEquals("talk", f.screen); assertEquals(CallPhase.TALKING, Calls.main!!.phase); assertFalse(UnitPhone.covering)
+    }
+
+    @Test fun `the call window closes and this screen is back`() {
+        unit(Style.PLAIN); f.rings(); moved(); ivi.answer(); pass(1000); ivi.hangUp(); f.open = false; ivi.visible = true; pass(4500)
+        assertTrue("over, not hidden behind us", Calls.live.isEmpty())
+        // The same when the other side hangs up.
+        ivi.visible = false; f.rings(); moved(); ivi.answer(); pass(1000); f.open = false; ivi.visible = true; pass(5000); assertTrue(Calls.live.isEmpty())
+    }
+
+    @Test fun `the driver goes home during a call`() {
+        unit(Style.PLAIN); f.rings(); moved(); ivi.answer(); pass(1000)
+        UnitPhone.stepAside(); ivi.back(Tab.CAR); f.open = false; ivi.visible = true; pass(5000); assertEquals("goes on", CallPhase.TALKING, Calls.main!!.phase)
+    }
+
+    @Test fun `another app is never touched in its place`() {
+        unit(Style.PLAIN); f.rings(); moved(); ivi.answer(); pass(1000)
+        ivi.launchedAt = android.os.SystemClock.elapsedRealtime() + 10; UnitPhone.stepAside(); f.open = false; pass(2000)
+        val h = object : UnitPhone.Hands by f { override fun open(pkg: String) = false }; UnitPhone.with(h, scope); val n = f.presses + f.taps
+        ivi.hangUp(); pass(1500); assertEquals("maps lies there", n, f.presses + f.taps); assertEquals(CallPhase.TALKING, Calls.main!!.phase); assertTrue(ivi.notice!!.contains("unit's own screen"))
     }
 
     @Test fun `opening the phone app is no call`() {

@@ -44,7 +44,7 @@ class MainActivity : ComponentActivity() {
     private fun take(i: Intent?) {
         i ?: return
         if (i.action == Intent.ACTION_DIAL || i.action == Intent.ACTION_VIEW && i.data?.scheme == "tel") { ivi.open(Tab.PHONE); ivi.phonePage = 2; ivi.dialled = i.data?.schemeSpecificPart.orEmpty().filter { it.isDigit() || it in "+*#" } }
-        else if (i.hasCategory(Intent.CATEGORY_HOME)) ivi.back()
+        else if (i.hasCategory(Intent.CATEGORY_HOME)) { ivi.launchedAt = android.os.SystemClock.elapsedRealtime(); ivi.back() }
         // Android opens this screen when a CAN adapter is plugged in, and with that allows its use.
         else if (i.action == android.hardware.usb.UsbManager.ACTION_USB_DEVICE_ATTACHED) ivi.link.look(ask = true)
     }

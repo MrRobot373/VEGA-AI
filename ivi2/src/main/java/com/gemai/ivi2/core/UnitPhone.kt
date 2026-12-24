@@ -118,6 +118,8 @@ object UnitPhone : GemAccess.Watch {
 
     private class Now(val id: String) {
         var name = ""; var number = ""; var phase = CallPhase.RINGING; var since = 0L; var placed = false; var answered = false
+        /** Its buttons as last seen, for when the screen can't be read at the moment they are needed. */
+        var answer: Seen? = null; var end: Seen? = null
         var seenAt = 0L; var missed = 0; val began = SystemClock.elapsedRealtime(); var ours = false; var over: String? = null
     }
     private var call: Now? = null
@@ -130,6 +132,8 @@ object UnitPhone : GemAccess.Watch {
     /** Keeps the cover up while a number is being dialled. */
     private var curtain = false
     private var last: Reading? = null
+    /** The phone app shows its ordinary screen, or no window at all: there is no call. Not being able to read it is not that. */
+    private var gone = false
 
     private suspend fun looks() = learnt?.let { l -> hands?.look(l.all) }.orEmpty()
     /** One look at a time, so that an older one never comes in after a newer one. */
@@ -142,25 +146,29 @@ object UnitPhone : GemAccess.Watch {
         val hit = all.map { it to PhoneScreen.read(it, l) }.firstOrNull { it.second.phase != null }
         val now = SystemClock.elapsedRealtime(); val clock = System.currentTimeMillis()
         if (hit == null) {
-            last = null
+            last = null; gone = all.isEmpty() || all.any { ordinary(l, it) }
             val c = call ?: return null
             if (curtain) return null
-            // Another app was put in front of the call: it goes on, only out of sight.
-            val behind = all.isEmpty() && (ivi.visible || ivi.launchedAt > c.seenAt)
+            // The driver put this screen or another app in front of the call: it goes on, only out of sight. When this
+            // screen comes back by itself, that is because the phone app closed its own.
+            val behind = all.isEmpty() && ivi.launchedAt > c.seenAt
             if (behind) { covering = false; return null }
-            // Its ordinary screen is back, twice in a row: the call is over. A screen with nothing on it may only be
-            // drawing itself anew, which takes a moment longer to believe.
-            // One that doesn't answer at the moment says nothing at all; only after long it is given up.
-            val ordinary = all.any { ordinary(l, it) }; val mute = !ordinary && all.any { it.pkg.isEmpty() }
-            if (++c.missed >= 2 && now - maxOf(c.seenAt, c.began) > (if (ordinary) 500 else if (mute) 20_000 else 1800 * minOf(slow, 4))) finish()
+            val since = (now - maxOf(c.seenAt, c.began)) / minOf(slow, 4)
+            if (++c.missed < 2) return null
+            // Its ordinary screen is back, or its window is closed: the call is over. Nobody is told so for any other
+            // reason, as the other side may still be listening.
+            if (gone) { if (since > (if (all.isEmpty()) 1800 else 500)) finish() }
+            // It is there but can't be read (it draws itself anew, is too busy, or shows something else): the driver
+            // soon sees it as it is. Read again, it is covered again.
+            else { if (since > 2500) covering = false; if (since > 40_000) finish() }
             return null
         }
-        val (look, r) = hit; last = r
+        val (look, r) = hit; last = r; gone = false
         val c = call ?: Now("u:${++count}").also { n ->
             if (!l.takes || Calls.busyWithReal) return r
             call = n; n.ours = ivi.visible || now - ivi.hiddenAt < 4000; n.over = ivi.frontApp; aside = false; stuck = false; watch()
         }
-        c.seenAt = now; c.missed = 0
+        c.seenAt = now; c.missed = 0; r.answer?.let { c.answer = it }; r.end?.let { c.end = it }
         c.phase = when {
             r.unsure -> if (c.answered) CallPhase.TALKING else if (c.placed) CallPhase.DIALLING else CallPhase.RINGING
             // Without a clock on the screen there is no telling whether the other side picked up: "Calling" for a while.
@@ -202,7 +210,12 @@ object UnitPhone : GemAccess.Watch {
     private val slow: Int by lazy { runCatching { Class.forName("android.os.SystemProperties").getMethod("getInt", String::class.java, Int::class.javaPrimitiveType).invoke(null, "ro.hw_timeout_multiplier", 1) as Int }.getOrDefault(1).coerceIn(1, 10) }
     private suspend fun until(limit: Long, test: suspend () -> Boolean): Boolean { val end = SystemClock.elapsedRealtime() + limit * slow; while (SystemClock.elapsedRealtime() < end) { if (test()) return true; delay(150) }; return test() }
     /** Brings the phone app back to the front to press something in it. */
-    private suspend fun summon(): Boolean { val l = learnt ?: return false; if (looks().none { it.pkg.isNotEmpty() }) { aside = false; ivi.launchedAt = 0; if (hands?.open(l.pkg) != true) return false }; return until(4000) { see() != null } }
+    private suspend fun summon(): Boolean {
+        val l = learnt ?: return false
+        if (looks().any { it.pkg.isNotEmpty() }) return until(4000) { see() != null }
+        aside = false; curtain = true       // until it is there, nothing on the screen says anything about the call
+        try { if (hands?.open(l.pkg) != true) return false; ivi.launchedAt = 0; return until(4000) { see() != null } } finally { curtain = false }
+    }
 
     fun answer(): Boolean = act(true)
     fun end(): Boolean = act(false)
@@ -211,11 +224,13 @@ object UnitPhone : GemAccess.Watch {
         working?.cancel()
         working = scope.launch {
             curtain = false
-            if (see() == null && !summon()) { finish(); return@launch }
-            fun done() = call !== c || (if (answer) last?.phase.let { it != null && (it != CallPhase.RINGING) } else last == null)
-            for (way in 0..1) {
-                val b = last?.let { if (answer) it.answer else it.end }; val s = if (answer) learnt?.answer else learnt?.end
-                val ok = if (way == 0 && b != null) h.press(b) else touch(b, s)
+            if (see() == null) { summon(); if (call !== c) return@launch; if (gone && looks().isNotEmpty()) { finish(); return@launch } }
+            // Never a touch into another app: only while the phone app's window is there.
+            val there = last != null || looks().isNotEmpty()
+            fun done() = call !== c || (if (answer) last?.phase.let { it != null && it != CallPhase.RINGING } else gone)
+            if (there) for (way in 0..1) {
+                val b = if (answer) last?.answer ?: c.answer else last?.end ?: c.end; val s = if (answer) learnt?.answer else learnt?.end
+                val ok = way == 0 && b != null && h.press(b) || touch(b, s)
                 if (ok) { if (answer) c.answered = true; if (last?.unsure == true && answer) { see(); return@launch }; if (until(2400) { see(); done() }) return@launch }
             }
             // It didn't work: hand the unit's own screen to the driver.

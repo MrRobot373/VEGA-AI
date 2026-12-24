@@ -46,7 +46,9 @@ SIM; the check page shows it.
 - A paired phone's call that goes on behind another app (Google Maps in front) can't be seen ending. Tapping Phone, or
   "hang up", brings it back.
 - A phone app that draws its screen as one picture has no names or numbers to read: such a call shows as "Phone call".
-- If a press has no effect, the unit's own call screen is shown instead of ours, so a call can always be taken and ended.
+- A call only counts as over when the phone app shows its ordinary page or closes its call window. If it can't be read, or
+  a press has no effect, the unit's own call screen is shown instead of ours: nobody is told a call is over while the other
+  side may still be listening.
 - The accessibility access reads only the chosen phone app and, for a few seconds after a voice message, WhatsApp and
   Telegram.
 - Other apps stay whole-screen apps with our rail on top. Putting them *inside* a frame needs the unit maker's signature.

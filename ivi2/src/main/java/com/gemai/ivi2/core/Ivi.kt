@@ -215,6 +215,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         if (t != null) { tab = t; shot = shotFor(t); if (t != Tab.MEDIA) wide = false }
         panelOpen = false; frontApp = null
         if (visible || UnitPhone.covering && !really) return
+        launchedAt = android.os.SystemClock.elapsedRealtime()
         runCatching { app.startActivity(Intent(app, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
     }
     fun front(t: Tab) { touched(); back(t) }
