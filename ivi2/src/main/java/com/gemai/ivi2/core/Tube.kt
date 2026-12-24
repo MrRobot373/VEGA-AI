@@ -32,7 +32,7 @@ import org.json.JSONObject
 @SuppressLint("SetJavaScriptEnabled")
 class Tube(private val ivi: Ivi) {
     data class Video(val id: String, val title: String, val by: String, val length: String)
-    enum class State { OFF, SEARCHING, RESULTS, LOADING, PLAYING, PAUSED, ENDED, NOTHING, OFFLINE, FAILED }
+    enum class State { OFF, SEARCHING, RESULTS, LOADING, PLAYING, PAUSED, ENDED, NOTHING, OFFLINE, FAILED, STOPPED }
 
     var state by mutableStateOf(State.OFF); private set
     var query by mutableStateOf(""); private set
@@ -56,7 +56,8 @@ class Tube(private val ivi: Ivi) {
     // ------------------------------------------------------------------ search
 
     /** Finds [what]; with [play] the best match starts by itself. */
-    fun search(what: String, play: Boolean) {
+    fun search(what: String, play: Boolean) = search(what, play, again = false)
+    private fun search(what: String, play: Boolean, again: Boolean) {
         val q = what.trim(); if (q.isEmpty() || !available) return
         query = q; results = emptyList(); index = -1; pos = 0f; duration = 0f; skipped = 0
         state = State.SEARCHING
@@ -65,7 +66,16 @@ class Tube(private val ivi: Ivi) {
         val w = finder ?: web().also { finder = it; it.settings.loadsImagesAutomatically = false; it.settings.mediaPlaybackRequiresUserGesture = true }
         w.webViewClient = object : WebViewClient() {
             override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) { if (request.isForMainFrame && no == searchNo && state == State.SEARCHING) state = State.OFFLINE }
+            /** Android ended the web page's own process (it crashed, or memory ran short). Unanswered, that would end this whole app. */
+            override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean {
+                if (finder === view) finder = null
+                view.destroy()
+                if (no == searchNo && state == State.SEARCHING) ivi.later(400) { if (no == searchNo && state == State.SEARCHING) { if (again) state = State.STOPPED else search(q, play, again = true) } }
+                return true
+            }
         }
+        // A page that hangs doesn't answer at all, not even that it has nothing yet.
+        ivi.later(PATIENCE + 3000) { if (no == searchNo && state == State.SEARCHING) state = State.STOPPED }
         w.loadUrl("https://m.youtube.com/results?search_query=" + Uri.encode(q))
         poll(no, w, play, SystemClock.elapsedRealtime())
     }
@@ -73,7 +83,7 @@ class Tube(private val ivi: Ivi) {
     /** The results page carries its list as data; it is read as soon as it is there, then the page is dropped. */
     private fun poll(no: Int, w: WebView, play: Boolean, began: Long) {
         ivi.later(250) {
-            if (no != searchNo || state != State.SEARCHING) return@later
+            if (no != searchNo || state != State.SEARCHING || finder !== w) return@later
             w.evaluateJavascript(READ) { raw ->
                 if (no != searchNo || state != State.SEARCHING) return@evaluateJavascript
                 val list = parse(raw)
@@ -84,7 +94,7 @@ class Tube(private val ivi: Ivi) {
                         loadCovers(list)
                         if (play) play(0)
                     }
-                    SystemClock.elapsedRealtime() - began > 15_000 -> state = State.NOTHING
+                    SystemClock.elapsedRealtime() - began > PATIENCE -> state = State.NOTHING
                     else -> poll(no, w, play, began)
                 }
             }
@@ -105,19 +115,36 @@ class Tube(private val ivi: Ivi) {
 
     private val holder = MutableContextWrapper(ivi.app)
     /** The one player; it moves between this app's screen and the small window over other apps without stopping. */
-    val player: WebView by lazy {
-        web().apply {
+    val player: WebView get() = shown ?: make().also { shown = it }
+    private var shown: WebView? = null
+    /** Counts the players made: after Android has ended one, the screen shows the new one. */
+    var made by mutableIntStateOf(0); private set
+    private var lostAt = Long.MIN_VALUE / 2
+    private fun make(): WebView {
+        return web().apply {
             settings.mediaPlaybackRequiresUserGesture = false
             addJavascriptInterface(Bridge(), "gem")
             webViewClient = object : WebViewClient() {
                 // Links inside the player (channel, "watch on YouTube") stay out of this small window.
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = request.isForMainFrame
                 override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) { if (request.url.toString().contains("iframe_api") && onScreen) state = State.OFFLINE }
-                override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail) = true.also { state = State.FAILED }
+                override fun onRenderProcessGone(view: WebView, detail: android.webkit.RenderProcessGoneDetail): Boolean { lost(view); return true }
             }
             webChromeClient = WebChromeClient()
         }
     }
+    /** The player's process is gone: a new player goes on where it was, unless that has just happened already. */
+    private fun lost(view: WebView) {
+        if (shown === view) shown = null
+        playerReady = false; (view.parent as? ViewGroup)?.removeView(view); view.destroy(); made++
+        if (!onScreen) return
+        val now = SystemClock.elapsedRealtime(); val twice = now - lostAt < 60_000; lostAt = now
+        if (twice || state == State.PAUSED || state == State.ENDED) { state = State.STOPPED; return }
+        val at = pos; val no = searchNo
+        ivi.later(400) { if (no == searchNo && onScreen) { resumeAt = at; play(index) } }
+    }
+    private var resumeAt = 0f
+
     private fun web() = WebView(holder).apply {
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
@@ -150,7 +177,7 @@ class Tube(private val ivi: Ivi) {
         @JavascriptInterface fun ready() = ivi.ui { playerReady = true }
         @JavascriptInterface fun state(s: Int) = ivi.ui {
             when (s) {
-                1 -> { state = State.PLAYING; skipped = 0 }
+                1 -> { state = State.PLAYING; skipped = 0; if (resumeAt > 5f) seek(resumeAt); resumeAt = 0f }
                 2 -> if (state != State.SEARCHING) state = State.PAUSED
                 0 -> if (!next()) state = State.ENDED
                 3 -> if (state != State.PLAYING && state != State.SEARCHING) state = State.LOADING
@@ -162,6 +189,8 @@ class Tube(private val ivi: Ivi) {
     }
 
     companion object {
+        /** How long YouTube's page may take. A slow unit needs its time; the driver needs an answer. */
+        internal const val PATIENCE = 20_000L
         /** The size YouTube asks for at least is 200 x 200, and nothing may cover the player. */
         private const val PAGE = """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
 <style>html,body,#p{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head><body><div id="p"></div><script>

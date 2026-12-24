@@ -49,7 +49,7 @@ fun Cover(art: ImageBitmap?, w: Dp, h: Dp, icon: String = "music", radius: Dp = 
 @Composable
 fun ColumnScope.MediaPanel(ivi: Ivi) {
     val n = ivi.now; val tube = ivi.tube
-    val searching = tube.state in setOf(Tube.State.SEARCHING, Tube.State.RESULTS, Tube.State.NOTHING, Tube.State.OFFLINE, Tube.State.FAILED)
+    val searching = tube.state in setOf(Tube.State.SEARCHING, Tube.State.RESULTS, Tube.State.NOTHING, Tube.State.OFFLINE, Tube.State.FAILED, Tube.State.STOPPED)
     Head(if (searching) "YouTube" else n.source.ifEmpty { "Media" }) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (tube.state != Tube.State.OFF) {
@@ -64,6 +64,7 @@ fun ColumnScope.MediaPanel(ivi: Ivi) {
             Tube.State.SEARCHING -> Empty("Searching YouTube")
             Tube.State.OFFLINE -> Empty("No internet connection, so YouTube can't open", "Try again") { tube.search(tube.query, true) }
             Tube.State.FAILED -> Empty("This video can't be shown outside YouTube", "Search again") { ivi.type("tube") }
+            Tube.State.STOPPED -> Empty("YouTube stopped working", "Try again") { tube.search(tube.query, true) }
             Tube.State.NOTHING -> Empty("Nothing came back from YouTube", "Try again") { tube.search(tube.query, true) }
             else -> Results(ivi)
         }

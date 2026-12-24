@@ -78,7 +78,7 @@ private fun BoxScope.Video(ivi: Ivi, main: Boolean) {
     val x by animateDpAsState(if (small) 40.dp else if (ivi.wide) 22.dp else 22.dp, tween(320), label = "x")
     val y by animateDpAsState(if (small) 420.dp else if (ivi.wide) 36.dp else 84.dp, tween(320), label = "y")
     Box(Modifier.offset(x, y).size(w, w * 9 / 16).clip(RoundedCornerShape(if (small) 16.dp else 22.dp))) {
-        androidx.compose.runtime.key(ivi.starts) { AndroidView({ tube.detached() }, Modifier.fillMaxSize()) }
+        androidx.compose.runtime.key(ivi.starts, tube.made) { AndroidView({ tube.detached() }, Modifier.fillMaxSize()) }
         if (small) Box(Modifier.fillMaxSize().tap("Show the video") { ivi.open(Tab.MEDIA) })
     }
 }
