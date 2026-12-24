@@ -37,7 +37,7 @@ private enum class Style { PLAIN, CHINESE, BOTH_ALWAYS, DRAWN, WORDLESS }
 /** A phone app as units have them, with a paired phone behind it. */
 private class FakePhone(val style: Style) : UnitPhone.Hands {
     var screen = "home"; var open = false; var typed = ""; var caller = "Mummy" to "9800000001"; var seconds = 0
-    var blank = false; var deaf = false; var padHidden = false; val called = mutableListOf<String>(); var answered = 0; var ended = 0; var presses = 0; var taps = 0
+    var blank = false; var mute = false; var deaf = false; var padHidden = false; val called = mutableListOf<String>(); var answered = 0; var ended = 0; var presses = 0; var taps = 0
     override val size = 1280 to 720
 
     private fun b(text: String, id: String, x: Int, y: Int, w: Int = 100, h: Int = 80, press: Boolean = true) = Seen(text, if (id.isEmpty() || style == Style.WORDLESS && press) "" else "$PKG:id/$id", x - w / 2, y - h / 2, x + w / 2, y + h / 2, press)
@@ -54,7 +54,7 @@ private class FakePhone(val style: Style) : UnitPhone.Hands {
             else -> listOf(b(caller.first, "tv_name", 640, 200, 400, 70, press = false), b(caller.second, "tv_number", 640, 270, 300, 40, press = false), b(if (screen == "dial") (if (zh) "正在呼叫" else "Calling...") else "%02d:%02d".format(seconds / 60, seconds % 60), "tv_state", 640, 320, 300, 30, press = false), red) + (if (style == Style.BOTH_ALWAYS) listOf(green) else emptyList()) + b(if (zh) "静音" else "Mute", "btn_mute", 700, 600)
         }
     }
-    override suspend fun look(pkgs: Set<String>?): List<Look> = if (!open || pkgs != null && PKG !in pkgs) emptyList() else listOf(Look(PKG, if (screen == "home") "MainActivity" else "CallActivity", 1280, 720, if (style == Style.DRAWN || blank) emptyList() else all()))
+    override suspend fun look(pkgs: Set<String>?): List<Look> = if (mute) listOf(Look("", "", 1280, 720, emptyList())) else if (!open || pkgs != null && PKG !in pkgs) emptyList() else listOf(Look(PKG, if (screen == "home") "MainActivity" else "CallActivity", 1280, 720, if (style == Style.DRAWN || blank) emptyList() else all()))
     private fun hit(i: Seen?): Boolean {
         i ?: return false; if (deaf) return true
         when (i.id.substringAfterLast('/')) {
@@ -169,6 +169,12 @@ class UnitPhoneTest {
         f.blank = true; moved(); pass(900); f.blank = false; f.screen = "talk"; f.seconds = 1; moved()
         assertEquals("one call, not two", listOf(id), Calls.live.map { it.id }); assertEquals(CallPhase.TALKING, Calls.main!!.phase)
         f.blank = true; pass(1200); assertEquals("not yet", CallPhase.TALKING, Calls.main!!.phase); pass(3800); assertTrue("nothing there for a while: over", Calls.live.isEmpty())
+    }
+
+    @Test fun `a phone app that doesn't answer for a while keeps its call`() {
+        unit(Style.PLAIN); f.rings(); moved(); ivi.answer(); pass(900); assertEquals(CallPhase.TALKING, Calls.main!!.phase); val id = Calls.main!!.id
+        f.mute = true; pass(9000); assertEquals("still the call", CallPhase.TALKING, Calls.main!!.phase); f.mute = false; pass(900); assertEquals(id, Calls.main!!.id)
+        f.screen = "home"; pass(3500); assertTrue(Calls.live.isEmpty())
     }
 
     @Test fun `opening the phone app is no call`() {

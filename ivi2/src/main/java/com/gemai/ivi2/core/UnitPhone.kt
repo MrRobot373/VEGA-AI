@@ -150,8 +150,9 @@ object UnitPhone : GemAccess.Watch {
             if (behind) { covering = false; return null }
             // Its ordinary screen is back, twice in a row: the call is over. A screen with nothing on it may only be
             // drawing itself anew, which takes a moment longer to believe.
-            val ordinary = all.any { k -> k.items.isNotEmpty() && l.idle.count { it in k.keys } * 2 > l.idle.size }
-            if (++c.missed >= 2 && now - maxOf(c.seenAt, c.began) > (if (ordinary) 500 else 1800 * minOf(slow, 4))) finish()
+            // One that doesn't answer at the moment says nothing at all; only after long it is given up.
+            val ordinary = all.any { ordinary(l, it) }; val mute = !ordinary && all.any { it.pkg.isEmpty() }
+            if (++c.missed >= 2 && now - maxOf(c.seenAt, c.began) > (if (ordinary) 500 else if (mute) 20_000 else 1800 * minOf(slow, 4))) finish()
             return null
         }
         val (look, r) = hit; last = r
@@ -174,6 +175,8 @@ object UnitPhone : GemAccess.Watch {
         return r
     }
 
+    /** What the phone app shows without a call. */
+    private fun ordinary(l: Learnt, k: Look): Boolean { val keys = k.keys; return (k.items.isNotEmpty() || l.idle.size <= 1) && l.idle.count { it in keys } * 2 > l.idle.size }
     private fun watch() { watching?.cancel(); watching = scope.launch { while (call != null) { delay(650); see() } } }
 
     private fun finish(why: String = "") {
@@ -184,7 +187,9 @@ object UnitPhone : GemAccess.Watch {
         scope.launch {
             delay(if (why.isEmpty()) 900 else 1800)
             if (call != null) return@launch
-            if (looks().isNotEmpty() && !ivi.visible && !stuck) { if (c.ours || c.over == null) ivi.back(really = true) else hands?.open(c.over!!); delay(500) }
+            // Only over its ordinary screen: if a call should be there after all, it stays in sight.
+            val l = learnt
+            if (l != null && looks().any { ordinary(l, it) } && !ivi.visible && !stuck) { if (c.ours || c.over == null) ivi.back(really = true) else hands?.open(c.over!!); delay(500) }
             covering = false; stuck = false
         }
     }
@@ -197,7 +202,7 @@ object UnitPhone : GemAccess.Watch {
     private val slow: Int by lazy { runCatching { Class.forName("android.os.SystemProperties").getMethod("getInt", String::class.java, Int::class.javaPrimitiveType).invoke(null, "ro.hw_timeout_multiplier", 1) as Int }.getOrDefault(1).coerceIn(1, 10) }
     private suspend fun until(limit: Long, test: suspend () -> Boolean): Boolean { val end = SystemClock.elapsedRealtime() + limit * slow; while (SystemClock.elapsedRealtime() < end) { if (test()) return true; delay(150) }; return test() }
     /** Brings the phone app back to the front to press something in it. */
-    private suspend fun summon(): Boolean { val l = learnt ?: return false; if (looks().isEmpty()) { aside = false; ivi.launchedAt = 0; if (hands?.open(l.pkg) != true) return false }; return until(4000) { see() != null } }
+    private suspend fun summon(): Boolean { val l = learnt ?: return false; if (looks().none { it.pkg.isNotEmpty() }) { aside = false; ivi.launchedAt = 0; if (hands?.open(l.pkg) != true) return false }; return until(4000) { see() != null } }
 
     fun answer(): Boolean = act(true)
     fun end(): Boolean = act(false)
@@ -257,7 +262,7 @@ object UnitPhone : GemAccess.Watch {
         if (!h.open(l.pkg)) return out
         covering = !ivi.visible
         var look: Look? = null
-        suspend fun front() = h.look(setOf(l.pkg)).firstOrNull().also { look = it }
+        suspend fun front() = h.look(setOf(l.pkg)).firstOrNull { it.pkg == l.pkg }.also { look = it }
         if (!until(7000) { front() != null }) return out
         covering = true
         until(1500) { front()?.let { PhoneScreen.pad(it) != null } == true || l.one != null }
@@ -303,7 +308,7 @@ object UnitPhone : GemAccess.Watch {
     private suspend fun ask(text: String, vararg buttons: String): Int { val r = CompletableDeferred<Int>(); reply = r; strip = Strip(text, buttons.toList()); return r.await() }
     private suspend fun shown(text: String): Pair<Int, Int> { val r = CompletableDeferred<Pair<Int, Int>>(); strip = Strip(text); catching = r; return try { r.await() } finally { catching = null; delay(120) } }
     /** The front window of another app at a place. */
-    private suspend fun under(x: Int, y: Int) = hands?.look(null)?.firstOrNull { it.items.isEmpty() || it.wide || it.items.any { i -> x in i.left..i.right && y in i.top..i.bottom } }
+    private suspend fun under(x: Int, y: Int) = hands?.look(null)?.firstOrNull { it.pkg.isNotEmpty() && ( it.items.isEmpty() || it.wide || it.items.any { i -> x in i.left..i.right && y in i.top..i.bottom }) }
 
     fun teach() {
         val l0 = learnt ?: return; val h = hands ?: return
@@ -313,9 +318,9 @@ object UnitPhone : GemAccess.Watch {
                 follow()
                 val (w, ht) = h.size; val name = ivi.m.appList.firstOrNull { it.pkg == l0.pkg }?.label ?: "The phone app"
                 strip = Strip("Opening $name")
-                if (!h.open(l0.pkg) || !until(8000) { h.look(setOf(l0.pkg)).isNotEmpty() }) { ask("$name didn't open", "Close"); return@launch }
+                if (!h.open(l0.pkg) || !until(8000) { h.look(setOf(l0.pkg)).any { it.pkg == l0.pkg } }) { ask("$name didn't open", "Close"); return@launch }
                 delay(1800)
-                suspend fun front() = h.look(setOf(l0.pkg)).firstOrNull()
+                suspend fun front() = h.look(setOf(l0.pkg)).firstOrNull { it.pkg == l0.pkg }
                 var l = Learnt(l0.pkg, idle = front()?.keys.orEmpty())
 
                 // First calling out: the number keys and the green key.
@@ -381,7 +386,7 @@ object UnitPhone : GemAccess.Watch {
         override suspend fun look(pkgs: Set<String>?): List<Look> = withContext(Dispatchers.Default) { runCatching {
             val (w, h) = size
             s.windows.filter { it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY && it.type != AccessibilityWindowInfo.TYPE_INPUT_METHOD }.sortedByDescending { it.layer }.mapNotNull { win ->
-                val root = win.root ?: return@mapNotNull null
+                val root = win.root ?: return@mapNotNull if (win.type == AccessibilityWindowInfo.TYPE_APPLICATION) Look("", "", w, h, emptyList()) else null
                 val pkg = root.packageName?.toString() ?: return@mapNotNull null
                 if (pkg == s.packageName || pkgs != null && pkg !in pkgs) return@mapNotNull null
                 val box = Rect().also(win::getBoundsInScreen)
