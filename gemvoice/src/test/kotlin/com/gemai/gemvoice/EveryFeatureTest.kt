@@ -42,9 +42,32 @@ class EveryFeatureTest {
 
     @Test fun saysNothingInternal() = none("internal words", runs.filter { Regex("\\b[a-z_]+\\.[a-z_]+\\.?[a-z_]*\\b(?!\\d)|[{}]|\\bnull\\b").containsMatchIn(it.r.text) || it.r.text.isBlank() || it.r.text.length > 260 })
 
+    /** A Hindi driver is told as much as an English one. Lines read from the manual are in English and stay out of Hindi. */
+    @Test fun hindiSaysAsMuch() {
+        val manual = setOf("status.brake_fluid.get", "status.brake_pad.get", "status.abs.get", "status.esc.get", "status.airbag.get", "status.parking_brake.get", "status.battery12.get", "ev.12v.get", "ev.soh.get", "status.service_due.get", "manual.answer")
+        fun words(t: String) = t.split(Regex("\\s+")).size
+        val pairs = runs.filter { it.want !in manual && it.r.intent !in manual }.groupBy { it.id }.values.mapNotNull { l -> val e = l.firstOrNull { it.lang == "en" }; val h = l.firstOrNull { it.lang == "hi" }; if (e == null || h == null || e.r.kind != h.r.kind) null else e to h }
+        none("Hindi says much less", pairs.filter { (e, h) -> words(e.r.text) >= 6 && words(h.r.text) < words(e.r.text) * .5 }.map { it.second }, 3)
+    }
+
+    @Test fun aRefusalSaysWhyInHindi() {
+        val b = brain(FakeEnv()); val r = b.handle("चार्जिंग चालू करो"); assertEquals(Kind.REFUSED, r.kind); assertTrue(r.hi, "चार्ज पोर्ट" in r.hi)
+        assertEquals("मेमोरी 2 खाली है। पहले कहिए \"सीट मेमोरी 2 में सेव करो\"।", b.handle("सीट मेमोरी 2 पर ले जाओ").hi); assertEquals("seat.memory.save", b.handle("सीट मेमोरी 2 में सेव करो").intent)
+        assertEquals("यह रीडिंग मेरे पास नहीं है: इंजन ऑयल का तापमान।", brain(FakeEnv("PET", "GMS SE PET")).handle("इंजन ऑयल का तापमान बताओ").hi)
+    }
+
     @Test fun alreadySoNamesTheThing() {
         none("only \"already so\"", runs.filter { it.r.text == "यह पहले से ही ऐसा है।" || it.r.text == "That's already done." })
         val b = brain(FakeEnv()); assertEquals("चाइल्ड लॉक पहले से बंद है।", b.handle("चाइल्ड लॉक बंद करो").hi)
+    }
+
+    @Test fun theBackrestGoesToTheAngleAsked() {
+        val env = FakeEnv(); val b = brain(env); fun deg() = Math.round(Math.toDegrees(env.car.state.value.seats.driverRecline.toDouble())).toInt()
+        assertEquals("Driver backrest set to 20 degrees.", b.handle("set driver seat backrest angle to 20 degrees").en); assertEquals(20, deg())
+        assertEquals("The driver's backrest is already at 20 degrees.", b.handle("set driver seat backrest angle to 20 degrees").en)
+        assertTrue(b.handle("set driver seat backrest angle to 60 degrees").en.startsWith("The backrest goes back 27 degrees at most.")); assertEquals(27, deg())
+        repeat(2) { b.handle("driver seat backrest peeche karo") }
+        assertEquals("ड्राइवर सीट पहले से पूरी पीछे झुकी है।", b.handle("driver seat backrest peeche karo").hi)
     }
 
     @Test fun everythingIsUnderstood() = none("not understood", runs.filter { it.r.kind == Kind.UNKNOWN }, 1)
