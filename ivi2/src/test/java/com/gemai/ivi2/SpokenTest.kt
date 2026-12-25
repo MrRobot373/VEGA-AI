@@ -98,4 +98,17 @@ class SpokenTest {
         say("turn on high beam"); assertTrue(ivi.m.car.lights.highBeam); assertEquals(Tab.LIGHTS, ivi.tab)
         say("open the sunroof"); assertTrue(ivi.m.car.body.sunroofOpen); assertEquals(Shot.TOP, ivi.shot)
     }
+
+    private fun went(): String = generateSequence { shadowOf(app).nextStartedActivity }.mapNotNull { it.dataString }.lastOrNull().orEmpty()
+
+    @Test fun trafficAndTollsAreRealMaps() {
+        went(); say("show traffic"); assertTrue("layer=traffic" in went())
+        say("navigate to Jaipur"); assertTrue("avoid" !in went()); say("avoid toll roads"); assertTrue(went().endsWith("&avoid=t")); assertEquals("Jaipur", ivi.maps.goingTo)
+    }
+
+    @Test fun theCarsModesAreNotGems() {
+        say("show current drive mode"); assertEquals("status.drive_mode.get", ivi.m.voice.reply?.intent)
+        say("आप किस मोड में हो"); assertTrue(ivi.m.voice.reply!!.text, "मोड में हूँ" in ivi.m.voice.reply!!.text)
+        say("cancel navigation"); assertEquals("There's no route running.", ivi.m.voice.reply?.en)
+    }
 }

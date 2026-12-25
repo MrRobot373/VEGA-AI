@@ -142,7 +142,8 @@ class GemVoice(private val m: Cockpit) {
         override fun nowPlaying(): String? = if (m.shell?.samples == false) m.shell?.nowPlaying() else m.track.let { t -> "${t.title}${if (t.artist.isNotBlank()) " by ${t.artist}" else ""}" + if (t.external) " (${t.source.removePrefix("Playing from ").let { "on $it" }})" else "" }
         override fun navigate(kind: String, query: String?): Boolean {
             m.shell?.navigate(kind, query)?.let { return it }
-            if (kind == "stop") { m.resetNavigation(); return true }
+            if (kind == "stop") return (m.destination != null).also { m.resetNavigation() }
+            if (kind == "traffic" || kind == "avoid_tolls") return false
             if (kind == "nearby") return !query.isNullOrBlank() && com.gemai.demoui.platform.Integrations.nearby(ctx, query)
             if (kind == "route") return !query.isNullOrBlank() && (mapPlaces.firstOrNull { query.lowercase() in it.name.lowercase() }?.let { m.goHome(); m.choosePlace(it); true }
                 ?: com.gemai.demoui.platform.Integrations.route(ctx, query))
@@ -192,6 +193,7 @@ class GemVoice(private val m: Cockpit) {
         override fun recentCalls(): List<Pair<String, Boolean>> = m.shell?.recentCalls() ?: m.recentCalls.map { it.name to it.incoming }
         override fun locationLink(): String? = m.phone.whereAmI()
         override fun eta(): String? = m.etaText()
+        override val guiding: Boolean get() = m.shell?.guiding ?: (eta() != null)
         override fun setAlarm(at: java.time.LocalDateTime): Boolean =
             com.gemai.demoui.platform.Integrations.alarm(ctx, at.hour, at.minute, "Wake up") || addReminder("Wake-up alarm", at)
         override fun answerCall(): Boolean = m.answerCall()
@@ -349,9 +351,12 @@ class GemVoice(private val m: Cockpit) {
     private fun modeCommand(text: String): Reply? {
         val t = text.lowercase()
         if (!Regex("\\bmode\\b|मोड").containsMatchIn(t)) return null
-        if (Regex("which|what|kaun|कौन|current").containsMatchIn(t)) {
+        // The car has modes too: "current drive mode", "hybrid eco mode", and all of a hybrid car's.
+        if (Regex("\\b(?:drive|driving|eco|sport|comfort|ev|electric|battery|car|gaadi|night|dark|light|valet|guest|camp|pet|wash|parking)\\b|ड्राइव|ईको|इको|स्पोर्ट|इलेक्ट्रिक|बैटरी|गाड़ी|कार|नाइट|डार्क|वैले|कैंप|पार्किंग").containsMatchIn(t)) return null
+        if (Regex("hybrid|हाइब्रिड").containsMatchIn(t) && (m.car.let { env.powertrain }.endsWith("HEV") || Regex("select|chuno|चुनो").containsMatchIn(t))) return null
+        if (Regex("which|what|kaun|kis\\b|कौन|किस|current").containsMatchIn(t)) {
             val md = aiSettings.mode
-            return Reply("I'm in ${md.label} mode. ${md.detail}", "मैं अभी ${md.label} मोड में हूँ।")
+            return inTheirWords(text, Reply("I'm in ${md.label} mode. ${md.detail}", "मैं अभी ${MODE_HI.getValue(md)} मोड में हूँ।"))
         }
         if (!Regex("switch|change|use|go|turn|set|enable|chalu|chalao|karo|लगाओ|करो|चालू").containsMatchIn(t)) return null
         val md = when {
@@ -361,10 +366,12 @@ class GemVoice(private val m: Cockpit) {
             else -> return null
         }
         if (md != GemMode.OFFLINE && !aiSettings.hasKey)
-            return Reply("${md.label} mode needs an AI key. Add one in Management, Gem AI. I'll keep using the built-in engine.", "${md.label} मोड के लिए एआई की चाहिए। मैनेजमेंट में जोड़िए।")
+            return inTheirWords(text, Reply("${md.label} mode needs an AI key. Add one in Management, Gem AI. I'll keep using the built-in engine.", "${MODE_HI.getValue(md)} मोड के लिए एपीआई-की चाहिए। मैनेजमेंट में जोड़िए।"))
         aiSettings.chooseMode(md)
-        return Reply("Switched to ${md.label} mode.", "${md.label} मोड चालू कर दिया।")
+        return inTheirWords(text, Reply("Switched to ${md.label} mode.", "${MODE_HI.getValue(md)} मोड चालू कर दिया।"))
     }
+    private val MODE_HI = mapOf(GemMode.OFFLINE to "ऑफ़लाइन", GemMode.HYBRID to "हाइब्रिड", GemMode.AI to "फ़ुल एआई")
+    private fun inTheirWords(said: String, r: Reply) = r.copy(lang = com.gemai.gemvoice.nlu.Normalizer.langOf(said, emptyList()))
 
     /** A short round trip for the Management screen: (ok, message). */
     suspend fun testAi(): Pair<Boolean, String> = withContext(Dispatchers.IO) {
@@ -425,7 +432,7 @@ class GemVoice(private val m: Cockpit) {
         // Without an installed Hindi voice, a Hindi reply would be read letter by letter by the English voice: speak the
         // English version instead (the screen still shows the Hindi).
         val hindiOk = r.lang != Lang.HI || output.hindiAvailable || r.en == r.hi || !Regex("[A-Za-z]{2}").containsMatchIn(r.en)
-        if (speakerOn) output.speak(spoken(if (hindiOk) r.text else r.en), if (hindiOk) r.lang else Lang.EN)
+        if (speakerOn) (if (hindiOk) r.lang else Lang.EN).let { l -> output.speak(spoken(if (hindiOk) r.text else r.en, l), l) }
         else mutedJob = m.viewModelScope.launch { delay((1200L + r.text.length * 45L).coerceAtMost(7000L)); afterSpeech() }
     }
 
@@ -460,8 +467,7 @@ class GemVoice(private val m: Cockpit) {
     }
 
     /** Text for the voice: no table pipes, units read naturally. */
-    private fun spoken(t: String) = t.replace(" | ", ": ").replace("km/h", "kilometres per hour").replace(" Nm", " newton metres")
-        .replace(" kWh", " kilowatt hours").replace(" kW", " kilowatts").replace(" mm", " millimetres").replace("°C", " degrees")
+    private fun spoken(t: String, l: Lang) = com.gemai.gemvoice.Aloud.aloud(t, l)
 
     private suspend fun afterSpeech() {
         input.markSpeaking(false)

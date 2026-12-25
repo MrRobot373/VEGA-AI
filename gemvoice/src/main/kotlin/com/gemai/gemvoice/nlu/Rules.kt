@@ -271,7 +271,7 @@ object Rules {
     private val THANKS = r("(?:thank you|thanks|thanks a lot|thank you so much|thank you gem|thanks gem|shukriya|dhanyavaad|dhanyavad|धन्यवाद|शुक्रिया|थैंक यू|thank you very much)(?: gem| ji| जी)?")
     private val TIME = r("(?:what(?:'s| is) the time|what time is it|tell me the time|time kya hai|time kya hua hai|kitne baje hain|kitne baje|कितने बजे हैं|कितने बजे|समय क्या हुआ है|टाइम क्या है)")
     private val DATE = r("(?:what(?:'s| is) (?:the date|today's date|todays date)|which day is it(?: today)?|what day is it(?: today)?|aaj kya date hai|aaj kaunsa din hai|aaj kaun sa din hai|आज कौन सी तारीख है|आज कौन सा दिन है|आज क्या तारीख है)")
-    private val JOKE = r("(?:tell me a joke|say something funny|(?:ek )?joke sunao|kuch funny bolo|एक चुटकुला सुनाओ|चुटकुला सुनाओ|कुछ मजेदार सुनाओ|joke batao)")
+    private val JOKE = r("(?:tell me a joke|say something funny|(?:ek )?joke sunao|kuch funny bolo|एक चुटकुला सुनाओ|चुटकुला सुनाओ|कुछ (?:मजेदार|मज़ेदार|फनी) (?:सुनाओ|बताओ|सुना दो)|kuch (?:maz[ae]+dar|mazedaar) (?:sunao|batao)|joke batao)")
     private val BYE = r("(?:good ?night|shubh ratri|शुभ रात्रि|bye|goodbye|good bye|bye gem|bye bye|chalo bye|alvida|अलविदा|बाय|बाय जेम|see you)")
 
     private fun smallTalk(s: String): Parse? = when {

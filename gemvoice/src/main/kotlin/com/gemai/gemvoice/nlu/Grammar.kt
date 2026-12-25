@@ -72,6 +72,8 @@ internal object Grammar {
     private val SCREEN_LIGHT = Regex(" (?:screen|display|स्क्रीन|डिस्प्ले)(?: \\S+){0,4} (?:bright\\w*|dim\\w*|dark|glar\\w*|blinding|roshni|chamak\\w*|ब्राइट\\S*|ब्राइटनेस|चमक\\S*|रोशनी) | (?:bright\\w*|dim|dimmer|darken|glare|roshni|chamak|ब्राइटनेस|चमक|रोशनी)(?: \\S+){0,4} (?:screen|display|स्क्रीन|डिस्प्ले) |^ (?:adjust|set|change|increase|decrease|reduce|lower|raise) (?:the )?brightness(?: \\S+){0,4} $|^ brightness (?:kam|zyada|badhao|badha do|ghatao|ghata do|up|down|full|\\d+)(?: \\S+){0,3} $|^ ब्राइटनेस (?:कम|ज़्यादा|बढ़ा|घटा)\\S*(?: \\S+){0,3} $")
     private val THEME = Regex(" (?:dark|light|night|day|डार्क|लाइट|नाइट) (?:mode|theme|मोड|थीम) ")
     private val DOME = Regex(" (?:dome|reading|map|courtesy|ceiling|chhat (?:ki|wali)|chat wali|padhne (?:ki|wali)|छत (?:की|वाली)|पढ़ने (?:की|वाली)|रीडिंग) (?:light|lights|lamp|batti|लाइट|बत्ती|लैंप) ")
+    /** "Sab khidkiyan thodi kholo", "open all windows a little": how far, not "please" ("thoda window khol do"). */
+    private val A_LITTLE = Regex(" (?:thodi|thodi si|thoda sa|zara si|थोडी|थोड़ी|थोडी सी|थोड़ी सी|थोडा सा|थोड़ा सा|जरा सी|ज़रा सी|हल्की|halki) (?:khol|open|neeche|niche|down|खोल|नीचे|ओपन)\\S* | (?:open|down|lower)(?: \\S+){0,4} (?:a little|a little bit|a bit|slightly|a crack) ")
     /** The lamp to see by, not the coloured strips. */
     private val CABIN_LIGHT = Regex("^(?!.*(?:mood|ambient|decorative|sajawat|glow|strip|मूड|एम्बिएंट|सजावट)).* (?:cabin (?:ki )?(?:light|lights|batti|lamp|lamps)|केबिन (?:की )?(?:लाइट|लाइट्स|बत्ती)) ")
     private val INSIDE_LIGHT = Regex(" (?:(?:inside|interior|andar (?:ki|wali)|cabin|mood|roof|decorative|sajawat wali|अंदर (?:की|वाली)|आंतरिक|सजावट वाली|मूड) (?:light|lights|lighting|batti|lamp|lamps|लाइट|लाइट्स|बत्ती)|(?:light|lights|लाइट|लाइट्स) (?:inside|in here|andar|अंदर)) ")
@@ -333,7 +335,7 @@ internal object Grammar {
             if (num != null && (numUnit == "percent" || has("percent")) && !close && !say("aur", "more", "और", "further")) return Hit("window.set", zone = windowZone(T, light, raw) ?: "driver")
             if (open != close) {
                 val zone = windowZone(T, light, raw)
-                val intent = if (close) "window.close" else if (has("crack", "little", "thoda", "bit", "gap", "tiny", "slightly", "chhota") && !has("all")) "window.vent" else "window.open"
+                val intent = if (close) "window.close" else if (A_LITTLE.containsMatchIn(raw)) "window.vent" else if (has("crack", "little", "thoda", "bit", "gap", "tiny", "slightly", "chhota") && !has("all")) "window.vent" else "window.open"
                 // No window named: closing means all of them; opening means the speaker's own (driver's) window.
                 if (zone == null && !close && say("side window", "a window", "any window", "some window", "one window", "one of the windows", "koi side", "koi sheesha", "koi khidki", "koi window", "ek window", "ek khidki", "ek sheesha")) return Hit(intent, needsZone = true)
                 return Hit(intent, zone = zone ?: if (close) "all" else "driver")

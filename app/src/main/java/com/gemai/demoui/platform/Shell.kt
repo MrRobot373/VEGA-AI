@@ -32,6 +32,8 @@ interface Shell {
     /** null: not handled here. */
     fun navigate(kind: String, query: String?): Boolean? = null
     fun eta(): String? = null
+    /** A route is running, or was just started; null: as [eta] says. */
+    val guiding: Boolean? get() = null
     fun openApp(name: String): Boolean? = null
 
     fun call(name: String, number: String): Boolean? = null

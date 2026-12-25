@@ -30,7 +30,7 @@ internal object Moments {
 
     private val IS = "(?:open|on|off|closed|shut|running|khul[iae]|chalu|chaalu|band|खुल[ीाे]|चालू|बंद|ऑन|ऑफ)"
     private val STATE_LAST = re("^(?:please )?(.+?),? (?:if|agar|अगर) (?:it|they|that|those|these|the \\w+)(?:'s|'re| is| are) (?:still |already )?$IS$|^(?:please )?(.+?),? (?:if|when|whenever) (?:you can|you could|you get (?:a|the) (?:chance|moment|minute)|you have (?:a|the) (?:moment|minute|time)|possible|it'?s possible|you don'?t mind|it'?s okay|that'?s okay)$")
-    private val STATE_FIRST = re("^(?:agar |अगर |if )?((?:the |my |meri |mera )?\\S+(?: \\S+)?) (?:abhi |अभी )?$IS (?:hai|hain|ho|hon|है|हैं|हो|हों) (?:to|toh|तो) (.+)$")
+    private val STATE_FIRST = re("^(?:please |zara |प्लीज |जरा )*(?:agar |अगर |if )?((?:the |my |meri |mera )?\\S+(?: \\S+)?) (?:abhi |अभी )?$IS (?:hai|hain|ho|hon|है|हैं|हो|हों) (?:to|toh|तो) (.+)$")
     private val BARE = re("^(?:it |use |ise |isko |usko |उसे |इसे )?(?:band|bandh|off|on|chalu|close|khol\\w*|बंद|चालू|खोल|ऑफ|ऑन)\\b.*$|^(?:बंद|चालू|खोल|ऑफ|ऑन).*$")
     /** "Close the windows if they're open", "AC on hai to band karo", "open the window when you can": simply the command. */
     fun simply(said: String): String? { val f = Text.fold(said).trim().trimEnd('.', '!', '?', '।')
@@ -78,6 +78,36 @@ internal object Moments {
     fun unitSetting(said: String): String? { val f = Text.fold(said); val m = UNIT.find(f) ?: return null
         if (!SWITCH.containsMatchIn(f) || f.split(' ').size > 8 || SOMEBODY.containsMatchIn(f)) return null
         return when { m.value.contains("spot") || "हॉट" in m.value -> "the hotspot"; "data" in m.value || "डेटा" in m.value -> "mobile data"; "mode" in m.value -> "airplane mode"; else -> "Wi-Fi" } }
+
+    private val SHURU = re("^(?:please |gem |zara |प्लीज |जरा )?(ac|a/c|air conditioner|air conditioning|fan|heater|wipers?|(?:head)?lights?|music|gaana|defogger|एसी|ए सी|पंखा|फैन|हीटर|वाइपर|लाइट|हेडलाइट|म्यूजिक|गाना) (?:shuru|shuroo|start|शुरू|स्टार्ट) (?:kar\\S*|कर\\S*)(?: (?:do|dena|dijiye|दो|देना|दीजिए))?$")
+    /** "AC shuru kar do": switch it on, whatever the thing. */
+    fun shuru(said: String): String? = SHURU.find(Text.fold(said).trim().trimEnd('.', '!', '।'))?.groupValues?.get(1)?.let { w -> if (w.any { it.code > 0x900 }) "$w चालू करो" else "$w chalu karo" }
+
+    private val PERCENT = re("^(?!.*(?:\\b(?:limit|set|charge to|tak)\\b|\\d|सेट|लिमिट)).*(?:\\bbattery\\b.*\\b(?:percent\\w*|level|kitni)\\b|बैटरी.*(?:प्रतिशत|परसेंट|लेवल|कितनी))"); private val LOW_VOLT = re("(?:\\b(?:low|kam)[ -]volt\\w*|कम वोल्ट\\S*).*(?:\\bbattery\\b|बैटरी)|\\b12[ -]?v(?:olt)?\\b.*\\bbattery\\b")
+    private val FIND_SONG = re("^(?:please |zara |प्लीज |जरा )?(\\S+(?: \\S+){0,3}) (?:khojo|खोजो|खोज दो|सर्च करो|सर्च कर दो)(?: ज\\S*रा| please| प्लीज)?$"); private val PLACEY = re("\\b(?:pump|station|hospital|atm|hotel|restaurant|parking|charger|temple|mandir|road|nagar|mall|cafe|dukaan|map)\\b|पंप|स्टेशन|अस्पताल|एटीएम|होटल|रेस्टोरेंट|पार्किंग|चार्जर|मंदिर|रास्ता|नगर|मॉल|कैफ|दुकान|मैप|सेंटर")
+    private val STOP_AT = re("^(?:please |zara |प्लीज |जरा )?(.+?) (?:ko|को) (?:(?:beech|bich|raste|बीच|रास्ते) (?:ka|mein|me|का|में) )?(?:padav|padaav|stop|पडाव|स्टॉप) (?:bana\\w*|jod\\w*|laga\\w*|बना\\S*|जोड\\S*|लगा\\S*)(?: .*)?$")
+    private val JUST_YES = re("^(?:haan|haanji|ji haan|हाँ|हां|जी हाँ|जी हां)[, ]+(?:kar do|karo|कर दो|करो|कर दीजिए)(?: (?:zara|please|जरा|प्लीज))?$")
+    private val RAISE = re("^(?:please |zara |प्लीज |जरा )?(?:शीशा|शीशे|खिडकी|खिडकियां|sheesha|sheeshe|khidki|khidkiyan) (?:चढा|chadha)\\S*(?: (?:दो|देना|दीजिए|do|dena|dijiye))?(?: (?:जरा|zara|please|प्लीज))?$")
+    /** Whole sentences with one meaning that the lists miss, mostly Hindi. */
+    fun plainer(said: String): com.gemai.gemvoice.nlu.Parse? { val f = Text.fold(said).trim().trimEnd('.', '!', '।', '?')
+        fun p(i: String, vararg s: Pair<String, String>) = com.gemai.gemvoice.nlu.Parse(i, slots = mapOf(*s))
+        if (LOW_VOLT.containsMatchIn(f)) return p("status.battery12.get")
+        if (PERCENT.containsMatchIn(f)) return p("ev.soc.get")
+        if (RAISE.matches(f)) return p("window.close").copy(zone = "all")
+        if (JUST_YES.matches(f)) return p("dialog.confirm_yes")
+        STOP_AT.find(f)?.let { return p("ivi.add_stop", "place" to it.groupValues[1]) }
+        FIND_SONG.find(f)?.groupValues?.get(1)?.takeIf { !PLACEY.containsMatchIn(it) && !it.startsWith("gaana") && !it.startsWith("गाना") }?.let { return p("media.content.search", "query" to it) }
+        return null }
+    private val MY_LIST = re("^(?:please |zara |प्लीज |जरा )?(?:meri|mera|my|मेरी|मेरा) (\\S+(?: \\S+){0,3}?)(?: (?:playlist|प्लेलिस्ट))? (?:chala\\w*|baja\\w*|play karo|laga do|चला\\S*|बजा\\S*|लगा दो)(?: (?:do|दो|zara|जरा|please|प्लीज))*$")
+    fun myList(said: String): String? = MY_LIST.find(Text.fold(said).trim().trimEnd('.', '!', '।'))?.groupValues?.get(1)?.takeUnless { re("^(?:gaadi|gadi|car|phone|awaaz|seat|light|batti|गाडी|कार|फोन|आवाज|सीट|लाइट|बत्ती|बात)\\b.*$|^(?:गाडी|कार|फोन|आवाज|सीट|लाइट|बत्ती|बात)$").containsMatchIn(it) }
+
+    private val ONCE = re("\\b(?:once|ek baar)\\b|एक बार"); private val WIPE = re("\\b(?:wipe|saaf|pochh?\\w*|poncho)\\b|साफ|पोंछ|पोछ"); private val GLASS = re("\\b(?:glass|wind ?(?:screen|shield)|sheesha|sheeshe|wipers?)\\b|शीश|विंडस्क्रीन|विंडशील्ड|वाइपर")
+    /** "Sheesha ek baar saaf karo": one wipe, no water. */
+    fun wipeOnce(said: String) = Text.fold(said).let { ONCE.containsMatchIn(it) && WIPE.containsMatchIn(it) && GLASS.containsMatchIn(it) && !re("\\b(?:wash|water|paani|pani|dho\\w*|rear|back|pich\\w*|peeche)\\b|धो|पानी|पीछे|पिछल").containsMatchIn(it) }
+
+    private val SIMULATE = re("^(?:please |can you |could you )*(?:simulate|demonstrate|reset (?:the |all )?simulated)\\b|^(?:please |zara )*\\S.* (?:simulate|demo) (?:karo|dikhao|chalao|kar do)$|सिमुलेट|सिमुलेशन")
+    /** The presenter's tests: a driver's words don't start them. */
+    fun simulation(said: String) = SIMULATE.containsMatchIn(Text.fold(said).trim().trimEnd('.', '!', '।'))
 
     private val TYRE_LIGHT = re("\\b(?:tyre|tire|tpms)s?\\b.*\\b(?:light|lamp|symbol|sign|icon|warning|batti)\\b.*\\b(?:mean\\w*|matlab)\\b|\\b(?:mean\\w*|matlab)\\b.*\\b(?:tyre|tire|tpms)s?\\b.*\\b(?:light|lamp|symbol|sign|icon|warning|batti)\\b|टायर.*(?:लाइट|बत्ती|निशान).*मतलब")
     fun tyreLight(said: String) = TYRE_LIGHT.containsMatchIn(Text.fold(said))

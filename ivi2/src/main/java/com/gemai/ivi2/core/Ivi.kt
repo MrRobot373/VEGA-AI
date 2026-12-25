@@ -312,6 +312,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         val to: Pair<Tab, Shot>? = moved ?: when {
             s == "stay" || s == "call" || s == "sos" || s == "map" && !visible -> null
             s == "climate" -> Tab.CLIMATE to Shot.CABIN
+            s == "map" -> Tab.MAP to shot
             s == "seats" -> Tab.SEATS to Shot.SEAT
             s == "lights" -> Tab.LIGHTS to Shot.FRONT
             s == "music" -> Tab.MEDIA to shot
@@ -454,6 +455,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
 
     override fun navigate(kind: String, query: String?): Boolean = when (kind) {
         "stop" -> maps.stop()
+        "traffic" -> maps.traffic()
+        "avoid_tolls" -> maps.avoidTolls()
         "home" -> maps.home.isNotBlank() && maps.go(maps.home)
         "work" -> maps.office.isNotBlank() && maps.go(maps.office)
         "fuel" -> maps.nearby("petrol pump")
@@ -465,6 +468,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         else -> !query.isNullOrBlank() && maps.go(query)
     }
     override fun eta(): String? = maps.eta()
+    override val guiding: Boolean get() = maps.guiding
 
     override fun openApp(name: String): Boolean {
         when (name.lowercase()) {

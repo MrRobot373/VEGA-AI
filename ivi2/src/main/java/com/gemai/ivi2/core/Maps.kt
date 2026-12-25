@@ -41,13 +41,19 @@ class Maps(private val ivi: Ivi) {
     }
     fun open(): Boolean = ctx.packageManager.getLaunchIntentForPackage(PKG)?.let { ivi.launch(it) } ?: start("geo:0,0")
     /** Starts turn-by-turn guidance at once. */
-    fun go(place: String): Boolean = start("google.navigation:q=" + Uri.encode(place) + "&mode=d").also { if (it) goingTo = place }
+    fun go(place: String): Boolean = start("google.navigation:q=" + Uri.encode(place) + "&mode=d" + if (noTolls) "&avoid=t" else "").also { if (it) goingTo = place }
+    /** Asked for: this route, or the next one, without toll roads. Forgotten when the route ends. */
+    var noTolls = false; private set
+    fun avoidTolls(): Boolean { if (!installed) return false; noTolls = true; return goingTo?.let(::go) ?: true }
+    /** Maps with its traffic colours, around the car. */
+    fun traffic(): Boolean = installed && start("https://www.google.com/maps/@?api=1&map_action=map&layer=traffic")
+    val guiding: Boolean get() = turn != null || goingTo != null
     fun route(place: String): Boolean = start("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + Uri.encode(place))
     fun nearby(what: String): Boolean = start("geo:0,0?q=" + Uri.encode(what))
     /** Ends guidance through Maps' own button; false when it isn't guiding. */
     fun stop(): Boolean {
         val s = turn?.stop ?: return false
-        goingTo = null
+        goingTo = null; noTolls = false
         return runCatching { s.send(); true }.getOrDefault(false)
     }
     /** "18 min, 12 km, arriving 7:46" while guiding, else null. */
@@ -68,7 +74,7 @@ class Maps(private val ivi: Ivi) {
         turn = p.copy(arrow = icon?.let(::bitmap) ?: turn?.arrow?.takeIf { p.main == turn?.main }, stop = stop)
         return true
     }
-    fun gone(key: String) { if (key == turnKey) { turnKey = null; turn = null; goingTo = null } }
+    fun gone(key: String) { if (key == turnKey) { turnKey = null; turn = null; goingTo = null; noTolls = false } }
 
     private fun bitmap(i: Icon): ImageBitmap? = runCatching {
         val d = i.loadDrawable(ctx) ?: return null

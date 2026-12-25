@@ -142,6 +142,9 @@ object Lexicon {
         "hai", "hain", "kya", "kaise", "mujhe", "mera", "meri", "aur", "thoda", "saari", "saare", "sab", "wala", "wali",
         "lagao", "sunao", "padho", "bhejo", "haan", "nahi", "zara", "gaana", "gaane", "rasta", "ghar", "chalo", "kitna",
         "kitne", "namaste", "shukriya", "dhanyavaad", "bolo", "kaun", "tum", "aap", "baje", "aaj", "jana", "le", "pe", "par",
+        "badhao", "badha", "ghatao", "ghata", "dhundo", "dhoondo", "dhundho", "dhoondho", "uthao", "utha", "kaat", "kaato", "kato", "hatao", "hata", "chadhao", "chadha", "utaro", "kitni", "kab", "kahan", "kahaan", "kaisa", "kaisi",
+        "kyun", "kyu", "kyon", "rakho", "rakh", "jodo", "jalao", "jala", "bujhao", "bujha", "modo", "ghumao", "roko", "dena", "dijiye", "deejiye", "gaadi", "khidki", "khidkiyan", "darwaza", "sheesha", "sheeshe", "peeche", "aage", "upar",
+        "neeche", "bahut", "thodi", "khol", "dabao", "saaf", "chahiye", "raha", "rahi", "gaya", "gayi", "abhi", "yeh", "bhi", "wale", "bandh", "nikalo", "lagado", "dila", "dilana", "gaana", "awaaz", "awaz",
     )
 
     val singles = HashMap<String, List<String>>()
