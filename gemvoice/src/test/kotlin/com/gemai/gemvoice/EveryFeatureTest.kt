@@ -42,6 +42,11 @@ class EveryFeatureTest {
 
     @Test fun saysNothingInternal() = none("internal words", runs.filter { Regex("\\b[a-z_]+\\.[a-z_]+\\.?[a-z_]*\\b(?!\\d)|[{}]|\\bnull\\b").containsMatchIn(it.r.text) || it.r.text.isBlank() || it.r.text.length > 260 })
 
+    @Test fun alreadySoNamesTheThing() {
+        none("only \"already so\"", runs.filter { it.r.text == "यह पहले से ही ऐसा है।" || it.r.text == "That's already done." })
+        val b = brain(FakeEnv()); assertEquals("चाइल्ड लॉक पहले से बंद है।", b.handle("चाइल्ड लॉक बंद करो").hi)
+    }
+
     @Test fun everythingIsUnderstood() = none("not understood", runs.filter { it.r.kind == Kind.UNKNOWN }, 1)
 
     @Test fun theThreeLanguagesDoTheSame() {

@@ -2017,7 +2017,12 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     }
     /** "It already is", in Hindi, from what would have been said: "डिक्की बंद कर रही हूँ।" gives "डिक्की पहले से बंद है।" */
     private fun alreadyHi(done: String): String {
-        val m = Regex("^(.+?) (बंद|खोल|चालू|लॉक|अनलॉक)(?: कर)?(?: रही हूँ| दी| दिया)?(?:, .*|; .*)?।?$").find(done.substringBefore("। ").trim()) ?: return "यह पहले से ही ऐसा है।"
+        // "वॉक-अवे लॉक चालू: आपके जाने पर …": only the first part names the thing.
+        val first = done.substringBefore("। ").substringBefore(": ").trim().trimEnd('।')
+        when (first) { "चाइल्ड लॉक हटा दिया" -> return "चाइल्ड लॉक पहले से बंद है।"; "चार्जिंग रोक दी" -> return "अभी चार्जिंग नहीं हो रही।"; "हेडलाइट ऑटो पर" -> return "हेडलाइट पहले से ऑटो पर है।" }
+        Regex("(.+ सीट) सीधी कर दी|(डिस्प्ले) (डार्क|लाइट) कर दिया").matchEntire(first)?.let { m -> val (seat, screen, theme) = m.destructured
+            return if (seat.isNotEmpty()) "$seat पहले से सीधी है।" else "$screen पहले से $theme है।" }
+        val m = Regex("^(.+?) (बंद|खोल|चालू|लॉक|अनलॉक)(?: कर)?(?: रही हूँ| दी| दिया)?(?:, .*|; .*)?$").find(first) ?: return "यह पहले से ही ऐसा है।"
         val (what, how) = m.destructured; if (what.any { it in ":;।" }) return "यह पहले से ही ऐसा है।"
         val many = what.endsWith("याँ") || what.endsWith("ज़े"); val she = what.endsWith("की") || what.endsWith("याँ") || what.endsWith("गाड़ी")
         val state = if (how == "खोल") (if (she) "खुली" else if (many) "खुले" else "खुला") else how
@@ -2504,7 +2509,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i.startsWith("body.walkaway_lock.") -> change("walkAway", on, if (on) "Walk-away lock on. The car locks itself when you leave." else "Walk-away lock off. Remember to lock the car yourself.", if (on) "वॉक-अवे लॉक चालू: आपके जाने पर गाड़ी खुद लॉक होगी।" else "वॉक-अवे लॉक बंद। गाड़ी खुद लॉक करना याद रखिए।", i, "page:Locks")
             i.startsWith("body.approach_unlock.") -> notHere("Your phone key unlocks the car as you walk up. There's no separate switch for that here.", "फ़ोन की पास आने पर गाड़ी खुद अनलॉक करती है। उसका अलग स्विच यहाँ नहीं है।", i)
             i.startsWith("light.auto_high.") -> change("adaptiveLights", on, "Automatic high beam ${w.first}.", "ऑटो हाई बीम ${w.second}।", i, "lights")
-            i.startsWith("light.follow_home.") -> change("headlightExit", on, if (on) "The headlights will stay on briefly after you get out." else "The headlights will go off as soon as you get out.", "उतरने के बाद हेडलाइट थोड़ी देर ${if (on) "जलेगी" else "नहीं जलेगी"}।", i, "lights")
+            i.startsWith("light.follow_home.") -> if (env.setting("headlightExit") == on) say("Follow-me-home lights are already ${if (on) "on" else "off"}.", "फ़ॉलो-मी-होम लाइट पहले से ${if (on) "चालू" else "बंद"} है।", intent = i, screen = "lights")
+                else change("headlightExit", on, if (on) "The headlights will stay on briefly after you get out." else "The headlights will go off as soon as you get out.", "उतरने के बाद हेडलाइट थोड़ी देर ${if (on) "जलेगी" else "नहीं जलेगी"}।", i, "lights")
             i.startsWith("cabin.light.roof.") || i.startsWith("cabin.light.driver_read.") || i.startsWith("cabin.light.pass_read.") || i.startsWith("cabin.light.rear.") -> change("domeLights", if (on) "On" else "Off", "Cabin light ${w.first}.", "केबिन लाइट ${w.second}।", i, "lights")
             i.startsWith("body.glovebox.") -> change("glovebox", i.endsWith("open"), if (i.endsWith("open")) "Opening the glovebox." else "Closing the glovebox.", if (i.endsWith("open")) "ग्लवबॉक्स खोल रही हूँ।" else "ग्लवबॉक्स बंद कर रही हूँ।", i, "cabin")
             i == "mirror.fold" && c.speedKmh > 0 -> say("I won't fold the mirrors while you're driving.", "चलती गाड़ी में मिरर नहीं मोड़ूँगी।", Kind.REFUSED, intent = i)
