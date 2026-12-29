@@ -62,7 +62,7 @@ val LocalOver = compositionLocalOf { false }
 
 /** The rounded dark panel beside the driver, with whatever belongs to the open tab. A ringing phone and SOS come first. */
 @Composable
-fun Panel(ivi: Ivi, modifier: Modifier = Modifier) = Column(modifier.width(348.dp).height(552.dp).clip(RoundedCornerShape(26.dp)).background(C.panel).then(if (LocalOver.current) Modifier.border(1.dp, Color(0x1FFFFFFF), RoundedCornerShape(26.dp)) else Modifier).padding(22.dp), Arrangement.spacedBy(if (ivi.tab == Tab.LIGHTS || ivi.tab == Tab.SEATS || ivi.tab == Tab.CLIMATE) 12.dp else 16.dp)) {
+fun Panel(ivi: Ivi, modifier: Modifier = Modifier) = Column(modifier.width(348.dp).height(552.dp).clip(RoundedCornerShape(26.dp)).background(C.panel).then(if (LocalOver.current) Modifier.border(1.dp, Color(0x1FFFFFFF), RoundedCornerShape(26.dp)) else Modifier).padding(22.dp), Arrangement.spacedBy(if (ivi.tab == Tab.LIGHTS || ivi.tab == Tab.SEATS || ivi.tab == Tab.CLIMATE || ivi.tab == Tab.MEDIA && ivi.now.from == com.gemai.ivi2.core.From.LOCAL) 12.dp else 16.dp)) {
     val call = Calls.main
     when {
         ivi.m.sosAt != null || ivi.m.sosSent != null -> SosPanel(ivi)

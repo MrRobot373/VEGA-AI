@@ -180,7 +180,7 @@ class LocalMusic(private val ctx: Context) {
                 setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
                 if (t.asset != null) ctx.assets.openFd(t.asset).use { setDataSource(it.fileDescriptor, it.startOffset, it.length) } else setDataSource(ctx, t.uri)
                 setOnCompletionListener { onDone?.invoke() }
-                setWakeMode(ctx, android.os.PowerManager.PARTIAL_WAKE_LOCK)
+                runCatching { setWakeMode(ctx, android.os.PowerManager.PARTIAL_WAKE_LOCK) }
                 // A file that breaks off or was removed with its USB stick: on to the next one, not silence.
                 setOnErrorListener { _, _, _ -> failed = true; stop(); onBroken?.invoke(); true }
                 prepare()
@@ -188,8 +188,9 @@ class LocalMusic(private val ctx: Context) {
                 setVolume(loud, loud)
                 start()
             }
-        }.getOrNull()
+        }.onFailure { android.util.Log.w("GemMusic", "\"${t.title}\" does not play", it) }.getOrNull()
         failed = player == null
+        if (failed) onBroken?.invoke()
     }
     /** The last song could not be played. */
     var failed = false; private set

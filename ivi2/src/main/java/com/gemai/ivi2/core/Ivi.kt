@@ -148,7 +148,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         UnitPhone.attach(this)
         m.playing = false           // the shared player starts with the primary look's sample song "on"
         music.begin()
-        if (!option("outsideSet", false)) { m.vehicle.setOutsideTemp(31f); keep("outsideSet", true) }
+        m.vehicle.setOutsideTemp(31f)   // until the car says it on the bus: the simulated one forgets it at every start
         Notifications.tap = { maps.read(it) }
         Notifications.gone = { k -> maps.gone(k); Calls.notificationGone(k) }
         if (live) start()

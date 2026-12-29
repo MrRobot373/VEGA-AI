@@ -104,13 +104,13 @@ fun Heart(on: Boolean, size: Int, onTap: () -> Unit) = Box(Modifier.size(size.dp
 fun ColumnScope.NowMine(ivi: Ivi) {
     val mu = ivi.music; val m = ivi.m; val n = ivi.now
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-        Cover(n.art, 104.dp, 104.dp, radius = 16.dp)
+        Cover(n.art, 90.dp, 90.dp, radius = 16.dp)
         Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) { T(n.title, 20f, weight = 500, lines = 2, line = 1.2f); T(n.artist, 15f, C.t2); mu.current?.album?.takeIf { it.isNotBlank() }?.let { T(it, 14f, C.t3) } }
     }
     Progress(ivi, n)
     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Round("skip-back", "Previous", 60.dp) { ivi.touched(); if (n.pos > 5) ivi.seek(0f) else m.skip(-1) }
-        Round(if (n.playing) "pause" else "play", if (n.playing) "Pause" else "Play", 76.dp, C.on, C.onInk, 29.dp) { ivi.playPause() }
+        Round(if (n.playing) "pause" else "play", if (n.playing) "Pause" else "Play", 68.dp, C.on, C.onInk, 27.dp) { ivi.playPause() }
         Round("skip-forward", "Next", 60.dp) { ivi.touched(); m.skip(1) }
     }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
@@ -118,9 +118,9 @@ fun ColumnScope.NowMine(ivi: Ivi) {
         Small(if (m.repeatOne) "repeat-1" else "repeat", if (m.repeatOne) "Repeats this song" else if (m.repeatAll) "Repeats all" else "Repeat is off", m.repeatOne || m.repeatAll, Modifier.weight(1f)) { ivi.touched(); mu.nextRepeat() }
         Small("heart", if (mu.liked(m.songIndex)) "Liked" else "Like", mu.liked(m.songIndex), Modifier.weight(1f)) { ivi.touched(); mu.like(m.songIndex) }
     }
-    m.songAt(1)?.takeIf { it != m.songIndex }?.let { i -> Item(m.library[i].title, "Next", height = 52.dp) { ivi.touched(); m.skip(1) } }
+    m.songAt(1)?.takeIf { it != m.songIndex }?.let { i -> T("Next: ${m.library[i].title}", 15f, C.t2, modifier = Modifier.fillMaxWidth()) }
     Spacer(Modifier.weight(1f))
-    Two({ Word(if (mu.open) "Hide list" else "All songs", modifier = it, height = 46.dp) { ivi.touched(); if (!ivi.visible) ivi.front(com.gemai.ivi2.core.Tab.MEDIA); mu.open = !mu.open } }, { Word("YouTube", modifier = it, height = 46.dp) { ivi.touched(); mu.open = false; ivi.type("tube") } })
+    Two({ Word(if (mu.open) "Hide list" else "All songs", modifier = it, height = 42.dp) { ivi.touched(); if (!ivi.visible) ivi.front(com.gemai.ivi2.core.Tab.MEDIA); mu.open = !mu.open } }, { Word("YouTube", modifier = it, height = 42.dp) { ivi.touched(); mu.open = false; ivi.type("tube") } })
     Volume(ivi)
 }
-@Composable private fun Small(icon: String, label: String, on: Boolean, modifier: Modifier, onTap: () -> Unit) = Key(onTap, on, modifier, 46.dp, label = label) { a, _ -> Spacer(Modifier.weight(1f)); Icon(icon, a, 20.dp); Spacer(Modifier.weight(1f)) }
+@Composable private fun Small(icon: String, label: String, on: Boolean, modifier: Modifier, onTap: () -> Unit) = Key(onTap, on, modifier, 42.dp, label = label) { a, _ -> Spacer(Modifier.weight(1f)); Icon(icon, a, 20.dp); Spacer(Modifier.weight(1f)) }

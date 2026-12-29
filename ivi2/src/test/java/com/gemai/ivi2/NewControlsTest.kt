@@ -88,6 +88,11 @@ class NewControlsTest {
         assertEquals(3, ivi.music.albums.size)
     }
 
+    @Test fun `playing on with the screen off is allowed to the app`() {
+        val p = ivi.app.packageManager.getPackageInfo(ivi.app.packageName, android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions!!
+        assertTrue(android.Manifest.permission.WAKE_LOCK in p)
+    }
+
     @Test fun `an album plays to its end, shuffled every song has one turn, and repeat has three states`() {
         val m = ivi.m; val mu = ivi.music; mu.page = Music.Page.ALBUMS; mu.inside = mu.albums.first().name; val l = mu.shown; assertTrue(l.size in 2 until m.library.size)
         mu.play(l[0]); assertEquals(l[0], m.songIndex); m.skip(1); assertEquals(l[1], m.songIndex); m.skip(-1); m.skip(-1); assertEquals("round to the last of the album", l.last(), m.songIndex)
