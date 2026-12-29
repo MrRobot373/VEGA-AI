@@ -82,9 +82,10 @@ class GemVoice(private val m: Cockpit) {
         override fun setting(id: String): Any? = when (id) {
             "profile" -> m.profileName
             "glovebox", "washMode" -> m.flag(id)
-            else -> m.pref(id)
+            else -> m.shell?.setting(id) ?: m.pref(id)
         }
         override fun changeSetting(id: String, value: Any): Boolean {
+            if (m.shell?.changeSetting(id, value) == true) return true
             when (id) {
                 "profile" -> m.switchProfile(value as String)
                 "washMode" -> m.saveSettings(mapOf(id to value), null)
@@ -366,7 +367,7 @@ class GemVoice(private val m: Cockpit) {
             else -> return null
         }
         if (md != GemMode.OFFLINE && !aiSettings.hasKey)
-            return inTheirWords(text, Reply("${md.label} mode needs an AI key. Add one in Management, Gem AI. I'll keep using the built-in engine.", "${MODE_HI.getValue(md)} मोड के लिए एपीआई-की चाहिए। मैनेजमेंट में जोड़िए।"))
+            return inTheirWords(text, Reply("${md.label} mode needs an AI key. Add one in ${if (m.shell?.samples == false) "Settings" else "Management"}, Gem AI. I'll keep using the built-in engine.", "${MODE_HI.getValue(md)} मोड के लिए एपीआई-की चाहिए। ${if (m.shell?.samples == false) "सेटिंग्स में Gem AI" else "मैनेजमेंट"} में जोड़िए।"))
         aiSettings.chooseMode(md)
         return inTheirWords(text, Reply("Switched to ${md.label} mode.", "${MODE_HI.getValue(md)} मोड चालू कर दिया।"))
     }

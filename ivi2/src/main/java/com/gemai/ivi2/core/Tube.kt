@@ -22,6 +22,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -124,6 +126,7 @@ class Tube(private val ivi: Ivi) {
         return web().apply {
             settings.mediaPlaybackRequiresUserGesture = false
             addJavascriptInterface(Bridge(), "gem")
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) runCatching { WebViewCompat.addDocumentStartJavaScript(this, INSIDE, setOf("https://www.youtube.com", "https://www.youtube-nocookie.com")) }
             webViewClient = object : WebViewClient() {
                 // Links inside the player (channel, "watch on YouTube") stay out of this small window.
                 override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest) = request.isForMainFrame
@@ -144,8 +147,22 @@ class Tube(private val ivi: Ivi) {
         ivi.later(400) { if (no == searchNo && onScreen) { resumeAt = at; play(index) } }
     }
     private var resumeAt = 0f
+    /** The player itself says that sound runs but no picture reaches the screen. */
+    var noPicture by mutableStateOf(false); private set
+    /** What the player last said about its picture, for the unit's report. */
+    var picture = ""; private set
+
+    /** The video that is on, in YouTube's own app, from where it is now. */
+    fun inApp(): Boolean {
+        val v = current ?: return false; val at = pos.toInt()
+        val i = android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/watch?v=${v.id}" + if (at > 5) "&t=${at}s" else "")).setPackage(APP)
+        return ivi.launch(i).also { if (it) pause() else ivi.tell("The YouTube app isn't on this unit") }
+    }
 
     private fun web() = WebView(holder).apply {
+        // Without this Android gives the page no height of its own ("as tall as its content"): everything in it that is
+        // "100% high", the video too, is then 0 high, and only the sound is left.
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         settings.javaScriptEnabled = true
         settings.domStorageEnabled = true
         setBackgroundColor(Color.BLACK)
@@ -155,7 +172,7 @@ class Tube(private val ivi: Ivi) {
 
     fun play(i: Int) {
         val v = results.getOrNull(i) ?: return
-        index = i; pos = 0f; duration = 0f; state = State.LOADING
+        index = i; pos = 0f; duration = 0f; state = State.LOADING; noPicture = false; blind = 0
         ivi.videoStarted()
         if (!playerReady) player.loadDataWithBaseURL("https://${ivi.app.packageName}/", PAGE.replace("VIDEO", v.id).replace("LANG", java.util.Locale.getDefault().language), "text/html", "utf-8", null)
         else js("go('${v.id}')")
@@ -173,7 +190,15 @@ class Tube(private val ivi: Ivi) {
     /** Takes the player out of wherever it is shown, ready to be shown somewhere else. */
     fun detached(): WebView = player.also { (it.parent as? ViewGroup)?.removeView(it) }
 
+    private var blind = 0
+    internal fun seen(width: Int, height: Int, frames: Int, shownHeight: Int) {
+        picture = "$width x $height, $frames pictures, $shownHeight high"
+        blind = if (frames > 0 && shownHeight > 40) 0 else blind + 1
+        noPicture = blind >= 3 && state == State.PLAYING
+    }
+
     private inner class Bridge {
+        @JavascriptInterface fun picture(w: Int, h: Int, frames: Int, high: Int) = ivi.ui { seen(w, h, frames, high) }
         @JavascriptInterface fun ready() = ivi.ui { playerReady = true }
         @JavascriptInterface fun state(s: Int) = ivi.ui {
             when (s) {
@@ -193,12 +218,24 @@ class Tube(private val ivi: Ivi) {
         internal const val PATIENCE = 20_000L
         /** The size YouTube asks for at least is 200 x 200, and nothing may cover the player. */
         private const val PAGE = """<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
-<style>html,body,#p{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style></head><body><div id="p"></div><script>
+<style>html,body{margin:0;background:#000;overflow:hidden}#p{position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;background:#000}</style></head><body><div id="p"></div><script>
 var pl;function go(id){pl.loadVideoById(id)}
 function onYouTubeIframeAPIReady(){pl=new YT.Player('p',{width:'100%',height:'100%',videoId:'VIDEO',playerVars:{autoplay:1,playsinline:1,rel:0,fs:0,hl:'LANG',origin:location.origin},events:{
 onReady:function(e){gem.ready();e.target.playVideo()},onStateChange:function(e){gem.state(e.data)},onError:function(e){gem.error(e.data)}}});
 setInterval(function(){if(pl&&pl.getCurrentTime&&pl.getPlayerState()==1)gem.time(pl.getCurrentTime()||0,pl.getDuration()||0)},500)}
 </script><script src="https://www.youtube.com/iframe_api"></script></body></html>"""
+
+        const val APP = "com.google.android.youtube"
+        /**
+         * Runs inside YouTube's player: asks for H.264, which every car unit's video chip shows (some play the newer kinds
+         * without a picture), and says how many pictures were really drawn.
+         */
+        private const val INSIDE = """(function(){var no=/vp0?8|vp0?9|av01/i;
+try{var M=window.MediaSource;if(M&&M.isTypeSupported){var o=M.isTypeSupported.bind(M);M.isTypeSupported=function(t){return no.test(t)?false:o(t)}}
+var p=HTMLMediaElement.prototype,c=p.canPlayType;p.canPlayType=function(t){return no.test(t)?'':c.call(this,t)};
+var k=navigator.mediaCapabilities;if(k&&k.decodingInfo){var d=k.decodingInfo.bind(k);k.decodingInfo=function(q){return q&&q.video&&no.test(q.video.contentType)?Promise.resolve({supported:false,smooth:false,powerEfficient:false}):d(q)}}}catch(e){}
+setInterval(function(){try{var v=document.querySelector('video');if(!v||v.paused||v.currentTime<1||!window.gem)return;
+var q=v.getVideoPlaybackQuality?v.getVideoPlaybackQuality().totalVideoFrames:v.webkitDecodedFrameCount||0;gem.picture(v.videoWidth,v.videoHeight,q,Math.round(v.getBoundingClientRect().height))}catch(e){}},1500)})()"""
 
         /** Walks the page's own result data: anything with a video id, a title and a length is a video (not an ad or a channel). */
         const val READ = """(function(){try{var d=window.ytInitialData;if(typeof d==='string')d=JSON.parse(d);if(!d)return '[]';var out=[],seen={};

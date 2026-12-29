@@ -101,6 +101,12 @@ internal object Moments {
     private val MY_LIST = re("^(?:please |zara |प्लीज |जरा )?(?:meri|mera|my|मेरी|मेरा) (\\S+(?: \\S+){0,3}?)(?: (?:playlist|प्लेलिस्ट))? (?:chala\\w*|baja\\w*|play karo|laga do|चला\\S*|बजा\\S*|लगा दो)(?: (?:do|दो|zara|जरा|please|प्लीज))*$")
     fun myList(said: String): String? = MY_LIST.find(Text.fold(said).trim().trimEnd('.', '!', '।'))?.groupValues?.get(1)?.takeUnless { re("^(?:gaadi|gadi|car|phone|awaaz|seat|light|batti|गाडी|कार|फोन|आवाज|सीट|लाइट|बत्ती|बात)\\b.*$|^(?:गाडी|कार|फोन|आवाज|सीट|लाइट|बत्ती|बात)$").containsMatchIn(it) }
 
+    private val MANY = Regex(Text.pattern("\\b(?:multi[- ]?colou?r\\w*|many colou?rs|all (?:the )?colou?rs|rainbow|flowing|changing colou?rs?|colou?r (?:changing|cycle|flow)|rang ?birang\\w*|saare rang|sare rang|alag alag rang)\\b|मल्टी ?कलर|रंग[- ]?बिरंगी|रंग[- ]?बिरंगा|सारे रंग|अलग[- ]अलग रंग|इंद्रधनुष"), RegexOption.IGNORE_CASE)
+    private val MOOD = Regex(Text.pattern("\\b(?:mood|ambient|cabin|interior|dashboard|door) ?(?:light\\w*|lamp\\w*|colou?rs?)\\b|(?:मूड|एम्बिएंट|केबिन) ?लाइट"), RegexOption.IGNORE_CASE)
+    private val NOT_NOW = Regex(Text.pattern("\\b(?:off|stop|band|bandh|don'?t|no more|mat|hatao)\\b|बंद|मत|हटा"), RegexOption.IGNORE_CASE)
+    /** "Make the mood light multicolour": all the colours, wandering. */
+    fun manyColours(raw: String): Boolean = Text.fold(raw).let { MANY.containsMatchIn(it) && MOOD.containsMatchIn(it) && !NOT_NOW.containsMatchIn(it) }
+
     private val ONCE = re("\\b(?:once|ek baar)\\b|एक बार"); private val WIPE = re("\\b(?:wipe|saaf|pochh?\\w*|poncho)\\b|साफ|पोंछ|पोछ"); private val GLASS = re("\\b(?:glass|wind ?(?:screen|shield)|sheesha|sheeshe|wipers?)\\b|शीश|विंडस्क्रीन|विंडशील्ड|वाइपर")
     /** "Sheesha ek baar saaf karo": one wipe, no water. */
     fun wipeOnce(said: String) = Text.fold(said).let { ONCE.containsMatchIn(it) && WIPE.containsMatchIn(it) && GLASS.containsMatchIn(it) && !re("\\b(?:wash|water|paani|pani|dho\\w*|rear|back|pich\\w*|peeche)\\b|धो|पानी|पीछे|पिछल").containsMatchIn(it) }

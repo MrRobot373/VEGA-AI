@@ -29,6 +29,10 @@ interface Shell {
     /** A short line on the screen; false: not shown here. */
     fun line(text: String): Boolean = false
 
+    /** A setting only this look has ("moodLevel"); null: none by that name. */
+    fun setting(id: String): Any? = null
+    fun changeSetting(id: String, value: Any): Boolean = false
+
     /** null: not handled here. */
     fun navigate(kind: String, query: String?): Boolean? = null
     fun eta(): String? = null

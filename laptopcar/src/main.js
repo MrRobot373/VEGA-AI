@@ -6,7 +6,7 @@ import { makeCar } from './scene.js'
 
 const $ = id => document.getElementById(id), t = new Table(table)
 // The car as it stands when the page opens; the screen's settings replace these as soon as it is heard.
-const values = { Locked: 1, TempDriver: 22, TempPassenger: 22, Fan: 2, ClimateOn: 1, AC: 1, AirFace: 1, SlideDriver: 50, SlidePassenger: 50, Headlights: 2, MoodRed: 90, MoodGreen: 169, MoodBlue: 255, Gear: 0, Speed: 0, Outside: 30, Fuel: 78 }
+const values = { Locked: 1, TempDriver: 22, TempPassenger: 22, Fan: 2, ClimateOn: 1, AC: 1, AirFace: 1, SlideDriver: 50, SlidePassenger: 50, HeightDriver: 30, HeightPassenger: 30, Headlights: 2, MoodRed: 90, MoodGreen: 169, MoodBlue: 255, Gear: 0, Speed: 0, Outside: 30, Fuel: 78 }
 
 // ------------------------------------------------------------------ the bus
 let adapter = null, heard = 0, rate = 0
@@ -63,8 +63,8 @@ const has = (c, ...n) => n.some(x => x in c)
 function look(m, c) {
   if (!follow || performance.now() - touched < 12000) return
   const v = { Windows: () => has(c, 'WindowDriver', 'WindowRearRight') ? 'driver' : 'passenger', Doors: () => 'doors', Openings: () => 'Boot' in c ? 'rear' : 'Sunroof' in c ? 'top' : 'Glovebox' in c ? 'cabin' : 'Frunk' in c ? 'front' : 'car', Climate: () => Object.keys(c).every(k => k === 'DefrostRear') ? 'rear' : 'cabin',
-    Seats: () => 'HeatWheel' in c ? 'cabin' : has(c, 'HeatPassenger', 'CoolPassenger') && !has(c, 'HeatDriver', 'CoolDriver') ? 'seat2' : 'seat', SeatPosition: () => has(c, 'SlideDriver', 'BackrestDriver') ? 'seat' : 'seat2',
-    Lights: () => 'DomeLight' in c ? 'cabin' : 'FogRear' in c && !has(c, 'FogFront', 'Headlights') ? 'rear' : 'front', MoodLight: () => 'cabin', Wipers: () => 'wipers', Mirrors: () => 'mirrors', Lock: () => 'car' }[m.name]?.()
+    Seats: () => 'HeatWheel' in c ? 'cabin' : has(c, 'HeatPassenger', 'CoolPassenger') && !has(c, 'HeatDriver', 'CoolDriver') ? 'seat2' : 'seat', SeatPosition: () => has(c, 'SlideDriver', 'BackrestDriver', 'HeightDriver') ? 'seat' : 'seat2',
+    Lights: () => 'DomeLight' in c ? 'cabin' : 'FogRear' in c && !has(c, 'FogFront', 'Headlights') ? 'rear' : 'front', MoodLight: () => 'cabin', MoodDoors: () => 'cabin', Wipers: () => 'wipers', Mirrors: () => 'mirrors', Lock: () => 'car' }[m.name]?.()
   if (v) { car.view(v); back = performance.now() + 9000 }
 }
 

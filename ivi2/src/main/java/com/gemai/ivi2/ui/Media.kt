@@ -35,6 +35,7 @@ import com.gemai.demoui.platform.Integrations
 import com.gemai.ivi2.core.From
 import com.gemai.ivi2.core.Ivi
 import com.gemai.ivi2.core.Maps
+import com.gemai.ivi2.core.Now
 import com.gemai.ivi2.core.Setup
 import com.gemai.ivi2.core.Tab
 import com.gemai.ivi2.core.Tube
@@ -54,6 +55,8 @@ fun ColumnScope.MediaPanel(ivi: Ivi) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (tube.state != Tube.State.OFF) {
                 if (tube.onScreen && !LocalOver.current) Round("maximize", "Larger picture", 38.dp, glyph = 18.dp) { ivi.touched(); ivi.wide = true }
+                // The same video in YouTube's own app, for a unit whose built-in player shows no picture.
+                if (tube.onScreen && ivi.tubeApp) Round("external-link", "Open in the YouTube app", 38.dp, glyph = 18.dp) { ivi.touched(); tube.inApp() }
                 Round("x", "Close YouTube", 38.dp, glyph = 18.dp) { ivi.touched(); tube.close(); ivi.wide = false }
             }
         }
@@ -70,17 +73,34 @@ fun ColumnScope.MediaPanel(ivi: Ivi) {
         }
         return
     }
+    if (tube.noPicture && tube.onScreen) T("This unit isn't showing the picture. The arrow above opens the video in the YouTube app.", 15f, C.warm, lines = 3, line = 1.3f)
+    if (n.from == From.LOCAL) { NowMine(ivi); return }
     if (n.from == From.NONE) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            if (ivi.m.hasLocalMusic) Item("My music", ivi.m.library.size.let { if (it == 1) "1 song" else "$it songs" } + ", no internet needed", "music", height = 62.dp) { ivi.touched(); if (!ivi.visible) ivi.front(Tab.MEDIA); ivi.music.open = true }
             Item("Search YouTube", icon = "search", height = 56.dp) { ivi.type("tube") }
             Chips(listOf("Bhajan", "Old Hindi songs", "News live", "Lo-fi", "Kids' rhymes")) { ivi.touched(); ivi.front(Tab.MEDIA); tube.search(it, false) }
         }
         Spacer(Modifier.weight(1f))
-        Sources(ivi)
+        Sources(ivi, own = false)
         Volume(ivi)
         return
     }
     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) { T(n.title, 23f, weight = 500, lines = 2, line = 1.22f); if (n.artist.isNotBlank()) T(n.artist, 16f, C.t2) }
+    Progress(ivi, n)
+    Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
+        Round("skip-back", "Previous") { ivi.touched(); ivi.media("previous", null, null) }
+        Round(if (n.playing) "pause" else "play", if (n.playing) "Pause" else "Play", 72.dp, C.on, C.onInk, 28.dp) { ivi.playPause() }
+        Round("skip-forward", "Next") { ivi.touched(); if (ivi.media("next", null, null) == false) ivi.tell("That was the last one") }
+    }
+    if (n.from == From.TUBE) { if (tube.results.size > 1) Results(ivi) else { Spacer(Modifier.weight(1f)); Volume(ivi) } }
+    else { Spacer(Modifier.weight(1f)); Sources(ivi, compact = true); Volume(ivi) }
+}
+
+/** How far it is, and a finger's height to change it. */
+@Composable
+fun Progress(ivi: Ivi, n: Now) {
+    val tube = ivi.tube
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val part = if (n.length > 0) (n.pos / n.length).coerceIn(0f, 1f) else 0f
         // A thin line to look at, a finger's height to touch.
@@ -89,13 +109,6 @@ fun ColumnScope.MediaPanel(ivi: Ivi) {
         }
         Line(clockOf(n.pos), if (n.length > 0) clockOf(n.length) else if (n.from == From.TUBE && tube.current?.length.isNullOrBlank() && n.playing) "Live" else "")
     }
-    Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly, Alignment.CenterVertically) {
-        Round("skip-back", "Previous") { ivi.touched(); ivi.media("previous", null, null) }
-        Round(if (n.playing) "pause" else "play", if (n.playing) "Pause" else "Play", 72.dp, C.on, C.onInk, 28.dp) { ivi.playPause() }
-        Round("skip-forward", "Next") { ivi.touched(); if (ivi.media("next", null, null) == false) ivi.tell("That was the last one") }
-    }
-    if (n.from == From.TUBE) { if (tube.results.size > 1) Results(ivi) else { Spacer(Modifier.weight(1f)); Volume(ivi) } }
-    else { Spacer(Modifier.weight(1f)); Sources(ivi, compact = true); Volume(ivi) }
 }
 
 @Composable
@@ -117,11 +130,11 @@ fun Chips(words: List<String>, onTap: (String) -> Unit) = FlowRow(horizontalArra
 
 /** YouTube, the unit's own songs, and the music apps that are really installed. */
 @Composable
-private fun Sources(ivi: Ivi, compact: Boolean = false) {
+private fun Sources(ivi: Ivi, compact: Boolean = false, own: Boolean = true) {
     val m = ivi.m
     val list = buildList<Pair<String, () -> Unit>> {
-        add("YouTube" to { ivi.youtube(null); if (ivi.tube.state == Tube.State.OFF) ivi.type("tube") })
-        if (m.hasLocalMusic) add("My music" to { ivi.tube.close(); m.selectSong(m.songIndex) })
+        if (own) add("YouTube" to { ivi.youtube(null); if (ivi.tube.state == Tube.State.OFF) ivi.type("tube") })
+        if (own && m.hasLocalMusic) add("My music" to { ivi.tube.close(); if (!ivi.visible) ivi.front(Tab.MEDIA); ivi.music.open = true })
         m.appList.filter { a -> a.installed && a.pkg != null && (Integrations.MUSIC_APPS.values.any { it.second == a.pkg && a.id != "youtube" } || Regex("\\b(radio|fm|bluetooth music|bt music)\\b", RegexOption.IGNORE_CASE).containsMatchIn(a.label)) }
             .forEach { a -> add(a.label to { ivi.launchApp(a); Unit }) }
     }.take(if (compact) 2 else 4)
@@ -129,7 +142,7 @@ private fun Sources(ivi: Ivi, compact: Boolean = false) {
 }
 
 @Composable
-private fun Volume(ivi: Ivi) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+fun Volume(ivi: Ivi) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
     Icon("volume-2", C.t2, 22.dp)
     Box(Modifier.weight(1f)) { Bar((ivi.m.volume / 5f + .5f).toInt(), 20, steps = false, height = 40.dp, label = "Volume") { ivi.touched(); ivi.m.setVol(it * 5) } }
 }

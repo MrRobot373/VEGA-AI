@@ -53,14 +53,15 @@ val RAIL = listOf(Triple(Tab.CAR, "car-front", "Car"), Triple(Tab.CLIMATE, "fan"
 fun Screen(ivi: Ivi, still: Boolean = false, cover: Boolean = false) = Stage(Modifier.background(C.ink)) {
     val m = ivi.m
     val video = ivi.tab == Tab.MEDIA && ivi.tube.onScreen
-    CarView(Look(ivi.shot, ivi.tab, m.car, ivi.fog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' ')), Modifier.fillMaxSize(), still)
+    CarView(Look(ivi.shot, ivi.tab, m.car, ivi.frontFog, ivi.rearFog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' ')), Modifier.fillMaxSize(), still)
     Shade()
-    val dark by animateFloatAsState(if (video) 1f else 0f, tween(350), label = "dark")
+    val dark by animateFloatAsState(if (video || ivi.tab == Tab.MEDIA && ivi.music.open) 1f else 0f, tween(350), label = "dark")
     if (dark > 0f) Box(Modifier.fillMaxSize().alpha(dark).background(C.ink))
+    val library = ivi.tab == Tab.MEDIA && ivi.music.open && !video
     val full = video && ivi.wide
     if (!full) {
         Top(ivi)
-        Dock(ivi, Modifier.align(Alignment.BottomStart).offset(40.dp, (-28).dp))
+        if (library) MyMusic(ivi, Modifier.offset(22.dp, 84.dp)) else Dock(ivi, Modifier.align(Alignment.BottomStart).offset(40.dp, (-28).dp))
         Panel(ivi, Modifier.align(Alignment.TopEnd).offset((-104).dp, 84.dp))
     }
     if (!still && !cover) Video(ivi, video)
@@ -77,7 +78,8 @@ private fun BoxScope.Video(ivi: Ivi, main: Boolean) {
     val w by animateDpAsState(if (small) 356.dp else if (ivi.wide) 1152.dp else 788.dp, tween(320), label = "w")
     val x by animateDpAsState(if (small) 40.dp else if (ivi.wide) 22.dp else 22.dp, tween(320), label = "x")
     val y by animateDpAsState(if (small) 420.dp else if (ivi.wide) 36.dp else 84.dp, tween(320), label = "y")
-    Box(Modifier.offset(x, y).size(w, w * 9 / 16).clip(RoundedCornerShape(if (small) 16.dp else 22.dp))) {
+    // Square corners: a rounded cut-out makes some graphics chips draw the page without its video.
+    Box(Modifier.offset(x, y).size(w, w * 9 / 16)) {
         androidx.compose.runtime.key(ivi.starts, tube.made) { AndroidView({ tube.detached() }, Modifier.fillMaxSize()) }
         if (small) Box(Modifier.fillMaxSize().tap("Show the video") { ivi.open(Tab.MEDIA) })
     }

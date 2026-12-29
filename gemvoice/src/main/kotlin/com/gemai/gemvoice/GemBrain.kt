@@ -1580,6 +1580,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         // "In ten seconds", "when it rains": not now.
         if (DELAY.containsMatchIn(" ${Text.fold(raw)} ") || Moments.split(raw) != null) return null
         Moments.shuru(raw)?.let { return turn(it, Normalizer.normalize(it).tokens, lang) }
+        if (env.has("mood_zones") && Moments.manyColours(raw)) { val was = s.mood
+            return done(car.setMoodColours(was.rgb, was.doors, flow = true), "The mood light flows through all the colours now.", "मूड लाइट अब सारे रंगों में बदलती रहेगी।", "cabin", "cabin.color.ambient.set", undoFn = { if (was.on) car.setMoodColours(was.rgb, was.doors, was.flow) else car.setMoodLight(false) }) }
         if (Moments.wipeOnce(raw)) return execute(Parse("wiper.front.single", text = raw), raw, tokens)
         if (Moments.simulation(raw)) return notHere("Simulation tests are run from the presenter panel.", "सिमुलेशन टेस्ट प्रेज़ेंटर पैनल से चलते हैं।", "sim.start")
         if (Moments.darkInside(raw)) return execute(Parse("cabin.light.roof.on", text = raw), raw, tokens)
@@ -2430,9 +2432,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 else {
                     val rgb = hex.removePrefix("#").toInt(16); val name = COLOR_NAMES[hex] ?: ("this colour" to "यह रंग")
                     val before = c.mood
-                    done(car.setMoodLight(true, rgb), "Mood light set to ${name.first}.", "मूड लाइट ${name.second} कर दी।", "cabin", i, undoFn = { car.setMoodLight(before.on, before.rgb) })
+                    val back = { if (before.on) car.setMoodColours(before.rgb, before.doors, before.flow) else car.setMoodLight(false, before.rgb) }
+                    // A car whose doors have a light of their own: the doors alone, or the dashboard alone.
+                    if (env.has("mood_zones") && (".door." in i || ".dash." in i && before.doors != null)) return if (".door." in i) done(car.setMoodColours(before.rgb, rgb), "The door lights are ${name.first} now.", "दरवाज़ों की लाइट ${name.second} कर दी।", "cabin", i, undoFn = back)
+                        else done(car.setMoodColours(rgb, before.doors), "The dashboard light is ${name.first} now.", "डैशबोर्ड की लाइट ${name.second} कर दी।", "cabin", i, undoFn = back)
+                    done(car.setMoodLight(true, rgb), "Mood light set to ${name.first}.", "मूड लाइट ${name.second} कर दी।", "cabin", i, undoFn = back)
                 }
             }
+            i.startsWith("cabin.brightness.") && env.setting("moodLevel") is Int && percent(p) != null -> { val v = percent(p)!!.roundToInt().coerceIn(10, 100); if (!c.mood.on) car.setMoodLight(true)
+                change("moodLevel", v, "Mood light brightness $v%.", "मूड लाइट की चमक $v%।", i, "cabin") }
             i.startsWith("cabin.brightness.") -> done(car.setMoodLight(true), "Mood light brightness follows the screen brightness; I've switched it on.", "मूड लाइट की चमक स्क्रीन की ब्राइटनेस के साथ चलती है। लाइट चालू कर दी।", "cabin", i)
 
             // ---------------------------------------------------------- charging
@@ -2762,6 +2770,15 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 val to = if (i == "seat.upright") 0f else now + .1f
                 val v = to.coerceIn(com.gemai.gemcar.Seats.RECLINE_MIN, com.gemai.gemcar.Seats.RECLINE_MAX)
                 done(car.setSeat(z, recline = v), if (i == "seat.upright") "${who.first} backrest upright." else "${who.first} backrest reclined a little.", if (i == "seat.upright") "${who.second} सीट सीधी कर दी।" else "${who.second} सीट थोड़ी पीछे झुका दी।", "seats", i, undoFn = { car.setSeat(z, recline = now) })
+            }
+            front && env.has("seat_height") && (i == "seat.raise" || i == "seat.lower" || i == "seat.height.set") -> {
+                if (z == Zone.DRIVER && c.speedKmh > 0) return say("I won't move the driver's seat while the car is moving. I can do it once you've stopped.", "गाड़ी चलते समय ड्राइवर सीट नहीं हिलाऊँगी। रुकने पर कर दूँगी।", Kind.REFUSED, intent = i, screen = "seats")
+                val now = c.seats.height(z); val asked = p.quantities.firstOrNull { it.unit == "percent" || it.unit == null }?.value?.takeIf { i == "seat.height.set" }
+                if (i == "seat.height.set" && asked == null) { pending = Pending.Zone(p, ttl()); return say("How high, from 0 to 100 percent?", "कितनी ऊँचाई, 0 से 100 प्रतिशत?", Kind.ASK, intent = i, expect = true) }
+                val v = (if (asked != null) (asked / 100).toFloat() else if (i == "seat.raise") now + .2f else now - .2f).coerceIn(0f, 1f); val pct = (v * 100).roundToInt()
+                if (kotlin.math.abs(v - now) < .01f) say(if (asked != null) "The seat is already at $pct%." else "The ${who.first.lowercase()}'s seat is already as ${if (i == "seat.raise") "high" else "low"} as it goes.",
+                    if (asked != null) "सीट पहले से $pct% पर है।" else "${who.second} सीट पहले से सबसे ${if (i == "seat.raise") "ऊपर" else "नीचे"} है।", intent = i, screen = "seats")
+                else done(car.setSeatHeight(z, v), if (asked != null) "${who.first} seat height set to $pct%." else "${who.first} seat ${if (v > now) "up" else "down"}.", if (asked != null) "${who.second} सीट की ऊँचाई $pct% कर दी।" else "${who.second} सीट ${if (v > now) "ऊपर" else "नीचे"} कर दी।", "seats", i, undoFn = { car.setSeatHeight(z, now) })
             }
             i == "seat.raise" || i == "seat.lower" || i == "seat.height.set" || i == "seat.tilt.set" || i == "seat.lumbar.set" || i == "seat.headrest.set" ->
                 notHere("That adjustment is on the seat controls on the side of the cushion.", "यह एडजस्टमेंट सीट के साइड वाले बटन से होता है।", i)

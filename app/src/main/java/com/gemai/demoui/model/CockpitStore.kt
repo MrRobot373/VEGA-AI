@@ -40,8 +40,8 @@ class CockpitStore(context: Context) {
                 put("fan", c.climate.fan); put("ac", c.climate.ac); put("recirculate", c.climate.recirculate)
                 put("frontDefrost", c.climate.frontDefrost); put("rearDefrost", c.climate.rearDefrost)
             })
-            put("seats", JSONArray(listOf(c.seats.driverPosition, c.seats.driverRecline, c.seats.passengerPosition, c.seats.passengerRecline).map { it.toDouble() }))
-            put("mood", JSONObject().apply { put("on", c.mood.on); put("rgb", c.mood.rgb) })
+            put("seats", JSONArray(listOf(c.seats.driverPosition, c.seats.driverRecline, c.seats.passengerPosition, c.seats.passengerRecline, c.seats.driverHeight, c.seats.passengerHeight).map { it.toDouble() }))
+            put("mood", JSONObject().apply { put("on", c.mood.on); put("rgb", c.mood.rgb); c.mood.doors?.let { put("doors", it) }; put("flow", c.mood.flow) })
             put("ext", JSONObject().apply {
                 val k = c.comfort
                 put("heat", JSONArray(listOf(k.heatDriver, k.heatPassenger))); put("vent", JSONArray(listOf(k.ventDriver, k.ventPassenger)))
@@ -79,8 +79,9 @@ class CockpitStore(context: Context) {
                 seats = Seats(
                     f(s, 0, 0f).coerceIn(Seats.POSITION_MIN, Seats.POSITION_MAX), f(s, 1, 0f).coerceIn(Seats.RECLINE_MIN, Seats.RECLINE_MAX),
                     f(s, 2, 0f).coerceIn(Seats.POSITION_MIN, Seats.POSITION_MAX), f(s, 3, 0f).coerceIn(Seats.RECLINE_MIN, Seats.RECLINE_MAX),
+                    f(s, 4, Seats.HEIGHT_START).coerceIn(0f, 1f), f(s, 5, Seats.HEIGHT_START).coerceIn(0f, 1f),
                 ),
-                mood = if (m == null) d.mood else MoodLight(m.optBoolean("on"), m.optInt("rgb", d.mood.rgb) and 0xFFFFFF),
+                mood = if (m == null) d.mood else MoodLight(m.optBoolean("on"), m.optInt("rgb", d.mood.rgb) and 0xFFFFFF, if (m.has("doors")) m.optInt("doors") and 0xFFFFFF else null, m.optBoolean("flow")),
             ).let { base -> o.optJSONObject("ext")?.let { applyExt(base, it) } ?: base }
         }
 

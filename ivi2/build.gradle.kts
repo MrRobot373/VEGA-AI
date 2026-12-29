@@ -16,8 +16,8 @@ android {
         applicationId = "com.gemai.ivi2"
         minSdk = 29
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.4.2"
+        versionCode = 8
+        versionName = "1.5.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
@@ -46,6 +46,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.savedstate:savedstate-ktx:1.2.1")
     implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.webkit:webkit:1.12.1")
     implementation(project(":gemcar"))
     implementation(project(":gemvoice"))
     implementation(files("../app/ear/libs/sherpa-onnx-2.0.4.aar"))
@@ -56,9 +57,10 @@ dependencies {
 
 // The car in this look's pictures: its features and manual, from the primary app. The pictured car has front fog lamps.
 val vehicle by tasks.registering(Sync::class) {
+    inputs.property("features", 2) // raise it when the replacements below change: Gradle doesn't see them
     from("../app/src/main/assets/vehicles/gms-se-pet") {
         include("profile.json", "manual.txt")
-        filesMatching("profile.json") { filter { it.replace("\"front_fog\": false", "\"front_fog\": true") } }
+        filesMatching("profile.json") { filter { it.replace("\"front_fog\": false", "\"front_fog\": true, \"seat_height\": true, \"mood_zones\": true").replace("\"fog_front\": false", "\"fog_front\": true") } }
     }
     into(layout.buildDirectory.dir("vehicle/vehicles/gms-se-pet"))
 }

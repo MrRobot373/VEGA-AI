@@ -137,8 +137,8 @@ object MediaHub {
     }
 }
 
-/** A song file on this tablet. */
-data class LocalTrack(val id: Long, val title: String, val artist: String, val durationMs: Long) {
+/** A song file on this tablet, or one that came with the app ([asset], its place in the app's own files). */
+data class LocalTrack(val id: Long, val title: String, val artist: String, val durationMs: Long, val album: String = "", val folder: String = "", val asset: String? = null) {
     val uri get() = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id)
 }
 
@@ -146,22 +146,27 @@ data class LocalTrack(val id: Long, val title: String, val artist: String, val d
 class LocalMusic(private val ctx: Context) {
     private var player: MediaPlayer? = null
     var onDone: (() -> Unit)? = null
+    /** Songs that come with the app; they follow the driver's own. */
+    var included: () -> List<LocalTrack> = { emptyList() }
+    var most = 300
 
     val permission: String get() = if (Build.VERSION.SDK_INT >= 33) android.Manifest.permission.READ_MEDIA_AUDIO else android.Manifest.permission.READ_EXTERNAL_STORAGE
     fun allowed() = ContextCompat.checkSelfPermission(ctx, permission) == PackageManager.PERMISSION_GRANTED
 
     /** Songs on the device (music only, at least 30 s long), newest first. */
-    fun tracks(): List<LocalTrack> {
+    fun tracks(): List<LocalTrack> = own() + runCatching { included() }.getOrDefault(emptyList())
+    private fun own(): List<LocalTrack> {
         if (!allowed()) return emptyList()
-        val cols = arrayOf(MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.DURATION)
+        val cols = arrayOf(MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.RELATIVE_PATH)
         return runCatching {
             ctx.contentResolver.query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, cols,
                 "${MediaStore.Audio.Media.IS_MUSIC} != 0 AND ${MediaStore.Audio.Media.DURATION} >= 30000", null,
                 "${MediaStore.Audio.Media.DATE_ADDED} DESC")?.use { c ->
                 buildList {
-                    while (c.moveToNext() && size < 300) {
+                    while (c.moveToNext() && size < most) {
                         val artist = c.getString(2)?.takeUnless { it == MediaStore.UNKNOWN_STRING } ?: "Unknown artist"
-                        add(LocalTrack(c.getLong(0), c.getString(1) ?: "Untitled", artist, c.getLong(3)))
+                        val folder = c.getString(5)?.trim('/').orEmpty()
+                        add(LocalTrack(c.getLong(0), c.getString(1) ?: "Untitled", artist, c.getLong(3), c.getString(4)?.takeUnless { it == MediaStore.UNKNOWN_STRING } ?: folder.substringAfterLast('/'), folder))
                     }
                 }
             }.orEmpty()
@@ -173,15 +178,22 @@ class LocalMusic(private val ctx: Context) {
         player = runCatching {
             MediaPlayer().apply {
                 setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
-                setDataSource(ctx, t.uri)
+                if (t.asset != null) ctx.assets.openFd(t.asset).use { setDataSource(it.fileDescriptor, it.startOffset, it.length) } else setDataSource(ctx, t.uri)
                 setOnCompletionListener { onDone?.invoke() }
+                setWakeMode(ctx, android.os.PowerManager.PARTIAL_WAKE_LOCK)
+                // A file that breaks off or was removed with its USB stick: on to the next one, not silence.
+                setOnErrorListener { _, _, _ -> failed = true; stop(); onBroken?.invoke(); true }
                 prepare()
                 if (fromMs > 0) seekTo(fromMs)
                 setVolume(loud, loud)
                 start()
             }
         }.getOrNull()
+        failed = player == null
     }
+    /** The last song could not be played. */
+    var failed = false; private set
+    var onBroken: (() -> Unit)? = null
 
     /** Quieter while the driver talks to Gem. */
     fun duck(on: Boolean) { loud = if (on) .12f else 1f; runCatching { player?.setVolume(loud, loud) } }

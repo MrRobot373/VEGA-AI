@@ -71,7 +71,7 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     Object.assign(v, values)
     for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { move('window' + w, num('Window' + place4(w)) / 100, 2.4); move('door' + w, num('Door' + place4(w)), 1.3) }
     move('boot', num('Boot'), 1.9); move('hood', num('Frunk'), 1.7); move('flap', num('ChargePort'), .9); move('roof', num('Sunroof'), 2.6); move('mirrors', num('MirrorsFolded'), 1.6)
-    for (const w of ['Driver', 'Passenger']) { move('slide' + w, num('Slide' + w, 50) / 100, 3); move('back' + w, (num('Backrest' + w) + 40) / 100, 5) }
+    for (const w of ['Driver', 'Passenger']) { move('slide' + w, num('Slide' + w, 50) / 100, 3); move('back' + w, (num('Backrest' + w) + 40) / 100, 5); move('height' + w, num('Height' + w, 30) / 100, 2.5) }
     if (instantly) for (const p of Object.values(parts)) p.at = p.to
     awake = 2; shadows = true
   }
@@ -82,7 +82,7 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     const at = id => parts[id]?.at ?? 0
     for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { c.swing(w, ease(at('door' + w))); c.glass(w, at('window' + w)) }
     c.boot(ease(at('boot'))); c.hood(ease(at('hood'))); c.flap(ease(at('flap'))); c.roof(ease(at('roof'))); c.fold(ease(at('mirrors')))
-    for (const w of ['Driver', 'Passenger']) c.place(w, (.5 - at('slide' + w)) * .24, T.MathUtils.degToRad(at('back' + w) * 100 - 40))
+    for (const w of ['Driver', 'Passenger']) c.place(w, (.5 - at('slide' + w)) * .24, T.MathUtils.degToRad(at('back' + w) * 100 - 40), (at('height' + w) - .3) * .07)
 
     // wipers: a wipe that has begun is always finished
     const mode = num('WiperMode'), period = [1.5, 1.5, 1.5, .85][mode], going = mode >= 2 || wipes > 0
@@ -102,7 +102,10 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
 
     // inside: mood light, air, seats, steering wheel
     const mood = num('MoodOn') ? new T.Color(num('MoodRed') / 255, num('MoodGreen') / 255, num('MoodBlue') / 255).convertSRGBToLinear() : null
-    c.mood.forEach(m => { m.emissive.copy(mood ?? BLACK); m.emissiveIntensity = mood ? 7 : 0 }); c.moodLamps.forEach(l => { l.intensity = mood ? .55 : 0; if (mood) l.color.copy(mood) })
+    // The doors may have a colour of their own, and the colours may wander: [i] tells the light strips apart.
+    const doors = mood && num('MoodTwo') ? new T.Color(num('MoodDoorsRed') / 255, num('MoodDoorsGreen') / 255, num('MoodDoorsBlue') / 255).convertSRGBToLinear() : mood, flow = !!mood && num('MoodFlow') === 1
+    const tint = (i, door) => flow ? new T.Color().setHSL((time * .04 + i * .13) % 1, .85, .55) : door ? doors : mood
+    c.mood.forEach((m, i) => { m.emissive.copy(tint(i, m.userData.door) ?? BLACK); m.emissiveIntensity = mood ? 7 : 0 }); c.moodLamps.forEach((l, i) => { l.intensity = mood ? .55 : 0; if (mood) l.color.copy(tint(i, i < 2)) }); if (flow) busy = true
     for (const w in c.pads) { const h = num('Heat' + w), k = num('Cool' + w); const q = [0, .3, .55, .82][Math.max(h, k)]; c.pads[w].forEach(m => { m.color.copy(m.userData.own).lerp(h ? HOT : COLD, q); if (c.dark) { m.emissive.copy(h ? HOT : COLD); m.emissiveIntensity = q * .045; m.emissiveMap = null } }) }
     c.dome.intensity = num('DomeLight') ? 1.5 : 0
     c.wheel.forEach(m => m.emissiveIntensity = num('HeatWheel') ? .5 : 0)
@@ -256,7 +259,7 @@ function build(m, s) {
   b = new T.Box3().setFromObject(m); const mid = b.getCenter(V(0, 0, 0)); m.position.sub(V(mid.x, b.min.y, mid.z)); m.updateMatrixWorld(true)
   const nodes = re => { const a = []; m.traverse(o => { if (!o.isMesh && re.test(o.name)) a.push(o) }); return a }
   const meshes = re => { const a = []; root.traverse(o => { if (o.isMesh && re.test(o.parent.name)) a.push(o) }); return a }
-  const own = (re, edit) => meshes(re).map(o => { o.material = o.material.clone(); edit(o.material); return o.material })
+  const own = (re, edit) => meshes(re).map(o => { o.material = o.material.clone(); edit(o.material, o); return o.material })
   const hinge = (x, y, z, objs, parent = root) => { const p = new T.Group(); root.add(p); p.position.set(x, y, z); p.updateMatrixWorld(true); if (parent !== root) parent.attach(p); objs.forEach(o => p.attach(o)); return p }
   nodes(/^INT_AIRBAGS|^Int_Airbag/).forEach(o => o.visible = false)
 
@@ -319,7 +322,7 @@ function build(m, s) {
 
   // ------------------------------------------------------------------ inside
   const pads = {}; for (const w of ['Driver', 'Passenger']) { pads[w] = []; seat[w].traverse(o => { if (o.isMesh && /Perforated/.test(o.material.name)) { o.material = o.material.clone(); o.material.userData.own = o.material.color.clone(); pads[w].push(o.material) } }) }
-  const mood = own(/#Ambilight/, x => { x.emissiveMap = null; x.color.set('#1a1c1e') })
+  const mood = own(/#Ambilight/, (x, o) => { x.emissiveMap = null; x.color.set('#1a1c1e'); x.userData.door = /Door/i.test(o.parent.name) })
   const wheel = own(/^Int_SW#Leather/, x => { x.emissive.set('#ff6a1c'); x.emissiveMap = null; x.emissiveIntensity = 0 })
   // ------------------------------------------------------------------ the car's own displays
   const faces = [], screens = [[/^Int#IP_Screen_Welcome/, 'cluster', 1024 / 384], [/^Int#IP_Screen_\d/, 'middle', 2]].map(([re, kind, ratio]) => { const d = display(kind, ratio, true); for (const o of meshes(re)) o.material = d.material; faces.push(d.texture); return d })
@@ -330,7 +333,7 @@ function build(m, s) {
     rear: o => /^Ext_Window_Rear_Windshield/.test(o.parent.name), seatHit: w => [seat[w]],
     swing(w, p) { door[w].rotation.y = door[w].userData.out * p * 1.12 }, glass(w, p) { for (const n of glass[w]) n.position.copy(n.userData.shut).addScaledVector(n.userData.down, p * .42) },
     boot(p) { boot.rotation.x = -p * 1.2 }, hood: still, flap: still, roof(p) { roof.position.set(0, .034 * Math.min(1, p * 4), .56 * p) },
-    fold(p) { for (const m of mirrors) m.rotation.y = m.userData.in * p * 1.1 }, place(w, slide, lean) { seat[w].position.z = slide; seat[w].userData.back.rotation.x = lean },
+    fold(p) { for (const m of mirrors) m.rotation.y = m.userData.in * p * 1.1 }, place(w, slide, lean, up = 0) { seat[w].position.z = slide; seat[w].position.y = up; seat[w].userData.back.rotation.x = lean },
     wipe(p) { for (const w of wipers) w.quaternion.setFromAxisAngle(w.userData.axis, -w.userData.reach * p) }, spin(a) { wheels.forEach(w => w.rotation.x = a) }, settle: still,
     screens(v, left) { screens.forEach(d => d.draw({ ...v, cluster: 1 }, left)) },
   }

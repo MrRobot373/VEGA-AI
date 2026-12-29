@@ -50,11 +50,15 @@ interface GemCar {
     // Seats (driver and front passenger only; rear seats are fixed)
     /** Either value may be null to leave it unchanged; values are limited to the seat's travel. */
     fun setSeat(seat: Zone, position: Float? = null, recline: Float? = null): Outcome
+    /** 0 (lowest) .. 1 (highest). */
+    fun setSeatHeight(seat: Zone, height: Float): Outcome = Outcome.Refused("This car has no seat height adjustment")
     fun resetSeats(): Outcome
 
     // Lighting
     /** [rgb] is any colour as 0xRRGGBB (the alpha byte is ignored); null keeps the current colour. */
     fun setMoodLight(on: Boolean, rgb: Int? = null): Outcome
+    /** Several colours: [doors] is the colour of the doors when it differs from the dashboard's [rgb]; [flow]: the colours change slowly by themselves. */
+    fun setMoodColours(rgb: Int, doors: Int?, flow: Boolean = false): Outcome = setMoodLight(true, rgb)
     fun setHazard(on: Boolean): Outcome
     fun setHeadlights(mode: HeadlightMode): Outcome
     fun setHighBeam(on: Boolean): Outcome
@@ -236,7 +240,11 @@ data class Seats(
     val driverRecline: Float = 0f,
     val passengerPosition: Float = 0f,
     val passengerRecline: Float = 0f,
+    /** Cushion height, 0 (lowest) .. 1 (highest). */
+    val driverHeight: Float = HEIGHT_START,
+    val passengerHeight: Float = HEIGHT_START,
 ) {
+    fun height(z: Zone) = if (z == Zone.DRIVER) driverHeight else passengerHeight
     fun position(z: Zone) = if (z == Zone.DRIVER) driverPosition else passengerPosition
     fun recline(z: Zone) = if (z == Zone.DRIVER) driverRecline else passengerRecline
 
@@ -245,10 +253,18 @@ data class Seats(
         const val POSITION_MAX = 1f
         const val RECLINE_MIN = -.16f
         const val RECLINE_MAX = .48f
+        const val HEIGHT_START = .3f
     }
 }
 
-data class MoodLight(val on: Boolean = false, val rgb: Int = PRESETS[0]) {
+data class MoodLight(
+    val on: Boolean = false,
+    /** The dashboard's colour, and the doors' too unless [doors] says otherwise. */
+    val rgb: Int = PRESETS[0],
+    val doors: Int? = null,
+    /** The colours wander slowly through the whole circle. */
+    val flow: Boolean = false,
+) {
     companion object {
         /** Quick picks shown next to the colour wheel (blue, teal, green, amber, violet, pink). */
         val PRESETS = listOf(0x5AA9FF, 0x3FD6D0, 0x6BD66F, 0xFFB347, 0xA78BFA, 0xFF7AA8)

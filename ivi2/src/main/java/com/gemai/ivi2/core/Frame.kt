@@ -154,7 +154,7 @@ class Frame(private val ivi: Ivi) {
             val w = wordsOf(ivi)
             if (w != null) Box(Modifier.widthIn(max = 780.dp).clip(RoundedCornerShape(22.dp)).background(Color(0xF016181A)).padding(20.dp, 13.dp)) { Words(ivi, w) } else banner(ivi)?.let { Banner(ivi, it) } ?: Unit
         }
-        Piece.VIDEO -> Box(Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp))) {
+        Piece.VIDEO -> Box(Modifier.fillMaxSize()) {
             androidx.compose.runtime.key(ivi.tube.made) { AndroidView({ ivi.tube.detached() }, Modifier.fillMaxSize()) }
             Box(Modifier.fillMaxSize().tap("Show the video") { ivi.front(Tab.MEDIA) })
         }

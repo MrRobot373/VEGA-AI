@@ -13,7 +13,8 @@ app's voice, car and device code; the screens are its own. The primary app and i
 | Google Maps | The real Maps app under our rail and panel. The panel reads the next turn and arrival time from Maps' guidance notification (`core/Maps.kt`). |
 | Other apps | Any installed app opens under the rail (`core/Frame.kt`, windows drawn over other apps). |
 | The car | Every control is also a CAN message, sent through a USB-CAN adapter in the unit's USB port (`CarLink.kt`, shared with the primary app), and the car's reports come back onto the screen. The other end is the 3D car in `laptopcar`. Settings, CAN bus lists the messages. |
-| Music | Whatever plays on the unit, through its media session; music apps start by voice and this screen comes back. |
+| Music | **My music** needs no internet: the songs on the unit and its USB stick, and eleven that come with the app (`assets/music`, licences in Settings, Credits). Albums, artists, liked songs, search, shuffle, repeat; the steering wheel's keys work through its media session (`core/Music.kt`). Other music apps are followed through theirs. |
+| Gem AI | Settings, Gem AI: offline, hybrid or full AI, the API key (typed, pasted or read from a text file; encrypted by the unit), the model, a connection test. |
 
 Nothing is invented: without a phone line, contacts or a maps app the screen says so.
 
@@ -52,11 +53,13 @@ SIM; the check page shows it.
 - The accessibility access reads only the chosen phone app and, for a few seconds after a voice message, WhatsApp and
   Telegram.
 - Other apps stay whole-screen apps with our rail on top. Putting them *inside* a frame needs the unit maker's signature.
+- If a unit plays YouTube's sound without its picture, the panel says so and offers the video in YouTube's own app.
 - YouTube pauses when the car moves and has no signed-in account.
 
 ## Pictures
 
 `assets/look` holds the car (GMS SE PET) rendered once per view, with each moving part as a strip of steps. `ui/CarView.kt`
-blends them, so a window or door moves like a video at the cost of a photo.
+blends them, so a window or door moves like a video at the cost of a photo. The wipers (`ui/Wipers.kt`) and the seats are
+single pictures that turn and slide. `pictures/` holds the scripts that render them.
 
 Build: `./gradlew :ivi2:assembleDebug`. Tests: `./gradlew :ivi2:testDebugUnitTest`.

@@ -51,9 +51,10 @@ object CanMap {
     val CARS = listOf("gms-se-pet", "gms-se-ev", "gms-gt-pet", "gms-ht-pet", "gms-sv-ev", "gms-sv-hev")
     /** Switches the screens keep next to the car (settings by these names). */
     val SWITCHES = setOf("frontFog", "rearFog", "foldMirrors", "windowLock", "glovebox", "domeLights")
-    private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest)(Driver|Passenger|RearLeft|RearRight)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
-    private val THING = mapOf("Temp" to "temperature", "Heat" to "seat heat", "Cool" to "seat cooling", "Slide" to "seat position")
-    private val LABELS = mapOf("Locked" to "Car", "ChildLock" to "Child lock", "ClimateOn" to "Climate", "AC" to "A/C", "Recirculate" to "Recirculation", "Auto" to "Auto climate", "MaxAC" to "Max A/C", "DefrostFront" to "Front defrost", "DefrostRear" to "Rear defrost",
+    private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest|Height)(Driver|Passenger|RearLeft|RearRight)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
+    private val THING = mapOf("Temp" to "temperature", "Heat" to "seat heat", "Cool" to "seat cooling", "Slide" to "seat position", "Height" to "seat height")
+    private val LABELS = mapOf("MoodTwo" to "Second mood colour", "MoodFlow" to "Flowing mood colours", "MoodDoorsRed" to "Door light red", "MoodDoorsGreen" to "Door light green", "MoodDoorsBlue" to "Door light blue",
+        "Locked" to "Car", "ChildLock" to "Child lock", "ClimateOn" to "Climate", "AC" to "A/C", "Recirculate" to "Recirculation", "Auto" to "Auto climate", "MaxAC" to "Max A/C", "DefrostFront" to "Front defrost", "DefrostRear" to "Rear defrost",
         "AirFace" to "Air to the face", "AirFeet" to "Air to the feet", "AirWindscreen" to "Air to the windscreen", "HeatWheel" to "Steering wheel heat", "HighBeam" to "High beam", "Hazard" to "Hazard lights", "FogFront" to "Front fog lights", "FogRear" to "Rear fog light",
         "MirrorsFolded" to "Mirrors", "WindowLock" to "Rear window switches locked", "DomeLight" to "Cabin light", "Frunk" to "Front boot", "ChargePort" to "Charge port", "HeatRearMiddle" to "Rear middle seat heat", "ChargeLimit" to "Charge limit", "Fuel" to "Fuel or battery", "MoodOn" to "Mood light", "MoodRed" to "Red", "MoodGreen" to "Green", "MoodBlue" to "Blue", "WiperMode" to "Wipers", "Washes" to "Screen washes", "Wipes" to "Single wipes")
     private fun b(v: Boolean) = if (v) 1f else 0f
@@ -64,6 +65,10 @@ object CanMap {
     private fun switch(name: String, at: Int, bit: Int, id: String, words: List<String> = ON) = Signal(name, at, bit = bit, max = 1, words = words, get = { b(id in it.on) }, set = { s, v -> s.copy(on = if (v > 0f) s.on + id else s.on - id) })
     private fun door(s: CarState, p: WindowPos, open: Boolean) = s.copy(body = s.body.copy(openDoors = if (open) s.body.openDoors + p else s.body.openDoors - p))
     private val NAMES = mapOf(WindowPos.FRONT_LEFT to "Driver", WindowPos.FRONT_RIGHT to "Passenger", WindowPos.REAR_LEFT to "RearLeft", WindowPos.REAR_RIGHT to "RearRight")
+
+    /** Only counts while MoodTwo is set: without it the doors have the dashboard's colour, and nothing is changed here. */
+    private fun doorColour(name: String, at: Int, shift: Int) = value(name, at, get = { ((it.mood.doors ?: 0) shr shift and 255).toFloat() },
+        set = { s, v -> s.mood.doors?.let { d -> s.copy(mood = s.mood.copy(doors = d and (255 shl shift).inv() or (v.toInt() shl shift))) } ?: s })
 
     val messages = listOf(
         Message(0x2A0, "Windows", WindowPos.entries.map { p -> value("Window${NAMES[p]}", p.ordinal, "%", get = { it.windows.of(p) * 100 }, max = 100, set = { s, v -> s.copy(windows = s.windows.with(p, v / 100)) }) }),
@@ -95,7 +100,9 @@ object CanMap {
             value("SlideDriver", 0, "%", get = { (it.seats.driverPosition + 1) * 50 }, max = 100, set = { s, v -> s.copy(seats = s.seats.copy(driverPosition = v / 50 - 1)) }),
             value("SlidePassenger", 1, "%", get = { (it.seats.passengerPosition + 1) * 50 }, max = 100, set = { s, v -> s.copy(seats = s.seats.copy(passengerPosition = v / 50 - 1)) }),
             value("BackrestDriver", 2, "deg", get = { Math.toDegrees(it.seats.driverRecline.toDouble()).toFloat() }, offset = -40f, set = { s, v -> s.copy(seats = s.seats.copy(driverRecline = Math.toRadians(v.toDouble()).toFloat())) }),
-            value("BackrestPassenger", 3, "deg", get = { Math.toDegrees(it.seats.passengerRecline.toDouble()).toFloat() }, offset = -40f, set = { s, v -> s.copy(seats = s.seats.copy(passengerRecline = Math.toRadians(v.toDouble()).toFloat())) }))),
+            value("BackrestPassenger", 3, "deg", get = { Math.toDegrees(it.seats.passengerRecline.toDouble()).toFloat() }, offset = -40f, set = { s, v -> s.copy(seats = s.seats.copy(passengerRecline = Math.toRadians(v.toDouble()).toFloat())) }),
+            value("HeightDriver", 4, "%", max = 100, get = { it.seats.driverHeight * 100 }, set = { s, v -> s.copy(seats = s.seats.copy(driverHeight = v / 100)) }),
+            value("HeightPassenger", 5, "%", max = 100, get = { it.seats.passengerHeight * 100 }, set = { s, v -> s.copy(seats = s.seats.copy(passengerHeight = v / 100)) }))),
         Message(0x220, "Lights", listOf(
             value("Headlights", 0, max = 3, words = listOf("off", "parking", "auto", "on"), get = { it.lights.headlights.ordinal.toFloat() }, set = { s, v -> s.copy(lights = s.lights.copy(headlights = HeadlightMode.entries[v.toInt().coerceIn(0, 3)])) }),
             flag("HighBeam", 1, 0, { it.lights.highBeam }, { s, v -> s.copy(lights = s.lights.copy(highBeam = v)) }), flag("Hazard", 1, 1, { it.lights.hazard }, { s, v -> s.copy(lights = s.lights.copy(hazard = v)) }),
@@ -105,7 +112,11 @@ object CanMap {
             flag("MoodOn", 0, 0, { it.mood.on }, { s, v -> s.copy(mood = s.mood.copy(on = v)) }),
             value("MoodRed", 1, get = { (it.mood.rgb shr 16 and 255).toFloat() }, set = { s, v -> s.copy(mood = s.mood.copy(rgb = s.mood.rgb and 0x00FFFF or (v.toInt() shl 16))) }),
             value("MoodGreen", 2, get = { (it.mood.rgb shr 8 and 255).toFloat() }, set = { s, v -> s.copy(mood = s.mood.copy(rgb = s.mood.rgb and 0xFF00FF or (v.toInt() shl 8))) }),
-            value("MoodBlue", 3, get = { (it.mood.rgb and 255).toFloat() }, set = { s, v -> s.copy(mood = s.mood.copy(rgb = s.mood.rgb and 0xFFFF00 or v.toInt())) }))),
+            value("MoodBlue", 3, get = { (it.mood.rgb and 255).toFloat() }, set = { s, v -> s.copy(mood = s.mood.copy(rgb = s.mood.rgb and 0xFFFF00 or v.toInt())) }),
+            // Another colour for the doors, and colours that wander by themselves.
+            flag("MoodTwo", 0, 1, { it.mood.doors != null }, { s, v -> s.copy(mood = s.mood.copy(doors = if (v) s.mood.doors ?: s.mood.rgb else null)) }),
+            flag("MoodFlow", 0, 2, { it.mood.flow }, { s, v -> s.copy(mood = s.mood.copy(flow = v)) }))),
+        Message(0x234, "MoodDoors", listOf(doorColour("MoodDoorsRed", 0, 16), doorColour("MoodDoorsGreen", 1, 8), doorColour("MoodDoorsBlue", 2, 0))),
         Message(0x240, "Wipers", listOf(
             value("WiperMode", 0, max = 3, words = listOf("off", "auto", "slow", "fast"), get = { it.wipers.mode.ordinal.toFloat() }, set = { s, v -> s.copy(wipers = s.wipers.copy(mode = WiperMode.entries[v.toInt().coerceIn(0, 3)])) }),
             value("Washes", 1, get = { (it.wipers.washEvents and 255).toFloat() }, set = { s, v -> s.copy(wipers = s.wipers.copy(washEvents = v.toInt())) }),

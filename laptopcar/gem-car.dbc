@@ -87,6 +87,8 @@ BO_ 852 SeatPosition: 8 SCREEN
  SG_ SlidePassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
  SG_ BackrestDriver : 16|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" CAR
  SG_ BackrestPassenger : 24|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" CAR
+ SG_ HeightDriver : 32|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
+ SG_ HeightPassenger : 40|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -110,6 +112,15 @@ BO_ 560 MoodLight: 8 SCREEN
  SG_ MoodRed : 8|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
  SG_ MoodGreen : 16|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
  SG_ MoodBlue : 24|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ MoodTwo : 1|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ MoodFlow : 2|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 564 MoodDoors: 8 SCREEN
+ SG_ MoodDoorsRed : 0|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ MoodDoorsGreen : 8|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
+ SG_ MoodDoorsBlue : 16|8@1+ (1.0,0.0) [0.0|255.0] "" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -196,6 +207,8 @@ BO_ 1876 SeatPositionReport: 8 CAR
  SG_ SlidePassenger : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
  SG_ BackrestDriver : 16|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" SCREEN
  SG_ BackrestPassenger : 24|8@1+ (1.0,-40.0) [-40.0|215.0] "deg" SCREEN
+ SG_ HeightDriver : 32|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ HeightPassenger : 40|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -219,6 +232,15 @@ BO_ 1584 MoodLightReport: 8 CAR
  SG_ MoodRed : 8|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
  SG_ MoodGreen : 16|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
  SG_ MoodBlue : 24|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ MoodTwo : 1|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ MoodFlow : 2|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1588 MoodDoorsReport: 8 CAR
+ SG_ MoodDoorsRed : 0|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ MoodDoorsGreen : 8|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
+ SG_ MoodDoorsBlue : 16|8@1+ (1.0,0.0) [0.0|255.0] "" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -270,6 +292,8 @@ VAL_ 544 FogRear 1 "on" 0 "off" ;
 VAL_ 544 DomeLight 1 "on" 0 "off" ;
 VAL_ 720 MirrorsFolded 1 "folded" 0 "unfolded" ;
 VAL_ 560 MoodOn 1 "on" 0 "off" ;
+VAL_ 560 MoodTwo 1 "on" 0 "off" ;
+VAL_ 560 MoodFlow 1 "on" 0 "off" ;
 VAL_ 576 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;
 VAL_ 1712 DoorDriver 1 "open" 0 "closed" ;
 VAL_ 1712 DoorPassenger 1 "open" 0 "closed" ;
@@ -303,5 +327,7 @@ VAL_ 1568 FogRear 1 "on" 0 "off" ;
 VAL_ 1568 DomeLight 1 "on" 0 "off" ;
 VAL_ 1744 MirrorsFolded 1 "folded" 0 "unfolded" ;
 VAL_ 1584 MoodOn 1 "on" 0 "off" ;
+VAL_ 1584 MoodTwo 1 "on" 0 "off" ;
+VAL_ 1584 MoodFlow 1 "on" 0 "off" ;
 VAL_ 1600 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;
 VAL_ 1552 Gear 3 "D" 2 "N" 1 "R" 0 "P" ;

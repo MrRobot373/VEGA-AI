@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
 /** What the panel shows. The first seven are on the rail; the rest open from the app grid. */
 enum class Tab { CAR, CLIMATE, SEATS, LIGHTS, MEDIA, MAP, PHONE, APPS, MESSAGES, NOTES, MANUAL, STATUS, SETTINGS }
 /** Which picture of the car fills the screen. WR and WL are the driver's (right) and passenger's (left) windows. */
-enum class Shot { HERO, WR, WL, TOP, REAR, FRONT, CABIN, SEAT, SEATP }
+enum class Shot { HERO, WR, WL, TOP, REAR, FRONT, CABIN, SEAT, SEATP, WIPE, SIDE, SIDEP }
 
 enum class From { TUBE, APP, LOCAL, NONE }
 data class Now(val from: From, val source: String, val title: String, val artist: String, val playing: Boolean, val pos: Float, val length: Float, val art: ImageBitmap?)
@@ -67,7 +67,10 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
 
     val m: Cockpit
     val tube = Tube(this)
+    /** YouTube's own app is on this unit. */
+    val tubeApp: Boolean by lazy { Integrations.installed(app, Tube.APP) }
     val maps = Maps(this)
+    val music = Music(this)
     val setup = Setup(this)
     val link get() = m.link
 
@@ -109,7 +112,17 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     var page by mutableStateOf("")
     /** The window being dragged now: its picture follows the finger, not the motor. */
     var dragging by mutableStateOf<WindowPos?>(null)
-    val fog: Boolean get() = m.flag("frontFog") || m.flag("rearFog")
+    val frontFog: Boolean get() = m.flag("frontFog")
+    val rearFog: Boolean get() = m.flag("rearFog")
+    /** Fog lamps shine only with the low beams, as in any car: those come on with them. */
+    fun setFog(front: Boolean, on: Boolean) {
+        if (on && m.car.lights.headlights in listOf(com.gemai.gemcar.HeadlightMode.OFF, com.gemai.gemcar.HeadlightMode.PARKING)) m.setHeadlights(com.gemai.gemcar.HeadlightMode.ON)
+        m.changeSetting(if (front) "frontFog" else "rearFog", on); shot = if (front) Shot.FRONT else Shot.REAR
+    }
+    /** Whose seat the Seats page is about. */
+    var seat by mutableStateOf(com.gemai.gemcar.Zone.DRIVER)
+    /** Which light the colours on the Lights page are for: the doors, or the dashboard (and, with one colour, all of it). */
+    var moodDoors by mutableStateOf(false)
     var moodLevel: Float get() = kept["moodLevel"] as? Float ?: .8f; set(v) = keep("moodLevel", v)
     /** Both front seats together; "passenger 24 degrees" by voice sets one side. */
     fun warmer(by: Float) { val t = m.driverTemp + by; m.driverTemp = t; m.passengerTemp = t; if (!m.climatePowered) m.climatePowered = true }
@@ -122,6 +135,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override val rightHandDrive get() = true
     override val samples get() = false
     override val offlineWake get() = true
+    override fun setting(id: String): Any? = if (id == "moodLevel") (moodLevel * 100).roundToInt() else null
+    override fun changeSetting(id: String, value: Any): Boolean = (id == "moodLevel" && value is Int).also { if (it) moodLevel = (value as Int) / 100f }
     override fun line(text: String): Boolean { tell(text); return true }
 
     init {
@@ -132,6 +147,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         Calls.attach(this)
         UnitPhone.attach(this)
         m.playing = false           // the shared player starts with the primary look's sample song "on"
+        music.begin()
         if (!option("outsideSet", false)) { m.vehicle.setOutsideTemp(31f); keep("outsideSet", true) }
         Notifications.tap = { maps.read(it) }
         Notifications.gone = { k -> maps.gone(k); Calls.notificationGone(k) }
@@ -150,6 +166,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         m.voice.start()
         m.voice.switchHandsFree(option("heyGem", true))
         Frame(this).watch(scope)
+        music.watch(scope)
         link.start(scope)
         io { m.voice.warmUp() }
         scope.launch { while (isActive) { delay(500); val t = System.currentTimeMillis(); if (now.playing || Calls.live.isNotEmpty() || m.sosAt != null || t / 15_000 != clock / 15_000) { clock = t; m.system.tick() }; sos(t) } }
@@ -175,9 +192,10 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         c.body.trunkOpen -> Shot.REAR
         c.windows.fl > 0 || c.windows.rr > 0 -> Shot.WR
         c.windows.fr > 0 || c.windows.rl > 0 -> Shot.WL
+        c.wipers.mode != com.gemai.gemcar.WiperMode.OFF -> Shot.WIPE
         else -> Shot.HERO
     }
-    private fun shotFor(t: Tab) = when (t) { Tab.CLIMATE -> Shot.CABIN; Tab.SEATS -> Shot.SEAT; Tab.LIGHTS -> Shot.FRONT; else -> carShot() }
+    private fun shotFor(t: Tab) = when (t) { Tab.CLIMATE -> Shot.CABIN; Tab.SEATS -> if (seat == com.gemai.gemcar.Zone.DRIVER) Shot.SEAT else Shot.SEATP; Tab.LIGHTS -> if (rearFog && !frontFog) Shot.REAR else Shot.FRONT; else -> carShot() }
 
     /** A tap on the rail or the app grid. */
     fun open(t: Tab) {
@@ -185,6 +203,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         if (!here) { over(t); return }
         if (t == Tab.MAP) { tab = Tab.MAP; if (maps.installed) maps.open(); return }
         if (t == Tab.MEDIA && tab == Tab.MEDIA) wide = !wide && tube.onScreen else wide = false
+        if (t != Tab.MEDIA) music.open = false
         tab = t; shot = shotFor(t)
         if (t == Tab.PHONE) Calls.loadRecent()
         if (t == Tab.SETTINGS) page = ""
@@ -212,7 +231,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
 
     /** Brings this app's screen to the front. */
     fun back(t: Tab? = null, really: Boolean = false) {
-        if (t != null) { tab = t; shot = shotFor(t); if (t != Tab.MEDIA) wide = false }
+        if (t != null) { tab = t; shot = shotFor(t); if (t != Tab.MEDIA) { wide = false; music.open = false } }
         panelOpen = false; frontApp = null
         if (visible || UnitPhone.covering && !really) return
         launchedAt = android.os.SystemClock.elapsedRealtime()
@@ -314,7 +333,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             s == "climate" -> Tab.CLIMATE to Shot.CABIN
             s == "map" -> Tab.MAP to shot
             s == "seats" -> Tab.SEATS to Shot.SEAT
-            s == "lights" -> Tab.LIGHTS to Shot.FRONT
+            s == "lights" -> Tab.LIGHTS to if ("rear_fog" in r.intent) Shot.REAR else Shot.FRONT
             s == "music" -> Tab.MEDIA to shot
             s == "phone" -> { Calls.loadRecent(); Tab.PHONE to shot }
             s == "notes" -> Tab.NOTES to shot
@@ -327,7 +346,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         }
         if (to == null) { if (s == "call") tab = Tab.PHONE; return true }
         if (before == null) before = here()
-        tab = to.first; shot = to.second; wide = false
+        if (to.second == Shot.SEATP || to.second == Shot.SIDEP) seat = com.gemai.gemcar.Zone.PASSENGER else if (to.second == Shot.SEAT || to.second == Shot.SIDE) seat = com.gemai.gemcar.Zone.DRIVER
+        tab = to.first; shot = to.second; wide = false; if (tab != Tab.MEDIA) music.open = false
         if (!visible) { panelOpen = true; closeSoon?.cancel() }
         shown = here()
         return true
@@ -359,7 +379,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         fun ofTube() = Now(From.TUBE, "YouTube", v!!.title, v.by, tube.playing, tube.pos, tube.duration, tube.covers[v.id])
         clock       // read, so that whoever shows the position is redrawn as it moves
         fun ofApp() = Now(From.APP, e!!.app, e.title, e.artist, e.playing, e.positionNow() / 1000f, e.durationMs / 1000f, e.art)
-        fun ofSong() = Now(From.LOCAL, "My music", s!!.title, s.artist, m.playing, m.localMusic.positionMs / 1000f, s.duration.toFloat(), null)
+        fun ofSong() = Now(From.LOCAL, "My music", s!!.title, s.artist, m.playing, m.localMusic.positionMs / 1000f, s.duration.toFloat(), music.art(s.local!!))
         return when {
             v != null && tube.playing -> ofTube()
             e?.playing == true -> ofApp()
@@ -395,7 +415,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             "search" -> play(query, null, "song").on != null
             "seek" -> seek((value ?: 0).toFloat())
             "seek_by" -> seek(n.pos + (value ?: 0))
-            "shuffle", "repeat", "like" -> when (n.from) { From.APP -> MediaHub.custom(action, (value ?: 1) == 1); From.LOCAL -> m.playMode(action, (value ?: 1) == 1); else -> false }
+            "shuffle", "repeat", "like" -> when (n.from) { From.APP -> MediaHub.custom(action, (value ?: 1) == 1); From.LOCAL -> m.playMode(action, (value ?: 1) == 1).also { if (action == "like") music.keepLikes() }; else -> false }
             else -> null       // volume and mute: the ordinary way
         }
     }
@@ -413,6 +433,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         val w = want.lowercase()
         val i = if (m.hasLocalMusic) m.library.indexOfFirst { w in it.title.lowercase() || w in it.artist.lowercase() || it.title.lowercase() in w } else -1
         if (i >= 0) { if (tube.onScreen) tube.close(); m.selectSong(i); return Shell.Played("") }
+        music.group(w)?.let { g -> if (tube.onScreen) tube.close(); m.playAmong(g.first(), g); return Shell.Played("") }
         MediaHub.ext?.let { if (tube.playing) tube.pause(); MediaHub.playSearch(want); return Shell.Played(it.app) }
         Integrations.defaultMusicApp(app)?.let { p -> music(p, want, kind)?.let { return Shell.Played(it) } }
         return Shell.Played(if (youtube(want)) "YouTube" else null)
@@ -475,7 +496,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             "youtube" -> return youtube(null)
             "maps" -> return maps.open()
             "home" -> { front(Tab.CAR); return true }
-            "music" -> { front(Tab.MEDIA); return true }
+            "music" -> { front(Tab.MEDIA); if (m.hasLocalMusic && !tube.onScreen) music.open = true; return true }
             "phone" -> { front(Tab.PHONE); Calls.loadRecent(); return true }
             "messages" -> { front(Tab.MESSAGES); return true }
             "notes" -> { front(Tab.NOTES); return true }
@@ -525,10 +546,12 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             if (a.lights != b.lights) return Tab.LIGHTS to Shot.FRONT
             if (a.mood != b.mood) return Tab.LIGHTS to Shot.CABIN
             val ca = a.comfort; val cb = b.comfort
-            if (ca.heatPassenger != cb.heatPassenger || ca.ventPassenger != cb.ventPassenger || a.seats.passengerPosition != b.seats.passengerPosition || a.seats.passengerRecline != b.seats.passengerRecline) return Tab.SEATS to Shot.SEATP
-            if (ca.heatDriver != cb.heatDriver || ca.ventDriver != cb.ventDriver || a.seats != b.seats || ca.steeringHeat != cb.steeringHeat || ca.heatRear != cb.heatRear) return Tab.SEATS to Shot.SEAT
+            if (a.seats != b.seats) return Tab.SEATS to if (a.seats.copy(passengerPosition = 0f, passengerRecline = 0f, passengerHeight = 0f) != b.seats.copy(passengerPosition = 0f, passengerRecline = 0f, passengerHeight = 0f)) Shot.SIDE else Shot.SIDEP
+            if (ca.heatPassenger != cb.heatPassenger || ca.ventPassenger != cb.ventPassenger) return Tab.SEATS to Shot.SEATP
+            if (ca.heatDriver != cb.heatDriver || ca.ventDriver != cb.ventDriver || ca.heatRear != cb.heatRear) return Tab.SEATS to Shot.SEAT
+            if (ca.steeringHeat != cb.steeringHeat) return Tab.CLIMATE to Shot.CABIN
             if (a.climate != b.climate || ca.auto != cb.auto || ca.maxAc != cb.maxAc || ca.airFace != cb.airFace || ca.airFeet != cb.airFeet || ca.airWindshield != cb.airWindshield || ca.tempSync != cb.tempSync) return Tab.CLIMATE to Shot.CABIN
-            if (a.wipers != b.wipers) return Tab.CAR to Shot.FRONT
+            if (a.wipers != b.wipers) return Tab.CAR to Shot.WIPE
             if (a.body.locked != b.body.locked || a.childLock != b.childLock) return Tab.CAR to open
             return null
         }

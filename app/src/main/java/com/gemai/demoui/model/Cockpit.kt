@@ -236,14 +236,30 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     var shuffle by mutableStateOf(false)
     var repeatOne by mutableStateOf(false)
     val liked = mutableStateListOf<String>()
-    private fun songEnded() = when {
-        repeatOne -> selectSong(songIndex)
-        shuffle && library.size > 1 -> selectSong((library.indices - songIndex).random())
-        else -> skip(1)
+    /** Starts again after the last song; off: the music ends there. */
+    var repeatAll by mutableStateOf(true)
+    /** The songs being played one after another (an album, one artist, …), as places in [library]; empty: all of them. */
+    var queue by mutableStateOf<List<Int>>(emptyList())
+        private set
+    /** The order of the queue: as listed, or shuffled once so that every song has its turn. */
+    private var order = emptyList<Int>()
+    private fun inOrder(): List<Int> {
+        val all = queue.ifEmpty { library.indices.toList() }
+        if (order.size != all.size || songIndex !in order || order.toSet() != all.toSet()) order = if (shuffle) listOf(songIndex).filter { it in all } + (all - songIndex).shuffled() else all
+        return order
+    }
+    /** The song [step] places on in the order, or null past its end when nothing is repeated. */
+    fun songAt(step: Int): Int? { val o = inOrder(); if (o.isEmpty()) return null; val i = o.indexOf(songIndex) + step; return if (i in o.indices) o[i] else if (repeatAll) o[((i % o.size) + o.size) % o.size] else null }
+    /** Plays [i], and after it the rest of [among]. */
+    fun playAmong(i: Int, among: List<Int>) { queue = if (among.size == library.size) emptyList() else among; order = emptyList(); selectSong(i) }
+    private fun songEnded() {
+        if (repeatOne) return selectSong(songIndex)
+        val next = songAt(1)
+        if (next != null) selectSong(next) else { localMusic.stop(); playing = false; elapsed = 0f; inOrder().firstOrNull()?.let { songIndex = it } }
     }
     fun playMode(action: String, on: Boolean): Boolean {
         when (action) {
-            "shuffle" -> shuffle = on
+            "shuffle" -> { shuffle = on; order = emptyList() }
             "repeat" -> repeatOne = on
             // The heart in the player shows it too.
             "like" -> { val t = library.getOrNull(songIndex)?.title ?: return false
@@ -276,7 +292,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
             val list = found.mapIndexed { k, t -> Song(t.title, t.artist, (t.durationMs / 1000).toInt(), palette[k % palette.size], t) }
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                 if (list.isEmpty() || list.map { it.local?.id } == library.map { it.local?.id }) return@withContext
-                localMusic.stop(); library = list; songIndex = 0; elapsed = 0f; playing = false; favorites.clear()
+                localMusic.stop(); library = list; queue = emptyList(); order = emptyList(); songIndex = 0; elapsed = 0f; playing = false
+                favorites.clear(); list.forEachIndexed { i, s -> if (s.title in liked) favorites.add(i) }
             }
         }
     }
@@ -810,11 +827,13 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     // ---- Music
     fun skip(direction: Int) {
         ext?.let { followExt = true; if (direction > 0) com.gemai.demoui.platform.MediaHub.next() else com.gemai.demoui.platform.MediaHub.previous(); return }
-        selectSong((songIndex + direction + library.size) % library.size)
+        val o = inOrder(); if (o.isEmpty()) return
+        selectSong(o[(o.indexOf(songIndex) + direction + o.size) % o.size])
     }
     fun selectSong(i: Int) {
         takeOver()
         songIndex = i.coerceIn(0, library.lastIndex); elapsed = 0f; playing = true
+        if (queue.isNotEmpty() && songIndex !in queue) queue = emptyList()
         library[songIndex].local?.let { localMusic.play(it) }
     }
     fun toggleFavorite() { if (songIndex in favorites) favorites.remove(songIndex) else favorites.add(songIndex) }
@@ -857,6 +876,8 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     fun setSeat(side: Int, position: Float? = null, recline: Float? = null) {
         act(vehicle.setSeat(if (side == 0) Zone.DRIVER else Zone.PASSENGER, position, recline))
     }
+    fun setSeatHeight(side: Int, height: Float) { act(vehicle.setSeatHeight(if (side == 0) Zone.DRIVER else Zone.PASSENGER, height)) }
+    fun setMoodColours(rgb: Int, doors: Int?, flow: Boolean) { act(vehicle.setMoodColours(rgb, doors, flow)) }
     fun resetSeats() { act(vehicle.resetSeats()) }
 
     fun clampVent(v: Float) = max(-1f, min(1f, v))

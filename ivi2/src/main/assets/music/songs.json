@@ -1,0 +1,90 @@
+[
+ {
+  "file": "indore",
+  "title": "Indore",
+  "artist": "Kevin MacLeod",
+  "album": "Indian moods",
+  "licence": "CC BY 4.0",
+  "ms": 225306
+ },
+ {
+  "file": "vadodara",
+  "title": "Vadodora",
+  "artist": "Kevin MacLeod",
+  "album": "Indian moods",
+  "licence": "CC BY 4.0",
+  "ms": 222806
+ },
+ {
+  "file": "vadodara_chill",
+  "title": "Vadodora (Chill Mix)",
+  "artist": "Kevin MacLeod",
+  "album": "Indian moods",
+  "licence": "CC BY 4.0",
+  "ms": 222806
+ },
+ {
+  "file": "mangala",
+  "title": "Mangala, Vasanta raga",
+  "artist": "Veena Kinhal",
+  "album": "Indian moods",
+  "licence": "CC0",
+  "ms": 170606
+ },
+ {
+  "file": "river_meditation",
+  "title": "River Meditation",
+  "artist": "Jason Shaw",
+  "album": "Quiet road",
+  "licence": "CC0",
+  "ms": 167106
+ },
+ {
+  "file": "meditating_beat",
+  "title": "Meditating Beat",
+  "artist": "Kevin MacLeod",
+  "album": "Quiet road",
+  "licence": "CC0",
+  "ms": 157306
+ },
+ {
+  "file": "romantic_inspiration",
+  "title": "Romantic Inspiration",
+  "artist": "FreePD",
+  "album": "Quiet road",
+  "licence": "CC0",
+  "ms": 149806
+ },
+ {
+  "file": "waltz_naseem",
+  "title": "A Waltz for Naseem",
+  "artist": "dogsounds",
+  "album": "Quiet road",
+  "licence": "CC0",
+  "ms": 216806
+ },
+ {
+  "file": "be_chillin",
+  "title": "Be Chillin",
+  "artist": "Alexander Nakarada",
+  "album": "Long drive",
+  "licence": "CC0",
+  "ms": 202606
+ },
+ {
+  "file": "nomadic_sunset",
+  "title": "Nomadic Sunset",
+  "artist": "Alexander Nakarada",
+  "album": "Long drive",
+  "licence": "CC0",
+  "ms": 190706
+ },
+ {
+  "file": "connecting_rainbows",
+  "title": "Connecting Rainbows",
+  "artist": "Kevin MacLeod",
+  "album": "Long drive",
+  "licence": "CC0",
+  "ms": 116106
+ }
+]

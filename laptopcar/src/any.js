@@ -120,7 +120,7 @@ export function buildAny(id, gltf, s) {
     swing(w, p) { swing[w](p) }, glass(w, p) { for (const g of glass[w]) g.o.position.copy(g.shut).addScaledVector(g.down, p) },
     boot, hood, flap, roof,
     fold(p) { for (const q of mirrors) q.quaternion.copy(q.userData.still).multiply(new T.Quaternion().setFromAxisAngle(V(0, 1, 0), q.userData.in * p * 1.1)) },
-    place(w, slide, lean) { seat[w].position.z = slide; seat[w].userData.back.rotation.x = lean },
+    place(w, slide, lean, up = 0) { seat[w].position.z = slide; seat[w].position.y = up; seat[w].userData.back.rotation.x = lean },
     wipe(p, going) { for (const w of wipers) { w.visible = going; w.quaternion.copy(w.userData.flat); w.children[0].rotation.z = w.userData.reach * p } },
     spin(a) { spinning.forEach(w => w.rotation.x = a) }, settle() { mixer.update(0) },
     screens(v, left) { screens.forEach(d => d.draw(v, left)) }, seat,

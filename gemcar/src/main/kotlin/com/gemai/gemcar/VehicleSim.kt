@@ -117,12 +117,26 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         return Outcome.Done
     }
 
+    override fun setSeatHeight(seat: Zone, height: Float): Outcome {
+        if (!spec.has("seat_height")) return lacks("seat height adjustment")
+        val h = height.coerceIn(0f, 1f)
+        flow.update { s -> s.copy(seats = if (seat == Zone.DRIVER) s.seats.copy(driverHeight = h) else s.seats.copy(passengerHeight = h)) }
+        return Outcome.Done
+    }
+
     override fun resetSeats(): Outcome { flow.update { it.copy(seats = Seats()) }; return Outcome.Done }
 
     // ---- Lighting
     override fun setMoodLight(on: Boolean, rgb: Int?): Outcome {
         if (on && !spec.has("mood_light")) return lacks("ambient lighting")
-        flow.update { s -> s.copy(mood = MoodLight(on, (rgb ?: s.mood.rgb) and 0xFFFFFF)) }
+        // One new colour is for the whole cabin; switching on or off keeps the colours as they were.
+        flow.update { s -> s.copy(mood = if (rgb == null) s.mood.copy(on = on) else MoodLight(on, rgb and 0xFFFFFF)) }
+        return Outcome.Done
+    }
+
+    override fun setMoodColours(rgb: Int, doors: Int?, flow: Boolean): Outcome {
+        if (!spec.has("mood_light")) return lacks("ambient lighting")
+        this.flow.update { s -> s.copy(mood = MoodLight(true, rgb and 0xFFFFFF, doors?.and(0xFFFFFF), flow)) }
         return Outcome.Done
     }
 
