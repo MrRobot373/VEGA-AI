@@ -304,6 +304,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     // ================================================================== entry point
     /** This turn's words, untouched. */
     private var asSaid = ""
+    private val IN_HINDI = Regex(Text.pattern("\\bin hindi\\b|\\bhindi (?:mein|me|mai)\\b|हिंदी में|हिन्दी में")); private val IN_ENGLISH = Regex(Text.pattern("\\bin english\\b|\\benglish (?:mein|me|mai)\\b|अंग्रेज़ी में|इंग्लिश में"))
     fun handle(text: String): Reply {
         turnNo++; asSaid = text
         val (spoken, corr) = crossTurn(selfCorrect(whose(everyday(com.gemai.gemvoice.nlu.Videos.plain(Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(text))))).replace(RING, "call ").replace(CALL_PLEASE, "$1").replace(Regex("^(?:please )?(?:don'?t|do not) let me forget (?:to )?", RegexOption.IGNORE_CASE), "remind me to ").replace(MIND_CHANGED, "").replace(POSSIBLE, "can you ").let(::notForgotten))))
@@ -324,7 +325,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         } else if (AMBIGUOUS.containsMatchIn(Text.fold(spoken)) && pending == null && nlu.top(spoken).let { it == null || it.second < 0.5 || it.first.startsWith("_") }) {
             say("Which one do you mean?", "कौन सा, बताइए?", Kind.ASK, intent = "dialog.ask_what", expect = true)
         } else turn(raw, n.tokens, lang)
-        val out = r.copy(lang = lang)
+        // "Tell me a joke in Hindi": the language asked for, not the one it was asked in.
+        val out = r.copy(lang = if (r.kind != Kind.CHAT) lang else if (IN_HINDI.containsMatchIn(Text.fold(spoken))) Lang.HI else if (IN_ENGLISH.containsMatchIn(Text.fold(spoken))) Lang.EN else lang)
         if (out.intent != "assistant.repeat") lastReply = out
         history.addLast(raw to out.en); while (history.size > 6) history.removeFirst()
         lost = if (out.kind == Kind.UNKNOWN) lost + 1 else 0
@@ -1357,6 +1359,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 return execute(last.copy(intent = intent, quantities = said, needsZone = false), raw, tokens)
             }
             if (weak || cue) {
+                if (littleMore(asSaid)) onward()?.let { return it }
                 if (l.split(' ').any { it in MORE }) relative(last, +1)?.let { return it }
                 if (l.split(' ').any { it in LESS }) relative(last, -1)?.let { return it }
             }
@@ -1477,6 +1480,16 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return null
     }
 
+    /** "A little more" goes on the way it went: after cooler comes cooler, after "I'm hot" too. */
+    private fun littleMore(said: String): Boolean = Text.fold(Normalizer.stripWake(said)).split(Regex("[\\s,.!।]+")).filter { it.isNotBlank() }.let { w -> w.size <= 6 && w.any { it in ONCE_MORE } && w.all { it in ONCE_MORE || it in A_BIT } }
+    private val ONCE_MORE = "more aur और zyada jyada ज़्यादा ज्यादा".split(' ').map(Text::fold).toSet()
+    private val A_BIT = "a just some please zara little bit tad thoda thodi sa karo kar do थोड़ा थोड़ी सा ज़रा करो कर दो".split(' ').map(Text::fold).toSet()
+    private fun onward(): Reply? = when (lastDone?.intent) {
+        "comfort.hot", "hvac.relative.cooler" -> "hvac.relative.cooler"
+        "comfort.cold", "hvac.relative.warmer" -> "hvac.relative.warmer"
+        else -> null
+    }?.let { execute(Parse(it, zone = lastDone?.zone), "", emptyList()) }
+
     private fun relative(p: Parse, dir: Int): Reply? = when {
         p.intent.startsWith("hvac.temp") || p.intent.startsWith("hvac.relative.warmer") || p.intent.startsWith("hvac.relative.cooler") ->
             execute(Parse(if (dir > 0) "hvac.relative.warmer" else "hvac.relative.cooler"), "", emptyList())
@@ -1580,7 +1593,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         // "In ten seconds", "when it rains": not now.
         if (DELAY.containsMatchIn(" ${Text.fold(raw)} ") || Moments.split(raw) != null) return null
         Moments.shuru(raw)?.let { return turn(it, Normalizer.normalize(it).tokens, lang) }
-        if (env.has("mood_zones") && Moments.manyColours(raw)) { val was = s.mood
+        if (manyColours(raw)) { val was = s.mood
             return done(car.setMoodColours(was.rgb, was.doors, flow = true), "The mood light flows through all the colours now.", "मूड लाइट अब सारे रंगों में बदलती रहेगी।", "cabin", "cabin.color.ambient.set", undoFn = { if (was.on) car.setMoodColours(was.rgb, was.doors, was.flow) else car.setMoodLight(false) }) }
         if (Moments.wipeOnce(raw)) return execute(Parse("wiper.front.single", text = raw), raw, tokens)
         if (Moments.simulation(raw)) return notHere("Simulation tests are run from the presenter panel.", "सिमुलेशन टेस्ट प्रेज़ेंटर पैनल से चलते हैं।", "sim.start")
@@ -1919,12 +1932,17 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         !p.isUnknown && !p.confirm && p.confidence >= (if (p.source == "retrieval") 0.8 else 0.6) && !open(raw)
     }.getOrDefault(false)
 
+    /** All the colours, wandering: said of the mood light, or right after it was changed ("make it multicolour"). */
+    private fun manyColours(raw: String) = env.has("mood_zones") && Moments.manyColours(raw, lastDone?.intent?.let { it.startsWith("cabin.color.") || it.startsWith("cabin.light.ambient") } == true)
+
     /** Delays, moments to wait for and the unit's own radios: the model has no tool for these and would promise what nobody keeps. */
     fun knowsBest(text: String): Boolean = runCatching {
         val raw = Normalizer.stripLead(Normalizer.stripWake(text), true); val f = Text.fold(raw)
+        if (lastDone?.intent?.let { it.startsWith("comfort.") || it.startsWith("hvac.relative.") } == true && littleMore(text)) return true
         if (SOMEONES_WORDS.containsMatchIn(f.trim())) return false
         if (conditionalWish(raw) || Moments.simply(raw) != null) return true
         if (isQuestion(raw, emptyList())) return false
+        if (manyColours(raw)) return true
         Moments.unitSetting(raw) != null || Moments.darkInside(raw) || Moments.closeEverything(raw) || Moments.cabinLight(raw) != null || Moments.started(raw) != null || nlu.parse(raw).intent.let { it == "ice.engine_stop" || it == "ice.engine_start" } ||
             DELAY.containsMatchIn(" $f ") && nlu.parse(DELAY.replace(" $f ", " ").trim()).let { p -> !p.isUnknown && !p.isCompound && isCarIntent(p.intent) }
     }.getOrDefault(false)
@@ -1978,7 +1996,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             }
         }
         if ((r.kind == Kind.ACTION || r.kind == Kind.REFUSED) && r.tier == Tier.RULES && isCarIntent(i)) { lastAction = p; lastManualWords = emptyList(); lastSubject = null }
-        if (r.kind == Kind.ACTION) lastDone = p
+        // "A little more" was carried out as another command, which has been noted already.
+        if (r.kind == Kind.ACTION && i != "routine.relative" && i != "routine.followup") lastDone = p
         if (r.kind == Kind.REFUSED && i != "body.lock.unlock" && s.body.locked && "unlock" in r.en.lowercase()) {
             pending = Pending.Suggest(p, ttl())
             car.state.value // the offer below runs the same action after unlocking
@@ -3284,7 +3303,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         "routine.all_windows_ac", "routine.blue_cool" -> { car.setWindow(null, 0f); car.setClimateOn(true); car.setAc(true)
             if (p.intent == "routine.blue_cool") car.setMoodLight(true, 0x5AA9FF)
             say("Windows closed and A/C on.", "खिड़कियाँ बंद और एसी चालू।", intent = p.intent, screen = "climate") }
-        "routine.followup", "routine.relative" -> lastAction?.let { relative(it, +1) } ?: say("What should I change?", "क्या बदलूँ?", Kind.ASK, intent = p.intent, expect = true)
+        "routine.followup", "routine.relative" -> onward() ?: lastAction?.let { relative(it, +1) } ?: say("What should I change?", "क्या बदलूँ?", Kind.ASK, intent = p.intent, expect = true)
         "routine.timer" -> if (p.slots["command"]?.let { env.later((p.slots["seconds"]!!.toDouble() * 1000).toLong(), it) } == true) {
             undo = { if (env.cancelLater()) Outcome.Done else Outcome.Refused("it has already been done") }; undoLabel = "Timer" to "टाइमर"; undoScreen = null; undoTurn = turnNo
             say("Okay, I will.", "ठीक है, कर दूँगी।", intent = p.intent, screen = "stay") } else say("I can't set up timers here, but I can do it now if you like.", "टाइमर यहाँ नहीं लगा सकती, पर अभी कर सकती हूँ।", Kind.UNSUPPORTED, intent = p.intent)

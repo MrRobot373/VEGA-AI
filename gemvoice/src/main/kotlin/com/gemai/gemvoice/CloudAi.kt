@@ -60,7 +60,7 @@ class CloudAi(
      * One chat round with tools (OpenAI-compatible function calling). Returns the assistant message object, which holds
      * either "content" or "tool_calls"; null when every model failed.
      */
-    fun chat(messages: kotlinx.serialization.json.JsonArray, tools: kotlinx.serialization.json.JsonArray?, maxTokens: Int = 400, timeout: Int = 12000): JsonObject? {
+    fun chat(messages: kotlinx.serialization.json.JsonArray, tools: kotlinx.serialization.json.JsonArray?, maxTokens: Int = 400, timeout: Int = 5000): JsonObject? {
         val k = key()?.trim().orEmpty()
         if (k.isEmpty()) { lastError = "No API key"; return null }
         val all = models()
@@ -70,18 +70,39 @@ class CloudAi(
                 put("model", model); put("temperature", 0.2); put("max_tokens", maxTokens)
                 putJsonObject("chat_template_kwargs") { put("enable_thinking", false) }
                 put("messages", messages)
-                if (tools != null) { put("tools", tools); put("tool_choice", "auto") }
+                if (!tools.isNullOrEmpty()) { put("tools", tools); put("tool_choice", "auto") }
             }
             fun once() = runCatching { post(k, body, timeout) }.onFailure { lastError = it.message ?: it.javaClass.simpleName }.getOrNull()
-            // "Too many requests" is often over in a second: worth one more try before a lesser model answers.
-            val msg = once() ?: if (model == all.first() && lastError?.startsWith("HTTP 429") == true) { Thread.sleep(900); once() } else null
+            // Withdrawn by the provider: not asked again for a while, the next one answers at once.
+            if (System.nanoTime() / 1_000_000 < (gone[model] ?: Long.MIN_VALUE)) continue
+            // "Too many requests" and a hiccup of the service are often over in a second: worth one more try before a lesser model answers.
+            val msg = once() ?: if (model == all.first() && lastError?.let { it.startsWith("HTTP 429") || it.startsWith("HTTP 50") } == true) { Thread.sleep(if (lastError!!.startsWith("HTTP 429")) 900 else 200); once() } else null
+            if (msg == null && lastError?.let { it.startsWith("HTTP 404") || it.startsWith("HTTP 410") } == true) gone[model] = System.nanoTime() / 1_000_000 + 600_000
             if (msg != null) { lastModel = model; lastMillis = System.currentTimeMillis() - t0; lastError = null; return if (model == all.first()) msg else JsonObject(msg + (BACKUP to kotlinx.serialization.json.JsonPrimitive(true))) }
         }
         return null
     }
 
+    /** Models the provider says it no longer has, and until when they are left alone. */
+    private val gone = java.util.concurrent.ConcurrentHashMap<String, Long>()
+    @Volatile private var warmedAt = Long.MIN_VALUE / 2
+    /**
+     * Opens the encrypted connection while the driver is still talking, so the question itself doesn't wait for it. The
+     * connection is then kept and used again. Blocking; nothing is asked or sent but the greeting.
+     */
+    fun warm() {
+        val now = System.nanoTime() / 1_000_000; if (now - warmedAt < 45_000) return
+        warmedAt = now
+        runCatching {
+            val c = URL(baseUrl.trimEnd('/') + "/models").openConnection() as HttpURLConnection
+            c.connectTimeout = 4000; c.readTimeout = 4000
+            (if (c.responseCode in 200..299) c.inputStream else c.errorStream)?.use { i -> val b = ByteArray(8192); while (i.read(b) >= 0) Unit }
+        }
+    }
+
     private fun post(key: String, body: JsonObject, timeout: Int): JsonObject? {
         val c = URL(baseUrl.trimEnd('/') + "/chat/completions").openConnection() as HttpURLConnection
+        var kept = false
         try {
             c.requestMethod = "POST"; c.doOutput = true
             c.connectTimeout = timeout; c.readTimeout = timeout
@@ -91,9 +112,9 @@ class CloudAi(
             c.outputStream.use { it.write(body.toString().toByteArray()) }
             val code = c.responseCode
             if (code !in 200..299) error("HTTP $code " + runCatching { c.errorStream?.bufferedReader()?.readText()?.take(200) }.getOrNull().orEmpty())
-            val json = Json.parseToJsonElement(c.inputStream.bufferedReader().readText()).jsonObject
+            val json = Json.parseToJsonElement(c.inputStream.bufferedReader().use { it.readText() }.also { kept = true }).jsonObject
             return json["choices"]?.jsonArray?.firstOrNull()?.jsonObject?.get("message") as? JsonObject
-        } finally { c.disconnect() }
+        } finally { if (!kept) c.disconnect() }
     }
 
     private fun call(key: String, model: String, system: String, context: String, history: List<Pair<String, String>>, question: String): String? {
@@ -113,6 +134,7 @@ class CloudAi(
             }
         }
         val c = URL(baseUrl.trimEnd('/') + "/chat/completions").openConnection() as HttpURLConnection
+        var kept = false
         try {
             c.requestMethod = "POST"; c.doOutput = true
             c.connectTimeout = timeoutMs; c.readTimeout = timeoutMs
@@ -122,10 +144,10 @@ class CloudAi(
             c.outputStream.use { it.write(body.toString().toByteArray()) }
             val code = c.responseCode
             if (code !in 200..299) error("HTTP $code")
-            val json = Json.parseToJsonElement(c.inputStream.bufferedReader().readText()).jsonObject
+            val json = Json.parseToJsonElement(c.inputStream.bufferedReader().use { it.readText() }.also { kept = true }).jsonObject
             val msg = json["choices"]?.jsonArray?.firstOrNull()?.jsonObject?.get("message") as? JsonObject ?: return null
             return clean(msg["content"]?.jsonPrimitive?.contentOrNull)
-        } finally { c.disconnect() }
+        } finally { if (!kept) c.disconnect() }
     }
 
     companion object {
@@ -133,8 +155,9 @@ class CloudAi(
         const val BACKUP = "gem_backup"
         const val NVIDIA_URL = "https://integrate.api.nvidia.com/v1"
         val NVIDIA_MODELS = listOf(
-            AiModel("nvidia/nemotron-3.5-super-vl-120b-a12b", "Nemotron Super · best for Gem: smart tool use, about 1 s"),
-            AiModel("nvidia/nemotron-3.5-lightning-30b-a3b", "Nemotron Lightning · fastest, also the automatic fallback"),
+            AiModel("nvidia/nemotron-3-ultra-550b-a55b", "Nemotron Ultra · best for Gem: the largest, about 1 s"),
+            AiModel("nvidia/nemotron-3.5-lightning-30b-a3b", "Nemotron Lightning · smaller, the first to step in"),
+            AiModel("nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "Nemotron Nano · small and quick, the second to step in"),
         )
 
         /** Drops any reasoning block and markdown a model adds despite the instructions. */

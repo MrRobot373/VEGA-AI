@@ -28,7 +28,7 @@ class GemAssistant(val brain: GemBrain, private val actions: ActionThread = Acti
         val lang = Normalizer.normalize(Normalizer.stripWake(text)).lang
         // A clear command doesn't hang on the network: a few seconds for the model, none when it has just failed.
         if (!local || clock() - failedAt > REST) {
-            a.respond(text, lang, if (local) PATIENCE else null)?.let { lastSource = "ai"; failedAt = Long.MIN_VALUE / 2; return it }
+            (if (local) a.respond(text, lang, PATIENCE) else a.respond(text, lang))?.let { lastSource = "ai"; failedAt = Long.MIN_VALUE / 2; return it }
             failedAt = clock()
         }
         lastSource = "engine (AI unreachable)"

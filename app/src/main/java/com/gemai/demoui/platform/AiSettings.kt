@@ -44,8 +44,8 @@ class AiSettings(context: Context) {
     fun switchEnabled(on: Boolean) { enabled = on; prefs.edit().putBoolean("enabled", on).apply() }
     fun chooseModel(id: String) { model = id; prefs.edit().putString("model", id).apply() }
 
-    /** Models to try in order: the chosen one, then the fastest as a fallback. */
-    fun models(): List<String> = (listOf(model) + CloudAi.NVIDIA_MODELS.last().id).distinct()
+    /** Models to try in order: the chosen one, then the others. */
+    fun models(): List<String> = (listOf(model) + CloudAi.NVIDIA_MODELS.map { it.id }).distinct()
 
     fun saveKey(key: String) {
         val k = key.trim()

@@ -19,7 +19,7 @@ class AgentLiveTest {
         for (sc in scenarios) {
             val env = AppsEnv()
             val b = brain(env)
-            val cloud = CloudAi(models = { listOf(model) }, key = { key })
+            val cloud = CloudAi(models = { (listOf(model) + CloudAi.NVIDIA_MODELS.map { it.id }).distinct() }, key = { key })
             val agent = GemAgent(b, env, ToolChat { m, t -> cloud.chat(m, t) })
             val gem = GemAssistant(b) { agent }
             gem.mode = if (sc.startsWith("H:")) GemMode.HYBRID else GemMode.AI

@@ -105,7 +105,7 @@ internal object Moments {
     private val MOOD = Regex(Text.pattern("\\b(?:mood|ambient|cabin|interior|dashboard|door) ?(?:light\\w*|lamp\\w*|colou?rs?)\\b|(?:मूड|एम्बिएंट|केबिन) ?लाइट"), RegexOption.IGNORE_CASE)
     private val NOT_NOW = Regex(Text.pattern("\\b(?:off|stop|band|bandh|don'?t|no more|mat|hatao)\\b|बंद|मत|हटा"), RegexOption.IGNORE_CASE)
     /** "Make the mood light multicolour": all the colours, wandering. */
-    fun manyColours(raw: String): Boolean = Text.fold(raw).let { MANY.containsMatchIn(it) && MOOD.containsMatchIn(it) && !NOT_NOW.containsMatchIn(it) }
+    fun manyColours(raw: String, after: Boolean = false): Boolean = Text.fold(raw).let { MANY.containsMatchIn(it) && (MOOD.containsMatchIn(it) || after && it.trim().split(' ').size <= 6) && !NOT_NOW.containsMatchIn(it) }
 
     private val ONCE = re("\\b(?:once|ek baar)\\b|एक बार"); private val WIPE = re("\\b(?:wipe|saaf|pochh?\\w*|poncho)\\b|साफ|पोंछ|पोछ"); private val GLASS = re("\\b(?:glass|wind ?(?:screen|shield)|sheesha|sheeshe|wipers?)\\b|शीश|विंडस्क्रीन|विंडशील्ड|वाइपर")
     /** "Sheesha ek baar saaf karo": one wipe, no water. */

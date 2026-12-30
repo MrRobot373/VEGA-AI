@@ -303,6 +303,7 @@ class GemVoice(private val m: Cockpit) {
         lastError = null; heard = ""; if (!greet) reply = null
         visible = true; phase = VoicePhase.LISTENING
         output.stop(); quiet(true); input.listen()
+        if (aiSettings.mode != GemMode.OFFLINE && aiSettings.hasKey) m.viewModelScope.launch(Dispatchers.IO) { cloud.warm() }
     }
 
     /** While the driver talks: other audio is turned down, Gem's own music with it, and a real car may slow its fan. */

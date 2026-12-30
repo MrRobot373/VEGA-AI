@@ -9,3 +9,6 @@ captures/
 .cxx/
 .externalNativeBuild/
 app/ear/
+# the release signature: never in the repository
+*.jks
+keystore.properties

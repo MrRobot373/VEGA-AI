@@ -89,17 +89,17 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
      * Answers one utterance. Null when the model could not be reached before anything was done, so the caller can fall
      * back to the offline engine; once a tool has run, a failure ends the turn with what the car already confirmed.
      */
-    fun respond(text: String, lang: Lang, patience: Long? = null): Reply? {
+    fun respond(text: String, lang: Lang, patience: Long = LONGEST): Reply? {
         val trace = mutableListOf<String>(); asked = text
         lastTrace = trace
         val turn = mutableListOf(msg("user", if (lang == Lang.HI) "$text\n[Reply in Hindi, Devanagari script.]" else text))
         val done = mutableListOf<Reply>()
         var screen: String? = null
         var anyTool = false
-        for (round in 0 until 4) {
+        for (round in 0..LAST) {
             val asks = buildJsonArray { add(msg("system", systemPrompt(lang))); memory.forEach { add(it) }; turn.forEach { add(it) } }
             // Nothing has been done before the first answer, so one that comes too late can simply be dropped.
-            val m = (if (patience == null || round > 0) model.chat(asks, TOOLS) else within(patience) { model.chat(asks, TOOLS) })
+            val m = within(if (round == 0) patience else LONGEST) { model.chat(asks, if (round == LAST) JsonArray(emptyList()) else TOOLS) }   // the last time without tools: enough looked up, now answer
                 ?: return if (done.isEmpty()) null else finish(text, turn, done, null, lang, screen)
             val calls = (m["tool_calls"] as? JsonArray).orEmpty()
             val content = (m["content"] as? JsonPrimitive)?.contentOrNull?.let { CloudAi.clean(it) }
@@ -149,6 +149,10 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
         }
         return finish(text, turn, done, null, lang, screen)
     }
+
+    private val LAST = 4
+    /** Nobody at the wheel waits longer than this for one answer of the model, ms. */
+    private val LONGEST: Long get() = 8000L
 
     private fun <T> within(ms: Long, block: () -> T?): T? {
         val f = java.util.concurrent.FutureTask { runCatching(block).getOrNull() }

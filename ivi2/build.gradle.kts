@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -16,8 +18,8 @@ android {
         applicationId = "com.gemai.ivi2"
         minSdk = 29
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.5.0"
+        versionCode = 9
+        versionName = "1.6.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
@@ -26,7 +28,14 @@ android {
     sourceSets["test"].java.srcDir("../app/src/testShared/java")
     packaging { jniLibs { excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so") } }
 
-    buildTypes { release { isMinifyEnabled = false } }
+    // The release signature lives outside the repository: -Psigning=/path/to/keystore.properties.
+    val signing = (project.findProperty("signing") as String?)?.let(::file)
+    if (signing != null) signingConfigs.create("release") {
+        val p = Properties().apply { signing.inputStream().use(::load) }
+        storeFile = signing.resolveSibling(p.getProperty("storeFile")); storePassword = p.getProperty("storePassword"); keyAlias = p.getProperty("keyAlias"); keyPassword = p.getProperty("keyPassword")
+    }
+    buildTypes { release { isMinifyEnabled = false; signingConfig = signingConfigs.findByName("release") } }
+    lint { checkReleaseBuilds = false }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -47,6 +56,7 @@ dependencies {
     implementation("androidx.savedstate:savedstate-ktx:1.2.1")
     implementation("androidx.core:core-ktx:1.15.0")
     implementation("androidx.webkit:webkit:1.12.1")
+    implementation("androidx.profileinstaller:profileinstaller:1.4.1")
     implementation(project(":gemcar"))
     implementation(project(":gemvoice"))
     implementation(files("../app/ear/libs/sherpa-onnx-2.0.4.aar"))

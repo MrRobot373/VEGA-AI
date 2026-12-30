@@ -1,0 +1,4 @@
+# Compiled when the app is installed instead of while it is used: the screens, the voice, the car.
+HSPLcom/gemai/**;->**(**)**
+Lcom/gemai/**;
+HSPLcom/k2fsa/sherpa/onnx/**;->**(**)**
