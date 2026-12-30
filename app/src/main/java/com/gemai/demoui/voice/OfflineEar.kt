@@ -251,21 +251,41 @@ class OfflineEar(context: Context) {
             while (open()) {
                 val clip = record(MAX_SEC, 450, Int.MAX_VALUE, keepOpen = { open() }, idle = true) { 450 } ?: return null
                 if (!open()) return null
-                val t = SystemClock.elapsedRealtime()
-                val begin = if (clip.pcm.size > NAME_SAMPLES) Clip(clip.pcm.copyOf(NAME_SAMPLES), 0, clip.clean?.copyOf(NAME_SAMPLES)) else clip
-                var start = decode(hindi!!, begin.pcm)
-                // Almost the name: once more, with silence around it and half the noise.
-                if (Wake.after(start) == null && Wake.nearly(start)) decode(hindi!!, begin.softened()).takeIf { Wake.after(it) != null }?.let { start = it }
-                if (Wake.after(start) == null) continue
-                val all = if (clip.pcm.size > NAME_SAMPLES) decode(hindi!!, clip.pcm) else start
-                val rest = Wake.after(all) ?: Wake.after(start)!!
-                // The command in the same breath gets the same three ears as one said on its own.
-                return if (rest.isBlank()) Heard("", 0, clip.waitMs, 0, 0, "IndicConformer") else settle(judge, rest, clip, SystemClock.elapsedRealtime() - t, strip = Wake::command)
+                return called(clip, judge) ?: continue
             }
             return null
         } finally { waiting = false; turn.unlock() }
     }
     @Volatile private var waiting = false
+
+    /** What came after "Hey Gem" in this recording, or null when it doesn't begin with the name. */
+    private fun called(clip: Clip, judge: Judge): Heard? {
+        val t = SystemClock.elapsedRealtime()
+        val begin = if (clip.pcm.size > NAME_SAMPLES) Clip(clip.pcm.copyOf(NAME_SAMPLES), 0, clip.clean?.copyOf(NAME_SAMPLES)) else clip
+        var start = decode(hindi!!, begin.pcm)
+        // Almost the name: once more, with silence around it and half the noise.
+        if (Wake.after(start) == null && Wake.nearly(start)) decode(hindi!!, begin.softened()).takeIf { Wake.after(it) != null }?.let { start = it }
+        if (Wake.after(start) == null) return null
+        val all = if (clip.pcm.size > NAME_SAMPLES) decode(hindi!!, clip.pcm) else start
+        val rest = Wake.after(all) ?: Wake.after(start)!!
+        // The command in the same breath gets the same three ears as one said on its own.
+        return if (rest.isBlank()) Heard("", 0, clip.waitMs, 0, 0, "IndicConformer") else settle(judge, rest, clip, SystemClock.elapsedRealtime() - t, strip = Wake::command)
+    }
+
+    // The listening test (voicetest) records first and asks afterwards.
+
+    /** One recorded sentence. */
+    class Take(val pcm: FloatArray, val clean: FloatArray?)
+    /** Records one sentence without acting on it: until [quietMs] of silence, or null when nobody spoke for [giveUpMs]. */
+    fun take(quietMs: Int, giveUpMs: Int): Take? { turn.lock(); try { return record(MAX_SEC, quietMs, giveUpMs) { quietMs }?.let { Take(it.pcm, it.clean) } } finally { turn.unlock() } }
+    /** The words Gem would act on, found just as for a command; [name]: said to a Gem that waits for "Hey Gem" (null: it stays asleep). */
+    fun read(pcm: FloatArray, clean: FloatArray?, judge: Judge, name: Boolean): Heard? {
+        val clip = Clip(pcm, 0, clean); if (name) return called(clip, judge)
+        val t = SystemClock.elapsedRealtime(); val hi = decode(hindi!!, pcm)
+        return settle(judge, hi, clip, SystemClock.elapsedRealtime() - t)
+    }
+    /** Shruti's words alone. */
+    fun shruti(pcm: FloatArray): String = mixed?.run { thread.submit(Callable { decode(ear, pcm) }).get() }.orEmpty()
 
     fun stop() { running = false; waiting = false }
 
