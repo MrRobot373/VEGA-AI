@@ -111,4 +111,24 @@ class SpokenTest {
         say("आप किस मोड में हो"); assertTrue(ivi.m.voice.reply!!.text, "मोड में हूँ" in ivi.m.voice.reply!!.text)
         say("cancel navigation"); assertEquals("There's no route running.", ivi.m.voice.reply?.en)
     }
+
+    /** What Gem says it did can be seen: the right page, the right part of it, the right picture. */
+    @Test fun `every spoken change shows where it belongs`() {
+        fun at(said: String, tab: Tab, shot: Shot, more: () -> Boolean = { true }) { ivi.touched(); ivi.open(Tab.PHONE); say(said); assertEquals(said, tab to shot, ivi.tab to ivi.shot); assertTrue(said, more()) }
+        at("open the rear left door", Tab.CAR, Shot.TOP) { ivi.carPage == Ivi.CarPage.DOORS && ivi.m.doorOpen(WindowPos.REAR_LEFT) }
+        at("close all doors", Tab.CAR, Shot.TOP) { !ivi.m.car.body.doorsOpen }
+        at("open my window", Tab.CAR, Shot.WR) { ivi.carPage == Ivi.CarPage.WINDOWS }
+        say("close all windows")
+        at("wipers on low", Tab.CAR, Shot.WIPE) { ivi.carPage == Ivi.CarPage.WINDOWS }
+        at("wipers on low", Tab.CAR, Shot.WIPE)
+        say("wipers off")
+        at("fold the mirrors", Tab.CAR, Shot.HERO) { ivi.carPage == Ivi.CarPage.MORE && ivi.m.flag("foldMirrors") }
+        at("turn on the cabin light", Tab.LIGHTS, Shot.CABIN) { ivi.lightsInside && ivi.cabinLight }
+        at("turn on parking lights", Tab.LIGHTS, Shot.FRONT) { !ivi.lightsInside }
+        at("find my car", Tab.CAR, Shot.FRONT) { ivi.flashing }
+        at("show the car from above", Tab.CAR, Shot.TOP)
+        at("set the passenger side to 24 degrees", Tab.CLIMATE, Shot.CABIN) { ivi.zonesApart && ivi.m.passengerTemp == 24f }
+        ivi.touched(); say("set screen brightness to 50%"); assertEquals(Tab.SETTINGS to "screen", ivi.tab to ivi.page)
+        ivi.touched(); say("show tyre pressure"); assertEquals(Tab.STATUS, ivi.tab)
+    }
 }

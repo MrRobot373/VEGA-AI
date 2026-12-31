@@ -119,6 +119,22 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         if (on && m.car.lights.headlights in listOf(com.gemai.gemcar.HeadlightMode.OFF, com.gemai.gemcar.HeadlightMode.PARKING)) m.setHeadlights(com.gemai.gemcar.HeadlightMode.ON)
         m.changeSetting(if (front) "frontFog" else "rearFog", on); shot = if (front) Shot.FRONT else Shot.REAR
     }
+    /** The Car page is in three parts, so that every button is there at once: windows and wipers, doors, and the rest. */
+    enum class CarPage(val title: String) { WINDOWS("Windows"), DOORS("Doors"), MORE("More") }
+    var carPage by mutableStateOf(CarPage.WINDOWS)
+    /** The Lights page: outside the car, or in the cabin. */
+    var lightsInside by mutableStateOf(false)
+    val cabinLight: Boolean get() = m.pref("domeLights") == "On"
+    /** The lamps flash a few times: "find my car". */
+    var flashing by mutableStateOf(false); private set
+    private var flashJob: Job? = null
+    fun flash() { shot = Shot.FRONT; flashing = true; flashJob?.cancel(); flashJob = later(3600) { flashing = false } }
+    /** Driver and passenger each have their own temperature on the Climate page. */
+    var twoZones by mutableStateOf(false)
+    val zonesApart: Boolean get() = twoZones || m.car.climate.driverTemp != m.car.climate.passengerTemp
+    fun warmer(zone: com.gemai.gemcar.Zone, by: Float) { if (zone == com.gemai.gemcar.Zone.DRIVER) m.driverTemp += by else m.passengerTemp += by; if (!m.climatePowered) m.climatePowered = true }
+    /** Windows shut, wipers off, outside air shut: ready for the brushes. */
+    fun carWash(on: Boolean) { if (on) { m.setWindow(null, 0f); m.setWipers(com.gemai.gemcar.WiperMode.OFF); m.recirculate = true; if (m.sunroofOpen) m.sunroofOpen = false }; m.saveSettings(mapOf("washMode" to on), null) }
     /** Whose seat the Seats page is about. */
     var seat by mutableStateOf(com.gemai.gemcar.Zone.DRIVER)
     /** Which light the colours on the Lights page are for: the doors, or the dashboard (and, with one colour, all of it). */
@@ -135,7 +151,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override val rightHandDrive get() = true
     override val samples get() = false
     override val offlineWake get() = true
-    override fun setting(id: String): Any? = if (id == "moodLevel") (moodLevel * 100).roundToInt() else null
+    override fun setting(id: String): Any? = when (id) { "moodLevel" -> (moodLevel * 100).roundToInt(); "plainScreen" -> true; else -> null }
     override fun changeSetting(id: String, value: Any): Boolean = (id == "moodLevel" && value is Int).also { if (it) moodLevel = (value as Int) / 100f }
     override fun line(text: String): Boolean { tell(text); return true }
 
@@ -195,7 +211,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         c.wipers.mode != com.gemai.gemcar.WiperMode.OFF -> Shot.WIPE
         else -> Shot.HERO
     }
-    private fun shotFor(t: Tab) = when (t) { Tab.CLIMATE -> Shot.CABIN; Tab.SEATS -> if (seat == com.gemai.gemcar.Zone.DRIVER) Shot.SEAT else Shot.SEATP; Tab.LIGHTS -> if (rearFog && !frontFog) Shot.REAR else Shot.FRONT; else -> carShot() }
+    private fun shotFor(t: Tab) = when (t) { Tab.CLIMATE -> Shot.CABIN; Tab.SEATS -> if (seat == com.gemai.gemcar.Zone.DRIVER) Shot.SEAT else Shot.SEATP; Tab.LIGHTS -> if (lightsInside) Shot.CABIN else if (rearFog && !frontFog) Shot.REAR else Shot.FRONT; else -> carShot() }
 
     /** A tap on the rail or the app grid. */
     fun open(t: Tab) {
@@ -344,13 +360,42 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             s == "car" || s == "cabin" -> Tab.CAR to when { "window" in r.intent -> if (shot == Shot.WL) Shot.WL else Shot.WR; "door" in r.intent -> Shot.TOP; "trunk" in r.intent || "boot" in r.intent -> Shot.REAR; else -> carShot(now) }
             else -> null
         }
+            .let { (if (r.kind == Kind.UNSUPPORTED) null else place(r.intent, now, moved != null)) ?: it }
         if (to == null) { if (s == "call") tab = Tab.PHONE; return true }
+        if (moved != null) when (moved.first) {
+            Tab.CAR -> carPage = if (moved.second == Shot.WIPE || moved.second == Shot.WR || moved.second == Shot.WL) CarPage.WINDOWS else CarPage.DOORS
+            Tab.LIGHTS -> lightsInside = moved.second == Shot.CABIN
+            else -> Unit
+        }
         if (before == null) before = here()
         if (to.second == Shot.SEATP || to.second == Shot.SIDEP) seat = com.gemai.gemcar.Zone.PASSENGER else if (to.second == Shot.SEAT || to.second == Shot.SIDE) seat = com.gemai.gemcar.Zone.DRIVER
         tab = to.first; shot = to.second; wide = false; if (tab != Tab.MEDIA) music.open = false
         if (!visible) { panelOpen = true; closeSoon?.cancel() }
         shown = here()
         return true
+    }
+
+    /** The page and the picture for what only the words say: a setting of the car, or something that was as asked already. */
+    private fun place(i: String, now: CarState, moved: Boolean): Pair<Tab, Shot>? {
+        when {
+            i.startsWith("window.") -> carPage = CarPage.WINDOWS
+            i.startsWith("wiper.") || i.startsWith("washer.") && i != "washer.level.get" -> { carPage = CarPage.WINDOWS; return Tab.CAR to Shot.WIPE }
+            i.startsWith("body.window_lock") || i.startsWith("body.walkaway") || i.startsWith("body.glovebox") -> { carPage = CarPage.MORE; return Tab.CAR to if ("glovebox" in i) Shot.CABIN else Shot.HERO }
+            i.startsWith("mirror.fold") || i.startsWith("mirror.unfold") || i == "mirror.status.get" || i.startsWith("security.carwash") || i.startsWith("security.alarm") -> { carPage = CarPage.MORE; return Tab.CAR to Shot.HERO }
+            i == "body.flash" || i == "body.locate" -> { carPage = CarPage.MORE; flash(); return Tab.CAR to Shot.FRONT }
+            i.startsWith("body.") -> carPage = CarPage.DOORS
+            i.startsWith("cabin.light.") || i.startsWith("cabin.color") || i.startsWith("cabin.brightness") || i.startsWith("cabin.theme") -> { lightsInside = true; return Tab.LIGHTS to Shot.CABIN }
+            i.startsWith("light.") -> lightsInside = false
+            i.startsWith("hvac.") && moved -> twoZones = false
+            i.startsWith("ui.brightness") -> { page = "screen"; return Tab.SETTINGS to shot }
+            i == "ui.interior" -> return Tab.CAR to Shot.CABIN
+            i == "ui.top" -> return Tab.CAR to Shot.TOP
+            i == "ui.rear" -> return Tab.CAR to Shot.REAR
+            i == "ui.exterior" || i == "ui.reset_camera" -> return Tab.CAR to Shot.HERO
+            i.startsWith("seat.slide") || i.startsWith("seat.height") || i.startsWith("seat.recline") || i == "seat.forward" || i == "seat.back" -> if (!moved) return Tab.SEATS to Shot.SIDE
+            i.startsWith("status.") && i != "status.manual.get" && i != "status.vin.get" && !i.startsWith("status.ota") && !i.startsWith("status.software") || i == "washer.level.get" || i == "hvac.outside_temp.get" || i == "ice.check_engine.get" -> if (!moved) return Tab.STATUS to shot
+        }
+        return null
     }
 
     override fun settle(ms: Long) {
@@ -366,7 +411,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     /** The car itself did something (a door opened by hand): the car screen shows the side where it happened. */
     override fun carMoved(was: CarState) {
         val now = m.vehicle.state.value
-        if (tab == Tab.CAR && dragging == null) moved(was, now, carShot(now), shot)?.let { (t, s) -> if (t == Tab.CAR) shot = s }
+        if (tab == Tab.CAR && dragging == null) moved(was, now, carShot(now), shot)?.let { (t, s) -> if (t == Tab.CAR) { shot = s; carPage = if (was.windows != now.windows || was.wipers != now.wipers) CarPage.WINDOWS else CarPage.DOORS } }
     }
 
     // ------------------------------------------------------------------ media
@@ -543,6 +588,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
                 return Tab.CAR to if (left && (!right || now == Shot.WL)) Shot.WL else Shot.WR
             }
             if (a.body.sunroofOpen != b.body.sunroofOpen) return Tab.CAR to Shot.TOP
+            if (a.wipers != b.wipers) return Tab.CAR to Shot.WIPE
             if (a.lights != b.lights) return Tab.LIGHTS to Shot.FRONT
             if (a.mood != b.mood) return Tab.LIGHTS to Shot.CABIN
             val ca = a.comfort; val cb = b.comfort
@@ -551,7 +597,6 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             if (ca.heatDriver != cb.heatDriver || ca.ventDriver != cb.ventDriver || ca.heatRear != cb.heatRear) return Tab.SEATS to Shot.SEAT
             if (ca.steeringHeat != cb.steeringHeat) return Tab.CLIMATE to Shot.CABIN
             if (a.climate != b.climate || ca.auto != cb.auto || ca.maxAc != cb.maxAc || ca.airFace != cb.airFace || ca.airFeet != cb.airFeet || ca.airWindshield != cb.airWindshield || ca.tempSync != cb.tempSync) return Tab.CLIMATE to Shot.CABIN
-            if (a.wipers != b.wipers) return Tab.CAR to Shot.WIPE
             if (a.body.locked != b.body.locked || a.childLock != b.childLock) return Tab.CAR to open
             return null
         }

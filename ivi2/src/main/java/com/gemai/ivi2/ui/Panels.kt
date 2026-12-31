@@ -99,19 +99,38 @@ private fun side(p: WindowPos) = if (p == WindowPos.FRONT_LEFT || p == WindowPos
 @Composable
 private fun ColumnScope.CarPanel(ivi: Ivi) {
     val m = ivi.m; val c = m.car
-    Scroll(13) {
-        val open = c.windows.anyOpen
-        Head("Windows") { Pill(if (open) "Close all" else "Open all") { ivi.touched(); m.setWindow(null, if (open) 0f else 1f); ivi.shot = if (ivi.shot == Shot.WL) Shot.WL else Shot.WR } }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { for ((l, r) in PLACES) Two({ Pane(ivi, l, it) }, { Pane(ivi, r, it) }) }
-        Head("Wipers") { Pill("Wash") { ivi.touched(); ivi.shot = Shot.WIPE; m.wash() } }
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for (w in WiperMode.entries) Word(w.name.lowercase().replaceFirstChar(Char::uppercase), c.wipers.mode == w, Modifier.weight(1f), 50.dp) { ivi.touched(); ivi.shot = Shot.WIPE; m.setWipers(w) } }
-        Head("Doors") { Pill(if (c.body.locked) "Locked" else "Unlocked") { ivi.touched(); m.toggleLock(); if (ivi.shot != Shot.TOP) ivi.shot = ivi.carShot() } }
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { for ((l, r) in PLACES) Two({ Door(ivi, l, it) }, { Door(ivi, r, it) }) }
-        State("Boot", if (c.body.trunkOpen) "Open" else "Closed", c.body.trunkOpen, Modifier.fillMaxWidth()) { ivi.touched(); ivi.shot = Shot.REAR; m.trunkOpen = !m.trunkOpen }
-        if (m.has("sunroof")) State("Sunroof", if (c.body.sunroofOpen) "Open" else "Closed", c.body.sunroofOpen, Modifier.fillMaxWidth()) { ivi.touched(); ivi.shot = Shot.TOP; m.sunroofOpen = !m.sunroofOpen }
-        State("Child lock", if (c.childLock) "On" else "Off", c.childLock, Modifier.fillMaxWidth()) { ivi.touched(); m.setChildLock(!c.childLock) }
+    Tabs(Ivi.CarPage.entries.map { it.title }, ivi.carPage.ordinal) { ivi.touched(); ivi.carPage = Ivi.CarPage.entries[it]; ivi.shot = if (it == 1 && !c.body.trunkOpen) Shot.TOP else ivi.carShot() }
+    when (ivi.carPage) {
+        Ivi.CarPage.WINDOWS -> {
+            val open = c.windows.anyOpen
+            Head("Windows") { Pill(if (open) "Close all" else "Open all") { ivi.touched(); m.setWindow(null, if (open) 0f else 1f); ivi.shot = if (ivi.shot == Shot.WL) Shot.WL else Shot.WR } }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { for ((l, r) in PLACES) Two({ Pane(ivi, l, it) }, { Pane(ivi, r, it) }) }
+            Head("Wipers") { Pill("Wash") { ivi.touched(); ivi.shot = Shot.WIPE; m.wash() } }
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for (w in WiperMode.entries) Word(w.name.lowercase().replaceFirstChar(Char::uppercase), c.wipers.mode == w, Modifier.weight(1f), 54.dp) { ivi.touched(); ivi.shot = Shot.WIPE; m.setWipers(w) } }
+        }
+        Ivi.CarPage.DOORS -> {
+            Head("Doors") { Pill(if (c.body.locked) "Locked" else "Unlocked") { ivi.touched(); m.toggleLock() } }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { for ((l, r) in PLACES) Two({ Door(ivi, l, it) }, { Door(ivi, r, it) }) }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                State("Boot", if (c.body.trunkOpen) "Open" else "Closed", c.body.trunkOpen, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); ivi.shot = Shot.REAR; m.trunkOpen = !m.trunkOpen }
+                if (m.has("sunroof")) State("Sunroof", if (c.body.sunroofOpen) "Open" else "Closed", c.body.sunroofOpen, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); ivi.shot = Shot.TOP; m.sunroofOpen = !m.sunroofOpen }
+                State("Child lock", if (c.childLock) "On" else "Off", c.childLock, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); m.setChildLock(!c.childLock) }
+            }
+        }
+        Ivi.CarPage.MORE -> Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            @Composable fun row(name: String, id: String, yes: String = "On", no: String = "Off", act: (Boolean) -> Unit = { m.changeSetting(id, it) }) { val on = m.flag(id); State(name, if (on) yes else no, on, Modifier.fillMaxWidth(), 52.dp) { ivi.touched(); act(!on) } }
+            row("Mirrors", "foldMirrors", "Folded", "Unfolded") { if (it && c.speedKmh > 0) ivi.tell("The mirrors stay out while you drive") else m.changeSetting("foldMirrors", it) }
+            row("Rear window switches", "windowLock", "Locked", "Working")
+            row("Lock when I walk away", "walkAway")
+            row("Alarm", "securityAlarm")
+            row("Glovebox", "glovebox", "Open", "Closed")
+            row("Car wash mode", "washMode") { ivi.carWash(it) }
+            State("Find my car", if (ivi.flashing) "Flashing" else "Flash the lights", ivi.flashing, Modifier.fillMaxWidth(), 52.dp) { ivi.touched(); ivi.flash() }
+        }
     }
 }
+/** The parts of a page, side by side at its top. */
+@Composable fun Tabs(names: List<String>, now: Int, pick: (Int) -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { names.forEachIndexed { i, n -> Word(n, i == now, Modifier.weight(1f), 46.dp, size = 17f, weight = 500) { pick(i) } } }
 
 /** One window: the dark part is the glass. Drag it up or down like the real one. */
 @Composable
@@ -130,7 +149,7 @@ private fun Pane(ivi: Ivi, p: WindowPos, modifier: Modifier) {
         T(if (v > 0) "${(v * 100).roundToInt()}%" else "Closed", 25f, weight = if (v > 0) 500 else 300, modifier = Modifier.align(Alignment.BottomStart).offset(14.dp, (-8).dp))
     }
 }
-@Composable private fun Door(ivi: Ivi, p: WindowPos, modifier: Modifier) = Key({ ivi.touched(); ivi.shot = Shot.TOP; ivi.m.toggleDoor(p) }, ivi.m.doorOpen(p), modifier, 46.dp, label = "${p.label} door") { a, _ -> T(p.label, 17f, a) }
+@Composable private fun Door(ivi: Ivi, p: WindowPos, modifier: Modifier) = Key({ ivi.touched(); ivi.shot = Shot.TOP; ivi.m.toggleDoor(p) }, ivi.m.doorOpen(p), modifier, 68.dp, label = "${p.label} door") { a, b -> Column { T(p.label, 17f, a); T(if (ivi.m.doorOpen(p)) "Open" else "Closed", 15f, b) } }
 
 // ====================================================================== climate
 
@@ -138,8 +157,12 @@ private fun Pane(ivi: Ivi, p: WindowPos, modifier: Modifier) {
 private fun ColumnScope.ClimatePanel(ivi: Ivi) {
     val m = ivi.m; val c = m.car.climate; val f = m.car.comfort
     fun act(b: () -> Unit) { ivi.touched(); ivi.shot = Shot.CABIN; b() }
-    Head("Climate") { Pill("Auto", f.auto) { act { m.setClimateAuto(!f.auto) } } }
-    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+    Head("Climate") { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Pill("2 zones", ivi.zonesApart) { act { if (ivi.zonesApart) { ivi.twoZones = false; m.passengerTemp = m.driverTemp } else ivi.twoZones = true } }
+        Pill("Auto", f.auto) { act { m.setClimateAuto(!f.auto) } }
+    } }
+    if (ivi.zonesApart) Two({ Zoned(ivi, "Passenger", c.passengerTemp, c.on, it) { d -> act { ivi.warmer(Zone.PASSENGER, d) } } }, { Zoned(ivi, "Driver", c.driverTemp, c.on, it) { d -> act { ivi.warmer(Zone.DRIVER, d) } } }, 14)
+    else Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         Round("minus", "Cooler") { act { ivi.warmer(-.5f) } }
         val t = c.driverTemp
         T(degrees(t), if (t % 1f == 0f) 88f else 68f, if (!c.on) C.t3 else if (t <= 20f) C.cool else if (t >= 26f) C.warm else C.t, 300, line = 1f, tight = true, align = TextAlign.Center, modifier = Modifier.weight(1f).height(88.dp).padding(top = if (t % 1f == 0f) 0.dp else 10.dp))
@@ -160,6 +183,12 @@ private fun ColumnScope.ClimatePanel(ivi: Ivi) {
     }
     Two({ Word("Cool fast", f.maxAc, it, 50.dp) { act { m.setMaxAc(!f.maxAc) } } }, { Word("Clear glass", c.frontDefrost, it, 50.dp) { act { val on = !c.frontDefrost; m.frontDefrost = on; m.rearDefrost = on } } })
     if (m.has("steering_heat")) State("Heated steering", if (f.steeringHeat) "On" else "Off", f.steeringHeat, Modifier.fillMaxWidth(), 50.dp) { act { m.setSteeringHeat(!f.steeringHeat) } }
+}
+
+/** One side's temperature, with its own two buttons. */
+@Composable private fun Zoned(ivi: Ivi, name: String, t: Float, on: Boolean, modifier: Modifier, by: (Float) -> Unit) = Column(modifier.height(88.dp), Arrangement.SpaceBetween) {
+    Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) { T(name, 15f, C.t2); T(degrees(t), 29f, if (!on) C.t3 else if (t <= 20f) C.cool else if (t >= 26f) C.warm else C.t, 400, line = 1.1f, even = true) }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((i, d) in listOf("minus" to -.5f, "plus" to .5f)) Key({ by(d) }, modifier = Modifier.weight(1f), height = 46.dp, label = "$name ${if (d < 0) "cooler" else "warmer"}") { a, _ -> Box(Modifier.weight(1f), Alignment.Center) { Icon(i, a, 21.dp) } } }
 }
 
 // ====================================================================== seats
@@ -207,12 +236,17 @@ private fun ColumnScope.LightsPanel(ivi: Ivi) {
     val m = ivi.m; val l = m.car.lights
     fun lamp(b: () -> Unit) { ivi.touched(); ivi.shot = Shot.FRONT; b() }
     fun mood(b: () -> Unit) { ivi.touched(); ivi.shot = Shot.CABIN; b() }
+    Tabs(listOf("Outside", "Inside"), if (ivi.lightsInside) 1 else 0) { ivi.touched(); ivi.lightsInside = it == 1; ivi.shot = if (it == 1) Shot.CABIN else Shot.FRONT }
+    if (!ivi.lightsInside) {
     Head("Headlights")
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         fun set(h: HeadlightMode, high: Boolean) = lamp { m.act2(m.vehicle.setHighBeam(high)); if (!high) m.setHeadlights(h) }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         // Without headlights no fog lamps, front or rear.
         Word("Off", l.headlights == HeadlightMode.OFF && !l.highBeam, Modifier.weight(1f), 50.dp) { set(HeadlightMode.OFF, false); if (ivi.frontFog) m.changeSetting("frontFog", false); if (ivi.rearFog) m.changeSetting("rearFog", false) }
+        Word("Parking", l.headlights == HeadlightMode.PARKING && !l.highBeam, Modifier.weight(1f), 50.dp) { set(HeadlightMode.PARKING, false); if (ivi.frontFog) m.changeSetting("frontFog", false); if (ivi.rearFog) m.changeSetting("rearFog", false) }
         Word("Auto", l.headlights == HeadlightMode.AUTO && !l.highBeam, Modifier.weight(1f), 50.dp) { set(HeadlightMode.AUTO, false) }
+    }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         Word("Low", l.headlights == HeadlightMode.ON && !l.highBeam, Modifier.weight(1f), 50.dp) { set(HeadlightMode.ON, false) }
         Word("High", l.highBeam, Modifier.weight(1f), 50.dp) { set(HeadlightMode.ON, true) }
     }
@@ -221,10 +255,15 @@ private fun ColumnScope.LightsPanel(ivi: Ivi) {
         if (m.has("rear_fog")) Word("Rear fog", ivi.rearFog, Modifier.weight(1f), 50.dp, size = 15f) { ivi.touched(); ivi.setFog(false, !ivi.rearFog) }
         Word("Hazard", l.hazard, Modifier.weight(1f), 50.dp, size = 15f) { lamp { m.toggleHazard() } }
     }
+    for ((name, id) in listOf("High beam by itself" to "adaptiveLights", "Light the way home" to "headlightExit")) { val on = m.flag(id); State(name, if (on) "On" else "Off", on, Modifier.fillMaxWidth(), 54.dp) { lamp { m.changeSetting(id, !on) } } }
+    return
+    }
+    Head("Cabin light")
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for (v in listOf("Off", "Auto", "On")) Word(v, (m.pref("domeLights") ?: "Auto") == v, Modifier.weight(1f), 46.dp) { mood { m.changeSetting("domeLights", v) } } }
     val mo = m.car.mood; val two = mo.doors != null && !mo.flow; val doors = two && ivi.moodDoors
     val now = if (doors) mo.doors!! else mo.rgb
     fun paint(rgb: Int) = mood { if (two) m.setMoodColours(if (doors) mo.rgb else rgb, if (doors) rgb else mo.doors, false) else m.setMoodColours(rgb, null, false) }
-    Head("Mood light", Modifier.padding(top = 4.dp)) { Pill(if (mo.on) "On" else "Off", mo.on) { mood { m.toggleMood() } } }
+    Head("Mood light") { Pill(if (mo.on) "On" else "Off", mo.on) { mood { m.toggleMood() } } }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         Word("One", mo.on && !two && !mo.flow, Modifier.weight(1f), 46.dp) { mood { m.setMoodColours(mo.rgb, null, false) } }
         Word("Two", mo.on && two, Modifier.weight(1f), 46.dp) { mood { ivi.moodDoors = true; m.setMoodColours(mo.rgb, mo.doors ?: other(mo.rgb), false) } }
@@ -232,7 +271,7 @@ private fun ColumnScope.LightsPanel(ivi: Ivi) {
     }
     if (two) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((n, d) in listOf("Dashboard" to false, "Doors" to true)) Word(n, false, Modifier.weight(1f).border(2.dp, if (doors == d) C.on else Color.Transparent, RoundedCornerShape(16.dp)), 40.dp, color = Color(0xFF000000 or (if (d) mo.doors!! else mo.rgb).toLong())) { mood { ivi.moodDoors = d } } }
     else Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-        for ((n, rgb) in MOODS) Box(Modifier.size(42.dp).border(2.dp, if (mo.on && !mo.flow && now == rgb) C.on else Color.Transparent, CircleShape).padding(5.dp).clip(CircleShape).background(Color(0xFF000000 or rgb.toLong())).semantics { contentDescription = n }.tap { paint(rgb) })
+        for ((n, rgb) in MOODS) Box(Modifier.size(42.dp).border(2.dp, if (mo.on && !mo.flow && now == rgb) C.on else Color.Transparent, CircleShape).semantics { contentDescription = n }.tap { paint(rgb) }.padding(5.dp).clip(CircleShape).background(Color(0xFF000000 or rgb.toLong())))
     }
     Hue(now, mo.flow) { paint(it) }
     val v = (ivi.moodLevel * 10).roundToInt()

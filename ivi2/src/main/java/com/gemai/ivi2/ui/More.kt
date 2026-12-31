@@ -161,6 +161,8 @@ fun ColumnScope.StatusPanel(ivi: Ivi) {
         for ((l, r) in listOf(("Front left" to c.tyres.fl) to ("Front right" to c.tyres.fr), ("Rear left" to c.tyres.rl) to ("Rear right" to c.tyres.rr)))
             Two({ Fact(l.first, p(l.second), l.second < low, it) }, { Fact(r.first, p(r.second), r.second < low, it) })
         Two({ Fact("Outside", degrees(c.outsideTemp.toInt().toFloat()), false, it) }, { Fact("Inside", degrees(Math.round(c.cabinTemp).toFloat()), false, it) })
+        Two({ Fact("Gear", if (c.speedKmh > 0) "${c.gear}, ${c.speedKmh} km/h" else "${c.gear}", false, it) }, { Fact("Parking brake", if (c.gear == com.gemai.gemcar.Gear.P) "On" else "Off", false, it) })
+        Two({ Fact("Distance driven", "12,480 km", false, it) }, { Fact("Trip A", "132 km", false, it) })
         Two({ Fact("Washer fluid", "${c.wipers.fluidPct}%", c.wipers.fluidPct <= 10, it) }, { Fact("Seat belts", if (c.comfort.unbeltedOccupants) "Open" else "Fastened", c.comfort.unbeltedOccupants, it) })
     }
 }
@@ -179,6 +181,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     if (ivi.page == "phone") { PairedPage(ivi); return }
     if (ivi.page == "check") { CheckPage(ivi); return }
     if (ivi.page == "ai") { GemAiPage(ivi); return }
+    if (ivi.page == "screen") { ScreenPage(ivi); return }
     Head(if (missing.isNotEmpty()) "Set up this unit" else "Settings")
     if (missing.isNotEmpty()) T("Android asks you to allow each of these once. After that calls, maps and messages all stay in this look.", 16f, C.t2, lines = 4, line = 1.35f)
     Scroll(8) {
@@ -190,6 +193,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         Item("Gem AI", ai.mode.label + if (ai.mode == com.gemai.gemvoice.GemMode.OFFLINE) ", no internet used" else if (ai.hasKey) ", key saved" else ", needs an API key", "sparkles", height = 58.dp, subLines = 2) { ivi.page = "ai" }
         Switch(ivi, "heyGem", true, "Listen for \"Hey Gem\"")
         Head("Screen", Modifier.padding(top = 10.dp))
+        Item("Brightness", if (ivi.m.pref("autoBrightness") == false) "${m0(ivi).toInt()}%" else "As the unit has it", "sun", height = 58.dp) { ivi.page = "screen" }
         Switch(ivi, "rail", true, "Rail over other apps")
         Switch(ivi, "startWithCar", false, "Open when the unit starts")
         Head("This unit", Modifier.padding(top = 10.dp))
@@ -203,6 +207,14 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         Item("Credits", height = 54.dp) { credits = true }
     }
 }
+@Composable private fun ColumnScope.ScreenPage(ivi: Ivi) {
+    val own = ivi.m.pref("autoBrightness") == false; val v = (m0(ivi) / 10f).toInt().coerceIn(1, 10)
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("arrow-left", "Back", 38.dp, glyph = 18.dp) { ivi.page = "" }; T("Screen", 22f, weight = 500) }
+    Line("Brightness", if (own) "${v * 10}%" else "As the unit has it")
+    Bar(v, 10, steps = false, height = 56.dp, label = "Screen brightness", min = 1) { ivi.touched(); ivi.m.changeSetting("brightness", it * 10f) }
+    State("Let the unit decide", if (own) "Off" else "On", !own, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); ivi.m.changeSetting("autoBrightness", own) }
+}
+private fun m0(ivi: Ivi) = (ivi.m.pref("brightness") as? Number)?.toFloat() ?: 80f
 @Composable fun Switch(ivi: Ivi, id: String, default: Boolean, name: String) { val on = ivi.option(id, default); State(name, if (on) "On" else "Off", on, Modifier.fillMaxWidth(), 54.dp) { ivi.keep(id, !on) } }
 
 /** The messages between this screen and the car, newest first. */

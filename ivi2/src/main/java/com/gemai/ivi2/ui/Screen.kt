@@ -53,7 +53,7 @@ val RAIL = listOf(Triple(Tab.CAR, "car-front", "Car"), Triple(Tab.CLIMATE, "fan"
 fun Screen(ivi: Ivi, still: Boolean = false, cover: Boolean = false) = Stage(Modifier.background(C.ink)) {
     val m = ivi.m
     val video = ivi.tab == Tab.MEDIA && ivi.tube.onScreen
-    CarView(Look(ivi.shot, ivi.tab, m.car, ivi.frontFog, ivi.rearFog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' ')), Modifier.fillMaxSize(), still)
+    CarView(Look(ivi.shot, ivi.tab, m.car, ivi.frontFog, ivi.rearFog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' '), ivi.cabinLight, ivi.flashing), Modifier.fillMaxSize(), still)
     Shade()
     val dark by animateFloatAsState(if (video || ivi.tab == Tab.MEDIA && ivi.music.open) 1f else 0f, tween(350), label = "dark")
     if (dark > 0f) Box(Modifier.fillMaxSize().alpha(dark).background(C.ink))

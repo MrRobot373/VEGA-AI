@@ -28,6 +28,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             Screen(ivi)
             val ask = ivi.asking
+            // "Screen at 50%": this screen follows; until someone sets it, the unit's own brightness stands.
+            val level = if (ivi.m.pref("autoBrightness") == false) (ivi.m.pref("brightness") as? Number)?.toFloat() else null
+            LaunchedEffect(level) { window.attributes = window.attributes.apply { screenBrightness = level?.let { (it / 100f).coerceIn(.05f, 1f) } ?: WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE } }
             LaunchedEffect(ask) { if (ask != null) { ivi.asking = null; ivi.setup.ask(this@MainActivity, ask) } }
         }
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {

@@ -2378,6 +2378,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i == "body.trunk.open" || i == "body.tailgate_lower.open" -> if (!env.has("trunk")) lacks("a powered boot", "पावर बूट", i)
                 else done(car.setTrunkOpen(true), "Opening the boot.", "डिक्की खोल रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(false) })
             i == "body.trunk.close" || i == "body.tailgate_lower.close" -> done(car.setTrunkOpen(false), "Closing the boot.", "डिक्की बंद कर रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(true) })
+            i.startsWith("body.hood.") && env.powertrain != "EV" && !env.has("frunk") -> notHere("The bonnet has its own lever in the driver's footwell. I leave it to your hand, for safety.", "बोनट ड्राइवर के पैरों के पास वाले लीवर से खुलता है। सुरक्षा के लिए इसे हाथ से ही खोलिए।", i)
             i == "body.frunk.open" || i == "body.hood.open" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
                 else done(car.setFrunkOpen(true), "Opening the front trunk.", "फ्रंट ट्रंक खोल रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(false) })
             i == "body.frunk.close" || i == "body.hood.close" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
@@ -2482,6 +2483,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i == "mirror.heat.on" -> done(car.setRearDefrost(true), "The mirrors are heated together with the rear window, so I've turned on the rear defrost.", "मिरर पीछे के शीशे के साथ गरम होते हैं, इसलिए रियर डिफ्रॉस्ट चालू कर दिया।", "climate", i, undoFn = { car.setRearDefrost(false) })
             i == "mirror.heat.off" -> done(car.setRearDefrost(false), "Mirror heating off.", "रियर डिफ्रॉस्ट और मिरर हीटिंग बंद।", "climate", i, undoFn = { car.setRearDefrost(true) })
             i.startsWith("mirror.auto_dim.") -> cant(p)
+            i.startsWith("mirror.") && plain -> notHere("The mirror glass is set with the switch on the driver's door. By voice I can fold and unfold the mirrors.", "मिरर का शीशा ड्राइवर के दरवाज़े वाले स्विच से सेट होता है। आवाज़ से मैं मिरर मोड़ और खोल सकती हूँ।", i)
             i.startsWith("mirror.") -> notHere("Set the mirror angle in Settings, Controls, Mirrors. By voice I can fold and unfold them.", "मिरर का एंगल सेटिंग्स में बदलिए; आवाज़ से मैं उन्हें मोड़ और खोल सकती हूँ।", i)
             i == "comfort.tired" -> {
                 val cl = s.climate
@@ -2575,8 +2577,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             }
             i.startsWith("security.") -> null
 
+            i == "ui.top" && plain -> say("Here's the car from above.", "यह रही गाड़ी ऊपर से।", intent = i, screen = "car")
+            i == "ui.rear" && plain -> say("Here's the back of the car.", "यह रहा गाड़ी का पिछला हिस्सा।", intent = i, screen = "car")
             i == "ui.interior" || i == "ui.top" -> say("Here's the cabin.", "यह रहा केबिन।", intent = i, screen = "cabin")
             i == "ui.exterior" || i == "ui.reset_camera" || i == "ui.rear" -> say("Here's the car.", "यह रही गाड़ी।", intent = i, screen = "car")
+            i == "ui.light" && plain -> notHere("This screen only has its dark look, so it never dazzles at night.", "इस स्क्रीन का सिर्फ़ डार्क लुक है, ताकि रात में आँखों को न चुभे।", i)
             i == "ui.dark" || i == "ui.light" -> change("appearance", if (i == "ui.dark") "Dark" else "Light", "Display set to ${i.substringAfter('.')}.", if (i == "ui.dark") "डिस्प्ले डार्क कर दिया।" else "डिस्प्ले लाइट कर दिया।", i, "page:Display")
             i == "ui.brightness.set" -> {
                 val now = (env.setting("brightness") as? Number)?.toInt() ?: return notHere("Screen brightness isn't available here.", "स्क्रीन की ब्राइटनेस यहाँ नहीं बदल सकती।", i)
@@ -2597,6 +2602,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i == "ui.speech_volume.set" && percent(p) != null && env.media("volume", percent(p)!!.roundToInt().coerceIn(0, 100)) -> percent(p)!!.roundToInt().coerceIn(0, 100).let { v ->
                 say("My voice follows the car's volume. Both are at $v now.", "मेरी आवाज़ गाड़ी के वॉल्यूम के साथ चलती है। अब दोनों $v पर हैं।", intent = i) }
             i == "ui.speech_volume.set" -> say("My voice follows the car's volume. Say \"volume up\" or \"volume down\".", "मेरी आवाज़ गाड़ी के वॉल्यूम के साथ चलती है। \"आवाज़ बढ़ाओ\" या \"कम करो\" कहिए।", Kind.ANSWER, intent = i)
+            (i == "ui.zoom.set" || i == "ui.rotation.set") && plain -> notHere("I can show the car from the front, the back or above, and the cabin. Which one?", "मैं गाड़ी आगे से, पीछे से, ऊपर से या केबिन दिखा सकती हूँ। कौन सा?", i)
             i == "ui.zoom.set" || i == "ui.rotation.set" -> notHere("Turn or zoom the car with your finger on the screen.", "गाड़ी को स्क्रीन पर उँगली से घुमाइए।", i)
             i.startsWith("ui.") -> null
 
@@ -2610,6 +2616,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private var ownProfile = "Driver 1"
 
     /** Changes a setting for real, or says that it can't: never "done" without having done it. */
+    /** The second look: no settings pages of its own for mirrors and the wheel, no car to turn with a finger. */
+    private val plain get() = env.setting("plainScreen") == true
+
     private fun change(id: String, value: Any, en: String, hi: String, i: String, screen: String = "settings"): Reply {
         val was = env.setting(id) ?: return notHere("I can't change that from here yet.", "यह मैं अभी यहाँ से नहीं बदल सकती।", i)
         if (was == value) return say(already(en) ?: "That's already done.", alreadyHi(hi), intent = i, screen = screen)
@@ -2720,7 +2729,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "hvac.mode.face" -> done(car.setAirflow(true, false, false), "Air to the face.", "हवा चेहरे की तरफ़।", "climate", i)
             "hvac.mode.feet" -> done(car.setAirflow(false, true, false), "Air to the feet.", "हवा पैरों की तरफ़।", "climate", i)
             "hvac.mode.mixed" -> done(car.setAirflow(true, true, false), "Air to the face and feet.", "हवा चेहरे और पैरों की तरफ़।", "climate", i)
-            "hvac.vent.set" -> say("Use the vent sliders on the climate screen to aim the air.", "हवा की दिशा क्लाइमेट स्क्रीन पर स्लाइडर से बदलिए।", intent = i, screen = "climate")
+            "hvac.vent.set" -> if (plain) notHere("The vents are aimed by hand. I can send the air to the face, the feet or the windscreen.", "वेंट की दिशा हाथ से बदलती है। मैं हवा चेहरे, पैरों या शीशे पर भेज सकती हूँ।", i) else say("Use the vent sliders on the climate screen to aim the air.", "हवा की दिशा क्लाइमेट स्क्रीन पर स्लाइडर से बदलिए।", intent = i, screen = "climate")
             else -> cant(p)
         }
     }
@@ -2758,6 +2767,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i == "steering.heat.on" -> if (!env.has("steering_heat")) lacks("a heated steering wheel", "गरम स्टीयरिंग", i)
                 else done(car.setSteeringHeat(true), "Steering wheel heating on. It takes about three minutes to warm up.", "स्टीयरिंग हीटिंग चालू। गरम होने में क़रीब तीन मिनट लगेंगे।", "cabin", i, undoFn = { car.setSteeringHeat(false) })
             i == "steering.heat.off" -> done(car.setSteeringHeat(false), "Steering wheel heating off.", "स्टीयरिंग हीटिंग बंद।", "cabin", i, undoFn = { car.setSteeringHeat(true) })
+            i.startsWith("steering.") && plain -> notHere("The steering wheel is set with the lever under it, while the car stands.", "स्टीयरिंग उसके नीचे वाले लीवर से सेट होता है, गाड़ी खड़ी होने पर।", i)
             i.startsWith("steering.") -> notHere("Steering wheel position is set in Settings, Controls.", "स्टीयरिंग की पोज़िशन सेटिंग्स में बदलिए।", i)
             i == "seat.memory.recall" -> { val slot = (number(p)?.roundToInt() ?: 1).coerceIn(1, 3)
                 if (cf.memory.getOrNull(slot - 1) == null) say("Memory $slot is empty. Say \"save seat to memory $slot\" first.", "मेमोरी $slot खाली है। पहले कहिए \"सीट मेमोरी $slot में सेव करो\"।", Kind.REFUSED, intent = i, screen = "seats")

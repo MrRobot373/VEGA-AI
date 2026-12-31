@@ -77,7 +77,7 @@ private val STRIPS = mapOf(
 /** Where every moving part is now; it follows the car's state at the pace of a real motor. */
 private class Motion {
     val win = FloatArray(4); val door = FloatArray(4)
-    var boot = 0f; var roof = 0f; var small = 0f; var low = 0f; var high = 0f; var fog = 0f; var rearFog = 0f; var wheel = 0f; var mood = 0f; var air = 0f; var seatD = 0f; var seatP = 0f; var fade = 1f; var wipe = 0f
+    var boot = 0f; var roof = 0f; var small = 0f; var low = 0f; var high = 0f; var fog = 0f; var rearFog = 0f; var wheel = 0f; var mood = 0f; var air = 0f; var seatD = 0f; var seatP = 0f; var fade = 1f; var wipe = 0f; var dome = 0f; var flash = false
     val rgb = floatArrayOf(255f, 150f, 70f); val doors = floatArrayOf(255f, 150f, 70f); var flow = 0f
     /** The two front seats: fore and aft, backrest, height. NaN until the first look at the car: a seat doesn't travel when its picture opens. */
     val slide = FloatArray(2) { Float.NaN }; val lean = FloatArray(2) { Float.NaN }; val rise = FloatArray(2) { Float.NaN }
@@ -99,6 +99,7 @@ private class Motion {
         small = to(small, if (h.headlights != HeadlightMode.OFF || h.highBeam) 1f else 0f, dt, 4f)
         low = to(low, if (h.headlights == HeadlightMode.ON || h.highBeam) 1f else 0f, dt, 4f)
         high = to(high, if (h.highBeam) 1f else 0f, dt, 4f); fog = to(fog, if (s.fog) 1f else 0f, dt, 4f); rearFog = to(rearFog, if (s.rearFog) 1f else 0f, dt, 4f)
+        dome = to(dome, if (s.cabinLight) 1f else 0f, dt, 2.2f); flash = s.flashing
         wheel = to(wheel, if (c.comfort.steeringHeat) 1f else 0f, dt, 1.6f)
         for (z in Zone.entries) { val i = z.ordinal
             fun go(a: FloatArray, want: Float, speed: Float) { a[i] = if (a[i].isNaN()) want else to(a[i], want, dt, speed) }
@@ -114,12 +115,12 @@ private class Motion {
         frame++
         if (shot == Shot.WIPE && wipers.step(c.wipers.mode, c.wipers.washEvents, c.wipers.wipeEvents, dt)) busy = true
         if (shot == Shot.CABIN && c.mood.on && c.mood.flow || shot == Shot.CABIN && wheel > .01f) busy = true
-        return busy || shot == Shot.CABIN && air > .01f || shot == Shot.FRONT && c.lights.hazard
+        return busy || shot == Shot.CABIN && air > .01f || shot == Shot.FRONT && (c.lights.hazard || flash)
     }
 }
 
 /** What the picture shows. */
-data class Look(val shot: Shot, val tab: Tab, val car: CarState, val fog: Boolean, val rearFog: Boolean, val moodLevel: Float, val dragging: WindowPos?, val time: String)
+data class Look(val shot: Shot, val tab: Tab, val car: CarState, val fog: Boolean, val rearFog: Boolean, val moodLevel: Float, val dragging: WindowPos?, val time: String, val cabinLight: Boolean = false, val flashing: Boolean = false)
 
 @Composable
 fun CarView(look: Look, modifier: Modifier = Modifier, still: Boolean = false) {
@@ -131,7 +132,7 @@ fun CarView(look: Look, modifier: Modifier = Modifier, still: Boolean = false) {
     val ink = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = font } }
     // Only the parts that move restart the loop; a new temperature alone just repaints.
     if (still) { repeat(200) { mo.step(look, .05f) } }
-    else LaunchedEffect(look.shot, look.tab == Tab.CLIMATE, look.car.windows, look.car.body, look.car.lights, look.car.mood, look.car.comfort, look.car.climate, look.car.seats, look.car.wipers, look.fog, look.rearFog, look.moodLevel) {
+    else LaunchedEffect(look.shot, look.tab == Tab.CLIMATE, look.car.windows, look.car.body, look.car.lights, look.car.mood, look.car.comfort, look.car.climate, look.car.seats, look.car.wipers, look.fog, look.rearFog, look.moodLevel, look.cabinLight, look.flashing) {
         var last = 0L; var more = true
         while (more) withFrameNanos { t -> more = mo.step(look, if (last == 0L) .016f else ((t - last) / 1e9f).coerceAtMost(.05f)); last = t }
     }
@@ -183,9 +184,12 @@ private fun DrawScope.scene(mo: Motion, s: Shot, look: Look, a: Float, ink: Pain
         Shot.WL -> { pic("wl", a); strip("wl_FR", win(WindowPos.FRONT_RIGHT), a); strip("wl_RR", win(WindowPos.REAR_LEFT), a) }
         Shot.TOP -> { pic("top", a); strip("top_boot", mo.boot, a); strip("top_dRL", door(WindowPos.REAR_RIGHT), a); strip("top_dRR", door(WindowPos.REAR_LEFT), a); strip("top_dFL", door(WindowPos.FRONT_LEFT), a); strip("top_dFR", door(WindowPos.FRONT_RIGHT), a); strip("top_roof", mo.roof, a) }
         Shot.REAR -> { pic("rear", a); strip("rear_boot", mo.boot, a); light("rear_fog", mo.rearFog * a) }
-        Shot.FRONT -> { pic("front", a); light("front_drl", mo.small * a); light("front_low", mo.low * a); light("front_high", mo.high * a); light("front_fog", mo.fog * a); if (c.lights.hazard && mo.time % 1f < .5f) light("front_hazard", a) }
+        Shot.FRONT -> { pic("front", a); light("front_drl", mo.small * a); light("front_low", mo.low * a); light("front_high", mo.high * a); light("front_fog", mo.fog * a); val blink = mo.time % 1f < .5f; if ((c.lights.hazard || mo.flash) && blink) light("front_hazard", a); if (mo.flash && blink) light("front_low", a) }
         Shot.CABIN -> {
             pic("cabin", a)
+            // The lamp in the roof: the whole cabin brighter and a little warm, most of all from above.
+            if (mo.dome > .01f) { Pics.get("cabin")?.let { drawImage(it, dstSize = FULL, alpha = .85f * mo.dome * a, blendMode = BlendMode.Plus, colorFilter = ColorFilter.tint(Color(0xFFFFE6C4), BlendMode.Modulate)) }
+                drawRect(Brush.radialGradient(listOf(Color(0x40FFE3BC), Color(0x00FFE3BC)), Offset(470f, -40f), 620f), size = Size(1280f, 720f), alpha = mo.dome * a, blendMode = BlendMode.Plus) }
             // The car's own screens in the picture show the real time and the temperature that is set.
             val t = degrees(c.climate.driverTemp)
             drawIntoCanvas { cv ->

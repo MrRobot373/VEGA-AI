@@ -1,0 +1,61 @@
+package com.gemai.ivi2
+
+import android.app.Application
+import androidx.activity.ComponentActivity
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.core.app.ApplicationProvider
+import com.gemai.ivi2.core.*
+import com.gemai.ivi2.ui.Screen
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+/** Every button of the car's own pages is there at once, whole, and big enough for a finger on the road. */
+@RunWith(RobolectricTestRunner::class) @GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w1280dp-h720dp-land-mdpi")
+class ReachTest {
+    @get:Rule val rule = createAndroidComposeRule<ComponentActivity>()
+    private var turn by mutableIntStateOf(0)
+
+    private fun name(n: SemanticsNode): String = n.config.getOrElseNullable(SemanticsProperties.ContentDescription) { null }?.joinToString()
+        ?: n.config.getOrElseNullable(SemanticsProperties.Text) { null }?.joinToString { it.text } ?: n.children.joinToString(" ") { name(it) }
+    private fun faults(where: String): List<String> {
+        val click = SemanticsMatcher("can be tapped") { it.config.contains(SemanticsActions.OnClick) }
+        return rule.onAllNodes(click, useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { n ->
+            val seen = n.boundsInRoot
+            when {
+                seen.height < n.size.height - 1 || seen.width < n.size.width - 1 -> "$where: \"${name(n)}\" shows ${seen.width.toInt()}x${seen.height.toInt()} of ${n.size.width}x${n.size.height}"
+                n.size.height < 38 || n.size.width < 38 -> "$where: \"${name(n)}\" is only ${n.size.width}x${n.size.height}"
+                else -> null
+            }
+        }
+    }
+
+    @Test fun `nothing on the car's pages is hidden, cut off or tiny`() {
+        Ivi.forget(); Calls.live.clear(); val ivi = Ivi.get(ApplicationProvider.getApplicationContext<Application>()); ivi.visible = true
+        rule.mainClock.autoAdvance = false
+        rule.setContent { key(turn) { Screen(ivi, still = true) } }
+        val all = mutableListOf<String>()
+        fun look(where: String, act: () -> Unit) { rule.runOnIdle { act(); ivi.m.syncCar(); turn++ }; rule.mainClock.advanceTimeBy(500); all += faults(where) }
+        for (t in Tab.entries) look(t.name) { ivi.open(t) }
+        for (p in Ivi.CarPage.entries) look("CAR ${p.title}") { ivi.open(Tab.CAR); ivi.carPage = p }
+        look("CLIMATE, two zones") { ivi.open(Tab.CLIMATE); ivi.twoZones = true }
+        look("LIGHTS inside") { ivi.open(Tab.LIGHTS); ivi.lightsInside = true }
+        look("LIGHTS, two colours") { ivi.m.setMoodColours(0xFF9A4D, 0x4D9DFF, false) }
+        java.io.File("build/reach.txt").writeText(all.joinToString("\n"))
+        val own = all.filter { f -> listOf("CAR", "CLIMATE", "SEATS", "LIGHTS", "MAP").any { f.startsWith(it) } }
+        assertTrue(own.joinToString("\n"), own.isEmpty())
+    }
+}
