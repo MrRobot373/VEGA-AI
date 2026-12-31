@@ -41,6 +41,10 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         }
     }
 
+    /** What this look of the app can also move, on top of the car's own list ("bonnet", "fuel_flap", "turn"). */
+    var extras: Set<String> = emptySet()
+    fun has(feature: String) = spec.has(feature) || feature in extras
+
     private fun lacks(what: String): Outcome = refuse("This ${spec.name} has no $what")
     override val state: StateFlow<CarState> = flow
     private val bus = MutableSharedFlow<CarEvent>(extraBufferCapacity = 32)
@@ -61,7 +65,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     // ---- Body
     override fun setLocked(locked: Boolean): Outcome {
         // Locking from the screen or by voice also closes windows and sunroof, like comfort-close.
-        if (locked) flow.update { it.copy(windows = Windows(), body = it.body.copy(sunroofOpen = false)) }
+        if (locked) flow.update { it.copy(windows = Windows(), body = it.body.copy(sunroofOpen = false, fuelFlapOpen = false), trip = if (it.parked && it.trip.seconds > 0f) it.trip.copy(sinceBreak = Trip.BREAK_TAKEN) else it.trip) }
         bus.tryEmit(if (locked) CarEvent.LOCKED else CarEvent.UNLOCKED)
         return body { it.copy(locked = locked, openDoors = if (locked) emptySet() else it.openDoors, lockEvents = it.lockEvents + 1) }
     }
@@ -87,6 +91,14 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         return body { it.copy(chargePortOpen = open) }
     }
     override fun setSunroofOpen(open: Boolean) = if (open && !spec.has("sunroof")) lacks("sunroof") else body { it.copy(sunroofOpen = open) }
+    override fun setBonnetOpen(open: Boolean): Outcome =
+        if (!has("bonnet")) super.setBonnetOpen(open) else needsPark(open, "bonnet") ?: body { it.copy(bonnetOpen = open) }
+    override fun setFuelFlapOpen(open: Boolean): Outcome {
+        if (!has("fuel_flap")) return super.setFuelFlapOpen(open)
+        needsPark(open, "fuel flap")?.let { return it }
+        if (open && now.body.locked) setLocked(false)
+        return body { it.copy(fuelFlapOpen = open) }
+    }
 
     // ---- Climate
     override fun setClimateOn(on: Boolean) = climate { it.copy(on = on) }
@@ -141,6 +153,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     }
 
     override fun setHazard(on: Boolean) = lights { it.copy(hazard = on) }
+    override fun setTurn(turn: Turn): Outcome = if (!has("turn")) super.setTurn(turn) else lights { it.copy(turn = turn) }
     override fun setHeadlights(mode: HeadlightMode) = lights { it.copy(headlights = mode, highBeam = it.highBeam && (mode == HeadlightMode.AUTO || mode == HeadlightMode.ON)) }
     override fun setHighBeam(on: Boolean) = lights { it.copy(highBeam = on, headlights = if (on && it.headlights != HeadlightMode.AUTO) HeadlightMode.ON else it.headlights) }
     private inline fun lights(change: (Lights) -> Lights): Outcome { flow.update { it.copy(lights = change(it.lights)) }; return Outcome.Done }
@@ -256,7 +269,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
             val moving = gear != Gear.P || speedKmh > 0
             // Shifting out of Park locks the car, as most cars do by default.
             val body = if (moving && s.parked) s.body.copy(locked = true, lockEvents = s.body.lockEvents + if (s.body.locked) 0 else 1) else s.body
-            s.copy(gear = gear, speedKmh = if (gear == Gear.P) 0 else speedKmh.coerceAtLeast(0), body = body)
+            s.copy(gear = gear, speedKmh = if (gear == Gear.P) 0 else speedKmh.coerceAtLeast(0), body = body).started(s)
         }
         if (now.warnings.isNotEmpty() && !now.parked) bus.tryEmit(CarEvent.WARNING)
         return Outcome.Done
@@ -265,6 +278,30 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     /** Presenter and test controls: things a real car measures rather than being told. */
     fun setBattery(pct: Float) { flow.update { it.copy(energy = it.energy.copy(batteryPct = pct.coerceIn(0f, 100f))) } }
     fun setTyres(t: Tyres) { flow.update { it.copy(tyres = t) } }
+    fun setWeather(w: Weather) { flow.update { it.copy(weather = w) } }
+    fun setTrip(t: Trip) { flow.update { it.copy(trip = t) } }
+    fun setRider(r: Rider) { flow.update { it.copy(comfort = it.comfort.copy(rider = r)) } }
+    /** For showing what happens when somebody drives off with a door open: no rule stops it here. */
+    fun roll(gear: Gear, speedKmh: Int) { flow.update { it.copy(gear = gear, speedKmh = if (gear == Gear.P) 0 else speedKmh.coerceAtLeast(0)).started(it) } }
+    /** Driving off after the car had been left (locked in P) begins a new trip. */
+    private fun CarState.started(before: CarState) = if (before.parked && !parked && before.trip.sinceBreak == Trip.BREAK_TAKEN) copy(trip = Trip()) else this
+    private var still = 0f
+    /** Glass mists up in the rain and clears with warm or dry air on it; the trip counts on. */
+    private fun around(s: CarState, dt: Float): CarState {
+        val c = s.climate; val w = s.weather
+        val front = when { c.frontDefrost || c.on && s.comfort.airWindshield -> -.045f; c.on && c.ac && !c.recirculate -> -.008f; w.rain > 0 && !s.windows.anyOpen -> .006f * w.rain; else -> 0f }
+        val rear = when { c.rearDefrost -> -.04f; w.rain > 0 && !s.windows.anyOpen && !(c.on && c.ac) -> .005f * w.rain; else -> 0f }
+        still = if (s.speedKmh > 0) 0f else still + dt
+        val t = s.trip
+        return s.copy(
+            weather = w.copy(fogFront = (w.fogFront + front * dt).coerceIn(0f, 1f), fogRear = (w.fogRear + rear * dt).coerceIn(0f, 1f)),
+            trip = when {
+                s.speedKmh > 0 -> t.copy(metres = t.metres + s.speedKmh / 3.6f * dt, seconds = t.seconds + dt, sinceBreak = maxOf(0f, t.sinceBreak) + dt, topKmh = maxOf(t.topKmh, s.speedKmh))
+                s.gear != Gear.P -> t.copy(seconds = t.seconds + dt)
+                still >= Trip.BREAK && t.sinceBreak > 0f -> t.copy(sinceBreak = 0f)
+                else -> t
+            })
+    }
     fun setOutsideTemp(c: Float) { flow.update { it.copy(outsideTemp = c) } }
     fun setBelt(driver: Boolean, passenger: Boolean) { flow.update { it.copy(comfort = it.comfort.copy(driverBelted = driver, passengerBelted = passenger)) } }
     /** [seat]: 0 driver, 1 passenger, 2..4 rear left, middle, right. */
@@ -306,7 +343,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         val target = if (s.climate.on) (s.climate.driverTemp + s.climate.passengerTemp) / 2f else s.outsideTemp
         val cabin = s.cabinTemp + (target - s.cabinTemp) * (1f - kotlin.math.exp(-seconds / 90f))
         val wasLow = s.energy.batteryPct > 20f
-        flow.update { it.copy(energy = it.energy.copy(batteryPct = pct.coerceIn(0f, 100f), charging = charging, chargeKw = kw), cabinTemp = cabin) }
+        flow.update { val n = it.copy(energy = it.energy.copy(batteryPct = pct.coerceIn(0f, 100f), charging = charging, chargeKw = kw), cabinTemp = cabin); if (measured || seconds <= 0f) n else around(n, seconds) }
         if (wasLow && pct <= 20f) bus.tryEmit(CarEvent.WARNING)
     }
 

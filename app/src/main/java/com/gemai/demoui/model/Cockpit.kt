@@ -111,7 +111,7 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
     val vehicleId: String get() = profile.id
     /** The active car's spec: what it is and which features its screens may offer. */
     val spec get() = profile.spec
-    fun has(feature: String) = profile.has(feature)
+    fun has(feature: String) = profile.has(feature) || feature in vehicle.extras
     var manual: List<ManualTopic> by mutableStateOf(ManualStore.load(app, VehicleProfile.start)); private set
 
     /** Becomes another GMS car: as delivered (parked, locked, full), with its own manual and features. */
@@ -130,7 +130,10 @@ class Cockpit(app: Application) : AndroidViewModel(app) {
         private set
     fun act2(o: Outcome) { act(o) }
     /** The car's state without changes too small to see. */
-    private fun steady(c: com.gemai.gemcar.CarState) = c.copy(energy = c.energy.copy(batteryPct = Math.round(c.energy.batteryPct * 10) / 10f), cabinTemp = Math.round(c.cabinTemp * 10) / 10f)
+    private fun steady(c: com.gemai.gemcar.CarState) = c.copy(energy = c.energy.copy(batteryPct = Math.round(c.energy.batteryPct * 10) / 10f), cabinTemp = Math.round(c.cabinTemp * 10) / 10f,
+        // Glass clears in steps of two percent, a trip counts in tenths of a kilometre and whole minutes.
+        weather = c.weather.copy(fogFront = Math.round(c.weather.fogFront * 50) / 50f, fogRear = Math.round(c.weather.fogRear * 50) / 50f),
+        trip = c.trip.copy(metres = Math.floor(c.trip.metres / 100.0).toFloat() * 100, seconds = Math.floor(c.trip.seconds / 60.0).toFloat() * 60, sinceBreak = Math.floor(c.trip.sinceBreak / 60.0).toFloat() * 60))
     /** Refreshes the screens after Gem's voice changed the car directly. */
     fun syncCar() { car = vehicle.state.value }
 

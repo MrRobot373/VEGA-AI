@@ -13,10 +13,14 @@
   <p id="state" role="status">Loading the car</p>
   <button id="connect" class="main" hidden>Connect adapter</button>
 </header>
-<aside aria-label="Messages on the CAN bus">
-  <div class="head"><h2>CAN bus</h2><a id="dbc" download="gem-car.dbc">DBC file</a></div>
+<aside aria-label="Controls and CAN messages">
+  <div class="tabs" role="tablist"><button role="tab" id="t-drive" aria-controls="drive" aria-selected="true">Car</button><button role="tab" id="t-bus" aria-controls="bus" aria-selected="false">CAN bus</button></div>
+  <div id="drive" role="tabpanel" aria-labelledby="t-drive"></div>
+  <div id="bus" role="tabpanel" aria-labelledby="t-bus" hidden>
+  <div class="head"><h2>Messages</h2><a id="dbc" download="gem-car.dbc">DBC file</a></div>
   <p id="empty">Messages appear here as soon as something moves. Click a door, a window, the boot or the roof to try it.</p>
   <ol id="list"></ol>
+  </div>
 </aside>
 <footer>
   <div class="gears" role="radiogroup" aria-label="Gear"><button data-gear="0">P</button><button data-gear="1">R</button><button data-gear="2">N</button><button data-gear="3">D</button></div>

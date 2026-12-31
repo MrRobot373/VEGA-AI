@@ -78,6 +78,9 @@ class Music(private val ivi: Ivi) {
     /** An album or artist by (part of) its spoken name. */
     fun group(name: String): List<Int>? = (albums + artists).firstOrNull { val n = it.name.lowercase(); n == name || name.length > 3 && name in n }?.songs?.takeIf { it.isNotEmpty() }
 
+    /** Songs to rest to, from what is on the unit. */
+    fun calm(): List<Int>? = m.library.indices.filter { i -> m.library[i].let { it.local != null && Regex("meditat|chill|calm|relax|sleep|lullaby|rain|flute", RegexOption.IGNORE_CASE).containsMatchIn(it.title) } }.takeIf { it.isNotEmpty() }
+
     fun play(i: Int) { ivi.touched(); if (ivi.tube.onScreen) ivi.tube.close(); tries = 0; m.playAmong(i, shown) }
     fun shuffleShown() { val l = shown; if (l.isEmpty()) return; mode("shuffle", true); play(l.random()) }
     val current: LocalTrack? get() = m.library.getOrNull(m.songIndex)?.local?.takeIf { m.localMusic.active }

@@ -51,18 +51,23 @@ object CanMap {
     val CARS = listOf("gms-se-pet", "gms-se-ev", "gms-gt-pet", "gms-ht-pet", "gms-sv-ev", "gms-sv-hev")
     /** Switches the screens keep next to the car (settings by these names). */
     val SWITCHES = setOf("frontFog", "rearFog", "foldMirrors", "windowLock", "glovebox", "domeLights")
-    private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest|Height)(Driver|Passenger|RearLeft|RearRight)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
-    private val THING = mapOf("Temp" to "temperature", "Heat" to "seat heat", "Cool" to "seat cooling", "Slide" to "seat position", "Height" to "seat height")
+    private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest|Height|Seated|Belt)(Driver|Passenger|RearLeft|RearRight|RearMiddle)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
+    private val THING = mapOf("Temp" to "temperature", "Heat" to "seat heat", "Cool" to "seat cooling", "Slide" to "seat position", "Height" to "seat height", "Seated" to "seat", "Belt" to "belt")
     private val LABELS = mapOf("MoodTwo" to "Second mood colour", "MoodFlow" to "Flowing mood colours", "MoodDoorsRed" to "Door light red", "MoodDoorsGreen" to "Door light green", "MoodDoorsBlue" to "Door light blue",
         "Locked" to "Car", "ChildLock" to "Child lock", "ClimateOn" to "Climate", "AC" to "A/C", "Recirculate" to "Recirculation", "Auto" to "Auto climate", "MaxAC" to "Max A/C", "DefrostFront" to "Front defrost", "DefrostRear" to "Rear defrost",
         "AirFace" to "Air to the face", "AirFeet" to "Air to the feet", "AirWindscreen" to "Air to the windscreen", "HeatWheel" to "Steering wheel heat", "HighBeam" to "High beam", "Hazard" to "Hazard lights", "FogFront" to "Front fog lights", "FogRear" to "Rear fog light",
-        "MirrorsFolded" to "Mirrors", "WindowLock" to "Rear window switches locked", "DomeLight" to "Cabin light", "Frunk" to "Front boot", "ChargePort" to "Charge port", "HeatRearMiddle" to "Rear middle seat heat", "ChargeLimit" to "Charge limit", "Fuel" to "Fuel or battery", "MoodOn" to "Mood light", "MoodRed" to "Red", "MoodGreen" to "Green", "MoodBlue" to "Blue", "WiperMode" to "Wipers", "Washes" to "Screen washes", "Wipes" to "Single wipes")
+        "MirrorsFolded" to "Mirrors", "WindowLock" to "Rear window switches locked", "DomeLight" to "Cabin light", "Frunk" to "Front boot", "ChargePort" to "Charge port", "HeatRearMiddle" to "Rear middle seat heat", "TurnSignal" to "Turn signals", "FuelFlap" to "Fuel flap", "TripKm" to "This trip", "TripTime" to "Driving time", "SinceBreak" to "Since the last break", "TopSpeed" to "Top speed", "Rider" to "Left in the back",
+        "MistFront" to "Mist on the windscreen", "MistRear" to "Mist on the rear window", "TyreFrontLeft" to "Front left tyre", "TyreFrontRight" to "Front right tyre", "TyreRearLeft" to "Rear left tyre", "TyreRearRight" to "Rear right tyre", "ChargeLimit" to "Charge limit", "Fuel" to "Fuel or battery", "MoodOn" to "Mood light", "MoodRed" to "Red", "MoodGreen" to "Green", "MoodBlue" to "Blue", "WiperMode" to "Wipers", "Washes" to "Screen washes", "Wipes" to "Single wipes")
     private fun b(v: Boolean) = if (v) 1f else 0f
     private fun value(name: String, at: Int, unit: String = "", scale: Float = 1f, offset: Float = 0f, max: Int = 255, words: List<String> = emptyList(), get: (CarState) -> Float, set: (CarState, Float) -> CarState) = Signal(name, at, unit, scale, offset, max, words = words, get = { get(it.car) }, set = { s, v -> s.copy(car = set(s.car, v)) })
     private val ON = listOf("off", "on"); private val OPEN = listOf("closed", "open"); private val LOCKED = listOf("unlocked", "locked")
     private fun flag(name: String, at: Int, bit: Int, get: (CarState) -> Boolean, words: List<String>, set: (CarState, Boolean) -> CarState) = Signal(name, at, bit = bit, max = 1, words = words, get = { b(get(it.car)) }, set = { s, v -> s.copy(car = set(s.car, v > 0f)) })
     private fun flag(name: String, at: Int, bit: Int, get: (CarState) -> Boolean, set: (CarState, Boolean) -> CarState) = flag(name, at, bit, get, ON, set)
     private fun switch(name: String, at: Int, bit: Int, id: String, words: List<String> = ON) = Signal(name, at, bit = bit, max = 1, words = words, get = { b(id in it.on) }, set = { s, v -> s.copy(on = if (v > 0f) s.on + id else s.on - id) })
+    private fun air(s: CarState, f: (Weather) -> Weather) = s.copy(weather = f(s.weather)); private fun trip(s: CarState, f: (Trip) -> Trip) = s.copy(trip = f(s.trip)); private fun tyres(s: CarState, f: (Tyres) -> Tyres) = s.copy(tyres = f(s.tyres))
+    private fun List<Boolean>.with(i: Int, v: Boolean) = toMutableList().also { it[i] = v }
+    private val SEATS = listOf("Driver", "Passenger", "RearLeft", "RearMiddle", "RearRight")
+    private fun belt(s: CarState, i: Int, v: Boolean) = s.comfort.let { c -> s.copy(comfort = when (i) { 0 -> c.copy(driverBelted = v); 1 -> c.copy(passengerBelted = v); else -> c.copy(rearBelted = c.rearBelted.with(i - 2, v)) }) }
     private fun door(s: CarState, p: WindowPos, open: Boolean) = s.copy(body = s.body.copy(openDoors = if (open) s.body.openDoors + p else s.body.openDoors - p))
     private val NAMES = mapOf(WindowPos.FRONT_LEFT to "Driver", WindowPos.FRONT_RIGHT to "Passenger", WindowPos.REAR_LEFT to "RearLeft", WindowPos.REAR_RIGHT to "RearRight")
 
@@ -75,7 +80,8 @@ object CanMap {
         Message(0x2B0, "Doors", WindowPos.entries.map { p -> flag("Door${NAMES[p]}", 0, p.ordinal, { it.body.doorOpen(p) }, OPEN, { s, v -> door(s, p, v) }) }),
         Message(0x2B4, "Lock", listOf(flag("Locked", 0, 0, { it.body.locked }, LOCKED, { s, v -> s.copy(body = s.body.copy(locked = v)) }), flag("ChildLock", 0, 1, { it.childLock }, { s, v -> s.copy(childLock = v) }), switch("WindowLock", 0, 2, "windowLock"))),
         Message(0x2C0, "Openings", listOf(flag("Boot", 0, 0, { it.body.trunkOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(trunkOpen = v)) }), flag("Sunroof", 0, 1, { it.body.sunroofOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(sunroofOpen = v)) }),
-            flag("Frunk", 0, 2, { it.body.frunkOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(frunkOpen = v)) }), flag("ChargePort", 0, 3, { it.body.chargePortOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(chargePortOpen = v)) }), switch("Glovebox", 0, 4, "glovebox", OPEN))),
+            flag("Frunk", 0, 2, { it.body.frunkOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(frunkOpen = v)) }), flag("ChargePort", 0, 3, { it.body.chargePortOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(chargePortOpen = v)) }), switch("Glovebox", 0, 4, "glovebox", OPEN),
+            flag("Bonnet", 0, 5, { it.body.bonnetOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(bonnetOpen = v)) }), flag("FuelFlap", 0, 6, { it.body.fuelFlapOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(fuelFlapOpen = v)) }))),
         Message(0x2E0, "Charging", listOf(
             value("ChargeLimit", 0, "%", max = 100, get = { it.energy.chargeLimit.toFloat() }, set = { s, v -> s.copy(energy = s.energy.copy(chargeLimit = v.toInt())) }),
             flag("Charging", 1, 0, { it.energy.charging }, { s, v -> s.copy(energy = s.energy.copy(charging = v, chargeKw = if (v) Energy.AC_KW else 0f)) }))),
@@ -106,7 +112,8 @@ object CanMap {
         Message(0x220, "Lights", listOf(
             value("Headlights", 0, max = 3, words = listOf("off", "parking", "auto", "on"), get = { it.lights.headlights.ordinal.toFloat() }, set = { s, v -> s.copy(lights = s.lights.copy(headlights = HeadlightMode.entries[v.toInt().coerceIn(0, 3)])) }),
             flag("HighBeam", 1, 0, { it.lights.highBeam }, { s, v -> s.copy(lights = s.lights.copy(highBeam = v)) }), flag("Hazard", 1, 1, { it.lights.hazard }, { s, v -> s.copy(lights = s.lights.copy(hazard = v)) }),
-            switch("FogFront", 1, 2, "frontFog"), switch("FogRear", 1, 3, "rearFog"), switch("DomeLight", 1, 4, "domeLights"))),
+            switch("FogFront", 1, 2, "frontFog"), switch("FogRear", 1, 3, "rearFog"), switch("DomeLight", 1, 4, "domeLights"),
+            value("TurnSignal", 2, max = 2, words = Turn.entries.map { it.name.lowercase() }, get = { it.lights.turn.ordinal.toFloat() }, set = { s, v -> s.copy(lights = s.lights.copy(turn = Turn.entries[v.toInt().coerceIn(0, 2)])) }))),
         Message(0x2D0, "Mirrors", listOf(switch("MirrorsFolded", 0, 0, "foldMirrors", listOf("unfolded", "folded")))),
         Message(0x230, "MoodLight", listOf(
             flag("MoodOn", 0, 0, { it.mood.on }, { s, v -> s.copy(mood = s.mood.copy(on = v)) }),
@@ -126,6 +133,23 @@ object CanMap {
             value("Speed", 1, "km/h", get = { it.speedKmh.toFloat() }, set = { s, v -> s.copy(speedKmh = v.toInt()) }),
             value("Outside", 2, "C", .5f, -40f, get = { it.outsideTemp }, set = { s, v -> s.copy(outsideTemp = v) }),
             value("Fuel", 3, "%", max = 100, get = { it.energy.batteryPct }, set = { s, v -> s.copy(energy = s.energy.copy(batteryPct = v)) }))),
+        // What only the car's sensors know.
+        Message(0x212, "Trip", fromCar = true, signals = listOf(
+            value("TripKm", 0, "km", get = { it.trip.km }, set = { s, v -> trip(s) { it.copy(metres = v * 1000f) } }),
+            value("TripTime", 1, "min", 2f, get = { it.trip.seconds / 60f }, set = { s, v -> trip(s) { it.copy(seconds = v * 60f) } }),
+            value("SinceBreak", 2, "min", 2f, get = { it.trip.sinceBreak.coerceAtLeast(0f) / 60f }, set = { s, v -> trip(s) { it.copy(sinceBreak = v * 60f) } }),
+            value("TopSpeed", 3, "km/h", get = { it.trip.topKmh.toFloat() }, set = { s, v -> trip(s) { it.copy(topKmh = v.toInt()) } }))),
+        Message(0x214, "Seated", fromCar = true, signals =
+            SEATS.mapIndexed { i, n -> flag("Seated$n", 0, i, { it.comfort.occupied[i] }, listOf("empty", "taken")) { s, v -> s.copy(comfort = s.comfort.copy(occupied = s.comfort.occupied.with(i, v))) } } +
+            SEATS.mapIndexed { i, n -> flag("Belt$n", 1, i, { it.comfort.belted[i] }, listOf("open", "fastened")) { s, v -> belt(s, i, v) } } +
+            value("Rider", 2, max = 2, words = Rider.entries.map { it.name.lowercase() }, get = { it.comfort.rider.ordinal.toFloat() }, set = { s, v -> s.copy(comfort = s.comfort.copy(rider = Rider.entries[v.toInt().coerceIn(0, 2)])) })),
+        Message(0x216, "Weather", fromCar = true, signals = listOf(
+            value("Rain", 0, max = Weather.RAIN_MAX, words = listOf("none", "light", "steady", "heavy"), get = { it.weather.rain.toFloat() }, set = { s, v -> air(s) { it.copy(rain = v.toInt()) } }),
+            value("MistFront", 1, "%", max = 100, get = { it.weather.fogFront * 100 }, set = { s, v -> air(s) { it.copy(fogFront = v / 100) } }),
+            value("MistRear", 2, "%", max = 100, get = { it.weather.fogRear * 100 }, set = { s, v -> air(s) { it.copy(fogRear = v / 100) } }))),
+        Message(0x218, "Tyres", fromCar = true, signals = listOf(
+            value("TyreFrontLeft", 0, "bar", .02f, get = { it.tyres.fl }, set = { s, v -> tyres(s) { it.copy(fl = v) } }), value("TyreFrontRight", 1, "bar", .02f, get = { it.tyres.fr }, set = { s, v -> tyres(s) { it.copy(fr = v) } }),
+            value("TyreRearLeft", 2, "bar", .02f, get = { it.tyres.rl }, set = { s, v -> tyres(s) { it.copy(rl = v) } }), value("TyreRearRight", 3, "bar", .02f, get = { it.tyres.rr }, set = { s, v -> tyres(s) { it.copy(rr = v) } }))),
     )
     private val byId = messages.associateBy { it.id }
     /** The message [id] belongs to, as a control or as a report. */

@@ -4,23 +4,31 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { Reflector } from 'three/addons/objects/Reflector.js'
-import { V, BELT_GAP, lifter, pane, display, fittings } from './rig.js'
+import { V, BELT_GAP, lifter, pane, display, fittings, halo } from './rig.js'
 import { buildAny, known } from './any.js'
+import { openings, people, mist, shower } from './panels.js'
 
 const ease = t => t * t * (3 - 2 * t)
 // Where the camera goes to show something: position, what it looks at, lens angle.
 const VIEWS = {
   car: [[4.7, 1.55, -4.6], [0, .62, -.05], 27], driver: [[4.3, 1.45, -2.3], [.2, .82, .1], 27], passenger: [[-4.3, 1.45, -2.3], [-.2, .82, .1], 27],
   doors: [[4.4, 3.4, -4.3], [0, .55, .1], 33], top: [[1.1, 6.9, -2.4], [0, .4, .1], 32], rear: [[3.7, 1.9, 5.1], [0, .8, .3], 29], front: [[2.9, 1.3, -6.2], [0, .5, -1.0], 27],
+  bonnet: [[2.75, 2.35, -5.0], [.05, .86, -1.3], 27], fuel: [[-3.7, 1.62, 3.7], [-.8, .86, 1.12], 19], glove: [[-.33, 1.02, .22], [-.435, .665, -.68], 54], people: [[0, 5.3, 2.3], [0, .5, .12], 25],
   wipers: [[1.5, 2.35, -4.2], [0, 1.0, -.75], 25], mirrors: [[3.0, 1.75, -4.6], [.1, .9, -.7], 25],
   cabin: [[-.16, 1.18, .42], [.2, .9, -.65], 62], seat: [[-.5, 1.3, -.62], [.36, .66, .12], 58], seat2: [[.5, 1.3, -.62], [-.36, .66, .12], 58],
 }
-const INSIDE = new Set(['cabin', 'seat', 'seat2'])
+const INSIDE = new Set(['cabin', 'seat', 'seat2', 'glove'])
+/** The car without its roof, from above: who sits where. */
+const OPEN = [new T.Plane(V(0, -1, 0), 100)]
 
 /** model(id): the bytes of a car; lengths: how long each really is, in millimetres. */
+/** A red glow for each wheel whose tyre is low: front left, front right, rear left, rear right. */
+function flats(world) { const soft = halo(); return [[-1, -1.36], [1, -1.36], [-1, 1.36], [1, 1.36]].map(([q, z]) => { const p = new T.Sprite(new T.SpriteMaterial({ map: soft, color: '#ff3b2e', blending: T.AdditiveBlending, depthWrite: false, transparent: true })); p.scale.setScalar(.95); p.position.set(q * 1.02, .33, z); p.visible = false; world.add(p); return p }) }
+
 export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
   r.setPixelRatio(Math.min(devicePixelRatio, 1.75)); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.0
+  r.clippingPlanes = OPEN // always there, or every material would be made anew when the roof comes off
   r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false; r.localClippingEnabled = true
   const s = new T.Scene(); s.background = new T.Color('#0a0b0c'); s.fog = new T.Fog('#0a0b0c', 9, 24)
   s.environment = studio(r); s.environmentIntensity = 1
@@ -32,6 +40,7 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
   const mirror = shine(); s.add(mirror)
   const road = lines(); s.add(road)
   s.add(contact())
+  const rain = shower(); s.add(rain)
 
   await MeshoptDecoder.ready
   // Every car is built 4.76 m long with its driver on the right (+x); [world] gives it its real size and, for a screen
@@ -45,9 +54,13 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     const old = world; world = new T.Group(); s.add(world)
     c = known(id) ? buildAny(id, g, world) : build(g.scene, world)
     Object.assign(c, fittings(world, c.root, c))
+    c.crew = people(world); c.flat = flats(world)
+    const all = []; c.root.traverse(o => { if (o.isMesh && o.visible) all.push(o) }); const screen = all.find(o => /^Ext_Window_(Front_)?Windshield|Windscreen/i.test(o.parent.name) && !/Rear/i.test(o.parent.name)), rear = all.find(o => c.rear(o))
+    c.mistFront = screen ? mist(screen) : () => {}; c.mistRear = rear ? mist(rear, true) : () => {}
     if (old) { s.remove(old); old.traverse(o => { o.geometry?.dispose(); for (const m of [o.material].flat()) if (m) { for (const t of Object.values(m)) if (t?.isTexture) t.dispose(); m.dispose() } }) }
     // Looked at when clicked: the outside and the parts that react, not the seats and the dashboard.
     c.root.traverse(o => { if (!o.isMesh) return; let part = !!o.userData.part; o.traverseAncestors(p => part ||= !!p.userData.part); if (part || !/^Int|Seat|Leather/.test(o.parent.name)) o.layers.enable(1) })
+    for (const p of world.children) if (p.userData.part) p.traverse(o => o.isMesh && o.layers.enable(1))
     K = lengths[id] / 4760; shownCar = id; dash = ''; side(left, true); if (Object.keys(v).length) set({}, true); awake = 2; shadows = true
   }
   let left = false
@@ -71,6 +84,8 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     Object.assign(v, values)
     for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { move('window' + w, num('Window' + place4(w)) / 100, 2.4); move('door' + w, num('Door' + place4(w)), 1.3) }
     move('boot', num('Boot'), 1.9); move('hood', num('Frunk'), 1.7); move('flap', num('ChargePort'), .9); move('roof', num('Sunroof'), 2.6); move('mirrors', num('MirrorsFolded'), 1.6)
+    move('bonnet', num('Bonnet'), 1.9); move('fuel', num('FuelFlap'), .9); move('glove', num('Glovebox'), 1.1); move('mistF', num('MistFront') / 100, 2); move('mistR', num('MistRear') / 100, 2)
+    c.crew.set(v, left)
     for (const w of ['Driver', 'Passenger']) { move('slide' + w, num('Slide' + w, 50) / 100, 3); move('back' + w, (num('Backrest' + w) + 40) / 100, 5); move('height' + w, num('Height' + w, 30) / 100, 2.5) }
     if (instantly) for (const p of Object.values(parts)) p.at = p.to
     awake = 2; shadows = true
@@ -82,10 +97,12 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     const at = id => parts[id]?.at ?? 0
     for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { c.swing(w, ease(at('door' + w))); c.glass(w, at('window' + w)) }
     c.boot(ease(at('boot'))); c.hood(ease(at('hood'))); c.flap(ease(at('flap'))); c.roof(ease(at('roof'))); c.fold(ease(at('mirrors')))
+    c.bonnet?.(ease(at('bonnet'))); c.fuel?.(ease(at('fuel'))); c.glovebox?.(ease(at('glove'))); c.mistFront(at('mistF')); c.mistRear(at('mistR'))
+    if (rain.userData.fall(dt, INSIDE.has(shown) ? 0 : num('Rain'))) busy = true
     for (const w of ['Driver', 'Passenger']) c.place(w, (.5 - at('slide' + w)) * .24, T.MathUtils.degToRad(at('back' + w) * 100 - 40), (at('height' + w) - .3) * .07)
 
     // wipers: a wipe that has begun is always finished
-    const mode = num('WiperMode'), period = [1.5, 1.5, 1.5, .85][mode], going = mode >= 2 || wipes > 0
+    const wet = num('Rain'), mode = num('WiperMode') === 1 && wet > 1 ? wet : num('WiperMode'), period = [1.5, 1.5, 1.5, .85][mode], going = mode >= 2 || wipes > 0
     if (going || wipePhase > 0) { const was = wipePhase; wipePhase += dt / period; if (wipePhase >= 1) { if (wipes > 0) wipes--; wipePhase = mode >= 2 || wipes > 0 ? wipePhase % 1 : 0 } busy = true; if (was === 0 && wipePhase === 0) wipePhase = 1e-4 }
     const sweep = (1 - Math.cos(wipePhase * 2 * Math.PI)) / 2
     c.wipe(sweep, going || wipePhase > 0); c.settle()
@@ -93,12 +110,15 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     // lamps
     const h = num('Headlights'), speed = num('Speed'), gear = num('Gear'), beams = h === 3 || h === 2 && speed > 0 || num('HighBeam') === 1, small = h > 0 || beams
     lockFlash = Math.max(0, lockFlash - dt)
-    const blink = num('Hazard') === 1 ? time % .75 < .4 : lockFlash > 0 && lockFlash % .55 > .22
+    const both = num('Hazard') === 1, turn = num('TurnSignal'), lit = time % .75 < .4, blink = both ? lit : lockFlash > 0 && lockFlash % .55 > .22
+    // The turn signals of one side: the car's left is at -x, or at +x once it is mirrored for a driver on the left.
+    const mine = i => turn > 0 && lit && (i % 2 === 1) === (turn === 2) !== left
     c.lamps.low.forEach(l => l.intensity = beams ? 26 : 0); c.lamps.high.forEach(l => l.intensity = num('HighBeam') ? 90 : 0); c.lamps.fog.forEach(l => l.intensity = num('FogFront') ? 7 : 0)
     c.glow.low.forEach(x => x.visible = beams); c.glow.high.forEach(x => x.visible = num('HighBeam') === 1); c.glow.fog.forEach(x => x.visible = num('FogFront') === 1)
-    c.glow.rearFog.visible = num('FogRear') === 1; c.glow.turn.forEach((x, i) => x.visible = blink && (i < 4 || at('mirrors') < .3)); c.glow.back.forEach(x => x.visible = gear === 1)
+    c.glow.rearFog.visible = num('FogRear') === 1; c.glow.turn.forEach((x, i) => x.visible = (blink || mine(i)) && (i < 4 || at('mirrors') < .3)); c.glow.back.forEach(x => x.visible = gear === 1)
     c.day.forEach(m => m.emissiveIntensity = small ? beams ? 5 : 2.6 : 0); c.tail.forEach(m => m.emissiveIntensity = small ? 2.4 : .12); c.amber.forEach(m => m.emissiveIntensity = blink ? 5 : 0); 
-    if (num('Hazard') || lockFlash) busy = true
+    if (both || turn || lockFlash) busy = true
+    ;[['TyreFrontLeft', 'TyreFrontRight'], ['TyreRearLeft', 'TyreRearRight']].forEach((p, i) => p.forEach((n, j) => { const g = c.flat[i * 2 + (left ? 1 - j : j)], low = num(n, 3) < 2.4; g.visible = low; if (low) { g.material.opacity = .55 + .35 * Math.sin(time * 5); busy = true } }))
 
     // inside: mood light, air, seats, steering wheel
     const mood = num('MoodOn') ? new T.Color(num('MoodRed') / 255, num('MoodGreen') / 255, num('MoodBlue') / 255).convertSRGBToLinear() : null
@@ -136,9 +156,9 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
   function view(name, instantly = false) {
     if (name === shown && !trip && !moved) return
     const to = spot(name), cut = INSIDE.has(name) !== INSIDE.has(shown)
-    moved = false; shown = name; awake = 2
+    moved = false; shown = name; awake = 2; shadows = true
     orbit.minDistance = INSIDE.has(name) ? .1 : 2; orbit.maxDistance = INSIDE.has(name) ? 1.4 : 14
-    if (instantly) { place(to); trip = null } else trip = { a: 0, cut, to, from: { p: cam.position.clone(), t: orbit.target.clone(), f: cam.fov } }
+    if (instantly) { place(to); trip = null; dim = 0 } else trip = { a: 0, cut, to, from: { p: cam.position.clone(), t: orbit.target.clone(), f: cam.fov } }
   }
   const place = q => { cam.position.copy(q.p); orbit.target.copy(q.t); cam.fov = q.f; cam.updateProjectionMatrix(); cam.lookAt(q.t) }
   function travel(dt) {
@@ -160,7 +180,7 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
   const ray = new T.Raycaster(); ray.layers.set(1)
   function pick(x, y) {
     const q = canvas.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((x - q.left) / q.width * 2 - 1, 1 - (y - q.top) / q.height * 2), cam)
-    for (const hit of ray.intersectObject(c.root, true)) {
+    for (const hit of ray.intersectObject(world, true)) {
       let o = hit.object; if (!o.visible || o.material.clippingPlanes?.some(p => p.distanceToPoint(hit.point) < 0)) continue
       for (; o; o = o.parent) if (o.userData.part) { const p = { ...o.userData.part }; for (const k of ['door', 'window']) if (p[k]) p[k] = place4(p[k]); return p }
       return null
@@ -196,7 +216,7 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     if (awake <= 0) return false
     awake--
     if (shadows) { r.shadowMap.needsUpdate = true; shadows = false }
-    mirror.visible = level < 2 && !INSIDE.has(shown); r.render(s, cam)
+    mirror.visible = level < 2 && !INSIDE.has(shown); OPEN[0].constant = shown === 'people' && !trip ? 1.30 : 100; r.render(s, cam)
     spare(performance.now())
     return true
   }
@@ -318,6 +338,10 @@ function build(m, s) {
   const plate = new T.Mesh(new T.PlaneGeometry(.05, .032), new T.MeshStandardMaterial({ color: '#17181a', roughness: .6 })); plate.position.set(.352, .8125, -.4335); plate.lookAt(.352, 1.4825, .3065); s.add(plate)
   const cap = new T.Mesh(new T.CylinderGeometry(.034, .034, .004, 48), new T.MeshStandardMaterial({ color: '#202225', roughness: .55 })); cap.position.set(.3505, .921, -.4665); cap.quaternion.setFromUnitVectors(V(0, 1, 0), V(0, .49, .872)); s.add(cap)
 
+  // Bonnet, fuel flap and glovebox, in the frame of the finished car.
+  root.updateMatrixWorld(true)
+  const open = openings(s, re => meshes(re), (at, objs) => { const p = new T.Group(); s.add(p); p.position.copy(at); p.updateMatrixWorld(true); objs.forEach(o => p.attach(o)); return p })
+
   const day = own(/^Ext_Headlight#Glow_DRL/, x => { x.emissive.set('#fff6e6'); x.emissiveMap = null }), tail = own(/^Ext_(Taillight|Trunk_Lid_Light)#Glow_Red/, x => { x.emissive.set('#ff1b10'); x.emissiveMap = null }), amber = own(/^Ext_Headlight#Reflector_Orange/, x => { x.emissive.set('#ff7a10'); x.emissiveMap = null })
 
   // ------------------------------------------------------------------ inside
@@ -332,7 +356,7 @@ function build(m, s) {
     where: { low: [.62, .685], high: [.50, .675], fog: [.70, .37], turn: [.74, .705], tail: [.72, .86], back: [.52, .87] },
     rear: o => /^Ext_Window_Rear_Windshield/.test(o.parent.name), seatHit: w => [seat[w]],
     swing(w, p) { door[w].rotation.y = door[w].userData.out * p * 1.12 }, glass(w, p) { for (const n of glass[w]) n.position.copy(n.userData.shut).addScaledVector(n.userData.down, p * .42) },
-    boot(p) { boot.rotation.x = -p * 1.2 }, hood: still, flap: still, roof(p) { roof.position.set(0, .034 * Math.min(1, p * 4), .56 * p) },
+    boot(p) { boot.rotation.x = -p * 1.2 }, hood: still, flap: still, ...open, roof(p) { roof.position.set(0, .034 * Math.min(1, p * 4), .56 * p) },
     fold(p) { for (const m of mirrors) m.rotation.y = m.userData.in * p * 1.1 }, place(w, slide, lean, up = 0) { seat[w].position.z = slide; seat[w].position.y = up; seat[w].userData.back.rotation.x = lean },
     wipe(p) { for (const w of wipers) w.quaternion.setFromAxisAngle(w.userData.axis, -w.userData.reach * p) }, spin(a) { wheels.forEach(w => w.rotation.x = a) }, settle: still,
     screens(v, left) { screens.forEach(d => d.draw({ ...v, cluster: 1 }, left)) },

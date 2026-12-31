@@ -2,6 +2,7 @@ package com.gemai.gemcar
 
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlin.math.roundToInt
 
 /**
  * Everything Gem (voice) and the cockpit screens may read or change on the car.
@@ -35,6 +36,9 @@ interface GemCar {
     fun setTrunkOpen(open: Boolean): Outcome
     fun setChargePortOpen(open: Boolean): Outcome
     fun setSunroofOpen(open: Boolean): Outcome
+    /** The bonnet, where the car can release it by itself. */
+    fun setBonnetOpen(open: Boolean): Outcome = Outcome.Refused("This car's bonnet has its own lever")
+    fun setFuelFlapOpen(open: Boolean): Outcome = Outcome.Refused("This car's fuel flap opens by hand")
 
     // Climate
     fun setClimateOn(on: Boolean): Outcome
@@ -60,6 +64,8 @@ interface GemCar {
     /** Several colours: [doors] is the colour of the doors when it differs from the dashboard's [rgb]; [flow]: the colours change slowly by themselves. */
     fun setMoodColours(rgb: Int, doors: Int?, flow: Boolean = false): Outcome = setMoodLight(true, rgb)
     fun setHazard(on: Boolean): Outcome
+    /** The turn signals of one side; [Turn.OFF] ends them. */
+    fun setTurn(turn: Turn): Outcome = Outcome.Refused("This car's turn signals stay on their lever")
     fun setHeadlights(mode: HeadlightMode): Outcome
     fun setHighBeam(on: Boolean): Outcome
 
@@ -96,6 +102,7 @@ interface GemCar {
 }
 
 enum class HeadlightMode { OFF, PARKING, AUTO, ON }
+enum class Turn { OFF, LEFT, RIGHT }
 enum class WiperMode { OFF, AUTO, LOW, HIGH }
 /** The four corners of the cabin, for windows and doors (front left is the driver's side). */
 enum class WindowPos { FRONT_LEFT, FRONT_RIGHT, REAR_LEFT, REAR_RIGHT }
@@ -108,7 +115,27 @@ data class Windows(val fl: Float = 0f, val fr: Float = 0f, val rl: Float = 0f, v
     val anyOpen get() = fl > 0f || fr > 0f || rl > 0f || rr > 0f
 }
 
-data class Lights(val hazard: Boolean = false, val headlights: HeadlightMode = HeadlightMode.AUTO, val highBeam: Boolean = false)
+data class Lights(val hazard: Boolean = false, val headlights: HeadlightMode = HeadlightMode.AUTO, val highBeam: Boolean = false, val turn: Turn = Turn.OFF)
+
+/** What the car's sensors see outside and on the glass. */
+data class Weather(
+    /** 0 dry .. 3 pouring. */
+    val rain: Int = 0,
+    /** How misted the windscreen and the rear window are, 0 (clear) .. 1. */
+    val fogFront: Float = 0f, val fogRear: Float = 0f,
+) {
+    companion object { const val RAIN_MAX = 3; /** From here on the driver can't see well any more. */ const val FOGGED = .35f }
+}
+
+/** Since the car was last left: how far, how long, and how long without a break. */
+data class Trip(val metres: Float = 0f, val seconds: Float = 0f, val sinceBreak: Float = 0f, val topKmh: Int = 0) {
+    val km get() = metres / 1000f
+    val averageKmh: Int get() = if (seconds < 30f) 0 else (metres / seconds * 3.6f).roundToInt()
+    companion object { /** Standing this long is a break. */ const val BREAK = 600f; /** The car was locked and left: the next drive is a new trip. */ const val BREAK_TAKEN = -1f }
+}
+
+/** Who a car with a cabin sensor finds in the back when everyone else has left. */
+enum class Rider { NONE, CHILD, PET }
 
 data class Wipers(val mode: WiperMode = WiperMode.OFF, val washEvents: Int = 0, val wipeEvents: Int = 0, val fluidPct: Int = 80)
 
@@ -151,6 +178,8 @@ data class Comfort(
     val rearBelted: List<Boolean> = listOf(true, true, true),
     /** Who is sitting where: driver, passenger, rear left, middle, right (set by the presenter or sensors). */
     val occupied: List<Boolean> = listOf(true, false, false, false, false),
+    /** A child or an animal in the back, as the cabin sensor sees it. */
+    val rider: Rider = Rider.NONE,
 ) {
     /** Belt state in seat order driver, passenger, rear L/M/R. */
     val belted: List<Boolean> get() = listOf(driverBelted, passengerBelted) + rearBelted
@@ -182,6 +211,8 @@ data class CarState(
     val energy: Energy = Energy(),
     val tyres: Tyres = Tyres(),
     val comfort: Comfort = Comfort(),
+    val weather: Weather = Weather(),
+    val trip: Trip = Trip(),
     val outsideTemp: Float = 17f,
     val cabinTemp: Float = 20f,
 ) {
@@ -191,6 +222,7 @@ data class CarState(
     val warnings: List<String> get() = buildList {
         if (!parked && (body.doorsOpen)) add("Door open")
         if (!parked && (body.frunkOpen || body.trunkOpen)) add("Trunk open")
+        if (!parked && body.bonnetOpen) add("Bonnet open")
         if (!parked && comfort.unbeltedOccupants) add("Fasten seat belt")
         if (energy.batteryPct <= 10f) add("Battery very low") else if (energy.batteryPct <= 20f) add("Battery low")
         if (tyres.low) add("Low tyre pressure")
@@ -206,6 +238,8 @@ data class Body(
     val trunkOpen: Boolean = false,
     val chargePortOpen: Boolean = false,
     val sunroofOpen: Boolean = false,
+    val bonnetOpen: Boolean = false,
+    val fuelFlapOpen: Boolean = false,
     /** Bumped on every lock or unlock so the screen can flash the lights. */
     val lockEvents: Int = 0,
 ) {

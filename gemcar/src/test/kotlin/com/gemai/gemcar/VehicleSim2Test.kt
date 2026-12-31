@@ -72,6 +72,33 @@ class VehicleSim2Test {
         assertTrue("Battery low" in s.warnings || "Battery very low" in s.warnings)
     }
 
+    @Test fun `bonnet, fuel flap and turn signals only where the car can move them`() {
+        val v = VehicleSim(); assertTrue(refused(v.setBonnetOpen(true))); assertTrue(refused(v.setFuelFlapOpen(true))); assertTrue(refused(v.setTurn(Turn.LEFT)))
+        v.extras = setOf("bonnet", "fuel_flap", "turn")
+        assertEquals(Outcome.Done, v.setFuelFlapOpen(true)); assertFalse("an open flap means an unlocked car", v.state.value.body.locked)
+        assertEquals(Outcome.Done, v.setBonnetOpen(true)); v.setLocked(true); assertFalse(v.state.value.body.fuelFlapOpen); assertTrue("a bonnet falls shut only by hand", v.state.value.body.bonnetOpen)
+        v.roll(Gear.D, 30); assertTrue("Bonnet open" in v.state.value.warnings); v.setBonnetOpen(false); assertTrue(refused(v.setBonnetOpen(true))); assertTrue(refused(v.setFuelFlapOpen(true)))
+        assertEquals(Outcome.Done, v.setTurn(Turn.RIGHT)); assertEquals(Turn.RIGHT, v.state.value.lights.turn)
+    }
+
+    @Test fun `glass clears with the defroster and mists up in the rain`() {
+        val v = VehicleSim(); v.setAc(false); v.setWeather(Weather(0, 1f, 1f)); repeat(10) { v.tick(1f) }
+        assertEquals("nothing clears it by itself", 1f, v.state.value.weather.fogFront, .001f)
+        v.setFrontDefrost(true); repeat(10) { v.tick(1f) }; assertEquals(.55f, v.state.value.weather.fogFront, .02f); assertEquals(1f, v.state.value.weather.fogRear, .001f)
+        v.setRearDefrost(true); repeat(30) { v.tick(1f) }; assertEquals(0f, v.state.value.weather.fogFront, 0f); assertEquals(0f, v.state.value.weather.fogRear, 0f)
+        v.setFrontDefrost(false); v.setRearDefrost(false); v.setWeather(Weather(3)); repeat(30) { v.tick(1f) }; assertTrue(v.state.value.weather.fogFront > .4f)
+        v.setFrontDefrost(true); repeat(30) { v.tick(1f, measured = true) }; assertTrue("a car on the bus says it itself", v.state.value.weather.fogFront > .4f)
+    }
+
+    @Test fun `a trip counts until the car is left`() {
+        val v = VehicleSim(); v.drive(Gear.D, 72); repeat(100) { v.tick(1f) }; var t = v.state.value.trip
+        assertEquals(2f, t.km, .01f); assertEquals(72, t.averageKmh); assertEquals(72, t.topKmh); assertEquals(100f, t.sinceBreak, .1f)
+        v.drive(Gear.P, 0); repeat(60) { v.tick(1f) }; assertEquals("a short stop is no break", 100f, v.state.value.trip.sinceBreak, .1f)
+        v.tick(600f); assertEquals(0f, v.state.value.trip.sinceBreak, 0f); assertEquals("the trip goes on", 2f, v.state.value.trip.km, .01f)
+        v.setLocked(true); assertEquals("still there to ask about", 2f, v.state.value.trip.km, .01f); v.drive(Gear.D, 36); v.tick(10f); t = v.state.value.trip
+        assertEquals(.1f, t.km, .001f); assertEquals(36, t.topKmh)
+    }
+
     @Test fun warningsForBeltAndTyres() {
         car.drive(Gear.D, 20); car.setBelt(false, true)
         assertTrue("Fasten seat belt" in s.warnings)

@@ -36,6 +36,8 @@ data class Person(val name: String, val voice: FloatArray? = null, val likes: JS
 object VoiceId {
     const val SURE = .45f
     const val AHEAD = .08f
+    /** Below this it is clearly another person. */
+    const val STRANGER = .25f
     fun unit(v: FloatArray): FloatArray { val n = sqrt(v.sumOf { (it * it).toDouble() }).toFloat(); return if (n < 1e-6f) v else FloatArray(v.size) { v[it] / n } }
     fun alike(a: FloatArray, b: FloatArray): Float { if (a.size != b.size) return 0f; var s = 0f; for (i in a.indices) s += a[i] * b[i]; return s }
     /** The one of [people] this is, or null when it isn't clear enough. */
@@ -161,12 +163,19 @@ class People(private val ivi: Ivi) {
 
     /** Something was said (on the listening thread, before Gem looks at the words). Only looked into when it matters. */
     fun heard(text: String, pcm: FloatArray) {
-        if (!voices || known && !Talk.aboutMe(text) && !valet) return
+        if (!voices || known && !Talk.aboutMe(text) && !valet) { if (voices && known && !valet && ivi.option("voiceSide", true)) ivi.io { side(pcm) }; return }
         val p = numbers(pcm)?.let { VoiceId.who(it, all) }
         ivi.ui { heard = p; heardAt = android.os.SystemClock.elapsedRealtime()
             // The first words of a drive were a command: it is done, and the car becomes theirs.
             if (p != null && !known && !valet && !Talk.aboutMe(text)) { use(p.name, play = true); ivi.tell("Hello ${p.name}. The car is set for you.") } }
     }
+    /** Whose voice it was, for the light on their side: the driver's own, or clearly somebody else's. */
+    private fun side(pcm: FloatArray) {
+        if (pcm.size < 12_000) return
+        val mine = find(current.orEmpty())?.voice ?: return; val v = numbers(pcm) ?: return
+        val s = side(v, mine, VoiceId.who(v, all)?.name, current!!); ivi.ui { ivi.speaker = s }
+    }
+    private fun side(v: FloatArray, mine: FloatArray, who: String?, me: String): Ivi.Side? = when { who == me -> Ivi.Side.DRIVER; who != null || VoiceId.alike(v, mine) < VoiceId.STRANGER -> Ivi.Side.PASSENGER; else -> null }
     private fun justHeard() = heard?.takeIf { android.os.SystemClock.elapsedRealtime() - heardAt < 8000 }
 
     /** "Hi", "who am I", "I'm Asha", "switch to Asha's profile", "save my voice". */

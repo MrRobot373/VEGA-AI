@@ -6,7 +6,7 @@ import { makeCar } from './scene.js'
 
 const $ = id => document.getElementById(id), t = new Table(table)
 // The car as it stands when the page opens; the screen's settings replace these as soon as it is heard.
-const values = { Locked: 1, TempDriver: 22, TempPassenger: 22, Fan: 2, ClimateOn: 1, AC: 1, AirFace: 1, SlideDriver: 50, SlidePassenger: 50, HeightDriver: 30, HeightPassenger: 30, Headlights: 2, MoodRed: 90, MoodGreen: 169, MoodBlue: 255, Gear: 0, Speed: 0, Outside: 30, Fuel: 78 }
+const values = { SeatedDriver: 1, BeltDriver: 1, BeltPassenger: 1, BeltRearLeft: 1, BeltRearMiddle: 1, BeltRearRight: 1, TyreFrontLeft: 3, TyreFrontRight: 3, TyreRearLeft: 3, TyreRearRight: 3, Locked: 1, TempDriver: 22, TempPassenger: 22, Fan: 2, ClimateOn: 1, AC: 1, AirFace: 1, SlideDriver: 50, SlidePassenger: 50, HeightDriver: 30, HeightPassenger: 30, Headlights: 2, MoodRed: 90, MoodGreen: 169, MoodBlue: 255, Gear: 0, Speed: 0, Outside: 30, Fuel: 78 }
 
 // ------------------------------------------------------------------ the bus
 let adapter = null, heard = 0, rate = 0
@@ -28,14 +28,15 @@ function state() {
 function changed(c, m, by) {
   car?.set(c, by === 'screen' && talk.needs)
   list(m, c, by)
-  if (by === 'screen' && !talk.needs) look(m, c)
+  if (by === 'screen' && !talk.needs || by === 'car' && m.name in SEEN && !quiet) look(m, c)
   if (m.name === 'Driving') drive()
+  show2()
 }
 
 const LIST = $('list')
 function list(m, c, by) {
   $('empty').hidden = true
-  if (by === 'car' && m.name === 'Driving' && LIST.firstChild?.dataset.m === 'Driving') LIST.firstChild.remove()
+  if (by === 'car' && m.name in SLOW && LIST.firstChild?.dataset.m === m.name) LIST.firstChild.remove()
   const li = document.createElement('li'), id = (by === 'car' ? m.id + t.report : m.id).toString(16).toUpperCase(), d = [...t.payload(m, values)].map(x => x.toString(16).padStart(2, '0').toUpperCase()).join(' ')
   li.className = by; li.dataset.m = m.name
   li.innerHTML = '<code><b></b></code><i></i><span></span>'
@@ -62,9 +63,9 @@ let follow = true, back = 0, touched = -1e9
 const has = (c, ...n) => n.some(x => x in c)
 function look(m, c) {
   if (!follow || performance.now() - touched < 12000) return
-  const v = { Windows: () => has(c, 'WindowDriver', 'WindowRearRight') ? 'driver' : 'passenger', Doors: () => 'doors', Openings: () => 'Boot' in c ? 'rear' : 'Sunroof' in c ? 'top' : 'Glovebox' in c ? 'cabin' : 'Frunk' in c ? 'front' : 'car', Climate: () => Object.keys(c).every(k => k === 'DefrostRear') ? 'rear' : 'cabin',
+  const v = { Windows: () => has(c, 'WindowDriver', 'WindowRearRight') ? 'driver' : 'passenger', Doors: () => 'doors', Openings: () => 'Bonnet' in c ? 'bonnet' : 'FuelFlap' in c ? 'fuel' : 'Boot' in c ? 'rear' : 'Sunroof' in c ? 'top' : 'Glovebox' in c ? (car.car === 'gms-se-pet' ? 'glove' : 'cabin') : 'Frunk' in c ? 'front' : 'car', Climate: () => Object.keys(c).every(k => k === 'DefrostRear') ? 'rear' : 'cabin',
     Seats: () => 'HeatWheel' in c ? 'cabin' : has(c, 'HeatPassenger', 'CoolPassenger') && !has(c, 'HeatDriver', 'CoolDriver') ? 'seat2' : 'seat', SeatPosition: () => has(c, 'SlideDriver', 'BackrestDriver', 'HeightDriver') ? 'seat' : 'seat2',
-    Lights: () => 'DomeLight' in c ? 'cabin' : 'FogRear' in c && !has(c, 'FogFront', 'Headlights') ? 'rear' : 'front', MoodLight: () => 'cabin', MoodDoors: () => 'cabin', Wipers: () => 'wipers', Mirrors: () => 'mirrors', Lock: () => 'car' }[m.name]?.()
+    Lights: () => 'DomeLight' in c ? 'cabin' : 'FogRear' in c && !has(c, 'FogFront', 'Headlights') ? 'rear' : 'front', MoodLight: () => 'cabin', MoodDoors: () => 'cabin', Seated: () => 'people', Weather: () => 'Rain' in c ? 'car' : has(c, 'MistFront') ? 'wipers' : 'rear', Tyres: () => has(c, 'TyreFrontRight', 'TyreRearRight') ? 'driver' : 'passenger', Wipers: () => 'wipers', Mirrors: () => 'mirrors', Lock: () => 'car' }[m.name]?.()
   if (v) { car.view(v); back = performance.now() + 9000 }
 }
 
@@ -83,6 +84,7 @@ document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => { const 
 function level() {
   const by = values.Charging ? 11 / 75 / 36 : values.Speed ? -values.Speed / 3600 / 5 : 0
   if (by) { values.Fuel = Math.max(0, Math.min(100, values.Fuel + by)); car?.set({}) }
+  around()
 }
 
 // ------------------------------------------------------------------ by hand: a click on the part itself
@@ -91,6 +93,9 @@ function hand(p) {
   if (p.door) talk.set(values['Door' + p.door] ? { ['Door' + p.door]: 0 } : { ['Door' + p.door]: 1, Locked: 0 })
   else if (p.window) talk.set({ ['Window' + p.window]: values['Window' + p.window] ? 0 : 100 })
   else if (p.boot) talk.set({ Boot: values.Boot ? 0 : 1 })
+  else if (p.bonnet) flip('Bonnet')
+  else if (p.fuel) flip('FuelFlap')
+  else if (p.glove) flip('Glovebox')
   else if (p.hood) talk.set({ Frunk: values.Frunk ? 0 : 1 })
   else if (p.flap) talk.set({ ChargePort: values.ChargePort ? 0 : 1 })
   else if (p.roof) talk.set({ Sunroof: values.Sunroof ? 0 : 1 })
@@ -98,6 +103,51 @@ function hand(p) {
   else if (p.lights) talk.set({ Headlights: values.Headlights === 3 ? 0 : 3 })
   else if (p.wipers) talk.set({ Wipes: ((values.Wipes ?? 0) + 1) & 255 })
 }
+
+// ------------------------------------------------------------------ what only the car knows: who sits where, the weather, the tyres
+/** Messages the car sends by itself: shown when they change here, and those that creep are listed once. */
+const SEEN = { Seated: 1, Weather: 1, Tyres: 1, Openings: 1 }, SLOW = { Driving: 1, Trip: 1, Weather: 1 }
+let quiet = false
+const flip = n => talk.set({ [n]: values[n] ? 0 : 1 })
+/** Set by the passing of time, not by a hand: the camera stays where it is. */
+const drift = v => { quiet = true; talk.set(v); quiet = false }
+const exact = { front: 0, rear: 0, km: 0, time: 0, since: 0, still: 0 }
+/** Once a second: glass mists up in the rain and clears with air on it, and the trip counts on. */
+function around() {
+  const fan = values.ClimateOn, dry = fan && values.AC && !values.Recirculate, rain = values.Rain ?? 0, open = ['WindowDriver', 'WindowPassenger', 'WindowRearLeft', 'WindowRearRight'].some(n => values[n] > 0)
+  for (const [k, n, d] of [['front', 'MistFront', values.DefrostFront || fan && values.AirWindscreen ? -4.5 : dry ? -.8 : rain && !open ? .6 * rain : 0], ['rear', 'MistRear', values.DefrostRear ? -4 : rain && !open && !dry ? .5 * rain : 0]]) {
+    if (Math.abs(exact[k] - (values[n] ?? 0)) > 1) exact[k] = values[n] ?? 0
+    exact[k] = Math.max(0, Math.min(100, exact[k] + d)); const r = Math.round(exact[k]); if (r !== (values[n] ?? 0)) drift({ [n]: r }) }
+  const v = values.Speed ?? 0; if (v > 0) { exact.km += v / 3600; exact.time += 1 / 60; exact.since += 1 / 60; exact.still = 0 } else if (++exact.still > 600) exact.since = 0
+  drift({ TripKm: Math.min(255, Math.floor(exact.km)), TripTime: Math.min(510, Math.floor(exact.time / 2) * 2), SinceBreak: Math.min(510, Math.floor(exact.since / 2) * 2), TopSpeed: Math.max(values.TopSpeed ?? 0, v) }); show2()
+}
+const newTrip = () => { Object.assign(exact, { km: 0, time: 0, since: 0 }); drift({ TripKm: 0, TripTime: 0, SinceBreak: 0, TopSpeed: 0 }) }
+
+const D = $('drive'), el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e }, redo = []
+function show2() { redo.forEach(f => f()) }
+const section = (title, now, ...kids) => { const b = el('b'), s = el('section', {}, el('h3', {}, title, b), ...kids); if (now) redo.push(() => b.textContent = now()); D.append(s) }
+const key = (text, act, on) => { const b = el('button', { type: 'button', onclick: act }, text); if (on) redo.push(() => b.setAttribute('aria-pressed', !!on())); return b }
+const row = (two, ...b) => el('div', { className: two ? 'row two' : 'row' }, ...b)
+section('With the key', () => values.Locked ? 'Locked' : 'Unlocked', row(true,
+  key('Get in', () => { if (values.SeatedDriver === 0) newTrip(); talk.set({ SeatedDriver: 1, Rider: 0, Locked: 0 }) }), key('Lock and leave', () => leave(0)), key('Leave a child', () => leave(1)), key('Leave a pet', () => leave(2))))
+function leave(rider) {
+  const shut = Object.fromEntries(['DoorDriver', 'DoorPassenger', 'DoorRearLeft', 'DoorRearRight'].filter(n => values[n]).map(n => [n, 0]))
+  talk.set({ ...shut, Speed: 0, Gear: 0, SeatedDriver: 0, SeatedPassenger: 0, SeatedRearLeft: 0, SeatedRearMiddle: 0, SeatedRearRight: 0, Rider: rider, Locked: 1 }); drive()
+}
+// As seen from behind: the passenger on the left, the driver on the right (the other way round for a driver on the left).
+const SEATS = [['Passenger', 'Passenger'], null, ['Driver', 'Driver'], ['RearLeft', 'Rear left'], ['RearMiddle', 'Middle'], ['RearRight', 'Rear right']]
+section('Who sits where', () => 'Tap for the belt', el('div', { className: 'seats' }, ...SEATS.map(s => {
+  if (!s) return el('span'); const [n, name] = s, small = el('small'), b = el('button', { type: 'button', onclick: () => { const sits = values['Seated' + n] === 1, on = values['Belt' + n] !== 0; talk.set(!sits ? { ['Seated' + n]: 1, ['Belt' + n]: 1, Rider: 0 } : on ? { ['Belt' + n]: 0 } : { ['Seated' + n]: 0, ['Belt' + n]: 1 }) } }, name, small)
+  redo.push(() => { const sits = values['Seated' + n] === 1, on = values['Belt' + n] !== 0; small.textContent = !sits ? 'Empty' : on ? 'Belt on' : 'Belt open'; b.className = !sits ? '' : on ? 'on' : 'off'; b.setAttribute('aria-label', `${name}: ${small.textContent}`) }); return b })))
+section('Rain', null, row(false, ...['None', 'Light', 'Steady', 'Heavy'].map((n, i) => key(n, () => talk.set({ Rain: i }), () => (values.Rain ?? 0) === i))))
+section('Mist on the glass', () => `${values.MistFront ?? 0}% front, ${values.MistRear ?? 0}% rear`, row(false, key('Mist up', () => talk.set({ MistFront: 100, MistRear: 100 })), key('Clear', () => talk.set({ MistFront: 0, MistRear: 0 }))))
+section('Tyres', () => { const l = ['TyreFrontLeft', 'TyreFrontRight', 'TyreRearLeft', 'TyreRearRight'].map(n => values[n] ?? 3); return `${Math.min(...l).toFixed(1)} bar at the lowest` }, row(true, ...[['TyreFrontLeft', 'Front left'], ['TyreFrontRight', 'Front right'], ['TyreRearLeft', 'Rear left'], ['TyreRearRight', 'Rear right']].map(([n, name]) => { const b = key('', () => talk.set({ [n]: values[n] < 2.4 ? 3 : 1.8 }), () => values[n] < 2.4); redo.push(() => b.textContent = `${name} ${(values[n] ?? 3).toFixed(1)}`); return b })))
+section('This trip', () => `${values.TripKm ?? 0} km, ${values.SinceBreak ?? 0} min without a break`, row(false, key('Two hours later', () => { exact.km += 128; exact.time += 120; exact.since = Math.max(exact.since, 0) + 120; talk.set({ TripKm: Math.min(255, Math.floor(exact.km)), TripTime: Math.min(510, Math.floor(exact.time / 2) * 2), SinceBreak: Math.min(510, Math.floor(exact.since / 2) * 2), TopSpeed: Math.max(98, values.TopSpeed ?? 0) }) }), key('New trip', newTrip)))
+section('Turn signals', null, row(false, key('Left', () => talk.set({ TurnSignal: values.TurnSignal === 1 ? 0 : 1 }), () => values.TurnSignal === 1), key('Hazard', () => flip('Hazard'), () => values.Hazard === 1), key('Right', () => talk.set({ TurnSignal: values.TurnSignal === 2 ? 0 : 2 }), () => values.TurnSignal === 2)))
+section('Open or fold', null, row(true, ...[['Bonnet', 'Bonnet'], ['FuelFlap', 'Fuel flap'], ['Glovebox', 'Glovebox'], ['Boot', 'Boot'], ['Sunroof', 'Sunroof'], ['MirrorsFolded', 'Mirrors in']].map(([n, name]) => key(name, () => flip(n), () => values[n] === 1))))
+section('Outside', () => `${Math.round(values.Outside ?? 30)}°C`, (() => { const i = el('input', { type: 'range', min: -5, max: 48, oninput: () => drift({ Outside: +i.value }) }); i.setAttribute('aria-label', 'Outside temperature'); redo.push(() => { i.value = values.Outside ?? 30; i.style.setProperty('--at', (i.value - -5) / 53 * 100 + '%') }); return i })())
+for (const n of ['drive', 'bus']) $('t-' + n).onclick = () => { for (const k of ['drive', 'bus']) { $(k).hidden = k !== n; $('t-' + k).setAttribute('aria-selected', k === n) } }
+show2()
 
 // ------------------------------------------------------------------ the adapter dialog
 $('connect').onclick = () => { $('error').textContent = ''; if (!navigator.usb && !navigator.serial) { $('hint').textContent = 'This browser can\'t reach USB adapters. Open this file in Chrome or Edge on a computer.'; $('usb').hidden = $('serial').hidden = true } $('dialog').showModal() }

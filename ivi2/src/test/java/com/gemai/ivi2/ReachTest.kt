@@ -48,12 +48,12 @@ class ReachTest {
         rule.mainClock.autoAdvance = false
         rule.setContent { key(turn) { Screen(ivi, still = true) } }
         val all = mutableListOf<String>()
-        fun look(where: String, act: () -> Unit) { rule.runOnIdle { act(); ivi.m.syncCar(); turn++ }; rule.mainClock.advanceTimeBy(500); all += faults(where) }
+        fun look(where: String, act: () -> Unit) { rule.runOnIdle { act(); ivi.m.syncCar(); turn++; androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications() }; rule.mainClock.advanceTimeBy(500); rule.waitForIdle(); rule.mainClock.advanceTimeBy(200); all += faults(where) }
         for (t in Tab.entries) look(t.name) { ivi.open(t) }
         for (p in Ivi.CarPage.entries) look("CAR ${p.title}") { ivi.open(Tab.CAR); ivi.carPage = p }
         look("CLIMATE, two zones") { ivi.open(Tab.CLIMATE); ivi.twoZones = true }
         ivi.people.add("Asha"); ivi.people.add("Vikram")
-        for (p in listOf("people", "person:Asha", "voice:Asha", "welcome", "screen", "mic")) look("PAGE $p") { ivi.open(Tab.SETTINGS); ivi.page = p }
+        for (p in listOf("people", "person:Asha", "voice:Asha", "welcome", "screen", "mic", "watch", "try")) look("PAGE $p") { ivi.open(Tab.SETTINGS); ivi.page = p }
         look("PAGE radio") { ivi.keep("radioApp", "x.radio"); ivi.open(Tab.MEDIA); ivi.radioOpen = true }
         look("PAGE valet") { ivi.people.use(People.VALET); ivi.open(Tab.PHONE) }
         rule.runOnIdle { ivi.people.back() }

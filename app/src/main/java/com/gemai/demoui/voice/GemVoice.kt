@@ -272,7 +272,7 @@ class GemVoice(private val m: Cockpit) {
             }
         }
         output.onWord = { n -> m.viewModelScope.launch { wordSize = n; wordTick++ } }
-        output.onDone = { m.viewModelScope.launch { afterSpeech() } }
+        output.onDone = { if (output.guard != null) hearsItself = output.gaveSound; m.viewModelScope.launch { afterSpeech() } }
         m.viewModelScope.launch { input.level.collectLatest { level = it } }
         m.viewModelScope.launch { input.partial.collectLatest { if (phase == VoicePhase.LISTENING && it.isNotBlank()) heard = it } }
         scheduleWake(1500)
@@ -332,6 +332,7 @@ class GemVoice(private val m: Cockpit) {
         brain.loneHearing = h?.alone == true; brain.loud = h?.noisy == true; brain.alsoHeard = h?.alternatives.orEmpty()
         val began = android.os.SystemClock.elapsedRealtime()
         val id = ++turnId
+        speaks = com.gemai.gemvoice.nlu.Normalizer.langOf(com.gemai.gemvoice.nlu.Normalizer.stripWake(text), emptyList()).let { if (text.trim().contains(' ')) it else speaks }
         m.viewModelScope.launch {
             m.shell?.intercept(text)?.let { r -> reply = r; say(r, listenAfter = r.expectReply); return@launch }
             modeCommand(text)?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
@@ -390,7 +391,7 @@ class GemVoice(private val m: Cockpit) {
         val r = reply ?: return
         if (i !in r.choices.indices) return
         input.stop(); output.stop()
-        handle(if (r.choices.size == 1) "yes" else listOf("first", "second", "third")[i])
+        handle(if (r.intent == OFFER) (if (i == 0) "yes" else "no") else if (r.choices.size == 1) "yes" else listOf("first", "second", "third")[i])
     }
 
     /** Commands to run later ("in five minutes turn off the AC"). */
@@ -419,6 +420,10 @@ class GemVoice(private val m: Cockpit) {
         voiceLog.add(j, text, input.lastAlternatives, r.text, h?.pcm)
     }
 
+    /** The language Gem uses when it speaks first: the one it was last spoken to in. */
+    var speaks: Lang = Lang.EN
+    /** Nobody is talking: neither the driver nor Gem. */
+    val free: Boolean get() = phase == VoicePhase.IDLE || phase == VoicePhase.WAKE
     private var listenAfterSpeech = false
     /** Bumped for every new request and on stop, so a late answer to an earlier one is not spoken over the next. */
     private var turnId = 0
@@ -435,8 +440,39 @@ class GemVoice(private val m: Cockpit) {
         // Without an installed Hindi voice, a Hindi reply would be read letter by letter by the English voice: speak the
         // English version instead (the screen still shows the Hindi).
         val hindiOk = r.lang != Lang.HI || output.hindiAvailable || r.en == r.hi || !Regex("[A-Za-z]{2}").containsMatchIn(r.en)
-        if (speakerOn) (if (hindiOk) r.lang else Lang.EN).let { l -> output.speak(spoken(if (hindiOk) r.text else r.en, l), l) }
+        if (speakerOn) (if (hindiOk) r.lang else Lang.EN).let { l ->
+            val over = m.shell?.setting("bargeIn") == true && micOn && micAllowed() && input.offline.ready && !inCall
+            output.guard = if (over) guard.also { it.strict = m.shell?.nowPlaying() != null && m.playing || com.gemai.demoui.platform.MediaHub.ext?.playing == true } else null
+            output.speak(spoken(if (hindiOk) r.text else r.en, l), l); if (over) listenOver()
+        }
         else mutedJob = m.viewModelScope.launch { delay((1200L + r.text.length * 45L).coerceAtMost(7000L)); afterSpeech() }
+    }
+
+    /** Knows Gem's own voice in this cabin, so that the driver can talk over it. */
+    private val guard = EchoGuard()
+    private var guardVolume = -1
+    /** The speech engine hands over its own sound, so Gem can tell itself from the driver; null until it has spoken once. */
+    var hearsItself: Boolean? = null; private set
+    /** A call is on: the other side speaks from the same loudspeaker. */
+    private val inCall get() = m.shell?.inCall == true
+    /** The driver talks while Gem does: Gem stops, hears them out, and does what they say; when it was nothing, it goes on. */
+    private fun listenOver() {
+        if (m.volume != guardVolume) { guardVolume = m.volume; guard.louder() }
+        val id = turnId; var rest: Pair<String, Lang>? = null; var was: Reply? = null; var after = false
+        input.watchFor(guard, spoke = {
+            if (phase != VoicePhase.SPEAKING || id != turnId) return@watchFor
+            was = reply; after = listenAfterSpeech; rest = output.pause(); phase = VoicePhase.LISTENING; heard = ""
+        }) { h ->
+            val left = rest ?: return@watchFor; if (phase != VoicePhase.LISTENING || id != turnId) return@watchFor
+            val t = h?.text.orEmpty(); val said = was?.let { it.en + " " + it.hi }.orEmpty()
+            when {
+                EchoGuard.wantsQuiet(t) -> { heard = t; stop() }
+                t.isNotBlank() && !EchoGuard.ownWords(t, said) && (brain.confident(t) || brain.sense(t) >= .5 || m.shell?.answers(t) == true) -> { lastSpoken = t; handle(t) }
+                left.first.isBlank() -> { reply = was; phase = VoicePhase.SPEAKING; m.viewModelScope.launch { afterSpeech() } }
+                // A cough, the radio, the passenger: on with the sentence.
+                else -> { reply = was; phase = VoicePhase.SPEAKING; listenAfterSpeech = after; input.markSpeaking(true); output.speak(left.first, left.second); listenOver() }
+            }
+        }
     }
 
     /** Voice dictation for a message to [name]: Gem asks what to write, then sends what is said. */
@@ -448,11 +484,12 @@ class GemVoice(private val m: Cockpit) {
 
     /** Reads something out without being asked (an incoming message), unless Gem is busy or muted. */
     /** [soft]: nobody has to answer; silence is not asked about. */
-    fun announce(en: String, hi: String, listenAfter: Boolean = false, soft: Boolean = false) {
-        if (!speakerOn || phase != VoicePhase.IDLE && phase != VoicePhase.WAKE) return
+    /** [choices]: what can be answered, also as buttons; the first is a yes, the last a no. False when Gem can't speak now. */
+    fun announce(en: String, hi: String, listenAfter: Boolean = false, soft: Boolean = false, choices: List<Reply.Choice> = emptyList()): Boolean {
+        if (!speakerOn || !free) return false
         visible = true; hideJob?.cancel(); heard = ""
-        val r = Reply(en, hi); reply = r; if (soft) misses = 1
-        say(r, listenAfter = listenAfter)
+        val r = Reply(en, hi, lang = speaks, choices = choices, intent = if (choices.isEmpty()) "" else OFFER); reply = r; if (soft) misses = 1
+        say(r, listenAfter = listenAfter); return true
     }
 
     /** Records one sentence for getting to know a voice; null when nothing was heard. */
@@ -580,6 +617,8 @@ class GemVoice(private val m: Cockpit) {
     }
 
     private companion object {
+        /** The intent of an answer that is really a question of Gem's own. */
+        const val OFFER = "offer"
         val CAR_WORDS = listOf("Gem", "AC", "defrost", "demist", "sunroof", "boot", "dikki", "frunk", "hazard lights", "fog lights", "headlights", "high beam", "wipers", "seat heating", "seat ventilation", "recirculation",
             "ambient light", "tyre pressure", "charge port", "child lock", "driver window", "passenger window", "rear left window", "rear right window", "steering heat", "volume", "navigation",
             "एसी", "खिड़की", "सनरूफ", "डिक्की", "वाइपर", "हेडलाइट", "डीफ़्रॉस्ट", "तापमान", "सीट हीट", "दरवाज़ा")

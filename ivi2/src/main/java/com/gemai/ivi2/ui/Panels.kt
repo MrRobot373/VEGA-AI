@@ -119,17 +119,21 @@ private fun ColumnScope.CarPanel(ivi: Ivi) {
             }
         }
         Ivi.CarPage.MORE -> Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            @Composable fun row(name: String, id: String, yes: String = "On", no: String = "Off", act: (Boolean) -> Unit = { m.changeSetting(id, it) }) { val on = m.flag(id); State(name, if (on) yes else no, on, Modifier.fillMaxWidth(), 52.dp) { ivi.touched(); act(!on) } }
-            row("Mirrors", "foldMirrors", "Folded", "Unfolded") { if (it && c.speedKmh > 0) ivi.tell("The mirrors stay out while you drive") else m.changeSetting("foldMirrors", it) }
+            @Composable fun row(name: String, id: String, yes: String = "On", no: String = "Off", act: (Boolean) -> Unit = { m.changeSetting(id, it) }) { val on = m.flag(id); State(name, if (on) yes else no, on, Modifier.fillMaxWidth(), 50.dp) { ivi.touched(); act(!on) } }
+            row("Mirrors", "foldMirrors", "Folded", "Unfolded") { if (it && c.speedKmh > 0) ivi.tell("The mirrors stay out while you drive") else { ivi.shot = Shot.FRONT; m.changeSetting("foldMirrors", it) } }
+            Two({ Part("Bonnet", c.body.bonnetOpen, it) { ivi.touched(); if (ivi.shut("bonnet")) { ivi.shot = Shot.BONNET; m.act2(m.vehicle.setBonnetOpen(!c.body.bonnetOpen)) } } },
+                { Part("Fuel flap", c.body.fuelFlapOpen, it) { ivi.touched(); if (ivi.shut("fuel flap")) { ivi.shot = Shot.FUEL; m.act2(m.vehicle.setFuelFlapOpen(!c.body.fuelFlapOpen)) } } }, 9)
+            Two({ Part("Glovebox", m.flag("glovebox"), it) { ivi.touched(); ivi.shot = Shot.GLOVE; m.changeSetting("glovebox", !m.flag("glovebox")) } },
+                { val on = m.flag("washMode"); Part("Car wash", on, it, "Ready", "Off") { ivi.touched(); ivi.carWash(!on) } }, 9)
             row("Rear window switches", "windowLock", "Locked", "Working")
             row("Lock when I walk away", "walkAway")
             row("Alarm", "securityAlarm")
-            row("Glovebox", "glovebox", "Open", "Closed")
-            row("Car wash mode", "washMode") { ivi.carWash(it) }
-            State("Find my car", if (ivi.flashing) "Flashing" else "Flash the lights", ivi.flashing, Modifier.fillMaxWidth(), 52.dp) { ivi.touched(); ivi.flash() }
+            State("Find my car", if (ivi.flashing) "Flashing" else "Flash the lights", ivi.flashing, Modifier.fillMaxWidth(), 50.dp) { ivi.touched(); ivi.flash() }
         }
     }
 }
+/** Something with a name and, under it, how it is. */
+@Composable private fun Part(name: String, on: Boolean, modifier: Modifier, yes: String = "Open", no: String = "Closed", act: () -> Unit) = Key(act, on, modifier, 62.dp, label = name) { a, b -> Column { T(name, 17f, a); T(if (on) yes else no, 15f, b) } }
 /** The parts of a page, side by side at its top. */
 @Composable fun Tabs(names: List<String>, now: Int, pick: (Int) -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { names.forEachIndexed { i, n -> Word(n, i == now, Modifier.weight(1f), 46.dp, size = 17f, weight = 500) { pick(i) } } }
 
@@ -256,7 +260,10 @@ private fun ColumnScope.LightsPanel(ivi: Ivi) {
         if (m.has("rear_fog")) Word("Rear fog", ivi.rearFog, Modifier.weight(1f), 50.dp, size = 15f) { ivi.touched(); ivi.setFog(false, !ivi.rearFog) }
         Word("Hazard", l.hazard, Modifier.weight(1f), 50.dp, size = 15f) { lamp { m.toggleHazard() } }
     }
-    for ((name, id) in listOf("High beam by itself" to "adaptiveLights", "Light the way home" to "headlightExit")) { val on = m.flag(id); State(name, if (on) "On" else "Off", on, Modifier.fillMaxWidth(), 54.dp) { lamp { m.changeSetting(id, !on) } } }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((n, d) in listOf("Turn left" to com.gemai.gemcar.Turn.LEFT, "Turn right" to com.gemai.gemcar.Turn.RIGHT)) Word(n, l.turn == d, Modifier.weight(1f), 50.dp, size = 15f) { lamp { m.act2(m.vehicle.setTurn(if (l.turn == d) com.gemai.gemcar.Turn.OFF else d)) } } }
+    @Composable fun auto(name: String, id: String, x: Modifier, yes: String, no: String) { val on = m.flag(id); Part(name, on, x, yes, no) { lamp { m.changeSetting(id, !on) } } }
+    Two({ auto("High beam", "adaptiveLights", it, "Automatic", "By hand") }, { auto("Way home", "headlightExit", it, "Lit", "Dark") }, 8)
+    Word("Light show", false, Modifier.fillMaxWidth(), 50.dp) { ivi.touched(); if (m.car.parked) ivi.scenes.show() else ivi.tell("The light show is for when we're parked") }
     return
     }
     Head("Cabin light")

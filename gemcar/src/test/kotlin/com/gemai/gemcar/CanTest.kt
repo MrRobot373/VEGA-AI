@@ -21,17 +21,19 @@ class CanTest {
     /** Everything the voice and the panels can change on the car survives the trip over the bus. */
     @Test fun `the whole car survives the trip`() {
         val s = BusCar(CarState(
-            body = Body(frunkOpen = true, chargePortOpen = true, locked = false, openDoors = setOf(WindowPos.FRONT_LEFT, WindowPos.REAR_RIGHT), trunkOpen = true, sunroofOpen = true),
+            body = Body(frunkOpen = true, chargePortOpen = true, locked = false, openDoors = setOf(WindowPos.FRONT_LEFT, WindowPos.REAR_RIGHT), trunkOpen = true, sunroofOpen = true, bonnetOpen = true, fuelFlapOpen = true),
             climate = Climate(on = true, driverTemp = 19.5f, passengerTemp = 24f, fan = 3, ac = false, recirculate = true, frontDefrost = true, rearDefrost = true),
             seats = Seats(.5f, 0f, -1f, 0f), mood = MoodLight(true, 0x4D9DFF), windows = Windows(.7f, 0f, 1f, .05f), wipers = Wipers(WiperMode.HIGH, 3),
-            lights = Lights(true, HeadlightMode.ON, true), childLock = true,
-            comfort = Comfort(heatRear = listOf(1, 0, 3), heatPassenger = 3, ventDriver = 2, steeringHeat = true, auto = true, maxAc = true, airFace = false, airFeet = true, airWindshield = true),
+            lights = Lights(true, HeadlightMode.ON, true, Turn.LEFT), childLock = true,
+            comfort = Comfort(heatRear = listOf(1, 0, 3), heatPassenger = 3, ventDriver = 2, steeringHeat = true, auto = true, maxAc = true, airFace = false, airFeet = true, airWindshield = true, passengerBelted = false, rearBelted = listOf(true, false, true), occupied = listOf(true, true, false, true, false), rider = Rider.PET),
+            weather = Weather(2, .8f, .25f), trip = Trip(42_000f, 3600f, 2400f, 96), tyres = Tyres(2.4f, 2.5f, 1.8f, 2.52f),
             energy = Energy(charging = true, chargeLimit = 80, chargeKw = Energy.AC_KW), gear = Gear.D, speedKmh = 62, outsideTemp = 31.5f), setOf("rearFog", "foldMirrors", "glovebox", "domeLights"))
         val got = CanMap.report(s, count).fold(BusCar()) { c, f -> CanMap.apply(c, f)!! }
         for (m in CanMap.messages) assertEquals(m.name, CanMap.payload(m, s).toList(), CanMap.payload(m, got).toList())
         val (c, on) = s; val g = got.car
         assertEquals(c.climate, g.climate); assertEquals(c.lights, g.lights); assertEquals(c.mood, g.mood); assertEquals(c.windows, g.windows); assertEquals(c.body.openDoors, g.body.openDoors)
         assertEquals(on, got.on); assertEquals(c.body, g.body); assertEquals(c.comfort.heatRear, g.comfort.heatRear); assertEquals(80, g.energy.chargeLimit); assertTrue(g.energy.charging); assertEquals(Gear.D, g.gear); assertEquals(62, g.speedKmh); assertEquals(31.5f, g.outsideTemp)
+        assertEquals(c.trip, g.trip); assertEquals(c.weather, g.weather); assertEquals(c.comfort.occupied, g.comfort.occupied); assertEquals(c.comfort.belted, g.comfort.belted); assertEquals(Rider.PET, g.comfort.rider); assertEquals(1.8f, g.tyres.rl, .01f)
         assertTrue("nothing left to send", CanMap.changes(s, got, count).isEmpty())
     }
 
@@ -45,7 +47,7 @@ class CanTest {
     @Test fun `the list for CAN tools holds every message once each way`() {
         val d = CanMap.dbc()
         val ids = d.lines().filter { it.startsWith("BO_") }.map { it.split(' ')[1] }
-        assertEquals("one each way, driving only from the car, and both here-I-ams", CanMap.messages.size * 2 - 1 + 2, ids.size); assertEquals(ids.size, ids.toSet().size)
+        assertEquals("one each way, driving only from the car, and both here-I-ams", CanMap.messages.size * 2 - CanMap.messages.count { it.fromCar } + 2, ids.size); assertEquals(ids.size, ids.toSet().size)
         assertTrue(" SG_ TempDriver : 0|8@1+ (0.5,0.0) [0.0|127.5] \"C\" CAR" in d)
         assertTrue("VAL_ 544 Headlights 3 \"on\" 2 \"auto\" 1 \"parking\" 0 \"off\" ;" in d)
         for (m in CanMap.messages) { val bits = m.signals.map { it.at to it.bit }; assertEquals(m.name + " has overlapping signals", bits.size, bits.toSet().size) }

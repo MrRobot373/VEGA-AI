@@ -24,6 +24,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -53,21 +56,26 @@ val RAIL = listOf(Triple(Tab.CAR, "car-front", "Car"), Triple(Tab.CLIMATE, "fan"
 fun Screen(ivi: Ivi, still: Boolean = false, cover: Boolean = false) = Stage(Modifier.background(C.ink)) {
     val m = ivi.m
     val video = ivi.tab == Tab.MEDIA && ivi.tube.onScreen
-    CarView(Look(ivi.shot, ivi.tab, m.car, ivi.frontFog, ivi.rearFog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' '), ivi.cabinLight, ivi.flashing), Modifier.fillMaxSize(), still)
+    CarView(Look(ivi.shot, ivi.tab, m.car, ivi.frontFog, ivi.rearFog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' '), ivi.cabinLight, ivi.flashing, m.flag("foldMirrors"), m.flag("glovebox"), ivi.scenes.course, m.pref("pressureUnit") == "PSI", ivi.scenes.play == com.gemai.ivi2.core.Scenes.Play.SHOW), Modifier.fillMaxSize(), still)
     Shade()
     val dark by animateFloatAsState(if (video || ivi.tab == Tab.MEDIA && (ivi.music.open && !ivi.radioOpen) || ivi.tab == Tab.WEB && ivi.web.open) 1f else 0f, tween(350), label = "dark")
     if (dark > 0f) Box(Modifier.fillMaxSize().alpha(dark).background(C.ink))
     val library = ivi.tab == Tab.MEDIA && ivi.music.open && !ivi.radioOpen && !video; val page = ivi.tab == Tab.WEB && ivi.web.open
     val full = video && ivi.wide || page && ivi.webWide
-    if (!full) {
+    val alone = ivi.scenes.play != null; val chrome by animateFloatAsState(if (alone) 0f else 1f, tween(if (alone) 350 else 900), label = "chrome")
+    if (!alone && !cover) VoiceLight(ivi)
+    if (!full && (chrome > 0f || !alone)) Box(Modifier.fillMaxSize().alpha(if (still && !alone) 1f else chrome)) {
         Top(ivi)
         if (library) MyMusic(ivi, Modifier.offset(22.dp, 84.dp)) else if (!page) Dock(ivi, Modifier.align(Alignment.BottomStart).offset(40.dp, (-28).dp))
         Panel(ivi, Modifier.align(Alignment.TopEnd).offset((-104).dp, 84.dp))
     }
     if (!still && !cover) Video(ivi, video)
     if (!cover) WebPage(ivi)
-    Rail(ivi, Modifier.align(Alignment.TopEnd))
+    if (chrome > 0f || !alone) Rail(ivi, Modifier.align(Alignment.TopEnd).alpha(if (still && !alone) 1f else chrome))
+    if (!cover) SceneView(ivi)
     if (!cover) WelcomeView(ivi)
+    // Gem's words stay readable over a scene.
+    if (alone && !cover) wordsOf(ivi)?.let { w -> Box(Modifier.offset(40.dp, 20.dp).width(770.dp)) { Words(ivi, w) } }
 }
 
 /** YouTube's player: beside the panel, over the panel's place when widened, or small while another screen is open. */
@@ -94,6 +102,7 @@ private fun BoxScope.Top(ivi: Ivi) {
     val busy by animateFloatAsState(if (words != null || banner(ivi) != null) 1f else 0f, tween(220), label = "words")
     Row(Modifier.offset(40.dp, 26.dp).alpha(1f - busy), Arrangement.spacedBy(16.dp), Alignment.Bottom) {
         T(m.system.clock.substringBefore(' '), 22f, weight = 500); T("${m.car.outsideTemp.toInt()}° outside", 18f, C.t2)
+        Signals(ivi)
     }
     Box(Modifier.offset(40.dp, 20.dp).width(770.dp)) { if (words != null) Words(ivi, words) else banner(ivi)?.let { Banner(ivi, it) } }
     // Whose car it is right now; a tap opens the profiles.
@@ -102,6 +111,14 @@ private fun BoxScope.Top(ivi: Ivi) {
         if (who != null || ivi.people.all.isNotEmpty()) { Icon("user", C.t2, 18.dp); T(who ?: "Who's driving?", 18f, C.t) }
         T(if (m.car.body.locked) "Locked" else "Unlocked", 18f, C.t2)
     }
+}
+
+/** The two green arrows of the turn signals, as behind every steering wheel. */
+@Composable
+private fun Signals(ivi: Ivi) {
+    val l = ivi.m.car.lights; val left = l.hazard || l.turn == com.gemai.gemcar.Turn.LEFT; val right = l.hazard || l.turn == com.gemai.gemcar.Turn.RIGHT; if (!left && !right) return
+    var on by remember { mutableStateOf(true) }; LaunchedEffect(left, right) { on = true; while (true) { delay(410); on = !on } }
+    Row(Modifier.alpha(if (on) 1f else .15f), Arrangement.spacedBy(10.dp)) { if (left) Icon("arrow-left", C.answer, 24.dp); if (right) Icon("arrow-right", C.answer, 24.dp) }
 }
 
 data class Said(val heard: String, val answer: String, val listening: Boolean, val choices: List<String>)

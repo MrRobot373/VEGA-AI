@@ -38,11 +38,33 @@ the page to choose one. Every command is sent and listed for every car; where a 
 | Car | Parts that don't move |
 |---|---|
 | GMS SE EV | none of the listed doors, windows, boots, flap or roof |
-| GMS GT PET, HT PET, SE PET | front boot, charge port |
+| GMS SE PET | front boot, charge port (it has a bonnet, a fuel flap and a glovebox that open) |
+| GMS GT PET, HT PET | front boot, charge port, bonnet, fuel flap |
 | GMS SV EV | front boot, charge port, roof (fixed glass) |
 | GMS SV HEV | charge port, roof (none) |
 
-Rear seat heating and the glovebox are only listed.
+Bonnet, fuel flap and glovebox open on the GMS SE PET, the car of Gem IVI; on the other cars they are only listed, as is
+rear seat heating.
+
+## What Gem should notice
+
+The first tab of the page is the car itself: who sits where and whether they are buckled up, rain, mist on the glass, tyre
+pressure, how long the drive has been, the turn signals, and the key (get in, lock and leave, leave a child or a pet).
+None of this can be asked for from the infotainment, only the car knows it. Set it and drive off with the speed slider:
+
+| Set on the laptop | Gem IVI |
+|---|---|
+| Tap a seat until it says "Belt open", then drive | asks for the belt by name, the seat turns red, and thanks once it is on |
+| Open the boot or a door, then drive | "The boot is still open. Shall I close it?" |
+| Rain, with a window open | "Shall I close it?"; automatic wipers follow the rain |
+| Mist up | "Shall I clear it?"; a yes turns the defroster on until the glass is clear |
+| A tyre at 1.8 bar | says which one, and looks for a tyre shop |
+| Two hours later, while driving | suggests a tea break |
+| Faster than the speed chosen in Gem IVI (100 at first) | a calm word |
+| Lock and leave | goodbye, mirrors fold, everything goes dark; Get in wakes it all up again |
+| Leave a child, leave a pet | warns, keeps the air on, and unlocks for a child |
+
+Glass mists up by itself in the rain with the A/C off, and clears with the defroster, as in a real car.
 
 | It says | What to look at |
 |---|---|

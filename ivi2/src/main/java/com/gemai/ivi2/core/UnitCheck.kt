@@ -51,6 +51,8 @@ class UnitCheck(private val ivi: Ivi) {
             else -> Line("Calls of a paired phone", "No Bluetooth phone app found, choose it yourself", Is.TODO, "phone")
         })
         add(ivi.m.contacts.size.let { n -> if (!has(Manifest.permission.READ_CONTACTS)) Line("Contacts", "Allow contacts first", Is.TODO, "need:BASICS") else if (n > 0) Line("Contacts", "$n on this unit", Is.GOOD) else Line("Contacts", "None yet. Add your Google account in Android's settings, so \"call Mummy\" finds a number", Is.TODO, "accounts") })
+        add(if (!ivi.option("bargeIn", true)) Line("Talking over Gem", "Switched off in Gem speaks first", Is.TODO) else when (ivi.m.voice.hearsItself) { true -> Line("Talking over Gem", "Works: Gem can tell its own voice from yours", Is.GOOD)
+            false -> Line("Talking over Gem", "This unit's speech engine doesn't share its sound. Install Google's speech services", Is.TODO); null -> Line("Talking over Gem", "Let Gem say something first, then look again", Is.TODO) })
         add(if (online()) Line("Internet", "Connected", Is.GOOD) else Line("Internet", "Not connected: YouTube, maps and online answers need it", Is.TODO, "wifi"))
         val web = runCatching { WebView.getCurrentWebViewPackage() }.getOrNull(); val major = web?.versionName?.substringBefore('.')?.toIntOrNull() ?: 0
         add(if (web == null) Line("YouTube", "Android's web part (WebView) is missing on this unit", Is.NO) else if (major in 1..79) Line("YouTube", "Android's web part is old ($major). Update \"Android System WebView\" in the Play Store", Is.TODO) else Line("YouTube", "Ready", Is.GOOD))

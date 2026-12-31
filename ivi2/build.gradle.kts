@@ -18,8 +18,8 @@ android {
         applicationId = "com.gemai.ivi2"
         minSdk = 29
         targetSdk = 35
-        versionCode = 14
-        versionName = "1.11.0"
+        versionCode = 15
+        versionName = "1.12.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 

@@ -22,12 +22,12 @@ test('speed settings equal the app\'s for every chip', () => {
 const car = () => { let time = 0; const out = [], did = [], screens = []; const t = T(); const c = new CarTalk(t, { WindowDriver: 0 }, { put: x => out.push(x), changed: (v, m, by) => did.push([v, by]), screen: x => screens.push(x), clock: () => time }); return { c, t, out, did, screens, go: ms => time += ms, take: () => out.splice(0) } }
 test('asks for the settings, takes them, then reports every second', () => {
   const { c, t, take, go, did, screens } = car()
-  c.tick(); assert.deepEqual(take().map(x => x.name), ['500', '610'], 'how it drives is said at once'); go(100)
+  c.tick(); const own = t.messages.filter(m => m.fromCar).map(m => (m.id + 0x400).toString(16)); assert.deepEqual(take().map(x => x.name), ['500', ...own], 'how it drives and what it sees is said at once'); go(100)
   c.heard(Frame.of(0x100, [0], 0)); assert.deepEqual(take().map(x => [x.name, x.data[0]]), [['500', 1]]); assert.ok(c.linked)
   const want = { WindowDriver: 30, TempDriver: 22.5, BackrestDriver: 10, FogRear: 1, Headlights: 3, MoodBlue: 255 }
   for (const m of t.messages) if (!m.fromCar) c.heard(Frame.of(m.id, t.payload(m, want), 1))
   for (const [k, v] of Object.entries(want)) assert.equal(c.v[k], v, k)
-  assert.equal(c.needs, false); assert.equal(take().length, t.messages.length - 1, 'each one answered'); assert.ok(did.length)
+  assert.equal(c.needs, false); assert.equal(take().length, t.messages.length - own.length, 'each one answered'); assert.ok(did.length)
   go(1001); c.tick(); const r = take(); assert.equal(r[0].data[0], 0); assert.equal(r.length, t.messages.length + 1); c.tick(); assert.equal(take().length, 0)
   go(200); take(); c.heard(Frame.of(0x100, [2, 9], 0)); assert.equal(c.needs, true, 'another app took over: its settings count now'); assert.deepEqual([...take()[0].data.slice(0, 2)], [1, 9], 'and it is told that it was heard'); assert.deepEqual(screens, [{ left: false, car: 0 }, { left: true, car: 0 }])
   c.heard(Frame.of(0x100, [2, 9, 3], 0)); assert.deepEqual(screens.at(-1), { left: true, car: 3 }, 'another car was selected')

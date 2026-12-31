@@ -155,6 +155,9 @@ fun ColumnScope.StatusPanel(ivi: Ivi) {
         Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(C.key)) { Box(Modifier.fillMaxWidth(c.energy.batteryPct / 100f).height(6.dp).background(if (c.energy.batteryPct <= 15) C.warm else C.on)) }
     }
     Scroll(8) {
+        val tr = c.trip
+        if (tr.metres >= 100) Two({ Fact("This trip", if (tr.km < 10) "%.1f km".format(java.util.Locale.US, tr.km) else "${Math.round(tr.km)} km", false, it) }, { Fact("Driving time", (tr.seconds / 60).toInt().let { x -> if (x >= 60) "${x / 60} h ${x % 60} min" else "$x min" }, false, it) })
+        if (tr.metres >= 100) Two({ Fact("Average speed", "${tr.averageKmh} km/h", false, it) }, { Fact("Fastest", "${tr.topKmh} km/h", false, it) })
         for (w in c.warnings) Item(w, icon = "triangle-alert", height = 52.dp)
         if (c.warnings.isEmpty()) Item("No warnings", icon = "check", height = 52.dp)
         T("Tyres, ${if (m.pref("pressureUnit") == "PSI") "psi" else "bar"}", 16f, C.t2, modifier = Modifier.padding(top = 6.dp))
@@ -186,6 +189,8 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     if (ivi.page == "screen") { ScreenPage(ivi); return }
     if (ivi.page == "mic") { MicPage(ivi); return }
     if (ivi.page == "people") { PeoplePage(ivi); return }
+    if (ivi.page == "watch") { WatchPage(ivi); return }
+    if (ivi.page == "try") { TryPage(ivi); return }
     if (ivi.page == "welcome") { WelcomePage(ivi); return }
     if (ivi.page.startsWith("person:")) { PersonPage(ivi, ivi.page.substringAfter(':')); return }
     if (ivi.page.startsWith("voice:")) { VoicePage(ivi, ivi.page.substringAfter(':')); return }
@@ -199,6 +204,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         val ai = ivi.m.voice.aiSettings
         Item("Gem AI", ai.mode.label + if (ai.mode == com.gemai.gemvoice.GemMode.OFFLINE) ", no internet used" else if (ai.hasKey) ", key saved" else ", needs an API key", "sparkles", height = 58.dp, subLines = 2) { ivi.page = "ai" }
         Item("Profiles", ivi.people.current ?: if (ivi.people.all.isEmpty()) "Nobody added yet" else "Who's driving?", "users", height = 58.dp) { ivi.page = "people" }
+        Item("Gem speaks first", if (ivi.option("watch", true)) "Belts, doors, rain, tyres, speed" else "Off", "bell", height = 58.dp, subLines = 2) { ivi.page = "watch" }
         Switch(ivi, "heyGem", true, "Listen for \"Hey Gem\"")
         Item("Microphone", if (ivi.words("micCheck").isBlank()) "Find the best setting for this unit" else "Set to \"${ivi.m.voice.mic.title}\"", "mic", height = 58.dp, subLines = 2) { ivi.page = "mic" }
         Head("Screen", Modifier.padding(top = 10.dp))
@@ -249,6 +255,7 @@ private val CREDITS = listOf(
     "Speech recognition runs on this unit with TinyASR (Apache 2.0) and, behind it, sherpa-onnx (Apache 2.0) with AI4Bharat IndicConformer (MIT); noise removal by GTCRN (MIT); voice detection by Silero (MIT).",
     "Songs that come with the app: \"Indore\", \"Vadodora\" and \"Vadodora Chill Mix\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0, creativecommons.org/licenses/by/4.0; volume evened out and files made smaller.",
     "\"Mangala\" sung by Veena Kinhal, and from FreePD: \"River Meditation\" by Jason Shaw, \"Meditating Beat\" and \"Connecting Rainbows\" by Kevin MacLeod, \"Be Chillin\" and \"Nomadic Sunset\" by Alexander Nakarada, \"A Waltz for Naseem\" by dogsounds, \"Romantic Inspiration\"; all given to the public domain (CC0).",
+    "The light show's music was made for this app.",
     "Videos play in YouTube's own player and belong to their owners. Maps and guidance by Google Maps.",
 )
 

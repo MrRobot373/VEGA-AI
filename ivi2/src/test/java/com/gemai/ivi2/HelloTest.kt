@@ -81,7 +81,8 @@ class HelloTest {
     @Test fun `the greeting knows the time and the day`() {
         fun w(d: String, t: Int, n: String? = null, low: Boolean = false) = Welcome.words("Gem", n, LocalDate.parse(d), LocalTime.of(t, 0), low).en
         assertEquals("Good morning. Welcome to Gem.", w("2027-02-03", 8)); assertEquals("Good evening, Asha. Welcome to Gem.", w("2027-02-03", 20, "Asha")); assertEquals("Happy New Year. Welcome to Gem.", w("2027-01-01", 9)); assertEquals("Happy Diwali, Asha. Welcome to Gem.", w("2027-10-29", 19, "Asha")); assertTrue("fuel" in w("2027-02-03", 8, null, true))
-        ivi.keep("brand", "Aurora"); ivi.greet(now = true); assertEquals("Welcome to Aurora", ivi.welcome!!.main); idle(2500); assertNull("it goes by itself", ivi.welcome)
+        ivi.keep("brand", "Aurora"); ivi.greet(now = true); assertEquals("with the car waking up", "Welcome to Aurora", ivi.scenes.title); idle(2500); assertNull("it goes by itself", ivi.scenes.play)
+        ivi.keep("welcomeCar", false); ivi.greet(now = true); assertEquals("Welcome to Aurora", ivi.welcome!!.main); assertNull(ivi.scenes.play); idle(2500); assertNull("it goes by itself", ivi.welcome)
     }
 
     // ---- radio

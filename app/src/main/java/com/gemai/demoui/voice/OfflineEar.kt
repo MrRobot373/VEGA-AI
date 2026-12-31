@@ -225,6 +225,19 @@ class OfflineEar(context: Context) {
         return if (rest.isBlank()) nameOnly("IndicConformer") else heard(all)
     }
 
+    /**
+     * Listens while Gem speaks (blocking, until [stop]). When the driver speaks up, [spoke] is called at once, so that Gem
+     * falls silent, and what they say is heard to its end. Null when nobody did.
+     */
+    fun interruption(guard: EchoGuard, judge: Judge, spoke: () -> Unit): Heard? {
+        if (!ready || !turn.tryLock()) return null
+        try {
+            waiting = true
+            val clip = record(MAX_SEC, END_MS, Int.MAX_VALUE, keepOpen = { waiting && !turn.hasQueuedThreads() }, through = if (android.media.audiofx.AcousticEchoCanceler.isAvailable()) Mic.CALL else mic, guard = guard, spoke = spoke) { END_MS } ?: return null
+            val t = SystemClock.elapsedRealtime(); return settle(judge, listen(clip, judge), clip, SystemClock.elapsedRealtime() - t)
+        } finally { waiting = false; turn.unlock() }
+    }
+
     /** One recorded sentence. */
     class Take(val pcm: FloatArray, val clean: FloatArray?)
     /** Records one sentence without acting on it: until [quietMs] of silence, or null when nobody spoke for [giveUpMs]. */
@@ -268,7 +281,7 @@ class OfflineEar(context: Context) {
      * asked for anything yet, so noise remover and VAD sleep until something could be a voice.
      */
     @SuppressLint("MissingPermission")
-    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, idle: Boolean = false, through: Mic = mic, wait: (Clip) -> Int): Clip? {
+    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, idle: Boolean = false, through: Mic = mic, guard: EchoGuard? = null, spoke: () -> Unit = {}, wait: (Clip) -> Int): Clip? {
         val v = vad ?: return null
         val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         fun open(src: Int) = AudioRecord(src, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE * 2 * 2))   // 2 s
@@ -279,7 +292,7 @@ class OfflineEar(context: Context) {
         val ns = if (through != Mic.CALL && NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = false } }.getOrNull() else null
         val raw = Tape(); val clean = Tape(); val gate = if (idle) VoiceGate() else null; var awake = !idle
         val buf = ShortArray(WINDOW); val win = FloatArray(WINDOW); val due = FloatArray(WINDOW)
-        var start = -1L; var lastSpeech = 0L; var asked = -1L; var ends = quietMs; var shown = 0L
+        var since = -1L; var start = -1L; var lastSpeech = 0L; var asked = -1L; var ends = quietMs; var shown = 0L
         /** Cleans what was recorded and shows it to the VAD in whole windows; [shown] is how far that has come (the cleaner holds back some 30 ms). */
         fun look(x: FloatArray) {
             val c = cleaner
@@ -298,6 +311,13 @@ class OfflineEar(context: Context) {
                 for (i in 0 until k) win[i] = buf[i] / 32768f
                 if (k < WINDOW) win.fill(0f, k)
                 raw.add(win, k)
+                if (guard != null && start < 0) {
+                    if (since < 0) { if (guard.hear(win, k)) { since = maxOf(0L, raw.n - BARGED); spoke() }; continue }
+                    // Gem takes a moment to fall silent; until then its part is taken out of the sound.
+                    guard.hear(win, k); if (raw.n - since < BARGED + FALLING) continue
+                    val said = guard.without(raw.cut(since, raw.n)); raw.n = since; raw.add(said); start = since; clean.n = since; shown = since; lastSpeech = raw.n
+                    cleaner?.reset(); v.reset(); v.clear(); look(said); lastSpeech = shown; continue
+                }
                 if (gate != null && start < 0) {
                     val could = gate.voice(win)
                     if (!could) { awake = false; level = 0f; continue }
@@ -342,6 +362,8 @@ class OfflineEar(context: Context) {
         private const val PAUSE_MS = 320
         private const val GIVE_UP_MS = 6000
         private const val PREROLL = 4800          // 300 ms before speech was noticed
+        /** What was said before Gem noticed it, and how long its own voice takes to end. */
+        private const val BARGED = 9728; private const val FALLING = 4096
         private const val RUN_UP = 12800          // 800 ms for the noise remover to get used to the noise
         private const val CAPACITY = 14 * 16000   // the longest command and what comes around it
         private const val TAIL = 3200             // 200 ms after it ended

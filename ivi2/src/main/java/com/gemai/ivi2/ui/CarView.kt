@@ -62,15 +62,17 @@ object Pics {
     suspend fun load(c: Context, names: List<String>) = names.forEach { n -> if (n !in got) withContext(Dispatchers.IO) { decode(c, n) }?.let { got[n] = it } }
 
     val FIRST = listOf("hero", "wr", "wl", "top", "rear", "front", "cabin", "seat")
-    val ALL = FIRST + listOf("wr_FL", "wr_RL", "wl_FR", "wl_RR", "top_dFL", "top_dFR", "top_dRL", "top_dRR", "top_boot", "top_roof", "rear_boot", "front_drl", "front_low", "front_high", "front_fog", "front_hazard", "rear_fog", "cabin_mood", "cabin_wheel", "wipe", "wipe_a", "wipe_b", "wipe_hood", "side", "side_back", "side_base", "sidep", "sidep_back", "sidep_base", "seat_glow", "seat_glow_p", "air_face", "air_feet", "air_ws")
+    val ALL = FIRST + listOf("wr_FL", "wr_RL", "wl_FR", "wl_RR", "top_dFL", "top_dFR", "top_dRL", "top_dRR", "top_boot", "top_roof", "rear_boot", "front_drl", "front_low", "front_high", "front_fog", "front_hazard", "rear_fog", "cabin_mood", "cabin_wheel", "wipe", "wipe_a", "wipe_b", "wipe_hood", "side", "side_back", "side_base", "sidep", "sidep_back", "sidep_base", "seat_glow", "seat_glow_p", "air_face", "air_feet", "air_ws", "bonnet", "bonnet_open", "flap", "flap_open", "glove", "glove_open", "mirD", "mirP", "belts", "belt_D", "belt_P", "belt_RL", "belt_RM", "belt_RR", "rear_tail", "rear_turn_L", "rear_turn_R", "mist_cabin", "mist_rear", "mist_wipe")
 }
 
-/** Where a moving part sits in its picture, and how many steps it was drawn in. */
-private class Strip(val x: Int, val y: Int, val x1: Int, val y1: Int, val n: Int)
+/** Where a moving part sits in its picture, how many steps it was drawn in, in how many columns, and how finely ([k]: its pixels to the picture's). */
+private class Strip(val x: Int, val y: Int, val x1: Int, val y1: Int, val n: Int, val cols: Int = 1, val k: Float = 1f)
 private val STRIPS = mapOf(
     // In the picture files F/R is front/rear and L/R the side of the seat the model was built with: L is the driver, on the right.
     "wr_FL" to Strip(315, 155, 790, 401, 10), "wr_RL" to Strip(15, 149, 344, 356, 10), "wl_FR" to Strip(80, 155, 554, 401, 10), "wl_RR" to Strip(526, 149, 854, 356, 10),
     "top_dFL" to Strip(460, 157, 674, 338, 6), "top_dRL" to Strip(460, 338, 645, 478, 6), "top_dFR" to Strip(180, 158, 394, 338, 6), "top_dRR" to Strip(209, 338, 394, 478, 6),
+    "bonnet_open" to Strip(150, 0, 880, 560, 10, 2), "flap_open" to Strip(330, 240, 700, 470, 10), "glove_open" to Strip(130, 170, 740, 560, 10, 2), "mirD" to Strip(140, 186, 268, 262, 8), "mirP" to Strip(590, 176, 680, 236, 8),
+    "mist_cabin" to Strip(0, 0, 930, 288, 10, k = .5f), "mist_rear" to Strip(170, 205, 426, 282, 10), "mist_wipe" to Strip(114, 140, 958, 532, 10, k = .5f),
     "top_boot" to Strip(339, 452, 515, 587, 4), "top_roof" to Strip(353, 260, 501, 427, 5), "rear_boot" to Strip(26, 98, 395, 414, 6),
 )
 
@@ -78,12 +80,18 @@ private val STRIPS = mapOf(
 private class Motion {
     val win = FloatArray(4); val door = FloatArray(4)
     var boot = 0f; var roof = 0f; var small = 0f; var low = 0f; var high = 0f; var fog = 0f; var rearFog = 0f; var wheel = 0f; var mood = 0f; var air = 0f; var seatD = 0f; var seatP = 0f; var fade = 1f; var wipe = 0f; var dome = 0f; var flash = false
+    var bonnet = 0f; var flap = 0f; var glove = 0f; var mirrors = 0f; var mistF = 0f; var mistR = 0f; var rain = 0f; var turnL = 0f; var turnR = 0f; var tail = 0f; var night = 0f; var moodBy = -1f; var shift = 0f
+    /** How far each belt is across its seat, and how red a seat is whose belt is missing. */
+    val belt = FloatArray(5); val alarm = FloatArray(5); var rider = 0f
+    private var course: com.gemai.ivi2.core.Course? = null; private var courseAt = 0f; private val lamps = com.gemai.ivi2.core.Lamps()
     val rgb = floatArrayOf(255f, 150f, 70f); val doors = floatArrayOf(255f, 150f, 70f); var flow = 0f
     /** The two front seats: fore and aft, backrest, height. NaN until the first look at the car: a seat doesn't travel when its picture opens. */
     val slide = FloatArray(2) { Float.NaN }; val lean = FloatArray(2) { Float.NaN }; val rise = FloatArray(2) { Float.NaN }
     val wipers = WiperScene()
     var shot: Shot? = null; var prev: Shot? = null
     var frame by mutableIntStateOf(0)
+    /** One finished picture instead of a film (for tests): nothing asks for the next frame. */
+    var still = false
     var time = 0f
     private var busy = false
     private fun to(now: Float, want: Float, dt: Float, speed: Float): Float { val d = want - now; if (abs(d) < .002f) return want; busy = true; return now + sign(d) * minOf(abs(d), speed * dt) }
@@ -94,6 +102,13 @@ private class Motion {
         WindowPos.entries.forEachIndexed { i, p -> win[i] = to(win[i], c.windows.of(p), dt, if (s.dragging == p) 6f else .62f); door[i] = to(door[i], if (c.body.doorOpen(p)) 1f else 0f, dt, 1.1f) }
         boot = to(boot, if (c.body.trunkOpen) 1f else 0f, dt, .85f)
         roof = to(roof, if (c.body.sunroofOpen) 1f else 0f, dt, .7f)
+        bonnet = to(bonnet, if (c.body.bonnetOpen) 1f else 0f, dt, .55f); flap = to(flap, if (c.body.fuelFlapOpen) 1f else 0f, dt, 1.1f); glove = to(glove, if (s.glovebox) 1f else 0f, dt, .95f); mirrors = to(mirrors, if (s.mirrorsFolded) 1f else 0f, dt, .62f)
+        mistF = to(mistF, c.weather.fogFront, dt, .5f); mistR = to(mistR, c.weather.fogRear, dt, .5f); rain = to(rain, c.weather.rain / 3f, dt, .5f)
+        // A lamp that blinks like one: quickly up, a little slower down.
+        val phase = time % .82f; val blink = if (phase < .42f) (phase / .05f).coerceAtMost(1f) else (1f - (phase - .42f) / .10f).coerceAtLeast(0f)
+        val both = c.lights.hazard || s.flashing; turnL = if (both || c.lights.turn == com.gemai.gemcar.Turn.LEFT) blink else 0f; turnR = if (both || c.lights.turn == com.gemai.gemcar.Turn.RIGHT) blink else 0f
+        for (i in 0..4) { val sits = c.comfort.occupied[i]; belt[i] = to(belt[i], if (sits && c.comfort.belted[i]) 1f else 0f, dt, 1.5f); alarm[i] = to(alarm[i], if (sits && !c.comfort.belted[i]) 1f else 0f, dt, 3f) }
+        rider = to(rider, if (c.comfort.rider != com.gemai.gemcar.Rider.NONE) 1f else 0f, dt, 2f)
         val h = c.lights
         // Auto in daylight: only the running lights, like parking lights. The low beams are what "On" means.
         small = to(small, if (h.headlights != HeadlightMode.OFF || h.highBeam) 1f else 0f, dt, 4f)
@@ -112,15 +127,24 @@ private class Motion {
         flow = to(flow, if (c.mood.flow) 1f else 0f, dt, 1.4f)
         if (shot != s.shot) { prev = shot; shot = s.shot; fade = if (prev == null) 1f else 0f }
         fade = to(fade, 1f, dt, 2.6f)
-        frame++
-        if (shot == Shot.WIPE && wipers.step(c.wipers.mode, c.wipers.washEvents, c.wipers.wipeEvents, dt)) busy = true
+        val co = s.course
+        if (co !== course) { course = co; courseAt = 0f }
+        if (co != null) {
+            courseAt += dt; lamps.run { night = 0f; drl = 0f; low = 0f; high = 0f; fog = 0f; left = 0f; right = 0f; tail = 0f; mood = -1f }; co.at(courseAt, lamps)
+            night = lamps.night; small = lamps.drl; low = lamps.low; high = lamps.high; fog = lamps.fog; turnL = lamps.left; turnR = lamps.right; tail = lamps.tail; moodBy = lamps.mood; busy = true
+        } else { night = to(night, 0f, dt, 1.6f); tail = to(tail, 0f, dt, 1.6f); moodBy = -1f }
+        shift = to(shift, if (s.centred && s.shot != Shot.CABIN) 1f else 0f, dt, 1.1f)
+        if (!still) frame++
+        if (shot == Shot.WIPE && wipers.step(if (c.wipers.mode == com.gemai.gemcar.WiperMode.AUTO && c.weather.rain > 1) (if (c.weather.rain > 2) com.gemai.gemcar.WiperMode.HIGH else com.gemai.gemcar.WiperMode.LOW) else c.wipers.mode, c.wipers.washEvents, c.wipers.wipeEvents, dt)) busy = true
         if (shot == Shot.CABIN && c.mood.on && c.mood.flow || shot == Shot.CABIN && wheel > .01f) busy = true
-        return busy || shot == Shot.CABIN && air > .01f || shot == Shot.FRONT && (c.lights.hazard || flash)
+        return busy || shot == Shot.CABIN && air > .01f || (shot == Shot.FRONT || shot == Shot.REAR) && (both || c.lights.turn != com.gemai.gemcar.Turn.OFF) || rain > .01f && shot in OUTSIDE || shot == Shot.BELTS && (alarm.any { it > .01f } || rider > .01f) || shot == Shot.TOP && c.tyres.low
     }
 }
 
 /** What the picture shows. */
-data class Look(val shot: Shot, val tab: Tab, val car: CarState, val fog: Boolean, val rearFog: Boolean, val moodLevel: Float, val dragging: WindowPos?, val time: String, val cabinLight: Boolean = false, val flashing: Boolean = false)
+data class Look(val shot: Shot, val tab: Tab, val car: CarState, val fog: Boolean, val rearFog: Boolean, val moodLevel: Float, val dragging: WindowPos?, val time: String, val cabinLight: Boolean = false, val flashing: Boolean = false,
+    val mirrorsFolded: Boolean = false, val glovebox: Boolean = false, val course: com.gemai.ivi2.core.Course? = null, val psi: Boolean = false, val centred: Boolean = false)
+private val OUTSIDE = setOf(Shot.HERO, Shot.WR, Shot.WL, Shot.FRONT, Shot.REAR, Shot.WIPE, Shot.BONNET, Shot.FUEL)
 
 @Composable
 fun CarView(look: Look, modifier: Modifier = Modifier, still: Boolean = false) {
@@ -131,8 +155,8 @@ fun CarView(look: Look, modifier: Modifier = Modifier, still: Boolean = false) {
     val font = remember { ResourcesCompat.getFont(ctx, R.font.geist_light) }
     val ink = remember { Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = font } }
     // Only the parts that move restart the loop; a new temperature alone just repaints.
-    if (still) { repeat(200) { mo.step(look, .05f) } }
-    else LaunchedEffect(look.shot, look.tab == Tab.CLIMATE, look.car.windows, look.car.body, look.car.lights, look.car.mood, look.car.comfort, look.car.climate, look.car.seats, look.car.wipers, look.fog, look.rearFog, look.moodLevel, look.cabinLight, look.flashing) {
+    if (still) { mo.still = true; repeat(200) { mo.step(look, .05f) } }
+    else LaunchedEffect(look.shot, look.tab == Tab.CLIMATE, look.car.windows, look.car.body, look.car.lights, look.car.mood, look.car.comfort, look.car.climate, look.car.seats, look.car.wipers, look.fog, look.rearFog, look.moodLevel, look.car.weather, look.mirrorsFolded, look.glovebox, look.course, look.centred, look.car.tyres, look.cabinLight, look.flashing) {
         var last = 0L; var more = true
         while (more) withFrameNanos { t -> more = mo.step(look, if (last == 0L) .016f else ((t - last) / 1e9f).coerceAtMost(.05f)); last = t }
     }
@@ -144,7 +168,10 @@ fun CarView(look: Look, modifier: Modifier = Modifier, still: Boolean = false) {
             drawRect(C.ink, size = Size(size.width / k, 720f))
             val f = mo.fade * mo.fade * (3 - 2 * mo.fade)
             val p = mo.prev
-            if (p != null && mo.fade < 1f) { scene(mo, p, look, 1f, ink); scene(mo, mo.shot ?: look.shot, look, f, ink) } else scene(mo, mo.shot ?: look.shot, look, 1f, ink)
+            fun wet(s: Shot, o: Float) { if (mo.rain > .01f && s in OUTSIDE) rain(mo, o) }
+            // With the whole screen to itself the car stands nearer its middle.
+            withTransform({ translate(210f * mo.shift * mo.shift * (3 - 2 * mo.shift), 0f) }) { if (p != null && mo.fade < 1f) { scene(mo, p, look, 1f, ink); scene(mo, mo.shot ?: look.shot, look, f, ink) } else scene(mo, mo.shot ?: look.shot, look, 1f, ink) }
+            wet(mo.shot ?: look.shot, f); if (p != null && mo.fade < 1f) wet(p, 1f - f)
         }
     }
 }
@@ -156,8 +183,8 @@ private fun DrawScope.pic(n: String, a: Float) { Pics.get(n)?.let { drawImage(it
 private fun DrawScope.strip(n: String, v: Float, a: Float) {
     val s = STRIPS[n] ?: return; if (v <= .001f) return
     val im = Pics.get(n) ?: return
-    val f = v * s.n; val i = floor(f).toInt(); val rest = f - i; val w = s.x1 - s.x; val h = s.y1 - s.y
-    fun put(step: Int, o: Float) { if (step >= 1 && o > 0f) drawImage(im, IntOffset(0, (step - 1) * h), IntSize(w, h), IntOffset(s.x, s.y), IntSize(w, h), alpha = a * o) }
+    val f = v * s.n; val i = floor(f).toInt(); val rest = f - i; val w = s.x1 - s.x; val h = s.y1 - s.y; val sw = (w * s.k).toInt(); val sh = (h * s.k).toInt()
+    fun put(step: Int, o: Float) { if (step >= 1 && o > 0f) drawImage(im, IntOffset((step - 1) % s.cols * sw, (step - 1) / s.cols * sh), IntSize(sw, sh), IntOffset(s.x, s.y), IntSize(w, h), alpha = a * o) }
     put(i, 1f); if (rest > .001f) put(minOf(i + 1, s.n), rest)
 }
 
@@ -182,11 +209,24 @@ private fun DrawScope.scene(mo: Motion, s: Shot, look: Look, a: Float, ink: Pain
         Shot.HERO -> pic("hero", a)
         Shot.WR -> { pic("wr", a); strip("wr_FL", win(WindowPos.FRONT_LEFT), a); strip("wr_RL", win(WindowPos.REAR_RIGHT), a) }
         Shot.WL -> { pic("wl", a); strip("wl_FR", win(WindowPos.FRONT_RIGHT), a); strip("wl_RR", win(WindowPos.REAR_LEFT), a) }
-        Shot.TOP -> { pic("top", a); strip("top_boot", mo.boot, a); strip("top_dRL", door(WindowPos.REAR_RIGHT), a); strip("top_dRR", door(WindowPos.REAR_LEFT), a); strip("top_dFL", door(WindowPos.FRONT_LEFT), a); strip("top_dFR", door(WindowPos.FRONT_RIGHT), a); strip("top_roof", mo.roof, a) }
-        Shot.REAR -> { pic("rear", a); strip("rear_boot", mo.boot, a); light("rear_fog", mo.rearFog * a) }
-        Shot.FRONT -> { pic("front", a); light("front_drl", mo.small * a); light("front_low", mo.low * a); light("front_high", mo.high * a); light("front_fog", mo.fog * a); val blink = mo.time % 1f < .5f; if ((c.lights.hazard || mo.flash) && blink) light("front_hazard", a); if (mo.flash && blink) light("front_low", a) }
+        Shot.TOP -> { pic("top", a); strip("top_boot", mo.boot, a); strip("top_dRL", door(WindowPos.REAR_RIGHT), a); strip("top_dRR", door(WindowPos.REAR_LEFT), a); strip("top_dFL", door(WindowPos.FRONT_LEFT), a); strip("top_dFR", door(WindowPos.FRONT_RIGHT), a); strip("top_roof", mo.roof, a); if (c.tyres.low) tyre(mo, c, look.psi, a, ink) }
+        Shot.REAR -> { pic("rear", a); strip("mist_rear", mo.mistR, a); strip("rear_boot", mo.boot, a); dark(mo, a); light("rear_tail", mo.tail * a); light("rear_fog", mo.rearFog * a); light("rear_turn_L", mo.turnL * a); light("rear_turn_R", mo.turnR * a) }
+        Shot.BONNET -> { pic("bonnet", a); strip("bonnet_open", mo.bonnet, a) }
+        Shot.FUEL -> { pic("flap", a); strip("flap_open", mo.flap, a) }
+        Shot.GLOVE -> { pic("glove", a); strip("glove_open", mo.glove, a) }
+        Shot.BELTS -> belts(mo, c, a, ink)
+        Shot.FRONT -> {
+            pic("front", a); strip("mirD", mo.mirrors, a); strip("mirP", mo.mirrors, a); dark(mo, a)
+            
+            // The light strips turn amber on the side that blinks, as well as the lamp at the corner.
+            half("front_drl", mo.small * (1f - mo.turnR) * a, 0, 682); half("front_drl", mo.small * (1f - mo.turnL) * a, 682, 1280)
+            half("front_drl", mo.turnR * a, 0, 682, AMBER); half("front_drl", mo.turnL * a, 682, 1280, AMBER)
+            light("front_low", mo.low * a); light("front_high", mo.high * a); light("front_fog", mo.fog * a)
+            // The driver's side of the car is on the left here: a picture of both lamps, half of it for each.
+            half("front_hazard", mo.turnR * a, 0, 600); half("front_hazard", mo.turnL * a, 600, 1280)
+        }
         Shot.CABIN -> {
-            pic("cabin", a)
+            pic("cabin", a); strip("mist_cabin", mo.mistF, a)
             // The lamp in the roof: the whole cabin brighter and a little warm, most of all from above.
             if (mo.dome > .01f) { Pics.get("cabin")?.let { drawImage(it, dstSize = FULL, alpha = .85f * mo.dome * a, blendMode = BlendMode.Plus, colorFilter = ColorFilter.tint(Color(0xFFFFE6C4), BlendMode.Modulate)) }
                 drawRect(Brush.radialGradient(listOf(Color(0x40FFE3BC), Color(0x00FFE3BC)), Offset(470f, -40f), 620f), size = Size(1280f, 720f), alpha = mo.dome * a, blendMode = BlendMode.Plus) }
@@ -196,11 +236,12 @@ private fun DrawScope.scene(mo: Motion, s: Shot, look: Look, a: Float, ink: Pain
                 fun put(t: String, x: Float, y: Float, size: Float, color: Long, turn: Float) { ink.textSize = size; ink.color = color.toInt(); ink.alpha = (255 * a).roundToInt(); cv.nativeCanvas.run { save(); translate(x, y); rotate(turn); drawText(t, 0f, size * .35f, ink); restore() } }
                 put(look.time, 117f, 361f, 11f, 0xFFE4E8EC, -2f); put(t, 121f, 430f, 25f, 0xFFE4E8EC, -2f); put(t, 584f, 387f, 16f, 0xFF8D959D, 0f)
             }
+            dark(mo, a)
             if (mo.wheel > .01f) { val glow = mo.wheel * (.80f + .12f * kotlin.math.sin(mo.time * 2.1f)); stain("cabin_wheel", glow * .95f * a, 255, 104, 34); light("cabin_wheel", glow * .20f * a, Color(0xFFFF7A2E)) }
             mood(mo, a)
             air(mo, look, a)
         }
-        Shot.WIPE -> { pic("wipe", a); with(mo.wipers) { draw(a) } }
+        Shot.WIPE -> { pic("wipe", a); strip("mist_wipe", mo.mistF, a); with(mo.wipers) { draw(a) } }
         Shot.SIDE -> side(mo, Zone.DRIVER, a)
         Shot.SIDEP -> side(mo, Zone.PASSENGER, a)
         Shot.SEAT, Shot.SEATP -> {
@@ -220,9 +261,62 @@ private fun DrawScope.scene(mo: Motion, s: Shot, look: Look, a: Float, ink: Pain
         }
     }
 }
+/** The studio's lamps go down; only the car's own light is left. */
+private fun DrawScope.dark(mo: Motion, a: Float) { if (mo.night > .004f) drawRect(Color(0xFF040506), Offset(-400f, 0f), Size(2200f, 720f), alpha = mo.night.coerceAtMost(1f) * a) }
+/** One side of a light picture. */
+private val AMBER = Color(0xFFFF8A1E)
+private fun DrawScope.half(n: String, o: Float, x0: Int, x1: Int, tint: Color? = null) { if (o > .004f) Pics.get(n)?.let { val k = it.width / 1280f; drawImage(it, IntOffset((x0 * k).toInt(), 0), IntSize(((x1 - x0) * k).toInt(), it.height), IntOffset(x0, 0), IntSize(x1 - x0, 720), alpha = o.coerceAtMost(1f), blendMode = BlendMode.Screen, colorFilter = tint?.let { c -> ColorFilter.tint(c, BlendMode.Modulate) }) } }
+
+/** Falling rain, denser the harder it comes down. */
+private fun DrawScope.rain(mo: Motion, a: Float) {
+    val n = (40 + 170 * mo.rain).toInt()
+    for (i in 0 until n) {
+        val h = i * 0x9E3779B1.toInt() xor (i shl 13); val u = (h ushr 8 and 1023) / 1023f; val far = (h ushr 20 and 255) / 255f; val speed = 900f + 700f * far
+        val y = (mo.time * speed + (h and 1023) * 1.7f) % 900f - 90f; val x = u * 1060f - y * .10f; val l = 16f + 26f * far
+        drawLine(Color(0xFFC4D2DE), Offset(x, y), Offset(x - l * .10f, y + l), .8f + far * .9f, alpha = (.10f + .22f * far) * minOf(1f, mo.rain * 3f) * a)
+    }
+}
+
+private class Seat(val mask: String, val outer: Float, val inner: Float, val shoulder: Float, val buckle: Float, val lap: Float, val mid: Offset)
+/** The five places in the picture from above; the front is at the top, so the driver sits on the right. */
+private val PLACES = listOf(Seat("belt_D", 657f, 511f, 316f, 214f, 226f, Offset(587f, 178f)), Seat("belt_P", 245f, 391f, 316f, 214f, 226f, Offset(315f, 178f)),
+    Seat("belt_RL", 246f, 384f, 606f, 536f, 545f, Offset(315f, 496f)), Seat("belt_RM", 408f, 494f, 604f, 540f, 547f, Offset(451f, 520f)), Seat("belt_RR", 656f, 518f, 606f, 536f, 545f, Offset(587f, 496f)))
+private val STRAP = androidx.compose.ui.graphics.PathMeasure()
+private fun DrawScope.belts(mo: Motion, c: CarState, a: Float, ink: Paint) {
+    pic("belts", a)
+    val pulse = .74f + .26f * kotlin.math.sin(mo.time * 5f)
+    PLACES.forEachIndexed { i, s ->
+        if (mo.alarm[i] > .01f) { stain(s.mask, mo.alarm[i] * pulse * a, 255, 46, 38); light(s.mask, mo.alarm[i] * pulse * .22f * a, Color(0xFFFF2A20)) }
+        if (i == 2 && mo.rider > .01f) { stain(s.mask, mo.rider * pulse * a, 255, 150, 40); light(s.mask, mo.rider * pulse * .2f * a, Color(0xFFFF9A30)) }
+        if (mo.belt[i] > .01f) {
+            val path = androidx.compose.ui.graphics.Path().apply { moveTo(s.outer, s.shoulder); quadraticTo((s.outer + s.inner) / 2 + (s.outer - s.inner) * .10f, (s.shoulder + s.buckle) / 2 + 12f, s.inner, s.buckle); quadraticTo((s.outer + s.inner) / 2, s.buckle - 16f, s.outer, s.lap) }
+            STRAP.setPath(path, false); val part = androidx.compose.ui.graphics.Path(); STRAP.getSegment(0f, STRAP.length * mo.belt[i], part, true)
+            for ((w, col) in listOf(15f to 0x66000000L, 11.5f to 0xFF1F2225L, 9f to 0xFF3A3F44L, 1.2f to 0xFF565D64L)) drawPath(part, Color(col), a, androidx.compose.ui.graphics.drawscope.Stroke(w, cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+            if (mo.belt[i] > .55f) { drawRoundRect(Color(0xFF17191B), Offset(s.inner - 9f, s.buckle - 10f), Size(18f, 24f), androidx.compose.ui.geometry.CornerRadius(5f), alpha = a); drawRoundRect(Color(0xFFD23A2E), Offset(s.inner - 5.5f, s.buckle - 6f), Size(11f, 7f), androidx.compose.ui.geometry.CornerRadius(2f), alpha = a) }
+        }
+        val word = if (mo.alarm[i] > .5f) "Belt open" else if (i == 2 && mo.rider > .5f) (if (c.comfort.rider == com.gemai.gemcar.Rider.PET) "Pet" else "Child") else null
+        if (word != null) label(word, s.mid, if (mo.alarm[i] > .5f) 0xFFB3261E else 0xFFB26A00, a, ink)
+    }
+}
+/** A word on a coloured ground, in the middle of [at]. */
+private fun DrawScope.label(t: String, at: Offset, color: Long, a: Float, ink: Paint) {
+    ink.textSize = 19f; val w = ink.measureText(t) + 26f
+    drawRoundRect(Color(color), Offset(at.x - w / 2, at.y - 17f), Size(w, 34f), androidx.compose.ui.geometry.CornerRadius(17f), alpha = a)
+    drawIntoCanvas { cv -> ink.color = 0xFFFFFFFF.toInt(); ink.alpha = (255 * a).roundToInt(); cv.nativeCanvas.drawText(t, at.x - w / 2 + 13f, at.y + 6.5f, ink) }
+}
+/** Which tyre is low, on the car seen from above. */
+private fun DrawScope.tyre(mo: Motion, c: CarState, psi: Boolean, a: Float, ink: Paint) {
+    val pulse = .7f + .3f * kotlin.math.sin(mo.time * 4f)
+    for ((v, x, y) in listOf(Triple(c.tyres.fl, 341f, 176f), Triple(c.tyres.fr, 515f, 176f), Triple(c.tyres.rl, 339f, 468f), Triple(c.tyres.rr, 517f, 468f))) if (v < com.gemai.gemcar.Tyres.LOW_BAR) {
+        val left = x < 428f
+        drawCircle(Brush.radialGradient(listOf(Color(0xFFFF4A3C), Color(0x55FF4A3C), Color(0x00FF4A3C)), Offset(x, y), 74f), 74f, Offset(x, y), alpha = pulse * a, blendMode = BlendMode.Screen)
+        label(if (psi) "${(v * 14.5038f).roundToInt()} psi" else "%.1f bar".format(java.util.Locale.US, v), Offset(if (left) x - 86f else x + 86f, y), 0xFFB3261E, a, ink)
+    }
+}
+
 /** The light strips in their colours: the dashboard's on the left of the picture, the doors' on the right, or all of them wandering. */
 private fun DrawScope.mood(mo: Motion, a: Float) {
-    val o = mo.mood * 1.25f * a; if (o <= .004f) return
+    val o = (if (mo.moodBy >= 0f) mo.moodBy * maxOf(mo.mood, .8f) else mo.mood) * 1.25f * a; if (o <= .004f) return
     val im = Pics.get("cabin_mood") ?: return
     fun c(v: FloatArray) = Color(v[0] / 255f, v[1] / 255f, v[2] / 255f)
     val one = c(mo.rgb); val two = c(mo.doors)

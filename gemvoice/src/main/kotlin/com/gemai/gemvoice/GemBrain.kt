@@ -1030,6 +1030,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             any("door", "doors", "darwaza", "darwaze", "दरवाज़", "दरवाज") && (openWord || any("closed", "band")) && !any("lock", "child", "window", "fuel", "charge") -> doorStatus()
             any("charge port", "charging port", "charge flap", "चार्ज पोर्ट", "चार्जिंग पोर्ट") && (openWord || any("closed", "band")) && env.powertrain != "PET" ->
                 ans("The charge port is ${if (c.body.chargePortOpen) "open" else "closed"}.", "चार्ज पोर्ट ${if (c.body.chargePortOpen) "खुला" else "बंद"} है।")
+            env.has("bonnet") && any("bonnet", "hood", "बोनट") && (openWord || any("closed", "band")) ->
+                ans("The bonnet is ${if (c.body.bonnetOpen) "open" else "closed"}.", "बोनट ${if (c.body.bonnetOpen) "खुला" else "बंद"} है।")
+            env.has("fuel_flap") && any("flap", "fuel lid", "petrol lid", "fuel door", "ढक्कन") && (openWord || any("closed", "band")) ->
+                ans("The fuel flap is ${if (c.body.fuelFlapOpen) "open" else "closed"}.", "पेट्रोल का ढक्कन ${if (c.body.fuelFlapOpen) "खुला" else "बंद"} है।")
             any("frunk", "bonnet", "hood", "बोनट", "फ्रंक") && (openWord || any("closed", "band")) ->
                 ans("The front trunk is ${if (c.body.frunkOpen) "open" else "closed"}.", "आगे का ट्रंक ${if (c.body.frunkOpen) "खुला" else "बंद"} है।")
             any("sunroof", "glass roof", "chhat", "छत", "panoramic") && (openWord || any("closed", "band")) ->
@@ -2445,6 +2449,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i == "body.trunk.open" || i == "body.tailgate_lower.open" -> if (!env.has("trunk")) lacks("a powered boot", "पावर बूट", i)
                 else done(car.setTrunkOpen(true), "Opening the boot.", "डिक्की खोल रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(false) })
             i == "body.trunk.close" || i == "body.tailgate_lower.close" -> done(car.setTrunkOpen(false), "Closing the boot.", "डिक्की बंद कर रही हूँ।", "car", i, undoFn = { car.setTrunkOpen(true) })
+            (i.startsWith("body.hood.") || i.startsWith("body.frunk.")) && env.has("bonnet") && !env.has("frunk") -> i.endsWith("open").let { o ->
+                done(car.setBonnetOpen(o), if (o) "Opening the bonnet." else "Closing the bonnet.", if (o) "बोनट खोल रही हूँ।" else "बोनट बंद कर रही हूँ।", "car", i, undoFn = { car.setBonnetOpen(!o) }) }
+            i.startsWith("body.fuel_flap.") && env.has("fuel_flap") -> i.endsWith("open").let { o ->
+                done(car.setFuelFlapOpen(o), if (o) "Opening the fuel flap." else "Closing the fuel flap.", if (o) "पेट्रोल का ढक्कन खोल रही हूँ।" else "पेट्रोल का ढक्कन बंद कर रही हूँ।", "car", i, undoFn = { car.setFuelFlapOpen(!o) }) }
             i.startsWith("body.hood.") && env.powertrain != "EV" && !env.has("frunk") -> notHere("The bonnet has its own lever in the driver's footwell. I leave it to your hand, for safety.", "बोनट ड्राइवर के पैरों के पास वाले लीवर से खुलता है। सुरक्षा के लिए इसे हाथ से ही खोलिए।", i)
             i == "body.frunk.open" || i == "body.hood.open" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
                 else done(car.setFrunkOpen(true), "Opening the front trunk.", "फ्रंट ट्रंक खोल रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(false) })
@@ -2486,6 +2494,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i.startsWith("seat.") || i.startsWith("steering.") -> seats(p)
 
             // ---------------------------------------------------------- lights, wipers
+            "_indicator." in i && env.has("turn") -> { val left = "left" in i; val o = i.endsWith(".on"); val was = c.lights.turn
+                done(car.setTurn(if (!o) com.gemai.gemcar.Turn.OFF else if (left) com.gemai.gemcar.Turn.LEFT else com.gemai.gemcar.Turn.RIGHT), "${if (left) "Left" else "Right"} indicator ${if (o) "on" else "off"}.", "${if (left) "बायाँ" else "दायाँ"} इंडिकेटर ${if (o) "चालू" else "बंद"}।", "lights", i, undoFn = { car.setTurn(was) }) }
+            i == "light.hazard.off" && !c.lights.hazard && c.lights.turn != com.gemai.gemcar.Turn.OFF -> done(car.setTurn(com.gemai.gemcar.Turn.OFF), "Indicator off.", "इंडिकेटर बंद।", "lights", i)
             i == "light.hazard.on" -> done(car.setHazard(true), "Hazard lights on.", "हैज़र्ड लाइट चालू।", "car", i, undoFn = { car.setHazard(false) })
             i == "light.hazard.off" -> done(car.setHazard(false), "Hazard lights off.", "हैज़र्ड लाइट बंद।", "car", i, undoFn = { car.setHazard(true) })
             i == "light.low_beam.on" && c.lights.highBeam -> done(car.setHighBeam(false), "High beam off, back to low beam.", "हाई बीम बंद, लो बीम चालू।", "car", i, undoFn = { car.setHighBeam(true) })

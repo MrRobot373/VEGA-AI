@@ -116,6 +116,7 @@ fun ColumnScope.MicPage(ivi: Ivi) {
 fun ColumnScope.WelcomePage(ivi: Ivi) {
     Back("Welcome") { ivi.page = "people" }
     Switch(ivi, "welcome", true, "Greet me when I get in")
+    Switch(ivi, "welcomeCar", true, "The car wakes up with me")
     Item("Name on the car", ivi.brand, "car-front", height = 60.dp) { ivi.type("brand") }
     T("Gem says good morning, afternoon or evening, wishes you well on festivals, and tells you when the fuel is low or something is next in your calendar. When it doesn't know yet who you are, it listens for a moment: say hi.", 16f, C.t2, lines = 8, line = 1.35f)
     Spacer(Modifier.weight(1f))

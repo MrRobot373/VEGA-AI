@@ -24,6 +24,39 @@ object Talk {
     val VALET_OFF = re("\\bvalet\\b.*\\b(?:off|end|stop|exit|leave|band|bandh|hatao)\\b|\\b(?:turn off|end|stop|exit|leave|deactivate)\\b.*\\bvalet\\b|वैले.*(?:बंद|हटा)")
     val PRIVATE = re("\\b(?:messages?|sms|whatsapp|telegram|contacts?|recent calls?|call (?:history|log)|calendar|appointments?|notes?|reminders?|take me home|go home|navigate home|ghar (?:chalo|le chalo)|sandesh)\\b|मैसेज|संदेश|कॉन्टैक्ट|कैलेंडर|नोट|रिमाइंडर|घर चलो|घर ले चलो|\\bcall (?!112|100|108|police|ambulance)\\w+|\\bko (?:call|phone|message)\\b|को (?:कॉल|फोन|मैसेज)")
 
+    // ---- scenes: a nap, a light show, leaving, setting off, how the trip was
+    private val NAP = re("\\b(?:i (?:want|need|have|would like|wanna) to|i'?d like to|i(?:'?m| am) going to|let me|can i|i'?ll) (?:just )?(?:sleep|nap|rest|lie down|close my eyes|(?:take|have|get) (?:a |some )?(?:\\w+ )?(?:nap|rest|sleep))\\b|\\b(?:take|have) a (?:\\w+ )?nap\\b|\\b(?:power|quick|short) nap\\b|\\b(?:nap|sleep) (?:mode|time)\\b|\\bwake me(?: up)? (?:in|after)\\b|" +
+        "\\b(?:mujhe|muje|mereko|main|mai|mein|hum|humein|thod[ai]|zara|minute?|minat|ghant[ae])\\b.*\\b(?:sona|sona[ai]? (?:hai|chaht\\w+)|sone (?:do|jao|ja)|so (?:jaun?|jau|leta|leti|lun?|loon)|jhapki|aaram (?:karna|kar)|let ?na)\\b|\\bjhapki\\b|\\b(?:baad|mein|me) (?:mujhe )?(?:utha|jaga) (?:dena|do|dijiye)\\b|" +
+        "(?:मुझे|मैं|थोड़ी|ज़रा|मिनट|घंटे|घंटा).*(?:सोना|सोने (?:दो|जा)|सो (?:जाऊँ|जाऊं|लूँ|लूं|लेता|लेती)|झपकी|आराम करना)|झपकी|(?:बाद|में) (?:मुझे )?(?:उठा|जगा) (?:देना|दो|दीजिए)")
+    private val NOT_NAP = re("\\b(?:not|don'?t|can'?t|couldn'?t|never|didn'?t|nahi+n?|mat|baby|baccha|bachcha|hotel|yesterday|last night|remind|song|gaana|play|neend nahi|sona (?:ka|ki|gold)|gold|price|bhav|rate)\\b|नहीं|मत|बच्च|गाना|भाव|गोल्ड|याद दिला")
+    private val HALF = re("\\b(?:half an hour|aadh[ae] ghant[ae]|half hour)\\b|आधे? घंटे|आधा घंटा"); private val HOUR = re("\\b(?:an|one|ek) (?:hour|ghant[ae])\\b|एक घंटे?|एक घंटा"); private val MORE = re("\\b(?:dedh|ded) ghant[ae]\\b|डेढ़? घंटे|डेढ़ घंटा")
+    private val SOME_HOURS = re("(?:^|\\s)(\\d|two|three|do|teen|दो|तीन) (?:hours?|ghant\\w+|घंट\\S*)"); private val FEW = mapOf("two" to 2, "do" to 2, "दो" to 2, "three" to 3, "teen" to 3, "तीन" to 3)
+    private val HOURS = re("\\b(?:hours?|ghant[ae]|ghanto)\\b|घंट")
+    /** How long somebody wants to sleep, in seconds; null when nobody does, [Nap.seconds] null when no time was said. */
+    class Nap(val seconds: Int?)
+    fun napOf(said: String): Nap? {
+        val t = plain(said); if (!NAP.containsMatchIn(t) || NOT_NAP.containsMatchIn(t) || t.split(' ').size > 16) return null
+        val q = Normalizer.normalize(t).quantities
+        val s = when { MORE.containsMatchIn(t) -> 5400; HALF.containsMatchIn(t) -> 1800; HOUR.containsMatchIn(t) -> 3600
+            // "Do ghante": a number, and hours after it.
+            SOME_HOURS.containsMatchIn(t) -> SOME_HOURS.find(t)!!.groupValues[1].let { FEW[it.lowercase()] ?: it.toInt() } * 3600
+            q.size == 1 && q[0].unit == null && HOURS.containsMatchIn(t) -> (q[0].value * 3600).toInt()
+            else -> q.sumOf { x -> when (x.unit) { "minute" -> x.value * 60; "hour" -> x.value * 3600; "second" -> x.value; else -> 0.0 } }.toInt().takeIf { it > 0 } ?: q.firstOrNull { it.unit == null }?.let { (it.value * 60).toInt() } }
+        return Nap(s?.coerceIn(5, 10_800))
+    }
+    val AWAKE = re("\\b(?:i'?m|i am) (?:awake|up)\\b|\\bwake (?:me|up)\\b|\\b(?:uth|jaag|jag) (?:gay[ai]|gaya)\\b|\\bgood morning\\b|उठ ग|जाग ग|\\bwake me now\\b")
+    val STOP = re("(?:please |ok |okay )?(?:stop|enough|cancel|quit|end)(?: it| this| that| now| please| the show| the light show)*|bas(?: karo| kar| ho gaya)?|ruk(?:o| jao)|band (?:karo|kar do)|बस(?: करो)?|रुको|रुक जाओ|बंद (?:करो|कर दो)")
+    val STOPS = re("\\b(?:stop|off|end|cancel|band|bandh|roko)\\b|बंद|रोको")
+    val SHOW = re("\\blights? ?show\\b|\\bdisco (?:lights?|mode)\\b|\\bparty (?:mode|lights?)\\b|\\b(?:make|let) (?:the |your )?(?:lights?|car) dance\\b|\\b(?:dancing|dance) (?:with )?(?:the )?lights?\\b|\\blights? (?:nacha\\w*|ko nacha\\w*|dance)\\b|\\bgaa?di (?:ko )?nacha\\w*\\b|लाइट ?शो|डिस्को|पार्टी (?:मोड|लाइट)|लाइट.*नचा")
+    val LEAVING = re("^(?:ok |okay |bye |gem )*(?:i'?m|i am|we'?re|we are) (?:leaving|off now|going now|getting out|done here|heading (?:out|in(?:side)?))\\b|^(?:ok |okay )?(?:lock (?:up|the car|it|everything)(?: and| up)?,? (?:bye|goodbye|good night|see you)|(?:bye|goodbye|good night|see you)(?: gem)?,?(?: and)? lock (?:up|the car|it|everything))\\b|" +
+        "^(?:accha |achha |ok |chalo )?(?:main|mai|mein|hum) (?:ab )?(?:ja rah[aei]|chalt[aei]|nikal rah[aei]|utar rah[aei]) (?:hoon|hu|hun|hain|hai)(?: bye)?$|^(?:अच्छा |चलो )?(?:मैं|हम) (?:अब )?(?:जा रह[ाेी]|चलत[ाेी]|निकल रह[ाेी]|उतर रह[ाेी]) (?:हूँ|हूं|हैं)$")
+    val READY = re("(?:ok |okay |alright |all right |gem |so )*(?:let'?s (?:go|drive|roll|get going|move|start driving)|(?:i'?m|i am|we'?re|we are) ready(?: to (?:go|drive|leave))?|ready to (?:go|drive|leave)|get (?:the car )?ready(?: to (?:go|drive))?|chalo (?:chalte|nikalte) hain|chalo chale(?:in|n)|(?:chalte|nikalte) hain|gaa?di (?:ko )?tai?yaa?r (?:karo|kar do))(?: now| please| gem)*|(?:चलो )?(?:चलते|निकलते) हैं|चलो चलें|गाड़ी तैयार (?:करो|कर दो)")
+    private const val KID = "(?:baby|child|kid|kids|children|son|daughter|little one|bach?cha|bachha|bach?che|baccho?n|beta|beti|munna|guddu)"
+    val BABY = re("\\b$KID\\b.*\\b(?:asleep|sleeping|napping|so (?:rah[aei]|gay[aei]))\\b|(?:बच्चा|बच्चे|बेटा|बेटी|मुन्ना|बेबी).*सो (?:रह[ाेी]|गय[ाे]|गई|गए)"); val BABY_UP = re("\\b$KID\\b.*\\b(?:awake|woke up|is up|(?:uth|jaag|jag) gay[aei])\\b|(?:बच्चा|बच्चे|बेटा|बेटी|मुन्ना|बेबी).*(?:उठ|जाग) ग")
+    val TRIP = re("\\btrip (?:summary|report|details?|info|kais[ai])\\b|\\b(?:how was|how did|summari[sz]e|sum up|tell me about)\\b.*\\b(?:my|our|the|this|today'?s) (?:drive|trip|journey|ride)\\b|\\bhow (?:far|much|many (?:km|kilomet\\w+)) (?:did|have|had) (?:i|we) (?:drive|driven|drove|travel\\w*|gone|covered?)\\b|\\bsummary of (?:my|our|the|this) (?:drive|trip|journey)\\b|" +
+        "\\b(?:safar|trip|drive|journey) (?:kais[ai] (?:rah[ai]|th[ai]|hui|hua)|ka (?:hisaab|hisab|summary|report))\\b|\\bkitn[aei] (?:door |dur |kilomet\\w+ |km )?(?:chale|chalay[ai]|chali|drive (?:kiya|ki))\\b(?! (?:karo|do))|ट्रिप (?:समरी|कैसी|रिपोर्ट)|सफ़?र कैसा|कितने? (?:दूर |किलोमीटर )?(?:चले|चलाई|चलाया|चली)")
+    val SINCE = re("\\bhow long (?:have|had) (?:i|we) been (?:driving|on the road)\\b|\\b(?:i|we) (?:have )?(?:driven|drove|been driving) (?:for )?how long\\b|\\bkitni der se (?:gaa?di )?(?:chala|chal|drive)\\w*|कितनी देर से (?:गाड़ी )?(?:चला|चल|ड्राइव)")
+
     // ---- radio
     sealed interface Radio { data class Tune(val mhz: Float) : Radio; data class Station(val name: String) : Radio; data object On : Radio; data object Off : Radio; data object Next : Radio; data object Previous : Radio; data object Save : Radio }
     private val FM = re("\\b(?:fm|f m|radio|mega ?hertz|mhz|station)\\b|रेडियो|एफ ?एम|स्टेशन|मेगाहर्ट्ज")

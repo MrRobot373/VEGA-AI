@@ -20,6 +20,10 @@ interface Shell {
     fun media(action: String, value: Int?, query: String?): Boolean? = null
     /** What is playing, asked only when [samples] is false. */
     fun nowPlaying(): String? = null
+    /** A phone call is on. */
+    val inCall: Boolean get() = false
+    /** This is an answer to something the look itself has just asked or offered. */
+    fun answers(text: String): Boolean = false
     /** "Hey Gem" is always heard on this screen itself, also while online. */
     val offlineWake: Boolean get() = false
     fun volumeChanged(percent: Int) {}

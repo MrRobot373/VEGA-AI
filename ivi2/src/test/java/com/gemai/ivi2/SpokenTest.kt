@@ -122,7 +122,7 @@ class SpokenTest {
         at("wipers on low", Tab.CAR, Shot.WIPE) { ivi.carPage == Ivi.CarPage.WINDOWS }
         at("wipers on low", Tab.CAR, Shot.WIPE)
         say("wipers off")
-        at("fold the mirrors", Tab.CAR, Shot.HERO) { ivi.carPage == Ivi.CarPage.MORE && ivi.m.flag("foldMirrors") }
+        at("fold the mirrors", Tab.CAR, Shot.FRONT) { ivi.carPage == Ivi.CarPage.MORE && ivi.m.flag("foldMirrors") }
         at("turn on the cabin light", Tab.LIGHTS, Shot.CABIN) { ivi.lightsInside && ivi.cabinLight }
         at("turn on parking lights", Tab.LIGHTS, Shot.FRONT) { !ivi.lightsInside }
         at("find my car", Tab.CAR, Shot.FRONT) { ivi.flashing }

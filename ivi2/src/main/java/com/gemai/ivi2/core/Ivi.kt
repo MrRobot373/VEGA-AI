@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
 /** What the panel shows. The first seven are on the rail; the rest open from the app grid. */
 enum class Tab { CAR, CLIMATE, SEATS, LIGHTS, MEDIA, MAP, PHONE, APPS, MESSAGES, NOTES, MANUAL, STATUS, SETTINGS, WEB }
 /** Which picture of the car fills the screen. WR and WL are the driver's (right) and passenger's (left) windows. */
-enum class Shot { HERO, WR, WL, TOP, REAR, FRONT, CABIN, SEAT, SEATP, WIPE, SIDE, SIDEP }
+enum class Shot { HERO, WR, WL, TOP, REAR, FRONT, CABIN, SEAT, SEATP, WIPE, SIDE, SIDEP, BONNET, FUEL, GLOVE, BELTS }
 
 enum class From { TUBE, APP, LOCAL, NONE }
 data class Now(val from: From, val source: String, val title: String, val artist: String, val playing: Boolean, val pos: Float, val length: Float, val art: ImageBitmap?)
@@ -73,6 +73,18 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     val micTest = MicTest(this)
     val radio by lazy { Radio(this) }
     val people by lazy { People(this) }
+    /** Gem's own eye on the car, and what it does with several things at once. */
+    val watch = Watch(this)
+    val scenes = Scenes(this)
+    /** The speed above which Gem says something. */
+    var limit: Int get() = words("limit").toIntOrNull() ?: 100; set(v) = keep("limit", v.coerceIn(40, 140).toString())
+    enum class Side { DRIVER, PASSENGER }
+    /** Whose side the voice came from; null when that isn't known. */
+    var speaker by mutableStateOf<Side?>(null); internal set
+    /** Bonnet and flap move only while parked; says so otherwise. */
+    fun shut(what: String): Boolean = m.car.parked.also { if (!it) tell("Park first, then the $what opens") }
+    /** Something on the screen listens or speaks that Gem must not talk into. */
+    val busy: Boolean get() = people.line != null || micTest.at != null || scenes.play == Scenes.Play.SHOW || scenes.play == Scenes.Play.ARRIVE
     /** The radio's page takes the place of the media page. */
     var radioOpen by mutableStateOf(false)
     var webWide by mutableStateOf(false)
@@ -139,7 +151,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     /** The lamps flash a few times: "find my car". */
     var flashing by mutableStateOf(false); private set
     private var flashJob: Job? = null
-    fun flash() { shot = Shot.FRONT; flashing = true; flashJob?.cancel(); flashJob = later(3600) { flashing = false } }
+    fun flash(show: Boolean = true) { if (show) shot = Shot.FRONT; flashing = true; flashJob?.cancel(); flashJob = later(3600) { flashing = false } }
     /** Driver and passenger each have their own temperature on the Climate page. */
     var twoZones by mutableStateOf(false)
     val zonesApart: Boolean get() = twoZones || m.car.climate.driverTemp != m.car.climate.passengerTemp
@@ -162,7 +174,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override val rightHandDrive get() = true
     override val samples get() = false
     override val offlineWake get() = true
-    override fun setting(id: String): Any? = when (id) { "moodLevel" -> (moodLevel * 100).roundToInt(); "plainScreen" -> true; "profile" -> people.current ?: "Driver 1"; else -> null }
+    override fun setting(id: String): Any? = when (id) { "moodLevel" -> (moodLevel * 100).roundToInt(); "plainScreen" -> true; "bargeIn" -> option("bargeIn", true); "profile" -> people.current ?: "Driver 1"; else -> null }
     override fun changeSetting(id: String, value: Any): Boolean = if (id == "profile") people.use(value.toString()) else (id == "moodLevel" && value is Int).also { if (it) moodLevel = (value as Int) / 100f }
     override fun line(text: String): Boolean { tell(text); return true }
 
@@ -171,6 +183,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         Contacts.samples = false
         m = Cockpit(app)
         m.shell = this
+        m.vehicle.extras = setOf("bonnet", "fuel_flap", "turn")
+        m.voice.speaks = if (words("lang") == "HI") com.gemai.gemvoice.nlu.Lang.HI else com.gemai.gemvoice.nlu.Lang.EN
         Calls.attach(this)
         UnitPhone.attach(this)
         m.playing = false           // the shared player starts with the primary look's sample song "on"
@@ -195,7 +209,9 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         Frame(this).watch(scope)
         music.watch(scope)
         link.start(scope)
-        run { while (true) { delay(12_000); people.keep() } }
+        run { while (true) { delay(12_000); people.keep(); m.voice.speaks.name.let { if (it != words("lang")) keep("lang", it) } } }
+        run { delay(4000); while (true) { delay(350); watch.look() } }
+        run { var was = m.vehicle.state.value; m.vehicle.state.collect { now -> val b = was; was = now; if (b.body.locked != now.body.locked || b.comfort.occupied[0] != now.comfort.occupied[0] || b.speedKmh > 0 != now.speedKmh > 0 || b.gear != now.gear) scenes.moved(b, now) } }
         // The unit sleeps with the car: when it wakes after a while, somebody has got in.
         ContextCompat.registerReceiver(app, object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { val at = android.os.SystemClock.elapsedRealtime()
             if (i.action == Intent.ACTION_SCREEN_OFF) { offAt = at; people.keep() } else if (offAt > 0 && at - offAt > 180_000) { people.left(); welcomedAt = Long.MIN_VALUE / 2; greet() } } }, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) }, ContextCompat.RECEIVER_EXPORTED)
@@ -221,6 +237,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     fun carShot(c: CarState = m.car): Shot = when {
         c.body.doorsOpen || c.body.sunroofOpen -> Shot.TOP
         c.body.trunkOpen -> Shot.REAR
+        c.body.bonnetOpen -> Shot.BONNET
+        c.body.fuelFlapOpen -> Shot.FUEL
         c.windows.fl > 0 || c.windows.rr > 0 -> Shot.WR
         c.windows.fr > 0 || c.windows.rl > 0 -> Shot.WL
         c.wipers.mode != com.gemai.gemcar.WiperMode.OFF -> Shot.WIPE
@@ -253,7 +271,18 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     }
 
     /** Anything the driver touches cancels Gem's own "go back to where you were". */
-    fun touched() { settleJob?.cancel(); before = null; shown = null; closeSoon?.cancel() }
+    fun touched() { touchedAt = android.os.SystemClock.elapsedRealtime(); settleJob?.cancel(); before = null; shown = null; closeSoon?.cancel() }
+
+    /** When the driver last touched the screen or spoke to Gem. */
+    internal var touchedAt = 0L
+
+    /** Shows something on the car for a moment, then goes back to what was there. */
+    fun glance(s: Shot, ms: Long) {
+        if (s == shot && tab == Tab.CAR) return
+        if (before == null) before = here()
+        if (tab == Tab.MEDIA || tab == Tab.WEB || tab == Tab.MAP) { if (tube.onScreen && tube.playing && s != Shot.BELTS) { before = null; return }; tab = Tab.CAR }
+        shot = s; shown = here(); settle(ms)
+    }
 
     /** Starts typing something ("contact", "tube", "place", "home", …) on this app's own screen, where there is a keyboard. */
     fun type(what: String) { touched(); if (!visible) back(tab, really = true); typing = what }
@@ -327,11 +356,13 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override fun hangUp(): Boolean = Calls.end()
     override fun recentCalls(): List<Pair<String, Boolean>> = Calls.recent.map { it.name to (it.kind != PastCall.Kind.OUT) }
 
+    override val inCall get() = Calls.live.isNotEmpty()
+    override fun answers(text: String) = watch.waitsFor(text) || scenes.knows(text)
     /** While the phone rings, a plain "yes" or "no" is about the call. */
     override fun intercept(text: String): Reply? {
         heard()
         val t = text.lowercase().trim(' ', '.', '!', '?', '।')
-        if (Calls.ringing == null) return people.answer(text) ?: aboutRadio(text) ?: aboutWeb(text) ?: aboutVideo(t)
+        if (Calls.ringing == null) return (watch.answer(text) ?: scenes.answer(text))?.also { m.syncCar(); show(it) } ?: people.answer(text) ?: aboutRadio(text) ?: aboutWeb(text) ?: aboutVideo(t)
         return when {
             NO.containsMatchIn(t) -> { Calls.end(Calls.ringing?.id); Reply("Declined.", "कॉल काट दी।", kind = Kind.ACTION, intent = "ivi.reject") }
             YES.containsMatchIn(t) -> { Calls.answer(); Reply("Connecting.", "जोड़ रही हूँ।", kind = Kind.ACTION, intent = "ivi.answer") }
@@ -382,7 +413,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         val t = java.time.LocalDateTime.now(); val today = m.events.firstOrNull { e -> java.time.Instant.ofEpochMilli(e.begin).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().let { it.isAfter(t) && it.toLocalDate() == t.toLocalDate() } }.takeIf { !people.valet }
         val first = today?.let { "${it.title} at ${java.time.Instant.ofEpochMilli(it.begin).atZone(java.time.ZoneId.systemDefault()).format(java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH))}" }
         val w = Welcome.words(brand, people.current?.takeIf { it != People.GUEST && it != People.VALET }, t.toLocalDate(), t.toLocalTime(), m.car.energy.batteryPct <= 12, first)
-        welcome = w; later(5200) { if (welcome === w) welcome = null }
+        if (option("welcomeCar", true) && m.car.parked && visible) scenes.arrive(w.top, w.main) else { welcome = w; later(5200) { if (welcome === w) welcome = null } }
         later(if (now) 300 else 1200) { m.voice.announce(w.en, w.hi, listenAfter = people.needsVoice && micAllowed(), soft = true) }
     }
     fun welcomed() { welcome = null }
@@ -406,7 +437,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     // ------------------------------------------------------------------ voice: show what changed
 
     private var carBefore: CarState? = null
-    private fun heard() { carBefore = m.vehicle.state.value; settleJob?.cancel() }
+    private fun heard() { touchedAt = android.os.SystemClock.elapsedRealtime(); carBefore = m.vehicle.state.value; settleJob?.cancel() }
 
     override fun show(r: Reply): Boolean {
         val now = m.vehicle.state.value
@@ -432,7 +463,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             .let { (if (r.kind == Kind.UNSUPPORTED) null else place(r.intent, now, moved != null)) ?: it }
         if (to == null) { if (s == "call") tab = Tab.PHONE; return true }
         if (moved != null) when (moved.first) {
-            Tab.CAR -> carPage = if (moved.second == Shot.WIPE || moved.second == Shot.WR || moved.second == Shot.WL) CarPage.WINDOWS else CarPage.DOORS
+            Tab.CAR -> carPage = if (moved.second == Shot.WIPE || moved.second == Shot.WR || moved.second == Shot.WL) CarPage.WINDOWS else if (moved.second == Shot.BONNET || moved.second == Shot.FUEL) CarPage.MORE else CarPage.DOORS
             Tab.LIGHTS -> lightsInside = moved.second == Shot.CABIN
             else -> Unit
         }
@@ -449,8 +480,12 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         when {
             i.startsWith("window.") -> carPage = CarPage.WINDOWS
             i.startsWith("wiper.") || i.startsWith("washer.") && i != "washer.level.get" -> { carPage = CarPage.WINDOWS; return Tab.CAR to Shot.WIPE }
-            i.startsWith("body.window_lock") || i.startsWith("body.walkaway") || i.startsWith("body.glovebox") -> { carPage = CarPage.MORE; return Tab.CAR to if ("glovebox" in i) Shot.CABIN else Shot.HERO }
-            i.startsWith("mirror.fold") || i.startsWith("mirror.unfold") || i == "mirror.status.get" || i.startsWith("security.carwash") || i.startsWith("security.alarm") -> { carPage = CarPage.MORE; return Tab.CAR to Shot.HERO }
+            i.startsWith("body.window_lock") || i.startsWith("body.walkaway") || i.startsWith("body.glovebox") -> { carPage = CarPage.MORE; return Tab.CAR to if ("glovebox" in i) Shot.GLOVE else Shot.HERO }
+            i.startsWith("body.hood") || i.startsWith("body.frunk") -> { carPage = CarPage.MORE; return Tab.CAR to Shot.BONNET }
+            i.startsWith("body.fuel_flap") -> { carPage = CarPage.MORE; return Tab.CAR to Shot.FUEL }
+            i.startsWith("status.seatbelt") || i.startsWith("status.occupancy") -> return Tab.STATUS to Shot.BELTS
+            i.startsWith("status.tpms") -> return Tab.STATUS to Shot.TOP
+            i.startsWith("mirror.fold") || i.startsWith("mirror.unfold") || i == "mirror.status.get" || i.startsWith("security.carwash") || i.startsWith("security.alarm") -> { carPage = CarPage.MORE; return Tab.CAR to if (i.startsWith("mirror")) Shot.FRONT else Shot.HERO }
             i == "body.flash" || i == "body.locate" -> { carPage = CarPage.MORE; flash(); return Tab.CAR to Shot.FRONT }
             i.startsWith("body.") -> carPage = CarPage.DOORS
             i.startsWith("cabin.light.") || i.startsWith("cabin.color") || i.startsWith("cabin.brightness") || i.startsWith("cabin.theme") -> { lightsInside = true; return Tab.LIGHTS to Shot.CABIN }
@@ -654,6 +689,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         fun moved(a: CarState, b: CarState, open: Shot, now: Shot): Pair<Tab, Shot>? {
             if (a.body.openDoors != b.body.openDoors) return Tab.CAR to Shot.TOP
             if (a.body.trunkOpen != b.body.trunkOpen) return Tab.CAR to Shot.REAR
+            if (a.body.bonnetOpen != b.body.bonnetOpen) return Tab.CAR to Shot.BONNET
+            if (a.body.fuelFlapOpen != b.body.fuelFlapOpen) return Tab.CAR to Shot.FUEL
             if (a.windows != b.windows) {
                 val w = WindowPos.entries.filter { a.windows.of(it) != b.windows.of(it) }
                 val right = w.any { it == WindowPos.FRONT_LEFT || it == WindowPos.REAR_RIGHT }
@@ -669,7 +706,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             if (ca.heatPassenger != cb.heatPassenger || ca.ventPassenger != cb.ventPassenger) return Tab.SEATS to Shot.SEATP
             if (ca.heatDriver != cb.heatDriver || ca.ventDriver != cb.ventDriver || ca.heatRear != cb.heatRear) return Tab.SEATS to Shot.SEAT
             if (ca.steeringHeat != cb.steeringHeat) return Tab.CLIMATE to Shot.CABIN
-            if (a.climate != b.climate || ca.auto != cb.auto || ca.maxAc != cb.maxAc || ca.airFace != cb.airFace || ca.airFeet != cb.airFeet || ca.airWindshield != cb.airWindshield || ca.tempSync != cb.tempSync) return Tab.CLIMATE to Shot.CABIN
+            if (a.climate != b.climate || ca.auto != cb.auto || ca.maxAc != cb.maxAc || ca.airFace != cb.airFace || ca.airFeet != cb.airFeet || ca.airWindshield != cb.airWindshield || ca.tempSync != cb.tempSync) return Tab.CLIMATE to if (!a.climate.rearDefrost && b.climate.rearDefrost && !b.climate.frontDefrost && b.weather.fogRear > .05f) Shot.REAR else Shot.CABIN
             if (a.body.locked != b.body.locked || a.childLock != b.childLock) return Tab.CAR to open
             return null
         }

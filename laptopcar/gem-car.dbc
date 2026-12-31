@@ -40,6 +40,8 @@ BO_ 704 Openings: 8 SCREEN
  SG_ Frunk : 2|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ ChargePort : 3|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ Glovebox : 4|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ Bonnet : 5|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ FuelFlap : 6|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -99,6 +101,7 @@ BO_ 544 Lights: 8 SCREEN
  SG_ FogFront : 10|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ FogRear : 11|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
  SG_ DomeLight : 12|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ TurnSignal : 16|8@1+ (1.0,0.0) [0.0|2.0] "" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -160,6 +163,8 @@ BO_ 1728 OpeningsReport: 8 CAR
  SG_ Frunk : 2|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ ChargePort : 3|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ Glovebox : 4|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Bonnet : 5|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ FuelFlap : 6|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -219,6 +224,7 @@ BO_ 1568 LightsReport: 8 CAR
  SG_ FogFront : 10|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ FogRear : 11|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
  SG_ DomeLight : 12|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ TurnSignal : 16|8@1+ (1.0,0.0) [0.0|2.0] "" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -259,6 +265,44 @@ BO_ 1552 DrivingReport: 8 CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
+BO_ 1554 TripReport: 8 CAR
+ SG_ TripKm : 0|8@1+ (1.0,0.0) [0.0|255.0] "km" SCREEN
+ SG_ TripTime : 8|8@1+ (2.0,0.0) [0.0|510.0] "min" SCREEN
+ SG_ SinceBreak : 16|8@1+ (2.0,0.0) [0.0|510.0] "min" SCREEN
+ SG_ TopSpeed : 24|8@1+ (1.0,0.0) [0.0|255.0] "km/h" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1556 SeatedReport: 8 CAR
+ SG_ SeatedDriver : 0|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ SeatedPassenger : 1|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ SeatedRearLeft : 2|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ SeatedRearMiddle : 3|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ SeatedRearRight : 4|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ BeltDriver : 8|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ BeltPassenger : 9|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ BeltRearLeft : 10|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ BeltRearMiddle : 11|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ BeltRearRight : 12|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ Rider : 16|8@1+ (1.0,0.0) [0.0|2.0] "" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1558 WeatherReport: 8 CAR
+ SG_ Rain : 0|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
+ SG_ MistFront : 8|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ MistRear : 16|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1560 TyresReport: 8 CAR
+ SG_ TyreFrontLeft : 0|8@1+ (0.019999999552965164,0.0) [0.0|5.099999904632568] "bar" SCREEN
+ SG_ TyreFrontRight : 8|8@1+ (0.019999999552965164,0.0) [0.0|5.099999904632568] "bar" SCREEN
+ SG_ TyreRearLeft : 16|8@1+ (0.019999999552965164,0.0) [0.0|5.099999904632568] "bar" SCREEN
+ SG_ TyreRearRight : 24|8@1+ (0.019999999552965164,0.0) [0.0|5.099999904632568] "bar" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
 VAL_ 256 Car 5 "GMS SV HEV" 4 "GMS SV EV" 3 "GMS HT PET" 2 "GMS GT PET" 1 "GMS SE EV" 0 "GMS SE PET" ;
 VAL_ 688 DoorDriver 1 "open" 0 "closed" ;
 VAL_ 688 DoorPassenger 1 "open" 0 "closed" ;
@@ -272,6 +316,8 @@ VAL_ 704 Sunroof 1 "open" 0 "closed" ;
 VAL_ 704 Frunk 1 "open" 0 "closed" ;
 VAL_ 704 ChargePort 1 "open" 0 "closed" ;
 VAL_ 704 Glovebox 1 "open" 0 "closed" ;
+VAL_ 704 Bonnet 1 "open" 0 "closed" ;
+VAL_ 704 FuelFlap 1 "open" 0 "closed" ;
 VAL_ 736 Charging 1 "on" 0 "off" ;
 VAL_ 784 ClimateOn 1 "on" 0 "off" ;
 VAL_ 784 AC 1 "on" 0 "off" ;
@@ -290,6 +336,7 @@ VAL_ 544 Hazard 1 "on" 0 "off" ;
 VAL_ 544 FogFront 1 "on" 0 "off" ;
 VAL_ 544 FogRear 1 "on" 0 "off" ;
 VAL_ 544 DomeLight 1 "on" 0 "off" ;
+VAL_ 544 TurnSignal 2 "right" 1 "left" 0 "off" ;
 VAL_ 720 MirrorsFolded 1 "folded" 0 "unfolded" ;
 VAL_ 560 MoodOn 1 "on" 0 "off" ;
 VAL_ 560 MoodTwo 1 "on" 0 "off" ;
@@ -307,6 +354,8 @@ VAL_ 1728 Sunroof 1 "open" 0 "closed" ;
 VAL_ 1728 Frunk 1 "open" 0 "closed" ;
 VAL_ 1728 ChargePort 1 "open" 0 "closed" ;
 VAL_ 1728 Glovebox 1 "open" 0 "closed" ;
+VAL_ 1728 Bonnet 1 "open" 0 "closed" ;
+VAL_ 1728 FuelFlap 1 "open" 0 "closed" ;
 VAL_ 1760 Charging 1 "on" 0 "off" ;
 VAL_ 1808 ClimateOn 1 "on" 0 "off" ;
 VAL_ 1808 AC 1 "on" 0 "off" ;
@@ -325,9 +374,22 @@ VAL_ 1568 Hazard 1 "on" 0 "off" ;
 VAL_ 1568 FogFront 1 "on" 0 "off" ;
 VAL_ 1568 FogRear 1 "on" 0 "off" ;
 VAL_ 1568 DomeLight 1 "on" 0 "off" ;
+VAL_ 1568 TurnSignal 2 "right" 1 "left" 0 "off" ;
 VAL_ 1744 MirrorsFolded 1 "folded" 0 "unfolded" ;
 VAL_ 1584 MoodOn 1 "on" 0 "off" ;
 VAL_ 1584 MoodTwo 1 "on" 0 "off" ;
 VAL_ 1584 MoodFlow 1 "on" 0 "off" ;
 VAL_ 1600 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;
 VAL_ 1552 Gear 3 "D" 2 "N" 1 "R" 0 "P" ;
+VAL_ 1556 SeatedDriver 1 "taken" 0 "empty" ;
+VAL_ 1556 SeatedPassenger 1 "taken" 0 "empty" ;
+VAL_ 1556 SeatedRearLeft 1 "taken" 0 "empty" ;
+VAL_ 1556 SeatedRearMiddle 1 "taken" 0 "empty" ;
+VAL_ 1556 SeatedRearRight 1 "taken" 0 "empty" ;
+VAL_ 1556 BeltDriver 1 "fastened" 0 "open" ;
+VAL_ 1556 BeltPassenger 1 "fastened" 0 "open" ;
+VAL_ 1556 BeltRearLeft 1 "fastened" 0 "open" ;
+VAL_ 1556 BeltRearMiddle 1 "fastened" 0 "open" ;
+VAL_ 1556 BeltRearRight 1 "fastened" 0 "open" ;
+VAL_ 1556 Rider 2 "pet" 1 "child" 0 "none" ;
+VAL_ 1558 Rain 3 "heavy" 2 "steady" 1 "light" 0 "none" ;

@@ -257,7 +257,19 @@ class SpeechInput(private val context: Context) {
         _level.value = 0f
     }
 
-    fun markSpeaking(on: Boolean) { if (on) { stop(); _state.value = MicState.SPEAKING } else if (_state.value == MicState.SPEAKING) _state.value = MicState.IDLE }
+    /** While Gem speaks: [spoke] as soon as the driver talks over it, [heard] with what they said (null: nothing one could understand). */
+    fun watchFor(guard: EchoGuard, spoke: () -> Unit, heard: (OfflineEar.Heard?) -> Unit) {
+        if (!offline.ready || _state.value != MicState.SPEAKING) return
+        Thread({
+            var talked = false
+            val h = runCatching { offline.interruption(guard, judge) { talked = true; main.post { if (_state.value == MicState.SPEAKING) spoke() } } }.onFailure { android.util.Log.w(OfflineEar.TAG, "listening over Gem failed", it) }.getOrNull()
+            if (!talked) return@Thread
+            h?.pcm?.let { p -> if (h.text.isNotBlank()) runCatching { onVoice(h.text, p) } }
+            main.post { if (h != null) { lastHeard = h; fromOffline = true; lastEar = h.ear; lastAlternatives = h.alternatives }; heard(h) }
+        }, "gem-ear-over").start()
+    }
+
+    fun markSpeaking(on: Boolean) { if (on) { stop(); _state.value = MicState.SPEAKING } else if (_state.value == MicState.SPEAKING) { offline.stop(); _state.value = MicState.IDLE } }
     fun markProcessing() { _state.value = MicState.PROCESSING }
     fun markNoPermission() { _state.value = MicState.NO_PERMISSION }
 
@@ -392,13 +404,29 @@ class SpeechOutput(context: Context) {
 
     init {
         tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?) { _speaking.value = true }
+            override fun onStart(utteranceId: String?) { _speaking.value = true; if (utteranceId == current) { from = android.os.SystemClock.elapsedRealtime(); guard?.begin() } }
+            override fun onBeginSynthesis(utteranceId: String?, sampleRateInHz: Int, audioFormat: Int, channelCount: Int) { rateHz = if (audioFormat == android.media.AudioFormat.ENCODING_PCM_16BIT) sampleRateInHz else 0; channels = channelCount.coerceAtLeast(1) }
+            override fun onAudioAvailable(utteranceId: String?, audio: ByteArray?) {
+                val g = guard ?: return; if (audio == null || rateHz == 0 || utteranceId != current) return
+                val s = java.nio.ByteBuffer.wrap(audio).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer(); val a = ShortArray(s.remaining()); s.get(a); made += a.size / channels; g.own(a, a.size, rateHz, channels)
+            }
             override fun onDone(utteranceId: String?) { if (utteranceId == current) finished() }
-            override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) { if (utteranceId == current) onWord(end - start) }
+            override fun onRangeStart(utteranceId: String?, start: Int, end: Int, frame: Int) { if (utteranceId == current) { letter = start; onWord(end - start) } }
             @Deprecated("Deprecated in Java") override fun onError(utteranceId: String?) { if (utteranceId == current) finished() }
         })
     }
 
+    /** Learns what Gem sounds like from the speech engine's own sound; null when nobody may interrupt. */
+    var guard: EchoGuard? = null
+    @Volatile private var rateHz = 0; @Volatile private var channels = 1; @Volatile private var made = 0L; @Volatile private var from = 0L; @Volatile private var letter = 0
+    val gaveSound get() = made > 0
+    private var saying = ""; private var tongue = Lang.EN
+    /** Falls silent; gives back what is still unsaid, from the sentence it was in. */
+    fun pause(): Pair<String, Lang> {
+        // Where Gem has come to: told word by word by some speech engines, else guessed from the time.
+        val at = if (letter > 0) letter else if (made > 0 && rateHz > 0) (saying.length * ((android.os.SystemClock.elapsedRealtime() - from) / 1000f * rateHz / made).coerceIn(0f, 1f)).toInt() else 0
+        val r = EchoGuard.rest(saying, at) to tongue; current = null; runCatching { tts.stop() }; _speaking.value = false; return r
+    }
     private fun finished() { current = null; _speaking.value = false; audio.end(); onDone() }
 
     fun speak(text: String, lang: Lang) {
@@ -408,7 +436,7 @@ class SpeechOutput(context: Context) {
         tts.setSpeechRate(rate)
         audio.begin()
         val id = "gem-" + System.nanoTime()
-        current = id
+        current = id; saying = text; tongue = lang; letter = 0; made = 0; guard?.reset()
         if (audio.bluetoothOut()) {
             tts.playSilentUtterance(AssistantAudio.LEAD_IN_MS, TextToSpeech.QUEUE_FLUSH, "$id-lead")
             tts.speak(text, TextToSpeech.QUEUE_ADD, null, id)
