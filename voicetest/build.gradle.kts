@@ -19,8 +19,8 @@ android {
     }
     sourceSets["main"].java.srcDir(layout.buildDirectory.dir("shared/java"))
     sourceSets["main"].res.srcDir(layout.buildDirectory.dir("shared/res"))
-    sourceSets["main"].assets.srcDirs("../app/ear/assets", "tiny/assets", layout.buildDirectory.dir("shared/assets"))
-    sourceSets["main"].jniLibs.srcDir("tiny/jniLibs")
+    sourceSets["main"].assets.srcDirs("../app/ear/assets", "../app/ear/compare", "tiny/assets", layout.buildDirectory.dir("shared/assets"))
+    sourceSets["main"].jniLibs.srcDir("../app/ear/jniLibs")
     packaging { jniLibs { excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so") } }
     buildTypes { release { isMinifyEnabled = false } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
@@ -40,8 +40,8 @@ dependencies {
     testImplementation("org.json:json:20240303")
 }
 
-// Gem's own listening code, the manuals and the fonts, as the apps have them.
-val sharedJava by tasks.registering(Sync::class) { from("../app/src/main/java") { include("com/gemai/demoui/voice/OfflineEar.kt") }; into(layout.buildDirectory.dir("shared/java")) }
+// The TinyASR bridge, the manuals and the fonts, as the apps have them.
+val sharedJava by tasks.registering(Sync::class) { from("../app/src/main/java") { include("com/gemai/demoui/voice/Tiny.kt") }; into(layout.buildDirectory.dir("shared/java")) }
 val sharedRes by tasks.registering(Sync::class) { from("../ivi2/src/main/res") { include("font/*") }; into(layout.buildDirectory.dir("shared/res")) }
 val sharedAssets by tasks.registering(Sync::class) { from("../app/src/main/assets") { include("vehicles/*/manual.txt") }; into(layout.buildDirectory.dir("shared/assets")) }
 tasks.named("preBuild") { dependsOn(sharedJava, sharedRes, sharedAssets) }

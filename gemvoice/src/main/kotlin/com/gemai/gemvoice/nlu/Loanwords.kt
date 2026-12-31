@@ -54,6 +54,14 @@ object Loanwords {
         for ((en, deva) in RAW) for (d in deva.split('|')) put(Text.fold(d), en)
     }
 
+    private val DEVA: Map<String, String> by lazy { buildMap { for ((en, d) in RAW) if (en !in LATIN_ONLY) putIfAbsent(en, d.substringBefore('|')); put("charge", "चार्ज"); put("phone", "फोन"); put("dashboard", "डैशबोर्ड"); put("ac", "एसी"); put("late", "लेट"); put("airport", "एयरपोर्ट"); put("gate", "गेट") } }
+    private val LATIN_ONLY = setOf("the", "to", "it", "my", "your", "you", "are", "how", "that", "and", "with", "me", "go", "way")
+    /** A Hindi sentence with English words in English letters ("पीछे की seat गरम करो"), in one script: "पीछे की सीट गरम करो". An English sentence stays. */
+    fun oneScript(text: String): String {
+        val w = text.split(' '); val hindi = w.count(Text::hasDevanagari); if (hindi == 0 || hindi * 2 < w.size - w.count { x -> x.any(Char::isDigit) }) return text
+        return w.joinToString(" ") { x -> if (Text.hasDevanagari(x)) x else DEVA[x.lowercase()] ?: x }
+    }
+
     /**
      * Replaces English loanwords written in Devanagari with the English word. Returns the new text and whether the
      * sentence was really English (most of its Devanagari words were loanwords), so Gem can reply in English.

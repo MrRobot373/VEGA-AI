@@ -12,14 +12,16 @@ android {
         applicationId = "com.gemai.demoui"
         minSdk = 28
         targetSdk = 35
-        versionCode = 6
-        versionName = "1.3.2"
+        versionCode = 7
+        versionName = "1.4.0"
         // Head units are ARM: leaving out the x86 copies keeps the APK lean (the speech engine alone is 60 MB per ABI).
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
-    // The offline ear (sherpa-onnx + IndicConformer, Shruti and Parakeet) comes from fetch_ear.sh, not from git.
+    // The offline ear (sherpa-onnx + IndicConformer, and TinyASR) comes from fetch_ear.sh and fetch_tiny.sh, not from git.
     sourceSets["main"].assets.srcDir("ear/assets")
+    sourceSets["main"].jniLibs.srcDir("ear/jniLibs")
+    androidResources { noCompress += "tzf"; noCompress += "bin" }
     // The speech models are compressed (75 MB less to download); they are unpacked once, in the background, at start.
     // The speech engine's C and C++ interfaces aren't used from Kotlin.
     packaging { jniLibs { excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so") } }
@@ -81,6 +83,6 @@ dependencies {
 val fetchEar by tasks.registering(Exec::class) {
     workingDir = projectDir
     commandLine("bash", "fetch_ear.sh")
-    onlyIf { !file("ear/libs/sherpa-onnx-2.0.4.aar").exists() || !file("ear/assets/ear/hi/model.int8.onnx").exists() || !file("ear/assets/ear/mix/cached_decode.onnx").exists() || !file("ear/assets/ear/en/encoder.int8.onnx").exists() }
+    onlyIf { !file("ear/libs/sherpa-onnx-2.0.4.aar").exists() || !file("ear/assets/ear/hi/model.int8.onnx").exists() }
 }
 tasks.named("preBuild") { dependsOn(fetchEar) }

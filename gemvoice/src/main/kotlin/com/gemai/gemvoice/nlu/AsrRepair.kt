@@ -59,8 +59,30 @@ object AsrRepair {
     private val USB = Regex("(?<=^|\\s)यू ?एस ?बी(?=\\s|$)")
     private fun runs(t: String): String = if (SOMEONES_WORDS.containsMatchIn(t)) t else RUNS_NOT_GOES_LATIN.replace(RUNS_NOT_GOES.replace(PLEASE.replace(USB.replace(t, "यूएसबी"), "प्लीज़"), "$1 चलाओ"), "$1 chalao")
 
+    /** A song that is to be saved is a song to be played: "गाना बचाओ" must never be a cry for help. */
+    private val PLAYS_NOT_SAVES = Regex("(?<=^|\\s)((?:गान[ेाोे]|गीत|भजन|सॉन्ग|सोंग|संगीत|म्यूज़?िक|प्लेलिस्ट|रेडियो|gaan[aeo]|gan[ae]|geet|bhajan|songs?|music|playlist|radio)(?: को)?) (बचाओ|बचा दो|बचाना|bachao|bacha do)(?=\\s|[.!।]|$)", RegexOption.IGNORE_CASE)
+    /** What a recogniser makes of a few car words again and again. Only where the words around leave no doubt. */
+    private val MISHEARD = listOf(
+        Regex("(?<=^|\\s)(?:हज़?ार|नज़?ार)(?= (?:चालू|बंद|ऑन|ऑफ|लाइट|लगा|जला|on|off))") to "हैजर्ड",
+        Regex("\\bfog ?(?:lat|late|let|lite|lied|lide|lad)\\b", RegexOption.IGNORE_CASE) to "fog light",
+        Regex("(?<=^|\\s)(?:फॉग|फ़ॉग|फोग|बॉक|बॉग) ?(?:लेट|लाइड|लेड|लाईट)(?=\\s|$)") to "फॉग लाइट",
+        Regex("(?<= (?:चालू|बंद|ऑन|ऑफ|कम|तेज|तेज़)) करोड़(?=\\s*$)") to " करो",
+        Regex("(?<= )भ[जज़]ो(?=\\s|$)") to "भेजो", Regex("(?<=(?:गाना|गाने|गीत|भजन)) चला$") to " चलाओ", Regex("शुभरात्रि") to "शुभ रात्रि", Regex("(?<=^|\\s)बाई (?=(?:वाली |तरफ |साइड )?(?:खिड़की|विंडो|दरवाज|सीट))") to "बाईं ",
+        Regex("\\bchildlock\\b", RegexOption.IGNORE_CASE) to "child lock", Regex("\\bcharge point (?=खुल|बंद|खोल|khul|khol|band|open|close)", RegexOption.IGNORE_CASE) to "charge port ",
+        Regex("\\b(?:til|tel|tale|tell) ?gate\\b", RegexOption.IGNORE_CASE) to "tailgate", Regex("\\bvipers?\\b", RegexOption.IGNORE_CASE) to "wipers")
+    private val STOPS = Regex("[,;?!।]+|\\.+(?=\\s|$)|(?<=\\p{L}):(?=\\s)")
+
+    /** The words of a recogniser that runs on the unit as Gem reads them best: without its punctuation, in one script, the known slips put right. */
+    fun heard(text: String): String {
+        var t = STOPS.replace(text, " ").replace(Regex("\\s+"), " ").trim()
+        for ((r, w) in MISHEARD) t = r.replace(t, w)
+        // Now and then it writes the sentence twice.
+        val w = t.split(' '); if (w.size >= 6 && w.size % 2 == 0 && w.take(w.size / 2).map(String::lowercase) == w.drop(w.size / 2).map(String::lowercase)) t = w.take(w.size / 2).joinToString(" ")
+        return Loanwords.oneScript(t)
+    }
+
     fun fix(text0: String): String {
-        val text = if (enabled) runs(text0) else text0
+        val text = if (enabled) runs(PLAYS_NOT_SAVES.replace(text0.replace("बायीं", "बाईं").replace("दायीं", "दाईं")) { m -> m.groupValues[1] + if (Text.hasDevanagari(m.groupValues[2])) " बजाओ" else " bajao" }) else text0
         if (!enabled || !Text.hasDevanagari(text)) return text
         // Only repaired words change; everything else (case, punctuation, a message's own words) stays as said.
         val w = PASSENGER_SIDE.replace(text.trim(), "$1पैसेंजर $2").split(Regex("\\s+")).toMutableList()

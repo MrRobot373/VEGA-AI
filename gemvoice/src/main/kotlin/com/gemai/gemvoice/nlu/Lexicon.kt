@@ -125,7 +125,7 @@ object Lexicon {
     /** Colours resolved to a hex palette (Settings may restrict). */
     val COLORS: Map<String, String> = buildMap {
         fun add(hex: String, vararg names: String) { names.forEach { this[Text.fold(it)] = hex } }
-        add("#3D7BFF", "blue", "neela", "neeli", "nila", "नीला", "नीली", "निला")
+        add("#3D7BFF", "blue", "neela", "neeli", "nila", "नीला", "नीली", "नीले", "निला")
         add("#FF3B3B", "red", "laal", "lal", "लाल")
         add("#2ECC71", "green", "hara", "hari", "हरा", "हरी")
         add("#9B59B6", "purple", "violet", "baingani", "jamuni", "बैंगनी", "जामुनी")

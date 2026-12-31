@@ -3,33 +3,11 @@ package com.gemai.voicetest
 import android.content.Context
 import android.os.SystemClock
 import com.gemai.demoui.voice.OfflineEar
+import com.gemai.demoui.voice.Tiny
 import com.gemai.gemvoice.Wake
 import com.gemai.gemvoice.nlu.AsrRepair
 import com.gemai.gemvoice.nlu.DevaEnglish
-import org.json.JSONArray
 import java.io.File
-import java.util.concurrent.Callable
-import java.util.concurrent.Executors
-
-/** One TinyASR model on its own thread, kept on the fast cores. */
-class Tiny(model: File, vad: File, private val lang: String) {
-    private val thread = Executors.newSingleThreadExecutor { r -> Thread(r, "tiny-$lang") }
-    private val handle: Long = thread.submit(Callable { val big = pin(); open(model.path, vad.path, if (big in 1..2) 1 else 2) }).get()
-    /** The words, and how long it took (ms). */
-    fun hear(pcm: FloatArray) = thread.submit(Callable {
-        val t = SystemClock.elapsedRealtime()
-        val x = FloatArray(pcm.size + 2 * HUSH).also { pcm.copyInto(it, HUSH) }
-        val text = String(words(handle, x, lang), Charsets.UTF_8).lines().filter { it.isNotBlank() }.flatMap { l -> JSONArray(l).let { a -> List(a.length()) { a.getJSONObject(it).getString("text").trim() } } }.joinToString(" ")
-        text to SystemClock.elapsedRealtime() - t
-    })!!
-    companion object {
-        init { System.loadLibrary("tinyjni") }
-        private const val HUSH = 8000   // half a second of silence around the words
-        @JvmStatic private external fun pin(): Int
-        @JvmStatic private external fun open(model: String, vad: String, threads: Int): Long
-        @JvmStatic private external fun words(handle: Long, pcm: FloatArray, lang: String): ByteArray
-    }
-}
 
 /** What one setup made of a recording; [woke]: whether it heard "Hey Gem" (null when that wasn't said). */
 data class Result(val hearing: Hearing, val ms: Long, val woke: Boolean?, val parts: Map<String, String>)

@@ -244,7 +244,7 @@ private val CREDITS = listOf(
     "Car model by geyges on Sketchfab, free standard licence.",
     "Icons from Lucide, ISC licence.",
     "Geist and Anek Devanagari typefaces, SIL Open Font Licence.",
-    "Speech recognition runs on this unit with sherpa-onnx (Apache 2.0) and the IndicConformer, Shruti and Parakeet models; noise removal by GTCRN (MIT); voice detection by Silero (MIT).",
+    "Speech recognition runs on this unit with TinyASR (Apache 2.0) and, behind it, sherpa-onnx (Apache 2.0) with AI4Bharat IndicConformer (MIT); noise removal by GTCRN (MIT); voice detection by Silero (MIT).",
     "Songs that come with the app: \"Indore\", \"Vadodora\" and \"Vadodora Chill Mix\" by Kevin MacLeod (incompetech.com), licensed under Creative Commons Attribution 4.0, creativecommons.org/licenses/by/4.0; volume evened out and files made smaller.",
     "\"Mangala\" sung by Veena Kinhal, and from FreePD: \"River Meditation\" by Jason Shaw, \"Meditating Beat\" and \"Connecting Rainbows\" by Kevin MacLeod, \"Be Chillin\" and \"Nomadic Sunset\" by Alexander Nakarada, \"A Waltz for Naseem\" by dogsounds, \"Romantic Inspiration\"; all given to the public domain (CC0).",
     "Videos play in YouTube's own player and belong to their owners. Maps and guidance by Google Maps.",

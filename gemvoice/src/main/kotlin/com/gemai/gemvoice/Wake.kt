@@ -25,7 +25,11 @@ object Wake {
 
     /** The command in what another recogniser made of a sentence that is known to begin with the name, however it spelled that. */
     fun command(heard: String): String = after(heard) ?: heard.replace(LOOSE, "")
-    private val LOOSE = Regex("^[\\s\\p{P}]*(?:hey|hi|he|hay|a|hello|ok|okay|है|हे|हाय|हैलो|ये|हेई|हई|आई)[,.]?\\s+(?:[gj]\\w{1,4}|[जगझ]\\S{0,4})[,.!]?\\s+", RegexOption.IGNORE_CASE)
+    private val LOOSE = Regex("^[\\s\\p{P}]*(?:(?:hey|hi|he|hay|a|they|the|hello|ok|okay|है|हे|हाय|हैलो|ये|हेई|हई|आई)[,.]?\\s+(?:[gj]\\w{1,4}|him|[जगझ]\\S{0,4})|h[aei]+y?[gj]\\w{1,3}|agent)[,.!]?(?:\\s+|$)", RegexOption.IGNORE_CASE)
+
+    /** The same for a recogniser that writes English: "Hey Jim, ...", "He Jam ...", "Hijem ...". Of 1,096 sentences without the name none begins like that. */
+    fun named(heard: String): String? = ENGLISH.find(heard)?.let { heard.substring(it.range.last + 1).trim(' ', ',', '.', '!', '?') }
+    private val ENGLISH = Regex("^[\\s\\p{P}]*(?:(?:hey|hay|he|hi|they|the|a|ok|okay|hello)[ ,.-]+(?:gems?|jem|jam|jim|jen|gym|gim|gen|james)|hi?e?[jg][aei]mm?|hijem|hegem|hejam)\\b", RegexOption.IGNORE_CASE)
 
     /** What was said after "Hey Gem" (blank when nothing was), or null when the name wasn't called. */
     fun after(heard: String): String? = (START.find(heard) ?: NOISY.find(heard))?.let { heard.substring(it.range.last + 1).trim(' ', ',', '.', '।', '!') }

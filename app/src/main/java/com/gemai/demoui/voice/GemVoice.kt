@@ -249,7 +249,6 @@ class GemVoice(private val m: Cockpit) {
         input.understood = { t -> brain.confident(t) }
         input.pick = { l -> brain.pick(l) }
         input.sense = { t -> brain.sense(t) }
-        input.weigh = { l, steady -> brain.weigh(l, steady) }
         input.tooShortToBeSure = { t -> brain.tooShortToBeSure(t) }
         input.expected = { expectedWords() }
         input.onVoice = { t, pcm -> m.shell?.heardVoice(t, pcm) }
@@ -415,8 +414,7 @@ class GemVoice(private val m: Cockpit) {
     private fun log(text: String, r: Reply, engineMs: Long) {
         if (text != lastSpoken) return
         val h = input.lastHeard?.takeIf { it.text == text }
-        val j = org.json.JSONObject().put("ear", input.lastEar).put("speech_ms", h?.speechMs ?: -1).put("wait_ms", h?.waitMs ?: -1).put("hindi_ms", h?.hindiMs ?: -1)
-            .put("others_ms", h?.othersMs ?: -1).put("alone", h?.alone == true).put("engine_ms", engineMs).put("early", input.lastWasEarly).put("kind", r.kind.name).put("intent", r.intent)
+        val j = org.json.JSONObject().put("ear", input.lastEar).put("speech_ms", h?.speechMs ?: -1).put("wait_ms", h?.waitMs ?: -1).put("read_ms", h?.readMs ?: -1).put("alone", h?.alone == true).put("engine_ms", engineMs).put("early", input.lastWasEarly).put("kind", r.kind.name).put("intent", r.intent)
         voiceLog.add(j, text, input.lastAlternatives, r.text, h?.pcm)
     }
 
@@ -517,7 +515,7 @@ class GemVoice(private val m: Cockpit) {
         input.offline.failed != null -> "Offline ear failed to load."
         !input.offline.ready -> "Offline ear loading…"
         earMode == EarMode.AUTO -> "Google online, offline ear without a connection. Last: ${input.lastEar}."
-        earMode == EarMode.OFFLINE -> input.lastHeard?.let { "Last: ${it.ear}. End of speech ${it.waitMs} ms, recognising ${it.hindiMs + it.othersMs} ms." } ?: "Offline ear (IndicConformer, Shruti, Parakeet)."
+        earMode == EarMode.OFFLINE -> input.lastHeard?.let { "Last: ${it.ear}. End of speech ${it.waitMs} ms, recognising ${it.readMs} ms." } ?: "Offline ear (TinyASR, IndicConformer)."
         else -> "Google only."
     }
 

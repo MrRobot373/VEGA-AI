@@ -8,7 +8,7 @@
 #include "tinyasr.h"
 
 /* Keeps the calling thread (and the ones it starts) on the fast cores; how many there are, 0 when unknown. */
-JNIEXPORT jint JNICALL Java_com_gemai_voicetest_Tiny_pin(JNIEnv *env, jclass c) {
+JNIEXPORT jint JNICALL Java_com_gemai_demoui_voice_Tiny_pin(JNIEnv *env, jclass c) {
     int cap[CPU_SETSIZE], n = 0, max = 0, big = 0; cpu_set_t set; CPU_ZERO(&set);
     for (; n < CPU_SETSIZE; n++) {
         char p[64]; snprintf(p, sizeof p, "/sys/devices/system/cpu/cpu%d/cpu_capacity", n);
@@ -21,7 +21,7 @@ JNIEXPORT jint JNICALL Java_com_gemai_voicetest_Tiny_pin(JNIEnv *env, jclass c) 
     return big;
 }
 
-JNIEXPORT jlong JNICALL Java_com_gemai_voicetest_Tiny_open(JNIEnv *env, jclass c, jstring model, jstring vad, jint threads) {
+JNIEXPORT jlong JNICALL Java_com_gemai_demoui_voice_Tiny_open(JNIEnv *env, jclass c, jstring model, jstring vad, jint threads) {
     char err[400] = ""; const char *m = (*env)->GetStringUTFChars(env, model, 0), *v = (*env)->GetStringUTFChars(env, vad, 0);
     tinyasr_models *t = tinyasr_load_file(m, v, err, sizeof err);
     (*env)->ReleaseStringUTFChars(env, model, m); (*env)->ReleaseStringUTFChars(env, vad, v);
@@ -30,11 +30,15 @@ JNIEXPORT jlong JNICALL Java_com_gemai_voicetest_Tiny_open(JNIEnv *env, jclass c
 }
 
 /* The pieces' JSON arrays, one per line, as UTF-8. */
-JNIEXPORT jbyteArray JNICALL Java_com_gemai_voicetest_Tiny_words(JNIEnv *env, jclass c, jlong h, jfloatArray pcm, jstring lang) {
+JNIEXPORT jbyteArray JNICALL Java_com_gemai_demoui_voice_Tiny_words(JNIEnv *env, jclass c, jlong h, jfloatArray pcm, jstring lang, jbyteArray hint, jfloat weight) {
     char err[400] = ""; const char *l = (*env)->GetStringUTFChars(env, lang, 0);
     tinyasr_file *f = tinyasr_file_new((tinyasr_models *) (intptr_t) h, l, 0, err, sizeof err);
     (*env)->ReleaseStringUTFChars(env, lang, l);
     if (!f) { (*env)->ThrowNew(env, (*env)->FindClass(env, "java/lang/IllegalStateException"), err); return 0; }
+    if (weight > 0) {   /* zero-terminated UTF-8 from Kotlin */
+        jbyte *k = (*env)->GetByteArrayElements(env, hint, 0);
+        if (k) { tinyasr_file_set_context(f, 0, (const char *) k, 0, weight); (*env)->ReleaseByteArrayElements(env, hint, k, JNI_ABORT); }
+    }
     jsize n = (*env)->GetArrayLength(env, pcm); float *x = malloc(sizeof(float) * (n ? n : 1));
     if (!x) { tinyasr_file_free(f); return 0; }
     (*env)->GetFloatArrayRegion(env, pcm, 0, n, x); tinyasr_file_push(f, x, n); free(x); tinyasr_file_finish(f);
@@ -46,3 +50,5 @@ JNIEXPORT jbyteArray JNICALL Java_com_gemai_voicetest_Tiny_words(JNIEnv *env, jc
     jbyteArray a = (*env)->NewByteArray(env, (jsize) len); if (a && len) (*env)->SetByteArrayRegion(env, a, 0, (jsize) len, (const jbyte *) out);
     free(out); tinyasr_file_free(f); return a;
 }
+
+JNIEXPORT void JNICALL Java_com_gemai_demoui_voice_Tiny_close(JNIEnv *env, jclass c, jlong h) { tinyasr_free((tinyasr_models *) (intptr_t) h); }
