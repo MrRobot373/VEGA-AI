@@ -57,6 +57,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     private val store = app.getSharedPreferences("ivi2", Context.MODE_PRIVATE)
     private val kept = mutableStateMapOf<String, Any>().apply { store.all.forEach { (k, v) -> if (v != null) put(k, v) } }
     fun option(id: String, default: Boolean) = kept[id] as? Boolean ?: default
+    /** A kept text, blank when there is none. */
+    fun words(id: String) = kept[id] as? String ?: ""
     fun text(id: String) = kept[id] as? String ?: ""
     fun keep(id: String, v: Any) { kept[id] = v; store.edit().apply { when (v) { is Boolean -> putBoolean(id, v); is Float -> putFloat(id, v); else -> putString(id, v.toString()) } }.apply(); if (id == "heyGem") m.voice.switchHandsFree(v == true) }
 
@@ -68,6 +70,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     val m: Cockpit
     val tube = Tube(this)
     val web = Web(this)
+    val micTest = MicTest(this)
     val radio by lazy { Radio(this) }
     val people by lazy { People(this) }
     /** The radio's page takes the place of the media page. */

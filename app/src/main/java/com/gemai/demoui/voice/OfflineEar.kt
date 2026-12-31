@@ -56,6 +56,10 @@ class OfflineEar(context: Context) {
     private var vad: Vad? = null
     /** Takes the car's noise out, so that the VAD hears the voice; null when it won't load (the VAD then gets the sound as it is). */
     private var cleaner: OnlineSpeechDenoiser? = null
+    /** How the microphone is opened; what [MicCheck] found best on this unit is kept. */
+    private val kept = ctx.getSharedPreferences("gem_ear", Context.MODE_PRIVATE)
+    @Volatile var mic: Mic = Mic.entries.firstOrNull { it.name == kept.getString("mic", null) } ?: Mic.VOICE
+        set(v) { field = v; kept.edit().putString("mic", v.name).apply() }
     /** One user of the microphone and the recognisers at a time (a command, or the wait for "Hey Gem"). */
     private val turn = java.util.concurrent.locks.ReentrantLock()
 
@@ -73,7 +77,7 @@ class OfflineEar(context: Context) {
 
     /** The words, and where the time went (ms): speaking, waiting for the end, recognising. [alone]: only the second-best ear heard anything, so Gem had better ask. */
     data class Heard(val text: String, val speechMs: Long, val waitMs: Long, val readMs: Long, val ear: String, val alternatives: List<String> = emptyList(),
-        val pcm: FloatArray? = null, val alone: Boolean = false)
+        val pcm: FloatArray? = null, val alone: Boolean = false, val noisy: Boolean = false)
 
     /** True when the files were bundled into this build (fetch_ear.sh ran). */
     val bundled: Boolean by lazy {
@@ -175,7 +179,7 @@ class OfflineEar(context: Context) {
     /** The words to act on: as they were written, or the English behind Hindi letters. */
     private fun settle(judge: Judge, r: Read, clip: Clip, ms: Long, strip: (String) -> String = { it }): Heard {
         val l = AsrRepair.readings(strip(r.text)); val text = if (l.isEmpty()) "" else l.getOrElse(judge.pick(l)) { l[0] }
-        return Heard(text, clip.pcm.size * 1000L / RATE, clip.waitMs, ms, r.ear, l, clip.pcm, r.alone)
+        return Heard(text, clip.pcm.size * 1000L / RATE, clip.waitMs, ms, r.ear, l, clip.pcm, r.alone, clip.noisy)
     }
 
     /**
@@ -224,7 +228,9 @@ class OfflineEar(context: Context) {
     /** One recorded sentence. */
     class Take(val pcm: FloatArray, val clean: FloatArray?)
     /** Records one sentence without acting on it: until [quietMs] of silence, or null when nobody spoke for [giveUpMs]. */
-    fun take(quietMs: Int, giveUpMs: Int): Take? { turn.lock(); try { return record(MAX_SEC, quietMs, giveUpMs) { quietMs }?.let { Take(it.pcm, it.clean) } } finally { turn.unlock() } }
+    fun take(quietMs: Int, giveUpMs: Int, through: Mic = mic): Take? { turn.lock(); try { return record(MAX_SEC, quietMs, giveUpMs, through = through) { quietMs }?.let { Take(it.pcm, it.clean) } } finally { turn.unlock() } }
+    /** Just the words in a recording. */
+    fun words(pcm: FloatArray): String = if (ready) read(pcm).text else ""
     /** The words in a recording, found just as for a command; [name]: said to a Gem that waits for "Hey Gem" (null: it stays asleep). For tests. */
     fun read(pcm: FloatArray, judge: Judge, name: Boolean, clean: FloatArray? = null): Heard? {
         val clip = Clip(pcm, 0, clean); if (name) return called(clip, judge)
@@ -262,14 +268,15 @@ class OfflineEar(context: Context) {
      * asked for anything yet, so noise remover and VAD sleep until something could be a voice.
      */
     @SuppressLint("MissingPermission")
-    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, idle: Boolean = false, wait: (Clip) -> Int): Clip? {
+    private fun record(maxSec: Int, quietMs: Int, giveUpMs: Int, keepOpen: () -> Boolean = { running }, idle: Boolean = false, through: Mic = mic, wait: (Clip) -> Int): Clip? {
         val v = vad ?: return null
         val min = AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         fun open(src: Int) = AudioRecord(src, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, maxOf(min, RATE * 2 * 2))   // 2 s
-        var rec = open(MediaRecorder.AudioSource.VOICE_RECOGNITION)
+        var rec = open(through.source)
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); rec = open(MediaRecorder.AudioSource.MIC) }   // some head units only offer the plain microphone
         if (rec.state != AudioRecord.STATE_INITIALIZED) { rec.release(); return null }
-        val ns = if (NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = false } }.getOrNull() else null   // the recogniser prefers the raw sound
+        // The recognisers prefer the sound as it is, unless this unit was found to be better at taking the noise out.
+        val ns = if (through != Mic.CALL && NoiseSuppressor.isAvailable()) runCatching { NoiseSuppressor.create(rec.audioSessionId)?.apply { enabled = false } }.getOrNull() else null
         val raw = Tape(); val clean = Tape(); val gate = if (idle) VoiceGate() else null; var awake = !idle
         val buf = ShortArray(WINDOW); val win = FloatArray(WINDOW); val due = FloatArray(WINDOW)
         var start = -1L; var lastSpeech = 0L; var asked = -1L; var ends = quietMs; var shown = 0L

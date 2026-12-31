@@ -105,8 +105,9 @@ object AsrRepair {
         val e = DevaEnglish.bundled; val f = fix(t)
         // A recogniser that writes both scripts has said which words are Hindi: only a sentence all in Hindi letters may be English.
         val mixed = u.split(' ').any { w -> w.length > 1 && w.all { it in 'a'..'z' || it in 'A'..'Z' || it in "',.?" } }
+        val hindi = t.split(' ').all { Text.fold(it) in SMALL_WORDS }   // "हाँ", "नहीं करो": nothing English about it
         val name = e?.withName(u) { w, sure -> w in SMALL_WORDS || !sure && w in learned }   // the catalogue's words include singers' names
-        return listOfNotNull(name ?: if (mixed) null else e?.english(f), t, if (name == null) typed(t) else null).filter { it.isNotBlank() }.distinct()
+        return listOfNotNull(name ?: if (mixed || hindi) null else e?.english(f), t, if (name == null) typed(t) else null).filter { it.isNotBlank() }.distinct()
     }
 
     /** A Hindi sentence in Latin letters, as people type it. */
@@ -120,6 +121,7 @@ object AsrRepair {
         // Commas stay in English, where they part a reason from a request ("turn on the light, I dropped my keys").
         var t = (if (Text.hasDevanagari(text)) STOPS else STOPS_ENGLISH).replace(text, " ").replace(Regex("[\\s,]+$"), "").replace(Regex("\\s+,"), ",").replace(Regex("\\s+"), " ").trim()
         for ((r, w) in MISHEARD) t = r.replace(t, w)
+        t = Misheard.right(t)
         t = once(TENS_TO.replace(TENS_ONES.replace(t) { m -> "${tens(m.groupValues[1]) + 1 + ONES_IN.indexOf(m.groupValues[2].lowercase())}" }) { m -> "${tens(m.groupValues[1]) + 2}" })
         return t
     }

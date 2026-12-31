@@ -84,6 +84,7 @@ class UnitCheck(private val ivi: Ivi) {
         val d = c.resources.displayMetrics; row("Screen", "${d.widthPixels} x ${d.heightPixels}, ${d.densityDpi} dpi")
         val mem = ActivityManager.MemoryInfo().also { c.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }; row("Memory", "${mem.totalMem / 1_000_000} MB, free ${mem.availMem / 1_000_000} MB"); row("Free storage", "${StatFs(Environment.getDataDirectory().path).availableBytes / 1_000_000} MB")
         append('\n'); for (l in runCatching { this@UnitCheck.lines() }.getOrDefault(emptyList())) row("[${when (l.state) { Is.GOOD -> "ok"; Is.TODO -> "to do"; Is.NO -> "no" }}] ${l.title}", l.text)
+        row("Microphone", "${ivi.m.voice.mic.title}; ${ivi.words("micCheck").ifBlank { "not checked" }}")
         append('\n'); row("Hands-free in Android's Bluetooth", handsFree()); row("Phone lines", Calls.lineNames().size); row("Automotive", c.packageManager.hasSystemFeature(PackageManager.FEATURE_AUTOMOTIVE))
         row("WebView", runCatching { WebView.getCurrentWebViewPackage()?.let { "${it.packageName} ${it.versionName}" } }.getOrNull()); row("Play services", version("com.google.android.gms")); row("YouTube app", version("com.google.android.youtube"))
         row("Home app", c.packageManager.resolveActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0)?.activityInfo?.packageName)

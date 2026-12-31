@@ -1,5 +1,6 @@
 package com.gemai.gemvoice
 
+import com.gemai.gemvoice.nlu.Sound
 import com.gemai.gemvoice.nlu.Text
 
 /**
@@ -50,6 +51,21 @@ object PeopleNames {
         if (said.size == 1 && Text.hasDevanagari(said[0]) && keys[0].length >= 5) return names.filter { n -> parts(n).any { p -> key(p).let { it.length >= 5 && oneOff(it, keys[0]) } } }.singleOrNull()
         return null
     }
+
+    /**
+     * The contact that sounds most like [spoken] when none is it: "क्रिया" for Priya, "RF" for Aarav. A guess to ask about, never one to
+     * call. Null when nobody comes close, or two do.
+     */
+    fun near(spoken: String, names: List<String>): String? {
+        val said = parts(spoken).filter { it !in SMALL }.ifEmpty { return null }
+        fun soft(w: String) = bare(key((LETTERS_ONLY.matchEntire(w)?.let { w.map { c -> SPELLED[c] ?: "" }.joinToString("") } ?: if (Text.hasDevanagari(w)) Text.hinglish(w) else w)).replace('f', 'v').replace('b', 'v').replace("h", ""))
+        fun like(a: String, b: String): Double { val n = maxOf(a.length, b.length); return if (n < 2) 0.0 else 1.0 - Sound.distance(a, b).toDouble() / n }
+        val score = names.map { n -> val p = parts(n); n to said.zip(p).map { (a, b) -> like(soft(a), soft(b)) }.let { l -> if (l.isEmpty()) 0.0 else l.average() } }.sortedByDescending { it.second }
+        val (best, s) = score.firstOrNull() ?: return null
+        return best.takeIf { s >= 0.6 && (score.getOrNull(1)?.second ?: 0.0) < s - 0.1 }
+    }
+    private val LETTERS_ONLY = Regex("[bcdfghjklmnpqrstvwxyz]{2,3}")
+    private val SPELLED = mapOf('r' to "aar", 'f' to "ef", 'v' to "vi", 'p' to "pi", 'b' to "bi", 'm' to "em", 'n' to "en", 's' to "es", 'l' to "el", 'k' to "ke", 'j' to "je", 'g' to "ji", 't' to "ti", 'd' to "di", 'c' to "si")
 
     private fun bare(k: String) = k.take(1) + k.drop(1).replace("a", "")
     private fun oneOff(a: String, b: String): Boolean {

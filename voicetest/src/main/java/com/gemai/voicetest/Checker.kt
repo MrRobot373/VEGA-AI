@@ -112,6 +112,7 @@ class Checker(private val manualText: (String) -> String) {
             val k = spoken.lowercase().replace(Regex("\\b(ko|se|ka|ki|to|the)\\b"), "").trim(); if (k.isBlank()) return null
             return people.firstOrNull { p -> p.lowercase() == k || p.lowercase().split(' ').any { it == k } || p.lowercase().startsWith(k) }
         }
+        override fun contactLike(spoken: String) = PeopleNames.near(spoken, people)
         override fun call(name: String): Boolean { log += "call:$name"; inCall = true; return true }
         override fun dial(number: String): Boolean { log += "dial:$number"; return true }
         override fun hangUp(): Boolean = inCall.also { if (it) log += "hangup"; inCall = false }

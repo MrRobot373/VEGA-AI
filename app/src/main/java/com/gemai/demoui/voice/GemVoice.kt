@@ -184,6 +184,7 @@ class GemVoice(private val m: Cockpit) {
         override fun removeLastNote(): Boolean { val n = m.notes.firstOrNull() ?: return false; m.deleteNote(n.id); return true }
         override fun removeLastReminder(): Boolean { val r = m.reminders.maxByOrNull { it.id } ?: return false; m.deleteReminder(r.id); return true }
         override fun contact(spoken: String): String? = if (m.shell?.hidden == true) null else com.gemai.gemvoice.PeopleNames.find(spoken, m.contacts.map { it.name }) ?: m.findContact(spoken)?.name
+        override fun contactLike(spoken: String): String? = if (m.shell?.hidden == true) null else com.gemai.gemvoice.PeopleNames.near(spoken, m.contacts.map { it.name }) ?: m.findContact(spoken)?.name
         override fun call(name: String): Boolean {
             val c = m.findContact(name) ?: return false
             return m.startCall(c.name, c.number)
@@ -328,7 +329,7 @@ class GemVoice(private val m: Cockpit) {
         m.vehicle.hush(false)          // the music stays down until Gem has answered
         brain.unsureHearing = input.fromOffline && text == lastSpoken
         val h = input.lastHeard?.takeIf { brain.unsureHearing && it.text == text }
-        brain.loneHearing = h?.alone == true; brain.alsoHeard = h?.alternatives.orEmpty()
+        brain.loneHearing = h?.alone == true; brain.loud = h?.noisy == true; brain.alsoHeard = h?.alternatives.orEmpty()
         val began = android.os.SystemClock.elapsedRealtime()
         val id = ++turnId
         m.viewModelScope.launch {
@@ -399,7 +400,7 @@ class GemVoice(private val m: Cockpit) {
             delay(ms)
             // Not while the driver is mid-conversation with Gem, but not much later than promised either.
             for (i in 1..30) { if (phase == VoicePhase.IDLE || phase == VoicePhase.WAKE) break; delay(1000) }
-            brain.unsureHearing = false; brain.loneHearing = false; brain.alsoHeard = emptyList()
+            brain.unsureHearing = false; brain.loneHearing = false; brain.loud = false; brain.alsoHeard = emptyList()
             val r = brain.handle(command); m.syncCar()
             if (r.kind == com.gemai.gemvoice.Kind.ACTION) announce("As you asked: ${r.en}", "जैसा आपने कहा था: ${r.hi}")
         }
@@ -460,6 +461,16 @@ class GemVoice(private val m: Cockpit) {
         val meter = m.viewModelScope.launch { while (true) { level = input.offline.level; delay(50) } }
         return try { withContext(Dispatchers.IO) { input.offline.take(900, 8000)?.pcm } } finally { meter.cancel(); level = 0f }
     }
+    /** The same through one particular microphone setting: how much of [line] was heard, and how clearly. Null when nothing was. */
+    suspend fun trial(mic: Mic, line: String): MicCheck.Trial? {
+        input.stop(); output.stop(); phase = VoicePhase.LISTENING; quiet(true)
+        val meter = m.viewModelScope.launch { while (true) { level = input.offline.level; delay(50) } }
+        return try { withContext(Dispatchers.IO) { input.offline.take(900, 7000, mic)?.let { t ->
+            val said = com.gemai.gemvoice.nlu.AsrRepair.heard(input.offline.words(t.pcm))
+            MicCheck.Trial(mic, com.gemai.gemvoice.nlu.Sound.alike(line, said), t.clean?.let { com.gemai.gemvoice.VoiceGate.voiceAboveNoise(t.pcm, it) } ?: 0.0, said) } } } finally { meter.cancel(); level = 0f }
+    }
+    /** The microphone setting in use. */
+    var mic: Mic get() = input.offline.mic; set(v) { input.offline.mic = v }
     /** That was the last one: Gem listens for its name again. */
     fun sampled() { phase = VoicePhase.IDLE; quiet(false); scheduleWake(800) }
 

@@ -184,6 +184,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     if (ivi.page == "check") { CheckPage(ivi); return }
     if (ivi.page == "ai") { GemAiPage(ivi); return }
     if (ivi.page == "screen") { ScreenPage(ivi); return }
+    if (ivi.page == "mic") { MicPage(ivi); return }
     if (ivi.page == "people") { PeoplePage(ivi); return }
     if (ivi.page == "welcome") { WelcomePage(ivi); return }
     if (ivi.page.startsWith("person:")) { PersonPage(ivi, ivi.page.substringAfter(':')); return }
@@ -199,6 +200,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         Item("Gem AI", ai.mode.label + if (ai.mode == com.gemai.gemvoice.GemMode.OFFLINE) ", no internet used" else if (ai.hasKey) ", key saved" else ", needs an API key", "sparkles", height = 58.dp, subLines = 2) { ivi.page = "ai" }
         Item("Profiles", ivi.people.current ?: if (ivi.people.all.isEmpty()) "Nobody added yet" else "Who's driving?", "users", height = 58.dp) { ivi.page = "people" }
         Switch(ivi, "heyGem", true, "Listen for \"Hey Gem\"")
+        Item("Microphone", if (ivi.words("micCheck").isBlank()) "Find the best setting for this unit" else "Set to \"${ivi.m.voice.mic.title}\"", "mic", height = 58.dp, subLines = 2) { ivi.page = "mic" }
         Head("Screen", Modifier.padding(top = 10.dp))
         Item("Brightness", if (ivi.m.pref("autoBrightness") == false) "${m0(ivi).toInt()}%" else "As the unit has it", "sun", height = 58.dp) { ivi.page = "screen" }
         Switch(ivi, "rail", true, "Rail over other apps")

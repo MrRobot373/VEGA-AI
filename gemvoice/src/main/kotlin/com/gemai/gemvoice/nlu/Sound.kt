@@ -45,6 +45,11 @@ object Sound {
 
     fun key(word: String): String = if (Text.hasDevanagari(word)) deva(word) else latin(word)
 
+    /** 0 to 1: how much two sentences sound alike, each in whichever script. Numbers count as they are said. */
+    fun alike(a: String, b: String): Double { val x = line(a); val y = line(b); val n = maxOf(x.length, y.length); return if (n == 0) 1.0 else 1.0 - distance(x, y).toDouble() / n }
+    private fun line(t: String) = Text.fold(NUMBERS.replace(t) { " " + SAID.getOrDefault(it.value.toInt(), it.value) + " " }).split(Regex("[^\\p{L}\\p{M}\\p{N}]+")).filter { it.isNotBlank() }.joinToString("") { w -> key(Loanwords.english(w) ?: w) }
+    private val NUMBERS = Regex("(?<!\\d)\\d{1,2}(?!\\d)"); private val SAID = mapOf(22 to "twenty two", 20 to "twenty", 2 to "two")
+
     fun distance(a: String, b: String): Int {
         val d = IntArray(b.length + 1) { it }
         for (i in 1..a.length) {

@@ -207,7 +207,7 @@ object Rules {
             NO_OUTSIDE.containsMatchIn(s) -> Parse("hvac.recirc.on")
             Regex("\\bseat\\b.* (?:to|towards?) (?:the )?(?:rear|back)(?: side)?\\b", opt).containsMatchIn(s) && !Regex("\\b(?:rear|back) seat|normal|before|usual|saved", opt).containsMatchIn(s) -> Parse("seat.back", zone = if (Regex("passenger", opt).containsMatchIn(s)) "passenger" else "driver")
             massage && (SEAT_COLD.containsMatchIn(s) || SEAT_TOO_HOT.containsMatchIn(s)) -> null
-            SEAT_TOO_HOT.containsMatchIn(s) && !WARMING.containsMatchIn(s) -> Parse("seat.vent.on", zone = "driver")
+            SEAT_TOO_HOT.containsMatchIn(s) && !WARMING.containsMatchIn(s) && !Regex("\\b(?:rear|back seat|peeche|pichl\\w*)\\b|पीछे|पिछल", opt).containsMatchIn(s) -> Parse("seat.vent.on", zone = "driver")
             WHEEL_COLD.containsMatchIn(s) -> Parse("steering.heat.on")
             SEAT_COLD.containsMatchIn(s) -> Parse("seat.heat.on", zone = if (Regex("\\b(?:passenger|her|his)\\b", opt).containsMatchIn(s)) "passenger" else "driver")
             Regex("\\bmake it (?:\\S+ )?(?:freezing|ice cold|icy|chilly|cold|cool)\\b", opt).containsMatchIn(s) && n.quantities.isEmpty() -> Parse("hvac.relative.cooler")

@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.gemai.demoui.voice.Mic
 import com.gemai.ivi2.core.Ivi
 import com.gemai.ivi2.core.People
 import com.gemai.ivi2.core.Tab
@@ -87,6 +88,28 @@ fun ColumnScope.VoicePage(ivi: Ivi, name: String) {
     Spacer(Modifier.weight(1f))
     Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(C.key)) { Box(Modifier.fillMaxHeight().fillMaxWidth(ivi.m.voice.level.coerceIn(0f, 1f)).background(C.on)) }
     Word("Stop", modifier = Modifier.fillMaxWidth()) { p.cancelLearning() }
+}
+
+/** The microphone check: one line at a time, with the noise of a drive around it. */
+@Composable
+fun ColumnScope.MicPage(ivi: Ivi) {
+    val t = ivi.micTest; val n = t.at; val v = ivi.m.voice
+    Back("Microphone") { t.stop(); ivi.page = "" }
+    if (n != null) {
+        T("Reading ${n + 1} of ${t.steps.size}", 16f, C.t2)
+        T(t.line, 27f, lines = 5, line = 1.35f)
+        T(t.note.ifBlank { "Read it aloud. The same line comes several times, each through another setting." }, 16f, if (t.note.isBlank()) C.t2 else C.warm, lines = 3, line = 1.3f)
+        Spacer(Modifier.weight(1f))
+        Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(C.key)) { Box(Modifier.fillMaxHeight().fillMaxWidth(v.level.coerceIn(0f, 1f)).background(C.on)) }
+        Word("Stop", modifier = Modifier.fillMaxWidth()) { t.stop() }
+        return
+    }
+    T(t.note.ifBlank { "Turn the fan on, sit where you drive, and read ${t.steps.size} short lines. Gem keeps the setting that hears you best." }, 16f, if (t.note.isBlank()) C.t2 else C.t, lines = 4, line = 1.3f)
+    Column(Modifier.weight(1f).fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
+        for (m in Mic.entries) { val s = t.scores.firstOrNull { it.mic == m }; State(m.title, if (s != null) "${Math.round(s.heard * 100)}% heard" else if (v.mic == m) "In use" else "", v.mic == m, Modifier.fillMaxWidth(), 46.dp) { ivi.touched(); t.use(m) } }
+    }
+    if (!ivi.micAllowed()) T("Allow the microphone in Settings first.", 16f, C.warm)
+    Word(if (t.scores.isEmpty()) "Start" else "Check again", true, Modifier.fillMaxWidth(), 60.dp, size = 18f, weight = 500) { if (ivi.micAllowed()) t.start() }
 }
 
 @Composable

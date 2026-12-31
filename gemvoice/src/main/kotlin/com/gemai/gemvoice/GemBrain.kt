@@ -96,6 +96,8 @@ interface BrainEnv {
     // Phone and messages. Defaults mean "no phone here".
     /** The saved contact name for a spoken one ("mom", "priya"), or null when nobody matches. */
     fun contact(spoken: String): String? = null
+    /** The contact that sounds most like [spoken] when [contact] found none: something to ask about ("did you mean ...?"). */
+    fun contactLike(spoken: String): String? = null
     /** Calls the contact; false when calls are not possible. */
     fun call(name: String): Boolean = false
     /** Calls through an app ("whatsapp", "telegram") or as a video call; false when that is not possible here. */
@@ -221,8 +223,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
      */
     fun pick(heard: List<String>): Int {
         if (heard.size < 2) return 0
-        // While Gem waits for an answer (a name, a message, yes or no), the recogniser's first guess stands.
-        if (pending != null) return 0
+        // While Gem waits for an answer (a name, a message, yes or no), the words stand as they were written: read as English,
+        // "हाँ" would be "hmm", and no yes.
+        if (pending != null) return heard.indexOfFirst(Text::hasDevanagari).coerceAtLeast(0)
         val score = heard.mapIndexed { i, t -> (if (t.isBlank()) -1.0 else runCatching { nlu.sense(Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(t)))) }.getOrDefault(0.0)) - 0.06 * i }
         // Hindi in Latin letters comes last and only helps where the Hindi itself makes no clear command: names, notes and
         // talk keep the words as they were written.
@@ -287,6 +290,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private fun clearAlone(p: Parse, raw: String): Boolean = (RISKY.none { p.intent.startsWith(it) } || p.intent in LOCKS) && raw.trim().split(Regex("\\s+")).size >= 2 && nlu.agreed(p) && nlu.sure(p) >= 0.8
     private val LOCKS = setOf("body.lock.lock", "body.window_lock.on", "body.child_lock.on")
 
+    /** The rules and the model agree on the same sentence in the other script: it was heard well enough. */
+    private fun agreedAsTyped(p: Parse): Boolean = p.source != "model" && alsoHeard.any { a -> Text.hasDevanagari(a) != Text.hasDevanagari(p.text) && nlu.parse(heardAs(a)).let { q -> q.intent == p.intent && q.zone == p.zone && nlu.agreed(q) } }
+
     /** Slang put plainly, unless the sentence answers a question of Gem's or is somebody's message. */
     private fun everyday(t: String): String = if (pending != null || Regex("\\b(?:message|text|send|tell|whatsapp|bolo|bol do|likho)\\b", RegexOption.IGNORE_CASE).containsMatchIn(t)) t else com.gemai.gemvoice.nlu.Everyday.plain(t)
 
@@ -304,6 +310,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     var unsureHearing = false
     /** The recognisers disagree about the words that come next (see [weigh]): Gem asks before it does anything. */
     var loneHearing = false
+    /** The car or its fan could be heard over the voice. */
+    var loud = false
     /** What the recognisers wrote besides the words that come next. */
     var alsoHeard: List<String> = emptyList()
 
@@ -655,7 +663,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             parse.confirm && parse.intent.startsWith("ev.") && env.powertrain != "EV" -> execute(parse.copy(confirm = false), raw, tokens)
             parse.confirm -> askToConfirm(parse)
             // Heard through noise or by the offline ear: a window, a door or a call needs two readings that agree, or a yes.
-            unsureHearing && !parse.isCompound && RISKY.any { parse.intent.startsWith(it) } && !parse.intent.endsWith(".get") && !nlu.agreed(parse) -> {
+            unsureHearing && !parse.isCompound && RISKY.any { parse.intent.startsWith(it) } && !parse.intent.endsWith(".get") && !nlu.agreed(parse) && !agreedAsTyped(parse) -> {
                 pending = Pending.Confirm(parse, null, ttl())
                 didYouSay(parse, raw)
             }
@@ -1217,6 +1225,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                     p.alt != null && (words.any { it in SECOND } || (again.intent == p.alt.intent && again.intent != p.p.intent)) -> execute(p.alt, raw, tokens)
                     words.any { it in FIRST } || again.intent == p.p.intent -> execute(p.p.copy(confirm = false), raw, tokens)
                     isNo(words) -> say("Okay, I'll leave it.", "ठीक है, रहने देती हूँ।", Kind.CHAT, intent = "dialog.confirm_no")
+                    // "Wiper chalu karo" has a "karo" in it and is still no yes to calling somebody.
+                    somethingElse(raw) -> null
                     isYes(words) -> execute(p.p.copy(confirm = false), raw, tokens)
                     else -> null
                 }
@@ -1238,6 +1248,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             }
             is Pending.Suggest -> when {
                 isNo(words) -> { unlockThen = null; say("Okay.", "ठीक है।", Kind.CHAT, intent = "dialog.confirm_no") }
+                somethingElse(raw) -> { unlockThen = null; null }
                 isYes(words) -> {
                     if (unlockThen == p.p) { unlockThen = null; car.setLocked(false); execute(p.p, raw, tokens).let { it.copy(en = "Unlocked. " + it.en, hi = "अनलॉक कर दिया। " + it.hi) } }
                     else execute(p.p, raw, tokens)
@@ -1555,6 +1566,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (CARE_OF_CAR.containsMatchIn(Text.fold(raw).trim())) { pending = Pending.Suggest(Parse("ivi.nearby", slots = mapOf("place" to "car service center")), ttl())
             return say("I couldn't find that in this car's manual. A service centre would know. Shall I find one nearby?", "यह मुझे गाड़ी के मैनुअल में नहीं मिला। सर्विस सेंटर वाले बता सकते हैं। पास में ढूँढूँ?", Kind.ASK, Tier.MANUAL, "manual.none", expect = true).copy(needsAi = true) }
         if (!SOMEONES_WORDS.containsMatchIn(Text.fold(raw).trim())) (SmallTalk.aboutGem(Text.fold(raw), seed(raw)) ?: SmallTalk.aboutGem(Text.fold(asSaid), seed(raw)))?.let { return line(it, raw) }
+        // In a loud car "say it differently" is the wrong advice.
+        if (loud && unsureHearing && lost < 2) {
+            if (lost == 1 && s.climate.on && s.climate.fan >= com.gemai.gemcar.Climate.FAN_MAX) { pending = Pending.Suggest(Parse("hvac.relative.fan_down"), ttl()); return say("It's loud in here. Shall I turn the fan down?", "यहाँ शोर बहुत है। फ़ैन धीमा कर दूँ?", Kind.ASK, intent = "unknown", expect = true) }
+            return say("It's loud in here and I missed that. Once more, a little closer to the screen?", "शोर में ठीक से सुनाई नहीं दिया। ज़रा पास आकर फिर से कहेंगे?", Kind.UNKNOWN, intent = "unknown", expect = true)
+        }
         return line(SmallTalk.lost(Text.fold(raw), seed(raw), lost), raw)
     }
 
@@ -2167,6 +2183,19 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private val PEOPLE_STOP = setOf("ki", "ka", "ke", "aa", "ja", "jo", "wo", "woh", "ye", "yeh", "hai", "ho", "na", "of", "on", "in", "it", "he", "she", "call", "dial", "text", "send", "message", "msg", "the", "and", "can", "reach", "what", "did", "kya", "ne", "ko", "को", "ने", "क्या", "yaar", "bhai", "karo", "please", "my", "to", "me", "i", "a", "is", "do", "se", "से", "reply", "no", "him", "her", "them", "instead", "actually")
 
     private val BODY_CANCEL = Regex("(?:(?:nahi|nahin|no|nope|नहीं)[ ,]+(?:.* )?(?:cancel|rehne do|mat bhej\\w*|कैंसल|रहने दो|मत भेज\\S*)(?: karo| kar do| करो| कर दो)?|no|nah|nope|cancel|cancel it|forget it|forget that|forget about it|never ?mind|leave it|don'?t send(?: it| that)?|do not send(?: it)?|rehne do|rahne do|chhodo|chhod do|kuch nahi|mat bhejo|nahi bhejna|रहने दो|छोडो|छोड दो|मत भेजो|कुछ नहीं)(?: (?:it|that|please|yaar|gem|actually))*")
+    private val OF_THE_REQUEST = Regex("^\\s*(?:(?:को|ko)\\s+(?:(?:एक|ek)\\s+)?(?:मैसेज|मेसेज|संदेश|message|msg|sms|text)|(?:मैसेज|message)(?=\\s+(?:भेज|कर|bhej|kar)))\\s*(?:(?:भेज|भज|bhej)\\S*|(?:कर|kar)\\S*)?\\s*(?:(?:दो|देना|दीजिए|do|dena)(?=\\s|$))?\\s*(?:(?:कि|की|ki|that)(?=\\s))?", RegexOption.IGNORE_CASE)
+    /** "राहुल से बात करनी है, कॉल लगाओ": the verb was taken for the name, which stands earlier in the sentence. */
+    private fun nameInSentence(spoken: String): String? = if (!NO_NAME.matches(Text.fold(spoken).trim())) null else BEFORE_TO.findAll(asSaid).mapNotNull { env.contact(it.groupValues[1]) }.firstOrNull()
+    private val NO_NAME = Regex("(?:लगा|मिला|कर|करो|लगाओ|मिलाओ|laga|lagao|karo|milao|kar|do|दो)(?: (?:दो|do|दीजिए))?")
+    private val BEFORE_TO = Regex("(\\S+) (?:से|को|se|ko)(?=\\s)", RegexOption.IGNORE_CASE)
+    /** Nobody of that name, but somebody who sounds like it. */
+    private fun didYouMean(spoken: String, intent: String, more: Map<String, String>): Reply? {
+        if (!unsureHearing) return null
+        val like = env.contactLike(spoken) ?: return null
+        pending = Pending.Confirm(Parse(intent, slots = mapOf("contact" to like) + more), null, ttl())
+        return say("Did you mean $like?", "क्या आपका मतलब $like है?", Kind.ASK, intent = intent, expect = true)
+    }
+
     private fun findContact(spoken: String): String? {
         env.contact(spoken)?.let { return it }
         val words = spoken.split(Regex("[\\s,.]+")).filter { it.length > 1 && it.lowercase() !in setOf("ko", "को", "is", "the", "person", "i", "meant", "voice", "please", "se", "ka", "ki", "mujhe", "मुझे", "meri", "mere", "मेरी", "मेरे", "my", "bhai", "भाई", "yaar", "यार", "से", "का", "की", "to") }
@@ -2183,7 +2212,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             else if (digits == HELPLINE) say("I can't call from this screen. Please dial 1 4 4 1 6 on your phone, they're there day and night. Or tell me who else I can reach for you.", "इस स्क्रीन से कॉल नहीं हो पा रही। अपने फ़ोन से 1 4 4 1 6 मिलाइए, वे दिन-रात मौजूद हैं।", Kind.ANSWER, intent = "safety.talk")
             else say("Calls aren't available on this screen yet.", "इस स्क्रीन से अभी कॉल नहीं हो सकती।", Kind.UNSUPPORTED, intent = "ivi.call")
         }
-        val name = findContact(spoken)
+        val name = findContact(spoken) ?: nameInSentence(spoken)
+            ?: didYouMean(spoken, "ivi.call", listOfNotNull(app?.let { "app" to it }, if (video) "video" to "true" else null).toMap())
+                ?.let { return it }
             ?: return say("I couldn't find $spoken in your contacts. Who should I call?", "कॉन्टैक्ट्स में $spoken नहीं मिला। किसे कॉल करूँ?", Kind.REFUSED, intent = "ivi.call", expect = true)
                 .also { pending = Pending.Who("ivi.call", if (video) "video" else null, app, ttl()) }
         val appName = when (app) { "whatsapp" -> "WhatsApp"; "telegram" -> "Telegram"; else -> null }
@@ -2218,8 +2249,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     private fun message(spoken: String, body0: String?, app: String?): Reply {
         // "प्रिया को text भेजना है मुझे": the leftover words are not a message.
-        val body1 = body0?.takeUnless { b -> b.split(Regex("[\\s,.!?]+")).filter { it.isNotBlank() }.all { Text.fold(it) in EMPTY_BODY } }
+        // "प्रिया को मैसेज भेजिए" in words the rules don't know: what is left of the request itself is not a message.
+        val rest0 = body0?.let { b -> if (OF_THE_REQUEST.containsMatchIn(b)) OF_THE_REQUEST.replace(b.trim(), "").trim() else null }
+        val body1 = (rest0 ?: body0)?.takeUnless { it.isBlank() }?.takeUnless { b -> b.split(Regex("[\\s,.!?]+")).filter { it.isNotBlank() }.all { Text.fold(it) in EMPTY_BODY } }
         val name = findContact(spoken)
+            ?: didYouMean(spoken, "ivi.send", listOfNotNull(app?.let { "app" to it }, body1?.let { "body" to it }).toMap())?.let { return it }
             ?: return say("I couldn't find $spoken in your contacts. Who should I send it to?", "कॉन्टैक्ट्स में $spoken नहीं मिला। किसे भेजूँ?", Kind.REFUSED, intent = "ivi.send", expect = true)
                 .also { pending = Pending.Who("ivi.send", body0, app, ttl()) }
         val rest = name.lowercase().split(' ').drop(1)
@@ -2227,6 +2261,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (body.isNullOrBlank()) {
             lastContact = name; pending = Pending.Body(name, app, clock() + 40_000)
             return say("What should I tell $name?", "$name को क्या लिखूँ?", Kind.ASK, intent = "ivi.send", expect = true)
+        }
+        // Only part of it was a message: read it back before it goes out.
+        if (rest0 != null) {
+            pending = Pending.Confirm(Parse("ivi.send", slots = listOfNotNull("contact" to name, "body" to body, app?.let { "app" to it }).toMap()), null, ttl())
+            return say("Shall I send $name: \"$body\"?", "$name को भेजूँ: \"$body\"?", Kind.ASK, intent = "ivi.send", expect = true)
         }
         lastContact = name
         val via = env.sendMessage(name, body, app)
@@ -3358,7 +3397,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         private val HOW_TO = listOf("how do i", "how to", "how can i", "how should i", "kaise kare", "kaise karu", "kaise karte", "kaise kholte", "kaise lagaye", "kaise lagate", "kaise lagaen", "kaise use", "कैसे करें", "कैसे खोल", "कैसे लगा", "manually", "by hand")
         private val SPEC_WORDS = setOf("spec", "specification", "type", "which", "kaunsa", "konsa", "grade", "capacity", "interval", "often", "replace", "change", "torque",
             "minimum", "limit", "should", "recommended", "litre", "liter")
-        private val YES = setOf("yes", "yeah", "yep", "sure", "ok", "okay", "haan", "han", "ha", "ji", "हाँ", "हां", "जी", "please", "do", "karo", "kar", "go")
+        private val YES = setOf("yes", "yeah", "yep", "sure", "ok", "okay", "haan", "han", "ha", "ji", "हाँ", "हां", "जी", "please", "do", "karo", "kar", "go",
+            "yup", "right", "correct", "exactly", "theek", "thik", "bilkul", "sahi", "zaroor", "ठीक", "बिल्कुल", "बिलकुल", "सही", "ज़रूर", "जरूर", "करो", "कर", "दो", "ओके", "यस")
         private val MESSAGING = Regex("^(?:please )?(?:ping|shoot|drop|let) \\S+ |\\b(whatsapp|message|msg|sms|text|telegram|bhej\\w*|send|tell|bol\\w*|call)\\b|व्हाट्सएप|मैसेज|भेज")
         private val CHARGE_TIME = Regex("\\b(how long|kitna time|kitna samay|kitni der|time)\\b.*\\bcharg|\\bcharg\\w* (time|kitna time|me kitna|mein kitna|kitni der)|चार्ज.*(कितना समय|कितनी देर|टाइम)")
         private val SERVICE_WHEN = Regex("\\b(service|servicing|maintenance)\\b.*\\b(often|when|kab|due|schedule|interval|next)\\b|\\b(how often|when|kab)\\b.*\\b(service|servicing|maintenance)\\b|सर्विस")
