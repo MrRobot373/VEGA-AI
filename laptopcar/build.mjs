@@ -22,11 +22,13 @@ for (const id of cars) {
   await d.transform(prune({ keepLeaves: true, keepAttributes: true }), meshopt({ encoder: MeshoptEncoder, level: 'medium' })); await io.write(model, d)
   console.log(id, (fs.statSync(model).size / 1e6).toFixed(1), 'MB,', said)
 }
+// The engine bay, a model of our own.
+{ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder }), d = await io.read(at('models/engine.glb')); d.setLogger(new Logger(Logger.Verbosity.ERROR)); await d.transform(prune({ keepLeaves: true, keepAttributes: true }), meshopt({ encoder: MeshoptEncoder, level: 'medium' })); await io.write(at('.cache/engine.glb'), d) }
 const js = await esbuild.build({ entryPoints: [at('src/main.js')], bundle: true, format: 'esm', minify: true, write: false, target: 'chrome110', loader: { '.json': 'json', '.dbc': 'text' }, legalComments: 'none' })
 const font = w => 'data:font/ttf;base64,' + b64(at(`../ivi2/src/main/res/font/geist_${w}.ttf`))
 const safe = s => s.replace(/<\/script/gi, '<\\/script')
 const html = fs.readFileSync(at('src/index.html'), 'utf8')
   .replace('/*STYLE*/', () => fs.readFileSync(at('src/style.css'), 'utf8').replace('REGULAR', () => font('regular')).replace('MEDIUM', () => font('medium')))
-  .replace('<!--MODELS-->', () => cars.map(id => `<script type="application/octet-stream" id="${id}">${b64(at(`.cache/${id}.glb`))}</script>`).join('\n')).replace('/*SCRIPT*/', () => safe(js.outputFiles[0].text))
+  .replace('<!--MODELS-->', () => [...cars, 'engine'].map(id => `<script type="application/octet-stream" id="${id}">${b64(at(`.cache/${id}.glb`))}</script>`).join('\n')).replace('/*SCRIPT*/', () => safe(js.outputFiles[0].text))
 fs.writeFileSync(at('dist/laptop-car.html'), html)
 console.log(`dist/laptop-car.html ${(html.length / 1e6).toFixed(1)} MB, ${cars.length} cars`)

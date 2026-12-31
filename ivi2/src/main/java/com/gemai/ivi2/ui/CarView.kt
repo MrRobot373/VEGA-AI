@@ -71,7 +71,7 @@ private val STRIPS = mapOf(
     // In the picture files F/R is front/rear and L/R the side of the seat the model was built with: L is the driver, on the right.
     "wr_FL" to Strip(315, 155, 790, 401, 10), "wr_RL" to Strip(15, 149, 344, 356, 10), "wl_FR" to Strip(80, 155, 554, 401, 10), "wl_RR" to Strip(526, 149, 854, 356, 10),
     "top_dFL" to Strip(460, 157, 674, 338, 6), "top_dRL" to Strip(460, 338, 645, 478, 6), "top_dFR" to Strip(180, 158, 394, 338, 6), "top_dRR" to Strip(209, 338, 394, 478, 6),
-    "bonnet_open" to Strip(150, 0, 880, 560, 10, 2), "flap_open" to Strip(330, 240, 700, 470, 10), "glove_open" to Strip(130, 170, 740, 560, 10, 2), "mirD" to Strip(140, 186, 268, 262, 8), "mirP" to Strip(590, 176, 680, 236, 8),
+    "bonnet_open" to Strip(50, 16, 876, 656, 10, 2), "flap_open" to Strip(330, 240, 700, 470, 10), "glove_open" to Strip(130, 170, 740, 560, 10, 2), "mirD" to Strip(140, 186, 268, 262, 8), "mirP" to Strip(590, 176, 680, 236, 8),
     "mist_cabin" to Strip(0, 0, 930, 288, 10, k = .5f), "mist_rear" to Strip(170, 205, 426, 282, 10), "mist_wipe" to Strip(114, 140, 958, 532, 10, k = .5f),
     "top_boot" to Strip(339, 452, 515, 587, 4), "top_roof" to Strip(353, 260, 501, 427, 5), "rear_boot" to Strip(26, 98, 395, 414, 6),
 )

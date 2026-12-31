@@ -44,7 +44,6 @@ function tub(ring, rings, material) {
 const paint = (color, roughness = .5, metalness = 0, more = {}) => new T.MeshStandardMaterial({ color, roughness, metalness, side: T.DoubleSide, ...more })
 const box = (m, x, y, z, w, h, d, r = .012) => { const o = new T.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.1, h / 2.1, d / 2.1)), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o }
 const rod = (m, x, y, z, r, h, seg = 28) => { const o = new T.Mesh(new T.CylinderGeometry(r, r, h, seg), m); o.position.set(x, y, z); return o }
-const pipe = (m, r, ...p) => new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(q => V(...q))), 28, r, 10), m)
 
 /** Cuts triangles that cross the edges of a box (x and y), so that a lid gets straight edges. Gives back the lid. */
 function lidOf(o, [x0, x1, y0, y1], deep) {
@@ -63,29 +62,46 @@ function lidOf(o, [x0, x1, y0, y1], deep) {
   o.geometry = g.clone(); o.geometry.setIndex(stay); if (rest.length) mesh(rest); return mesh(lid)
 }
 
+/** Takes away what the car's model has inside the outline [ring] of its bonnet, where the engine now stands. */
+function hollow(s, meshes, ring, body) {
+  const within = (x, z) => { let r = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [a, b] = ring[i], [c, d] = ring[j]; if (b > z !== d > z && x < (c - a) * (z - b) / (d - b) + a) r = !r } return r }, q = V(0, 0, 0), b = new T.Box3()
+  for (const o of meshes) {
+    if (o === body || !o.visible || !o.geometry.index || /tire|glass|glow|chrome|paint|franela/i.test(o.material.name) || /^GMS_18/.test(o.parent.name)) continue
+    b.setFromObject(o); if (b.min.z > -1.05 || b.max.y < .45) continue
+    const p = o.geometry.attributes.position, ix = o.geometry.index, stay = []; for (let i = 0; i < ix.count; i += 3) { const c = V(0, 0, 0); for (let k = 0; k < 3; k++) c.add(q.fromBufferAttribute(p, ix.getX(i + k)).applyMatrix4(o.matrixWorld)); c.divideScalar(3); if (!(c.y > .45 && c.y < 1.02 && c.z < -1.05 && c.z > -2.24 && within(c.x, c.z))) stay.push(ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)) }
+    if (stay.length !== ix.count) { o.geometry = o.geometry.clone(); o.geometry.setIndex(stay) }
+  }
+}
+/** Fine surfaces for the engine: pressed foil, woven inlays, felt. Their patterns are drawn here, so the model needs none. */
+function dress(engine, groups) {
+  const relief = (n, f) => { const k = document.createElement('canvas'); k.width = k.height = n; const g = k.getContext('2d'), d = g.createImageData(n, n), h = (x, y) => f((x + n) % n / n, (y + n) % n / n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const a = (h(x - 1, y) - h(x + 1, y)) * 2, b = (h(x, y - 1) - h(x, y + 1)) * 2, l = Math.hypot(a, b, 1), i = (y * n + x) * 4; d.data[i] = (a / l * .5 + .5) * 255; d.data[i + 1] = (b / l * .5 + .5) * 255; d.data[i + 2] = (1 / l * .5 + .5) * 255; d.data[i + 3] = 255 } g.putImageData(d, 0, 0); const t = new T.CanvasTexture(k); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t }
+  const spots = Array.from({ length: 90 }, () => [Math.random(), Math.random()]), near = (u, v) => Math.sqrt(Math.min(...spots.map(([a, b]) => { const x = Math.abs(a - u), y = Math.abs(b - v); return Math.min(x, 1 - x) ** 2 + Math.min(y, 1 - y) ** 2 })))
+  const looks = { E_foil: [relief(128, (u, v) => near(u, v) * 14), .07, 1], E_weave: [relief(64, (u, v) => Math.max(Math.sin((u + v) * 25.13), Math.sin((u - v) * 25.13)) * .9), .014, .8], E_felt: [relief(64, () => Math.random() * .5), .02, .7] }; looks.E_feltlt = looks.E_felt
+  for (const root of groups) root.traverse(o => {
+    if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; o.material.side = T.DoubleSide; const l = looks[o.material.name]; if (!l) return
+    const p = o.geometry.attributes.position, m = o.geometry.attributes.normal, uv = new Float32Array(p.count * 2); for (let i = 0; i < p.count; i++) uv.set([p.getX(i) / l[1], (Math.abs(m.getY(i)) > .6 ? p.getZ(i) : p.getY(i)) / l[1]], i * 2)
+    o.geometry.setAttribute('uv', new T.BufferAttribute(uv, 2)); o.material.normalMap = l[0]; o.material.normalScale.set(l[2], l[2])
+  })
+}
+
 /** Bonnet with an engine bay, fuel flap and glovebox of the GMS SE PET. s: the car's group, find(re): its meshes, hinge as in the scene. */
-export function openings(s, find, hinge) {
-  const out = { bonnet() {}, fuel() {}, glovebox() {} }
+export function openings(s, find, hinge, engine) {
+  const out = { bonnet() {}, fuel() {}, glovebox() {}, letters: [] }
   const turn = (at, parts, part) => { const p = hinge(at, parts); if (part) p.userData.part = part; return p }
   const body = find(/^Ext_Body#Car_Paint/)[0]; if (!body) return out
-  const plast = paint('#1d1f21', .46), satin = paint('#2a2d30', .34), dark = paint('#101214', .8), steel = paint('#aab0b5', .3, 1), rubber = paint('#121314', .6), felt = paint('#17191b', 1), tank = paint('#d6d2ca', .3), lip = paint('#7b8186', .35, .6)
-  const bay = new T.Group(); s.add(bay); const own = []
-
+  const plast = paint('#1d1f21', .46), satin = paint('#2a2d30', .34), lip = paint('#7b8186', .35, .6)
   const bon = split(body, flood(skin(body), V(0, 1, -1.6), .25)), ring = rim(bon)
-  if (ring.length > 20) {
-    const mz = -1.62, k = (a, b, y) => p => V(p.x * a, y ?? p.y - .004, mz + (p.z - mz) * b)
-    bay.add(tub(ring, [k(1, 1), p => V(p.x * .985, p.y - .045, mz + (p.z - mz) * .985), k(.955, .965, .70), k(.90, .95, .42)], dark))
-    bay.add(box(satin, 0, .775, -1.66, .66, .13, .46, .035)); for (let i = 0; i < 5; i++) bay.add(box(plast, -.2 + i * .1, .842, -1.66, .022, .012, .34, .005)); bay.add(box(steel, 0, .838, -1.462, .5, .012, .012, .003))
-    bay.add(rod(plast, .235, .846, -1.52, .03, .03), rod(paint('#d8a21c', .4), .235, .863, -1.52, .012, .012))
-    bay.add(box(plast, .5, .755, -1.8, .27, .15, .3, .022), box(satin, .5, .835, -1.8, .25, .022, .28), pipe(plast, .04, [.42, .8, -1.7], [.34, .8, -1.5], [.18, .79, -1.4]), pipe(plast, .035, [.52, .76, -1.94], [.4, .75, -2.03], [.18, .74, -2.06]))
-    bay.add(box(plast, -.5, .745, -1.78, .25, .18, .19), box(paint('#aeb3b8', .5), -.5, .84, -1.78, .235, .012, .175, .004), rod(paint('#b3241c', .35), -.585, .856, -1.84, .018, .03), rod(steel, -.415, .853, -1.84, .014, .024))
-    bay.add(box(plast, -.52, .8, -1.5, .17, .1, .24), box(satin, -.52, .853, -1.5, .155, .014, .225), box(tank, .555, .79, -1.46, .15, .13, .17, .045), rod(rubber, .555, .872, -1.46, .032, .034), rod(paint('#2a63c9', .35), -.6, .775, -2.0, .034, .03), box(tank, .4, .845, -1.255, .1, .06, .09), rod(paint('#d8a21c', .38), .4, .885, -1.255, .03, .036))
-    for (const q of [-1, 1]) bay.add(rod(satin, q * .565, .84, -1.285, .088, .07), rod(steel, q * .565, .882, -1.285, .036, .02))
-    bay.add(pipe(rubber, .021, [-.2, .72, -2.07], [-.3, .76, -1.95], [-.36, .77, -1.8], [-.3, .76, -1.66]), pipe(rubber, .017, [.55, .8, -1.4], [.44, .8, -1.36], [.34, .78, -1.45], [.3, .76, -1.58]), pipe(paint('#8e1d17', .5), .009, [-.585, .87, -1.84], [-.52, .885, -1.7], [-.5, .86, -1.6]), box(plast, 0, .748, -2.085, .92, .035, .055), box(plast, 0, .895, -1.165, 1.16, .05, .075))
-    const under = new T.Mesh(bon.geometry, felt); bon.parent.add(under); under.position.copy(bon.position); under.quaternion.copy(bon.quaternion); under.scale.copy(bon.scale); under.updateMatrixWorld(true)
-    const lid = turn(V(0, .985, -1.085), [bon, under], { bonnet: 1 }); under.position.y -= .016; under.updateMatrixWorld(true)
-    const struts = [-1, 1].map(q => { const o = rod(steel, 0, 0, 0, .007, 1, 12); bay.add(o); o.userData.q = q; return o }), up = V(0, 1, 0)
-    out.bonnet = p => { lid.rotation.x = p * .98; bay.visible = p > 0; for (const o of struts) { const q = o.userData.q, a = V(q * .665, .845, -1.42), y = .872 - .985, z = -1.86 + 1.085, c = Math.cos(p * .98), n = Math.sin(p * .98), b = V(q * .64, .985 + y * c - z * n, -1.085 + y * n + z * c), d = b.clone().sub(a); o.position.copy(a).add(b).multiplyScalar(.5); o.scale.y = d.length(); o.quaternion.setFromUnitVectors(up, d.normalize()) } }
+  if (ring.length > 20 && engine) {
+    // The engine bay is a model of its own (models/engine.glb): what stands in the bay, the bonnet's inner side, the sign.
+    const bay = engine.getObjectByName('Bay'), inner = engine.getObjectByName('Lid'), sign = engine.getObjectByName('Badge'); s.add(bay, inner, sign); dress(engine, [bay, inner, sign])
+    hollow(s, find(/./), ring.map(p => [p.x, p.z]), body)
+    out.letters = []; for (const g of [bay, inner, sign]) g.traverse(o => { if (/^word_/.test(o.name)) out.letters.push(o) })
+    const lid = turn(V(0, .995, -1.10), [bon, inner], { bonnet: 1 }), WIDE = .942, up = V(0, 1, 0), gloss = paint('#0c0d0e', .22), chrome = paint('#d5d8da', .14, 1)
+    const struts = [-1, 1].flatMap(q => [[gloss, .0095, true], [chrome, .005, false]].map(([m, r, low]) => { const o = rod(m, 0, 0, 0, r, 1, 16); s.add(o); return { o, q, low } }))
+    out.bonnet = p => {
+      const a = p * WIDE, c = Math.cos(a), n = Math.sin(a); lid.rotation.x = a; bay.visible = inner.visible = p > 0
+      for (const { o, q, low } of struts) { o.visible = p > 0; const from = V(q * .668, .874, -1.555), y = .850 - .995, z = -1.93 + 1.10, to = V(q * .612, .995 + y * c - z * n, -1.10 + y * n + z * c), d = to.clone().sub(from), l = low ? .235 : d.length(); d.normalize(); o.position.copy(from).addScaledVector(d, l / 2); o.scale.y = l; o.quaternion.setFromUnitVectors(up, d) }
+    }
     out.bonnet(0)
   }
 
@@ -110,7 +126,7 @@ export function openings(s, find, hinge) {
     const pads = lids.map(o => { const n = new T.Mesh(o.geometry, flock); o.parent.add(n); n.position.copy(o.position); n.quaternion.copy(o.quaternion); n.scale.copy(o.scale); n.updateMatrixWorld(true); return n })
     const h = turn(V(0, E[2] + .002, low - .004), [...lids, ...knob, ...pads], { glove: 1 }); pads.forEach(n => n.position.z -= .010); out.glovebox = p => { h.rotation.x = p * .87; inner.visible = p > 0; lamp.intensity = Math.min(1, p * 2) * .5 }; out.glovebox(0)
   }
-  own.push(bay); return out
+  return out
 }
 
 /** Plain figures for whoever sits in the car: grey and strapped in, red without a belt, amber for a child or an animal left behind. */

@@ -13,7 +13,7 @@ const ease = t => t * t * (3 - 2 * t)
 const VIEWS = {
   car: [[4.7, 1.55, -4.6], [0, .62, -.05], 27], driver: [[4.3, 1.45, -2.3], [.2, .82, .1], 27], passenger: [[-4.3, 1.45, -2.3], [-.2, .82, .1], 27],
   doors: [[4.4, 3.4, -4.3], [0, .55, .1], 33], top: [[1.1, 6.9, -2.4], [0, .4, .1], 32], rear: [[3.7, 1.9, 5.1], [0, .8, .3], 29], front: [[2.9, 1.3, -6.2], [0, .5, -1.0], 27],
-  bonnet: [[2.75, 2.35, -5.0], [.05, .86, -1.3], 27], fuel: [[-3.7, 1.62, 3.7], [-.8, .86, 1.12], 19], glove: [[-.33, 1.02, .22], [-.435, .665, -.68], 54], people: [[0, 5.3, 2.3], [0, .5, .12], 25],
+  bonnet: [[2.05, 2.95, -4.75], [-.02, .93, -1.58], 25], fuel: [[-3.7, 1.62, 3.7], [-.8, .86, 1.12], 19], glove: [[-.33, 1.02, .22], [-.435, .665, -.68], 54], people: [[0, 5.3, 2.3], [0, .5, .12], 25],
   wipers: [[1.5, 2.35, -4.2], [0, 1.0, -.75], 25], mirrors: [[3.0, 1.75, -4.6], [.1, .9, -.7], 25],
   cabin: [[-.16, 1.18, .42], [.2, .9, -.65], 62], seat: [[-.5, 1.3, -.62], [.36, .66, .12], 58], seat2: [[.5, 1.3, -.62], [-.36, .66, .12], 58],
 }
@@ -49,10 +49,11 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
   async function load(id) {
     if (id === wanted) return
     wanted = id
-    const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model(id), '')
+    const read = n => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model(n), '')
+    const [g, engine] = await Promise.all([read(id), known(id) ? null : read('engine')])
     if (id !== wanted) return // another one was chosen meanwhile
     const old = world; world = new T.Group(); s.add(world)
-    c = known(id) ? buildAny(id, g, world) : build(g.scene, world)
+    c = known(id) ? buildAny(id, g, world) : build(g.scene, world, engine?.scene)
     Object.assign(c, fittings(world, c.root, c))
     c.crew = people(world); c.flat = flats(world)
     const all = []; c.root.traverse(o => { if (o.isMesh && o.visible) all.push(o) }); const screen = all.find(o => /^Ext_Window_(Front_)?Windshield|Windscreen/i.test(o.parent.name) && !/Rear/i.test(o.parent.name)), rear = all.find(o => c.rear(o))
@@ -66,7 +67,7 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
   let left = false
   /** The model's part for a place in the car: mirrored, the rear doors change sides. */
   const place4 = w => left ? { RearLeft: 'RearRight', RearRight: 'RearLeft' }[w] ?? w : w
-  function side(l, again) { if (l === left && !again) return; left = l; world.scale.set(l ? -K : K, K, K); c.belts.forEach(([plane, y]) => plane.constant = -y * K); c.faces.forEach(t => { t.repeat.x = l ? 1 : -1; t.offset.x = l ? 0 : 1 }); trip = null; dim = 0; moved = false; place(spot(shown)); set({}, true) }
+  function side(l, again) { if (l === left && !again) return; left = l; world.scale.set(l ? -K : K, K, K); c.belts.forEach(([plane, y]) => plane.constant = -y * K); c.faces.forEach(t => { t.repeat.x = l ? 1 : -1; t.offset.x = l ? 0 : 1 }); (c.letters ?? []).forEach(o => { o.userData.x ??= o.scale.x; o.scale.x = l ? -o.userData.x : o.userData.x }); trip = null; dim = 0; moved = false; place(spot(shown)); set({}, true) }
 
   // ------------------------------------------------------------------ values in, motion out
   const v = {}
@@ -273,7 +274,7 @@ function lines() {
 
 // ====================================================================== the model's parts
 
-function build(m, s) {
+function build(m, s, engine) {
   const root = new T.Group(); s.add(root); root.add(m); m.updateMatrixWorld(true)
   let b = new T.Box3().setFromObject(m); const z = b.getSize(V(0, 0, 0)); m.scale.multiplyScalar(4.76 / Math.max(z.x, z.y, z.z)); m.updateMatrixWorld(true)
   b = new T.Box3().setFromObject(m); const mid = b.getCenter(V(0, 0, 0)); m.position.sub(V(mid.x, b.min.y, mid.z)); m.updateMatrixWorld(true)
@@ -340,7 +341,7 @@ function build(m, s) {
 
   // Bonnet, fuel flap and glovebox, in the frame of the finished car.
   root.updateMatrixWorld(true)
-  const open = openings(s, re => meshes(re), (at, objs) => { const p = new T.Group(); s.add(p); p.position.copy(at); p.updateMatrixWorld(true); objs.forEach(o => p.attach(o)); return p })
+  const open = openings(s, re => meshes(re), (at, objs) => { const p = new T.Group(); s.add(p); p.position.copy(at); p.updateMatrixWorld(true); objs.forEach(o => p.attach(o)); return p }, engine)
 
   const day = own(/^Ext_Headlight#Glow_DRL/, x => { x.emissive.set('#fff6e6'); x.emissiveMap = null }), tail = own(/^Ext_(Taillight|Trunk_Lid_Light)#Glow_Red/, x => { x.emissive.set('#ff1b10'); x.emissiveMap = null }), amber = own(/^Ext_Headlight#Reflector_Orange/, x => { x.emissive.set('#ff7a10'); x.emissiveMap = null })
 
@@ -357,7 +358,7 @@ function build(m, s) {
     rear: o => /^Ext_Window_Rear_Windshield/.test(o.parent.name), seatHit: w => [seat[w]],
     swing(w, p) { door[w].rotation.y = door[w].userData.out * p * 1.12 }, glass(w, p) { for (const n of glass[w]) n.position.copy(n.userData.shut).addScaledVector(n.userData.down, p * .42) },
     boot(p) { boot.rotation.x = -p * 1.2 }, hood: still, flap: still, ...open, roof(p) { roof.position.set(0, .034 * Math.min(1, p * 4), .56 * p) },
-    fold(p) { for (const m of mirrors) m.rotation.y = m.userData.in * p * 1.1 }, place(w, slide, lean, up = 0) { seat[w].position.z = slide; seat[w].position.y = up; seat[w].userData.back.rotation.x = lean },
+    letters: open.letters, fold(p) { for (const m of mirrors) m.rotation.y = m.userData.in * p * 1.1 }, place(w, slide, lean, up = 0) { seat[w].position.z = slide; seat[w].position.y = up; seat[w].userData.back.rotation.x = lean },
     wipe(p) { for (const w of wipers) w.quaternion.setFromAxisAngle(w.userData.axis, -w.userData.reach * p) }, spin(a) { wheels.forEach(w => w.rotation.x = a) }, settle: still,
     screens(v, left) { screens.forEach(d => d.draw({ ...v, cluster: 1 }, left)) },
   }

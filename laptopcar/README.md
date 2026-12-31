@@ -89,6 +89,9 @@ These numbers are our own samples. When the car maker gives theirs, they change 
     npm install && npm run build      # writes dist/laptop-car.html, everything in one file
     npm test
 
+The engine under the bonnet of the GMS SE PET (`models/engine.glb`) is our own model, as are the bonnet's inner side and the
+sign on the grille; the page and the pictures in Gem IVI show the same one.
+
 ## Credits
 
 Car models from Sketchfab, changed: makers' marks and pictures on the displays removed. GMS SE PET, GT PET and HT PET by
