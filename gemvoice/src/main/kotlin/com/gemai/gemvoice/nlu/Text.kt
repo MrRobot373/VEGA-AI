@@ -106,6 +106,21 @@ object Text {
         return out
     }
 
+    /**
+     * Hindi the way people type it: "सामने की बत्ती जला दो" → "saamne ki batti jala do". The short "a" that nobody says inside a
+     * word goes ("saamane"), and long vowels at the end are written short.
+     */
+    fun hinglish(text: String): String = text.split(' ').joinToString(" ") { w -> if (!hasDevanagari(w)) w else TYPED[fold(w)] ?: run {
+        var t = translit(w)
+        t = INNER_A.replace(t) { it.groupValues[1] + it.groupValues[2] }
+        if (t.length > 2) t = t.replace(Regex("aa$"), "a").replace(Regex("ee$"), "i").replace(Regex("oo$"), "u").replace("aaeen", "ain").replace("aaee", "ai").replace("aao", "ao").replace("aa(?=[dtnlrk][aeiou])".toRegex(), "aa").replace("chchh", "cch")
+        t }.let { if (it.startsWith("vaal")) "w" + it.drop(1).replace("aa", "a") else it } }
+    /** Words that people don't type the way they are spelled. */
+    private val TYPED: Map<String, String> by lazy { ("तेज़ tez तेज tez चार्ज charge अच्छा accha अच्छी acchi अच्छे acche वही wahi वो woh वह woh यह yeh ये ye फ़ोन phone फोन phone करें karein में mein मैं main नहीं nahi हूँ hoon हूं hoon हैं hain सब्जी sabzi सब्ज़ी sabzi " +
+        "आवाज़ awaaz आवाज awaaz ज्यादा zyada ज़्यादा zyada दरवाज़ा darwaza दरवाजा darwaza दरवाज़े darwaze दरवाजे darwaze खिड़की khidki खिड़कियाँ khidkiyan शीशा sheesha शीशे sheeshe गाना gaana गाने gaane डैशबोर्ड dashboard गरम garam गर्म garam ठंडा thanda ठंडी thandi थोड़ा thoda थोड़ी thodi " +
+        "गाड़ी gaadi गाड़ी gaadi बड़ा bada छोटा chhota बारिश baarish हवा hawa आगे aage पीछे peeche ऊपर upar नीचे neeche बंद band चालू chalu ज़रा zara जरा zara क्यों kyun क्यूँ kyun कौन kaun और aur क्या kya जगाओ jagao कम kam").split(' ').chunked(2).associate { fold(it[0]) to it[1] } }
+    private val INNER_A = Regex("([aeiou][bcdfghjklmnpqrstvwyz]{1,2})a((?:[bcdfghjklmnpqrstvwyz]|[bcdgjkpt]h|sh)[aeiou])")
+
     /** Coarse phonetic key used to compare names across scripts and spellings. */
     fun phoneticKey(s: String): String {
         var t = (if (hasDevanagari(s)) s.split(' ').joinToString(" ") { translit(it) } else s).lowercase()

@@ -224,7 +224,13 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         // While Gem waits for an answer (a name, a message, yes or no), the recogniser's first guess stands.
         if (pending != null) return 0
         val score = heard.mapIndexed { i, t -> (if (t.isBlank()) -1.0 else runCatching { nlu.sense(Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(t)))) }.getOrDefault(0.0)) - 0.06 * i }
-        return score.indices.maxBy { score[it] }
+        // Hindi in Latin letters comes last and only helps where the Hindi itself makes no clear command: names, notes and
+        // talk keep the words as they were written.
+        val last = heard.lastIndex; val plain = (0 until last).maxBy { score[it] }
+        if (Text.hasDevanagari(heard[last]) || !Text.hasDevanagari(heard[last - 1])) return score.indices.maxBy { score[it] }
+        if (score[plain] >= 0.7) return plain
+        val r = nlu.reading(heardAs(heard[last]))
+        return if (r.sure && r.sense >= 0.8 && isCarIntent(r.intent) && r.sense > score[plain] + 0.2) last else plain
     }
 
     /** The transcript to act on, out of what several recognisers wrote; [alone] when no other one heard anything like it. */
@@ -305,7 +311,28 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     /** This turn's words, untouched. */
     private var asSaid = ""
     private val IN_HINDI = Regex(Text.pattern("\\bin hindi\\b|\\bhindi (?:mein|me|mai)\\b|हिंदी में|हिन्दी में")); private val IN_ENGLISH = Regex(Text.pattern("\\bin english\\b|\\benglish (?:mein|me|mai)\\b|अंग्रेज़ी में|इंग्लिश में"))
-    fun handle(text: String): Reply {
+    /** "कल रोहित शर्मा", "श्री प्रिया मेहता": "call" as a Hindi ear hears it, when somebody's whole name is all that follows. */
+    private fun calledByName(t: String): String = if (!unsureHearing || pending != null) t else CALL_HEARD.find(t.trim())?.groupValues?.get(1)?.let { n -> env.contact(n)?.let { "call $it" } } ?: t
+    private val CALL_HEARD = Regex("^(?:कल|श्री|ऑल|कॉल|kal|shri|all)\\s+(\\S+\\s+\\S+)$", RegexOption.IGNORE_CASE)
+
+    fun handle(text0: String): Reply {
+        val text = calledByName(text0)
+        val r = answer(text)
+        // Hindi that led nowhere, once more the way people type it: Gem knows many questions only in that spelling. Nothing
+        // has been done yet, so nothing can happen twice.
+        if (!unsureHearing || hadPending || !Text.hasDevanagari(text) || r.needsAi && r.kind != Kind.UNKNOWN || r.kind != Kind.UNKNOWN && r.intent != "dialog.choose") return r
+        val waiting = pending; val before = lastReply; val misses = lost; val others = alsoHeard; pending = null; alsoHeard = emptyList()
+        val again = answer(Text.hinglish(com.gemai.gemvoice.nlu.Loanwords.oneScript(text)))
+        alsoHeard = others
+        if (again.kind in TAKEN && !again.needsAi && !again.intent.startsWith("assistant.chat")) return again.copy(lang = r.lang)
+        pending = waiting; lastReply = before; lost = misses
+        return r
+    }
+    private val TAKEN = setOf(Kind.ACTION, Kind.ANSWER)
+    private var hadPending = false
+
+    private fun answer(text: String): Reply {
+        hadPending = pending != null
         turnNo++; asSaid = text
         val (spoken, corr) = crossTurn(selfCorrect(whose(everyday(com.gemai.gemvoice.nlu.Videos.plain(Normalizer.stripWake(Normalizer.stripFillers(com.gemai.gemvoice.nlu.AsrRepair.fix(text))))).replace(RING, "call ").replace(CALL_PLEASE, "$1").replace(Regex("^(?:please )?(?:don'?t|do not) let me forget (?:to )?", RegexOption.IGNORE_CASE), "remind me to ").replace(MIND_CHANGED, "").replace(POSSIBLE, "can you ").let(::notForgotten))))
         correcting = corr
@@ -700,7 +727,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         "hvac.relative.fan" to "fan", "hvac.fan" to "fan", "hvac.temp" to "temperature", "hvac.relative" to "temperature", "light.headlights" to "headlights", "wiper." to "wipers", "ui.brightness" to "screen brightness")
 
     /** What a note is to say: whatever follows "that", "ki" or a colon ("likh lo ki doodh lana hai"). */
-    private val NOTE_BODY = Regex("(?:\\b(?:that|ki|saying)\\b|(?<!\\S)कि(?!\\S)|:)\\s+(\\S+\\s+\\S.*)$", RegexOption.IGNORE_CASE)
+    private val NOTE_BODY = Regex("(?:\\b(?:that|ki|saying)\\b|(?<!\\S)कि(?!\\S)|:|^(?:एक |ek )?(?:नोट|note) (?:बनाओ|बना लो|बना दो|लिखो|लिख लो|करो|कर लो|banao|bana lo|bana do|likho|likh lo|karo|kar lo))\\s+(\\S+\\s+\\S.*)$", RegexOption.IGNORE_CASE)
 
     private fun listening(raw: String) = line(SmallTalk.chatter(Text.fold(raw), seed(raw)), raw)
 
@@ -860,7 +887,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (kind != null && kind.second >= 0.35) return null
         // Heard, not typed: a weak first guess is then mostly a misheard command, not nonsense. Of 69 real recordings Gem gave
         // up on, 38 meant one of its three best guesses. What the other recognisers wrote counts as well.
-        val said = if (unsureHearing) (listOf(raw) + alsoHeard.map(::heardAs)).distinct() else listOf(raw)
+        val twice = alsoHeard.filter(Text::hasDevanagari).map(com.gemai.gemvoice.nlu.AsrRepair::typed)   // the same words in the other script are no second opinion
+        val said = if (unsureHearing) (listOf(raw) + alsoHeard.filter { it !in twice }.map(::heardAs)).distinct() else listOf(raw)
         val options = said.flatMap { nlu.choices(it, if (said.size > 1) 5 else 3) }.filter { usable(it) }.groupBy { it.intent }
             .map { (_, l) -> l.maxBy { it.confidence }.copy(confidence = l.sumOf { it.confidence } / said.size) }.sortedByDescending { it.confidence }.take(3)
         // A long sentence with only a hint of a command in it is somebody talking.

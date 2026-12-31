@@ -5,6 +5,7 @@ package com.gemai.gemvoice.nlu
  * into the plain words before anything else reads the sentence, so the rest of Gem only has to know those.
  */
 object Everyday {
+    private const val HELP_WORDS = "(?:help|madad|calls?|contacts?|services?|numbers?|room|hai|mein|me|ambulance|police|brake\\w*|sos|मदद|कॉल|है|में|हो|नंबर|ब्रेक)(?!\\S)"
     private val opt = setOf(RegexOption.IGNORE_CASE)
     private const val THE = "(?:the |my |our |this |that |these |those )?"
     /** Anywhere in the sentence: only these words change. */
@@ -47,7 +48,9 @@ object Everyday {
         "\\b(?:interior|inside|inner) lights?\\b(?!.*\\b(?:blue|red|green|purple|pink|orange|white|yellow|colou?r|rang|laal|neel\\w*|har[aei]|peel\\w*|safed|gulabi|mood|ambient|dim|bright\\w*|decorat\\w*|party)\\b)" to "dome light",
         "\\bandar (?:ki|wal[aei]) (?:light|lights|batti)\\b(?!.*\\b(?:blue|red|green|purple|pink|orange|white|yellow|colou?r|rang|laal|neel\\w*|har[aei]|peel\\w*|safed|gulabi|mood|ambient|dim|bright\\w*|decorat\\w*|party)\\b)" to "dome light",
         "अंदर (?:की|वाली) (?:लाइट|लाइट्स|बत्ती|बत्तियाँ)(?! (?:का|की|को|के)?\\s*(?:रंग|लाल|नील|हर|पील|गुलाबी|सफ))" to "dome light",
+        "(?<=\\w \\w{2,20})\\s*,?\\s+i (?:drop(?:ped)?|lost|misplaced) (?:my|the|a) \\w+$" to "",
         "(?<=\\w \\w{2,20})\\s*,\\s*(?:because |since |cause |as )?(?:it'?s|it is) (?:pouring|raining|drizzling|bucketing|hailing|snowing|dusty|smelly|noisy|windy)(?: (?:down|hard|heavily|outside|now|like crazy|cats and dogs|in here|here))*$" to "",
+        "(?<=\\w \\w{2,20})\\s*,?\\s+i (?:drop(?:ped)?|lost|misplaced) (?:my|the|a) \\w+$" to "",
         "(?<=\\w \\w{2,20})\\s*,\\s*(?:because |since |cause |as )?(?:i (?:dropped|lost|misplaced|can'?t (?:see|find|reach)|need to (?:find|read|look))|(?:i'?m|we'?re) looking for)\\b.*$" to "",
         "\\b(?:phone|mobile) (?:ko )?(?:kaise|kese) (?:connect|pair|jod\\w*|joden?)\\b.*" to "phone kaise pair karein",
         "(?:फ़ोन|फोन|मोबाइल) (?:को )?कैसे (?:कनेक्ट|पेयर|जोड़)\\S*.*" to "phone kaise pair karein",
@@ -60,6 +63,9 @@ object Everyday {
         "\\b(?:dim|dip|lower|drop|kill|cut) (?:the |my |your |those )?(?:high|full|main) ?beams?\\b" to "turn off the high beam",
         "\\b(?:emergency|parking) (?:blink\\w*|indicators?|flash\\w*)\\b" to "hazard lights",
         "\\bemergency lights?\\b" to "hazard lights",
+        // Whatever the ear made of "blinker": something called "emergency" that is switched on or off is a light, not a cry for help.
+        "\\b(?:turn|switch|put) (on|off) (?:the |my )?emergency (?!$HELP_WORDS)[a-z]+$" to "turn $1 the hazard lights",
+        "(?<!\\S)(?:emergency|इमरजेंसी|इमर्जेंसी|एमरजेंसी) (?!$HELP_WORDS)\\S+(?= (?:chalu|on|start|jala|band|off|चालू|ऑन|जला|बंद|ऑफ)(?!\\S))" to "hazard lights",
         "(?:इमरजेंसी|इमर्जेंसी|पार्किंग) (?:ब्लिंकर|इंडिकेटर|फ्लैशर)" to "हैज़र्ड लाइट",
         "(?:इमरजेंसी|इमर्जेंसी) (?:लाइट|बत्ती)" to "हैज़र्ड लाइट",
         "\\bside ?lights?\\b" to "parking lights",

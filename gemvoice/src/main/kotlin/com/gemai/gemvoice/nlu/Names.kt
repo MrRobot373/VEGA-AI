@@ -45,10 +45,12 @@ internal object Names {
     }
     /** Half a sentence is no title: "yaar bhookh se pareshaan hoon galti se music bol diya koi". */
     private val TALK = Regex("(?<!\\S)(?:raha|rahi|rahe|hai|hain|hoon|nahi|nahin|mujhe|diya|kyunki|isliye|please|because|है|हैं|हूँ|रहा|रही|रहे|नहीं|मुझे|इसलिए)(?!\\S)", opt)
-    fun title(q: String?, words: Int = 4) = q == null || !(q.split(' ').size > words && TALK.containsMatchIn(q) || GENERIC.matches(q))
+    fun title(q: String?, words: Int = 4) = q == null || !(q.split(' ').size > words && TALK.containsMatchIn(q) || GENERIC.matches(q) || NICE.matches(q))
+    /** "Koi accha sa gaana": any good one, not a song of that name. */
+    private val NICE = Regex("(?:(?:koi|kuch|wahi|vahi|ek|some|any) )?(?:ac+h+[ai]|achchha|badhiya|mast|pyar[ai]|nice|good) ?(?:sa|si|wala|wali)?|(?:(?:कोई|कुछ|वही|एक) )?(?:अच्छा|अच्छी|अच्छे|बढ़िया|बढिया|मस्त|प्यारा)(?: सा| सी| से| वाला)?", opt)
     private val GENERIC = Regex("(?:(?:de|kar|laga|baja) )?(?:wapas|dobara|phir se)|from (?:anywhere|the start|the beginning)|dhun|धुन|geet|गीत|at all|you like|be a dear.*", opt)
     private val NOT_A_NAME = Regex("(?:$SONG|it|that|this|them|one|there|here|more|again|else|radio|fm|video|videos|movie|news|" +
-        "(?:something|anything|whatever)(?: (?:else|new|nice|good|at all|you like|you want))?|at all|kuch(?: bhi)?|yeh|ye|isko|usko|wahi|wohi|achha|accha|naya|यह|ये|वही|अच्छा|नया|दोबारा|phir se)", opt)
+        "(?:something|anything|whatever)(?: (?:else|new|nice|good|at all|you like|you want))?|at all|(?:(?:koi|kuch|wahi|vahi|ek) )?(?:ac+h+a|achchha|badhiya|mast|pyar[ai]) ?(?:sa|si|wala)?|(?:(?:कोई|कुछ|वही|एक) )?(?:अच्छा|अच्छी|बढ़िया|बढिया|मस्त|प्यारा)(?: सा| सी| वाला)?|kuch(?: bhi)?|yeh|ye|isko|usko|wahi|wohi|achha|accha|naya|यह|ये|वही|अच्छा|नया|दोबारा|phir se)", opt)
 
     // ---------------------------------------------------------------- places
     private val GO_EN = Regex("^.{0,70}?\\b(?:(?:take|drive|guide|get|bring|drop|lead|direct|send) (?:me|us)(?: (?:off|over|back|straight))? (?:to|at)|(?:head|go|drive|get|going|heading|headed|driving|travel|return)(?: (?:over|on|out|down|back|up|straight))? (?:to|for)|navigate(?: me| us)? to|" +

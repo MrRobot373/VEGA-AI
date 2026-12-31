@@ -19,4 +19,11 @@ class HeardTest {
         assertEquals("", Wake.named("Hey Gem.")); for (t in listOf("He gave me the keys", "Agent passed a hospital", "The game is on", "Hey, open the window", "Hi James Bond".drop(3))) assertNull(t, Wake.named(t))
         assertEquals("बूट खोल दो", Wake.command("हे Gem बूट खोल दो")); assertEquals("open the window", Wake.command("open the window"))
     }
+
+    private fun callsForHelp(t: String): Boolean { var sos = false; val env = object : BrainEnv by FakeEnv() { override fun sos(): Boolean { sos = true; return true } }
+        val b = brain(env); val r = AsrRepair.readings(t); b.unsureHearing = true; b.alsoHeard = r; b.handle(r[b.pick(r)]); return sos }
+    @Test fun `help is called when somebody needs it, and never for a song or a light`() {
+        for (t in listOf("गाना बचाओ.", "लता मंगेशकर के गाने बचाओ.", "Emergency linker चालू करो.", "इमरजेंसी ब्लिंकर चालू करो", "इमरजेंसी लिंकर चालू करो.", "Turn on the emergency blinker.", "Turn off the emergency linkers.", "Emergency light ऑन करो.", "Bijli बचाओ.")) assertFalse(t, callsForHelp(t))
+        for (t in listOf("बचाओ!", "My husband has collapsed.", "I think I'm having a stroke.", "मेरी माँ बेहोश हो गई है.", "Accident हो गया है.", "वो साँस नहीं ले रहा.", "Emergency help.", "Call an ambulance.", "Emergency है.")) assertTrue(t, callsForHelp(t))
+    }
 }

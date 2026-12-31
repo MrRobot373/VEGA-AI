@@ -47,7 +47,8 @@ class DevaEnglish private constructor(
         var beam = listOf(Path(0.0, start, true, emptyList(), 0))
         for (t in tokens) {
             val deva = Text.hasDevanagari(t)
-            val cs = if (deva) candidates(t) else index[t]?.let { listOf(Cand(it, 0f)) }.orEmpty()
+            // "और" is Hindi for "and"; it only sounds like "or".
+            val cs = if (t == AUR) listOfNotNull(index["and"]?.let { Cand(it, 0f) }) else if (deva) candidates(t) else index[t]?.let { listOf(Cand(it, 0f)) }.orEmpty()
             val h = ln(((hindi[t] ?: 0) + 0.15) / (hindiTotal + 3000))
             val next = ArrayList<Path>()
             for (p in beam) {
@@ -64,6 +65,9 @@ class DevaEnglish private constructor(
     fun isForm(w: String): Boolean = soft(w).let { it in formSet || (hindi[it] ?: 0) >= 3 }
     private val formSet: Set<String> by lazy { forms.flatMap { f -> f.map { String(it) } }.toHashSet() }
 
+    /** An English word Gem has met. */
+    fun knows(w: String) = w in index
+
     /** The English sentence behind [text], or null when it isn't (mostly) English. */
     fun english(text: String): String? {
         if (!Text.hasDevanagari(text)) return null
@@ -75,7 +79,24 @@ class DevaEnglish private constructor(
         return best.text.filter { !Text.hasDevanagari(it) }.joinToString(" ").takeIf { it.isNotBlank() }
     }
 
+    /**
+     * English with a name in it ("Play हनुमान चालीसा on YouTube", "पुट लता मंगेशकर ऑन"): the words that are English in English, the name
+     * as it is spelled in Latin letters; null when something else in the sentence is Hindi. Read word for word as English the
+     * name would be lost ("play human on youtube").
+     */
+    fun withName(text: String, hindiWord: (String, Boolean) -> Boolean): String? {
+        val w = text.split(' ').filter { it.isNotBlank() }; if (w.size !in 2..10 || w.none(Text::hasDevanagari)) return null
+        var english = 0; var names = 0; val latin = w.count { !Text.hasDevanagari(it) }; val sure = latin >= 2 || latin == 1 && w.size <= 3 && !Text.hasDevanagari(w[0])
+        val out = w.map { x -> if (!Text.hasDevanagari(x)) { english++; x } else { val t = soft(x)
+            if (hindiWord(Text.fold(x), sure)) return null
+            val c = candidates(t).firstOrNull()?.takeIf { if (sure) it.d <= 0.05f && words[it.word] !in NAMELIKE else it.d <= 0.3f || it.d <= 0.8f && t.length >= 7 }
+            if (c != null) { english++; words[c.word] } else if (!sure && (hindi[t] ?: 0) >= 3) return null else { names++; Text.hinglish(x).replace("aa", "a").replace("ee", "i").replace("oo", "u") } } }
+        return out.joinToString(" ").takeIf { names in (if (sure) 0 else 1)..4 && english * 2 >= w.size - 1 && english > 0 }
+    }
+
     companion object {
+        private val AUR = soft("और")
+        private val NAMELIKE = setOf("human", "pre", "pee", "ma", "john", "mom")
         private const val HALANT = '्'
         private const val SWITCH = 2.0; private const val EDIT = 3.4; private const val SHARE = 0.6; private const val BEAM = 14
         private fun key(a: Int, b: Int) = a.toLong() shl 20 or b.toLong()

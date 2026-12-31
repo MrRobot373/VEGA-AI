@@ -51,7 +51,7 @@ object Rules {
      * Complaints that name a part but ask for its opposite ("the seat is too hot" wants ventilation, not heat): these run
      * before the command grammar, which would otherwise act on the part's name.
      */
-    private val SEAT_TOO_HOT = Regex("\\b(?:seat|seats|सीट)\\b.*\\b(?:too hot|so hot|very hot|burning|garam|garm|sweaty|tapp?|pighal\\S*)\\b(?!.*\\b(?:karo|kar|kardo|kijiye|chahiye|on)\\b)|(?:सीट).*(?:गरम|गर्म)(?! कर)|\\b(?:my )?(?:back|bum|butt) is (?:sweating|sweaty|too hot)\\b|\\b(?:peeth|पीठ)\\b.*(?:paseena|पसीना)", opt)
+    private val SEAT_TOO_HOT = Regex("\\b(?:seat|seats|सीट)\\b.*\\b(?:too hot|so hot|very hot|burning|garam|garm|sweaty|tapp?|pighal\\S*)\\b(?!.*\\b(?:karo|kar|kardo|kijiye|chahiye|on)\\b)|(?:सीट).*(?:(?:गरम|गर्म)(?! कर)|पिघल)|\\b(?:my )?(?:back|bum|butt) is (?:sweating|sweaty|too hot)\\b|\\b(?:peeth|पीठ)\\b.*(?:paseena|पसीना)", opt)
     private val SEAT_COLD = Regex("\\b(?:peeth|पीठ|kamar|कमर)\\b.*\\b(?:thandi|thanda|ठंडी|ठंडा)\\b|(?:पीठ|कमर).*(?:ठंडी|ठंडा)|\\b(?:my )?(?:back|bum|butt) (?:is|feels) (?:so |very |really )?(?:cold|freezing|chilly)\\b|\\bseat (?:is|feels) (?:so |very |really |ice )?(?:cold|freezing|chilly)\\b|\\b(?:my )?back (?:is )?(?:paining|hurting|aching|sore)\\b|\\bback ?pain\\b|(?:कमर|पीठ) (?:में )?दर्द|\\b(?:kamar|peeth) (?:mein |me )?dard\\b", opt)
     private val WHEEL_COLD = Regex("\\b(?:steering|wheel)\\b.*\\b(?:ice cold|so cold|too cold|very cold|freezing|cold|thanda|ठंडा)\\b|(?:my )?hands are (?:so |very |really )?(?:cold|freezing)\\b|(?:स्टीयरिंग).*(?:ठंडा)", opt)
     private val SHIVER = Regex("\\b(?:shivering|shiver|shaking from the cold|teeth are chattering|kaanp raha|kaanp rahi|kanp raha|kanp rahi|thithur)\\b|काँप|कांप|ठिठुर|\\bfreezing\\b(?! point)", opt)

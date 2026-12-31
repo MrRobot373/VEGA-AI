@@ -68,17 +68,60 @@ object AsrRepair {
         Regex("(?<=^|\\s)(?:फॉग|फ़ॉग|फोग|बॉक|बॉग) ?(?:लेट|लाइड|लेड|लाईट)(?=\\s|$)") to "फॉग लाइट",
         Regex("(?<= (?:चालू|बंद|ऑन|ऑफ|कम|तेज|तेज़)) करोड़(?=\\s*$)") to " करो",
         Regex("(?<= )भ[जज़]ो(?=\\s|$)") to "भेजो", Regex("(?<=(?:गाना|गाने|गीत|भजन)) चला$") to " चलाओ", Regex("शुभरात्रि") to "शुभ रात्रि", Regex("(?<=^|\\s)बाई (?=(?:वाली |तरफ |साइड )?(?:खिड़की|विंडो|दरवाज|सीट))") to "बाईं ",
+        // "Set" and "seat", "rear" and "rare", "lock" and "log" are one word to an English ear in a car.
+        Regex("\\b(?:cannot|can not|connot|canot|cannaught) place\\b", RegexOption.IGNORE_CASE) to "Connaught Place",
+        Regex("^player (?=\\S+ )", RegexOption.IGNORE_CASE) to "play ",
+        Regex("^(?:seat|sit|site|said|saint) (?=(?:the|a|an|my|reminder|alarm|passenger|driver|temperature|volume|fan|ac|navigation) )", RegexOption.IGNORE_CASE) to "set ", Regex("\\brare (?=windows?|doors?|seats?|lights?|fog|wipers?|camera|defrost\\w*|glass|left|right|window)", RegexOption.IGNORE_CASE) to "rear ",
+        Regex("\\bsweet (?=warm|heat|cool|vent)", RegexOption.IGNORE_CASE) to "seat ", Regex("\\blog (?=(?:the |my )?(?:cars?|doors?)\\b)", RegexOption.IGNORE_CASE) to "lock ", Regex("(?<=connected to (?:the|a) )charter\\b", RegexOption.IGNORE_CASE) to "charger",
+        Regex("\\b(?:lo|lu|lou|law) beams?\\b", RegexOption.IGNORE_CASE) to "low beam", Regex("\\btoy (?=hook)", RegexOption.IGNORE_CASE) to "towing ",
+        Regex("(?<=(?:साइड|तापमान|टेम्परेचर|एसी|वॉल्यूम|आवाज|आवाज़|पंखा|सीट) \\d{1,3}) करोड़(?: रुपये| रुपए)?$") to " करो", Regex("(?<=^|\\s)खाना (?=सुनाई|बजा|चला|रोक|बंद|बदल)") to "गाना ", Regex("(?<=^|\\s)चर्च (?=पे |पर |हो )") to "चार्ज ",
+        Regex("(?<=^|\\s)node (?=बना|लिख)", RegexOption.IGNORE_CASE) to "नोट ", Regex("(?<=और )tech (?=कर)", RegexOption.IGNORE_CASE) to "तेज़ ",
         Regex("\\bchildlock\\b", RegexOption.IGNORE_CASE) to "child lock", Regex("\\bcharge point (?=खुल|बंद|खोल|khul|khol|band|open|close)", RegexOption.IGNORE_CASE) to "charge port ",
         Regex("\\b(?:til|tel|tale|tell) ?gate\\b", RegexOption.IGNORE_CASE) to "tailgate", Regex("\\bvipers?\\b", RegexOption.IGNORE_CASE) to "wipers")
+    private val STOPS_ENGLISH = Regex("[;?!]+|\\.+(?=\\s|$)|(?<=\\p{L}):(?=\\s)")
     private val STOPS = Regex("[,;?!।]+|\\.+(?=\\s|$)|(?<=\\p{L}):(?=\\s)")
 
+    private val ONES_IN = listOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine"); private val TENS_IN = listOf("twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+    private val ONES = ONES_IN.joinToString("|")
+    private val TENS_ONES = Regex("\\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)-($ONES)\\b", RegexOption.IGNORE_CASE)
+    private val TENS_TO = Regex("(?<=\\b(?:to|at|set) )(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[- ](?:to|too)(?=\\s*(?:degrees?|percent|%)?$)", RegexOption.IGNORE_CASE)
+
+    private fun tens(w: String) = 20 + 10 * TENS_IN.indexOf(w.lowercase())
+
+    /** A sentence written twice, with or without a scrap in between, once: "Will you marry me 168 will you marry me". */
+    private fun once(t: String): String {
+        val w = t.split(' '); val l = w.map(String::lowercase)
+        for (n in w.size / 2 downTo 3) if (l.take(n) == l.takeLast(n) && w.size - 2 * n <= 2) return w.take(n).joinToString(" ")
+        return t
+    }
+
+    /**
+     * What the recogniser wrote ([heard]) as Gem may read it: the English behind it when it is English in Hindi letters or
+     * has a name in it, the words as they stand, and Hindi as people type it, which Gem knows many more phrasings of.
+     */
+    fun readings(written: String): List<String> {
+        val u = words(written); val t = Loanwords.oneScript(u); if (t.isBlank()) return emptyList()
+        if (!Text.hasDevanagari(t)) return listOf(t)
+        val e = DevaEnglish.bundled; val f = fix(t)
+        // A recogniser that writes both scripts has said which words are Hindi: only a sentence all in Hindi letters may be English.
+        val mixed = u.split(' ').any { w -> w.length > 1 && w.all { it in 'a'..'z' || it in 'A'..'Z' || it in "',.?" } }
+        val name = e?.withName(u) { w, sure -> w in SMALL_WORDS || !sure && w in learned }   // the catalogue's words include singers' names
+        return listOfNotNull(name ?: if (mixed) null else e?.english(f), t, if (name == null) typed(t) else null).filter { it.isNotBlank() }.distinct()
+    }
+
+    /** A Hindi sentence in Latin letters, as people type it. */
+    fun typed(t: String): String = Text.hinglish(Loanwords.toLatin(Text.fold(fix(t))).first)
+
+    private val SMALL_WORDS by lazy { COMMON.plus("ले चलो चलें चलिए चलना चल जाना जाओ जाना ढूंढो ढूँढो ढूंढ खोजो भेजो भेज पूछो बोलो मिलाओ मत पास वहां यहां कौन कौनसा कौनसी अपना अपनी अपने उसे उसको इसे इसको अच्छा अच्छी नया नई".split(' ')).map(Text::fold).toSet() - Text.fold("माँ") - Text.fold("मां") - Text.fold("पापा") - Text.fold("भाई") }
+
     /** The words of a recogniser that runs on the unit as Gem reads them best: without its punctuation, in one script, the known slips put right. */
-    fun heard(text: String): String {
-        var t = STOPS.replace(text, " ").replace(Regex("\\s+"), " ").trim()
+    fun heard(text: String): String = Loanwords.oneScript(words(text))
+    private fun words(text: String): String {
+        // Commas stay in English, where they part a reason from a request ("turn on the light, I dropped my keys").
+        var t = (if (Text.hasDevanagari(text)) STOPS else STOPS_ENGLISH).replace(text, " ").replace(Regex("[\\s,]+$"), "").replace(Regex("\\s+,"), ",").replace(Regex("\\s+"), " ").trim()
         for ((r, w) in MISHEARD) t = r.replace(t, w)
-        // Now and then it writes the sentence twice.
-        val w = t.split(' '); if (w.size >= 6 && w.size % 2 == 0 && w.take(w.size / 2).map(String::lowercase) == w.drop(w.size / 2).map(String::lowercase)) t = w.take(w.size / 2).joinToString(" ")
-        return Loanwords.oneScript(t)
+        t = once(TENS_TO.replace(TENS_ONES.replace(t) { m -> "${tens(m.groupValues[1]) + 1 + ONES_IN.indexOf(m.groupValues[2].lowercase())}" }) { m -> "${tens(m.groupValues[1]) + 2}" })
+        return t
     }
 
     fun fix(text0: String): String {

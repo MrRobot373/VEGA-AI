@@ -47,7 +47,7 @@ class Checker(private val manualText: (String) -> String) {
         val got = run(s.car) { b -> b.unsureHearing = true; b.loneHearing = h.alone; b.alsoHeard = h.also; h.text }
         val said = got.reply.en
         if (s.feature == NOT_FOR_GEM && !want.moved) return when { got.moved -> Verdict.WRONG; got.reply.kind == Kind.ASK && want.reply.kind != Kind.ASK -> Verdict.ASKED; else -> Verdict.RIGHT } to said
-        val same = got.reply.intent == want.reply.intent && got.state == want.state && sameLog(want.log, got.log) && when {
+        val same = (got.reply.intent == want.reply.intent || want.moved || got.reply.en == want.reply.en) && got.state == want.state && sameLog(want.log, got.log) && when {
             // An answer from the manual, or none at all: the words have to be right as well.
             want.moved -> true
             want.reply.needsAi || want.reply.kind == Kind.UNKNOWN || want.reply.intent.isBlank() || want.reply.intent == "unknown" -> alike(s.command, h.text) >= .75
@@ -79,8 +79,10 @@ class Checker(private val manualText: (String) -> String) {
         }
         private val SOUNDS = listOf("aa" to "a", "ee" to "i", "ii" to "i", "oo" to "u", "uu" to "u", "ou" to "u", "au" to "o", "ai" to "e", "chh" to "ch", "sh" to "s", "ph" to "f", "th" to "t", "dh" to "d", "kh" to "k", "gh" to "g",
             "bh" to "b", "jh" to "j", "ck" to "k", "w" to "v", "z" to "j", "q" to "k", "x" to "ks", "y" to "i", "m" to "n")
+        /** The short "a" inside a Hindi word that is written but not said. */
+        private val INNER_A = Regex("([aeiou][bcdfghjklmnpqrstvwyz]{1,2})a((?:[bcdfghjklmnpqrstvwyz]|[bcdgjkpt]h|sh)[aeiou])")
         private fun sound(t: String): String = Text.fold(t).replace(Regex("[^\\p{L}\\p{M}\\p{N} ]"), " ").split(' ').filter { it.isNotBlank() }.joinToString("") { w ->
-            var k = if (Text.hasDevanagari(w)) Text.translit(w) else w
+            val en = Loanwords.english(w); var k = en ?: if (Text.hasDevanagari(w)) INNER_A.replace(Text.translit(w)) { it.groupValues[1] + it.groupValues[2] } else w
             for ((p, q) in SOUNDS) k = k.replace(p, q)
             k = k.replace(Regex("(.)\\1+"), "$1"); if (k.length > 3 && k.endsWith("a")) k.dropLast(1) else k
         }

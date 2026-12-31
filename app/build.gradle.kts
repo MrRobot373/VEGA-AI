@@ -12,8 +12,8 @@ android {
         applicationId = "com.gemai.demoui"
         minSdk = 28
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.4.0"
+        versionCode = 8
+        versionName = "1.4.1"
         // Head units are ARM: leaving out the x86 copies keeps the APK lean (the speech engine alone is 60 MB per ABI).
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }

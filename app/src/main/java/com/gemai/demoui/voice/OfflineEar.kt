@@ -37,7 +37,7 @@ import kotlin.math.sqrt
  * - **TinyASR** (43 MB and 37 MB, Apache 2.0) writes the words down: its Hindi model hears every command, with the car's own
  *   words as a hint ([CAR]); when what it wrote has no Hindi in it, its English model listens instead. On 396 commands two
  *   people read out on the head unit itself, 132 of them with the fan and the road in the microphone, Gem then did the
- *   right thing 78% of the time (some rules in AsrRepair were written from these recordings); before it was 57%.
+ *   right thing 86% of the time, 83% without the rules in AsrRepair that were written from these recordings; before TinyASR 57%.
  * - "**Hey Gem**" is the English model's: 19 of 24 calls, before 8, and none of 1,096 other sentences.
  * - **AI4Bharat IndicConformer** (Hindi, 137 MB, MIT) steps in when TinyASR wrote nothing, and on 32 bit units.
  *
@@ -135,8 +135,19 @@ class OfflineEar(context: Context) {
         return if (b.isNotBlank()) Read(b, "TinyASR English") else if (a.isNotBlank()) Read(a, "TinyASR Hindi") else Read(decode(hindi!!, pcm), "IndicConformer", alone = true)
     }
 
-    /** One recogniser's words as they stand, after the English behind them when they are English in Hindi letters. */
-    private fun readings(heard: String): List<String> { val t = AsrRepair.heard(heard); return listOf(DevaEnglish.bundled?.english(AsrRepair.fix(t)).orEmpty(), t).filter { it.isNotBlank() } }
+    /** The reading Gem would act on, and how much sense it makes. */
+    private fun best(judge: Judge, text: String, strip: (String) -> String = { it }): Pair<String, Double> = AsrRepair.readings(strip(text)).let { l -> if (l.isEmpty()) "" to 0.0 else l[judge.pick(l)].let { it to judge.sense(it) } }
+
+    /**
+     * Listens, and once more with half the noise taken out when the first time made no sense: worth one command in a hundred,
+     * where Gem would only have asked again. The second hearing counts when it is much clearer, not when it is just different.
+     */
+    private fun listen(clip: Clip, judge: Judge, strip: (String) -> String = { it }): Read {
+        val r = read(clip.pcm); if (hi == null || clip.clean == null || clip.pcm.size > SHORT) return r
+        val (t, sense) = best(judge, r.text, strip); if (sense >= UNCLEAR) return r
+        val again = read(clip.half()); val (_, better) = best(judge, again.text, strip)
+        return if (again.text.isNotBlank() && (t.isBlank() || better >= SURE && better > sense + .2)) again else r
+    }
 
     /** Listens for one command and writes it down. Blocking: call from a background thread. Null: nobody spoke. */
     fun hear(judge: Judge): Heard? {
@@ -145,25 +156,25 @@ class OfflineEar(context: Context) {
         turn.lock()
         try {
             var early: Pair<Read, Int>? = null; var ms = 0L
-            fun listen(pcm: FloatArray): Read { val t = SystemClock.elapsedRealtime(); return read(pcm).also { ms += SystemClock.elapsedRealtime() - t } }
+            fun hearIt(c: Clip): Read { val t = SystemClock.elapsedRealtime(); return listen(c, judge).also { ms += SystemClock.elapsedRealtime() - t } }
             val clip = record(MAX_SEC, END_MS, GIVE_UP_MS) { soFar ->
                 // A pause: if what was said is already a whole command, stop here.
-                val r = listen(soFar.pcm); early = r to soFar.pcm.size
-                val t = readings(r.text).let { l -> l.getOrElse(if (l.isEmpty()) 0 else judge.pick(l)) { "" } }
+                val r = hearIt(soFar); early = r to soFar.pcm.size
+                val t = best(judge, r.text).first
                 when {
                     t.isNotBlank() && !r.alone && !judge.tooShortToBeSure(t) && Endpoint.evaluate(t, Endpoint.STABLE_MS) { judge.understood(it) } == Endpoint.Decision.COMMIT && judge.sense(t) >= SURE -> 0
                     Endpoint.unfinished(t) -> THINKING_MS
                     else -> END_MS
                 }
             } ?: return null
-            val r = early?.takeIf { it.second == clip.pcm.size }?.first ?: listen(clip.pcm)
+            val r = early?.takeIf { it.second == clip.pcm.size }?.first ?: hearIt(clip)
             return settle(judge, r, clip, ms)
         } finally { turn.unlock() }
     }
 
     /** The words to act on: as they were written, or the English behind Hindi letters. */
     private fun settle(judge: Judge, r: Read, clip: Clip, ms: Long, strip: (String) -> String = { it }): Heard {
-        val l = readings(strip(r.text)); val text = if (l.isEmpty()) "" else l.getOrElse(judge.pick(l)) { l[0] }
+        val l = AsrRepair.readings(strip(r.text)); val text = if (l.isEmpty()) "" else l.getOrElse(judge.pick(l)) { l[0] }
         return Heard(text, clip.pcm.size * 1000L / RATE, clip.waitMs, ms, r.ear, l, clip.pcm, r.alone)
     }
 
@@ -199,7 +210,7 @@ class OfflineEar(context: Context) {
             val rest = Wake.named(e.hear(loud(begin.pcm), CAR, HINT).get().first) ?: return null
             // The command in the same breath is heard like one said on its own.
             if (rest.isBlank() && begin === clip) return nameOnly("TinyASR English")
-            return settle(judge, read(clip.pcm), clip, SystemClock.elapsedRealtime() - t, Wake::command)
+            return settle(judge, listen(clip, judge, Wake::command), clip, SystemClock.elapsedRealtime() - t, Wake::command)
         }
         var start = decode(hindi!!, begin.pcm)
         // Almost the name: once more, with silence around it and half the noise.
@@ -215,9 +226,9 @@ class OfflineEar(context: Context) {
     /** Records one sentence without acting on it: until [quietMs] of silence, or null when nobody spoke for [giveUpMs]. */
     fun take(quietMs: Int, giveUpMs: Int): Take? { turn.lock(); try { return record(MAX_SEC, quietMs, giveUpMs) { quietMs }?.let { Take(it.pcm, it.clean) } } finally { turn.unlock() } }
     /** The words in a recording, found just as for a command; [name]: said to a Gem that waits for "Hey Gem" (null: it stays asleep). For tests. */
-    fun read(pcm: FloatArray, judge: Judge, name: Boolean): Heard? {
-        val clip = Clip(pcm, 0); if (name) return called(clip, judge)
-        val t = SystemClock.elapsedRealtime(); val r = read(pcm); return settle(judge, r, clip, SystemClock.elapsedRealtime() - t)
+    fun read(pcm: FloatArray, judge: Judge, name: Boolean, clean: FloatArray? = null): Heard? {
+        val clip = Clip(pcm, 0, clean); if (name) return called(clip, judge)
+        val t = SystemClock.elapsedRealtime(); val r = listen(clip, judge); return settle(judge, r, clip, SystemClock.elapsedRealtime() - t)
     }
 
     fun stop() { running = false; waiting = false }
@@ -231,6 +242,8 @@ class OfflineEar(context: Context) {
     private class Clip(val pcm: FloatArray, val waitMs: Long, val clean: FloatArray? = null) {
         /** The engine, the road or the fan can be heard in it. */
         val noisy: Boolean by lazy { clean != null && VoiceGate.voiceAboveNoise(pcm, clean) < VoiceGate.NOISY }
+        /** With half of the noise taken out: all of it would cost words. */
+        fun half(): FloatArray = clean?.let { c -> FloatArray(pcm.size) { (pcm[it] + c[it]) / 2 } } ?: pcm
         /** Between two stretches of silence; in a noisy car half as it was and half cleaned. */
         fun softened(): FloatArray = FloatArray(pcm.size + 2 * HUSH).also { o -> for (i in pcm.indices) o[HUSH + i] = if (clean == null || !noisy) pcm[i] else (pcm[i] + clean[i]) / 2 }
     }
@@ -327,6 +340,9 @@ class OfflineEar(context: Context) {
         private const val TAIL = 3200             // 200 ms after it ended
         private const val NAME_SAMPLES = 35200    // 2.2 s
         private const val HUSH = 6400             // 400 ms
+        private const val SHORT = 96000           // 6 s: longer than that, listening twice takes too long
+        /** Sense below which it is worth listening once more. */
+        private const val UNCLEAR = 0.5
         /** Sense above which a command is clear enough not to wait for the rest of the silence. */
         private const val SURE = 0.8
     }

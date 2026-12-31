@@ -43,7 +43,7 @@ object Loanwords {
         "half" to "हाफ", "percent" to "परसेंट|प्रतिशत", "mood" to "मूड", "ambient" to "एंबिएंट", "theme" to "थीम", "colour" to "कलर",
         "bulb" to "बल्ब", "indicator" to "इंडिकेटर", "horn" to "हॉर्न", "fuse" to "फ्यूज", "box" to "बॉक्स", "kit" to "किट", "sticker" to "स्टिकर",
         "check" to "चेक", "tread" to "ट्रेड", "blade" to "ब्लेड", "adblue" to "एडब्लू|एडब्लूई", "jumper" to "जंपर",
-        "charger" to "चार्जर", "fast" to "फास्ट", "motor" to "मोटर", "jump" to "जंप", "towing" to "टोइंग", "manual" to "मैनुअल",
+        "charger" to "चार्जर", "directions" to "डायरेक्शंस|डायरेक्शन्स|डायरेक्शन", "port" to "पोर्ट", "fast" to "फास्ट", "motor" to "मोटर", "jump" to "जंप", "towing" to "टोइंग", "manual" to "मैनुअल",
     )
     /** Every Devanagari spelling in the table, folded. */
     fun devanagariForms(): Set<String> = TABLE.keys
@@ -54,7 +54,7 @@ object Loanwords {
         for ((en, deva) in RAW) for (d in deva.split('|')) put(Text.fold(d), en)
     }
 
-    private val DEVA: Map<String, String> by lazy { buildMap { for ((en, d) in RAW) if (en !in LATIN_ONLY) putIfAbsent(en, d.substringBefore('|')); put("charge", "चार्ज"); put("phone", "फोन"); put("dashboard", "डैशबोर्ड"); put("ac", "एसी"); put("late", "लेट"); put("airport", "एयरपोर्ट"); put("gate", "गेट") } }
+    private val DEVA: Map<String, String> by lazy { buildMap { for ((en, d) in RAW) if (en !in LATIN_ONLY) putIfAbsent(en, d.substringBefore('|')); put("charge", "चार्ज"); put("phone", "फोन"); put("dashboard", "डैशबोर्ड"); put("ac", "एसी"); put("late", "लेट"); put("airport", "एयरपोर्ट"); put("gate", "गेट"); put("port", "पोर्ट") } }
     private val LATIN_ONLY = setOf("the", "to", "it", "my", "your", "you", "are", "how", "that", "and", "with", "me", "go", "way")
     /** A Hindi sentence with English words in English letters ("पीछे की seat गरम करो"), in one script: "पीछे की सीट गरम करो". An English sentence stays. */
     fun oneScript(text: String): String {

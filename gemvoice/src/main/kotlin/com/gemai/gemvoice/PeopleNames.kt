@@ -41,6 +41,9 @@ object PeopleNames {
         // "मेहता" is written with an "a" that nobody says ("mehata"): without the inner ones, if only one contact fits.
         val bare = keys.map(::bare)
         if (bare.all { it.length >= 3 }) names.filter { n -> val p = parts(n).map { bare(key(it)) }; bare.all { it in p } }.singleOrNull()?.let { return it }
+        // "Raul" is Rahul: the breath in the middle is easily missed.
+        if (said.size == 1) { fun soft(w: String) = (if (Text.hasDevanagari(w)) Text.hinglish(w) else w).let { key(it.take(1) + it.drop(1).replace("h", "")) }
+            val k = soft(said[0]); if (k.length >= 3) names.filter { n -> parts(n).any { it.contains('h') && soft(it) == k } }.singleOrNull()?.let { return it } }
         // Hindi writes "Aarav" and "Aarab" alike to many ears.
         if (keys.all { it.length >= 4 }) { val soft = keys.map { it.replace('b', 'v') }; names.filter { n -> val p = parts(n).map { key(it).replace('b', 'v') }; soft.all { it in p } }.singleOrNull()?.let { return it } }
         // One sound off ("कहुल", "रहुल"), and only for a name long enough to be sure.
