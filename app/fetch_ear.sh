@@ -5,6 +5,7 @@
 #   Silero VAD (MIT)                                    https://github.com/snakers4/silero-vad
 #   GTCRN noise remover (MIT)                           https://github.com/Xiaobin-Rong/gtcrn (k2-fsa's export)
 #   Udgam Labs Shruti Hindi, int8 (Apache-2.0)          https://huggingface.co/udgamlabs/Shruti-ONNX
+#   3D-Speaker CAM++, who is speaking (Apache-2.0)      https://github.com/modelscope/3D-Speaker (k2-fsa's export)
 #   NVIDIA Parakeet TDT-CTC 110M, int8 (CC BY 4.0)      https://huggingface.co/nvidia/parakeet-tdt_ctc-110m (k2-fsa's export)
 # Each file is checked against its SHA-256 so a changed upstream file is noticed, not shipped.
 set -euo pipefail
@@ -26,6 +27,9 @@ get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/encode.onnx" "$a/mix/
 get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/uncached_decode.onnx" "$a/mix/uncached_decode.onnx" e28312e760ac79dad7e28046ba4dabfb9b1adb6d8b01bef8059bd9c71b5242be
 get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/cached_decode.onnx" "$a/mix/cached_decode.onnx" 5bf4a6cd95a15bea7506f1bc6c159a42c4ef9a8ed3fc1239e66ee19de4e1b0b3
 get "$hf/udgamlabs/Shruti-ONNX/resolve/main/hi/sherpa-onnx/tokens.txt" "$a/mix/tokens.txt" 7dde32df5c450b1cc7440bd614625d9ba57aaedcb9c6d4dc0e3fedbca2f116c8
+# Who is speaking: only for Gem IVI, so in a folder of its own.
+mkdir -p "$here/ear/who/ear"
+get https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx "$here/ear/who/ear/who.onnx" 98daf9bcf1c8abf3db374fec4c27a5eda7c58705bb3f180d057b085a72a88bb5
 # Parakeet comes as one archive; its files are checked one by one, before and after.
 en="
 0f35509ddeb9b39002fb077d979a9fe74f06eb0bc4dd5c34f512f82e5111d657  encoder.int8.onnx

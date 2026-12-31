@@ -69,10 +69,11 @@ fun Panel(ivi: Ivi, modifier: Modifier = Modifier) = Column(modifier.width(348.d
         Calls.ringing != null -> RingingPanel(ivi, Calls.ringing!!)
         ivi.typing != null && !LocalOver.current -> TypingPanel(ivi, ivi.typing!!)
         ivi.tab == Tab.PHONE && call != null -> CallPanel(ivi, call)
+        ivi.people.valet && ivi.tab in Ivi.PRIVATE -> ValetPanel(ivi)
         else -> when (ivi.tab) {
             Tab.CAR -> CarPanel(ivi); Tab.CLIMATE -> ClimatePanel(ivi); Tab.SEATS -> SeatsPanel(ivi); Tab.LIGHTS -> LightsPanel(ivi)
-            Tab.MEDIA -> MediaPanel(ivi); Tab.MAP -> MapPanel(ivi); Tab.PHONE -> PhonePanel(ivi); Tab.APPS -> AppsPanel(ivi)
-            Tab.MESSAGES -> MessagesPanel(ivi); Tab.NOTES -> NotesPanel(ivi); Tab.MANUAL -> ManualPanel(ivi); Tab.STATUS -> StatusPanel(ivi); Tab.SETTINGS -> SettingsPanel(ivi)
+            Tab.MEDIA -> if (ivi.radioOpen) RadioPanel(ivi) else MediaPanel(ivi); Tab.MAP -> MapPanel(ivi); Tab.PHONE -> PhonePanel(ivi); Tab.APPS -> AppsPanel(ivi)
+            Tab.MESSAGES -> MessagesPanel(ivi); Tab.NOTES -> NotesPanel(ivi); Tab.MANUAL -> ManualPanel(ivi); Tab.STATUS -> StatusPanel(ivi); Tab.SETTINGS -> SettingsPanel(ivi); Tab.WEB -> WebPanel(ivi)
         }
     }
 }

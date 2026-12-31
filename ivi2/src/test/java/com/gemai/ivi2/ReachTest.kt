@@ -52,10 +52,15 @@ class ReachTest {
         for (t in Tab.entries) look(t.name) { ivi.open(t) }
         for (p in Ivi.CarPage.entries) look("CAR ${p.title}") { ivi.open(Tab.CAR); ivi.carPage = p }
         look("CLIMATE, two zones") { ivi.open(Tab.CLIMATE); ivi.twoZones = true }
+        ivi.people.add("Asha"); ivi.people.add("Vikram")
+        for (p in listOf("people", "person:Asha", "voice:Asha", "welcome", "screen")) look("PAGE $p") { ivi.open(Tab.SETTINGS); ivi.page = p }
+        look("PAGE radio") { ivi.keep("radioApp", "x.radio"); ivi.open(Tab.MEDIA); ivi.radioOpen = true }
+        look("PAGE valet") { ivi.people.use(People.VALET); ivi.open(Tab.PHONE) }
+        rule.runOnIdle { ivi.people.back() }
         look("LIGHTS inside") { ivi.open(Tab.LIGHTS); ivi.lightsInside = true }
         look("LIGHTS, two colours") { ivi.m.setMoodColours(0xFF9A4D, 0x4D9DFF, false) }
         java.io.File("build/reach.txt").writeText(all.joinToString("\n"))
-        val own = all.filter { f -> listOf("CAR", "CLIMATE", "SEATS", "LIGHTS", "MAP").any { f.startsWith(it) } }
+        val own = all.filter { f -> listOf("CAR", "CLIMATE", "SEATS", "LIGHTS", "MAP", "WEB", "PAGE person", "PAGE voice", "PAGE welcome", "PAGE screen", "PAGE valet").any { f.startsWith(it) } }
         assertTrue(own.joinToString("\n"), own.isEmpty())
     }
 }

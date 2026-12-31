@@ -183,7 +183,7 @@ class GemVoice(private val m: Cockpit) {
         override fun addNote(text: String): Boolean { m.addNote(text); m.notesTab = 0; return true }
         override fun removeLastNote(): Boolean { val n = m.notes.firstOrNull() ?: return false; m.deleteNote(n.id); return true }
         override fun removeLastReminder(): Boolean { val r = m.reminders.maxByOrNull { it.id } ?: return false; m.deleteReminder(r.id); return true }
-        override fun contact(spoken: String): String? = com.gemai.gemvoice.PeopleNames.find(spoken, m.contacts.map { it.name }) ?: m.findContact(spoken)?.name
+        override fun contact(spoken: String): String? = if (m.shell?.hidden == true) null else com.gemai.gemvoice.PeopleNames.find(spoken, m.contacts.map { it.name }) ?: m.findContact(spoken)?.name
         override fun call(name: String): Boolean {
             val c = m.findContact(name) ?: return false
             return m.startCall(c.name, c.number)
@@ -191,7 +191,7 @@ class GemVoice(private val m: Cockpit) {
         override fun callOn(name: String, app: String?, video: Boolean): Boolean =
             com.gemai.demoui.platform.Integrations.call(ctx, m.findContact(name)?.name ?: name, app ?: "whatsapp", video)
         override fun dial(number: String): Boolean = m.startCall(number, number)
-        override fun recentCalls(): List<Pair<String, Boolean>> = m.shell?.recentCalls() ?: m.recentCalls.map { it.name to it.incoming }
+        override fun recentCalls(): List<Pair<String, Boolean>> = if (m.shell?.hidden == true) emptyList() else m.shell?.recentCalls() ?: m.recentCalls.map { it.name to it.incoming }
         override fun locationLink(): String? = m.phone.whereAmI()
         override fun eta(): String? = m.etaText()
         override val guiding: Boolean get() = m.shell?.guiding ?: (eta() != null)
@@ -204,10 +204,10 @@ class GemVoice(private val m: Cockpit) {
                 val draft = if ("draft" in it) "_draft" else ""
                 if (it == "demo" || it == "sms") it else if ("whats" in it) "whatsapp$draft" else if ("telegram" in it) "telegram$draft" else it
             }
-        override fun messages(app: String?): List<Pair<String, String>> = Notifications.messagesFrom()
+        override fun messages(app: String?): List<Pair<String, String>> = (if (m.shell?.hidden == true) emptyList() else Notifications.messagesFrom())
             .filter { app == null || it.app.lowercase().replace(" ", "").contains(app) }
             .map { it.title to it.text }
-        override fun agenda(): List<String> = m.events.take(3).map { e ->
+        override fun agenda(): List<String> = (if (m.shell?.hidden == true) emptyList() else m.events).take(3).map { e ->
             val t = java.time.Instant.ofEpochMilli(e.begin).atZone(java.time.ZoneId.systemDefault())
             val day = when (t.toLocalDate()) { java.time.LocalDate.now() -> ""; java.time.LocalDate.now().plusDays(1) -> " tomorrow"; else -> " on " + t.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH) }
             "${e.title} at ${t.format(java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH))}$day"
@@ -252,6 +252,8 @@ class GemVoice(private val m: Cockpit) {
         input.weigh = { l, steady -> brain.weigh(l, steady) }
         input.tooShortToBeSure = { t -> brain.tooShortToBeSure(t) }
         input.expected = { expectedWords() }
+        input.onVoice = { t, pcm -> m.shell?.heardVoice(t, pcm) }
+        input.preferHere = { m.shell?.needsVoice == true }
         input.onError = { e ->
             when (e) {
                 "wake-restart" -> scheduleWake(400)
@@ -446,12 +448,22 @@ class GemVoice(private val m: Cockpit) {
     }
 
     /** Reads something out without being asked (an incoming message), unless Gem is busy or muted. */
-    fun announce(en: String, hi: String, listenAfter: Boolean = false) {
+    /** [soft]: nobody has to answer; silence is not asked about. */
+    fun announce(en: String, hi: String, listenAfter: Boolean = false, soft: Boolean = false) {
         if (!speakerOn || phase != VoicePhase.IDLE && phase != VoicePhase.WAKE) return
         visible = true; hideJob?.cancel(); heard = ""
-        val r = Reply(en, hi); reply = r
+        val r = Reply(en, hi); reply = r; if (soft) misses = 1
         say(r, listenAfter = listenAfter)
     }
+
+    /** Records one sentence for getting to know a voice; null when nothing was heard. */
+    suspend fun sample(): FloatArray? {
+        input.stop(); output.stop(); phase = VoicePhase.LISTENING; quiet(true)
+        val meter = m.viewModelScope.launch { while (true) { level = input.offline.level; delay(50) } }
+        return try { withContext(Dispatchers.IO) { input.offline.take(900, 8000)?.pcm } } finally { meter.cancel(); level = 0f }
+    }
+    /** That was the last one: Gem listens for its name again. */
+    fun sampled() { phase = VoicePhase.IDLE; quiet(false); scheduleWake(800) }
 
     /** Mic switch: off stops any listening and the "Hey Gem" loop until it is turned back on. */
     fun toggleMic() {

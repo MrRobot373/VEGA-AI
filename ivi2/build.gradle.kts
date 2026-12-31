@@ -18,13 +18,13 @@ android {
         applicationId = "com.gemai.ivi2"
         minSdk = 29
         targetSdk = 35
-        versionCode = 10
-        versionName = "1.7.0"
+        versionCode = 11
+        versionName = "1.8.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     sourceSets["main"].java.srcDirs("$shared/platform", "$shared/model", "$shared/voice", "$shared/apps")
-    sourceSets["main"].assets.srcDirs("../app/ear/assets", layout.buildDirectory.dir("vehicle"))
+    sourceSets["main"].assets.srcDirs("../app/ear/assets", "../app/ear/who", layout.buildDirectory.dir("vehicle"))
     sourceSets["test"].java.srcDir("../app/src/testShared/java")
     packaging { jniLibs { excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so") } }
 
@@ -81,6 +81,6 @@ val vehicle by tasks.registering(Sync::class) {
 val fetchEar by tasks.registering(Exec::class) {
     workingDir = file("../app")
     commandLine("bash", "fetch_ear.sh")
-    onlyIf { listOf("libs/sherpa-onnx-2.0.4.aar", "assets/ear/hi/model.int8.onnx", "assets/ear/mix/cached_decode.onnx", "assets/ear/en/encoder.int8.onnx").any { !file("../app/ear/$it").exists() } }
+    onlyIf { listOf("libs/sherpa-onnx-2.0.4.aar", "assets/ear/hi/model.int8.onnx", "assets/ear/mix/cached_decode.onnx", "assets/ear/en/encoder.int8.onnx", "who/ear/who.onnx").any { !file("../app/ear/$it").exists() } }
 }
 tasks.named("preBuild") { dependsOn(vehicle, fetchEar) }

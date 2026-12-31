@@ -55,17 +55,19 @@ fun Screen(ivi: Ivi, still: Boolean = false, cover: Boolean = false) = Stage(Mod
     val video = ivi.tab == Tab.MEDIA && ivi.tube.onScreen
     CarView(Look(ivi.shot, ivi.tab, m.car, ivi.frontFog, ivi.rearFog, ivi.moodLevel, ivi.dragging, m.system.clock.substringBefore(' '), ivi.cabinLight, ivi.flashing), Modifier.fillMaxSize(), still)
     Shade()
-    val dark by animateFloatAsState(if (video || ivi.tab == Tab.MEDIA && ivi.music.open) 1f else 0f, tween(350), label = "dark")
+    val dark by animateFloatAsState(if (video || ivi.tab == Tab.MEDIA && (ivi.music.open && !ivi.radioOpen) || ivi.tab == Tab.WEB && ivi.web.open) 1f else 0f, tween(350), label = "dark")
     if (dark > 0f) Box(Modifier.fillMaxSize().alpha(dark).background(C.ink))
-    val library = ivi.tab == Tab.MEDIA && ivi.music.open && !video
-    val full = video && ivi.wide
+    val library = ivi.tab == Tab.MEDIA && ivi.music.open && !ivi.radioOpen && !video; val page = ivi.tab == Tab.WEB && ivi.web.open
+    val full = video && ivi.wide || page && ivi.webWide
     if (!full) {
         Top(ivi)
-        if (library) MyMusic(ivi, Modifier.offset(22.dp, 84.dp)) else Dock(ivi, Modifier.align(Alignment.BottomStart).offset(40.dp, (-28).dp))
+        if (library) MyMusic(ivi, Modifier.offset(22.dp, 84.dp)) else if (!page) Dock(ivi, Modifier.align(Alignment.BottomStart).offset(40.dp, (-28).dp))
         Panel(ivi, Modifier.align(Alignment.TopEnd).offset((-104).dp, 84.dp))
     }
     if (!still && !cover) Video(ivi, video)
+    if (!cover) WebPage(ivi)
     Rail(ivi, Modifier.align(Alignment.TopEnd))
+    if (!cover) WelcomeView(ivi)
 }
 
 /** YouTube's player: beside the panel, over the panel's place when widened, or small while another screen is open. */
@@ -94,7 +96,12 @@ private fun BoxScope.Top(ivi: Ivi) {
         T(m.system.clock.substringBefore(' '), 22f, weight = 500); T("${m.car.outsideTemp.toInt()}° outside", 18f, C.t2)
     }
     Box(Modifier.offset(40.dp, 20.dp).width(770.dp)) { if (words != null) Words(ivi, words) else banner(ivi)?.let { Banner(ivi, it) } }
-    T(if (m.car.body.locked) "Locked" else "Unlocked", 18f, C.t2, modifier = Modifier.align(Alignment.TopEnd).offset((-112).dp, 31.dp))
+    // Whose car it is right now; a tap opens the profiles.
+    val who = ivi.people.current
+    Row(Modifier.align(Alignment.TopEnd).offset((-104).dp, 20.dp).height(46.dp).tap("Profiles") { ivi.open(Tab.SETTINGS); ivi.page = "people" }.padding(horizontal = 8.dp), Arrangement.spacedBy(9.dp), Alignment.CenterVertically) {
+        if (who != null || ivi.people.all.isNotEmpty()) { Icon("user", C.t2, 18.dp); T(who ?: "Who's driving?", 18f, C.t) }
+        T(if (m.car.body.locked) "Locked" else "Unlocked", 18f, C.t2)
+    }
 }
 
 data class Said(val heard: String, val answer: String, val listening: Boolean, val choices: List<String>)

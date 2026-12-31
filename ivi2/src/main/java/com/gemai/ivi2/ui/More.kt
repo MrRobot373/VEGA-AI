@@ -58,7 +58,7 @@ import kotlinx.coroutines.withContext
 
 // ====================================================================== all apps
 
-private val OURS = listOf(Triple(Tab.MESSAGES, "message-square", "Messages"), Triple(Tab.STATUS, "gauge", "Car status"), Triple(Tab.NOTES, "notebook-pen", "Notes"), Triple(Tab.MANUAL, "book-open", "Car manual"), Triple(Tab.SETTINGS, "settings", "Settings"))
+private val OURS = listOf(Triple(Tab.MESSAGES, "message-square", "Messages"), Triple(Tab.WEB, "globe", "Browser"), Triple(Tab.STATUS, "gauge", "Car status"), Triple(Tab.NOTES, "notebook-pen", "Notes"), Triple(Tab.MANUAL, "book-open", "Car manual"), Triple(Tab.SETTINGS, "settings", "Settings"))
 private val icons = HashMap<String, ImageBitmap?>()
 
 @Composable
@@ -68,6 +68,8 @@ fun ColumnScope.AppsPanel(ivi: Ivi) {
     val apps = ivi.m.appList.filter { it.installed && it.pkg != null }
     LazyVerticalGrid(GridCells.Fixed(3), Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(OURS, key = { it.third }) { (t, i, n) -> Tile(n, { ivi.open(t) }) { Icon(i, C.t, 28.dp) } }
+        item(key = "Profiles") { Tile("Profiles", { ivi.open(Tab.SETTINGS); ivi.page = "people" }) { Icon("users", C.t, 28.dp) } }
+        item(key = "FM radio") { Tile("FM radio", { ivi.open(Tab.MEDIA); ivi.radioOpen = true }) { Icon("radio", C.t, 28.dp) } }
         item(key = "Gem AI") { Tile("Gem AI", { ivi.open(Tab.SETTINGS); ivi.page = "ai" }) { Icon("sparkles", C.t, 28.dp) } }
         if (ivi.m.hasLocalMusic) item(key = "My music") { Tile("My music", { ivi.open(Tab.MEDIA); if (!ivi.visible) ivi.front(Tab.MEDIA); ivi.music.open = true }) { Icon("disc-3", C.t, 28.dp) } }
         items(apps, key = { it.pkg!! }) { a -> Tile(a.label, { ivi.touched(); if (!ivi.launchApp(a)) ivi.tell("${a.label} didn't open") }) { AppIcon(ivi, a) } }
@@ -182,6 +184,10 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     if (ivi.page == "check") { CheckPage(ivi); return }
     if (ivi.page == "ai") { GemAiPage(ivi); return }
     if (ivi.page == "screen") { ScreenPage(ivi); return }
+    if (ivi.page == "people") { PeoplePage(ivi); return }
+    if (ivi.page == "welcome") { WelcomePage(ivi); return }
+    if (ivi.page.startsWith("person:")) { PersonPage(ivi, ivi.page.substringAfter(':')); return }
+    if (ivi.page.startsWith("voice:")) { VoicePage(ivi, ivi.page.substringAfter(':')); return }
     Head(if (missing.isNotEmpty()) "Set up this unit" else "Settings")
     if (missing.isNotEmpty()) T("Android asks you to allow each of these once. After that calls, maps and messages all stay in this look.", 16f, C.t2, lines = 4, line = 1.35f)
     Scroll(8) {
@@ -191,6 +197,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         Head("Gem", Modifier.padding(top = 10.dp))
         val ai = ivi.m.voice.aiSettings
         Item("Gem AI", ai.mode.label + if (ai.mode == com.gemai.gemvoice.GemMode.OFFLINE) ", no internet used" else if (ai.hasKey) ", key saved" else ", needs an API key", "sparkles", height = 58.dp, subLines = 2) { ivi.page = "ai" }
+        Item("Profiles", ivi.people.current ?: if (ivi.people.all.isEmpty()) "Nobody added yet" else "Who's driving?", "users", height = 58.dp) { ivi.page = "people" }
         Switch(ivi, "heyGem", true, "Listen for \"Hey Gem\"")
         Head("Screen", Modifier.padding(top = 10.dp))
         Item("Brightness", if (ivi.m.pref("autoBrightness") == false) "${m0(ivi).toInt()}%" else "As the unit has it", "sun", height = 58.dp) { ivi.page = "screen" }
@@ -233,6 +240,7 @@ private fun ColumnScope.BusPage(ivi: Ivi) {
 }
 
 private val CREDITS = listOf(
+    "Who is speaking: 3D-Speaker CAM++ (Apache License 2.0), trained on VoxCeleb.",
     "Car model by geyges on Sketchfab, free standard licence.",
     "Icons from Lucide, ISC licence.",
     "Geist and Anek Devanagari typefaces, SIL Open Font Licence.",
@@ -259,18 +267,23 @@ fun ColumnScope.TypingPanel(ivi: Ivi, what: String) {
         "contact" -> Ask("Call", "Name or number", ::people) { t -> val c = m.contacts.firstOrNull { it.name == t } ?: people(t).firstOrNull()?.let { p -> m.contacts.first { it.name == p.first } }; if (c != null) ivi.call(c.name, c.number) else if (t.count(Char::isDigit) >= 3) ivi.call(t, t) }
         "manual" -> Ask("Car manual", "For example tyre pressure", { q -> if (q.length < 3) emptyList() else ManualStore.search(m.manual, q).take(6).map { it.title to "" } }) { ivi.manualQuery = it }
         "aiKey" -> Ask("API key", "Starts with nvapi-", { emptyList() }) { t -> val k = keyIn(t); if (k == null) ivi.tell("That doesn't look like a key") else runCatching { m.voice.aiSettings.saveKey(k) }.onSuccess { ivi.tell("The key is saved") }.onFailure { ivi.tell("This unit could not store the key") } }
+        "web" -> Ask("Browser", "Search or address", { emptyList() }) { if (!ivi.web.go(it)) ivi.tell("Pages can't open on this unit") }
+        "person" -> Ask("New person", "First name", { emptyList() }) { n -> if (ivi.people.add(n)) { ivi.tab = com.gemai.ivi2.core.Tab.SETTINGS; ivi.page = "person:" + ivi.people.current } else ivi.tell("That name is taken or can't be used") }
+        "brand" -> Ask("Name on the car", "Gem", { emptyList() }) { ivi.keep("brand", it.take(18)) }
+        "pin" -> Ask("Valet PIN", "4 to 8 digits", { emptyList() }) { if (!ivi.people.pin(it)) ivi.tell("That's not the PIN") }
+        "newPin" -> Ask("New valet PIN", "4 to 8 digits", { emptyList() }) { t -> if (ivi.people.valet) ivi.tell("Leave valet mode first") else if (t == "0") ivi.people.setPin("") else if (t.length in 4..8 && t.all(Char::isDigit)) { ivi.people.setPin(t); ivi.tell("The PIN is set") } else ivi.tell("Use 4 to 8 digits, or 0 for none") }
         "sosNumber" -> Ask("Emergency number", "112", { emptyList() }) { m.emergencyNumber = it }
         "sosContact" -> Ask("Person to message", "Name from contacts", ::people) { m.emergencyContact = it }
         else -> Ask("Note", "Write a note", { emptyList() }) { m.addNote(it) }
     }
-    var v by remember(what) { val s = when (what) { "tube" -> ivi.tube.query; "home" -> ivi.maps.home; "office" -> ivi.maps.office; else -> "" }; mutableStateOf(TextFieldValue(s, TextRange(0, s.length))) }
+    var v by remember(what) { val s = when (what) { "tube" -> ivi.tube.query; "web" -> ivi.web.asked; "brand" -> ivi.brand; "home" -> ivi.maps.home; "office" -> ivi.maps.office; else -> "" }; mutableStateOf(TextFieldValue(s, TextRange(0, s.length))) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(what) { delay(80); runCatching { focus.requestFocus() } }
     fun finish(t: String) { ivi.typing = null; if (t.isNotBlank()) a.done(t.trim()) }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("x", "Cancel", 38.dp, glyph = 18.dp) { ivi.typing = null }; T(a.title, 22f, weight = 500, modifier = Modifier.weight(1f)); if (v.text.isNotBlank()) Pill("Done", true) { finish(v.text) } }
     Box(Modifier.fillMaxWidth().heightIn(min = 58.dp).clip(RoundedCornerShape(16.dp)).background(C.key).padding(16.dp, 17.dp)) {
         if (v.text.isEmpty()) T(a.hint, 18f, C.t3)
-        BasicTextField(v, { v = it }, Modifier.fillMaxWidth().focusRequester(focus), textStyle = fieldStyle(), singleLine = true, cursorBrush = SolidColor(C.on), visualTransformation = if (what == "aiKey") androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = what != "aiKey", keyboardType = if (what == "aiKey") androidx.compose.ui.text.input.KeyboardType.Password else androidx.compose.ui.text.input.KeyboardType.Text), keyboardActions = KeyboardActions(onDone = { finish(v.text) }))
+        BasicTextField(v, { v = it }, Modifier.fillMaxWidth().focusRequester(focus), textStyle = fieldStyle(), singleLine = true, cursorBrush = SolidColor(C.on), visualTransformation = if (what == "aiKey" || what == "pin" || what == "newPin") androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = what != "aiKey", keyboardType = if (what == "aiKey" || what == "pin" || what == "newPin") androidx.compose.ui.text.input.KeyboardType.Password else androidx.compose.ui.text.input.KeyboardType.Text), keyboardActions = KeyboardActions(onDone = { finish(v.text) }))
     }
     LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { items(a.tips(v.text.trim()), key = { it.first }) { (t, s) -> Item(t, s, height = 54.dp) { finish(t) } } }
 }

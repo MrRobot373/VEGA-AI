@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /** What the panel shows. The first seven are on the rail; the rest open from the app grid. */
-enum class Tab { CAR, CLIMATE, SEATS, LIGHTS, MEDIA, MAP, PHONE, APPS, MESSAGES, NOTES, MANUAL, STATUS, SETTINGS }
+enum class Tab { CAR, CLIMATE, SEATS, LIGHTS, MEDIA, MAP, PHONE, APPS, MESSAGES, NOTES, MANUAL, STATUS, SETTINGS, WEB }
 /** Which picture of the car fills the screen. WR and WL are the driver's (right) and passenger's (left) windows. */
 enum class Shot { HERO, WR, WL, TOP, REAR, FRONT, CABIN, SEAT, SEATP, WIPE, SIDE, SIDEP }
 
@@ -67,6 +67,14 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
 
     val m: Cockpit
     val tube = Tube(this)
+    val web = Web(this)
+    val radio by lazy { Radio(this) }
+    val people by lazy { People(this) }
+    /** The radio's page takes the place of the media page. */
+    var radioOpen by mutableStateOf(false)
+    var webWide by mutableStateOf(false)
+    internal fun run(block: suspend CoroutineScope.() -> Unit): Job = scope.launch(block = block)
+    internal suspend fun <T> work(block: () -> T): T = kotlinx.coroutines.withContext(Dispatchers.Default) { block() }
     /** YouTube's own app is on this unit. */
     val tubeApp: Boolean by lazy { Integrations.installed(app, Tube.APP) }
     val maps = Maps(this)
@@ -151,8 +159,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override val rightHandDrive get() = true
     override val samples get() = false
     override val offlineWake get() = true
-    override fun setting(id: String): Any? = when (id) { "moodLevel" -> (moodLevel * 100).roundToInt(); "plainScreen" -> true; else -> null }
-    override fun changeSetting(id: String, value: Any): Boolean = (id == "moodLevel" && value is Int).also { if (it) moodLevel = (value as Int) / 100f }
+    override fun setting(id: String): Any? = when (id) { "moodLevel" -> (moodLevel * 100).roundToInt(); "plainScreen" -> true; "profile" -> people.current ?: "Driver 1"; else -> null }
+    override fun changeSetting(id: String, value: Any): Boolean = if (id == "profile") people.use(value.toString()) else (id == "moodLevel" && value is Int).also { if (it) moodLevel = (value as Int) / 100f }
     override fun line(text: String): Boolean { tell(text); return true }
 
     init {
@@ -184,6 +192,10 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         Frame(this).watch(scope)
         music.watch(scope)
         link.start(scope)
+        run { while (true) { delay(12_000); people.keep() } }
+        // The unit sleeps with the car: when it wakes after a while, somebody has got in.
+        ContextCompat.registerReceiver(app, object : BroadcastReceiver() { override fun onReceive(c: Context, i: Intent) { val at = android.os.SystemClock.elapsedRealtime()
+            if (i.action == Intent.ACTION_SCREEN_OFF) { offAt = at; people.keep() } else if (offAt > 0 && at - offAt > 180_000) { people.left(); welcomedAt = Long.MIN_VALUE / 2; greet() } } }, IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) }, ContextCompat.RECEIVER_EXPORTED)
         io { m.voice.warmUp() }
         scope.launch { while (isActive) { delay(500); val t = System.currentTimeMillis(); if (now.playing || Calls.live.isNotEmpty() || m.sosAt != null || t / 15_000 != clock / 15_000) { clock = t; m.system.tick() }; sos(t) } }
         scope.launch { snapshotFlow { Notifications.list.toList() }.collect { l -> l.forEach(Calls::fromNotification) } }
@@ -219,7 +231,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         if (!here) { over(t); return }
         if (t == Tab.MAP) { tab = Tab.MAP; if (maps.installed) maps.open(); return }
         if (t == Tab.MEDIA && tab == Tab.MEDIA) wide = !wide && tube.onScreen else wide = false
-        if (t != Tab.MEDIA) music.open = false
+        if (t != Tab.MEDIA) { music.open = false; radioOpen = false }
+        if (t != Tab.WEB) webWide = false
         tab = t; shot = shotFor(t)
         if (t == Tab.PHONE) Calls.loadRecent()
         if (t == Tab.SETTINGS) page = ""
@@ -315,13 +328,66 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override fun intercept(text: String): Reply? {
         heard()
         val t = text.lowercase().trim(' ', '.', '!', '?', '।')
-        if (Calls.ringing == null) return aboutVideo(t)
+        if (Calls.ringing == null) return people.answer(text) ?: aboutRadio(text) ?: aboutWeb(text) ?: aboutVideo(t)
         return when {
             NO.containsMatchIn(t) -> { Calls.end(Calls.ringing?.id); Reply("Declined.", "कॉल काट दी।", kind = Kind.ACTION, intent = "ivi.reject") }
             YES.containsMatchIn(t) -> { Calls.answer(); Reply("Connecting.", "जोड़ रही हूँ।", kind = Kind.ACTION, intent = "ivi.answer") }
             else -> null
         }
     }
+
+    private fun said(text: String, en: String, hi: String, kind: Kind = Kind.ACTION, i: String) = Reply(en, hi, lang = Talk.lang(text), kind = kind, intent = i)
+    /** "98.3 FM lagao", "Radio Mirchi", "next station", "radio off". */
+    private fun aboutRadio(text: String): Reply? {
+        val a = Talk.radio(text, radio.stations) ?: return null
+        if ((a == Talk.Radio.Next || a == Talk.Radio.Previous || a == Talk.Radio.Off || a == Talk.Radio.Save) && !radio.on) return if (a == Talk.Radio.Off) said(text, "The radio is off already.", "रेडियो पहले से बंद है।", i = "media.radio.off") else { radio.start(); radioPage(); tuned(text) }
+        when (a) { is Talk.Radio.Tune -> radio.tune(a.mhz); is Talk.Radio.Station -> radio.tune(radio.stations.first { it.first == a.name }.second); Talk.Radio.On -> radio.start(); Talk.Radio.Next -> radio.step(1); Talk.Radio.Previous -> radio.step(-1)
+            Talk.Radio.Off -> { radio.off(); return said(text, "Radio off.", "रेडियो बंद कर दिया।", i = "media.radio.off") }
+            Talk.Radio.Save -> { radio.star(); radioPage(); return said(text, "Saved ${Radio.text(radio.mhz)}.", "${Radio.text(radio.mhz)} सेव कर दिया।", i = "media.radio.save") } }
+        radioPage(); return tuned(text)
+    }
+    private fun radioPage() { if (tab != Tab.MEDIA) { tab = Tab.MEDIA; shot = carShot() }; music.open = false; radioOpen = true; wide = false }
+    private fun tuned(text: String): Reply = if (radio.state == Radio.State.NO_APP) said(text, "I can't find a radio app on this unit. Choose it on the screen.", "इस यूनिट पर रेडियो ऐप नहीं मिला। स्क्रीन पर चुनिए।", Kind.UNSUPPORTED, "media.radio.set")
+        else { val n = radio.nameOf(radio.mhz); said(text, (n?.let { "$it, " } ?: "") + "${Radio.text(radio.mhz)} FM.", (n?.let { "$it, " } ?: "") + "${Radio.text(radio.mhz)} एफ़एम।", i = "media.radio.set") }
+
+    /** "Search the web for …", "open wikipedia.org", and "scroll down" while a page is open. */
+    private fun aboutWeb(text: String): Reply? {
+        val a = Talk.web(text, tab == Tab.WEB && web.open) ?: return null
+        if (!web.available) return said(text, "This unit has no web part, so pages can't open here.", "इस यूनिट पर वेब पेज नहीं खुल सकते।", Kind.UNSUPPORTED, "web")
+        if (m.car.speedKmh > 0 && a != Talk.Web.Close) return said(text, "The browser is for when we've stopped. Ask me instead, and I'll read you the answer.", "ब्राउज़र गाड़ी रुकने पर चलेगा। मुझसे पूछिए, मैं जवाब सुना दूँगी।", Kind.REFUSED, "web")
+        fun ok(en: String, hi: String) = said(text, en, hi, i = "web")
+        return when (a) { is Talk.Web.Search -> { web.go(a.what); ok("Here's what the web says about ${a.what}.", "${a.what} के बारे में वेब पर यह मिला।") }; is Talk.Web.Site -> { web.go(a.address); ok("Opening ${a.address}.", "${a.address} खोल रही हूँ।") }
+            Talk.Web.Open -> { front(Tab.WEB); ok("The browser is open. What shall I search for?", "ब्राउज़र खुल गया। क्या खोजूँ?") }; Talk.Web.Close -> { web.close(); front(Tab.CAR); ok("Browser closed.", "ब्राउज़र बंद कर दिया।") }
+            Talk.Web.Back -> if (web.back()) ok("Going back.", "पीछे जा रही हूँ।") else ok("This is the first page.", "यह पहला पेज है।"); Talk.Web.Forward -> if (web.forward()) ok("Next page.", "अगला पेज।") else ok("There is no next page.", "अगला पेज नहीं है।")
+            Talk.Web.Reload -> { web.again(); ok("Loading it again.", "फिर से लोड कर रही हूँ।") }; Talk.Web.Down -> { web.scroll(true); ok("Further down.", "नीचे।") }; Talk.Web.Up -> { web.scroll(false); ok("Further up.", "ऊपर।") } }
+    }
+
+    // ------------------------------------------------------------------ who is here, and hello
+
+    override val hidden get() = people.valet
+    override val needsVoice get() = people.needsVoice
+    override fun heardVoice(text: String, pcm: FloatArray) = people.heard(text, pcm)
+
+    var welcome by mutableStateOf<Welcome.Words?>(null); private set
+    private var welcomedAt = Long.MIN_VALUE / 2
+    val brand get() = text("brand").ifBlank { "Gem" }
+    /** Somebody has got in: a word of welcome on the screen and aloud, then a moment to say hello back. */
+    fun greet(now: Boolean = false) {
+        val at = android.os.SystemClock.elapsedRealtime()
+        if (!now && (!option("welcome", true) || at - welcomedAt < 600_000 || Calls.live.isNotEmpty() || m.car.speedKmh > 0)) return
+        welcomedAt = at
+        val t = java.time.LocalDateTime.now(); val today = m.events.firstOrNull { e -> java.time.Instant.ofEpochMilli(e.begin).atZone(java.time.ZoneId.systemDefault()).toLocalDateTime().let { it.isAfter(t) && it.toLocalDate() == t.toLocalDate() } }.takeIf { !people.valet }
+        val first = today?.let { "${it.title} at ${java.time.Instant.ofEpochMilli(it.begin).atZone(java.time.ZoneId.systemDefault()).format(java.time.format.DateTimeFormatter.ofPattern("h:mm a", java.util.Locale.ENGLISH))}" }
+        val w = Welcome.words(brand, people.current?.takeIf { it != People.GUEST && it != People.VALET }, t.toLocalDate(), t.toLocalTime(), m.car.energy.batteryPct <= 12, first)
+        welcome = w; later(5200) { if (welcome === w) welcome = null }
+        later(if (now) 300 else 1200) { m.voice.announce(w.en, w.hi, listenAfter = people.needsVoice && micAllowed(), soft = true) }
+    }
+    fun welcomed() { welcome = null }
+    private var offAt = 0L
+
+    /** This app makes a sound of its own: what else plays stops. */
+    fun soundStarts() { if (tube.playing) tube.pause(); if (MediaHub.ext?.playing == true) MediaHub.pause(); if (m.localMusic.active && m.playing) m.playMusic(false) }
+    fun silenceOthers() { val f = android.media.AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN).setAudioAttributes(android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).build()).build(); runCatching { audio.requestAudioFocus(f); audio.abandonAudioFocusRequest(f) } }
 
     /** With YouTube open: "close the video", "play the third one". */
     private fun aboutVideo(t: String): Reply? {
@@ -547,6 +613,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             "notes" -> { front(Tab.NOTES); return true }
             "manual" -> { front(Tab.MANUAL); return true }
             "settings" -> { front(Tab.SETTINGS); return true }
+            "browser", "web browser", "internet", "chrome" -> if (web.available) { front(Tab.WEB); return true }
+            "radio", "fm", "fm radio" -> { front(Tab.MEDIA); radioOpen = true; radio.start(); return radio.state != Radio.State.NO_APP }
         }
         if (m.appList.isEmpty()) m.refreshApps()
         val n = name.lowercase().replace(" ", "")
@@ -557,11 +625,13 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     }
 
     /** This app's screen is in front again: what may have changed outside is read again. */
-    fun resumed() { frontApp = null; Calls.loadRecent(); if (option("heyGem", true) && micAllowed()) m.voice.switchHandsFree(true) }
+    fun resumed() { if (setup.missing().none { it.must }) later(1500) { greet() }; frontApp = null; Calls.loadRecent(); if (option("heyGem", true) && micAllowed()) m.voice.switchHandsFree(true) }
 
     fun micAllowed() = ContextCompat.checkSelfPermission(app, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
     companion object {
+        /** What valet mode keeps to itself. */
+        val PRIVATE = setOf(Tab.PHONE, Tab.MESSAGES, Tab.NOTES, Tab.WEB, Tab.SETTINGS)
         /** The car in this look's pictures. */
         const val CAR = "gms-se-pet"
         private val YES = Regex("\\b(yes|yeah|yep|ok|okay|sure|answer|accept|pick up|pick it up|receive|haan|haa|ha|han|uthao|utha lo|utha|le lo|theek hai)\\b|(^|\\s)(हाँ|हां|हा|उठाओ|उठा लो|उठाइए|उठा|ठीक है|जी)(?=\\s|$)")

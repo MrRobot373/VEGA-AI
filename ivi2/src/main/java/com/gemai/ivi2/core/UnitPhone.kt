@@ -52,6 +52,10 @@ object UnitPhone : GemAccess.Watch {
     private var scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var service: AccessibilityService? = null
     private var hands: Hands? = null
+    /** The same eyes and hands for the unit's radio app. */
+    internal val reach: Hands? get() = hands
+    private var other: String? = null
+    internal fun alsoWatch(pkg: String) { if (other != pkg) { other = pkg; follow() } }
     /** The names of the screens the phone app opened last, by app. */
     private val screens = HashMap<String, String>()
 
@@ -90,7 +94,7 @@ object UnitPhone : GemAccess.Watch {
     private fun follow() {
         val s = service ?: return
         val info = s.serviceInfo ?: return
-        info.packageNames = if (teaching != null) null else (setOf("com.whatsapp", "org.telegram.messenger") + learnt?.all.orEmpty()).toTypedArray()
+        info.packageNames = if (teaching != null) null else (setOf("com.whatsapp", "org.telegram.messenger") + learnt?.all.orEmpty() + listOfNotNull(other)).toTypedArray()
         info.eventTypes = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED or AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED or AccessibilityEvent.TYPE_WINDOWS_CHANGED
         runCatching { s.serviceInfo = info }
     }

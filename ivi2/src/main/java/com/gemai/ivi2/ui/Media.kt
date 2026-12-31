@@ -80,6 +80,7 @@ fun ColumnScope.MediaPanel(ivi: Ivi) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (ivi.m.hasLocalMusic) Item("My music", ivi.m.library.size.let { if (it == 1) "1 song" else "$it songs" } + ", no internet needed", "music", height = 62.dp) { ivi.touched(); if (!ivi.visible) ivi.front(Tab.MEDIA); ivi.music.open = true }
             Item("Search YouTube", icon = "search", height = 56.dp) { ivi.type("tube") }
+            Item("FM radio", if (ivi.radio.on) com.gemai.ivi2.core.Radio.text(ivi.radio.mhz) else "", "radio", height = 56.dp) { ivi.touched(); ivi.radioOpen = true }
             Chips(listOf("Bhajan", "Old Hindi songs", "News live", "Lo-fi", "Kids' rhymes")) { ivi.touched(); ivi.front(Tab.MEDIA); tube.search(it, false) }
         }
         Spacer(Modifier.weight(1f))
@@ -135,6 +136,7 @@ private fun Sources(ivi: Ivi, compact: Boolean = false, own: Boolean = true) {
     val m = ivi.m
     val list = buildList<Pair<String, () -> Unit>> {
         if (own) add("YouTube" to { ivi.youtube(null); if (ivi.tube.state == Tube.State.OFF) ivi.type("tube") })
+        if (own) add("FM radio" to { ivi.radioOpen = true })
         if (own && m.hasLocalMusic) add("My music" to { ivi.tube.close(); if (!ivi.visible) ivi.front(Tab.MEDIA); ivi.music.open = true })
         m.appList.filter { a -> a.installed && a.pkg != null && (Integrations.MUSIC_APPS.values.any { it.second == a.pkg && a.id != "youtube" } || Regex("\\b(radio|fm|bluetooth music|bt music)\\b", RegexOption.IGNORE_CASE).containsMatchIn(a.label)) }
             .forEach { a -> add(a.label to { ivi.launchApp(a); Unit }) }

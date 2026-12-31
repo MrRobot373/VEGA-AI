@@ -79,6 +79,9 @@ class SpeechInput(private val context: Context) {
         } else if (stable < Endpoint.STABLE_MS) main.postDelayed(endpointCheck, Endpoint.STABLE_MS - stable + 20)
     }
     var onWake: (String) -> Unit = {}
+    /** The sound of what this unit heard itself, with its words, on the listening thread. */
+    var onVoice: (String, FloatArray) -> Unit = { _, _ -> }
+    var preferHere: () -> Boolean = { false }
     var onError: (String) -> Unit = {}
     private var wakeMode = false
     var languageTag = "en-IN"
@@ -100,7 +103,7 @@ class SpeechInput(private val context: Context) {
         cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
     }.getOrDefault(true)
     /** The offline ear hears this command: chosen in settings, or no connection (or a network failure in the last 2 min). */
-    fun offlineNow(): Boolean = offline.ready && when (earMode) {
+    fun offlineNow(): Boolean = offline.ready && preferHere() || offline.ready && when (earMode) {
         EarMode.OFFLINE -> true
         EarMode.GOOGLE -> false
         EarMode.AUTO -> !available || !online() || android.os.SystemClock.elapsedRealtime() - networkFailedAt < 120_000
@@ -118,6 +121,7 @@ class SpeechInput(private val context: Context) {
         waitingOffline = true
         Thread({
             val rest = runCatching { offline.waitForName(judge) }.onFailure { android.util.Log.w(OfflineEar.TAG, "waiting for the name failed", it) }.getOrNull()
+            rest?.pcm?.let { p -> runCatching { onVoice(rest.text, p) } }
             main.post {
                 waitingOffline = false
                 if (_state.value != MicState.WAKE_LISTENING) return@post
@@ -140,6 +144,7 @@ class SpeechInput(private val context: Context) {
         main.post(levelPoll)
         Thread({
             val h = runCatching { offline.hear(judge) }.onFailure { android.util.Log.w(OfflineEar.TAG, "listening failed", it) }.getOrNull()
+            h?.pcm?.let { p -> if (h.text.isNotBlank()) runCatching { onVoice(h.text, p) } }
             main.post {
                 main.removeCallbacks(levelPoll); _level.value = 0f
                 if (_state.value != MicState.LISTENING) return@post     // stopped meanwhile

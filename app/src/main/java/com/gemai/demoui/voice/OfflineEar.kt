@@ -269,7 +269,7 @@ class OfflineEar(context: Context) {
         val all = if (clip.pcm.size > NAME_SAMPLES) decode(hindi!!, clip.pcm) else start
         val rest = Wake.after(all) ?: Wake.after(start)!!
         // The command in the same breath gets the same three ears as one said on its own.
-        return if (rest.isBlank()) Heard("", 0, clip.waitMs, 0, 0, "IndicConformer") else settle(judge, rest, clip, SystemClock.elapsedRealtime() - t, strip = Wake::command)
+        return if (rest.isBlank()) Heard("", 0, clip.waitMs, 0, 0, "IndicConformer", pcm = clip.pcm) else settle(judge, rest, clip, SystemClock.elapsedRealtime() - t, strip = Wake::command)
     }
 
     // The listening test (voicetest) records first and asks afterwards.

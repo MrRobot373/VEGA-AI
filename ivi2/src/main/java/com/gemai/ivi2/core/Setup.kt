@@ -27,7 +27,7 @@ class Setup(private val ivi: Ivi) {
         OVER("Show over other apps", "The rail, calls and Gem stay on top of Google Maps"),
         NOTES("Read notifications", "Messages, the next turn, what is playing"),
         AWAKE("Keep running", "Android doesn't close it in the background"),
-        SEND("Send messages by itself", "Presses Send in WhatsApp for you", must = false),
+        SEND("Press buttons for you", "Send in WhatsApp, and the stations of the unit's radio", must = false),
         HOME("Home screen", "Opens when the unit starts", must = false),
     }
 

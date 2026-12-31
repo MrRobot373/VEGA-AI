@@ -47,6 +47,12 @@ interface Shell {
 
     /** Answers something said before the command engine sees it (yes or no to an incoming call). */
     fun intercept(text: String): Reply? = null
+    /** Private things (messages, contacts, appointments) are not to be told or shown now: somebody else has the keys. */
+    val hidden: Boolean get() = false
+    /** The next words should be heard on this unit itself, so that [heardVoice] gets their sound. */
+    val needsVoice: Boolean get() = false
+    /** What was said and how it sounded, on the listening thread, before anything is done about it. */
+    fun heardVoice(text: String, pcm: FloatArray) {}
     /** Shows the screen that goes with [r]; true when done here. */
     fun show(r: Reply): Boolean = false
     /** Gem has finished speaking: go back to where the driver was, after [ms]. */
