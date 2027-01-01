@@ -15,6 +15,8 @@ data class ManualAnswer(val topic: ManualTopic, val lines: List<String>, val sco
 
 /** Offline search over a vehicle manual. Pure Kotlin so the voice brain and the manual screen share it. */
 class ManualIndex(val topics: List<ManualTopic>) {
+    /** The chapters without the ready-made questions and answers: those are matched as a whole ([Asked]), their words must not pull other questions to them. */
+    private val chapters: ManualIndex by lazy { if (topics.none { it.title == Asked.EN || it.title == Asked.HI }) this else ManualIndex(topics.filterNot { it.title == Asked.EN || it.title == Asked.HI }) }
 
     /** Each topic's title and body as space-separated lowercase words, for whole-word prefix matching. */
     private val titleText = topics.map { " " + flat(it.title) + " " }
@@ -43,6 +45,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
      * their section: a last resort when no section matches the whole question ("coolant level check" finds the coolant row).
      */
     fun lines(question: String, n: Int = 4): List<Pair<String, String>> {
+        if (chapters !== this) return chapters.lines(question, n)
         val ws = content(question).flatten().filter { it.length > 3 }.distinct()
         val counted = ws.map { w -> w to topics.indices.filter { !topics[it].title.startsWith("Voice") }.sumOf { t -> topics[t].body.lines().count { has(" " + flat(it) + " ", w) } } }
             .filter { it.second > 0 }.sortedBy { it.second }
@@ -52,6 +55,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
 
     /** True when some topic contains every content word of [question] and at least one of them is in its title. */
     fun strong(question: String): Boolean {
+        if (chapters !== this) return chapters.strong(question)
         val ws = content(question)
         if (ws.isEmpty()) return false
         val r = ranked(ws).firstOrNull() ?: return false
@@ -65,6 +69,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
      * A matching sub-heading brings the lines under it. Null when nothing in the manual is a good match.
      */
     fun answer(question: String): ManualAnswer? {
+        if (chapters !== this) return chapters.answer(question)
         var ws = content(question)
         if (ws.isEmpty()) return null
         val optional = cueWords(question)
@@ -131,6 +136,7 @@ class ManualIndex(val topics: List<ManualTopic>) {
      * tried, then the single line that carries the most of the remaining words (the rarest one included).
      */
     fun loose(question: String): ManualAnswer? {
+        if (chapters !== this) return chapters.loose(question)
         val all = content(question)
         val ws = all.filter { f -> topics.indices.any { t -> !topics[t].title.startsWith("Voice") && f.any { has(titleText[t], it) || has(bodyText[t], it) } } }
         // "Where is the fuse box": when the main thing asked about is not in the manual, a side word must not answer.

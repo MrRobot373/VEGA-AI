@@ -176,8 +176,8 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override val rightHandDrive get() = true
     override val samples get() = false
     override val offlineWake get() = true
-    override fun setting(id: String): Any? = when (id) { "moodLevel" -> (moodLevel * 100).roundToInt(); "plainScreen" -> true; "bargeIn" -> option("bargeIn", true); "profile" -> people.current ?: "Driver 1"; "unitPrice" -> unitPrice; else -> null }
-    override fun changeSetting(id: String, value: Any): Boolean = if (id == "unitPrice" && value is Number) { keep("unitPrice", value.toFloat()); true } else if (id == "profile") people.use(value.toString()) else (id == "moodLevel" && value is Int).also { if (it) moodLevel = (value as Int) / 100f }
+    override fun setting(id: String): Any? = when (id) { "moodLevel" -> (moodLevel * 100).roundToInt(); "plainScreen" -> true; "bargeIn" -> option("bargeIn", true); "profile" -> people.current ?: "Driver 1"; "unitPrice" -> unitPrice; "fuelPrice" -> fuelPrice; else -> null }
+    override fun changeSetting(id: String, value: Any): Boolean = if ((id == "unitPrice" || id == "fuelPrice") && value is Number) { keep(id, value.toFloat()); true } else if (id == "profile") people.use(value.toString()) else (id == "moodLevel" && value is Int).also { if (it) moodLevel = (value as Int) / 100f }
     override fun line(text: String): Boolean { tell(text); return true }
     override fun lacks(option: String): Boolean = Garage.OPTIONS.any { it.id == option } && !garage.has(option)
     override val routeKm: Int? get() = maps.km

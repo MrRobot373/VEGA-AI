@@ -51,11 +51,17 @@ object Volts {
 
     /** "Electricity is 8 rupees a unit": the price of one unit. */
     fun price(t: String): Float? = PRICE.firstNotNullOfOrNull { r -> r.find(t)?.groupValues?.drop(1)?.firstOrNull { it.isNotBlank() }?.toFloatOrNull() }?.takeIf { it in 1f..60f }
+    /** With the cable in: on with it. */
+    val AGAIN = re("^(?:please |now |ok |okay )?(?:(?:charge|(?:start|resume|continue|restart) (?:the )?charging)(?: (?:it|the car|my car))?(?: (?:again|now|once more))?|charge (?:it )?(?:again|once more)|(?:phir ?se|dobara|wapas|firse) charg\\w* (?:karo|kar do|shuru karo|chalu karo)|charg\\w* (?:phir ?se|dobara|wapas|firse) (?:karo|kar do|shuru karo|shuru kar do|chalu karo|chalu kar do)|(?:फिर से|दोबारा|वापस) चार्ज\\S* .*|चार्जिंग (?:फिर से|दोबारा|वापस) .*)(?: please)?$")
+    /** Petrol by the litre. */
+    fun fuelPrice(t: String): Float? = FUEL_PRICE.firstNotNullOfOrNull { r -> r.find(t)?.groupValues?.getOrNull(1)?.toFloatOrNull() }?.takeIf { it in 40f..250f }
+    private val FUEL_PRICE = listOf(re("\\b(?:petrol|fuel|gas|tel)\\b.{0,24}?(\\d{2,3}(?:\\.\\d+)?) ?(?:rupees?|rs\\.?|rupaye|rupay|rupaiya|₹|per|a|ka|ek)\\b"), re("(\\d{2,3}(?:\\.\\d+)?) ?(?:rupees?|rs\\.?|rupaye|rupay|rupaiya|₹)? ?(?:per|a|an|ek|prati) ?(?:litre|liter|ltr)"), re("(?:पेट्रोल|लीटर).{0,24}?(\\d{2,3}(?:\\.\\d+)?) ?(?:रुपए|रुपये|रुपया|₹)"))
+    val BATTERY_RANGE = re("\\b(?:battery|electric) (?:ki |ka )?range\\b|\\brange (?:of|on) the battery\\b|बैटरी (?:की )?रेंज")
     private val PRICE = listOf(re("(\\d+(?:\\.\\d+)?) ?(?:rupees?|rs\\.?|rupaye|rupay|rupaiya|₹) ?(?:per |a |an |ek |prati |ka |ki |each )?(?:unit|kwh)"), re("\\b(?:electricity|bijli|unit|current|charging|power)\\b.{0,24}?\\b(?:price|rate|cost\\w*|is|are|ka|ke|ki|hai)\\b\\D{0,24}?(\\d+(?:\\.\\d+)?) ?(?:rupees?|rs|rupaye|rupay|rupaiya|₹|per|a unit)"), re("(\\d+(?:\\.\\d+)?) ?(?:rupees?|rs\\.?|rupaye|rupay|₹)? ?(?:per|a|an|each|for a|for one|ek|prati) ?(?:unit|kwh|kilowatt)"),
         re("(?:बिजली|यूनिट).{0,24}?(\\d+(?:\\.\\d+)?) ?(?:रुपए|रुपये|रुपया|₹)"))
 
     val TIMER_SET = re("\\b(?:set|change|choose|pick)\\b.*\\bcharging (?:start )?(?:time|timer)\\b|\\bcharging (?:start )?(?:time|timer) (?:set|badlo|change|lagao)\\b")
-    val TIMER_OFF = re("\\b(?:cancel|remove|delete|clear|stop|turn off|switch off|disable)\\b.*\\bcharg\\w*\\b.*\\b(?:timer|schedule|time)\\b|\\bcharg\\w*\\b.*\\b(?:timer|schedule)\\b.*\\b(?:off|band|bandh|hata\\w*|cancel)\\b|चार्जिंग.*(?:टाइमर|समय).*(?:बंद|हटा|रद्द)")
+    val TIMER_OFF = re("\\b(?:cancel|remove|delete|clear|stop|turn off|switch off|disable|forget|drop|scrap|skip|get rid of)\\b.*\\bcharg\\w*\\b.*\\b(?:timer|schedule|time)\\b|\\bcharg\\w*\\b.*\\b(?:timer|schedule)\\b.*\\b(?:off|band|bandh|hata\\w*|cancel)\\b|चार्जिंग.*(?:टाइमर|समय).*(?:बंद|हटा|रद्द)")
     /** "Midnight", "noon": times that are said without a number. */
     fun named(t: String): Int? = if (re("\\bmidnight\\b|\\baa?dhi raat\\b|आधी रात").containsMatchIn(t)) 0 else if (re("\\bnoon\\b(?! \\d)").containsMatchIn(t)) 720 else null
 

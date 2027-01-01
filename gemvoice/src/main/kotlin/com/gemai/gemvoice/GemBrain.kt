@@ -538,6 +538,10 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (ODD.containsMatchIn(sent0)) { val w = state(Parse("status.warnings.get", lang = lang), raw, tokens); pending = Pending.Suggest(Parse("ivi.nearby", slots = mapOf("place" to "car service center")), ttl())
             return w.copy(en = "${w.en} But the sensors don't notice everything: if it's new, drive gently and have it checked. Shall I find a service centre?", hi = "${w.hi} पर सेंसर सब कुछ नहीं पकड़ते: अगर नया है तो धीरे चलाइए और दिखा लीजिए। सर्विस सेंटर ढूँढूँ?", kind = Kind.ASK, intent = "status.warnings.get", expectReply = true) }
         electricTalk(raw, tokens)?.let { return it }
+        Text.fold(raw).trim().let { q ->
+            Asked.answer(q, env.manual.topics)?.let { (en, hi) -> lastManualTitle = Asked.EN; return say(en, hi, Kind.ANSWER, Tier.MANUAL, "manual.answer", "manual:${if (lang == Lang.HI) Asked.HI else Asked.EN}") }
+            if (env.manual.topics.any { it.title == Asked.EN }) Asked.same(q)?.let { s -> manualReply(s, Normalizer.normalize(s).tokens)?.let { return it } }
+        }
         plainly(raw, tokens, lang)?.let { return it }
         reasonFirst(raw)?.let { return turn(it, Normalizer.normalize(it).tokens, lang) }
         equipped(raw)?.let { return it }
@@ -1039,8 +1043,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 ans("The bonnet is ${if (c.body.bonnetOpen) "open" else "closed"}.", "बोनट ${if (c.body.bonnetOpen) "खुला" else "बंद"} है।")
             env.has("fuel_flap") && any("flap", "fuel lid", "petrol lid", "fuel door", "ढक्कन") && (openWord || any("closed", "band")) ->
                 ans("The fuel flap is ${if (c.body.fuelFlapOpen) "open" else "closed"}.", "पेट्रोल का ढक्कन ${if (c.body.fuelFlapOpen) "खुला" else "बंद"} है।")
-            any("frunk", "bonnet", "hood", "बोनट", "फ्रंक") && (openWord || any("closed", "band")) ->
-                ans("The front trunk is ${if (c.body.frunkOpen) "open" else "closed"}.", "आगे का ट्रंक ${if (c.body.frunkOpen) "खुला" else "बंद"} है।")
+            (any("frunk", "bonnet", "hood", "बोनट", "फ्रंक") || env.has("frunk") && any("front boot", "front trunk", "aage ki dikki", "आगे की डिक्की")) && (openWord || any("closed", "band")) ->
+                ans("The $frontBoot is ${if (c.body.frunkOpen) "open" else "closed"}.", "आगे का ट्रंक ${if (c.body.frunkOpen) "खुला" else "बंद"} है।")
             any("sunroof", "glass roof", "chhat", "छत", "panoramic") && (openWord || any("closed", "band")) ->
                 ans("The sunroof is ${if (c.body.sunroofOpen) "open" else "closed"}.", "सनरूफ ${if (c.body.sunroofOpen) "खुला" else "बंद"} है।", "cabin")
             any("boot", "trunk", "dikki", "dicky", "डिक्की", "luggage") && (openWord || DID_I.containsMatchIn(f)) ->
@@ -1108,7 +1112,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         val dc = rows.firstOrNull { it.startsWith("DC fast", true) }
         if (ac == null && dc == null) return null
         fun v(r: String) = r.substringAfter(" | ").substringBefore(", 0")
-        val en = listOfNotNull(ac?.let { "On a ${it.substringBefore(" (").substringBefore(" |")}, empty to full takes ${v(it)}" },
+        val en = listOfNotNull(ac?.let { "On ${it.substringBefore(" (").substringBefore(" |").let { w -> (if (Regex("^(?:8|11|18)\\b").containsMatchIn(w)) "an " else "a ") + w }}, empty to full takes ${v(it)}" },
             dc?.let { "a DC fast charger does 10 to 80% in ${it.substringAfter("in ").trim()}" }).joinToString("; ") + "."
         lastManualTopic = topic.title
         return Reply(en.replaceFirstChar { it.uppercase() }, "चार्जिंग: " + listOfNotNull(ac, dc).joinToString("; ") { it.replace(" | ", ": ") },
@@ -1126,7 +1130,14 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         if (Volts.RUNS_ON.containsMatchIn(t)) return when { ev -> say("This ${env.vehicleCode} is fully electric: no petrol, no engine.", "यह ${env.vehicleCode} पूरी तरह इलेक्ट्रिक है: न पेट्रोल, न इंजन।", Kind.ANSWER, intent = "manual.ev")
             env.powertrain.endsWith("HEV") -> say("It's a hybrid: a petrol engine with an electric motor that helps.", "यह हाइब्रिड है: पेट्रोल इंजन और साथ में इलेक्ट्रिक मोटर।", Kind.ANSWER, intent = "manual.ev"); else -> say("This ${env.vehicleCode} runs on petrol.", "यह ${env.vehicleCode} पेट्रोल से चलती है।", Kind.ANSWER, intent = "manual.ev") }
         (Volts.reach(t) ?: Volts.reach(Text.fold(spokenRaw).trim().trimEnd('?', '.', '!', '।')))?.let { return reach(it) }
-        if (!ev) return null
+        if (!ev) {
+            if (env.powertrain != "PET") return null
+            if (Volts.BATTERY_RANGE.containsMatchIn(t)) return say("It runs on petrol, and the tank is good for about ${e.rangeKm} kilometres.", "यह पेट्रोल से चलती है, और टंकी में लगभग ${e.rangeKm} किलोमीटर का तेल है।", Kind.ANSWER, intent = "ice.fuel_range.get", screen = "energy")
+            Volts.fuelPrice(t)?.let { p -> val w = if (p % 1f == 0f) "${p.toInt()}" else "$p"
+                if (env.changeSetting("fuelPrice", p)) return say("Got it: $w rupees a litre. The Fuel page now shows what it costs to fill up.", "ठीक है, $w रुपए लीटर। अब फ्यूल पेज पर टंकी भरने का खर्च दिखेगा।", Kind.ACTION, intent = "ice.price.set", screen = "energy") }
+            return null
+        }
+        if (e.plugged && !e.charging && Volts.AGAIN.matches(t)) return execute(Parse("ev.charging.on", confidence = 1.0, source = "rules", text = raw), raw, tokens)
         if (env.has("charge_timer") && Volts.TIMER_OFF.containsMatchIn(t)) return electric(Parse("ev.schedule.off", confidence = 1.0, source = "rules", text = raw))
         if (env.has("charge_timer") && Volts.TIMER_SET.containsMatchIn(t)) return electric(Parse("ev.time.set", confidence = 1.0, source = "rules", text = raw))
         if (Volts.ENGINE_OIL.containsMatchIn(t)) return say("There's no engine oil in this ${env.vehicleCode}: it's fully electric. At a service it gets brake fluid, a cabin filter and a check of the tyres.", "इस ${env.vehicleCode} में इंजन ऑयल नहीं होता, यह पूरी तरह इलेक्ट्रिक है। सर्विस में ब्रेक फ्लूइड, केबिन फ़िल्टर और टायर देखे जाते हैं।", Kind.ANSWER, Tier.MANUAL, "manual.ev")
@@ -1392,6 +1403,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 else -> message(p.name, raw.trim(), p.app)
             }
             is Pending.Zone -> {
+                // "Which door shall I open?" "Close all the doors": that is no answer, it is the next command.
+                if (somethingElse(raw) && commandOf(raw).let { it.isCompound || it.intent != p.p.intent && it.intent.substringBeforeLast('.') + ".set" != p.p.intent }) return null
                 val m = nlu.mentionOf(tokens)
                 // "What brightness would you like?" "Sixty." / "Which colour?" "Blue, please."
                 val n = com.gemai.gemvoice.nlu.Normalizer.normalize(raw)
@@ -1937,6 +1950,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     /** The figures a driver asks for most, for an AI model that would otherwise guess them. */
     fun figures(): String = s.let { c -> "${if (env.powertrain == "EV") "Battery" else "Fuel"} ${c.energy.batteryPct.toInt()}%, range ${c.energy.rangeKm} km. ${if (c.body.locked) "Locked" else "Unlocked"}. Cabin set to ${c.climate.driverTemp.fmt()}°C, outside ${c.outsideTemp.fmt()}°C." }
+
+    private val frontBoot get() = if (env.rightHandDrive) "front boot" else "front trunk"
 
     /** What this car was ordered without, in words. */
     val notFitted: List<String> get() = OPTIONS.filter { env.without(it.second) }.map { it.third.first }.distinct()
@@ -2551,9 +2566,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             i.startsWith("body.fuel_flap.") && env.has("fuel_flap") -> i.endsWith("open").let { o ->
                 done(car.setFuelFlapOpen(o), if (o) "Opening the fuel flap." else "Closing the fuel flap.", if (o) "पेट्रोल का ढक्कन खोल रही हूँ।" else "पेट्रोल का ढक्कन बंद कर रही हूँ।", "car", i, undoFn = { car.setFuelFlapOpen(!o) }) }
             i.startsWith("body.hood.") && env.powertrain != "EV" && !env.has("frunk") -> notHere("The bonnet has its own lever in the driver's footwell. I leave it to your hand, for safety.", "बोनट ड्राइवर के पैरों के पास वाले लीवर से खुलता है। सुरक्षा के लिए इसे हाथ से ही खोलिए।", i)
-            i == "body.frunk.open" || i == "body.hood.open" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
+            i == "body.frunk.open" || i == "body.hood.open" -> if (!env.has("frunk")) lacks("a $frontBoot", "आगे की डिक्की", i)
                 else done(car.setFrunkOpen(true), "Opening the front $FRONT.", "आगे की डिक्की खोल रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(false) })
-            i == "body.frunk.close" || i == "body.hood.close" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
+            i == "body.frunk.close" || i == "body.hood.close" -> if (!env.has("frunk")) lacks("a $frontBoot", "आगे की डिक्की", i)
                 else done(car.setFrunkOpen(false), "Closing the front $FRONT.", "आगे की डिक्की बंद कर रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(true) })
             // The cable's own lock isn't ours to move; the flap must not close on a cable, or open for it.
             i.startsWith("ev.connector_lock.") -> if (env.powertrain != "EV") lacks("a charge port", "चार्ज पोर्ट", i)
@@ -2912,6 +2927,11 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private val REAR_SEATS = Regex(Text.pattern("\\b(?:rear|back) (?:row |bench )?seats?\\b|\\bseats? (?:in|at) the (?:back|rear)\\b|\\b(?:pee?che|pichh?l[aei]|pichh?e)(?: ki| wal[aei]| ke| ka)? (?:dono )?seat|(?:पीछे (?:की|वाली)|पिछली) (?:दोनों )?सीट"), RegexOption.IGNORE_CASE)
     private fun seats(p: Parse): Reply {
         val i = p.intent; val c = s; val cf = c.comfort
+        // "Turn off the seat ventilation", and only the passenger's is on: that one is meant.
+        if ((i == "seat.vent.off" || i == "seat.heat.off") && (p.zone == null || p.zone == "driver") && nlu.mentionOf(Normalizer.normalize(p.text).tokens) == null && !Regex("(?i)\\b(?:my|meri|mera)\\b|मेरी").containsMatchIn(p.text)) {
+            val on = if (i == "seat.vent.off") cf.ventDriver to cf.ventPassenger else cf.heatDriver to cf.heatPassenger
+            if (on.first == 0 && on.second > 0) return seats(p.copy(zone = "passenger"))
+        }
         val zone = p.zone ?: "driver"
         val front = zone == "driver" || zone == "passenger"
         val z = if (zone == "passenger") Zone.PASSENGER else Zone.DRIVER
@@ -3032,7 +3052,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "body.door.get" -> doorStatus()
             "security.key.get" -> manualReply("phone key does not work", emptyList())?.copy(hi = "फ़ोन की के लिए ब्लूटूथ चालू रखिए और Gem ऐप चलने दीजिए। फिर भी न चले तो दरवाज़े के पास की-कार्ड लगाइए।") ?: ans("Check that Bluetooth is on for your phone key.", "फ़ोन की के लिए ब्लूटूथ चालू रखिए।")
             "body.lock.get" -> ans(if (c.body.locked) "The car is locked." else "The car is unlocked.", if (c.body.locked) "गाड़ी लॉक है।" else "गाड़ी अनलॉक है।", "car")
-            "body.trunk.get" -> ans("The boot is ${if (c.body.trunkOpen) "open" else "closed"}" + if (env.has("frunk")) " and the front trunk is ${if (c.body.frunkOpen) "open" else "closed"}." else ".",
+            "body.trunk.get" -> ans("The boot is ${if (c.body.trunkOpen) "open" else "closed"}" + if (env.has("frunk")) " and the $frontBoot is ${if (c.body.frunkOpen) "open" else "closed"}." else ".",
                 "डिक्की ${if (c.body.trunkOpen) "खुली" else "बंद"} है" + if (env.has("frunk")) " और आगे की डिक्की ${if (c.body.frunkOpen) "खुली" else "बंद"} है।" else "।", "car")
             "hvac.fan.get" -> ans(if (c.climate.on) "Fan is at ${c.climate.fan}." else "Climate is off.", if (c.climate.on) "फैन ${c.climate.fan} पर है।" else "क्लाइमेट बंद है।", "climate")
             "hvac.ac.get" -> ans("The A/C is ${if (c.climate.on && c.climate.ac) "on" else "off"}" + (if (c.climate.on) ", set to ${c.climate.driverTemp.fmt()} degrees with the fan at ${c.climate.fan}" else ", climate is off") +

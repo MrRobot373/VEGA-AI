@@ -6,6 +6,34 @@ Search by any word, for example "brake pads", "tyre pressure", "oil capacity" or
 - Values marked with ± are tolerances. Torques are in newton-metres (Nm), pressures in bar (1 bar = 14.5 psi = 100 kPa).
 - WARNING notes protect people; CAUTION notes protect the vehicle.
 The figures are sample values until the car maker's own data is loaded.
+# Questions drivers ask
+What do I do if the car overheats? | Stop safely, let the engine idle for two minutes, then switch it off. Never open the coolant cap while it's hot. Check the level once it has cooled, and call for help if the red light comes back.
+How much luggage fits in? | The boot holds 400 litres, and the rear seats fold down 60 to 40 when you need more.
+What is the top speed? | The top speed is 240 km/h.
+How do I open the bonnet by hand? | Pull the lever under the left of the dashboard, then push the catch under the front edge of the bonnet sideways and lift.
+Can I use a car wash? | Yes. Tap Car, More, Car wash first: it stops the wipers, shuts the windows and keeps outside air out.
+How do I refuel? | Switch the engine off, open the fuel flap in Car, Fuel or ask me, and unscrew the cap. It takes petrol of 91 octane or more, E20 too. The tank holds {tank} litres.
+How do I charge at home? | This car runs on petrol, so it never needs charging.
+What if the battery runs empty? | With a flat 12 volt battery the engine won't start. Use a booster pack or jump leads from another car, then drive for half an hour. If it happens again, have the battery checked.
+What if I run out of petrol? | The engine stops and the steering gets heavy, so roll to the side with the hazard lights on. Put in at least five litres, then start it again.
+How do I change the wiper blades? | Switch the wipers off and lift the arm off the glass. Press the clip, slide the old blade down and out, and click the new one in. Replace them once a year, or when they smear.
+How do I connect my phone? | Turn on Bluetooth on the phone and choose the car in its list. On this screen, Paired phone in Settings takes you through it.
+How do I clean the seats? | Vacuum them, then wipe with a damp cloth and a little mild soap, and dry them. No bleach and no alcohol, and never soak the cushions.
+Can I drive in heavy rain? | Yes, slowly: low beams and wipers on, and more distance. Never drive into water deeper than 300 millimetres.
+# ड्राइवर के सवाल
+गाड़ी ज़्यादा गर्म हो जाए तो क्या करें? | सुरक्षित जगह रुकिए, इंजन दो मिनट चलने दीजिए, फिर बंद कीजिए। गर्म रहते कूलेंट का ढक्कन कभी मत खोलिए। ठंडा होने पर लेवल देखिए, और लाल बत्ती फिर आए तो मदद बुलाइए।
+कितना सामान आता है? | डिक्की में 400 लीटर सामान आता है, और ज़्यादा जगह के लिए पीछे की सीटें 60-40 में मुड़ती हैं।
+सबसे तेज़ कितनी चलती है? | टॉप स्पीड 240 किलोमीटर प्रति घंटा है।
+बोनट हाथ से कैसे खोलें? | डैशबोर्ड के नीचे बाईं ओर का लीवर खींचिए, फिर बोनट के आगे के किनारे के नीचे का कैच बगल में दबाकर उठाइए।
+क्या कार वॉश में ले जा सकते हैं? | हाँ। पहले Car, More, Car wash दबाइए: वाइपर रुक जाते हैं, खिड़कियाँ बंद होती हैं और बाहर की हवा नहीं आती।
+पेट्रोल कैसे भरें? | इंजन बंद कीजिए, Car, Fuel में फ्यूल फ्लैप खोलिए या मुझसे कहिए, और ढक्कन घुमाकर खोलिए। 91 ऑक्टेन या ऊपर का पेट्रोल, E20 भी चलेगा। टंकी {tank} लीटर की है।
+घर पर चार्ज कैसे करें? | यह गाड़ी पेट्रोल से चलती है, इसे चार्ज नहीं करना पड़ता।
+बैटरी ख़त्म हो जाए तो? | 12 वोल्ट की बैटरी ख़त्म हो तो इंजन स्टार्ट नहीं होगा। बूस्टर पैक या दूसरी गाड़ी से जंप स्टार्ट कीजिए, फिर आधा घंटा चलाइए। दोबारा हो तो बैटरी चेक कराइए।
+पेट्रोल ख़त्म हो जाए तो? | इंजन बंद हो जाता है और स्टीयरिंग भारी, इसलिए हैज़र्ड लाइट जलाकर किनारे रुकिए। कम से कम पाँच लीटर डालकर फिर स्टार्ट कीजिए।
+वाइपर ब्लेड कैसे बदलें? | वाइपर बंद कीजिए और आर्म को शीशे से उठाइए। क्लिप दबाकर पुराना ब्लेड नीचे खिसकाकर निकालिए और नया क्लिक होने तक लगाइए। साल में एक बार, या धब्बे छोड़ने पर बदलिए।
+फ़ोन कैसे जोड़ें? | फ़ोन में ब्लूटूथ चालू करके सूची में गाड़ी चुनिए। इस स्क्रीन पर Settings में Paired phone पूरा तरीक़ा दिखाता है।
+सीटें कैसे साफ़ करें? | पहले वैक्यूम कीजिए, फिर हल्के साबुन वाले गीले कपड़े से पोंछकर सुखाइए। ब्लीच या अल्कोहल मत लगाइए और सीट को भिगोइए मत।
+क्या तेज़ बारिश में चला सकते हैं? | हाँ, धीरे-धीरे: लो बीम और वाइपर चालू, और ज़्यादा दूरी रखिए। 300 मिलीमीटर से गहरे पानी में कभी मत जाइए।
 # Key specifications
 Body | Sedan, 5 seats, 4 doors
 Engine | Inline 4-cylinder, turbocharged, intercooled, 1984 cc

@@ -6,6 +6,32 @@ Search by any word, for example "brake pads", "tyre pressure", "oil capacity" or
 - Values marked with ± are tolerances. Torques are in newton-metres (Nm), pressures in bar (1 bar = 14.5 psi = 100 kPa).
 - WARNING notes protect people; CAUTION notes protect the vehicle.
 The figures are sample values until the car maker's own data is loaded.
+# Questions drivers ask
+What do I do if the car overheats? | It lowers its power by itself to protect the battery. Stop in the shade, leave the car on so that it can cool itself, and wait until the warning goes out. If it stays, call for help.
+How much luggage fits in? | The boot holds 400 litres and the front boot another 86. The rear seats fold down 60 to 40 when you need more.
+What is the top speed? | The top speed is 225 km/h.
+How do I open the bonnet by hand? | Pull the lever under the left of the dashboard, then lift the bonnet. The front boot is under it.
+Can I use a car wash? | Yes, with the cable out and the charge port closed. Tap Car, More, Car wash first: it stops the wipers, shuts the windows and keeps outside air out.
+How do I refuel? | There is nothing to refuel: this car is electric. Plug it in at home, or say "find a charger".
+How do I charge at home? | Use the portable charger in an earthed 16 ampere socket, about {h3} hours from empty, or a wall box with {ac} kilowatts, about {h11}. Say "charge at 11 at night" for the cheaper rate.
+What if the battery runs empty? | At zero the car slows down and stops, so charge at 10 to 20 percent. If it happens, have it carried to a charger on a flatbed truck, never towed on its rear wheels.
+How do I change the wiper blades? | Switch the wipers off and lift the arm off the glass. Press the clip, slide the old blade down and out, and click the new one in. Replace them once a year, or when they smear.
+How do I connect my phone? | Turn on Bluetooth on the phone and choose the car in its list. On this screen, Paired phone in Settings takes you through it.
+How do I clean the seats? | Vacuum them, then wipe with a damp cloth and a little mild soap, and dry them. No bleach and no alcohol, and never soak the cushions.
+Can I drive in heavy rain? | Yes, slowly: low beams and wipers on, and more distance. Never drive into water deeper than 300 millimetres.
+# ड्राइवर के सवाल
+गाड़ी ज़्यादा गर्म हो जाए तो क्या करें? | बैटरी बचाने के लिए गाड़ी अपने आप पावर घटाती है। छाया में रुकिए, गाड़ी चालू रखिए ताकि वह ख़ुद ठंडी हो, और चेतावनी हटने का इंतज़ार कीजिए। न हटे तो मदद बुलाइए।
+कितना सामान आता है? | डिक्की में 400 लीटर और आगे की डिक्की में 86 लीटर सामान आता है। ज़्यादा जगह के लिए पीछे की सीटें 60-40 में मुड़ती हैं।
+सबसे तेज़ कितनी चलती है? | टॉप स्पीड 225 किलोमीटर प्रति घंटा है।
+बोनट हाथ से कैसे खोलें? | डैशबोर्ड के नीचे बाईं ओर का लीवर खींचिए, फिर बोनट उठाइए। उसके नीचे आगे की डिक्की है।
+क्या कार वॉश में ले जा सकते हैं? | हाँ, केबल निकालकर और चार्ज पोर्ट बंद करके। पहले Car, More, Car wash दबाइए: वाइपर रुक जाते हैं, खिड़कियाँ बंद होती हैं और बाहर की हवा नहीं आती।
+पेट्रोल कैसे भरें? | इसमें पेट्रोल नहीं भरना पड़ता, यह इलेक्ट्रिक है। घर पर चार्ज कीजिए, या कहिए "चार्जर ढूँढो"।
+घर पर चार्ज कैसे करें? | पोर्टेबल चार्जर को अर्थिंग वाले 16 एम्पियर सॉकेट में लगाइए, ख़ाली से लगभग {h3} घंटे, या {ac} किलोवाट का वॉल बॉक्स। सस्ती बिजली के लिए कहिए "रात 11 बजे चार्ज करना"।
+बैटरी ख़त्म हो जाए तो? | ज़ीरो पर गाड़ी धीमी होकर रुक जाती है, इसलिए 10 से 20 प्रतिशत पर चार्ज कर लीजिए। ऐसा हो जाए तो फ़्लैटबेड ट्रक से चार्जर तक ले जाइए, पिछले पहियों पर कभी मत खिंचवाइए।
+वाइपर ब्लेड कैसे बदलें? | वाइपर बंद कीजिए और आर्म को शीशे से उठाइए। क्लिप दबाकर पुराना ब्लेड नीचे खिसकाकर निकालिए और नया क्लिक होने तक लगाइए। साल में एक बार, या धब्बे छोड़ने पर बदलिए।
+फ़ोन कैसे जोड़ें? | फ़ोन में ब्लूटूथ चालू करके सूची में गाड़ी चुनिए। इस स्क्रीन पर Settings में Paired phone पूरा तरीक़ा दिखाता है।
+सीटें कैसे साफ़ करें? | पहले वैक्यूम कीजिए, फिर हल्के साबुन वाले गीले कपड़े से पोंछकर सुखाइए। ब्लीच या अल्कोहल मत लगाइए और सीट को भिगोइए मत।
+क्या तेज़ बारिश में चला सकते हैं? | हाँ, धीरे-धीरे: लो बीम और वाइपर चालू, और ज़्यादा दूरी रखिए। 300 मिलीमीटर से गहरे पानी में कभी मत जाइए।
 # Key specifications
 Body | Sedan, 5 seats, 4 doors
 Motor | Permanent-magnet synchronous reluctance motor (rear)
