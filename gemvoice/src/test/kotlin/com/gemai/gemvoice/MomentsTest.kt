@@ -132,9 +132,11 @@ class MomentsTest {
     @Test fun aClearCommandDoesNotHangOnTheNetwork() {
         val env = FakeEnv(); val b = brain(env); var asked = 0
         val gem = GemAssistant(b) { GemAgent(b, env, ToolChat { _, _ -> asked++; Thread.sleep(9000); null }) }; gem.mode = GemMode.AI
-        val t = System.nanoTime(); gem.respond("open the driver window"); val ms = (System.nanoTime() - t) / 1_000_000
-        assertTrue("$ms ms", ms < 6000); assertEquals(1f, car(env).windows.fl)
-        val t2 = System.nanoTime(); gem.respond("close the driver window"); assertTrue((System.nanoTime() - t2) / 1_000_000 < 1000); assertEquals(0f, car(env).windows.fl); assertEquals(1, asked)
+        val t = System.nanoTime(); gem.respond("open the sunroof"); val ms = (System.nanoTime() - t) / 1_000_000
+        assertTrue("$ms ms", ms < 6000); assertTrue(car(env).body.sunroofOpen)
+        val t2 = System.nanoTime(); gem.respond("close the sunroof"); assertTrue((System.nanoTime() - t2) / 1_000_000 < 1000); assertFalse(car(env).body.sunroofOpen); assertEquals(1, asked)
+        // What is understood word by word never goes over the network.
+        gem.respond("open the driver window"); assertEquals(1f, car(env).windows.fl); assertEquals(1, asked)
     }
 
     @Test fun theDriversWordsSayWhichWindow() {

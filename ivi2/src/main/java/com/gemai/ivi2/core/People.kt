@@ -179,13 +179,17 @@ class People(private val ivi: Ivi) {
     private fun justHeard() = heard?.takeIf { android.os.SystemClock.elapsedRealtime() - heardAt < 8000 }
 
     /** "Hi", "who am I", "I'm Asha", "switch to Asha's profile", "save my voice". */
+    private val SWITCH_TO = Regex("^(?:please )?(?:switch|change|go)(?: over| back)? to ([\\p{L}\\p{M}]{2,20})$", RegexOption.IGNORE_CASE)
+    /** "Asha is driving now", "Asha pe switch karo". */
+    private val DRIVES = Regex(com.gemai.gemvoice.nlu.Text.pattern("\\b(?:profile|driving|settings?|switch|chalayeg[ai]|chalaeg[ai]|chala rah[ai])\\b|प्रोफ़ाइल|सेटिंग|स्विच|चलाएग|चला रह"), RegexOption.IGNORE_CASE)
     fun answer(text: String): Reply? {
         val t = Talk.plain(text); val me = justHeard()
         fun r(en: String, hi: String, ask: Boolean = false, kind: Kind = Kind.ACTION) = Reply(en, hi, lang = Talk.lang(text), kind = if (ask) Kind.ASK else kind, intent = "people", expectReply = ask)
         fun hello(p: Person): Reply { val same = current == p.name; use(p.name, play = true); val (e, h) = Welcome.time(java.time.LocalTime.now())
             return if (same) r("$e, ${p.name}. What can I do for you?", "$h ${p.name}। बताइए, क्या करूँ?", kind = Kind.CHAT) else r("$e, ${p.name}. Your seat, temperature, lights and music are set.", "$h ${p.name}। आपकी सीट, तापमान, लाइट और गाने सेट कर दिए।") }
         if (Talk.SAVE_VOICE.containsMatchIn(t)) { ivi.front(Tab.SETTINGS); val p = find(current.orEmpty()); ivi.page = if (p == null) "people" else "voice:${p.name}"; return if (p == null) r("First tap your name on the screen, or add yourself.", "पहले स्क्रीन पर अपना नाम चुनिए या जोड़िए।") else r("Read the lines on the screen aloud, ${p.name}.", "${p.name}, स्क्रीन पर लिखी लाइनें पढ़िए।") }
-        Talk.name(t)?.let { n ->
+        // "Switch to Asha": somebody Gem knows, so no "profile" is needed.
+        (Talk.name(t) ?: SWITCH_TO.find(t)?.groupValues?.get(1)?.let { find(it)?.name } ?: if (DRIVES.containsMatchIn(t) && t.split(' ').size <= 6) t.split(' ').map { it.removeSuffix("'s") }.firstNotNullOfOrNull { w -> if (w.length > 2) find(w)?.name else null } else null)?.let { n ->
             val p = find(n) ?: return if (all.isEmpty() || !Talk.isIntroduction(t)) null else r("I don't know $n yet. You can add yourself under Apps, Profiles.", "मैं $n को अभी नहीं जानती। ऐप्स में प्रोफ़ाइल में खुद को जोड़िए।")
             if (valet && ivi.text("valetPin").isNotBlank()) { ivi.type("pin"); return r("Please enter the valet PIN on the screen.", "स्क्रीन पर वैले पिन डालिए।") }
             return hello(p)

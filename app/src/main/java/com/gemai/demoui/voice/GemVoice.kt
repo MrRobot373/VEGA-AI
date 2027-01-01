@@ -84,9 +84,11 @@ class GemVoice(private val m: Cockpit) {
         override fun setting(id: String): Any? = when (id) {
             "profile" -> m.profileName
             "glovebox", "washMode" -> m.flag(id)
+            "speechRate" -> speechRate
             else -> m.shell?.setting(id) ?: m.pref(id)
         }
         override fun changeSetting(id: String, value: Any): Boolean {
+            if (id == "speechRate" && value is Number) { speechRate = value.toFloat(); return true }
             if (m.shell?.changeSetting(id, value) == true) return true
             when (id) {
                 "profile" -> m.switchProfile(value as String)
@@ -221,11 +223,13 @@ class GemVoice(private val m: Cockpit) {
         override fun cancelSos(): Boolean = (m.sosAt != null).also { if (it) m.cancelSos() }
     }
 
+    /** Gem has asked something and waits for the answer. */
+    val waiting: Boolean get() = brain.hasPending
     private val brain: GemBrain by lazy {
         GemBrain(Nlu.load(GemBrain::class.java.getResourceAsStream("/nlu/catalogue.json")!!.bufferedReader().readText()), env)
     }
     /** Loads the command engine ahead of the first command (it takes a moment on a head unit); any thread. */
-    fun warmUp() { brain }
+    fun warmUp() { brain; com.gemai.gemvoice.Exact.read("AC on"); com.gemai.gemvoice.Said.plain("good morning") }
     /** Car and app actions run on the main thread even when the AI model is answering on a worker thread. */
     private val mainThread = object : ActionThread {
         override fun <T> run(block: () -> T): T =
@@ -237,7 +241,11 @@ class GemVoice(private val m: Cockpit) {
     /** Who answered the last request, for the overlay: "engine" or "ai". */
     var answeredBy by mutableStateOf(""); private set
     private val input by lazy { SpeechInput(ctx).also { it.wakeOffline = m.shell?.offlineWake == true; it.earMode = runCatching { EarMode.valueOf(ctx.getSharedPreferences("gem_voice", 0).getString("ear", "AUTO")!!) }.getOrDefault(EarMode.AUTO) } }
-    private val output by lazy { SpeechOutput(ctx) }
+    private val output by lazy { SpeechOutput(ctx).also { it.rate = speechRate } }
+    /** How fast Gem speaks; 1 is the voice's own speed. */
+    private var speechRate: Float
+        get() = ctx.getSharedPreferences("gem_voice", 0).getFloat("rate", 1f)
+        set(v) { ctx.getSharedPreferences("gem_voice", 0).edit().putFloat("rate", v.coerceIn(.6f, 1.5f)).apply(); output.rate = v.coerceIn(.6f, 1.5f) }
     private var returnJob: Job? = null
     private var hideJob: Job? = null
     private var snapshot: Snapshot? = null
@@ -337,7 +345,7 @@ class GemVoice(private val m: Cockpit) {
         speaks = com.gemai.gemvoice.nlu.Normalizer.langOf(com.gemai.gemvoice.nlu.Normalizer.stripWake(text), emptyList()).let { if (text.trim().contains(' ')) it else speaks }
         m.viewModelScope.launch {
             m.shell?.intercept(text)?.let { r -> reply = r; say(r, listenAfter = r.expectReply); return@launch }
-            modeCommand(text)?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
+            (modeCommand(text) ?: if (brain.hasPending) null else com.gemai.gemvoice.Said.plain(text)?.let { modeCommand(it)?.copy(lang = speaks) })?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
             assistant.mode = aiSettings.mode
             // Offline the engine answers in milliseconds on this thread; the AI model's network round trip runs on a worker.
             val r = if (aiSettings.mode == GemMode.OFFLINE || !aiSettings.hasKey) assistant.respond(text)

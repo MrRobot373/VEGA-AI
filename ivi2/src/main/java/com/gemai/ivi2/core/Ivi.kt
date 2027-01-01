@@ -390,13 +390,19 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     override fun intercept(text: String): Reply? {
         heard()
         val t = text.lowercase().trim(' ', '.', '!', '?', '।')
-        if (Calls.ringing == null) return (watch.answer(text) ?: scenes.answer(text))?.also { m.syncCar(); show(it) } ?: people.answer(text) ?: aboutRadio(text) ?: aboutWeb(text) ?: aboutVideo(t)
+        if (Calls.ringing == null) {
+            // "I'm leaving at six" asks for a cool car at six, not for the goodbye: what the whole sentence means goes first.
+            val p = if (m.voice.waiting || m.sosAt != null || scenes.play != null && Talk.STOP.matches(Talk.plain(text)) || watch.waitsFor(text)) null else com.gemai.gemvoice.Said.plain(text)?.takeIf { it.lowercase() != t }
+            return if (p == null) own(text, t) else if (p.startsWith("#")) null else own(p, p.lowercase())?.copy(lang = Talk.lang(text))
+        }
         return when {
             NO.containsMatchIn(t) -> { Calls.end(Calls.ringing?.id); Reply("Declined.", "कॉल काट दी।", kind = Kind.ACTION, intent = "ivi.reject") }
             YES.containsMatchIn(t) -> { Calls.answer(); Reply("Connecting.", "जोड़ रही हूँ।", kind = Kind.ACTION, intent = "ivi.answer") }
             else -> null
         }
     }
+
+    private fun own(text: String, t: String): Reply? = (watch.answer(text) ?: scenes.answer(text))?.also { m.syncCar(); show(it) } ?: people.answer(text) ?: aboutRadio(text) ?: aboutWeb(text) ?: aboutVideo(t)
 
     private fun said(text: String, en: String, hi: String, kind: Kind = Kind.ACTION, i: String) = Reply(en, hi, lang = Talk.lang(text), kind = kind, intent = i)
     /** "98.3 FM lagao", "Radio Mirchi", "next station", "radio off". */
@@ -525,6 +531,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
             i == "ui.interior" -> return Tab.CAR to Shot.CABIN
             i == "ui.top" -> return Tab.CAR to Shot.TOP
             i == "ui.rear" -> return Tab.CAR to Shot.REAR
+            i == "ui.front" -> return Tab.CAR to Shot.FRONT
             i == "ui.exterior" || i == "ui.reset_camera" -> return Tab.CAR to Shot.HERO
             i.startsWith("seat.slide") || i.startsWith("seat.height") || i.startsWith("seat.recline") || i == "seat.forward" || i == "seat.back" -> if (!moved) return Tab.SEATS to Shot.SIDE
             i.startsWith("status.") && i != "status.manual.get" && i != "status.vin.get" && !i.startsWith("status.ota") && !i.startsWith("status.software") || i == "washer.level.get" || i == "hvac.outside_temp.get" || i == "ice.check_engine.get" -> if (!moved) return Tab.STATUS to shot

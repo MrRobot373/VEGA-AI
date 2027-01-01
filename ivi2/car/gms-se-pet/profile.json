@@ -51,7 +51,7 @@
     "child_lock": true,
     "seat_heat_front_levels": 3,
     "seat_heat_rear_levels": 0,
-    "seat_vent_front_levels": 2,
+    "seat_vent_front_levels": 3,
     "steering_heat": true,
     "seat_memory_slots": 0,
     "easy_entry": false,

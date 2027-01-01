@@ -142,7 +142,7 @@ Battery and fuses | Left, behind the air filter
 # Seat heating and cooling {seat_heat|seat_vent|rear_heat}
 Front seat heating: 3 levels. {seat_heat}
 Rear outer and middle seats: heating with 3 levels. {rear_heat}
-Front seat cooling: 2 levels (fans pull air through the perforated cushions). {seat_vent}
+Front seat cooling: 3 levels (fans pull air through the perforated cushions). {seat_vent}
 Set the level in Seats, or say "Hey Gem, driver seat heat 2". The seat turns red when it warms and blue when it cools.
 Heating switches off after 30 minutes on level 3 to protect the cushion.
 # Steering wheel and mirrors
