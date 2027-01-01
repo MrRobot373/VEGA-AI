@@ -12,3 +12,8 @@ app/ear/
 # the release signature: never in the repository
 *.jks
 keystore.properties
+
+# The car maker's CAN message list and the simulator made from it: not ours to publish.
+app/car/
+car-bus.tsv
+/car-simulator/

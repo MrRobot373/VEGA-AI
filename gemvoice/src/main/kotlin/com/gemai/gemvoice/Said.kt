@@ -14,6 +14,30 @@ object Said {
         for (v in "khol rakh bhej dhoond bol dekh likh ruk rok bhar".split(' ')) put(Words.key(v + "na"), Words.key(v + "o"))
         put(Words.key("karna"), Words.key("karo")); put(Words.key("dena"), Words.key("do")); for (v in listOf("dijiye", "dijiyega", "dedo")) put(Words.key(v), Words.key("do")); put(Words.key("kijiye"), Words.key("karo")) } }
     private const val LINES = """
+> turn everything off
+(turn/switch) everything off (except/but/apart) * ; * (chhodkar/chhod/alawa/siwa) sab [kuch] (band/off) (karo/kar do) ; * (छोड़कर/छोड़/अलावा/सिवा) सब [कुछ] (बंद/ऑफ) (करो/कर दो)
+> fold the mirrors
+(sheeshe) (mod/mor/mode) (do/lo/dena)
+> dim the screen
+(screen/display) [thodi/thoda/zara] dim (karo/kar do)
+> #body.trunk.get
+(dikki/boot) (band/khuli/khula) hai (na/kya)
+> set the volume to {n} percent
+[turn/bring/put/get] [the] [music] volume (up/down) to {n} [percent]
+> turn on the wipers
+get [the] wipers going ; wipers going
+> fold the mirrors
+(sheeshe/side ke sheeshe) (mod/mor) (do/lo/dena)
+> note {x}
+{x} note (kar lo/karo/kar do/kar lena)
+> wake me up in {n} minutes
+set [an/the] alarm (for/in) {n} minutes ; alarm {n} (minute/minutes) (ka/baad) *
+> charge to {n} percent
+set [the] limit to {n} [percent] ; limit {n} [percent/pratishat] [pe/par/tak] (karo/kar do/rakho/set karo)
+> what fuel does this car use
+* (which/what) (petrol/fuel) to use
+> how much battery is left
+(tell me/check/show) [me] [the] battery (level/percentage/status) ; [batao] battery kitni hai [batao] ; battery ka level *
 > turn on pet mode
 (leave/keep) [the] (climate/ac) (on/running) for * (dog/cat/pet/puppy) ; (dog/pet/cat/puppy/kutta/billi/doggy) * (gaadi/car) mein (rahega/rahegi/hai/rahenge/ruk*) * ; (leaving/leave) * (dog/pet/cat/puppy) in [the] car ; (kutte/pet/billi/dog) ke liye *
 > set the relaxing theme
@@ -750,7 +774,7 @@ bas [bas] [sun liya/samajh gaya/samajh gayi/theek hai/ho gaya] ; bas bas * ; [ba
     fun plain(text: String): String? = one(text) ?: Exact.wish(text)?.let(::one)?.takeIf { it != "stop speaking" }
 
     /** The plain command for [text] ("#intent" for one that has no words of its own), or null. */
-    private fun one(text: String): String? {
+    internal fun one(text: String): String? {
         val whole = whole(text); val asked = POLITE.containsMatchIn(whole)
         val both = Words.split(whole).zip(Words.split(whole, loans = false)).filter { it.first !in DROP }; val w = both.map { it.first }; if (w.isEmpty() || w.size > 20) return null
         val n = Words.numbers(w); val b = StringBuilder(); val at = ArrayList<Int>()

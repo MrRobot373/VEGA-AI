@@ -41,6 +41,8 @@ object Exact {
         val t = text.trim(); if (NOT_A_REASON.containsMatchIn(com.gemai.gemvoice.nlu.Text.fold(t))) return null
         val at = t.lastIndexOf(',').takeIf { it > 0 }?.let { it + 1 } ?: REASON.findAll(t).lastOrNull()?.range?.last?.plus(1) ?: return null
         val first = t.substring(0, at).trim(' ', ','); val then = t.substring(at).trim(' ', ',')
+        // "AC on karo, windows band karo": two commands, no reason.
+        if (whole(first, true) != null || Said.one(first) != null) return null
         // "The passenger wants to get out, open her door": hers is the passenger's.
         if (HERS.containsMatchIn(then) && Words.read(first, loose = true)?.any { w -> w.c == "pass" } != true) return null
         val whose = HERS.replace(then, "passenger ")
@@ -50,7 +52,7 @@ object Exact {
     private val REASON = Regex(com.gemai.gemvoice.nlu.Text.pattern("(?<=\\s)(?:hai|hain|hoon|hun|gaye|gaya|gayi|है|हैं|हूँ|हूं|गए|गया|गई)(?=\\s+\\S+\\s+\\S)"), RegexOption.IGNORE_CASE)
     private val NOT_A_REASON = Regex(com.gemai.gemvoice.nlu.Text.pattern("\\b(?:if|when|whenever|after|before|until|till|unless|once|while|said|says|told|don'?t|do not|never|not|agar|jab|tab|toh?|jaise|bola|boli|kaha|kehna|mat|nahi|nahin|what|why|how|who|where|does|remind|yaad|message|whatsapp|call|play|search|note|likho|minutes?|ghante|baje|hours?|seconds?)\\b|अगर|(?:^|\\s)(?:जब|तो|कि|मत|नहीं|क्या|क्यों|कैसे|याद|बोला|कहा|मैसेज|कॉल|मिनट|घंटे|बजे|नोट)(?=\\s|$)"), RegexOption.IGNORE_CASE)
 
-    private fun whole(text: String, rhd: Boolean): List<Parse>? {
+    internal fun whole(text: String, rhd: Boolean): List<Parse>? {
         val s = S(Words.read(text) ?: return null)
         // "No, the passenger window": a correction, not a wish for none.
         if (s.no && Regex("^\\s*no\\s*(?:,|(?:no|the|my|that|this|i)\\b)", RegexOption.IGNORE_CASE).containsMatchIn(text)) return null
@@ -105,7 +107,7 @@ object Exact {
             // "3 degrees warmer", "temperature 2 neeche": by so much. "Up to 24" and "24 tak badhao": to it.
             val more = s.has("up") || s.has("hot"); val less = s.has("down") || s.has("cold")
             // "Have the car cool by 8": a time.
-            if (s.car && !s.any("temp", "deg", "ac")) return null
+            if (s.car && !s.any("temp", "deg", "ac") && !s.n[0].to) return null
             if (v < 13f && v > 0f && more != less && !s.n[0].to && (s.any("temp", "deg") || warm || cold)) return listOf(p(if (more) "hvac.relative.warmer" else "hvac.relative.cooler", v, zone))
             if (s.has("ac") && v in 1f..3f && v % 1f == 0f && !s.any("deg", "temp", "up", "down")) return listOf(p("hvac.ac.set", v))
             if (v < 10f || v > 99f || warm && cold) return null
@@ -113,6 +115,8 @@ object Exact {
             return listOf(p("hvac.temp.set", v, zone, "degree"))
         }
         if (s.any("state", "too")) return null
+        // "My side a bit cooler", "passenger side thodi garam": only that half.
+        if (s.has("side") && s.n.isEmpty() && s.has("hot") != s.has("cold") && (s.any("me", "driver") || s.has("pass")) && s.only("me driver pass side hot cold little temp")) return listOf(p(if (s.has("hot")) "hvac.relative.warmer" else "hvac.relative.cooler", null, if (s.has("pass")) "passenger" else "driver"))
         if (s.has("hot", "up") && !cold && s.only("hot heat up little temp ac here")) return listOf(p("hvac.relative.warmer", null, zone))
         if (s.has("climate") && s.only("climate on off")) return listOf(p(if (s.has("off")) "hvac.climate.off" else "hvac.climate.on")).takeIf { s.any("on", "off") }
         // The coldest and the warmest there is.
@@ -145,6 +149,8 @@ object Exact {
         }
         if (!s.only("fan speed low med high max min on off up down little air front")) return null
         val v = s.one
+        // "The fan up one": by one step.
+        if (v != null && s.has("up") != s.has("down") && v in 1f..2f && !s.n[0].to && !s.has("off")) return List(v.toInt()) { p(if (s.has("up")) "hvac.relative.fan_up" else "hvac.relative.fan_down") }
         if (v != null) return if (s.any("off", "up", "down") || v !in 0f..10f) null else listOf(p("hvac.fan.set", v))
         if (s.has("off")) return if (s.any("low", "med", "high", "max", "min", "up", "down", "little")) null else listOf(p("hvac.fan.set", 0f))
         if (s.fast && s.only("fan speed high on")) return listOf(p("hvac.relative.fan_up"))
@@ -161,6 +167,8 @@ object Exact {
             rear -> if (s.has("left") == s.has("right")) listOf("rear") else listOf(if (s.has("left")) "rear_left" else "rear_right")
             s.has("front") && (s.any("both", "all")) || s.has("both") && !s.has("rear") -> listOf("driver", "passenger")
             s.has("pass") -> listOf("passenger"); else -> listOf("driver") }
+        // "Heat my seat put the fan on low", "meri seat garam karo 24 degree karo": two wishes, and not for here.
+        if (s.has("fan") && s.any("hot", "heat", "cold", "vent", "sweat") || s.has("deg") && !s.has("back")) return null
         val warm = s.any("hot", "heat"); val cool = s.any("cold", "vent", "sweat", "fan"); val v = s.one; val off = s.has("off")
         val named = s.any("me", "driver", "pass", "front", "rear", "both", "behindme", "behindpass")
         if (warm || cool) {

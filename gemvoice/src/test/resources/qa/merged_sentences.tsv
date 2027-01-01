@@ -1,0 +1,1090 @@
+car	sentence	parts
+P	पैसेंजर का शीशा नीचे करो मेरी सीट गर्म करो	पैसेंजर का शीशा नीचे करो | मेरी सीट गर्म करो
+E	dikki kholo, arre nahi, glovebox kholo	glovebox kholo
+E	put the AC at 22 degrees aur रीसर्कुलेशन चालू करो	put the ac at 22 degrees | रीसर्कुलेशन चालू करो
+E	अभी छत खोलो और 15 मिनट में हेडलाइट बंद कर देना	छत खोलो | 15 मिनट में हेडलाइट बंद कर देना
+P	ज़रा वाइपर चला दो और साथ में गाड़ी लॉक करो	वाइपर चला दो | गाडी लॉक करो
+E	please open my window to 30 percent and open the front boot	open my window to 30 percent | open the front boot
+P	turn on the cabin light and turn off the headlights in 10 minutes	turn on the cabin light | turn off the headlights in 10 minutes
+P	can you stop the wipers, then open the glovebox	stop the wipers | open the glovebox
+P	please turn on the headlights and the mood light	turn on the headlights | turn on the mood light
+E	हे जेम, सारी खिड़कियाँ और डिक्की बंद करो	सारी खिडकियां बंद करो | डिक्की बंद करो
+P	gaadi dhulwani hai sunroof band karo, aur wiper band kar do	sunroof band karo | wiper band kar do
+E	navigate to Pune Airport, and switch the rear defogger on	navigate to Pune Airport | switch the rear defogger on
+E	मूड लाइट चालू करो और साथ में वॉल्यूम बढ़ा दो	मूड लाइट चालू करो | वॉल्यूम बढा दो
+P	zara peeche ki windows kholo aur bahar ka temperature batao	peeche ki windows kholo | bahar ka temperature batao
+E	पैसेंजर सीट की हीटिंग चालू करो और साथ में छत बंद करो	पैसेंजर सीट की हीटिंग चालू करो | छत बंद करो
+P	डिक्की खोलो, सॉरी, ग्लवबॉक्स खोलो	ग्लवबॉक्स खोलो
+P	प्लीज़ मेरी विंडो तीस परसेंट करो और डिक्की खोलो और तापमान 3 डिग्री बढ़ा दो	मेरी विंडो तीस परसेंट करो | डिक्की खोलो | तापमान 3 डिग्री बढा दो
+E	mood light on karo, front fog light on karo	mood light on karo | front fog light on karo
+P	बोनट खोल दो, पंखा धीमा करो	बोनट खोल दो | पंखा धीमा करो
+P	रियर डिफॉगर और एसी चालू करो	रियर डिफॉगर चालू करो | एसी चालू करो
+P	hazard light jalao aur saath mein volume 40 karo	hazard light jalao | volume 40 karo
+E	open the glovebox and roll down the back windows and turn on the passenger seat heating	open the glovebox | roll down the back windows | turn on the passenger seat heating
+E	बैटरी प्रीकंडीशनिंग चालू करो और वाइपर चालू करो और चार्जिंग फ्लैप खोलो	बैटरी प्रीकंडीशनिंग चालू करो | वाइपर चालू करो | चार्जिंग फ्लैप खोलो
+E	bahut garmi hai AC 22 degree pe lagao aur phir saari windows band karo	AC 22 degree pe lagao | saari windows band karo
+E	peeche ki windows kholo and make it louder	peeche ki windows kholo | make it louder
+P	hey Gem, passenger window kholo aur doors lock kar do aur glovebox kholo	passenger window kholo | doors lock kar do | glovebox kholo
+P	मूड लाइट चालू करो aur put the hazards on और dikki kholo	मूड लाइट चालू करो | put the hazards on | dikki kholo
+E	okay, turn on one pedal driving, cool my seat and then turn on the passenger seat heating	turn on one pedal driving | cool my seat | turn on the passenger seat heating
+E	फैन एक पर करो, अरे नहीं, फैन तीन पर करो और फिर वाइपर चला दो	फैन तीन पर करो | वाइपर चला दो
+E	stop the wipers and turn on one pedal driving and put the fan on low and set my window to 30 percent	stop the wipers | turn on one pedal driving | put the fan on low | set my window to 30 percent
+P	सनरूफ खोलो और 2 मिनट बाद खिड़कियाँ बंद कर देना	सनरूफ खोलो | 2 मिनट बाद खिडकियां बंद कर देना
+P	awaaz kam karo aur shaam 6 baje yaad dilana Priya ko call karna hai	awaaz kam karo | shaam 6 baje yaad dilana Priya ko call karna hai
+P	प्लीज़ सनरूफ बंद कर दो, पीछे की खिड़कियाँ खोलो	सनरूफ बंद कर दो | पीछे की खिडकियां खोलो
+P	okay, volume 40 percent, and what time is it	volume 40 percent | what time is it
+P	लेफ्ट इंडिकेटर दो, set the mood light to red	लेफ्ट इंडिकेटर दो | set the mood light to red
+E	ज़रा अंदर की हवा चलाओ, तापमान 3 डिग्री बढ़ा दो और फिर तुम ही हो चलाओ	अंदर की हवा चलाओ | तापमान 3 डिग्री बढा दो | तुम ही हो चलाओ
+E	ज़रा 80 परसेंट तक चार्ज करना, स्टीयरिंग गर्म करो और फिर फैन एक पर करो	80 परसेंट तक चार्ज करना | स्टीयरिंग गर्म करो | फैन एक पर करो
+P	volume kam kar do mirror mod do	volume kam kar do | mirror mod do
+P	hey Gem, gaadi unlock karo aur phir high beam on karo	gaadi unlock karo | high beam on karo
+E	dikki khol do, sorry, glovebox khol do	glovebox khol do
+P	close all the windows, and turn down the volume, the kids are in the back	close all the windows | turn down the volume
+E	आगे की डिक्की खोलो स्क्रीन की ब्राइटनेस 60 करो	आगे की डिक्की खोलो | स्क्रीन की ब्राइटनेस 60 करो
+E	okay, set the fan to 3 and high beam on and unlock the car and turn on battery preconditioning	set the fan to 3 | high beam on | unlock the car | turn on battery preconditioning
+P	set the screen brightness to 60 percent turn on recirculation	set the screen brightness to 60 percent | turn on recirculation
+P	okay, roll down my window, then high beam on	roll down my window | high beam on
+P	put my window down switch off the AC	put my window down | switch off the AC
+P	stop the wipers, set my window to 30 percent	stop the wipers | set my window to 30 percent
+P	AC 22 degree pe lagao aur phir gaadi lock hai kya	AC 22 degree pe lagao | gaadi lock hai kya
+P	there's fog ahead, turn on the front fog lights and turn on the rear defogger	turn on the front fog lights | turn on the rear defogger
+E	मूड लाइट नीली करो और दरवाज़े अनलॉक कर दो और छत खोलो	मूड लाइट नीली करो | दरवाजे अनलॉक कर दो | छत खोलो
+P	headlight chalu karo, nahi nahi, cabin light on karo aur child lock on karo	cabin light on karo | child lock on karo
+P	मूड लाइट और वाइपर ऑन कर दो	मूड लाइट ऑन कर दो | वाइपर ऑन कर दो
+P	andhera ho raha hai, mood light on karo aur andar ki light jalao	mood light on karo | andar ki light jalao
+E	अभी एम्बिएंट लाइट जलाओ और 10 मिनट में एसी बंद कर देना	एम्बिएंट लाइट जलाओ | 10 मिनट में एसी बंद कर देना
+E	warm up the battery and heat my seat and make it 3 degrees warmer	warm up the battery | heat my seat | make it 3 degrees warmer
+E	zara child lock on karo, phir AC baees pe karo	child lock on karo | AC baees pe karo
+E	zara bahar ka temperature batao, wiper chalu karo aur phir glovebox kholo	bahar ka temperature batao | wiper chalu karo | glovebox kholo
+P	lock the car and then how much petrol do we have	lock the car | how much petrol do we have
+E	बाहर बहुत धूल है एसी चालू करो और छत बंद करो	एसी चालू करो | छत बंद करो
+P	AC on kar do, phir sunroof khol do	AC on kar do | sunroof khol do
+P	हेडलाइट जलाओ और फिर एसी बंद करो पर पंखा चलने दो	हेडलाइट जलाओ | एसी बंद करो
+E	हैज़र्ड लाइट चालू करो पैसेंजर सीट गर्म करो	हैजर्ड लाइट चालू करो | पैसेंजर सीट गर्म करो
+P	dikki band karo, meri window kholo	dikki band karo | meri window kholo
+P	close all the windows but leave mine open and then turn on the hazard lights	close all the windows except mine | turn on the hazard lights
+E	please set the screen brightness to 60 percent and then turn down the volume	set the screen brightness to 60 percent | turn down the volume
+E	चार्ज पोर्ट और ग्लवबॉक्स खोलो	चार्ज पोर्ट खोलो | ग्लवबॉक्स खोलो
+P	zara dikki khol do aur next service kab hai	dikki khol do | next service kab hai
+P	हेडलाइट ऑन करो, सब शीशे ऊपर करो, और बोनट खोल दो	हेडलाइट ऑन करो | सब शीशे ऊपर करो | बोनट खोल दो
+E	आगे की डिक्की खोलो चाइल्ड लॉक चालू करो	आगे की डिक्की खोलो | चाइल्ड लॉक चालू करो
+E	can you stop the wipers, left indicator on	stop the wipers | left indicator on
+E	switch on the ambient light turn on the front defogger	switch on the ambient light | turn on the front defogger
+E	turn on one pedal driving and warm up the battery	turn on one pedal driving | warm up the battery
+E	please switch on the ambient light and set it to blue and then turn on the hazard lights	switch on the ambient light and set it to blue | turn on the hazard lights
+P	AC baees pe karo aur peeche ki windows kholo	AC baees pe karo | peeche ki windows kholo
+P	एम्बिएंट लाइट जलाओ वॉल्यूम कम कर दो मेरी सीट गर्म करो	एम्बिएंट लाइट जलाओ | वॉल्यूम कम कर दो | मेरी सीट गर्म करो
+P	volume badha do washer chalao	volume badha do | washer chalao
+E	बूट खोलो और फिर चार्जिंग फ्लैप खोलो	बूट खोलो | चार्जिंग फ्लैप खोलो
+P	please peeche ki windows kholo aur saath mein chhat band karo	peeche ki windows kholo | chhat band karo
+E	mujhe thand lag rahi hai steering garam karo, aur temperature 3 degree badha do	steering garam karo | temperature 3 degree badha do
+P	please remind me at 6 pm to call Priya, and open the passenger window	remind me at 6 pm to call Priya | open the passenger window
+E	turn off the wipers, turn on my seat ventilation and set the fan to 1	turn off the wipers | turn on my seat ventilation | set the fan to 1
+E	child lock on karo and वाइपर चालू करो और screen ki brightness 60 percent karo	child lock on karo | वाइपर चालू करो | screen ki brightness 60 percent karo
+E	switch on the front fog lamps and fold the mirrors	switch on the front fog lamps | fold the mirrors
+P	zara fuel lid kholo aur saath mein headlight on karo	fuel lid kholo | headlight on karo
+P	can you unlock the car but don't open the boot and switch on the inside light	unlock the car | switch on the inside light
+E	start the wipers and open the front boot and turn on one pedal driving and put the child lock on	start the wipers | open the front boot | turn on one pedal driving | put the child lock on
+E	please wiper chalu karo, AC off karo	wiper chalu karo | AC off karo
+E	put the hazards on and put the fan on high and turn on battery preconditioning and open the front boot	put the hazards on | put the fan on high | turn on battery preconditioning | open the front boot
+P	मेरी खिड़की खोल दो, सॉरी, पैसेंजर का शीशा नीचे करो	पैसेंजर का शीशा नीचे करो
+P	हे जेम, वाइपर बंद करो, फ्रंट फॉग लाइट चालू करो, और मम्मी को मैसेज करो कि मैं लेट आऊँगा	वाइपर बंद करो | फ्रंट फॉग लाइट चालू करो | मम्मी को मैसेज करो कि मैं लेट आऊंगा
+P	मेरा शीशा नीचे करो, मेरी सीट गर्म करो, और गाड़ी लॉक है क्या	मेरा शीशा नीचे करो | मेरी सीट गर्म करो | गाडी लॉक है क्या
+E	ज़रा टेम्परेचर 24 कर दो लेकिन फैन वही रहने दो और फिर ग्लवबॉक्स खोलो	टेम्परेचर 24 कर दो | ग्लवबॉक्स खोलो
+E	सनरूफ बंद करो और वाइपर बंद करो और हेडलाइट चालू करो	सनरूफ बंद करो | वाइपर बंद करो | हेडलाइट चालू करो
+P	प्लीज़ पीछे की दोनों खिड़कियाँ खोल दो और मम्मी को मैसेज करो कि मैं लेट आऊँगा	पीछे की दोनों खिडकियां खोल दो | मम्मी को मैसेज करो कि मैं लेट आऊंगा
+E	there's fog ahead, turn on the front fog lights, and headlights on	turn on the front fog lights | headlights on
+E	ज़रा बैटरी प्रीकंडीशनिंग चालू करो, पीछे का डिफॉगर चालू करो, अंदर की हवा चलाओ, और छत खोलो	बैटरी प्रीकंडीशनिंग चालू करो | पीछे का डिफॉगर चालू करो | अंदर की हवा चलाओ | छत खोलो
+P	close the sunroof and the boot	close the sunroof | close the boot
+P	switch on my seat heating and the steering heating	switch on my seat heating | switch on the steering heating
+P	put the child lock on, and close the windows, the kids are in the back	put the child lock on | close the windows
+E	बाहर बहुत धूल है, सब शीशे ऊपर करो, और रीसर्कुलेशन चालू करो	सब शीशे ऊपर करो | रीसर्कुलेशन चालू करो
+E	प्लीज़ एसी और मेरी सीट की हीटिंग दोनों ऑन कर दो	एसी ऑन कर दो | मेरी सीट की हीटिंग ऑन कर दो
+E	hey Gem, turn on the front fog lights and the AC	turn on the front fog lights | turn on the AC
+E	please turn on the front fog lights and my seat heating	turn on the front fog lights | turn on my seat heating
+E	प्लीज़ बैटरी गर्म करो और एसी बंद करो और हाई बीम ऑन करो	बैटरी गर्म करो | एसी बंद करो | हाई बीम ऑन करो
+E	roll up all the windows open the charge port	roll up all the windows | open the charge port
+P	chhat band karo hazard light jalao AC dheema kar do	chhat band karo | hazard light jalao | AC dheema kar do
+P	प्लीज़ छत बंद करो और साथ में शीशा धो दो	छत बंद करो | शीशा धो दो
+E	हे जेम, 3 डिग्री गर्म करो, स्क्रीन की ब्राइटनेस 60 करो	3 डिग्री गर्म करो | स्क्रीन की ब्राइटनेस 60 करो
+P	volume 40 karo aur 5 minute baad AC band kar dena	volume 40 karo | 5 minute baad AC band kar dena
+E	फ्रंट डिफॉगर चलाओ सनरूफ खोलो दरवाज़े अनलॉक कर दो	फ्रंट डिफॉगर चलाओ | सनरूफ खोलो | दरवाजे अनलॉक कर दो
+E	switch on the headlights, and open the windows but not the sunroof	switch on the headlights | open the windows
+P	chhat kholo, hazard light on karo, pankha dheema karo aur phir windscreen wash karo	chhat kholo | hazard light on karo | pankha dheema karo | windscreen wash karo
+P	ज़रा मिरर फोल्ड करो, और दरवाज़े अनलॉक करो लेकिन डिक्की बंद रहने दो	मिरर फोल्ड करो | दरवाजे अनलॉक करो
+P	sunroof khol do aur 5 minute baad windows band kar dena	sunroof khol do | 5 minute baad windows band kar dena
+E	mujhe thand lag rahi hai, 3 degree garam karo aur saari windows band karo	3 degree garam karo | saari windows band karo
+E	प्लीज़ आवाज़ बढ़ाओ और हेडलाइट जलाओ और आगे का डिफॉगर चालू करो	आवाज बढाओ | हेडलाइट जलाओ | आगे का डिफॉगर चालू करो
+P	dikki, glovebox aur bonnet sab khol do	dikki khol do | glovebox khol do | bonnet khol do
+E	headlight chalu karo, wiper chalu karo, aur ambient light jalao	headlight chalu karo | wiper chalu karo | ambient light jalao
+P	मेरी खिड़की 30 परसेंट खोलो हाई बीम चालू करो	मेरी खिडकी 30 परसेंट खोलो | हाई बीम चालू करो
+P	turn on the front fog lights and the hazard lights	turn on the front fog lights | turn on the hazard lights
+E	pop the boot, no wait, open the glovebox, and turn on the hazard lights	open the glovebox | turn on the hazard lights
+E	मूड लाइट नीली करो और one pedal driving on karo	मूड लाइट नीली करो | one pedal driving on karo
+P	ज़रा फैन हाई पर करो और अंदर की हवा चलाओ और छत बंद करो और सारी खिड़कियाँ खोलो	फैन हाई पर करो | अंदर की हवा चलाओ | छत बंद करो | सारी खिडकियां खोलो
+P	पीछे का डिफॉगर चालू करो और 2 मिनट बाद खिड़कियाँ बंद कर देना	पीछे का डिफॉगर चालू करो | 2 मिनट बाद खिडकियां बंद कर देना
+E	hey Gem, start the AC and switch on the inside light	start the AC | switch on the inside light
+E	zara dikki kholo, left indicator do, high beam chalu karo aur aage ki fog light jalao	dikki kholo | left indicator do | high beam chalu karo | aage ki fog light jalao
+E	mood light on karo aur uska colour blue karo	mood light on karo | mood light blue karo
+P	प्लीज़ वाइपर और हैज़र्ड लाइट ऑन कर दो	वाइपर ऑन कर दो | हैजर्ड लाइट ऑन कर दो
+E	hey Gem, roll down the back windows and unlock the doors	roll down the back windows | unlock the doors
+E	zara dikki khol do aur phir bahar ka temperature batao	dikki khol do | bahar ka temperature batao
+P	put the child lock on and fold the mirrors and run the AC at 22 and set the volume to 40	put the child lock on | fold the mirrors | run the AC at 22 | set the volume to 40
+E	ज़रा वाइपर चालू करो और हेडलाइट ऑफ़ करो और फैन हाई पर करो और लेफ्ट इंडिकेटर दो	वाइपर चालू करो | हेडलाइट ऑफ करो | फैन हाई पर करो | लेफ्ट इंडिकेटर दो
+P	पीछे की दोनों खिड़कियाँ खोल दो और तुम ही हो बजाओ	पीछे की दोनों खिडकियां खोल दो | तुम ही हो बजाओ
+P	please gaadi lock hai kya, aur glovebox khol do	gaadi lock hai kya | glovebox khol do
+E	हे जेम, पीछे का डिफॉगर चालू करो, चार्जिंग फ्लैप खोलो	पीछे का डिफॉगर चालू करो | चार्जिंग फ्लैप खोलो
+P	zara meri window 30 percent kholo, mood light on karo, bonnet kholo aur child lock lagao	meri window 30 percent kholo | mood light on karo | bonnet kholo | child lock lagao
+P	can you open the bonnet and roll down my window and warm up the steering wheel and turn on the left indicator	open the bonnet | roll down my window | warm up the steering wheel | turn on the left indicator
+P	set the volume to 40 and turn on the steering heating and make the mood light blue	set the volume to 40 | turn on the steering heating | make the mood light blue
+P	ज़रा लेफ्ट इंडिकेटर दो, चाइल्ड लॉक लगाओ और फ्रंट फॉग लाइट चालू करो	लेफ्ट इंडिकेटर दो | चाइल्ड लॉक लगाओ | फ्रंट फॉग लाइट चालू करो
+E	one pedal driving on karo aur saath mein meri window 30 percent kholo	one pedal driving on karo | meri window 30 percent kholo
+P	meri seat thandi karo aur awaaz badhao	meri seat thandi karo | awaaz badhao
+P	switch on the front fog lamps, and take me to Pune Airport	switch on the front fog lamps | take me to Pune Airport
+P	we've arrived close all the windows and close the sunroof	close all the windows | close the sunroof
+P	ज़रा पंखा चलाओ और उसे तीन पर रखो और आवाज़ 40 परसेंट करो	पंखा चलाओ | fan तीन पर रखो | आवाज 40 परसेंट करो
+E	गाड़ी लॉक करो और एसी बंद करो और चार्जिंग फ्लैप खोलो	गाडी लॉक करो | एसी बंद करो | चार्जिंग फ्लैप खोलो
+P	okay, play the radio and turn on the hazard lights	play the radio | turn on the hazard lights
+P	आगे कोहरा है, पीछे का डिफॉगर चालू करो और फिर आगे की फॉग लाइट जलाओ	पीछे का डिफॉगर चालू करो | आगे की फॉग लाइट जलाओ
+P	hey Gem, volume 40 karo aur doors unlock karo lekin dikki band rehne do	volume 40 karo | doors unlock karo
+P	abhi sunroof kholo aur 10 minute mein headlight band kar dena	sunroof kholo | 10 minute mein headlight band kar dena
+P	प्लीज़ सनरूफ और डिक्की दोनों खोल दो	सनरूफ खोल दो | डिक्की खोल दो
+E	हेडलाइट और वाइपर बंद करो	हेडलाइट बंद करो | वाइपर बंद करो
+P	close every window except mine and open the glovebox	close every window except mine | open the glovebox
+P	heat the passenger seat, then close the boot	heat the passenger seat | close the boot
+E	headlights off, turn on the cabin light, switch off the AC, and shut the boot	headlights off | turn on the cabin light | switch off the AC | shut the boot
+P	AC off karo, wiper band kar do, passenger ka sheesha neeche karo aur phir glovebox kholo	AC off karo | wiper band kar do | passenger ka sheesha neeche karo | glovebox kholo
+E	dikki khol do, screen ki brightness 60 percent karo aur sab sheeshe upar karo	dikki khol do | screen ki brightness 60 percent karo | sab sheeshe upar karo
+E	zara sunroof band kar do, front boot kholo	sunroof band kar do | front boot kholo
+P	set my window to 30 percent and volume kam kar do और switch off the AC	set my window to 30 percent | volume kam kar do | switch off the ac
+E	हैज़र्ड लाइट, मेरी सीट की हीटिंग और स्टीयरिंग हीटिंग चला दो	हैजर्ड लाइट चला दो | मेरी सीट की हीटिंग चला दो | स्टीयरिंग हीटिंग चला दो
+P	please AC 22 pe kar do aur phir Mummy ko message karo ki main late aaunga	AC 22 pe kar do | Mummy ko message karo ki main late aaunga
+P	हे जेम, डिक्की खोलो और फिर बोनट खोलो	डिक्की खोलो | बोनट खोलो
+P	सनरूफ खोलो और फिर एसी धीमा कर दो	सनरूफ खोलो | एसी धीमा कर दो
+P	गाड़ी धुलवानी है, सनरूफ बंद करो और फिर सब शीशे ऊपर करो	सनरूफ बंद करो | सब शीशे ऊपर करो
+E	battery preconditioning on karo, charge limit 80 percent karo aur phir passenger ka sheesha neeche karo	battery preconditioning on karo | charge limit 80 percent karo | passenger ka sheesha neeche karo
+E	प्लीज़ पुणे एयरपोर्ट का रास्ता दिखाओ, मूड लाइट चालू करो और शीशा धो दो	पुणे एयरपोर्ट का रास्ता दिखाओ | मूड लाइट चालू करो | शीशा धो दो
+P	please andar ki light jalao aur phir radio on karo	andar ki light jalao | radio on karo
+E	हे जेम, हेडलाइट और वाइपर बंद करो	हेडलाइट बंद करो | वाइपर बंद करो
+E	ज़रा एसी बंद करो और फिर पीछे का डिफॉगर चालू करो	एसी बंद करो | पीछे का डिफॉगर चालू करो
+E	windscreen wash karo, charge port kholo aur phir Mummy ko phone lagao	windscreen wash karo | charge port kholo | Mummy ko phone lagao
+E	दरवाज़े अनलॉक करो लेकिन डिक्की बंद रहने दो और फिर ग्लवबॉक्स खोल दो	दरवाजे अनलॉक करो | ग्लवबॉक्स खोल दो
+E	it's very hot, roll up all the windows and then turn on my seat ventilation	roll up all the windows | turn on my seat ventilation
+E	headlight aur hazard light dono on kar do	headlight on kar do | hazard light on kar do
+P	प्लीज़ एसी 22 डिग्री पर लगाओ, फिर रीसर्कुलेशन चालू करो	एसी 22 डिग्री पर लगाओ | रीसर्कुलेशन चालू करो
+E	एसी 22 डिग्री पर लगाओ, अरे नहीं, टेम्परेचर 24 डिग्री करो, और हैज़र्ड लाइट चालू करो	टेम्परेचर 24 डिग्री करो | हैजर्ड लाइट चालू करो
+E	warm up the steering wheel, and make it 3 degrees warmer, I'm feeling cold	warm up the steering wheel | make it 3 degrees warmer
+P	please open the fuel lid and turn on the front fog lights and open the boot	open the fuel lid | turn on the front fog lights | open the boot
+E	heat my seat wash the windscreen open the sunroof	heat my seat | wash the windscreen | open the sunroof
+P	dikki kholo aur temperature 3 degree badha do aur screen brightness 60 karo	dikki kholo | temperature 3 degree badha do | screen brightness 60 karo
+E	मूड लाइट रेड कर दो, अरे नहीं, मूड लाइट नीली करो, और हैज़र्ड लाइट जलाओ	मूड लाइट नीली करो | हैजर्ड लाइट जलाओ
+E	headlight band karo, phir awaaz 40 percent karo	headlight band karo | awaaz 40 percent karo
+E	open my window to 30 percent heat my seat	open my window to 30 percent | heat my seat
+E	प्लीज़ सनरूफ और सारी खिड़कियाँ दोनों बंद कर दो	सनरूफ बंद कर दो | सारी खिडकियां बंद कर दो
+E	switch on the front fog lamps roll down all the windows	switch on the front fog lamps | roll down all the windows
+E	temperature 24, open the front boot	temperature 24 | open the front boot
+P	please headlight chalu karo, dikki kholo, meri window kholo aur windscreen wash karo	headlight chalu karo | dikki kholo | meri window kholo | windscreen wash karo
+E	तापमान 24 कर दो aur turn on one pedal driving	तापमान 24 कर दो | turn on one pedal driving
+E	turn on one pedal driving, set the AC to low and turn on the headlights	turn on one pedal driving | set the AC to low | turn on the headlights
+P	switch on the AC and the wipers	switch on the AC | switch on the wipers
+E	घर ले चलो और फिर दरवाज़े अनलॉक कर दो	घर ले चलो | दरवाजे अनलॉक कर दो
+E	battery garam karo volume 40 karo rear defogger chalao	battery garam karo | volume 40 karo | rear defogger chalao
+E	please switch off the headlights and the AC	switch off the headlights | switch off the AC
+E	please mood light aur steering heating on kar do	mood light on kar do | steering heating on kar do
+P	zara mirror mod do aur mood light blue karo aur volume 40 karo	mirror mod do | mood light blue karo | volume 40 karo
+P	sunroof kholo ambient light neeli kar do	sunroof kholo | ambient light neeli kar do
+P	high beam on close the sunroof	high beam on | close the sunroof
+E	सारी खिड़कियाँ बंद करो और चार्ज लिमिट 80 परसेंट करो	सारी खिडकियां बंद करो | चार्ज लिमिट 80 परसेंट करो
+E	zara passenger seat ki heating on karo, andar ki hawa chalao aur phir ghar ka raasta lagao	passenger seat ki heating on karo | andar ki hawa chalao | ghar ka raasta lagao
+E	zara front defogger chalao, phir headlight band karo	front defogger chalao | headlight band karo
+P	please saari windows band karo aur next service kab hai	saari windows band karo | next service kab hai
+E	please passenger ka sheesha neeche karo, front fog light on karo, aur AC off karo	passenger ka sheesha neeche karo | front fog light on karo | AC off karo
+E	zara front fog light on karo, charge limit 80 percent karo, passenger ka sheesha neeche karo, aur dikki kholo	front fog light on karo | charge limit 80 percent karo | passenger ka sheesha neeche karo | dikki kholo
+E	shut the sunroof set my window to 30 percent switch on the ambient light	shut the sunroof | set my window to 30 percent | switch on the ambient light
+P	प्लीज़ पेट्रोल का ढक्कन खोलो, पीछे का डिफॉगर चालू करो और फिर मम्मी को कॉल करो	पेट्रोल का ढक्कन खोलो | पीछे का डिफॉगर चालू करो | मम्मी को कॉल करो
+P	turn on the headlights, no wait, turn on the cabin light	turn on the cabin light
+E	हे जेम, रियर डिफॉगर चलाओ, बैटरी गर्म करो, और अंदर की हवा चलाओ	रियर डिफॉगर चलाओ | बैटरी गर्म करो | अंदर की हवा चलाओ
+E	AC low pe karo charge limit 80 percent karo one pedal driving on karo	AC low pe karo | charge limit 80 percent karo | one pedal driving on karo
+P	हैज़र्ड लाइट जलाओ और फिर बोनट खोलो	हैजर्ड लाइट जलाओ | बोनट खोलो
+P	पीछे की दोनों खिड़कियाँ खोल दो और फिर वॉल्यूम कम कर दो	पीछे की दोनों खिडकियां खोल दो | वॉल्यूम कम कर दो
+P	okay, fold in the mirrors and open the bonnet and turn on my seat heating and switch off the headlights	fold in the mirrors | open the bonnet | turn on my seat heating | switch off the headlights
+E	please awaaz badhao aur screen ki brightness 60 percent karo	awaaz badhao | screen ki brightness 60 percent karo
+E	sunroof band kar do meri window 30 percent kholo 3 degree garam karo	sunroof band kar do | meri window 30 percent kholo | 3 degree garam karo
+P	I'm feeling cold roll up all the windows, and warm my seat	roll up all the windows | warm my seat
+P	ज़रा डिक्की बंद कर दो, तापमान 24 कर दो, और दरवाज़े अनलॉक कर दो	डिक्की बंद कर दो | तापमान 24 कर दो | दरवाजे अनलॉक कर दो
+E	meri chhodkar saari windows band karo aur phir glovebox khol do	meri chhodkar saari windows band karo | glovebox khol do
+P	rear defogger, mood light aur steering heating sab on kar do	rear defogger on kar do | mood light on kar do | steering heating on kar do
+E	वॉशर चलाओ और फिर चार्ज पोर्ट खोलो	वॉशर चलाओ | चार्ज पोर्ट खोलो
+P	okay, open the passenger window, then start the wipers	open the passenger window | start the wipers
+P	बच्चे पीछे बैठे हैं, सब शीशे ऊपर करो और फिर वॉल्यूम कम कर दो	सब शीशे ऊपर करो | वॉल्यूम कम कर दो
+P	मेरी खिड़की खोलो और बोनट खोलो और आवाज़ कम करो और सनरूफ बंद कर दो	मेरी खिडकी खोलो | बोनट खोलो | आवाज कम करो | सनरूफ बंद कर दो
+E	ज़रा खिड़कियाँ बंद कर दो, फिर डिक्की खोल दो	खिडकियां बंद कर दो | डिक्की खोल दो
+P	hey Gem, set the ambient light to blue and also headlights off	set the ambient light to blue | headlights off
+P	make the mood light blue, fold the mirrors and open the fuel lid	make the mood light blue | fold the mirrors | open the fuel lid
+E	close all the windows, and turn on the steering heating, I'm feeling cold	close all the windows | turn on the steering heating
+E	run the AC at 22 और 80 परसेंट तक चार्ज करना	run the ac at 22 | 80 परसेंट तक चार्ज करना
+E	गाड़ी धुलवानी है, वाइपर बंद कर दो और खिड़कियाँ बंद कर दो	वाइपर बंद कर दो | खिडकियां बंद कर दो
+P	glovebox kholo, 3 degree garam karo aur phir dikki band karo	glovebox kholo | 3 degree garam karo | dikki band karo
+E	turn on the headlights and then turn on the mood light, it's getting dark	turn on the headlights | turn on the mood light
+P	petrol ka dhakkan kholo doors unlock kar do	petrol ka dhakkan kholo | doors unlock kar do
+P	zara saari windows aur dikki dono band karo	saari windows band karo | dikki band karo
+P	hey Gem, heat my seat, switch on the inside light, and how much petrol do we have	heat my seat | switch on the inside light | how much petrol do we have
+E	केबिन लाइट चालू करो हेडलाइट ऑन करो वन पेडल ड्राइविंग चालू करो	केबिन लाइट चालू करो | हेडलाइट ऑन करो | वन पेडल ड्राइविंग चालू करो
+E	fold in the mirrors, then open my window	fold in the mirrors | open my window
+E	battery preconditioning on karo aur boot kholo aur andar ki hawa chalao	battery preconditioning on karo | boot kholo | andar ki hawa chalao
+E	gaadi unlock karo aur passenger ka sheesha neeche karo aur headlight band karo	gaadi unlock karo | passenger ka sheesha neeche karo | headlight band karo
+P	please ambient light neeli kar do aur front fog light on karo aur volume badha do	ambient light neeli kar do | front fog light on karo | volume badha do
+P	प्लीज़ एसी, केबिन लाइट और वाइपर ऑन कर दो	एसी ऑन कर दो | केबिन लाइट ऑन कर दो | वाइपर ऑन कर दो
+E	अंदर की हवा चलाओ और wash the windscreen	अंदर की हवा चलाओ | wash the windscreen
+P	zara glovebox khol do, awaaz kam karo aur phir AC chala do	glovebox khol do | awaaz kam karo | AC chala do
+P	meri window tees percent karo, aur Pune Airport ka raasta dikhao	meri window tees percent karo | Pune Airport ka raasta dikhao
+E	सनरूफ खोल दो और 15 मिनट बाद खिड़कियाँ बंद कर देना	सनरूफ खोल दो | 15 मिनट बाद खिडकियां बंद कर देना
+E	wash the windscreen and tell me when the next service is	wash the windscreen | tell me when the next service is
+P	अभी वॉल्यूम 40 करो और 10 मिनट में एसी बंद कर देना	वॉल्यूम 40 करो | 10 मिनट में एसी बंद कर देना
+P	set the volume to 40 now and after 15 minutes close the windows	set the volume to 40 | after 15 minutes close the windows
+E	open the front boot, then turn on the hazard lights	open the front boot | turn on the hazard lights
+E	pankha chalao aur use teen pe rakho, aur peeche ka defogger chalu karo	pankha chalao | fan teen pe rakho | peeche ka defogger chalu karo
+E	हे जेम, पुणे एयरपोर्ट ले चलो और वन पेडल ड्राइविंग चालू करो	पुणे एयरपोर्ट ले चलो | वन पेडल ड्राइविंग चालू करो
+E	zara mood light aur steering heating dono chalu karo	mood light chalu karo | steering heating chalu karo
+P	okay, close all the windows but leave mine open, and switch on the inside light	close all the windows except mine | switch on the inside light
+P	हे जेम, कार लॉक करो, छत बंद करो	कार लॉक करो | छत बंद करो
+P	आवाज़ कम करो aur make it 24 degrees	आवाज कम करो | make it 24 degrees
+E	headlight aur meri seat ki heating on kar do	headlight on kar do | meri seat ki heating on kar do
+E	please screen ki brightness 60 percent karo aur phir cabin light on karo	screen ki brightness 60 percent karo | cabin light on karo
+E	please ambient light jalao aur sunroof band kar do aur wiper band karo	ambient light jalao | sunroof band kar do | wiper band karo
+P	प्लीज़ सारी खिड़कियाँ बंद करो पर मेरी खुली रहने दो	close all the windows except mine
+E	मेरी खिड़की 30 परसेंट खोलो और गाड़ी लॉक है क्या	मेरी खिडकी 30 परसेंट खोलो | गाडी लॉक है क्या
+E	front fog light on karo aur aage ki dikki kholo aur volume 40 karo	front fog light on karo | aage ki dikki kholo | volume 40 karo
+E	अँधेरा हो रहा है अंदर की लाइट जलाओ, और एम्बिएंट लाइट जलाओ	अंदर की लाइट जलाओ | एम्बिएंट लाइट जलाओ
+P	हेडलाइट, एसी और वाइपर सब बंद करो	हेडलाइट बंद करो | एसी बंद करो | वाइपर बंद करो
+E	एसी लो पर करो स्टीयरिंग गर्म करो	एसी लो पर करो | स्टीयरिंग गर्म करो
+E	stop the wipers, and what's the temperature outside	stop the wipers | what's the temperature outside
+P	passenger window kholo aur bahar ka temperature batao	passenger window kholo | bahar ka temperature batao
+E	zara high beam on karo aur Tum Hi Ho bajao	high beam on karo | Tum Hi Ho bajao
+P	meri seat garam karo, sab sheeshe neeche karo	meri seat garam karo | sab sheeshe neeche karo
+E	लेफ्ट इंडिकेटर दो, पैसेंजर सीट की हीटिंग चालू करो, हाई बीम ऑन करो, और वाइपर बंद करो	लेफ्ट इंडिकेटर दो | पैसेंजर सीट की हीटिंग चालू करो | हाई बीम ऑन करो | वाइपर बंद करो
+P	turn on the passenger seat heating, roll down the back windows and then put the AC on	turn on the passenger seat heating | roll down the back windows | put the AC on
+P	okay, turn the fan on and set it to high, and fold in the mirrors	turn the fan on and set it to high | fold in the mirrors
+P	हैज़र्ड लाइट चालू करो और फिर एसी बंद कर दो लेकिन फैन चालू रखो	हैजर्ड लाइट चालू करो | एसी बंद कर दो
+E	आगे कोहरा है आगे की फॉग लाइट जलाओ, और हैज़र्ड लाइट जलाओ	आगे की फॉग लाइट जलाओ | हैजर्ड लाइट जलाओ
+E	प्लीज़ मेरी सीट गर्म करो और वाइपर बंद करो और मूड लाइट चालू करो	मेरी सीट गर्म करो | वाइपर बंद करो | मूड लाइट चालू करो
+P	passenger seat garam karo aur volume 40 percent, headlights on	passenger seat garam karo | volume 40 percent | headlights on
+E	run the AC at 22 and then switch on the inside light	run the AC at 22 | switch on the inside light
+P	एसी बंद करो पर पंखा चलने दो	एसी बंद करो
+E	open my window and do the same for the passenger and then open the glovebox	open my window | open the passenger window | open the glovebox
+E	प्लीज़ वाइपर चला दो और मम्मी को फ़ोन लगाओ	वाइपर चला दो | मम्मी को फोन लगाओ
+P	wiper aur AC dono band kar do	wiper band kar do | AC band kar do
+E	turn on one pedal driving and warm up the battery and turn on the steering heating and turn on the hazard lights	turn on one pedal driving | warm up the battery | turn on the steering heating | turn on the hazard lights
+P	please mood light red karo, phir fuel lid kholo	mood light red karo | fuel lid kholo
+E	ambient light neeli kar do, aur radio on karo	ambient light neeli kar do | radio on karo
+P	stop the AC and tell me when the next service is	stop the AC | tell me when the next service is
+E	लेफ्ट इंडिकेटर दो, 80 परसेंट तक चार्ज करना, वाइपर चालू करो और फिर सब शीशे ऊपर करो	लेफ्ट इंडिकेटर दो | 80 परसेंट तक चार्ज करना | वाइपर चालू करो | सब शीशे ऊपर करो
+P	पंखा 3 पर कर दो आगे की फॉग लाइट जलाओ	पंखा 3 पर कर दो | आगे की फॉग लाइट जलाओ
+P	हाई बीम चालू करो और दरवाज़े अनलॉक कर दो	हाई बीम चालू करो | दरवाजे अनलॉक कर दो
+E	एसी बाईस पर करो, अरे नहीं, टेम्परेचर 24 डिग्री करो	टेम्परेचर 24 डिग्री करो
+P	there's a lot of dust outside, turn on recirculation and then shut the sunroof	turn on recirculation | shut the sunroof
+P	बच्चे पीछे बैठे हैं, सब शीशे ऊपर करो, और आवाज़ कम करो	सब शीशे ऊपर करो | आवाज कम करो
+E	hey Gem, sunroof aur dikki dono band karo	sunroof band karo | dikki band karo
+E	please child lock on karo aur phir ghar ka raasta lagao	child lock on karo | ghar ka raasta lagao
+P	can you put the AC on, open the fuel lid and then open the glovebox	put the AC on | open the fuel lid | open the glovebox
+E	hey Gem, roll down the back windows, and tell me the outside temperature	roll down the back windows | tell me the outside temperature
+P	turn on the high beam and ambient light neeli kar do, run the AC at 22	turn on the high beam | ambient light neeli kar do | run the AC at 22
+E	sunroof aur saari windows dono band karo	sunroof band karo | saari windows band karo
+P	हैज़र्ड लाइट जलाओ और बाहर कितना तापमान है	हैजर्ड लाइट जलाओ | बाहर कितना तापमान है
+E	start the wipers, open the boot, and navigate to Pune Airport	start the wipers | open the boot | navigate to Pune Airport
+E	can you unlock the doors but leave the boot shut and then fold the mirrors	unlock the doors | fold the mirrors
+P	hey Gem, wiper chala do, aage ka defogger chalu karo	wiper chala do | aage ka defogger chalu karo
+E	lock the car and then roll down the passenger window	lock the car | roll down the passenger window
+E	turn on the hazard lights and open the windows but not the sunroof	turn on the hazard lights | open the windows
+E	turn on the cabin light and then turn on the high beam	turn on the cabin light | turn on the high beam
+P	bahut garmi hai, saari windows band karo aur phir meri seat thandi karo	saari windows band karo | meri seat thandi karo
+E	अँधेरा हो रहा है केबिन लाइट चालू करो और फिर हेडलाइट चालू करो	केबिन लाइट चालू करो | हेडलाइट चालू करो
+P	turn on the radio, headlights on and turn on the hazard lights	turn on the radio | headlights on | turn on the hazard lights
+P	ज़रा मूड लाइट नीली करो और मेरी सीट गर्म करो और मिरर फोल्ड करो	मूड लाइट नीली करो | मेरी सीट गर्म करो | मिरर फोल्ड करो
+P	there's a lot of dust outside, put the AC on, and close the sunroof	put the AC on | close the sunroof
+E	ज़रा केबिन लाइट चालू करो, स्क्रीन की ब्राइटनेस 60 करो और हेडलाइट ऑफ़ करो	केबिन लाइट चालू करो | स्क्रीन की ब्राइटनेस 60 करो | हेडलाइट ऑफ करो
+E	zara AC band karo par pankha chalne do, aur glovebox kholo	AC band karo | glovebox kholo
+E	hey Gem, put my window down, headlights off and slide the sunroof open	put my window down | headlights off | slide the sunroof open
+P	doors lock kar do aur mood light laal kar do	doors lock kar do | mood light laal kar do
+P	mirror mod do, dikki band karo aur bonnet khol do	mirror mod do | dikki band karo | bonnet khol do
+E	ज़रा मेरी खिड़की खोल दो, चाइल्ड लॉक चालू करो और चार्ज पोर्ट खोलो	मेरी खिडकी खोल दो | चाइल्ड लॉक चालू करो | चार्ज पोर्ट खोलो
+P	zara awaaz badhao aur fuel lid kholo aur child lock lagao aur glovebox kholo	awaaz badhao | fuel lid kholo | child lock lagao | glovebox kholo
+E	वॉल्यूम कम कर दो, हेडलाइट ऑन करो	वॉल्यूम कम कर दो | हेडलाइट ऑन करो
+P	hey Gem, aage ka defogger chalu karo, phir steering heating chalu karo	aage ka defogger chalu karo | steering heating chalu karo
+E	गाड़ी धुलवानी है, मिरर फोल्ड करो और छत बंद करो	मिरर फोल्ड करो | छत बंद करो
+E	can you make the mood light red and then tell me the outside temperature	make the mood light red | tell me the outside temperature
+P	awaaz kam karo aage ki fog light jalao	awaaz kam karo | aage ki fog light jalao
+P	open the boot and the glovebox	open the boot | open the glovebox
+P	ambient light jalao sunroof khol do	ambient light jalao | sunroof khol do
+E	please turn on the cabin light, the steering heating and the AC	turn on the cabin light | turn on the steering heating | turn on the AC
+E	please open the charge port and tell me the outside temperature	open the charge port | tell me the outside temperature
+E	there's fog ahead switch on the front fog lamps and put the hazards on	switch on the front fog lamps | put the hazards on
+P	okay, make it 24 degrees and make the mood light blue and open the bonnet and start the wipers	make it 24 degrees | make the mood light blue | open the bonnet | start the wipers
+E	खिड़कियाँ बंद कर दो, और बाहर कितना तापमान है	खिडकियां बंद कर दो | बाहर कितना तापमान है
+E	मिरर मोड़ दो और एसी चलाओ और उसे 22 पर रखो	मिरर मोड दो | एसी चलाओ | AC 22 पर रखो
+E	प्लीज़ सब शीशे नीचे करो और साथ में मेरी सीट गर्म करो	सब शीशे नीचे करो | मेरी सीट गर्म करो
+E	zara battery garam karo, high beam on karo, andar ki hawa chalao aur passenger seat ki heating on karo	battery garam karo | high beam on karo | andar ki hawa chalao | passenger seat ki heating on karo
+E	please charging flap kholo aur phir meri seat thandi karo	charging flap kholo | meri seat thandi karo
+P	हेडलाइट और एसी बंद करो	हेडलाइट बंद करो | एसी बंद करो
+E	पैसेंजर सीट गर्म करो हेडलाइट जलाओ चार्जिंग फ्लैप खोलो	पैसेंजर सीट गर्म करो | हेडलाइट जलाओ | चार्जिंग फ्लैप खोलो
+P	glovebox kholo aur phir front fog light on karo	glovebox kholo | front fog light on karo
+E	hey Gem, saari windows kholo aur phir wiper chala do	saari windows kholo | wiper chala do
+E	प्लीज़ वॉल्यूम 40 करो, फिर फ्रंट डिफॉगर चलाओ	वॉल्यूम 40 करो | फ्रंट डिफॉगर चलाओ
+P	फ्रंट फॉग लाइट और वाइपर दोनों ऑन कर दो	फ्रंट फॉग लाइट ऑन कर दो | वाइपर ऑन कर दो
+P	we've arrived, switch off the headlights, and switch off the AC	switch off the headlights | switch off the AC
+E	charge limit 80 percent karo aur wiper chalu karo	charge limit 80 percent karo | wiper chalu karo
+P	मुझे ठंड लग रही है सारी खिड़कियाँ बंद करो, और स्टीयरिंग हीटिंग चालू करो	सारी खिडकियां बंद करो | स्टीयरिंग हीटिंग चालू करो
+P	fan ek pe karo, arre nahi, pankha 3 pe kar do	pankha 3 pe kar do
+P	bonnet kholo aur meri window tees percent karo aur mood light blue karo	bonnet kholo | meri window tees percent karo | mood light blue karo
+P	एसी चला दो और पंखा 3 पर कर दो और मेरी सीट की हीटिंग चालू करो और मूड लाइट चालू करो	एसी चला दो | पंखा 3 पर कर दो | मेरी सीट की हीटिंग चालू करो | मूड लाइट चालू करो
+E	एसी बंद कर दो और चार्ज लिमिट 80 परसेंट करो और कार लॉक करो	एसी बंद कर दो | चार्ज लिमिट 80 परसेंट करो | कार लॉक करो
+E	turn on the fan and put it on 3	-
+E	मिरर फोल्ड करो तापमान 3 डिग्री बढ़ा दो	मिरर फोल्ड करो | तापमान 3 डिग्री बढा दो
+P	okay, make it 24 but leave the fan alone and fold in the mirrors	make it 24 | fold in the mirrors
+E	बैटरी गर्म करो, फिर हैज़र्ड लाइट जलाओ	बैटरी गर्म करो | हैजर्ड लाइट जलाओ
+E	zara glovebox kholo, AC chalao aur use 22 pe rakho	glovebox kholo | AC chalao | AC 22 pe rakho
+P	turn off the headlights and the wipers	turn off the headlights | turn off the wipers
+P	left indicator on karo peeche ki dono windows khol do	left indicator on karo | peeche ki dono windows khol do
+E	switch off the AC but leave the fan on	switch off the AC
+P	बारिश हो रही है, हेडलाइट जलाओ, और वाइपर चला दो	हेडलाइट जलाओ | वाइपर चला दो
+P	temperature 3 degree badha do, doors unlock kar do aur phir tyre pressure batao	temperature 3 degree badha do | doors unlock kar do | tyre pressure batao
+P	radio chalao, aur andar ki light jalao	radio chalao | andar ki light jalao
+E	अभी मेरी खिड़की खोलो और 5 मिनट में एसी बंद कर देना	मेरी खिडकी खोलो | 5 मिनट में एसी बंद कर देना
+P	lock the doors set the volume to 40	lock the doors | set the volume to 40
+P	okay, remind me at 6 pm to call Priya and make it 24 degrees	remind me at 6 pm to call Priya | make it 24 degrees
+P	mirror mod do aur bonnet kholo	mirror mod do | bonnet kholo
+E	चार्ज पोर्ट खोलो और साथ में केबिन लाइट चालू करो	चार्ज पोर्ट खोलो | केबिन लाइट चालू करो
+E	volume kam kar do, phir pankha dheema karo	volume kam kar do | pankha dheema karo
+E	put my window down open the glovebox raise the temperature by 3 degrees	put my window down | open the glovebox | raise the temperature by 3 degrees
+P	hey Gem, dikki khol do aur phir shaam 6 baje yaad dilana Priya ko call karna hai	dikki khol do | shaam 6 baje yaad dilana Priya ko call karna hai
+P	windows band kar do और temperature 24 aur बोनट खोल दो	windows band kar do | temperature 24 | बोनट खोल दो
+E	headlight, AC aur front fog light sab chalu karo	headlight chalu karo | AC chalu karo | front fog light chalu karo
+P	set my window to 30 percent and play the radio	set my window to 30 percent | play the radio
+P	can you set the screen brightness to 60 percent, set the mood light to red, turn on the child lock and open the bonnet	set the screen brightness to 60 percent | set the mood light to red | turn on the child lock | open the bonnet
+E	मूड लाइट रेड कर दो, स्टीयरिंग हीटिंग चालू करो, वन पेडल ड्राइविंग चालू करो और डिक्की बंद करो	मूड लाइट रेड कर दो | स्टीयरिंग हीटिंग चालू करो | वन पेडल ड्राइविंग चालू करो | डिक्की बंद करो
+E	turn off the AC, आगे की फॉग लाइट जलाओ	turn off the ac | आगे की फॉग लाइट जलाओ
+E	dikki band kar do, mood light blue karo aur phir washer chalao	dikki band kar do | mood light blue karo | washer chalao
+P	प्लीज़ गाड़ी अनलॉक करो, मेरी खिड़की 30 परसेंट खोलो, पेट्रोल का ढक्कन खोलो, और एसी धीमा कर दो	गाडी अनलॉक करो | मेरी खिडकी 30 परसेंट खोलो | पेट्रोल का ढक्कन खोलो | एसी धीमा कर दो
+P	एसी 22 पर कर दो, अरे नहीं, टेम्परेचर 24 डिग्री करो	टेम्परेचर 24 डिग्री करो
+E	okay, warm up the battery, and tell me the time	warm up the battery | tell me the time
+E	hey Gem, mirror mod do aur battery garam karo aur glovebox kholo	mirror mod do | battery garam karo | glovebox kholo
+P	it's getting dark, turn on the mood light, and turn on the cabin light	turn on the mood light | turn on the cabin light
+E	hey Gem, temperature 3 degree badha do aur gaadi unlock karo aur meri window tees percent karo aur mood light red karo	temperature 3 degree badha do | gaadi unlock karo | meri window tees percent karo | mood light red karo
+E	AC off karo, one pedal driving on karo	AC off karo | one pedal driving on karo
+P	hey Gem, passenger seat ki heating on karo, AC band kar do, ambient light neeli kar do aur phir headlight jalao	passenger seat ki heating on karo | AC band kar do | ambient light neeli kar do | headlight jalao
+P	टेम्परेचर 24 डिग्री करो, वाइपर बंद करो और एम्बिएंट लाइट जलाओ	टेम्परेचर 24 डिग्री करो | वाइपर बंद करो | एम्बिएंट लाइट जलाओ
+P	बारिश हो रही है सब शीशे ऊपर करो और सनरूफ बंद कर दो	सब शीशे ऊपर करो | सनरूफ बंद कर दो
+E	pankha dheema karo, aur Tum Hi Ho bajao	pankha dheema karo | Tum Hi Ho bajao
+E	fan high pe karo, nahi nahi, pankha dheema karo	pankha dheema karo
+P	volume kam kar do aur phir AC band kar do	volume kam kar do | AC band kar do
+P	child lock lagao, meri seat thandi karo, bonnet khol do aur phir passenger window kholo	child lock lagao | meri seat thandi karo | bonnet khol do | passenger window kholo
+E	हैज़र्ड लाइट, वाइपर और रियर डिफॉगर चालू करो	हैजर्ड लाइट चालू करो | वाइपर चालू करो | रियर डिफॉगर चालू करो
+P	child lock lagao, headlight band karo, aur passenger ka sheesha neeche karo	child lock lagao | headlight band karo | passenger ka sheesha neeche karo
+E	प्लीज़ चाइल्ड लॉक लगाओ, सनरूफ बंद करो और फिर फ्रंट डिफॉगर चलाओ	चाइल्ड लॉक लगाओ | सनरूफ बंद करो | फ्रंट डिफॉगर चलाओ
+E	awaaz badhao, phir chhat band karo	awaaz badhao | chhat band karo
+E	ज़रा कितने बजे हैं, और दरवाज़े अनलॉक कर दो	कितने बजे हैं | दरवाजे अनलॉक कर दो
+E	cool my seat open the charge port	cool my seat | open the charge port
+E	open the charge port, put my window down, open the sunroof and shut the boot	open the charge port | put my window down | open the sunroof | shut the boot
+E	front boot kholo child lock lagao one pedal driving on karo	front boot kholo | child lock lagao | one pedal driving on karo
+P	हाई बीम ऑन करो, स्क्रीन की ब्राइटनेस 60 करो, मेरी खिड़की खोलो और फिर फ्रंट फॉग लाइट चालू करो	हाई बीम ऑन करो | स्क्रीन की ब्राइटनेस 60 करो | मेरी खिडकी खोलो | फ्रंट फॉग लाइट चालू करो
+E	80 percent tak charge karna, washer chalao aur andar ki light jalao	80 percent tak charge karna | washer chalao | andar ki light jalao
+P	zara dikki aur saari windows dono band karo	dikki band karo | saari windows band karo
+E	हे जेम, हेडलाइट ऑफ़ करो और वन पेडल ड्राइविंग चालू करो और तापमान 24 कर दो	हेडलाइट ऑफ करो | वन पेडल ड्राइविंग चालू करो | तापमान 24 कर दो
+E	call Mummy and then turn on the high beam	call Mummy | turn on the high beam
+E	volume 40 karo, set my window to 30 percent	volume 40 karo | set my window to 30 percent
+P	please meri window 30 percent kholo aur saath mein mood light on karo	meri window 30 percent kholo | mood light on karo
+P	प्लीज़ ग्लवबॉक्स खोल दो और फिर मेरी खिड़की खोलो और पैसेंजर वाली भी	ग्लवबॉक्स खोल दो | मेरी खिडकी खोलो | open the passenger window
+E	hey Gem, shut the sunroof, make the mood light blue, turn off the AC and turn on the high beam	shut the sunroof | make the mood light blue | turn off the AC | turn on the high beam
+P	windscreen wash karo और open the fuel lid and meri seat ka ventilation on karo	windscreen wash karo | open the fuel lid | meri seat ka ventilation on karo
+E	please put the child lock on, then lock it	put the child lock on | lock the car
+P	zara Pune Airport ka raasta dikhao aur phir meri window tees percent karo	Pune Airport ka raasta dikhao | meri window tees percent karo
+E	गाड़ी धुलवानी है वाइपर बंद करो और फिर सनरूफ बंद कर दो	वाइपर बंद करो | सनरूफ बंद कर दो
+E	put the hazards on, turn on my seat heating	put the hazards on | turn on my seat heating
+P	okay, turn off the AC and tell me the outside temperature	turn off the AC | tell me the outside temperature
+E	hey Gem, hazard light jalao aur sab sheeshe neeche karo	hazard light jalao | sab sheeshe neeche karo
+P	hazard light jalao mirror mod do pankha dheema karo	hazard light jalao | mirror mod do | pankha dheema karo
+E	zara AC 22 pe kar do, left indicator on karo aur phir screen brightness 60 karo	AC 22 pe kar do | left indicator on karo | screen brightness 60 karo
+P	हे जेम, पंखा 3 पर कर दो, और तुम ही हो चलाओ	पंखा 3 पर कर दो | तुम ही हो चलाओ
+P	ज़रा डिक्की खोलो, पीछे की दोनों खिड़कियाँ खोल दो	डिक्की खोलो | पीछे की दोनों खिडकियां खोल दो
+E	अँधेरा हो रहा है, मूड लाइट चालू करो, और अंदर की लाइट जलाओ	मूड लाइट चालू करो | अंदर की लाइट जलाओ
+E	shut the sunroof and the windows	shut the sunroof | shut the windows
+E	हे जेम, आवाज़ कम करो, पैसेंजर की खिड़की खोलो	आवाज कम करो | पैसेंजर की खिडकी खोलो
+P	hey Gem, roll down all the windows and also set the ambient light to blue	roll down all the windows | set the ambient light to blue
+E	okay, turn on the hazard lights and set the temperature to 24 and put the child lock on and lock the doors	turn on the hazard lights | set the temperature to 24 | put the child lock on | lock the doors
+E	वाइपर चालू करो और मेरी खिड़की खोल दो और पैसेंजर की भी	वाइपर चालू करो | मेरी खिडकी खोल दो | open the passenger window
+P	close the windows and open the bonnet	close the windows | open the bonnet
+P	बोनट खोलो, पैसेंजर सीट की हीटिंग चालू करो, वाइपर बंद करो और रीसर्कुलेशन चालू करो	बोनट खोलो | पैसेंजर सीट की हीटिंग चालू करो | वाइपर बंद करो | रीसर्कुलेशन चालू करो
+P	AC low pe karo left indicator do sunroof khol do	AC low pe karo | left indicator do | sunroof khol do
+E	चार्ज पोर्ट और पीछे की खिड़कियाँ खोल दो	चार्ज पोर्ट खोल दो | पीछे की खिडकियां खोल दो
+E	मेरी सीट गर्म करो और पीछे का डिफॉगर चालू करो और हेडलाइट बंद करो	मेरी सीट गर्म करो | पीछे का डिफॉगर चालू करो | हेडलाइट बंद करो
+P	hey Gem, rear defogger chalao, screen brightness 60 karo aur phir volume badha do	rear defogger chalao | screen brightness 60 karo | volume badha do
+E	andhera ho raha hai headlight on karo aur phir andar ki light jalao	headlight on karo | andar ki light jalao
+E	meri window 30 percent kholo, mirror fold karo, AC 22 degree pe lagao aur fan teen pe karo	meri window 30 percent kholo | mirror fold karo | AC 22 degree pe lagao | fan teen pe karo
+E	हे जेम, रियर डिफॉगर और फ्रंट फॉग लाइट दोनों ऑन कर दो	रियर डिफॉगर ऑन कर दो | फ्रंट फॉग लाइट ऑन कर दो
+P	dikki aur peeche ki windows dono kholo	dikki kholo | peeche ki windows kholo
+P	steering heating aur headlight chalu karo	steering heating chalu karo | headlight chalu karo
+E	please switch off the headlights and the wipers	switch off the headlights | switch off the wipers
+P	पुणे एयरपोर्ट का रास्ता दिखाओ, और एसी बंद कर दो	पुणे एयरपोर्ट का रास्ता दिखाओ | एसी बंद कर दो
+E	glovebox khol do, front boot kholo aur chhat band karo	glovebox khol do | front boot kholo | chhat band karo
+E	chhat kholo और switch off the headlights और 80 परसेंट तक चार्ज करना	chhat kholo | switch off the headlights | 80 परसेंट तक चार्ज करना
+P	हे जेम, आवाज़ 40 परसेंट करो और आगे की फॉग लाइट जलाओ और हेडलाइट बंद करो	आवाज 40 परसेंट करो | आगे की फॉग लाइट जलाओ | हेडलाइट बंद करो
+P	we've arrived shut the sunroof and then fold the mirrors	shut the sunroof | fold the mirrors
+E	can you headlights on and also fold the mirrors	headlights on | fold the mirrors
+P	mood light blue karo, sorry, mood light red karo	mood light red karo
+P	hey Gem, turn off the wipers and then tell me the outside temperature	turn off the wipers | tell me the outside temperature
+E	okay, set the AC to 22 and close the boot and roll down the passenger window	set the AC to 22 | close the boot | roll down the passenger window
+E	please hazard light on karo, phir one pedal driving on karo	hazard light on karo | one pedal driving on karo
+P	roll down all the windows, open the glovebox and then navigate to Pune Airport	roll down all the windows | open the glovebox | navigate to Pune Airport
+E	स्क्रीन की ब्राइटनेस 60 करो और फिर खिड़कियाँ बंद कर दो	स्क्रीन की ब्राइटनेस 60 करो | खिडकियां बंद कर दो
+P	okay, open the fuel flap and my window	open the fuel flap | open my window
+E	turn on the front defogger, then turn on one pedal driving	turn on the front defogger | turn on one pedal driving
+E	headlight, steering heating aur rear defogger on kar do	headlight on kar do | steering heating on kar do | rear defogger on kar do
+E	mujhe thand lag rahi hai, sab sheeshe upar karo aur temperature 3 degree badha do	sab sheeshe upar karo | temperature 3 degree badha do
+E	ज़रा मेरी सीट की हीटिंग चालू करो, फिर एसी धीमा कर दो	मेरी सीट की हीटिंग चालू करो | एसी धीमा कर दो
+P	turn on recirculation and make it 24 degrees and switch on the front fog lamps	turn on recirculation | make it 24 degrees | switch on the front fog lamps
+P	अंदर की लाइट जलाओ और फिर पैसेंजर की खिड़की खोलो	अंदर की लाइट जलाओ | पैसेंजर की खिडकी खोलो
+P	mirror fold karo peeche ki dono windows khol do	mirror fold karo | peeche ki dono windows khol do
+P	hey Gem, close all the windows and put the hazards on and lock the doors	close all the windows | put the hazards on | lock the doors
+P	बारिश हो रही है वाइपर चालू करो और फिर सब शीशे ऊपर करो	वाइपर चालू करो | सब शीशे ऊपर करो
+P	hey Gem, switch off the headlights and then turn on the rear defogger	switch off the headlights | turn on the rear defogger
+E	zara meri seat thandi karo aur saath mein passenger seat ki heating on karo	meri seat thandi karo | passenger seat ki heating on karo
+E	switch off the AC और wiper chalu karo	switch off the ac | wiper chalu karo
+P	open the boot, sorry, open the glovebox	open the glovebox
+E	there's a lot of dust outside, roll up all the windows and shut the sunroof	roll up all the windows | shut the sunroof
+E	आवाज़ बढ़ाओ और फिर वाइपर बंद कर दो	आवाज बढाओ | वाइपर बंद कर दो
+E	can you lower the volume and how much battery is left	lower the volume | how much battery is left
+P	gaadi lock karo aur wiper chala do	gaadi lock karo | wiper chala do
+E	हे जेम, तापमान 24 करो पर फैन मत बदलना	तापमान 24 करो
+P	make the mood light blue set the screen brightness to 60 percent put the hazards on	make the mood light blue | set the screen brightness to 60 percent | put the hazards on
+E	hey Gem, steering heating chalu karo aur mirror mod do	steering heating chalu karo | mirror mod do
+E	एसी और हेडलाइट दोनों बंद करो	एसी बंद करो | हेडलाइट बंद करो
+E	आवाज़ बढ़ाओ, चार्ज लिमिट 80 परसेंट करो और वाइपर चालू करो	आवाज बढाओ | चार्ज लिमिट 80 परसेंट करो | वाइपर चालू करो
+E	zara child lock lagao, passenger seat ki heating on karo, aur volume 40 karo	child lock lagao | passenger seat ki heating on karo | volume 40 karo
+E	hey Gem, meri seat ki heating on karo aur level 3 kar do aur awaaz 40 percent karo	meri seat ki heating on karo and level 3 kar do | awaaz 40 percent karo
+P	ज़रा डिक्की और सारी खिड़कियाँ दोनों बंद कर दो	डिक्की बंद कर दो | सारी खिडकियां बंद कर दो
+P	please windows band kar do, mirror mod do aur hazard light on karo	windows band kar do | mirror mod do | hazard light on karo
+E	हे जेम, मेरी सीट की हीटिंग और हेडलाइट दोनों ऑन कर दो	मेरी सीट की हीटिंग ऑन कर दो | हेडलाइट ऑन कर दो
+E	हे जेम, आगे की डिक्की खोलो और फिर अगली सर्विस कब है	आगे की डिक्की खोलो | अगली सर्विस कब है
+E	hey Gem, defrost the windscreen and charge to 80 percent and turn on one pedal driving	defrost the windscreen | charge to 80 percent | turn on one pedal driving
+P	मेरी सीट गर्म करो, टेम्परेचर 24 डिग्री करो और सनरूफ खोल दो	मेरी सीट गर्म करो | टेम्परेचर 24 डिग्री करो | सनरूफ खोल दो
+E	switch on the front fog lamps and put the hazards on, there's fog ahead	switch on the front fog lamps | put the hazards on
+P	Mummy ko call karo, aage ki fog light jalao aur phir mood light laal kar do	Mummy ko call karo | aage ki fog light jalao | mood light laal kar do
+E	hey Gem, glovebox kholo aur phir cabin light on karo	glovebox kholo | cabin light on karo
+P	open the fuel flap, and turn on the radio	open the fuel flap | turn on the radio
+P	chhat band karo, glovebox khol do, aur front fog light on karo	chhat band karo | glovebox khol do | front fog light on karo
+E	meri window 30 percent kholo sunroof khol do	meri window 30 percent kholo | sunroof khol do
+P	प्लीज़ पैसेंजर का शीशा नीचे करो और फिर मिरर फोल्ड करो	पैसेंजर का शीशा नीचे करो | मिरर फोल्ड करो
+P	hey Gem, high beam on karo, aage ki fog light jalao aur mood light red karo	high beam on karo | aage ki fog light jalao | mood light red karo
+P	hey Gem, AC aur wiper band karo	AC band karo | wiper band karo
+E	मेरी सीट की हीटिंग चालू करो और बैटरी कितनी है बताओ	मेरी सीट की हीटिंग चालू करो | बैटरी कितनी है बताओ
+E	hey Gem, put the fan on low, then turn off the headlights	put the fan on low | turn off the headlights
+P	हे जेम, फैन तीन पर करो, और पास में रेस्टोरेंट ढूँढो	फैन तीन पर करो | पास में रेस्टोरेंट ढूंढो
+P	left indicator on karo, set my window to 30 percent, ambient light jalao	left indicator on karo | set my window to 30 percent | ambient light jalao
+E	ज़रा खिड़कियाँ बंद कर दो, छत बंद करो	खिडकियां बंद कर दो | छत बंद करो
+E	please passenger seat ki heating on karo aur phir shaam 6 baje yaad dilana Priya ko call karna hai	passenger seat ki heating on karo | shaam 6 baje yaad dilana Priya ko call karna hai
+E	प्लीज़ आगे का डिफॉगर चालू करो और हैज़र्ड लाइट जलाओ और शीशा धो दो और बैटरी गर्म करो	आगे का डिफॉगर चालू करो | हैजर्ड लाइट जलाओ | शीशा धो दो | बैटरी गर्म करो
+P	open the boot, my window and the glovebox	open the boot | open my window | open the glovebox
+E	प्लीज़ डिक्की बंद करो और फिर गाड़ी लॉक है क्या	डिक्की बंद करो | गाडी लॉक है क्या
+P	okay, switch off the AC but leave the fan on and then put the hazards on	switch off the AC | put the hazards on
+E	passenger ka sheesha neeche karo aur chhat band karo aur meri seat ki heating on karo aur front defogger chalao	passenger ka sheesha neeche karo | chhat band karo | meri seat ki heating on karo | front defogger chalao
+E	abhi sunroof khol do aur 15 minute mein windows band kar dena	sunroof khol do | 15 minute mein windows band kar dena
+P	turn on the mood light and make it blue	-
+P	okay, close all the windows but leave mine open and fold the mirrors	close all the windows except mine | fold the mirrors
+P	रीसर्कुलेशन चालू करो बोनट खोल दो 3 डिग्री गर्म करो	रीसर्कुलेशन चालू करो | बोनट खोल दो | 3 डिग्री गर्म करो
+E	gaadi lock karo aur awaaz kam karo aur charging flap kholo aur glovebox kholo	gaadi lock karo | awaaz kam karo | charging flap kholo | glovebox kholo
+P	please ambient light jalao aur saath mein AC dheema kar do	ambient light jalao | AC dheema kar do
+P	सब शीशे नीचे करो and spray the windscreen	सब शीशे नीचे करो | spray the windscreen
+E	सनरूफ खोल दो, नहीं नहीं, मेरी खिड़की खोल दो, और रीसर्कुलेशन चालू करो	मेरी खिडकी खोल दो | रीसर्कुलेशन चालू करो
+E	आगे की फॉग लाइट जलाओ, मेरी सीट गर्म करो, सनरूफ खोल दो और फिर एसी चालू करो	आगे की फॉग लाइट जलाओ | मेरी सीट गर्म करो | सनरूफ खोल दो | एसी चालू करो
+P	प्लीज़ पैसेंजर सीट गर्म करो और पैसेंजर की खिड़की खोलो और हाई बीम ऑन करो और दरवाज़े अनलॉक कर दो	पैसेंजर सीट गर्म करो | पैसेंजर की खिडकी खोलो | हाई बीम ऑन करो | दरवाजे अनलॉक कर दो
+E	ज़रा अंदर की हवा चलाओ, एसी बाईस पर करो, वॉल्यूम कम कर दो, और फैन तीन पर करो	अंदर की हवा चलाओ | एसी बाईस पर करो | वॉल्यूम कम कर दो | फैन तीन पर करो
+P	headlight aur wiper band kar do	headlight band kar do | wiper band kar do
+P	अगली सर्विस कब है, हेडलाइट जलाओ, और आवाज़ बढ़ाओ	अगली सर्विस कब है | हेडलाइट जलाओ | आवाज बढाओ
+P	hey Gem, ambient light jalao, AC band karo aur phir radio on karo	ambient light jalao | AC band karo | radio on karo
+E	मूड लाइट चालू करो और फिर वाइपर बंद करो	मूड लाइट चालू करो | वाइपर बंद करो
+P	ज़रा हाई बीम ऑन करो, अंदर की हवा चलाओ, बोनट खोलो और फिर एसी धीमा कर दो	हाई बीम ऑन करो | अंदर की हवा चलाओ | बोनट खोलो | एसी धीमा कर दो
+P	close the sunroof and the windows	close the sunroof | close the windows
+P	chhat kholo 3 degree garam karo awaaz 40 percent karo	chhat kholo | 3 degree garam karo | awaaz 40 percent karo
+E	car lock karo, headlight jalao, passenger ka sheesha neeche karo aur phir awaaz 40 percent karo	car lock karo | headlight jalao | passenger ka sheesha neeche karo | awaaz 40 percent karo
+E	hey Gem, open the passenger window and open the charge port and turn on the cabin light and lower the volume	open the passenger window | open the charge port | turn on the cabin light | lower the volume
+E	ज़रा वन पेडल ड्राइविंग चालू करो और फिर फैन तीन पर करो	वन पेडल ड्राइविंग चालू करो | फैन तीन पर करो
+P	open the bonnet and then pop the boot	open the bonnet | pop the boot
+P	हे जेम, स्टीयरिंग गर्म करो और मूड लाइट रेड कर दो और स्क्रीन की ब्राइटनेस 60 करो	स्टीयरिंग गर्म करो | मूड लाइट रेड कर दो | स्क्रीन की ब्राइटनेस 60 करो
+E	open the front boot and then slide the sunroof open	open the front boot | slide the sunroof open
+E	can you what's the temperature outside and shut the boot	what's the temperature outside | shut the boot
+P	बच्चे पीछे बैठे हैं, चाइल्ड लॉक चालू करो और खिड़कियाँ बंद कर दो	चाइल्ड लॉक चालू करो | खिडकियां बंद कर दो
+E	please andar ki hawa chalao aur hazard light on karo	andar ki hawa chalao | hazard light on karo
+P	steering garam karo aur wiper band kar do aur windscreen wash karo aur mood light laal kar do	steering garam karo | wiper band kar do | windscreen wash karo | mood light laal kar do
+P	वॉशर चलाओ, फ्रंट डिफॉगर चलाओ, गाड़ी लॉक करो और फिर पैसेंजर का शीशा नीचे करो	वॉशर चलाओ | फ्रंट डिफॉगर चलाओ | गाडी लॉक करो | पैसेंजर का शीशा नीचे करो
+E	हे जेम, बैटरी प्रीकंडीशनिंग चालू करो, बायाँ इंडिकेटर चालू करो, मिरर मोड़ दो, और मूड लाइट रेड कर दो	बैटरी प्रीकंडीशनिंग चालू करो | बायां इंडिकेटर चालू करो | मिरर मोड दो | मूड लाइट रेड कर दो
+E	प्लीज़ दरवाज़े अनलॉक कर दो और मेरी सीट की हीटिंग चालू करो और रीसर्कुलेशन चालू करो	दरवाजे अनलॉक कर दो | मेरी सीट की हीटिंग चालू करो | रीसर्कुलेशन चालू करो
+E	3 degree garam karo awaaz badhao	3 degree garam karo | awaaz badhao
+E	pop the boot, turn on the wipers and then set the charge limit to 80 percent	pop the boot | turn on the wipers | set the charge limit to 80 percent
+E	sunroof khol do, sorry, meri window kholo	meri window kholo
+P	हे जेम, दरवाज़े अनलॉक कर दो, मेरी सीट ठंडी करो	दरवाजे अनलॉक कर दो | मेरी सीट ठंडी करो
+P	hey Gem, left indicator do aur saath mein passenger seat ki heating on karo	left indicator do | passenger seat ki heating on karo
+P	turn on the child lock aur hazard light on karo	turn on the child lock | hazard light on karo
+E	please front defogger chalao, phir charge limit 80 percent karo	front defogger chalao | charge limit 80 percent karo
+P	बाहर बहुत धूल है सारी खिड़कियाँ बंद करो, और एसी चालू करो	सारी खिडकियां बंद करो | एसी चालू करो
+P	open the sunroof, pop the boot, and turn on the mood light	open the sunroof | pop the boot | turn on the mood light
+P	can you left indicator on and fan speed 3 and fold in the mirrors	left indicator on | fan speed 3 | fold in the mirrors
+P	aage kohra hai aage ki fog light jalao, aur headlight on karo	aage ki fog light jalao | headlight on karo
+E	hey Gem, turn on the mood light, set the AC to 22	turn on the mood light | set the AC to 22
+P	volume 40 percent now and after 5 minutes turn off the headlights	volume 40 percent | after 5 minutes turn off the headlights
+E	washer chalao aur phir charge port kholo	washer chalao | charge port kholo
+E	ambient light neeli kar do, aur next service kab hai	ambient light neeli kar do | next service kab hai
+E	abhi mood light on karo aur 15 minute mein AC band kar dena	mood light on karo | 15 minute mein AC band kar dena
+E	हेडलाइट ऑन करो खिड़कियाँ बंद कर दो	हेडलाइट ऑन करो | खिडकियां बंद कर दो
+E	set the mood light to red put the hazards on	set the mood light to red | put the hazards on
+E	please front boot kholo aur saari windows band karo aur left indicator on karo	front boot kholo | saari windows band karo | left indicator on karo
+P	सनरूफ खोल दो, नहीं नहीं, मेरा शीशा नीचे करो	मेरा शीशा नीचे करो
+E	doors unlock kar do, one pedal driving on karo, 3 degree garam karo, aur headlight off karo	doors unlock kar do | one pedal driving on karo | 3 degree garam karo | headlight off karo
+P	warm my seat, no wait, turn on the passenger seat heating and then put the child lock on	turn on the passenger seat heating | put the child lock on
+P	स्क्रीन की ब्राइटनेस 60 करो और बोनट खोलो और आवाज़ कम करो	स्क्रीन की ब्राइटनेस 60 करो | बोनट खोलो | आवाज कम करो
+E	one pedal driving on karo aur doors unlock kar do aur recirculation chalu karo	one pedal driving on karo | doors unlock kar do | recirculation chalu karo
+E	zara glovebox kholo aur AC 22 degree pe lagao aur meri seat ka ventilation on karo aur one pedal driving on karo	glovebox kholo | AC 22 degree pe lagao | meri seat ka ventilation on karo | one pedal driving on karo
+E	मूड लाइट लाल करो फ्रंट फॉग लाइट चालू करो हेडलाइट चालू करो	मूड लाइट लाल करो | फ्रंट फॉग लाइट चालू करो | हेडलाइट चालू करो
+P	ज़रा पंखा चलाओ और उसे तीन पर रखो	पंखा चलाओ | fan तीन पर रखो
+E	make it louder turn on the mood light	make it louder | turn on the mood light
+E	स्क्रीन की ब्राइटनेस 60 करो aur roll down my window, दरवाज़े लॉक कर दो	स्क्रीन की ब्राइटनेस 60 करो | roll down my window | दरवाजे लॉक कर दो
+P	andhera ho raha hai ambient light jalao aur headlight on karo	ambient light jalao | headlight on karo
+P	pankha 3 pe kar do aur temp 24 degree karo	pankha 3 pe kar do | temp 24 degree karo
+E	हे जेम, चार्ज पोर्ट खोलो, हैज़र्ड लाइट चालू करो, वाइपर चला दो और शीशा धो दो	चार्ज पोर्ट खोलो | हैजर्ड लाइट चालू करो | वाइपर चला दो | शीशा धो दो
+E	open the glovebox, turn down the volume and turn on the passenger seat heating	open the glovebox | turn down the volume | turn on the passenger seat heating
+E	okay, volume 40 percent, put the fan on low and turn off the headlights	volume 40 percent | put the fan on low | turn off the headlights
+E	turn on the headlights and fold in the mirrors और एसी चालू करो	turn on the headlights | fold in the mirrors | एसी चालू करो
+E	fan ek pe karo, nahi nahi, fan high pe karo, aur hazard light on karo	fan high pe karo | hazard light on karo
+E	volume 40 percent and turn off the headlights in 5 minutes	volume 40 percent | turn off the headlights in 5 minutes
+E	hey Gem, temperature 3 degree badha do aur phir kitne baje hain	temperature 3 degree badha do | kitne baje hain
+P	make the mood light red, no wait, make the mood light blue and turn on recirculation	make the mood light blue | turn on recirculation
+E	glovebox khol do aur meri window khol do aur passenger ki bhi	glovebox khol do | meri window khol do | open the passenger window
+P	volume kam kar do aur dikki khol do aur fuel lid kholo	volume kam kar do | dikki khol do | fuel lid kholo
+P	दरवाज़े अनलॉक कर दो और फिर हाई बीम ऑन करो	दरवाजे अनलॉक कर दो | हाई बीम ऑन करो
+P	set the mood light to red, no wait, set the ambient light to blue	set the ambient light to blue
+E	passenger seat ki heating on karo aur phir one pedal driving on karo	passenger seat ki heating on karo | one pedal driving on karo
+E	left indicator do aur phir next service kab hai	left indicator do | next service kab hai
+E	open the charge port, open the glovebox and then turn on the front fog lights	open the charge port | open the glovebox | turn on the front fog lights
+P	roll down the passenger window, then turn on the passenger seat heating	roll down the passenger window | turn on the passenger seat heating
+E	turn on the headlights now and after 10 minutes turn off the AC	turn on the headlights | after 10 minutes turn off the AC
+E	मूड लाइट लाल करो, नहीं नहीं, मूड लाइट ब्लू कर दो और रीसर्कुलेशन चालू करो	मूड लाइट ब्लू कर दो | रीसर्कुलेशन चालू करो
+E	ग्लवबॉक्स खोल दो और मेरी सीट की हीटिंग चालू करो और वाइपर बंद कर दो	ग्लवबॉक्स खोल दो | मेरी सीट की हीटिंग चालू करो | वाइपर बंद कर दो
+P	mood light laal kar do, sorry, ambient light neeli kar do, aur hazard light on karo	ambient light neeli kar do | hazard light on karo
+E	अभी सनरूफ खोलो और 2 मिनट में हेडलाइट बंद कर देना	सनरूफ खोलो | 2 मिनट में हेडलाइट बंद कर देना
+E	sunroof khol do aur saath mein pankha dheema karo	sunroof khol do | pankha dheema karo
+E	ज़रा आगे की डिक्की खोलो और तापमान 24 कर दो और मेरी सीट की हीटिंग चालू करो	आगे की डिक्की खोलो | तापमान 24 कर दो | मेरी सीट की हीटिंग चालू करो
+E	there's fog ahead headlights on, and turn on the front fog lights	headlights on | turn on the front fog lights
+P	zara petrol ka dhakkan kholo, temperature 24 kar do aur phir meri seat ki heating on karo	petrol ka dhakkan kholo | temperature 24 kar do | meri seat ki heating on karo
+E	मूड लाइट, केबिन लाइट और हैज़र्ड लाइट सब चालू करो	मूड लाइट चालू करो | केबिन लाइट चालू करो | हैजर्ड लाइट चालू करो
+E	वाइपर चला दो aur battery preconditioning on karo	वाइपर चला दो | battery preconditioning on karo
+P	glovebox khol do aur pankha dheema karo aur gaadi lock karo	glovebox khol do | pankha dheema karo | gaadi lock karo
+E	headlights off, and lock the car, we've arrived	headlights off | lock the car
+P	turn on the cabin light now and after 2 minutes turn off the AC	turn on the cabin light | after 2 minutes turn off the AC
+P	sunroof khol do, arre nahi, mera sheesha neeche karo	mera sheesha neeche karo
+P	zara mirror mod do, 3 degree garam karo, aur petrol kitna bacha hai	mirror mod do | 3 degree garam karo | petrol kitna bacha hai
+E	hey Gem, set the charge limit to 80 percent and cool my seat and make the mood light red and switch on the front fog lamps	set the charge limit to 80 percent | cool my seat | make the mood light red | switch on the front fog lamps
+P	start the wipers put the fan on low make it louder	start the wipers | put the fan on low | make it louder
+P	एसी 22 पर कर दो स्क्रीन की ब्राइटनेस 60 करो पैसेंजर सीट की हीटिंग चालू करो	एसी 22 पर कर दो | स्क्रीन की ब्राइटनेस 60 करो | पैसेंजर सीट की हीटिंग चालू करो
+P	डिक्की बंद कर दो, हेडलाइट ऑन करो और फिर एसी बाईस पर करो	डिक्की बंद कर दो | हेडलाइट ऑन करो | एसी बाईस पर करो
+E	please open all the windows and the charge port	open all the windows | open the charge port
+E	फ्रंट फॉग लाइट और स्टीयरिंग हीटिंग ऑन कर दो	फ्रंट फॉग लाइट ऑन कर दो | स्टीयरिंग हीटिंग ऑन कर दो
+E	mirror mod do aur phir saari windows kholo par sunroof mat kholna	mirror mod do | saari windows kholo
+E	मेरी विंडो तीस परसेंट करो वॉल्यूम 40 करो	मेरी विंडो तीस परसेंट करो | वॉल्यूम 40 करो
+P	start the AC, and close the windows, there's a lot of dust outside	start the AC | close the windows
+P	प्लीज़ कार लॉक करो, मूड लाइट लाल करो और हाई बीम ऑन करो	कार लॉक करो | मूड लाइट लाल करो | हाई बीम ऑन करो
+E	okay, warm my seat and then open the front boot	warm my seat | open the front boot
+E	please open the passenger window and also open the charge port	open the passenger window | open the charge port
+E	sunroof chhodkar saari windows kholo aur glovebox khol do	saari windows kholo | glovebox khol do
+P	okay, take a note to buy milk, turn on the cabin light and then turn off the wipers	take a note to buy milk | turn on the cabin light | turn off the wipers
+P	okay, turn on the wipers, headlights off, open the boot, and set the fan to 1	turn on the wipers | headlights off | open the boot | set the fan to 1
+P	hey Gem, doors unlock kar do, pankha dheema karo, cabin light on karo aur phir left indicator on karo	doors unlock kar do | pankha dheema karo | cabin light on karo | left indicator on karo
+E	hey Gem, fan ek pe karo, wiper band karo	fan ek pe karo | wiper band karo
+E	please headlight aur steering heating dono chalu karo	headlight chalu karo | steering heating chalu karo
+E	हे जेम, चार्ज पोर्ट खोलो, पैसेंजर की खिड़की खोलो	चार्ज पोर्ट खोलो | पैसेंजर की खिडकी खोलो
+P	make the mood light red, no no, set the ambient light to blue and then put the child lock on	set the ambient light to blue | put the child lock on
+E	charge port kholo temperature 3 degree badha do	charge port kholo | temperature 3 degree badha do
+E	charge to 80 percent open the glovebox shut the boot	charge to 80 percent | open the glovebox | shut the boot
+E	zara mood light laal kar do, andar ki light jalao, aur note karo doodh lena hai	mood light laal kar do | andar ki light jalao | note karo doodh lena hai
+E	the kids are in the back, turn down the volume, and roll up all the windows	turn down the volume | roll up all the windows
+E	saari windows kholo aur saath mein passenger seat ki heating on karo	saari windows kholo | passenger seat ki heating on karo
+E	bahar bahut dhool hai AC chala do aur phir recirculation chalu karo	AC chala do | recirculation chalu karo
+P	okay, open the rear windows and the boot	open the rear windows | open the boot
+E	charge port kholo, aage ki fog light jalao	charge port kholo | aage ki fog light jalao
+E	मेरी सीट का वेंटिलेशन चालू करो मिरर फोल्ड करो शीशा धो दो	मेरी सीट का वेंटिलेशन चालू करो | मिरर फोल्ड करो | शीशा धो दो
+E	एसी लो पर करो, वाइपर बंद कर दो और फिर पास में रेस्टोरेंट ढूँढो	एसी लो पर करो | वाइपर बंद कर दो | पास में रेस्टोरेंट ढूंढो
+P	आवाज़ 40 परसेंट करो और फिर गाड़ी अनलॉक करो पर डिक्की मत खोलना	आवाज 40 परसेंट करो | गाडी अनलॉक करो
+E	ज़रा फ्रंट फॉग लाइट चालू करो और फिर टायर प्रेशर चेक करो	फ्रंट फॉग लाइट चालू करो | टायर प्रेशर चेक करो
+P	can you call Mummy, open the passenger window and then volume 40 percent	call Mummy | open the passenger window | volume 40 percent
+E	roll down all the windows, switch on the inside light and defrost the windscreen	roll down all the windows | switch on the inside light | defrost the windscreen
+E	ज़रा मेरी खिड़की खोलो, मूड लाइट रेड कर दो और मिरर फोल्ड करो	मेरी खिडकी खोलो | मूड लाइट रेड कर दो | मिरर फोल्ड करो
+P	fan high pe karo, arre nahi, pankha dheema karo	pankha dheema karo
+E	केबिन लाइट चालू करो पैसेंजर सीट गर्म करो मेरी सीट ठंडी करो	केबिन लाइट चालू करो | पैसेंजर सीट गर्म करो | मेरी सीट ठंडी करो
+P	please shut the sunroof and then take a note to buy milk	shut the sunroof | take a note to buy milk
+P	hey Gem, headlight on karo aur saari windows kholo par sunroof mat kholna	headlight on karo | saari windows kholo
+P	प्लीज़ अंदर की लाइट जलाओ, और सनरूफ छोड़कर सारी खिड़कियाँ खोलो	अंदर की लाइट जलाओ | सारी खिडकियां खोलो
+P	rear defogger chalao steering heating chalu karo AC 22 pe kar do	rear defogger chalao | steering heating chalu karo | AC 22 pe kar do
+E	mujhe thand lag rahi hai, steering heating chalu karo aur meri seat garam karo	steering heating chalu karo | meri seat garam karo
+P	पीछे की खिड़कियाँ खोलो 3 डिग्री गर्म करो	पीछे की खिडकियां खोलो | 3 डिग्री गर्म करो
+E	headlight band karo aur AC low pe karo aur glovebox khol do	headlight band karo | AC low pe karo | glovebox khol do
+E	हे जेम, सनरूफ बंद करो और तापमान 3 डिग्री बढ़ा दो और फैन तीन पर करो	सनरूफ बंद करो | तापमान 3 डिग्री बढा दो | फैन तीन पर करो
+P	set the AC to 22, no wait, set the temperature to 24 and then fold in the mirrors	set the temperature to 24 | fold in the mirrors
+E	hey Gem, passenger window kholo aur saath mein high beam chalu karo	passenger window kholo | high beam chalu karo
+E	meri window tees percent karo aur ambient light neeli kar do aur AC dheema kar do	meri window tees percent karo | ambient light neeli kar do | AC dheema kar do
+P	ज़रा मूड लाइट और स्टीयरिंग हीटिंग ऑन कर दो	मूड लाइट ऑन कर दो | स्टीयरिंग हीटिंग ऑन कर दो
+E	charge limit 80 percent karo volume kam kar do	charge limit 80 percent karo | volume kam kar do
+E	switch on the mood light, my seat heating and the headlights	switch on the mood light | switch on my seat heating | switch on the headlights
+E	hum pahunch gaye, AC band kar do aur headlight off karo	AC band kar do | headlight off karo
+E	open the boot roll down the back windows	open the boot | roll down the back windows
+E	aage ki dikki kholo meri window kholo sunroof kholo	aage ki dikki kholo | meri window kholo | sunroof kholo
+E	okay, turn off the AC, the wipers and the headlights	turn off the AC | turn off the wipers | turn off the headlights
+P	please temperature 24 karo par fan mat badalna, aur mirror mod do	temperature 24 karo | mirror mod do
+P	शीशा धो दो और साथ में पेट्रोल का ढक्कन खोलो	शीशा धो दो | पेट्रोल का ढक्कन खोलो
+P	हे जेम, एसी धीमा कर दो, फिर ग्लवबॉक्स खोलो	एसी धीमा कर दो | ग्लवबॉक्स खोलो
+P	child lock lagao aur turn on the mood light और fan high pe karo	child lock lagao | turn on the mood light | fan high pe karo
+E	स्टीयरिंग गर्म करो तापमान 24 कर दो शीशा धो दो	स्टीयरिंग गर्म करो | तापमान 24 | कर दो शीशा धो दो
+P	please switch on the ambient light and turn on recirculation and pop the boot and open my window to 30 percent	switch on the ambient light | turn on recirculation | pop the boot | open my window to 30 percent
+E	steering heating aur AC chalu karo	steering heating chalu karo | AC chalu karo
+E	zara one pedal driving on karo aur paas mein restaurant dhoondo	one pedal driving on karo | paas mein restaurant dhoondo
+E	मेरी खिड़की खोल दो, नहीं नहीं, पैसेंजर का शीशा नीचे करो	पैसेंजर का शीशा नीचे करो
+E	zara 80 percent tak charge karna, windscreen wash karo aur phir sunroof band kar do	80 percent tak charge karna | windscreen wash karo | sunroof band kar do
+E	set the charge limit to 80 percent open the sunroof	set the charge limit to 80 percent | open the sunroof
+E	AC dheema kar do battery preconditioning on karo screen brightness 60 karo	AC dheema kar do | battery preconditioning on karo | screen brightness 60 karo
+E	एसी ऑन कर दो और साथ में अंदर की लाइट जलाओ	एसी ऑन कर दो | अंदर की लाइट जलाओ
+P	fan teen pe karo, phir windscreen wash karo	fan teen pe karo | windscreen wash karo
+E	एसी चला दो, फिर चाइल्ड लॉक चालू करो	एसी चला दो | चाइल्ड लॉक चालू करो
+E	वन पेडल ड्राइविंग चालू करो, टेम्परेचर 24 डिग्री करो, मिरर फोल्ड करो और फिर चार्जिंग फ्लैप खोलो	वन पेडल ड्राइविंग चालू करो | टेम्परेचर 24 डिग्री करो | मिरर फोल्ड करो | चार्जिंग फ्लैप खोलो
+E	please screen ki brightness 60 percent karo, mirror mod do	screen ki brightness 60 percent karo | mirror mod do
+E	मेरी सीट की हीटिंग चालू करो और लेवल 3 कर दो और मिरर मोड़ दो	मेरी सीट की हीटिंग चालू करो and लेवल 3 कर दो | मिरर मोड दो
+E	what time is it, switch on the ambient light and then warm up the battery	what time is it | switch on the ambient light | warm up the battery
+E	प्लीज़ एसी बंद करो पर पंखा चलने दो, और हेडलाइट ऑन करो	एसी बंद करो | हेडलाइट ऑन करो
+P	तापमान 24 कर दो दरवाज़े अनलॉक कर दो	तापमान 24 | कर दो दरवाजे अनलॉक कर दो
+P	हे जेम, मेरी खिड़की 30 परसेंट खोलो और साथ में हाई बीम ऑन करो	मेरी खिडकी 30 परसेंट खोलो | हाई बीम ऑन करो
+P	please AC band kar do, meri seat ka ventilation on karo	AC band kar do | meri seat ka ventilation on karo
+P	अंदर की हवा चलाओ aur roll down the passenger window	अंदर की हवा चलाओ | roll down the passenger window
+P	हे जेम, पैसेंजर सीट की हीटिंग चालू करो, फिर एसी ऑफ़ करो	पैसेंजर सीट की हीटिंग चालू करो | एसी ऑफ करो
+E	ज़रा डिक्की खोल दो और हैज़र्ड लाइट जलाओ और हेडलाइट ऑन करो और मेरी विंडो तीस परसेंट करो	डिक्की खोल दो | हैजर्ड लाइट जलाओ | हेडलाइट ऑन करो | मेरी विंडो तीस परसेंट करो
+E	left indicator do peeche ki windows kholo passenger seat ki heating on karo	left indicator do | peeche ki windows kholo | passenger seat ki heating on karo
+P	open the rear windows and the fuel flap	open the rear windows | open the fuel flap
+E	मुझे ठंड लग रही है, मेरी सीट गर्म करो और स्टीयरिंग गर्म करो	मेरी सीट गर्म करो | स्टीयरिंग गर्म करो
+P	headlight on karo aur phir passenger seat garam karo	headlight on karo | passenger seat garam karo
+P	zara hazard light on karo, AC dheema kar do, aur kitne baje hain	hazard light on karo | AC dheema kar do | kitne baje hain
+P	bachche peeche baithe hain awaaz kam karo aur sab sheeshe upar karo	awaaz kam karo | sab sheeshe upar karo
+P	pankha dheema karo screen brightness 60 karo child lock lagao	pankha dheema karo | screen brightness 60 karo | child lock lagao
+P	please turn on the mood light and also switch off the headlights	turn on the mood light | switch off the headlights
+P	bachche peeche baithe hain, windows band kar do aur volume kam kar do	windows band kar do | volume kam kar do
+E	3 degree garam karo, phir sunroof band karo	3 degree garam karo | sunroof band karo
+E	hey Gem, shut the boot and the sunroof	shut the boot | shut the sunroof
+E	please open the front boot, then turn on one pedal driving	open the front boot | turn on one pedal driving
+P	स्क्रीन की ब्राइटनेस 60 करो, मेरा शीशा नीचे करो, हेडलाइट ऑफ़ करो और फिर रीसर्कुलेशन चालू करो	स्क्रीन की ब्राइटनेस 60 करो | मेरा शीशा नीचे करो | हेडलाइट ऑफ करो | रीसर्कुलेशन चालू करो
+P	please chhat band karo aur next service kab hai	chhat band karo | next service kab hai
+P	recirculation chalu karo volume badha do	recirculation chalu karo | volume badha do
+P	zara AC on kar do, sunroof band karo aur phir wiper band kar do	AC on kar do | sunroof band karo | wiper band kar do
+E	I'm going into the car wash, shut the sunroof, and roll up all the windows	shut the sunroof | roll up all the windows
+P	please front defogger chalao, meri window 30 percent kholo aur phir mood light red karo	front defogger chalao | meri window 30 percent kholo | mood light red karo
+P	please awaaz kam karo, wiper band karo, aur meri window 30 percent kholo	awaaz kam karo | wiper band karo | meri window 30 percent kholo
+P	can you shut the sunroof, then turn on the hazard lights	shut the sunroof | turn on the hazard lights
+E	प्लीज़ मूड लाइट, फ्रंट फॉग लाइट और हेडलाइट ऑन कर दो	मूड लाइट ऑन कर दो | फ्रंट फॉग लाइट ऑन कर दो | हेडलाइट ऑन कर दो
+P	turn on the passenger seat heating, make it louder and then open the bonnet	turn on the passenger seat heating | make it louder | open the bonnet
+P	warm up the steering wheel and is the car locked	warm up the steering wheel | is the car locked
+E	open the sunroof, and tell me when the next service is	open the sunroof | tell me when the next service is
+E	हे जेम, एम्बिएंट लाइट जलाओ और गाड़ी अनलॉक करो	एम्बिएंट लाइट जलाओ | गाडी अनलॉक करो
+E	please wiper chalu karo, headlight chalu karo, battery preconditioning on karo, aur ambient light neeli kar do	wiper chalu karo | headlight chalu karo | battery preconditioning on karo | ambient light neeli kar do
+E	okay, set the charge limit to 80 percent, stop the AC	set the charge limit to 80 percent | stop the AC
+E	रेडियो चालू करो, छत खोलो और बैटरी प्रीकंडीशनिंग चालू करो	रेडियो चालू करो | छत खोलो | बैटरी प्रीकंडीशनिंग चालू करो
+E	ज़रा मूड लाइट लाल करो और स्क्रीन की ब्राइटनेस 60 करो	मूड लाइट लाल करो | स्क्रीन की ब्राइटनेस 60 करो
+E	turn off the headlights open the glovebox open the boot	turn off the headlights | open the glovebox | open the boot
+P	पेट्रोल का ढक्कन और डिक्की दोनों खोलो	पेट्रोल का ढक्कन खोलो | डिक्की खोलो
+E	bahar bahut dhool hai AC on kar do aur sunroof band karo	AC on kar do | sunroof band karo
+P	open my window, sorry, open the passenger window and then fold the mirrors	open the passenger window | fold the mirrors
+E	there's fog ahead, put the hazards on and turn on the rear defogger	put the hazards on | turn on the rear defogger
+E	फैन तीन पर करो और बैटरी कितनी बची है	फैन तीन पर करो | बैटरी कितनी बची है
+E	open the glovebox heat the passenger seat	open the glovebox | heat the passenger seat
+P	fold in the mirrors and AC dheema kar do	fold in the mirrors | AC dheema kar do
+P	volume 40 percent and turn off the AC in 5 minutes	volume 40 percent | turn off the AC in 5 minutes
+P	please bonnet kholo, mood light blue karo, volume badha do aur wiper chalu karo	bonnet kholo | mood light blue karo | volume badha do | wiper chalu karo
+E	ग्लवबॉक्स खोल दो, और टेम्परेचर 24 कर दो लेकिन फैन वही रहने दो	ग्लवबॉक्स खोल दो | टेम्परेचर 24 कर दो
+E	hey Gem, cabin light on karo, saari windows kholo, aur bahar kitna temperature hai	cabin light on karo | saari windows kholo | bahar kitna temperature hai
+P	please glovebox kholo aur note karo doodh lena hai	glovebox kholo | note karo doodh lena hai
+P	sunroof aur glovebox dono kholo	sunroof kholo | glovebox kholo
+E	abhi cabin light on karo aur 2 minute mein headlight band kar dena	cabin light on karo | 2 minute mein headlight band kar dena
+E	open the front boot and mirror fold karo	open the front boot | mirror fold karo
+P	hazard light aur steering heating dono on kar do	hazard light on kar do | steering heating on kar do
+P	बाहर बहुत धूल है, छत बंद करो, और एसी चालू करो	छत बंद करो | एसी चालू करो
+P	हे जेम, सनरूफ बंद करो और साथ में वॉल्यूम कम कर दो	सनरूफ बंद करो | वॉल्यूम कम कर दो
+E	open the front boot, roll up all the windows, and close the boot	open the front boot | roll up all the windows | close the boot
+P	it's raining, turn on the wipers and headlights on	turn on the wipers | headlights on
+P	switch on the inside light wash the windscreen	switch on the inside light | wash the windscreen
+P	डिक्की और सनरूफ दोनों बंद करो	डिक्की बंद करो | सनरूफ बंद करो
+E	hey Gem, open all the windows, the glovebox and the charge port	open all the windows | open the glovebox | open the charge port
+E	the kids are in the back, turn down the volume, and turn on the child lock	turn down the volume | turn on the child lock
+P	गाड़ी धुलवानी है सनरूफ बंद कर दो और फिर वाइपर बंद करो	सनरूफ बंद कर दो | वाइपर बंद करो
+E	open the passenger window and switch off the AC	open the passenger window | switch off the AC
+P	सनरूफ खोलो, नहीं नहीं, मेरा शीशा नीचे करो, और चाइल्ड लॉक लगाओ	मेरा शीशा नीचे करो | चाइल्ड लॉक लगाओ
+E	please high beam on, warm up the steering wheel	high beam on | warm up the steering wheel
+E	please turn on the high beam and turn on one pedal driving and recirculate the air and turn on the cabin light	turn on the high beam | turn on one pedal driving | recirculate the air | turn on the cabin light
+E	zara meri seat ki heating on karo aur level 3 kar do	-
+P	sunroof kholo, sorry, meri khidki khol do	meri khidki khol do
+E	zara glovebox khol do aur passenger seat garam karo aur awaaz 40 percent karo aur rear defogger chalao	glovebox khol do | passenger seat garam karo | awaaz 40 percent karo | rear defogger chalao
+P	वॉल्यूम बढ़ा दो डिक्की बंद कर दो	वॉल्यूम बढा दो | डिक्की बंद कर दो
+E	hey Gem, chhat kholo aur sab sheeshe neeche karo aur aage ki fog light jalao	chhat kholo | sab sheeshe neeche karo | aage ki fog light jalao
+E	please dikki band kar do, mirror mod do, aur wiper chala do	dikki band kar do | mirror mod do | wiper chala do
+P	आगे कोहरा है, हेडलाइट चालू करो और फिर हैज़र्ड लाइट जलाओ	हेडलाइट चालू करो | हैजर्ड लाइट जलाओ
+E	warm my seat और अंदर की हवा चलाओ aur तापमान 3 डिग्री बढ़ा दो	warm my seat | अंदर की हवा चलाओ | तापमान 3 डिग्री बढा दो
+E	मेरी सीट ठंडी करो और फिर अगली सर्विस कब है	मेरी सीट ठंडी करो | अगली सर्विस कब है
+E	वन पेडल ड्राइविंग चालू करो और साथ में आवाज़ कम करो	वन पेडल ड्राइविंग चालू करो | आवाज कम करो
+P	aage kohra hai, headlight on karo aur phir hazard light on karo	headlight on karo | hazard light on karo
+E	hey Gem, close the windows, the sunroof and the boot	close the windows | close the sunroof | close the boot
+P	please dikki band kar do, wiper chala do, aur bahar ka temperature batao	dikki band kar do | wiper chala do | bahar ka temperature batao
+E	80 परसेंट तक चार्ज करना और ग्लवबॉक्स खोल दो	80 परसेंट तक चार्ज करना | ग्लवबॉक्स खोल दो
+P	अभी सनरूफ खोलो और 2 मिनट में एसी बंद कर देना	सनरूफ खोलो | 2 मिनट में एसी बंद कर देना
+P	peeche ki windows kholo aur temperature 3 degree badha do aur mood light blue karo	peeche ki windows kholo | temperature 3 degree badha do | mood light blue karo
+E	ज़रा मिरर मोड़ दो, फिर वन पेडल ड्राइविंग चालू करो	मिरर मोड दो | वन पेडल ड्राइविंग चालू करो
+P	it's raining turn on the headlights and roll up all the windows	turn on the headlights | roll up all the windows
+E	can you make the mood light red and then wash the windscreen	make the mood light red | wash the windscreen
+E	ज़रा हेडलाइट जलाओ, एसी बंद करो, अंदर की लाइट जलाओ, और गाड़ी लॉक करो	हेडलाइट जलाओ | एसी बंद करो | अंदर की लाइट जलाओ | गाडी लॉक करो
+E	andhera ho raha hai andar ki light jalao aur phir headlight jalao	andar ki light jalao | headlight jalao
+E	please wiper chalu karo aur note karo doodh lena hai	wiper chalu karo | note karo doodh lena hai
+E	turn on the passenger seat heating, मेरी सीट ठंडी करो	turn on the passenger seat heating | मेरी सीट ठंडी करो
+P	एसी ऑफ़ करो, मिरर फोल्ड करो और मम्मी को मैसेज करो कि मैं लेट आऊँगा	एसी ऑफ करो | मिरर फोल्ड करो | मम्मी को मैसेज करो कि मैं लेट आऊंगा
+E	प्लीज़ पीछे की दोनों खिड़कियाँ खोल दो, आगे की डिक्की खोलो और फिर शाम 6 बजे याद दिलाना प्रिया को कॉल करना है	पीछे की दोनों खिडकियां खोल दो | आगे की डिक्की खोलो | शाम 6 बजे याद दिलाना प्रिया को कॉल करना है
+P	pankha dheema karo, aur shaam 6 baje yaad dilana Priya ko call karna hai	pankha dheema karo | shaam 6 baje yaad dilana Priya ko call karna hai
+P	hey Gem, warm up the steering wheel, turn on the hazard lights and message Mummy that I will be late	warm up the steering wheel | turn on the hazard lights | message Mummy that I will be late
+E	ज़रा मेरी खिड़की और डिक्की खोल दो	मेरी खिडकी खोल दो | डिक्की खोल दो
+P	I'm freezing, close my window and put the seat heater on	close my window | put the seat heater on
+E	I'm freezing, close my window and put the seat heater on	close my window | put the seat heater on
+P	it just started raining so shut everything and get the wipers going	shut everything | get the wipers going
+E	it just started raining so shut everything and get the wipers going	shut everything | get the wipers going
+P	drop my window a little and turn the music volume down to 30	drop my window a little | turn the music volume down to 30
+E	drop my window a little and turn the music volume down to 30	drop my window a little | turn the music volume down to 30
+P	could you cool it down to 20 and point the air at my face	cool it down to 20 | cool point the air at my face
+E	could you cool it down to 20 and point the air at my face	cool it down to 20 | cool point the air at my face
+P	lock up and fold the mirrors, we're done here	lock up | fold the mirrors
+E	lock up and fold the mirrors, we're done here	lock up | fold the mirrors
+P	take me to Pune Airport and play some Arijit Singh on the way	take me to Pune Airport | play some Arijit Singh on the way
+E	take me to Pune Airport and play some Arijit Singh on the way	take me to Pune Airport | play some Arijit Singh on the way
+P	call Mummy and turn the fan down while I talk	-
+E	call Mummy and turn the fan down while I talk	-
+P	headlights on, high beam too	headlights on | high beam
+E	headlights on, high beam too	headlights on | high beam
+P	open the sunroof and both front windows	open the sunroof | open both front windows
+E	open the sunroof and both front windows	open the sunroof | open both front windows
+P	set my side to 21 and hers to 25, and close the sunroof	set my side to 21 | set the passenger side to 25 degrees | close the sunroof
+E	set my side to 21 and hers to 25, and close the sunroof	set my side to 21 | set the passenger side to 25 degrees | close the sunroof
+P	make it cosy: mood light orange, temperature 24	make it cosy: mood light orange | temperature 24
+E	make it cosy: mood light orange, temperature 24	make it cosy: mood light orange | temperature 24
+P	what's the outside temperature and do I have enough air in the tyres	what's the outside temperature | do I have enough air in the tyres
+E	what's the outside temperature and do I have enough air in the tyres	what's the outside temperature | do I have enough air in the tyres
+P	close my window and turn up the AC, it's so hot	close my window | turn up the AC
+E	close my window and turn up the AC, it's so hot	close my window | turn up the AC
+P	turn on the hazards and find me a service centre, something's wrong with the car	turn on the hazards | find me a service centre | something's wrong with the car
+E	turn on the hazards and find me a service centre, something's wrong with the car	turn on the hazards | find me a service centre | something's wrong with the car
+P	pop the boot and switch the inside light on, I need to find something	pop the boot | switch the inside light on | I need to find something
+E	pop the boot and switch the inside light on, I need to find something	pop the boot | switch the inside light on | I need to find something
+P	I want the AC at 21, fan on 2 and recirculation on	I want the AC at 21 | fan on 2 | recirculation on
+E	I want the AC at 21, fan on 2 and recirculation on	I want the AC at 21 | fan on 2 | recirculation on
+P	mute the music and read me my messages	mute the music | read me my messages
+E	mute the music and read me my messages	mute the music | read me my messages
+P	remind me at 6 pm to call Priya and take me home	remind me at 6 pm to call Priya | take me home
+E	remind me at 6 pm to call Priya and take me home	remind me at 6 pm to call Priya | take me home
+P	don't open the sunroof, just my window	open my window
+E	don't open the sunroof, just my window	open my window
+P	turn everything off except the headlights	-
+E	turn everything off except the headlights	-
+P	kill the headlights and the AC but leave the radio alone	kill the headlights | kill the AC
+E	kill the headlights and the AC but leave the radio alone	kill the headlights | kill the AC
+P	my wife is cold, heat her seat and close her window	heat her seat | close her window
+E	my wife is cold, heat her seat and close her window	heat her seat | close her window
+P	the kids are asleep, volume down to 10 and turn the mood light off	volume down to 10 | turn the mood light off
+E	the kids are asleep, volume down to 10 and turn the mood light off	volume down to 10 | turn the mood light off
+P	wipers on low and rear defroster on please	wipers on low | rear defroster on please
+E	wipers on low and rear defroster on please	wipers on low | rear defroster on please
+P	window down, sunroof open, music on	window down | open sunroof | music on
+E	window down, sunroof open, music on	window down | open sunroof | music on
+P	is the boot open? if it is, close it	-
+E	is the boot open? if it is, close it	-
+P	set a reminder for 7 pm to buy milk and close all the windows	set a reminder for 7 pm to buy milk | close all the windows
+E	set a reminder for 7 pm to buy milk and close all the windows	set a reminder for 7 pm to buy milk | close all the windows
+P	open my window halfway and the passenger's all the way	open my window halfway | open the passenger window
+E	open my window halfway and the passenger's all the way	open my window halfway | open the passenger window
+P	put the AC on, set 23, and turn it off after 20 minutes	put the AC on | AC set 23 | turn off the AC in 20 minutes
+E	put the AC on, set 23, and turn it off after 20 minutes	put the AC on | AC set 23 | turn off the AC in 20 minutes
+P	switch on fog lights front and rear	switch on front fog lights | switch on rear fog lights
+E	switch on fog lights front and rear	switch on front fog lights | switch on rear fog lights
+P	close the boot and the glovebox and lock the car	close the boot | close the glovebox | lock the car
+E	close the boot and the glovebox and lock the car	close the boot | close the glovebox | lock the car
+E	charge to 90 percent, start at 11 pm	charge to 90 percent | start at 11 pm
+E	open the charge port and set the limit to 80	open the charge port | set the limit to 80
+P	warm the steering wheel and my seat to level 3	warm the steering wheel | my seat to level 3
+E	warm the steering wheel and my seat to level 3	warm the steering wheel | my seat to level 3
+P	turn the cabin light on and then off after 5 minutes	turn the cabin light on | turn off the cabin light in 5 minutes
+E	turn the cabin light on and then off after 5 minutes	turn the cabin light on | turn off the cabin light in 5 minutes
+P	tell Mummy I'm on my way and turn the AC on	tell Mummy I'm on my way | turn the AC on
+E	tell Mummy I'm on my way and turn the AC on	tell Mummy I'm on my way | turn the AC on
+P	roll up the back windows, leave the front ones as they are	roll up the back windows
+E	roll up the back windows, leave the front ones as they are	roll up the back windows
+P	screen is too bright, set it to 40, and mood light red	set the screen brightness to 40 percent | mood light red
+E	screen is too bright, set it to 40, and mood light red	set the screen brightness to 40 percent | mood light red
+P	volume up a bit and next song	volume up a bit | next song
+E	volume up a bit and next song	volume up a bit | next song
+P	बहुत गर्मी है यार, एसी तेज़ करो और मेरी खिड़की बंद कर दो	बहुत गर्मी है यार करो | एसी तेज करो | मेरी खिडकी बंद कर दो
+E	बहुत गर्मी है यार, एसी तेज़ करो और मेरी खिड़की बंद कर दो	बहुत गर्मी है यार करो | एसी तेज करो | मेरी खिडकी बंद कर दो
+P	बारिश शुरू हो गई, सब बंद करो और वाइपर चला दो	सब बंद करो | वाइपर चला दो
+E	बारिश शुरू हो गई, सब बंद करो और वाइपर चला दो	सब बंद करो | वाइपर चला दो
+P	मम्मी को फ़ोन लगाओ और गाने की आवाज़ कम कर दो	मम्मी को फोन लगाओ | गाने की आवाज कम कर दो
+E	मम्मी को फ़ोन लगाओ और गाने की आवाज़ कम कर दो	मम्मी को फोन लगाओ | गाने की आवाज कम कर दो
+P	एसी बीस पर कर दो और पंखा थोड़ा तेज़	एसी बीस पर कर दो | पंखा थोडा तेज कर दो
+E	एसी बीस पर कर दो और पंखा थोड़ा तेज़	एसी बीस पर कर दो | पंखा थोडा तेज कर दो
+P	हेडलाइट जला दो, अँधेरा हो गया है, और पीछे का शीशा साफ़ करने वाला डिफॉगर भी चला दो	हेडलाइट जला दो | पीछे का शीशा साफ करने वाला डिफॉगर  चला दो
+E	हेडलाइट जला दो, अँधेरा हो गया है, और पीछे का शीशा साफ़ करने वाला डिफॉगर भी चला दो	हेडलाइट जला दो | पीछे का शीशा साफ करने वाला डिफॉगर  चला दो
+P	मेरी सीट थोड़ी गर्म करो और पैसेंजर वाली ठंडी	मेरी सीट थोडी गर्म करो | turn on the passenger seat ventilation
+E	मेरी सीट थोड़ी गर्म करो और पैसेंजर वाली ठंडी	मेरी सीट थोडी गर्म करो | turn on the passenger seat ventilation
+P	सनरूफ खोल दो और साथ में थोड़ा गाना लगा दो	सनरूफ खोल दो | थोडा गाना लगा दो
+E	सनरूफ खोल दो और साथ में थोड़ा गाना लगा दो	सनरूफ खोल दो | थोडा गाना लगा दो
+P	घर ले चलो और रास्ते में पेट्रोल पंप भी दिखाना	घर ले चलो | रास्ते में पेट्रोल पंप  दिखाना
+E	घर ले चलो और रास्ते में पेट्रोल पंप भी दिखाना	घर ले चलो | रास्ते में पेट्रोल पंप  दिखाना
+P	गाड़ी लॉक कर दो और शीशे मोड़ दो, हम जा रहे हैं	गाडी लॉक कर दो | शीशे मोड दो
+E	गाड़ी लॉक कर दो और शीशे मोड़ दो, हम जा रहे हैं	गाडी लॉक कर दो | शीशे मोड दो
+P	बाहर कितनी गर्मी है और अंदर कितना तापमान है	बाहर कितनी गर्मी है | अंदर कितना तापमान है
+E	बाहर कितनी गर्मी है और अंदर कितना तापमान है	बाहर कितनी गर्मी है | अंदर कितना तापमान है
+P	आगे के दोनों शीशे नीचे करो और पीछे वाले बंद रखो	आगे के दोनों शीशे नीचे करो
+E	आगे के दोनों शीशे नीचे करो और पीछे वाले बंद रखो	आगे के दोनों शीशे नीचे करो
+P	मूड लाइट बैंगनी करो और थोड़ी धीमी भी	मूड लाइट बैंगनी करो | dim the mood light
+E	मूड लाइट बैंगनी करो और थोड़ी धीमी भी	मूड लाइट बैंगनी करो | dim the mood light
+P	डिक्की खोलो और अंदर की बत्ती जला दो, सामान रखना है	डिक्की खोलो | अंदर की बत्ती जला दो
+E	डिक्की खोलो और अंदर की बत्ती जला दो, सामान रखना है	डिक्की खोलो | अंदर की बत्ती जला दो
+P	पहले मेरी खिड़की बंद करो फिर एसी चालू करना	पहले मेरी खिडकी बंद करो | एसी चालू करना
+E	पहले मेरी खिड़की बंद करो फिर एसी चालू करना	पहले मेरी खिडकी बंद करो | एसी चालू करना
+P	एसी चला दो और बीस मिनट बाद बंद कर देना	एसी चला दो | turn off the एसी in बीस मिनट
+E	एसी चला दो और बीस मिनट बाद बंद कर देना	एसी चला दो | turn off the एसी in बीस मिनट
+P	सारी खिड़कियाँ खोल दो, बस पैसेंजर वाली रहने देना	open all the windows except the passenger window
+E	सारी खिड़कियाँ खोल दो, बस पैसेंजर वाली रहने देना	open all the windows except the passenger window
+P	टायर में हवा चेक करो और बताओ सर्विस कब है	टायर में हवा चेक करो | बताओ सर्विस कब है
+E	टायर में हवा चेक करो और बताओ सर्विस कब है	टायर में हवा चेक करो | बताओ सर्विस कब है
+P	स्क्रीन की रोशनी कम करो और आवाज़ बीस कर दो	स्क्रीन की रोशनी कम करो | आवाज बीस कर दो
+E	स्क्रीन की रोशनी कम करो और आवाज़ बीस कर दो	स्क्रीन की रोशनी कम करो | आवाज बीस कर दो
+P	हैज़र्ड जलाओ और पास में कोई मैकेनिक ढूँढो, गाड़ी ख़राब हो गई	हैजर्ड जलाओ | पास में कोई मैकेनिक ढूंढो
+E	हैज़र्ड जलाओ और पास में कोई मैकेनिक ढूँढो, गाड़ी ख़राब हो गई	हैजर्ड जलाओ | पास में कोई मैकेनिक ढूंढो
+P	तापमान 23 करो, पंखा 1 पर और हवा पैरों पर	तापमान 23 करो | पंखा 1 पर | हवा पैरों पर
+E	तापमान 23 करो, पंखा 1 पर और हवा पैरों पर	तापमान 23 करो | पंखा 1 पर | हवा पैरों पर
+P	शाम 6 बजे याद दिलाना दवाई लेनी है और अभी घर का रास्ता दिखाओ	शाम 6 बजे याद दिलाना दवाई लेनी है | घर का रास्ता दिखाओ
+E	शाम 6 बजे याद दिलाना दवाई लेनी है और अभी घर का रास्ता दिखाओ	शाम 6 बजे याद दिलाना दवाई लेनी है | घर का रास्ता दिखाओ
+P	खिड़की खोलो, नहीं रहने दो, सनरूफ खोल दो	सनरूफ खोल दो
+E	खिड़की खोलो, नहीं रहने दो, सनरूफ खोल दो	सनरूफ खोल दो
+P	वाइपर धीरे चलाओ और पीछे का डिफॉगर ऑन करो	वाइपर धीरे चलाओ | पीछे का डिफॉगर ऑन करो
+E	वाइपर धीरे चलाओ और पीछे का डिफॉगर ऑन करो	वाइपर धीरे चलाओ | पीछे का डिफॉगर ऑन करो
+E	चार्जिंग फ्लैप खोलो और लिमिट 90 कर दो	चार्जिंग फ्लैप खोलो | लिमिट 90 कर दो
+P	बच्चे सो रहे हैं, आवाज़ धीमी करो और लाइट बंद कर दो	आवाज धीमी करो | लाइट बंद कर दो
+E	बच्चे सो रहे हैं, आवाज़ धीमी करो और लाइट बंद कर दो	आवाज धीमी करो | लाइट बंद कर दो
+P	मेरी तरफ़ 21 और उनकी तरफ़ 25 कर दो, और फैन तीन	मेरी तरफ 21 | set the passenger side to 25 degrees | फैन तीन
+E	मेरी तरफ़ 21 और उनकी तरफ़ 25 कर दो, और फैन तीन	मेरी तरफ 21 | set the passenger side to 25 degrees | फैन तीन
+P	लाइट ऑटो पर कर दो और हाई बीम बंद	लाइट ऑटो पर कर दो | हाई बीम बंद
+E	लाइट ऑटो पर कर दो और हाई बीम बंद	लाइट ऑटो पर कर दो | हाई बीम बंद
+P	पुणे एयरपोर्ट जाना है, रास्ता लगाओ और एसी 22 पर रखो	पुणे एयरपोर्ट जाना है लगाओ | एसी 22 पर रखो
+E	पुणे एयरपोर्ट जाना है, रास्ता लगाओ और एसी 22 पर रखो	पुणे एयरपोर्ट जाना है लगाओ | एसी 22 पर रखो
+P	शीशे ऊपर करो और गाड़ी लॉक करके मिरर बंद कर दो	शीशे ऊपर करो | गाडी लॉक करके मिरर बंद कर दो
+E	शीशे ऊपर करो और गाड़ी लॉक करके मिरर बंद कर दो	शीशे ऊपर करो | गाडी लॉक करके मिरर बंद कर दो
+P	मेरी सीट पीछे करो और स्टीयरिंग गर्म करो	मेरी सीट पीछे करो | स्टीयरिंग गर्म करो
+E	मेरी सीट पीछे करो और स्टीयरिंग गर्म करो	मेरी सीट पीछे करो | स्टीयरिंग गर्म करो
+P	yaar bahut garmi hai AC full kar do aur windows band karo	AC full kar do | windows band karo
+E	yaar bahut garmi hai AC full kar do aur windows band karo	AC full kar do | windows band karo
+P	baarish aa gayi, jaldi se sab windows band karo aur wiper on karo	jaldi se sab windows band karo | wiper on karo
+E	baarish aa gayi, jaldi se sab windows band karo aur wiper on karo	jaldi se sab windows band karo | wiper on karo
+P	Mummy ko call lagao aur music band kar do	Mummy ko call lagao | music band kar do
+E	Mummy ko call lagao aur music band kar do	Mummy ko call lagao | music band kar do
+P	meri window aadhi kholo aur passenger wali poori	meri window aadhi kholo | open the passenger window
+E	meri window aadhi kholo aur passenger wali poori	meri window aadhi kholo | open the passenger window
+P	AC 21 pe, fan 2 pe aur recirculation on	AC 21 pe | fan 2 pe | recirculation on
+E	AC 21 pe, fan 2 pe aur recirculation on	AC 21 pe | fan 2 pe | recirculation on
+P	headlight jala do aur high beam bhi	headlight jala do | high beam
+E	headlight jala do aur high beam bhi	headlight jala do | high beam
+P	ghar chalo aur koi accha sa gaana lagao	ghar chalo | koi accha sa gaana lagao
+E	ghar chalo aur koi accha sa gaana lagao	ghar chalo | koi accha sa gaana lagao
+P	thand lag rahi hai, seat garam karo aur window band	seat garam karo | window band garam karo
+E	thand lag rahi hai, seat garam karo aur window band	seat garam karo | window band garam karo
+P	gaadi lock karo, mirror fold karo aur light band kar do	gaadi lock karo | mirror fold karo | light band kar do
+E	gaadi lock karo, mirror fold karo aur light band kar do	gaadi lock karo | mirror fold karo | light band kar do
+P	volume 30 karo aur mood light blue kar do, thoda dim	volume 30 karo | mood light blue kar do | dim the mood light
+E	volume 30 karo aur mood light blue kar do, thoda dim	volume 30 karo | mood light blue kar do | dim the mood light
+P	dikki khol do aur gaadi unlock bhi kar do	dikki khol do | gaadi unlock  kar do
+E	dikki khol do aur gaadi unlock bhi kar do	dikki khol do | gaadi unlock  kar do
+P	bahar ka temperature kya hai aur tyre pressure theek hai kya	bahar ka temperature kya hai | tyre pressure theek hai kya
+E	bahar ka temperature kya hai aur tyre pressure theek hai kya	bahar ka temperature kya hai | tyre pressure theek hai kya
+P	sunroof kholo lekin windows band hi rakhna	sunroof kholo | windows band hi rakhna
+E	sunroof kholo lekin windows band hi rakhna	sunroof kholo | windows band hi rakhna
+P	AC chala do aur 15 minute baad band kar dena	AC chala do | turn off the ac in 15 minute
+E	AC chala do aur 15 minute baad band kar dena	AC chala do | turn off the ac in 15 minute
+P	fan tez karo aur hawa munh pe maaro	fan tez karo | hawa munh pe maaro karo
+E	fan tez karo aur hawa munh pe maaro	fan tez karo | hawa munh pe maaro karo
+P	Pune Airport ka raasta lagao aur wahan tak gaane chalao	Pune Airport ka raasta lagao | wahan tak gaane chalao
+E	Pune Airport ka raasta lagao aur wahan tak gaane chalao	Pune Airport ka raasta lagao | wahan tak gaane chalao
+P	meri seat ka heater 2 pe aur passenger ka 3 pe	meri seat ka heater 2 pe | set the passenger seat heating to level 3
+E	meri seat ka heater 2 pe aur passenger ka 3 pe	meri seat ka heater 2 pe | set the passenger seat heating to level 3
+P	fog light on karo aur hazard bhi laga do, aage kuch dikh nahi raha	fog light on karo | hazard  laga do
+E	fog light on karo aur hazard bhi laga do, aage kuch dikh nahi raha	fog light on karo | hazard  laga do
+P	screen ki brightness badhao aur volume kam karo	screen ki brightness badhao | volume kam karo
+E	screen ki brightness badhao aur volume kam karo	screen ki brightness badhao | volume kam karo
+P	peeche ke dono sheeshe neeche karo aur child lock laga do	peeche ke dono sheeshe neeche karo | child lock laga do
+E	peeche ke dono sheeshe neeche karo aur child lock laga do	peeche ke dono sheeshe neeche karo | child lock laga do
+P	window kholo, nahi nahi, sirf sunroof kholo	sirf sunroof kholo
+E	window kholo, nahi nahi, sirf sunroof kholo	sirf sunroof kholo
+P	doodh lena hai note kar lo aur AC band kar do	doodh lena hai note kar lo | AC band kar do
+E	doodh lena hai note kar lo aur AC band kar do	doodh lena hai note kar lo | AC band kar do
+P	AC band karke windows khol do	-
+E	AC band karke windows khol do	-
+P	pehle windows band karo uske baad AC on karo	-
+E	pehle windows band karo uske baad AC on karo	-
+P	mirror khol do aur left indicator de do	mirror khol do | left indicator de do
+E	mirror khol do aur left indicator de do	mirror khol do | left indicator de do
+P	temperature 2 degree kam karo aur fan bhi kam kar do	temperature 2 degree kam karo | fan  kam kar do
+E	temperature 2 degree kam karo aur fan bhi kam kar do	temperature 2 degree kam karo | fan  kam kar do
+P	petrol kitna hai aur kitni door ja sakte hain	petrol kitna hai | kitni door ja sakte hain
+E	battery kitni hai aur sabse paas wala charger dikhao	battery kitni hai | sabse paas wala charger dikhao
+E	one pedal on karo aur battery garam kar lo, fast charge karna hai	one pedal on karo | battery garam kar lo on karo
+P	radio chalao aur volume 50 kar do	radio chalao | volume 50 kar do
+E	radio chalao aur volume 50 kar do	radio chalao | volume 50 kar do
+P	wiper aur light dono band kar do, baarish ruk gayi	wiper band kar do | light band kar do
+E	wiper aur light dono band kar do, baarish ruk gayi	wiper band kar do | light band kar do
+P	Priya ko WhatsApp karo ki main 10 minute mein pahunch raha hoon	-
+E	Priya ko WhatsApp karo ki main 10 minute mein pahunch raha hoon	-
+P	message Mummy that I'll be 20 minutes late and that she should lock the door	-
+E	message Mummy that I'll be 20 minutes late and that she should lock the door	-
+P	turn on the AC, the radio and my seat cooling	turn on the AC | turn on the radio | turn on my seat cooling
+E	turn on the AC, the radio and my seat cooling	turn on the AC | turn on the radio | turn on my seat cooling
+P	close the windows but crack mine open a bit	close the windows | open my window a little
+E	close the windows but crack mine open a bit	close the windows | open my window a little
+P	open the windows and close them again after 10 minutes	open the windows | close all the windows in 10 minutes
+E	open the windows and close them again after 10 minutes	open the windows | close all the windows in 10 minutes
+P	turn the temperature down two degrees and the fan up one	turn the temperature down two degrees | the fan up one
+E	turn the temperature down two degrees and the fan up one	turn the temperature down two degrees | the fan up one
+P	I'm tired, set the alarm for 20 minutes, seat back and lights off	set the alarm for 20 minutes | seat back | lights off
+E	I'm tired, set the alarm for 20 minutes, seat back and lights off	set the alarm for 20 minutes | seat back | lights off
+P	show me the traffic and avoid tolls	show me the traffic | avoid tolls
+E	show me the traffic and avoid tolls	show me the traffic | avoid tolls
+P	the windscreen is foggy and it's dark, sort it out	-
+E	the windscreen is foggy and it's dark, sort it out	-
+P	find a restaurant nearby and call Priya to tell her	find a restaurant nearby | call Priya to tell her
+E	find a restaurant nearby and call Priya to tell her	find a restaurant nearby | call Priya to tell her
+P	open the fuel flap and tell me which petrol to use	open the fuel flap | tell me which petrol to use
+P	turn off the AC, open all windows and the sunroof, I want fresh air	turn off the AC | open all windows | open the sunroof | open I want fresh air
+E	turn off the AC, open all windows and the sunroof, I want fresh air	turn off the AC | open all windows | open the sunroof | open I want fresh air
+P	good morning, start the AC and tell me what's on my calendar	good morning | start the AC | tell me what's on my calendar
+E	good morning, start the AC and tell me what's on my calendar	good morning | start the AC | tell me what's on my calendar
+P	AC on karo warna garmi se mar jayenge, aur haan volume bhi kam	AC on karo warna garmi se mar jayenge | haan volume  kam
+E	AC on karo warna garmi se mar jayenge, aur haan volume bhi kam	AC on karo warna garmi se mar jayenge | haan volume  kam
+P	एसी और पंखा दोनों बंद करके सारी खिड़कियाँ खोल दो	एसी खोल दो | पंखा बंद करके सारी खिडकियां खोल दो
+E	एसी और पंखा दोनों बंद करके सारी खिड़कियाँ खोल दो	एसी खोल दो | पंखा बंद करके सारी खिडकियां खोल दो
+P	cool the car to 19, fan full, and close my window	cool the car to 19 | fan full | close my window
+E	cool the car to 19, fan full, and close my window	cool the car to 19 | fan full | close my window
+P	open my window a crack and the rear ones fully	open my window a crack | open the rear windows
+E	open my window a crack and the rear ones fully	open my window a crack | open the rear windows
+P	turn the radio on and set the volume to 25	turn the radio on | set the volume to 25
+E	turn the radio on and set the volume to 25	turn the radio on | set the volume to 25
+P	close everything up and lock the car please	close everything up | lock the car please
+E	close everything up and lock the car please	close everything up | lock the car please
+P	left indicator on and wipers to auto	left indicator on | wipers to auto
+E	left indicator on and wipers to auto	left indicator on | wipers to auto
+P	find parking nearby and tell me the time	find parking nearby | tell me the time
+E	find parking nearby and tell me the time	find parking nearby | tell me the time
+P	my hands are cold so heat the steering wheel, and my seat as well	heat the steering wheel | heat my seat as well
+E	my hands are cold so heat the steering wheel, and my seat as well	heat the steering wheel | heat my seat as well
+P	mood light to green then make it brighter	mood light to green | make the mood light brighter
+E	mood light to green then make it brighter	mood light to green | make the mood light brighter
+P	shut the sunroof, turn off the mood light and play something relaxing	shut the sunroof | turn off the mood light | play something relaxing
+E	shut the sunroof, turn off the mood light and play something relaxing	shut the sunroof | turn off the mood light | play something relaxing
+P	navigate home, and on the way turn the AC down to 20	navigate home | on the way turn the AC down to 20
+E	navigate home, and on the way turn the AC down to 20	navigate home | on the way turn the AC down to 20
+P	switch the headlights to auto and turn automatic high beam off	switch the headlights to auto | turn automatic high beam off
+E	switch the headlights to auto and turn automatic high beam off	switch the headlights to auto | turn automatic high beam off
+P	open the glovebox, and after 5 minutes close it	open the glovebox | close the glovebox in 5 minutes
+E	open the glovebox, and after 5 minutes close it	open the glovebox | close the glovebox in 5 minutes
+P	recline my seat a bit, dim the screen and turn the volume down	recline my seat a bit | dim the screen | turn the volume down
+E	recline my seat a bit, dim the screen and turn the volume down	recline my seat a bit | dim the screen | turn the volume down
+P	driver 20, passenger 24, fan 1	driver 20 | passenger 24 | fan 1
+E	driver 20, passenger 24, fan 1	driver 20 | passenger 24 | fan 1
+P	unlock the doors and open the boot, my friend is waiting	unlock the doors | open the boot
+E	unlock the doors and open the boot, my friend is waiting	unlock the doors | open the boot
+P	stop, no, I mean turn the AC on and the volume off	stop | no | I mean turn the AC on | the volume off
+E	stop, no, I mean turn the AC on and the volume off	stop | no | I mean turn the AC on | the volume off
+P	are the doors locked and is the boot shut	are the doors locked | is the boot shut
+E	are the doors locked and is the boot shut	are the doors locked | is the boot shut
+P	send Priya a WhatsApp saying I'm here and open the boot	send Priya a WhatsApp saying I'm here | open the boot
+E	send Priya a WhatsApp saying I'm here and open the boot	send Priya a WhatsApp saying I'm here | open the boot
+P	wash the windscreen, then put the wipers on low	wash the windscreen | put the wipers on low
+E	wash the windscreen, then put the wipers on low	wash the windscreen | put the wipers on low
+P	increase the temperature by 2 and put the air on my feet	increase the temperature by 2 | put the air on my feet
+E	increase the temperature by 2 and put the air on my feet	increase the temperature by 2 | put the air on my feet
+P	headlights, mood light and AC, turn them all off	turn off headlights | turn off mood light | turn off AC
+E	headlights, mood light and AC, turn them all off	turn off headlights | turn off mood light | turn off AC
+P	child lock on please, and the rear windows locked too	child lock on please | the rear windows locked
+E	child lock on please, and the rear windows locked too	child lock on please | the rear windows locked
+P	open all windows for 5 minutes and then close them	open all windows | close all the windows in 5 minutes
+E	open all windows for 5 minutes and then close them	open all windows | close all the windows in 5 minutes
+E	how much battery do we have and find me a charger	how much battery do we have | find me a charger
+P	I want to hear Arijit Singh and I want it louder	I want to hear Arijit Singh | I want it louder
+E	I want to hear Arijit Singh and I want it louder	I want to hear Arijit Singh | I want it louder
+P	एसी 19 पर करो, पंखा फुल और खिड़कियाँ बंद	एसी 19 पर करो | पंखा फुल | खिडकियां बंद
+E	एसी 19 पर करो, पंखा फुल और खिड़कियाँ बंद	एसी 19 पर करो | पंखा फुल | खिडकियां बंद
+P	रेडियो लगाओ और आवाज़ पच्चीस कर दो	रेडियो लगाओ | आवाज पच्चीस कर दो
+E	रेडियो लगाओ और आवाज़ पच्चीस कर दो	रेडियो लगाओ | आवाज पच्चीस कर दो
+P	मेरी खिड़की ज़रा सी खोलो और पीछे वाली पूरी	मेरी खिडकी जरा सी खोलो | open the rear windows
+E	मेरी खिड़की ज़रा सी खोलो और पीछे वाली पूरी	मेरी खिडकी जरा सी खोलो | open the rear windows
+P	लेफ्ट इंडिकेटर दो और वाइपर ऑटो पर कर दो	लेफ्ट इंडिकेटर दो | वाइपर ऑटो पर कर दो
+E	लेफ्ट इंडिकेटर दो और वाइपर ऑटो पर कर दो	लेफ्ट इंडिकेटर दो | वाइपर ऑटो पर कर दो
+P	हाथ ठंडे हो रहे हैं, स्टीयरिंग गर्म करो और सीट भी	स्टीयरिंग गर्म करो | सीट भी गर्म करो
+E	हाथ ठंडे हो रहे हैं, स्टीयरिंग गर्म करो और सीट भी	स्टीयरिंग गर्म करो | सीट भी गर्म करो
+P	मूड लाइट हरी करो और उसे तेज़ कर दो	मूड लाइट हरी करो | make the mood light brighter
+E	मूड लाइट हरी करो और उसे तेज़ कर दो	मूड लाइट हरी करो | make the mood light brighter
+P	ड्राइवर 20, पैसेंजर 24 और पंखा एक	ड्राइवर 20 | पैसेंजर 24 | पंखा एक
+E	ड्राइवर 20, पैसेंजर 24 और पंखा एक	ड्राइवर 20 | पैसेंजर 24 | पंखा एक
+P	दरवाज़े अनलॉक करो और डिक्की खोलो, दोस्त सामान रखेगा	दरवाजे अनलॉक करो | डिक्की खोलो
+E	दरवाज़े अनलॉक करो और डिक्की खोलो, दोस्त सामान रखेगा	दरवाजे अनलॉक करो | डिक्की खोलो
+P	हेडलाइट, मूड लाइट और एसी तीनों बंद कर दो	हेडलाइट बंद कर दो | मूड लाइट बंद कर दो | एसी बंद कर दो
+E	हेडलाइट, मूड लाइट और एसी तीनों बंद कर दो	हेडलाइट बंद कर दो | मूड लाइट बंद कर दो | एसी बंद कर दो
+P	चाइल्ड लॉक लगाओ और पीछे के शीशे भी लॉक करो	चाइल्ड लॉक लगाओ | पीछे के शीशे  लॉक करो
+E	चाइल्ड लॉक लगाओ और पीछे के शीशे भी लॉक करो	चाइल्ड लॉक लगाओ | पीछे के शीशे  लॉक करो
+P	पास में पार्किंग ढूँढो और टाइम भी बताओ	पास में पार्किंग ढूंढो | टाइम  बताओ
+E	पास में पार्किंग ढूँढो और टाइम भी बताओ	पास में पार्किंग ढूंढो | टाइम  बताओ
+P	ग्लवबॉक्स खोलो और पाँच मिनट बाद बंद कर देना	ग्लवबॉक्स खोलो | turn off the ग्लवबॉक्स in पांच मिनट
+E	ग्लवबॉक्स खोलो और पाँच मिनट बाद बंद कर देना	ग्लवबॉक्स खोलो | turn off the ग्लवबॉक्स in पांच मिनट
+P	तापमान 2 डिग्री बढ़ाओ और हवा पैरों की तरफ़ करो	तापमान 2 डिग्री बढाओ | हवा पैरों की तरफ करो
+E	तापमान 2 डिग्री बढ़ाओ और हवा पैरों की तरफ़ करो	तापमान 2 डिग्री बढाओ | हवा पैरों की तरफ करो
+P	शीशा धो दो फिर वाइपर धीरे चलाना	शीशा धो दो | वाइपर धीरे चलाना
+E	शीशा धो दो फिर वाइपर धीरे चलाना	शीशा धो दो | वाइपर धीरे चलाना
+P	मम्मी को बता दो मैं पहुँच गया और गाड़ी लॉक कर दो	मम्मी को बता दो मैं पहुंच गया | गाडी लॉक कर दो
+E	मम्मी को बता दो मैं पहुँच गया और गाड़ी लॉक कर दो	मम्मी को बता दो मैं पहुंच गया | गाडी लॉक कर दो
+P	स्क्रीन थोड़ी डिम करो, आवाज़ कम करो और मेरी सीट पीछे झुका दो	स्क्रीन थोडी डिम करो | आवाज कम करो | मेरी सीट पीछे झुका दो करो
+E	स्क्रीन थोड़ी डिम करो, आवाज़ कम करो और मेरी सीट पीछे झुका दो	स्क्रीन थोडी डिम करो | आवाज कम करो | मेरी सीट पीछे झुका दो करो
+P	AC 19 karo, fan full aur windows band	AC 19 karo | fan full | windows band
+E	AC 19 karo, fan full aur windows band	AC 19 karo | fan full | windows band
+P	radio lagao aur volume 25 kar do	radio lagao | volume 25 kar do
+E	radio lagao aur volume 25 kar do	radio lagao | volume 25 kar do
+P	meri khidki zara si kholo aur peeche wali poori	meri khidki zara si kholo | open the rear windows
+E	meri khidki zara si kholo aur peeche wali poori	meri khidki zara si kholo | open the rear windows
+P	haath thande ho gaye, steering garam karo aur seat bhi	steering garam karo | seat bhi garam karo
+E	haath thande ho gaye, steering garam karo aur seat bhi	steering garam karo | seat bhi garam karo
+P	mood light green karo phir use tez kar do	mood light green karo | make the mood light brighter
+E	mood light green karo phir use tez kar do	mood light green karo | make the mood light brighter
+P	driver side 20 aur passenger side 24, fan ek	driver side 20 | passenger side 24 | fan ek
+E	driver side 20 aur passenger side 24, fan ek	driver side 20 | passenger side 24 | fan ek
+P	headlight, mood light aur AC teeno off kar do	headlight off kar do | mood light off kar do | AC off kar do
+E	headlight, mood light aur AC teeno off kar do	headlight off kar do | mood light off kar do | AC off kar do
+P	paas mein parking dhoondo aur time bhi batao	paas mein parking dhoondo | time  batao
+E	paas mein parking dhoondo aur time bhi batao	paas mein parking dhoondo | time  batao
+P	glovebox kholo aur 5 minute baad band kar dena	glovebox kholo | turn off the glovebox in 5 minute
+E	glovebox kholo aur 5 minute baad band kar dena	glovebox kholo | turn off the glovebox in 5 minute
+P	temperature 2 degree badhao aur hawa pair pe karo	temperature 2 degree badhao | hawa pair pe karo
+E	temperature 2 degree badhao aur hawa pair pe karo	temperature 2 degree badhao | hawa pair pe karo
+P	Priya ko call karo aur uske baad ghar ka raasta dikhana	-
+E	Priya ko call karo aur uske baad ghar ka raasta dikhana	-
+P	sunroof band karo, mood light band karo aur kuch gaana lagao	sunroof band karo | mood light band karo | kuch gaana lagao
+E	sunroof band karo, mood light band karo aur kuch gaana lagao	sunroof band karo | mood light band karo | kuch gaana lagao
+P	screen dim karo, awaaz kam karo aur meri seat peeche jhuka do	screen dim karo | awaaz kam karo | meri seat peeche jhuka do karo
+E	screen dim karo, awaaz kam karo aur meri seat peeche jhuka do	screen dim karo | awaaz kam karo | meri seat peeche jhuka do karo
+P	AC on rakho par fan ek pe kar do	AC on rakho | fan ek pe kar do
+E	AC on rakho par fan ek pe kar do	AC on rakho | fan ek pe kar do
+P	meri window kholo aur sunroof bhi, lekin passenger wali mat kholna	meri window kholo | sunroof bhi kholna
+E	meri window kholo aur sunroof bhi, lekin passenger wali mat kholna	meri window kholo | sunroof bhi kholna
+P	gaadi unlock karo aur dikki kholo, dost aa raha hai	gaadi unlock karo | dikki kholo
+E	gaadi unlock karo aur dikki kholo, dost aa raha hai	gaadi unlock karo | dikki kholo
+E	port kholo aur charge limit 90 pe rakho	port kholo | charge limit 90 pe rakho
+P	pehle wiper band karo phir headlight auto pe kar do	pehle wiper band karo | headlight auto pe kar do
+E	pehle wiper band karo phir headlight auto pe kar do	pehle wiper band karo | headlight auto pe kar do

@@ -72,7 +72,9 @@ object Normalizer {
      * "DRL band haan", "hmm fan kam karo umm": hesitations at either end are not part of the request (and a trailing
      * "haan" is not a yes). Short answers ("haan", "achha", "haan karo") are left alone.
      */
-    fun stripFillers(s: String): String {
+    /** A quarter of the way, not a quarter past seven. */
+    private val QUARTER = Regex("\\b(?:exactly |just )?(three quarters|a quarter|one quarter|teen chauthai|ek chauthai|chauthai)(?: of the way)?\\b(?! (?:past|to|after|hour|of an? |ghant))|(तीन चौथाई|एक चौथाई|चौथाई)", RegexOption.IGNORE_CASE)
+    fun stripFillers(s0: String): String { val s = QUARTER.replace(s0) { if (it.value.lowercase().let { v -> "three" in v || "teen" in v || "तीन" in v }) "75 percent" else "25 percent" }
         val t = EDGE_LEAD.replace(s.trim(), "").ifBlank { return s }
         val u = EDGE_TAIL.replace(t, "").trim()
         return if (u.split(Regex("\\s+")).size >= 2) u else if (t.split(Regex("\\s+")).size >= 2) t else s

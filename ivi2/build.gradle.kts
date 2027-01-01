@@ -18,13 +18,13 @@ android {
         applicationId = "com.gemai.ivi2"
         minSdk = 29
         targetSdk = 35
-        versionCode = 19
-        versionName = "1.14.0"
+        versionCode = 20
+        versionName = "1.15.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     sourceSets["main"].java.srcDirs("$shared/platform", "$shared/model", "$shared/voice", "$shared/apps")
-    sourceSets["main"].assets.srcDirs("../app/ear/assets", "../app/ear/who", layout.buildDirectory.dir("vehicle"))
+    sourceSets["main"].assets.srcDirs("../app/car", "../app/ear/assets", "../app/ear/who", layout.buildDirectory.dir("vehicle"))
     sourceSets["main"].jniLibs.srcDir("../app/ear/jniLibs")
     androidResources { noCompress += "tzf"; noCompress += "bin" }
     sourceSets["test"].java.srcDir("../app/src/testShared/java")

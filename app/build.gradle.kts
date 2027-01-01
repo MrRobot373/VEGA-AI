@@ -20,6 +20,8 @@ android {
 
     // The offline ear (sherpa-onnx + IndicConformer, and TinyASR) comes from fetch_ear.sh and fetch_tiny.sh, not from git.
     sourceSets["main"].assets.srcDir("ear/assets")
+    // The car maker's message list (car-bus.tsv) belongs to the car maker: it is not in this repository. See gemcar/CarBus.kt.
+    sourceSets["main"].assets.srcDir("car")
     sourceSets["main"].jniLibs.srcDir("ear/jniLibs")
     androidResources { noCompress += "tzf"; noCompress += "bin" }
     // The speech models are compressed (75 MB less to download); they are unpacked once, in the background, at start.

@@ -114,3 +114,8 @@ sign on the grille; the page and the pictures in Gem IVI show the same one.
 Car models from Sketchfab, changed: makers' marks and pictures on the displays removed. GMS SE PET, GT PET and HT PET by
 geyges and GMS SV EV by koelkastasbers, free standard licence. GMS SE EV by aarajesh, CC BY 4.0. GMS SV HEV by ddiaz-design,
 CC BY-NC-SA 4.0: **not for commercial use**, so replace it before the page is sold or shipped with a product. three.js, meshoptimizer: MIT. Geist typeface: SIL OFL.
+
+## As a page of a car simulator
+
+Opened as `laptop-car.html?sim` from a simulator's own web server, the page shows that simulator's car instead of being one: it
+reads the values (names as in `can-table.json`) from `/api/gem/stream` and sends what is clicked to `/api/gem/set`.

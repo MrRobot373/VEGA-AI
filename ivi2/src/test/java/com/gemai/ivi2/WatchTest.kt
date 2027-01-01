@@ -1,6 +1,8 @@
 package com.gemai.ivi2
 
 import com.gemai.gemcar.*
+import com.gemai.ivi2.core.Garage
+import com.gemai.ivi2.core.Ivi
 import com.gemai.ivi2.core.Shot
 import com.gemai.ivi2.core.Talk
 import com.gemai.ivi2.core.Watch
@@ -50,6 +52,12 @@ class WatchTest {
         stay(calm, 10_000); assertTrue(stay(m.copy(climate = Climate(frontDefrost = true, rearDefrost = true)), 60_000).isEmpty())
         assertTrue("rear window" in stay(calm.copy(weather = Weather(fogRear = .8f)), 4000).single().en); assertTrue("a little mist", stay(calm.copy(weather = Weather(fogFront = .2f)), 60_000).isEmpty())
     }
+    @Test fun `what the car itself reports, the gravest first and each once`() {
+        val s = stay(calm.copy(alerts = setOf(CarAlert.ABS, CarAlert.ENGINE_HOT, CarAlert.OBSTACLE)), 60_000); assertEquals(listOf(CarAlert.ENGINE_HOT, CarAlert.ABS), s.map { it.alert }); assertEquals("The engine is too hot. Please stop somewhere safe and switch it off.", s[0].en)
+        stay(calm, 3000); assertEquals("it is back", 1, stay(calm.copy(alerts = setOf(CarAlert.ENGINE_HOT)), 9000).size)
+        assertEquals(Watch.Act.TEA, stay(calm.copy(alerts = setOf(CarAlert.TIRED)), 5000).single().act); assertEquals("Engine too hot", calm.copy(alerts = setOf(CarAlert.ENGINE_HOT)).warnings.first())
+    }
+    @Test fun `the car's number says what kind of car it is`() { assertEquals(listOf(Garage.Kind.ELECTRIC, Garage.Kind.PETROL, null), listOf("GMSBEV00000000001", "GMSPTR00000000001", "MAB123").map { Ivi.kindOf(it) }) }
     @Test fun `which tyre, and how low`() {
         val s = stay(calm.copy(tyres = Tyres(rl = 1.8f)), 5000).single(); assertEquals("The rear left tyre is low, at 1.8 bar. Shall I find a tyre shop nearby?", s.en); assertEquals("पीछे के बाएँ टायर में हवा कम है, 1.8 बार। पास में टायर की दुकान ढूँढूँ?", s.hi)
         assertTrue("26 psi" in Watch.Eyes({ true }, { null }, { 100 }, { true }).let { e -> e.see(calm.copy(tyres = Tyres(fr = 1.8f)), 0); e.see(calm.copy(tyres = Tyres(fr = 1.8f)), 3000)!!.en })

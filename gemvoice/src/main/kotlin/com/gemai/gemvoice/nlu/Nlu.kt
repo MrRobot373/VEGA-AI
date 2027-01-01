@@ -504,6 +504,7 @@ class Nlu(catalogue: CatFile, var steering: SteeringSide = SteeringSide.RHD, var
     fun isBare(text: String) = BARE.matches(Normalizer.normalize(text).light.trim())
 
     /** How sure the model is of [p]'s own meaning, 0 to 1; 1 when there is no model to ask. */
+    internal val modelRuns: Int get() = model?.runs ?: 0
     fun sure(p: Parse): Double = model?.rank(Normalizer.normalize(p.text), 6)?.let { r -> r.filter { it.first == p.intent || setOf(it.first, p.intent) in SAME_ACTION }.sumOf { it.second } } ?: 1.0
 
     /** Do the word rules and the model read [p] the same way, or is the model alone very sure? */

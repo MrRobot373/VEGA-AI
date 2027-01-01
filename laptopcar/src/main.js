@@ -10,14 +10,41 @@ const values = { SeatedDriver: 1, BeltDriver: 1, BeltPassenger: 1, BeltRearLeft:
 
 // ------------------------------------------------------------------ the bus
 let adapter = null, heard = 0, rate = 0
+/** Opened as a page of the car simulator (car3d.html?sim): the simulator is the car, this page shows it and passes on what is clicked. */
+const sim = new URLSearchParams(location.search).has('sim')
 const talk = new CarTalk(t, values, { put: f => { if (adapter) { heard++; adapter.send(f) } }, changed, screen: s => { car?.side(s.left); show(t.cars[s.car] ?? t.cars[0]) } })
 
 function got(f) { heard++; talk.heard(f) }
+const held = {} // what was clicked here a moment ago: older news from the simulator doesn't undo it
+let alive = -1e9
+if (sim) {
+  talk.needs = false
+  const here = talk.set.bind(talk)
+  talk.set = v => {
+    if (quiet && !('Outside' in v)) return
+    const n = performance.now(); for (const k in v) held[k] = n
+    fetch('/api/gem/set', { method: 'POST', body: JSON.stringify({ values: v }) }).catch(() => {})
+    const { Speed, ...rest } = v; here(rest) // the speed follows by itself: this car has mass
+  }
+}
+function fromSim(d) {
+  const first = d.all; alive = performance.now()
+  if (d.car !== $('car').dataset.id) show(d.car)
+  for (const m of t.messages) {
+    const c = {}
+    for (const x of m.signals) if (x.name in d.values && values[x.name] !== d.values[x.name] && !(performance.now() - (held[x.name] ?? -1e9) < 600)) c[x.name] = values[x.name] = d.values[x.name]
+    if (!Object.keys(c).length) continue
+    if (first) continue
+    heard++; quiet = m.fromCar && !(m.name in SEEN) || 'ChargePower' in c || 'BatteryTemp' in c; changed(c, m, 'car'); quiet = false
+  }
+  if (first) { car?.set(values, true); drive(); show2() }
+}
 async function connect(open) {
   const a = await open({ got, gone: () => { if (adapter === a) { adapter = null; state() } } })
   adapter = a; $('dialog').close(); state()
 }
 function state() {
+  if (sim) { const on = performance.now() - alive < 4000; $('state').className = on ? 'linked' : 'on'; $('state').textContent = on ? 'This is the simulator\'s car' : 'The simulator has stopped'; $('connect').hidden = true; $('car').disabled = true; return }
   const e = $('state'), c = $('connect'), linked = adapter && talk.linked
   e.className = linked ? 'linked' : adapter ? 'on' : ''
   e.textContent = linked ? `Connected to the screen, ${rate} messages a second` : adapter ? `${adapter.name} ready, waiting for the screen` : 'No adapter connected'
@@ -28,7 +55,7 @@ function state() {
 function changed(c, m, by) {
   car?.set(c, by === 'screen' && talk.needs)
   list(m, c, by)
-  if (by === 'screen' && !talk.needs || by === 'car' && m.name in SEEN && !quiet) look(m, c)
+  if (by === 'screen' && !talk.needs || by === 'car' && (sim || m.name in SEEN) && !quiet) look(m, c)
   if (m.name === 'Driving') drive()
   show2()
 }
@@ -37,7 +64,7 @@ const LIST = $('list')
 function list(m, c, by) {
   $('empty').hidden = true
   if (by === 'car' && m.name in SLOW && LIST.firstChild?.dataset.m === m.name) LIST.firstChild.remove()
-  const li = document.createElement('li'), id = (by === 'car' ? m.id + t.report : m.id).toString(16).toUpperCase(), d = [...t.payload(m, values)].map(x => x.toString(16).padStart(2, '0').toUpperCase()).join(' ')
+  const li = document.createElement('li'), id = ((sim ? 0x18FE0000 : 0) + (by === 'car' ? m.id + t.report : m.id)).toString(16).toUpperCase(), d = [...t.payload(m, values)].map(x => x.toString(16).padStart(2, '0').toUpperCase()).join(' ')
   li.className = by; li.dataset.m = m.name
   li.innerHTML = '<code><b></b></code><i></i><span></span>'
   li.querySelector('b').textContent = id; li.querySelector('code').append(d); li.querySelector('i').textContent = by === 'car' ? 'car' : 'screen'; li.querySelector('span').textContent = t.say(m, c)
@@ -51,7 +78,7 @@ function name(id) { $('car').value = $('car').dataset.id = id; document.title = 
 /** Shows a car: the one the screen has selected, or one chosen here while no screen is connected. */
 async function show(id) {
   if (!car || id === car.car && id === $('car').value) return
-  if (id !== $('car').dataset.id) talk.set({ Speed: 0, Gear: 0, Charging: 0, PluggedIn: 0, ChargePower: 0, ChargePort: 0, Fuel: 100 }), drive() // another car: parked and full, as in the app
+  if (!sim && id !== $('car').dataset.id) talk.set({ Speed: 0, Gear: 0, Charging: 0, PluggedIn: 0, ChargePower: 0, ChargePort: 0, Fuel: 100 }), drive() // another car: parked and full, as in the app
   name(id); try { localStorage.setItem('car', id) } catch { }
   await car.load(id); show2()
 }
@@ -75,7 +102,8 @@ function look(m, c) {
 const HELD = { door: 'Door', window: 'Window' }
 function drive() {
   document.querySelectorAll('[data-gear]').forEach(b => { b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', +b.dataset.gear === values.Gear) })
-  $('speed').textContent = values.Speed; $('throttle').value = values.Speed; $('throttle').style.setProperty('--at', values.Speed / 1.4 + '%')
+  $('speed').textContent = values.Speed; if (sim && performance.now() - (held.Speed ?? -1e9) < 20000) return // shows the wanted speed while the car gets there
+  $('throttle').value = values.Speed; $('throttle').style.setProperty('--at', values.Speed / 1.4 + '%')
 }
 document.querySelectorAll('[data-gear]').forEach(b => b.onclick = () => { const g = +b.dataset.gear; if (g && values.PluggedIn) return // not with the cable in
   talk.set({ Gear: g, ...(g === 0 || g === 2 ? { Speed: 0 } : g === 1 ? { Speed: Math.min(values.Speed, 20) } : {}) }); drive() })
@@ -200,7 +228,8 @@ let down = null
 $('view').addEventListener('pointerdown', e => down = [e.clientX, e.clientY]); $('view').addEventListener('pointerup', e => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 5) hand(car.pick(e.clientX, e.clientY)); down = null })
 let over = 0; $('view').addEventListener('pointermove', e => { if (e.buttons || performance.now() - over < 140) return; over = performance.now(); $('view').style.cursor = car.pick(e.clientX, e.clientY) ? 'pointer' : '' })
 new ResizeObserver(() => car.size()).observe($('view'))
-setInterval(() => { talk.tick() }, 200); setInterval(() => { rate = heard; heard = 0; state(); level() }, 1000)
+setInterval(() => { talk.tick() }, 200); setInterval(() => { rate = heard; heard = 0; state(); if (!sim) level(); else show2() }, 1000)
+if (sim) { car.side(false); document.body.classList.add('sim'); new EventSource('/api/gem/stream').onmessage = e => fromSim(JSON.parse(e.data)) }
 let last = performance.now()
 function frame(now) {
   const dt = Math.min(.25, (now - last) / 1000); last = now

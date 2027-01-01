@@ -1,5 +1,6 @@
 package com.gemai.ivi2.core
 
+import com.gemai.gemcar.CarAlert
 import com.gemai.gemcar.CarState
 import com.gemai.gemcar.Gear
 import com.gemai.gemcar.Rider
@@ -18,6 +19,7 @@ import kotlin.math.roundToInt
  */
 class Watch(private val ivi: Ivi) {
     enum class What(val title: String, val hint: String) {
+        CAR("Car faults", "What the car itself reports, such as an engine too hot"),
         LEFT("Child or pet left behind", "When you lock the car and walk away"),
         BELT("Seat belts", "When somebody isn't buckled up"),
         OPEN("Open doors", "Doors, boot, bonnet or flap when you drive off"),
@@ -35,7 +37,7 @@ class Watch(private val ivi: Ivi) {
     fun offered(): List<What> = What.entries.filter { fitted(it) && (it != What.CHARGED || ivi.garage.electric) }
     /** What a "yes" does. */
     enum class Act { CLOSE_OPEN, CLOSE_GLASS, DEMIST, TYRE_SHOP, TEA, REFILL }
-    class Sight(val what: What, val en: String, val hi: String, val act: Act? = null, val shot: Shot? = null)
+    class Sight(val what: What, val en: String, val hi: String, val act: Act? = null, val shot: Shot? = null, val alert: CarAlert? = null)
 
     val eyes = Eyes({ ivi.option("watch", true) && ivi.option("watch." + it.name, true) && fitted(it) }, { ivi.people.current?.takeIf { n -> n != People.GUEST && n != People.VALET } }, { ivi.limit }, { ivi.m.pref("pressureUnit") == "PSI" })
     private var offer: Sight? = null; private var offeredAt = 0L
@@ -48,8 +50,8 @@ class Watch(private val ivi: Ivi) {
         val m = ivi.m; val c = m.vehicle.state.value; val t = clock
         clear(c)
         val s = eyes.see(c, t, ivi.maps.km) ?: return
-        val urgent = s.what == What.LEFT
-        if (Calls.live.isNotEmpty() || m.sosAt != null || !urgent && (ivi.typing != null || ivi.busy) || !m.voice.free) return
+        val urgent = s.what == What.LEFT; val grave = s.alert != null && s.alert < CarAlert.ABS
+        if (Calls.live.isNotEmpty() || m.sosAt != null || !urgent && !grave && (ivi.typing != null || ivi.busy) || !m.voice.free) return
         if (!m.voice.speakerOn) { eyes.said(s, t); ivi.tell(s.en); shown(s); return }
         if (urgent) { help(c); if (m.volume < 60) m.setVol(60) }
         val choices = s.act?.let { a -> listOf(Reply.Choice(YES.getValue(a).first, YES.getValue(a).second, "yes"), Reply.Choice("No", "नहीं", "no")) }.orEmpty()
@@ -122,7 +124,9 @@ class Watch(private val ivi: Ivi) {
         private val cases = What.entries.associateWith { Case() }
         private var thanks = false
 
-        fun said(s: Sight, t: Long) { val k = cases.getValue(s.what); if (s === thank) { thank = null; return }; k.said++; k.at = t }
+        fun said(s: Sight, t: Long) { val k = cases.getValue(s.what); if (s === thank) { thank = null; return }; if (s.alert != null) { told += s.alert; k.since = -1; return }; k.said++; k.at = t }
+        /** Faults that were spoken about, until they have passed. */
+        private val told = HashSet<CarAlert>()
         /** The driver doesn't want it: not again until it has passed and come back. */
         fun no(w: What) { cases.getValue(w).no = true }
         private var thank: Sight? = null; private var thankAt = 0L
@@ -152,7 +156,9 @@ class Watch(private val ivi: Ivi) {
             val low = c.energy.batteryPct <= LOW && !c.energy.plugged && !away && (driving || c.gear != Gear.P)
 
             // Every rule is asked every time, so that each one notices when its own matter is over.
+            told.retainAll(c.alerts); val alert = c.alerts.sorted().firstOrNull { it.en != null && it !in told }
             val now = mapOf(
+                What.CAR to due(What.CAR, alert != null, t, 800, rest = 0),
                 What.LEFT to due(What.LEFT, left, t, 900, 12_000, 12_000, 15_000, 20_000, 30_000, 60_000),
                 What.BELT to due(What.BELT, belts.isNotEmpty() && c.speedKmh >= 5, t, 1200, 25_000, 60_000),
                 What.OPEN to due(What.OPEN, open.isNotEmpty() && (c.gear != Gear.P || driving), t, 700, 30_000, 60_000),
@@ -168,6 +174,7 @@ class Watch(private val ivi: Ivi) {
             val w = What.entries.firstOrNull { now.getValue(it) } ?: return thank
             val nth = cases.getValue(w).said
             return when (w) {
+                What.CAR -> Sight(w, alert!!.en!!, alert.hi!!, Act.TEA.takeIf { alert == CarAlert.TIRED }, alert = alert)
                 What.LEFT -> if (c.comfort.rider == Rider.CHILD) Sight(w, "Wait! There's still a child in the back. The car is unlocked and the air is on.", "रुकिए! पीछे की सीट पर बच्चा है। गाड़ी अनलॉक है और एसी चालू है।", shot = Shot.BELTS)
                     else if (nth == 0) Sight(w, "Your pet is still in the car. I'll keep it cool at 22 degrees until you're back.", "आपका पालतू अभी गाड़ी में है। आपके आने तक अंदर 22 डिग्री रखूँगी।", shot = Shot.BELTS) else null
                 What.BELT -> belts(belts, me, nth)

@@ -2759,14 +2759,14 @@ possibility.language	sentence	how	meaning
 157.en3	check the boot	-	
 157.en4	is the boot closed properly	-	
 157.en5	have I left the boot open	-	
-157.hi0	डिक्की खुली है क्या	-	
-157.hi1	बूट बंद है ना	-	
+157.hi0	डिक्की खुली है क्या	S	#body.trunk.get
+157.hi1	बूट बंद है ना	S	#body.trunk.get
 157.hi2	डिक्की चेक करो	-	
 157.hi3	ट्रंक खुला है क्या	-	
 157.hi4	डिक्की बंद हुई क्या	-	
 157.hi5	डिक्की खुली तो नहीं रह गई	-	
-157.hg0	dikki khuli hai kya	-	
-157.hg1	boot band hai na	-	
+157.hg0	dikki khuli hai kya	S	#body.trunk.get
+157.hg1	boot band hai na	S	#body.trunk.get
 157.hg2	dikki check karo	-	
 157.hg3	trunk khula hai kya	-	
 157.hg4	dikki band hui kya	-	
@@ -3080,9 +3080,9 @@ possibility.language	sentence	how	meaning
 175.en0	wipers on	-	
 175.en1	start the wipers	-	
 175.en2	it's raining, turn the wipers on	-	
-175.en3	get the wipers going	-	
+175.en3	get the wipers going	S	turn on the wipers
 175.en4	I need the wipers	-	
-175.en5	it's raining, get the wipers going	-	
+175.en5	it's raining, get the wipers going	S	turn on the wipers
 175.hi0	वाइपर चला दो	-	
 175.hi1	वाइपर ऑन करो	-	
 175.hi2	बारिश हो रही है, वाइपर चलाओ	-	
@@ -4199,13 +4199,13 @@ possibility.language	sentence	how	meaning
 239.en3	how much charge do I have	-	
 239.en4	battery level please	-	
 239.en5	what's the charge at	-	
-239.hi0	बैटरी कितनी है	-	
+239.hi0	बैटरी कितनी है	S	how much battery is left
 239.hi1	बैटरी कितने परसेंट है	-	
 239.hi2	चार्ज कितना बचा है	-	
 239.hi3	बैटरी चेक करो	-	
 239.hi4	अभी कितनी चार्ज है गाड़ी	-	
 239.hi5	बैटरी कितने परसेंट है	-	
-239.hg0	battery kitni hai	-	
+239.hg0	battery kitni hai	S	how much battery is left
 239.hg1	battery kitne percent hai	-	
 239.hg2	charge kitna bacha hai	-	
 239.hg3	battery check karo	-	
@@ -6761,7 +6761,7 @@ possibility.language	sentence	how	meaning
 384.hi3	स्क्रीन आँखों में चुभ रही है, कम करो	-	
 384.hi4	स्क्रीन की चमक घटाओ	-	
 384.hi5	स्क्रीन की रोशनी कम करो	-	
-384.hg0	screen dim karo	-	
+384.hg0	screen dim karo	S	dim the screen
 384.hg1	screen ki roshni kam karo	-	
 384.hg2	display bahut bright hai	S	dim the screen
 384.hg3	screen aankhon mein chubh rahi hai, kam karo	-	

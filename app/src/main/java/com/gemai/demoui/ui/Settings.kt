@@ -628,6 +628,7 @@ private fun CanBus(m: Cockpit) = VFlow(Modifier.fillMaxWidth(), top = 36f) {
             }
         }
     }
+    if (l.hasBus) { Spacer(Modifier.height(14.dp)); VFlow(card, top = 1f, bottom = 1f) { HRow(Modifier.fillMaxWidth().button { l.network = !l.network }, gap = 22f, top = 22f, bottom = 22f, flexIndex = 0) { VFlow { T("Car over the network", st(23f, lineHeight = 27.6f)); Spacer(Modifier.height(6.dp)); T("Wi-Fi or cable, instead of a USB adapter", st(17f, css("#8a96a4"), lineHeight = 21f)) }; T(if (l.network) "On" else "Off", st(21f, css(if (l.network) "#4fc08d" else "#74818f"), lineHeight = 27.6f)) } } }
     Spacer(Modifier.height(36.dp))
     VFlow(bottom = 12f) { T("Messages", st(23f, css("#a3abb5"), 500, 27.6f)) }
     if (l.lines.isEmpty()) T("Change something in the car and its message appears here, also without an adapter.", st(19f, css("#8a96a4"), lineHeight = 27f))

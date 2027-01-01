@@ -19,7 +19,8 @@ class GemAssistant(val brain: GemBrain, private val actions: ActionThread = Acti
         if (a == null) { lastSource = "engine"; return offline(text) }
         val local = brain.localFirst(text) || brain.knowsBest(text)
         if (mode == GemMode.HYBRID && local || mode == GemMode.AI && mustStayLocal(text)) {
-            val r = actions.run { brain.handle(text) }
+            val r = actions.run { brain.helper = true; try { brain.handle(text) } finally { brain.helper = false } }
+            r.left?.let { return withRest(a, text, r, it) }
             if (!r.needsAi && r.kind != Kind.UNKNOWN) { a.remember(text, r); lastSource = "engine"; return r }
             // the engine started but couldn't finish: the model takes over the same words
             a.respond(text, r.lang)?.let { lastSource = "ai"; return it }
@@ -33,6 +34,19 @@ class GemAssistant(val brain: GemBrain, private val actions: ActionThread = Acti
         }
         lastSource = "engine (AI unreachable)"
         return offline(text).let { if (it.kind != Kind.UNKNOWN && "AI mode" !in it.en) it else it.copy(en = "I can't look that up right now. Ask me again in a minute.", hi = "यह मैं अभी नहीं देख पा रही। एक मिनट बाद फिर पूछिए।") }
+    }
+
+    /** The clear wishes of [text] are done; the model gets what is [left], and the engine tries it when the model is away. */
+    private fun withRest(a: GemAgent, text: String, done: Reply, left: String): Reply {
+        if (done.en.isNotBlank()) a.remember(text, done)
+        val lang = Normalizer.normalize(Normalizer.stripWake(text)).lang
+        val more = (if (clock() - failedAt > REST) a.respond(left, lang, part = true) else null)
+        if (more != null) { failedAt = Long.MIN_VALUE / 2; lastSource = "ai" } else { failedAt = clock(); lastSource = "engine (AI unreachable)" }
+        val x = more ?: offline(left).let { if (it.kind != Kind.UNKNOWN && it.kind != Kind.CHAT) it else it.copy(en = "I didn't get \"$left\".", hi = "\"$left\" समझ नहीं आया।") }
+        if (done.en.isBlank()) return x.copy(lang = lang)
+        // One of them may be a question; then the microphone stays open for it.
+        return done.copy(en = "${done.en} ${x.en}", hi = "${done.hi} ${x.hi}", lang = if (more != null) x.lang else done.lang, kind = if (done.expectReply || x.expectReply) Kind.ASK else done.kind, tier = x.tier,
+            screen = x.screen ?: done.screen, expectReply = done.expectReply || x.expectReply, left = null)
     }
 
     /** Emergencies and answers to the engine's own questions never wait for the network; delays and "when it rains" are the engine's too. */

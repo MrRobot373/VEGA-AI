@@ -21,6 +21,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.core.content.ContextCompat
 import com.gemai.gemcar.BusCar
+import com.gemai.gemcar.BusFrame
+import com.gemai.gemcar.BusPacket
+import com.gemai.gemcar.BusTalk
+import com.gemai.gemcar.CarBus
 import com.gemai.gemcar.CanFrame
 import com.gemai.gemcar.CanMap
 import com.gemai.gemcar.CanTalk
@@ -59,7 +63,13 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
     var adapter by mutableStateOf(""); private set
     val lines = mutableStateListOf<Line>()
     val linked: Boolean get() = state == State.LINKED
-    val words: String get() = when (state) {
+    val words: String get() = if (network) when (state) {
+        State.OFF -> "Getting ready"
+        State.FAILED -> "This network connection can't be used. Tap to try again"
+        State.TAKEN -> "The other Gem app has the car. Tap to use it here"
+        State.LINKED -> "Car connected"
+        else -> "Waiting for the car"
+    } else when (state) {
         State.OFF -> "No adapter plugged in"
         State.ASK -> "Tap to allow the adapter"
         State.FAILED -> "The adapter doesn't answer. Unplug it and plug it in again"
@@ -67,7 +77,7 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
         State.ON -> "Adapter ready, no car answers yet"
         State.LINKED -> "Car connected"
     }
-    val hint: String get() = if (adapter.isEmpty()) "Plug a USB-CAN adapter into this unit" else "$adapter, $SPEED"
+    val hint: String get() = if (network) (if (address.isEmpty() && !linked) "Connect this unit to the Wi-Fi or cable the car is on" else "This screen's address: ${address.ifEmpty { "this unit" }}") else if (adapter.isEmpty()) "Plug a USB-CAN adapter into this unit" else "$adapter, $SPEED"
 
     /** This app's screen is the one the driver sees. */
     var inFront = false
@@ -85,6 +95,47 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
     private var visit = 0
     /** The bus as the list knows it, to say what a message changes. */
     private var listed = BusCar()
+    // ------------------------------------------------------------------ the car's own messages, over the network
+    private val kept by lazy { app.getSharedPreferences("car-link", Context.MODE_PRIVATE) }
+    /** The list of the car maker's messages, when this app was built with one. */
+    private val bus by lazy { runCatching { CarBus(app.assets.open(CarBus.FILE).bufferedReader().readText()) }.getOrNull() }
+    val hasBus: Boolean get() = bus != null
+    private var networkOn by mutableStateOf<Boolean?>(null)
+    /** The car is reached over Wi-Fi or a network cable, with its maker's messages, instead of through a USB adapter. */
+    var network: Boolean
+        get() = (networkOn ?: kept.getBoolean("network", false)) && hasBus
+        set(v) {
+            if (v == network) return
+            networkOn = v; kept.edit().putBoolean("network", v).apply(); yielded = false
+            val w = wire; wire = null; if (w != null) running?.launch(Dispatchers.IO) { w.close() }
+            closeNet(); state = State.OFF; adapter = ""; lines.clear(); if (running != null) look(ask = true)
+        }
+    var address by mutableStateOf(""); private set
+    private var net: CarNet? = null
+    private var knownAs: String? = null
+    private val busTalk by lazy { BusTalk(bus!!, ::here, ::take, { net?.send(it) }, fuel = { m.vehicle.state.value.energy.fuel }, note = ::note, clock = SystemClock::elapsedRealtime) }
+    private fun note(n: BusTalk.Note) {
+        if (n.words.isBlank()) return
+        lines.add(0, Line(System.currentTimeMillis(), n.out, "%03X".format(n.id), n.data.take(8).joinToString(" ") { "%02X".format(it) } + if (n.data.size > 8) " …" else "", n.words.replaceFirstChar { it.uppercase() }))
+        while (lines.size > 60) lines.removeAt(lines.lastIndex)
+    }
+    private fun openNet(ask: Boolean) {
+        address = CarNet.addresses().firstOrNull().orEmpty()
+        if (net != null || opening) return
+        if (yielded && !ask) { state = State.TAKEN; return }
+        if (!inFront && !ask) return
+        val scope = running ?: return; opening = true; val shared = other() != null
+        scope.launch {
+            if (shared) { say(Said.WANT); delay(350) }
+            val n = withContext(Dispatchers.IO) { runCatching { CarNet({ f -> busTalk.heard(f) }, { busTalk.here() }) }.getOrNull() }
+            opening = false
+            if (n == null) { state = State.FAILED; return@launch }
+            if (running == null || !network) { n.close(); return@launch }
+            net = n; knownAs = null; busTalk.restart(); n.run(); follow()
+        }
+    }
+    private fun closeNet() { net?.let { n -> net = null; Thread { n.close() }.start() } }
+
     private val talk by lazy { CanTalk(::here, ::take, ::put, { intArrayOf(if (m.shell?.rightHandDrive == true) 0 else 2, visit, CanMap.CARS.indexOf(m.vehicleId).coerceAtLeast(0)) }) }
 
     private fun on(id: String) = m.pref(id).let { it == true || it == "On" }
@@ -115,7 +166,7 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
     }
 
     private fun follow() {
-        val s = when { wire != null -> if (talk.linked) State.LINKED else State.ON; else -> return }
+        val s = when { net != null -> if (busTalk.linked) State.LINKED else State.ON; wire != null -> if (talk.linked) State.LINKED else State.ON; else -> return }
         if (s == state) return
         if (s == State.LINKED) tell("The car is connected") else if (state == State.LINKED) tell("The car stopped answering")
         state = s
@@ -137,16 +188,18 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
         if (running != null) return
         running = scope; listed = here(); talk.restart()
         runCatching { ContextCompat.registerReceiver(app, seen, IntentFilter(allowed()).apply { addAction(SHARE); addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED); addAction(UsbManager.ACTION_USB_DEVICE_DETACHED) }, ContextCompat.RECEIVER_EXPORTED) }
-        jobs += scope.launch { m.vehicle.state.collect { talk.changed() } }
-        jobs += scope.launch { snapshotFlow { CanMap.SWITCHES.map(::on) }.collect { talk.changed() } }
-        jobs += scope.launch { var n = 0; while (isActive) { if (n++ % 12 == 0) look(); talk.tick(); follow(); delay(250) } }
+        fun changed() { if (net != null) busTalk.changed() else talk.changed() }
+        jobs += scope.launch { m.vehicle.state.collect { changed() } }
+        jobs += scope.launch { snapshotFlow { CanMap.SWITCHES.map(::on) }.collect { changed() } }
+        jobs += scope.launch { while (isActive) { if (net != null) { busTalk.tick(); busTalk.number?.let { n -> if (n != knownAs) { knownAs = n; m.shell?.carNumber(n); busTalk.adopt() } } }; delay(100) } }
+        jobs += scope.launch { var n = 0; while (isActive) { if (n++ % 12 == 0) look(); if (net == null) talk.tick(); follow(); delay(250) } }
     }
 
     fun stop() {
         if (running == null) return
         jobs.forEach { it.cancel() }; jobs.clear(); running = null
         runCatching { app.unregisterReceiver(seen) }
-        val had = wire != null; wire?.let { w -> wire = null; Thread { w.close() }.start() }
+        val had = wire != null || net != null; closeNet(); wire?.let { w -> wire = null; Thread { w.close() }.start() }
         state = State.OFF; adapter = ""
         if (had) say(Said.FREE)
     }
@@ -158,6 +211,7 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
     fun look(ask: Boolean = false) {
         val scope = running ?: return
         if (ask) yielded = false
+        if (network) { openNet(ask); return }
         if (wire != null || opening) return
         val usb = app.getSystemService(UsbManager::class.java) ?: return
         val (d, kind) = runCatching { usb.deviceList.values.toList() }.getOrDefault(emptyList()).firstNotNullOfOrNull { d -> kind(d)?.let { d to it } } ?: run { state = State.OFF; adapter = ""; yielded = false; return }
@@ -212,7 +266,7 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
         @Suppress("DEPRECATION") val by = i.getParcelableExtra<PendingIntent>("by")?.creatorPackage
         if (by == null || by != other()) return
         when (i.getStringExtra("what")) {
-            Said.WANT.name -> if (i.getBooleanExtra("front", false)) letGo() else if (inFront || wire != null) say(Said.MINE)
+            Said.WANT.name -> if (i.getBooleanExtra("front", false)) letGo() else if (inFront || wire != null || net != null) say(Said.MINE)
             Said.MINE.name -> if (!inFront) letGo()
             Said.FREE.name -> if (yielded) { yielded = false; look() }
         }
@@ -220,6 +274,7 @@ class CarLink(private val m: Cockpit, private val tell: (String) -> Unit = {}, p
 
     private fun letGo() {
         yielded = true
+        if (net != null) { closeNet(); state = State.TAKEN }
         val w = wire
         if (w != null) { wire = null; running?.launch(Dispatchers.IO) { w.close() } }
         if (w != null || state != State.OFF) state = State.TAKEN
@@ -317,5 +372,52 @@ private class Wire(usb: UsbManager, d: UsbDevice, private val kind: CanUsb, priv
         open = false
         runCatching { if (kind == CanUsb.SLCAN) line.bulkTransfer(to, Slcan.close, Slcan.close.size, 100) else line.controlTransfer(0x41, Candle.MODE, 0, part.id, Candle.reset, Candle.reset.size, 100) }
         runCatching { line.releaseInterface(part) }; runCatching { line.close() }
+    }
+}
+
+/**
+ * The car's messages in network packets. This screen waits on [PORT]; whoever sends car data there first is the car, until
+ * it has been silent for a while. Only devices on the same local network are listened to, and only after the driver has
+ * switched this on in Settings.
+ */
+internal class CarNet(private val got: (BusFrame) -> Unit, private val here: () -> Unit) {
+    private val socket = java.net.DatagramSocket(null as java.net.SocketAddress?).apply { runCatching { receiveBufferSize = 1 shl 20 }; try { bind(java.net.InetSocketAddress(PORT)) } catch (e: Exception) { close(); throw e } }
+    @Volatile private var open = true
+    @Volatile private var car: java.net.InetSocketAddress? = null
+    @Volatile private var heardAt = 0L
+    private val queue = LinkedBlockingQueue<BusFrame>(512)
+    private var number = 0
+
+    fun send(f: BusFrame) { queue.offer(f) }
+    fun run() { Thread({ read() }, "car-in").apply { isDaemon = true }.start(); Thread({ write() }, "car-out").apply { isDaemon = true }.start() }
+
+    private fun read() {
+        val b = ByteArray(65_535); val p = java.net.DatagramPacket(b, b.size)
+        while (open) try {
+            p.length = b.size; socket.receive(p); val from = p.address ?: continue
+            if (!(from.isSiteLocalAddress || from.isLinkLocalAddress || from.isLoopbackAddress)) continue
+            val who = java.net.InetSocketAddress(from, p.port); val t = SystemClock.elapsedRealtime()
+            if (car != who && car != null && t - heardAt < 2000) continue // one car at a time
+            if (!BusPacket.read(b, p.length, got)) continue
+            car = who; heardAt = t; here()
+        } catch (_: Exception) { if (open) Thread.sleep(50) }
+    }
+    private fun write() {
+        var said = 0L
+        while (open) {
+            val first = try { queue.poll(200, TimeUnit.MILLISECONDS) } catch (_: InterruptedException) { null }
+            val to = car; val t = SystemClock.elapsedRealtime()
+            if (to == null) continue
+            val l = ArrayList<BusFrame>(); if (first != null) { l += first; queue.drainTo(l, 40) }
+            if (l.isEmpty() && t - said < 900) continue
+            said = t; val d = BusPacket.write(number++ and 255, l); runCatching { socket.send(java.net.DatagramPacket(d, d.size, to)) }
+        }
+    }
+    fun close() { open = false; runCatching { socket.close() } }
+
+    companion object {
+        const val PORT = 20_000
+        /** This unit's own addresses on Wi-Fi or cable. */
+        fun addresses(): List<String> = runCatching { java.net.NetworkInterface.getNetworkInterfaces().toList().filter { it.isUp && !it.isLoopback && !it.name.startsWith("rmnet") && !it.name.startsWith("dummy") }.flatMap { it.inetAddresses.toList() }.filterIsInstance<java.net.Inet4Address>().filter { it.isSiteLocalAddress }.map { it.hostAddress.orEmpty() } }.getOrDefault(emptyList())
     }
 }

@@ -112,7 +112,7 @@ fun ColumnScope.TryPage(ivi: Ivi) {
     fun set(b: (CarState) -> CarState) { ivi.touched(); v.accept(b(v.state.value)); m.syncCar() }
     @Composable fun choice(title: String, vararg o: Triple<String, Boolean, (CarState) -> CarState>) { Line(title); Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((n, on, act) in o) Word(n, on, Modifier.weight(1f), 46.dp, size = 15f) { set(act) } } }
     Back("Try the car") { ivi.page = "watch" }
-    if (ivi.link.linked) { T("The laptop car is connected: use its own controls, they come here over the CAN bus.", 16f, C.t2, lines = 4, line = 1.35f); return }
+    if (ivi.link.linked) { T("The car is connected: use its own controls, they come here over the CAN bus.", 16f, C.t2, lines = 4, line = 1.35f); return }
     fun roll(k: Int): (CarState) -> CarState = { s -> s.copy(gear = if (k > 0) Gear.D else Gear.P, speedKmh = k, body = if (k > 0) s.body.copy(locked = true) else s.body) }
     Scroll(9) {
         choice("Speed", Triple("Parked", c.speedKmh == 0, roll(0)), Triple("40", c.speedKmh == 40, roll(40)), Triple("80", c.speedKmh == 80, roll(80)), Triple("120", c.speedKmh == 120, roll(120)))

@@ -53,6 +53,8 @@ data class Reply(
     val aiContext: String? = null,
     /** "Did you mean…": what the driver can pick from, by voice ("the second one") or on the screen. */
     val choices: List<Choice> = emptyList(),
+    /** Of several wishes, the part the engine isn't sure of: the AI gets only that ([GemBrain.helper]). */
+    val left: String? = null,
 ) {
     /** One thing Gem could do; [say] is the sentence that picks it. */
     data class Choice(val en: String, val hi: String, val intent: String)
@@ -142,6 +144,10 @@ interface BrainEnv {
     /** Removes the newest note or reminder (for "no, buy bread" right after "take a note: buy milk"). */
     fun removeLastNote(): Boolean = false
     fun removeLastReminder(): Boolean = false
+    /** What the app around the brain does by itself with one plain command (the radio, the web, who is driving); null: not its own. */
+    fun own(text: String): Reply? = null
+    /** Whether [own] would do something with [text]. */
+    fun owns(text: String): Boolean = false
     /** Sets a wake-up alarm in the clock app; the default saves it as a reminder instead. */
     fun setAlarm(at: LocalDateTime): Boolean = addReminder("Wake-up alarm", at)
 }
@@ -374,12 +380,18 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     }
 
     /** Every word of it understood, or one of the everyday ways to ask for something ([Exact], [Said]); null: the other readers' turn. */
+    /** "The average of 20 and 26", "बीस और छब्बीस के बीच": no number to take as it is; the AI works it out, the engine asks. */
+    private fun inBetween(t: String): Boolean = Text.fold(t).let { f -> BETWEEN.containsMatchIn(f) && SETTABLE.containsMatchIn(f) && !isQuestion(t, emptyList()) }
+    private val BETWEEN = Regex(Text.pattern("\\b(?:average|mean|middle) of\\b|\\bbetween \\S+ (?:degrees? )?and\\b|(?:और|aur) \\S+ (?:डिग्री |degree )?(?:के|ke) (?:बीच|beech|bich)|औसत"), RegexOption.IGNORE_CASE)
+    private val SETTABLE = Regex(Text.pattern("\\b(?:temp\\w*|volume|degrees?|fan|sides?|brightness|taapmaan|tapman|awaaz|pankha)\\b|तापमान|टेम्परेचर|आवाज|वॉल्यूम|डिग्री|पंखा|फैन|ब्राइटनेस"), RegexOption.IGNORE_CASE)
     private fun exactly(text: String, lang: Lang, plain0: Boolean = false): Reply? {
         // While the call for help counts down every word is about that; a message or a name somebody waits for is taken as it is said.
         if (sosTurn >= turnNo - 2) return if (Said.callsOff(text) && env.cancelSos()) { sosTurn = -10; pending = null; say("SOS cancelled. Say \"SOS\" any time.", "SOS रद्द कर दिया। ज़रूरत हो तो \"SOS\" कहिए।", Kind.CHAT, intent = "ivi.sos") } else null
         val waits = pending?.takeIf { it.expires >= clock() }
         if (waits != null && waits !is Pending.Zone && waits !is Pending.Confirm && waits !is Pending.Choose && waits !is Pending.Suggest || loneHearing) return null
         val said = Normalizer.stripWake(Normalizer.stripFillers(text))
+        if (waits == null && !plain0) several(said, lang)?.let { return it }
+        if (waits == null && inBetween(said)) return Reply("Which value exactly? Tell me the number and I'll set it.", "ठीक कितना रखूँ? नंबर बता दीजिए।", lang = lang, kind = Kind.ASK, intent = "dialog.which", expectReply = true)
         Exact.read(said, env.rightHandDrive)?.let { l ->
             val acts = l.map { a -> a.copy(text = said, lang = lang, source = "exact", color = a.color?.let { Normalizer.normalize(it).color }) }
             pending = null
@@ -394,7 +406,6 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             return Reply(en, hi, kind = no?.kind ?: Kind.ACTION, intent = acts.last().intent, screen = done.lastOrNull { it.screen != null }?.screen)
         }
         if (waits != null || plain0) return null
-        several(said, lang)?.let { return it }
         val plain = Said.plain(said) ?: return null
         if (plain.startsWith("#")) return execute(Parse(plain.drop(1), confidence = 1.0, source = "exact", text = said, lang = lang), said, emptyList())
         if (Text.fold(plain) == Text.fold(said).trim()) return null
@@ -403,25 +414,51 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         // The plain words take the same way through the brain as if they had been said.
         turnNo--; return answer(plain, lang).also { history.removeLastOrNull() }
     }
-    /**
-     * "Close all windows, turn the headlights off and lock the car": each part a whole command of its own, so each is done. Only when
-     * every part is understood; otherwise the other readers look at the sentence as one.
-     */
-    private fun several(said: String, lang: Lang): Reply? {
-        if (NOT_SEVERAL.containsMatchIn(Text.fold(said))) return null
-        val parts = said.split(PART).map { it.trim(' ', ',', '.') }.filter { it.isNotBlank() }; if (parts.size !in 2..4) return null
-        var exact = 0
-        val acts = parts.map { t -> Exact.read(t, env.rightHandDrive)?.also { exact++ }?.map { it.copy(text = t, lang = lang, source = "exact", color = it.color?.let { c -> Normalizer.normalize(c).color }) }
-            ?: nlu.parse(t).takeIf { p -> !p.isUnknown && !p.confirm && !p.needsZone && !p.isCompound && isCarIntent(p.intent) && !p.intent.endsWith(".get") && p.confidence >= .8 && p.source in setOf("grammar", "rules", "rule") && t.split(' ').size >= 2 }?.let { listOf(it.copy(lang = lang)) } ?: return null }.flatten()
-        if (exact == 0) return null
-        val undos = ArrayList<() -> Outcome>()
-        val done = acts.map { a -> undoTurn = -1; execute(a, a.text, emptyList()).also { if (undoTurn == turnNo) undo?.let { u -> undos += u } } }
-        pending = null
-        if (undos.isNotEmpty()) { undo = { undos.asReversed().map { it() }.last() }; undoTurn = turnNo; undoLabel = done.joinToString(" ") { it.en } to done.joinToString(" ") { it.hi } }
-        return Reply(done.joinToString(" ") { it.en }, done.joinToString(" ") { it.hi }, kind = if (done.all { it.kind == Kind.ACTION || it.kind == Kind.ANSWER }) Kind.ACTION else Kind.REFUSED, intent = "compound", screen = done.lastOrNull { it.screen != null }?.screen)
+    /** Whether [text] asks for more than one thing (see [Several]); it is then for the brain to take apart. */
+    fun isSeveral(text: String): Boolean = runCatching { planOf(text) != null }.getOrDefault(false)
+    private var planned: Pair<String, Several.Plan?>? = null
+    internal fun planOf(text: String): Several.Plan? {
+        if (taking || loneHearing || sosTurn >= turnNo - 2 || pending?.let { it.expires >= clock() } == true || isEmergency(text)) return null
+        planned?.takeIf { it.first == text }?.let { return it.second }
+        return Several.plan(Normalizer.stripWake(Normalizer.stripFillers(text)), env.rightHandDrive, ::isCommand).also { planned = text to it }
     }
-    private val PART = Regex("\\s*,\\s*(?:and |aur |then |phir |और |फिर )?|\\s+(?:and then|and|aur phir|aur saath mein|saath mein|saath hi|aur|then|phir|और साथ में|साथ में|साथ ही|और फिर|और|फिर)\\s+", RegexOption.IGNORE_CASE)
-    private val NOT_SEVERAL = Regex(Text.pattern("\\b(?:if|when|after|before|until|unless|said|told|don'?t|do not|never|mat|nahi|nahin|agar|jab|remind|message|whatsapp|minutes?|hours?|baje|seconds?)\\b|अगर|मत|नहीं|याद|मिनट|घंटे|बजे"), RegexOption.IGNORE_CASE)
+    /** What it means depends on what is open just now; a command it is all the same. */
+    private val EVERYTHING = Regex(Text.pattern("(?:shut|close) (?:it all|everything)(?: up)?|(?:sab|sab kuch|सब|सब कुछ) (?:band|bandh|बंद) (?:karo|kar do|kar dena|करो|कर दो|कर देना)"), RegexOption.IGNORE_CASE)
+    /** A whole command by itself, known for sure. */
+    private fun isCommand(t: String): Boolean {
+        if (Exact.whole(t, env.rightHandDrive) != null) return true
+        Said.one(t)?.let { return it != "stop speaking" && it != "say that again" && it != "close it" }
+        if (EVERYTHING.matches(Text.fold(t))) return true
+        if (nlu.parse(t).intent.let { it == "media.source.fm" || it == "media.radio.on" }) return true
+        if (Moments.cabinLight(t) != null || env.powertrain == "EV" && Volts.regen(Text.fold(t), s.energy.regen) != null || env.owns(t)) return true
+        val p = nlu.parse(t); if (p.isUnknown || p.confirm || p.needsZone || p.isCompound || p.intent.startsWith("dialog.") || p.intent.startsWith("assistant.chat")) return false
+        return p.confidence >= .6 && (p.source in setOf("grammar", "rules", "rule", "names") || nlu.agreed(p))
+    }
+    /** Inside one sentence of several commands: each of them is taken alone. */
+    private var taking = false
+    /** An AI model is there to take what the engine isn't sure of. */
+    internal var helper = false
+    private fun several(said: String, lang: Lang): Reply? {
+        val plan = planOf(asSaid).let { it ?: planOf(said) } ?: return null
+        val undos = ArrayList<() -> Outcome>(); val done = ArrayList<Reply>(); var asks: Pending? = null; val left = ArrayList<String>(); taking = true
+        try {
+            for ((k, part) in plan.does.withIndex()) { val (c, known) = part; undoTurn = -1; pending = null
+                if (!known && helper) { left += c; continue }
+                val own = env.own(c); val r = own ?: answer(c).also { history.removeLastOrNull() }
+                if (own == null && undoTurn >= 0) undo?.let { undos += it }
+                // What wasn't understood is said, never left out in silence.
+                if (!known && (r.kind == Kind.UNKNOWN || r.kind == Kind.CHAT || r.intent == "dialog.choose")) { if (k > 0 && Several.asks(c) && Several.asks(plan.does[k - 1].first)) continue // "how is the weather, how many degrees": the same question
+                    done += Reply("I didn't get \"$c\".", "\"$c\" समझ नहीं आया।", kind = Kind.UNKNOWN); continue }
+                if (r.needsAi && helper) { left += c; continue }
+                if (r.kind == Kind.ASK && asks == null) asks = pending
+                done += r }
+        } finally { taking = false; planned = null }
+        pending = asks; val rest = left.joinToString(", ").ifBlank { null }
+        if (done.isEmpty()) return Reply("", "", lang = lang, kind = Kind.UNKNOWN, left = rest)
+        if (undos.isNotEmpty()) { undo = { undos.asReversed().map { it() }.last() }; undoTurn = turnNo; undoLabel = done.joinToString(" ") { it.en } to done.joinToString(" ") { it.hi } }
+        val en = done.map { it.en.trim() }.filter { it.isNotBlank() }.distinct().joinToString(" "); val hi = done.map { it.hi.trim() }.filter { it.isNotBlank() }.distinct().joinToString(" ")
+        return Reply(en, hi, lang = lang, kind = if (asks != null) Kind.ASK else if (done.any { it.kind == Kind.ACTION }) Kind.ACTION else done.last().kind, intent = if (done.size == 1) done[0].intent else "compound", screen = done.lastOrNull { it.screen != null }?.screen, expectReply = asks != null, left = rest)
+    }
     private fun bothSides(acts: List<Parse>, done: List<Reply>): Pair<String, String>? {
         if (acts.size != 2 || acts[0].intent != acts[1].intent || !acts[0].intent.startsWith("seat.") || acts.map { it.zone } != listOf("driver", "passenger") || done.any { it.kind != Kind.ACTION }) return null
         val (a, b) = done; if (!a.en.startsWith("Driver ") || !b.en.startsWith("Passenger ") || a.en.removePrefix("Driver ") != b.en.removePrefix("Passenger ")) return null
@@ -1122,7 +1159,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             any("model", "variant", "वेरिएंट", "मॉडल", "petrol variant", "ev chala") && any("which", "kaun", "kya", "what", "कौन", "क्या", "ya petrol", "या पेट्रोल") ->
                 ans("This is the ${env.vehicleCode}, ${if (env.powertrain == "EV") "a fully electric car" else "a petrol car"}.", "यह ${env.vehicleCode} है, ${if (env.powertrain == "EV") "पूरी तरह इलेक्ट्रिक" else "पेट्रोल"} गाड़ी।")
             any("gear", "गियर") && any("speed", "gati", "गति", "fast", "tez", "kitni") ->
-                ans("You're in ${c.gear}, doing ${c.speedKmh} km/h.", "गियर ${c.gear}, गति ${c.speedKmh} किमी/घंटा।")
+                if (com.gemai.gemcar.CarAlert.NO_SPEED in c.alerts) ans("The car isn't telling me its speed right now.", "अभी गाड़ी से रफ़्तार की जानकारी नहीं मिल रही।") else ans("You're in ${c.gear}, doing ${c.speedKmh} km/h.", "गियर ${c.gear}, गति ${c.speedKmh} किमी/घंटा।")
             any("passenger", "पैसेंजर") && any("temp", "temperature", "तापमान") ->
                 ans("Passenger side is set to ${c.climate.passengerTemp.fmt()} degrees.", "पैसेंजर साइड ${c.climate.passengerTemp.fmt()} डिग्री पर है।", "climate")
             any("meri", "my", "driver", "mera", "मेरा", "मेरी") && any("set temp", "set temperature", "सेट", "set tem") ->
@@ -2145,6 +2182,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
      */
     fun localFirst(text: String): Boolean = runCatching {
         val spoken = Normalizer.stripWake(text)
+        if (pending == null && inBetween(spoken)) return false
         val f = Text.fold(spoken)
         if (pending != null || isSos(spoken) || Care.need(f) != null || TEST_TALK.containsMatchIn(f)) return true
         val raw = Normalizer.stripLead(NegScope.strip(spoken), true)
@@ -2162,6 +2200,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
 
     /** Delays, moments to wait for and the unit's own radios: the model has no tool for these and would promise what nobody keeps. */
     fun knowsBest(text: String): Boolean = runCatching {
+        if (isSeveral(text)) return true
         if (Normalizer.stripWake(Normalizer.stripFillers(text)).let { Exact.read(it, env.rightHandDrive) != null || Said.plain(it) != null }) return true
         val raw = Normalizer.stripLead(Normalizer.stripWake(text), true); val f = Text.fold(raw)
         if (lastDone?.intent?.let { it.startsWith("comfort.") || it.startsWith("hvac.relative.") } == true && littleMore(text)) return true
@@ -2612,6 +2651,8 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         else -> "windows" to "सभी खिड़कियाँ"
     }
 
+    /** "Volume 5" is half way up; "5 percent" and "10" are what they say, never full blast. */
+    private val PER_CENT = kotlin.text.Regex("%|per ?cent|परसेंट|पर्सेंट|प्रतिशत|फीसदी|फ़ीसदी", RegexOption.IGNORE_CASE)
     private fun percent(p: Parse) = p.quantities.firstOrNull { it.unit == "percent" || it.unit == null }?.value
     private fun number(p: Parse) = p.quantities.firstOrNull()?.value
     private fun Float.fmt() = if (this % 1f == 0f) toInt().toString() else "%.1f".format(Locale.US, this)
@@ -3314,7 +3355,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             "media.volume_up" -> { val v = (env.volume() + 10).coerceAtMost(100); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
             "media.volume_down" -> { val v = (env.volume() - 10).coerceAtLeast(0); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
             "media.volume.set" -> if (number(p) == null) { pending = Pending.Zone(p, ttl()); say("It's at ${env.volume()}. What volume would you like?", "अभी ${env.volume()} है। कितना वॉल्यूम चाहिए?", Kind.ASK, intent = i, expect = true) }
-                else { val v = number(p)!!.roundToInt().let { if (it <= 10) it * 10 else it }.coerceIn(0, 100); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
+                else { val v = number(p)!!.roundToInt().let { if (it < 10 && !PER_CENT.containsMatchIn(raw)) it * 10 else it }.coerceIn(0, 100); ok(env.media("volume", v), "Volume $v.", "वॉल्यूम $v।") }
             // The tuner belongs to the head unit's own radio app: open that, or say so. Music from elsewhere is not "the radio".
             "media.source.fm", "media.source.am", "media.source.dab", "media.radio.set", "media.radio.on" -> if (env.openApp("radio") || env.openApp("fm")) say("Opening the radio.", "रेडियो खोल रही हूँ।", intent = i, screen = "stay")
                 else say("I can't tune a radio on this head unit. I can play music instead: just say play music.", "इस हेड यूनिट पर मैं रेडियो नहीं चला सकती। गाने चला सकती हूँ, बस कहिए गाना चलाओ।", Kind.UNSUPPORTED, intent = i)

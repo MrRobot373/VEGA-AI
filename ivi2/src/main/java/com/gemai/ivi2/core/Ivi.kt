@@ -386,6 +386,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
 
     override val inCall get() = Calls.live.isNotEmpty()
     override fun answers(text: String) = watch.waitsFor(text) || scenes.knows(text)
+    override fun owns(text: String): Boolean = Talk.radio(text, radio.stations) != null || Talk.web(text, tab == Tab.WEB && web.open) != null || scenes.knows(text)
     /** While the phone rings, a plain "yes" or "no" is about the call. */
     override fun intercept(text: String): Reply? {
         heard()
@@ -550,6 +551,11 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
     }
 
     /** The car itself did something (a door opened by hand): the car screen shows the side where it happened. */
+    /** "GMSBEV…": an electric car is on the bus, so this screen becomes an electric car's. */
+    override fun carNumber(number: String) {
+        val k = kindOf(number) ?: return; if (garage.kind == k) return
+        fit(fresh = true) { garage.kind = k }; tell(if (k == Garage.Kind.ELECTRIC) "An electric car is connected" else "A petrol car is connected")
+    }
     override fun carMoved(was: CarState) {
         val now = m.vehicle.state.value
         if (tab == Tab.CAR && dragging == null) moved(was, now, carShot(now), shot)?.let { (t, s) -> if (t == Tab.CAR) { shot = s; carPage = if (was.windows != now.windows || was.wipers != now.wipers) CarPage.WINDOWS else if (s == Shot.FUEL || s == Shot.PACK) CarPage.ENERGY else if (s == Shot.BONNET) CarPage.MORE else CarPage.DOORS } }
@@ -724,6 +730,7 @@ class Ivi private constructor(val app: Application, live: Boolean) : Shell {
         internal fun forget() { one = null }
 
         /** What a voice command changed on the car, as the screen that shows it. */
+        fun kindOf(number: String): Garage.Kind? = if (!number.startsWith("GMS")) null else if (number.startsWith("GMSBEV") || number.startsWith("GMSFCEV")) Garage.Kind.ELECTRIC else Garage.Kind.PETROL
         fun moved(a: CarState, b: CarState, open: Shot, now: Shot): Pair<Tab, Shot>? {
             if (a.body.openDoors != b.body.openDoors) return Tab.CAR to Shot.TOP
             if (a.body.trunkOpen != b.body.trunkOpen) return Tab.CAR to Shot.REAR

@@ -164,11 +164,11 @@ fun ColumnScope.StatusPanel(ivi: Ivi) {
         if (!c.energy.fuel) Item(charging(c.energy), "Battery ${degrees(Math.round(c.energy.batteryTemp).toFloat())}, ${"%.0f".format(java.util.Locale.US, c.energy.kwhNow)} kWh left", "zap", height = 56.dp) { ivi.touched(); ivi.openEnergy() }
         if (ivi.garage.has("tpms")) { T("Tyres, ${if (m.pref("pressureUnit") == "PSI") "psi" else "bar"}", 16f, C.t2, modifier = Modifier.padding(top = 6.dp))
         fun p(v: Float) = if (m.pref("pressureUnit") == "PSI") "${Math.round(v * 14.5038f)}" else "%.1f".format(java.util.Locale.US, v)
-        val low = com.gemai.gemcar.Tyres.LOW_BAR
+        val low = c.tyres.lowAt
         for ((l, r) in listOf(("Front left" to c.tyres.fl) to ("Front right" to c.tyres.fr), ("Rear left" to c.tyres.rl) to ("Rear right" to c.tyres.rr)))
             Two({ Fact(l.first, p(l.second), l.second < low, it) }, { Fact(r.first, p(r.second), r.second < low, it) }) }
         Two({ Fact("Outside", degrees(c.outsideTemp.toInt().toFloat()), false, it) }, { Fact("Inside", degrees(Math.round(c.cabinTemp).toFloat()), false, it) })
-        Two({ Fact("Gear", if (c.speedKmh > 0) "${c.gear}, ${c.speedKmh} km/h" else "${c.gear}", false, it) }, { Fact("Parking brake", if (c.gear == com.gemai.gemcar.Gear.P) "On" else "Off", false, it) })
+        Two({ Fact("Gear", if (com.gemai.gemcar.CarAlert.NO_SPEED in c.alerts) "${c.gear}, – km/h" else if (c.speedKmh > 0) "${c.gear}, ${c.speedKmh} km/h" else "${c.gear}", false, it) }, { Fact("Parking brake", if (c.gear == com.gemai.gemcar.Gear.P) "On" else "Off", false, it) })
         Two({ Fact("Distance driven", "12,480 km", false, it) }, { Fact("Trip A", "132 km", false, it) })
         if (!ivi.garage.has("belts")) Fact("Washer fluid", "${c.wipers.fluidPct}%", c.wipers.fluidPct <= 10, Modifier.fillMaxWidth()) else Two({ Fact("Washer fluid", "${c.wipers.fluidPct}%", c.wipers.fluidPct <= 10, it) }, { Fact("Seat belts", if (c.comfort.unbeltedOccupants) "Open" else "Fastened", c.comfort.unbeltedOccupants, it) })
     }
@@ -242,6 +242,7 @@ private fun ColumnScope.BusPage(ivi: Ivi) {
     val l = ivi.link
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("arrow-left", "Back", 38.dp, glyph = 18.dp) { ivi.busOpen = false }; T("CAN bus", 22f, weight = 500) }
     Item(l.words, l.hint, if (l.state == CarLink.State.LINKED) "check" else if (l.state in listOf(CarLink.State.FAILED, CarLink.State.ASK, CarLink.State.TAKEN)) "circle-alert" else null, height = 58.dp, subLines = 2) { l.look(ask = true) }
+    if (l.hasBus) State("Car over the network", if (l.network) "On" else "Off", l.network, Modifier.fillMaxWidth(), 54.dp) { ivi.touched(); l.network = !l.network }
     if (l.lines.isEmpty()) T("Change something in the car and its message appears here, also without an adapter.", 16f, C.t2, lines = 3, line = 1.35f)
     Scroll(12) {
         for (x in l.lines) Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {

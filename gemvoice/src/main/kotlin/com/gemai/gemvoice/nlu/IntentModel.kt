@@ -34,14 +34,16 @@ class IntentModel private constructor(
 
     /** The [k] most likely classes with their probabilities, best first. */
     fun rank(n: Normalized, k: Int): List<Pair<String, Double>> {
-        last?.let { (light, r) -> if (light == n.raw && r.size >= k) return r.take(k) }
-        val e = probabilities(n)
+        synchronized(known) { known[n.raw] }?.let { if (it.size >= k) return it.take(k) }
+        val e = probabilities(n); runs++
         val r = e.indices.sortedByDescending { e[it] }.take(maxOf(k, 8)).map { classes[it] to e[it] }
-        last = n.raw to r
+        synchronized(known) { known[n.raw] = r }
         return r.take(k)
     }
-    /** One turn asks about the same sentence several times. */
-    @Volatile private var last: Pair<String, List<Pair<String, Double>>>? = null
+    /** One turn asks about the same sentence, and the parts it is made of, several times; working it out is the slow part. */
+    private val known = object : LinkedHashMap<String, List<Pair<String, Double>>>(64, .75f, true) { override fun removeEldestEntry(e: MutableMap.MutableEntry<String, List<Pair<String, Double>>>) = size > 48 }
+    /** How often the answer had to be worked out. */
+    @Volatile internal var runs = 0; private set
 
     /**
      * The second opinion: a model that knows what words mean, not only which ones it has seen ([Encoder]). The two are
@@ -49,7 +51,7 @@ class IntentModel private constructor(
      * more often, than either alone. Null while it isn't bundled or loaded; this model then decides by itself.
      */
     @Volatile var partner: Encoder? = null
-        set(value) { field = value; last = null; match = value?.let { e -> val at = e.classes.withIndex().associate { (i, c) -> c to i }; IntArray(classes.size) { at[classes[it]] ?: -1 } } }
+        set(value) { field = value; synchronized(known) { known.clear() }; match = value?.let { e -> val at = e.classes.withIndex().associate { (i, c) -> c to i }; IntArray(classes.size) { at[classes[it]] ?: -1 } } }
     @Volatile private var match: IntArray? = null
 
     private fun probabilities(n: Normalized): DoubleArray {

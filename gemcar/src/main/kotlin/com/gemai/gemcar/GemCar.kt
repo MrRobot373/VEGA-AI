@@ -197,9 +197,9 @@ data class Energy(
 }
 
 /** Tyre pressures in bar. */
-data class Tyres(val fl: Float = 2.97f, val fr: Float = 3.03f, val rl: Float = 3.03f, val rr: Float = 3.03f) {
+data class Tyres(val fl: Float = 2.97f, val fr: Float = 3.03f, val rl: Float = 3.03f, val rr: Float = 3.03f, /** Below this the car calls a tyre low. */ val lowAt: Float = LOW_BAR) {
     val lowest get() = minOf(fl, fr, rl, rr)
-    val low get() = lowest < LOW_BAR
+    val low get() = lowest < lowAt
     companion object { const val LOW_BAR = 2.4f }
 }
 
@@ -229,6 +229,26 @@ data class Comfort(
     fun vent(z: Zone) = if (z == Zone.DRIVER) ventDriver else ventPassenger
 }
 
+/** Faults and dangers a real car reports on its bus, most urgent first. [en] and [hi]: what Gem says about it; null: only shown. */
+enum class CarAlert(val title: String, val en: String?, val hi: String?) {
+    CRASH("Crash reported by the car", "The car has reported a crash. If you need help, say S O S.", "गाड़ी ने टक्कर की सूचना दी है। मदद चाहिए तो एस ओ एस बोलिए।"),
+    OBSTACLE("Obstacle ahead, brake", null, null),
+    ENGINE_HOT("Engine too hot", "The engine is too hot. Please stop somewhere safe and switch it off.", "इंजन बहुत गर्म हो गया है। सुरक्षित जगह रुककर इसे बंद कर दीजिए।"),
+    OIL_LOW("Oil pressure low", "The oil pressure is low. Please stop somewhere safe and switch the engine off.", "ऑयल प्रेशर कम है। सुरक्षित जगह रुककर इंजन बंद कर दीजिए।"),
+    BATTERY_HOT("Drive battery too hot", "The drive battery is too hot. Please stop somewhere safe, get out and call for help.", "गाड़ी की बैटरी बहुत गर्म हो गई है। सुरक्षित जगह रुकिए, बाहर आ जाइए और मदद बुलाइए।"),
+    HIGH_VOLTAGE("Fault in the high-voltage system", "There's a fault in the high-voltage system. Please stop somewhere safe and call the service centre. Don't touch the orange cables.", "हाई वोल्टेज सिस्टम में ख़राबी है। सुरक्षित जगह रुककर सर्विस सेंटर को कॉल कीजिए। नारंगी तारों को मत छूइए।"),
+    STEERING("Steering fault", "There's a fault in the steering. Please slow down and stop somewhere safe.", "स्टीयरिंग में ख़राबी है। धीरे हो जाइए और सुरक्षित जगह रुकिए।"),
+    BRAKE_FLUID("Brake fluid low", "The brake fluid is low. Please stop somewhere safe and have the brakes checked.", "ब्रेक फ़्लूइड कम है। सुरक्षित जगह रुककर ब्रेक की जाँच करवाइए।"),
+    MOTOR("Electric motor fault", "There's a fault in the electric motor. Please stop somewhere safe and call the service centre.", "इलेक्ट्रिक मोटर में ख़राबी है। सुरक्षित जगह रुककर सर्विस सेंटर को कॉल कीजिए।"),
+    ABS("ABS fault", "The ABS isn't working. The brakes still work; keep more distance and have it checked.", "एबीएस काम नहीं कर रहा। ब्रेक काम कर रहे हैं, पर ज़्यादा दूरी रखिए और जाँच करवाइए।"),
+    AIRBAG("Airbag fault", "The car reports a fault in the airbags. Please have it checked soon.", "एयरबैग में ख़राबी है। जल्दी जाँच करवा लीजिए।"),
+    CHARGER("On-board charger fault", "The car's charger has a fault, so charging may not work.", "गाड़ी के चार्जर में ख़राबी है, चार्जिंग शायद न हो।"),
+    WEAK_12V("12 V battery weak", "The small 12 volt battery is weak. Please have it checked soon.", "बारह वोल्ट की छोटी बैटरी कमज़ोर है। जल्दी जाँच करवा लीजिए।"),
+    TIRED("Driver looks tired", "You seem tired. How about a short break? I can find a place nearby.", "आप थके हुए लग रहे हैं। थोड़ा रुक लें? मैं पास में कोई जगह ढूँढ सकती हूँ।"),
+    NO_SPEED("Speed not available", "I'm not getting the speed from the car right now.", "अभी गाड़ी से रफ़्तार की जानकारी नहीं मिल रही।"),
+    NO_LEVEL("Battery or fuel level not available", "I'm not getting the battery or fuel level from the car right now.", "अभी गाड़ी से बैटरी या पेट्रोल की जानकारी नहीं मिल रही।"),
+}
+
 enum class Zone { DRIVER, PASSENGER }
 
 enum class Gear { P, R, N, D }
@@ -256,11 +276,14 @@ data class CarState(
     val trip: Trip = Trip(),
     val outsideTemp: Float = 17f,
     val cabinTemp: Float = 20f,
+    /** What the car itself reports as wrong. */
+    val alerts: Set<CarAlert> = emptySet(),
 ) {
     val parked: Boolean get() = gear == Gear.P && speedKmh == 0
 
     /** Things the driver should know about, most urgent first. */
     val warnings: List<String> get() = buildList {
+        alerts.forEach { add(it.title) }
         if (!parked && (body.doorsOpen)) add("Door open")
         if (!parked && (body.frunkOpen || body.trunkOpen)) add("Trunk open")
         if (!parked && body.bonnetOpen) add("Bonnet open")

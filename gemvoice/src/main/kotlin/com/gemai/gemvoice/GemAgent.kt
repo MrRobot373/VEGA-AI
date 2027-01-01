@@ -89,10 +89,11 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
      * Answers one utterance. Null when the model could not be reached before anything was done, so the caller can fall
      * back to the offline engine; once a tool has run, a failure ends the turn with what the car already confirmed.
      */
-    fun respond(text: String, lang: Lang, patience: Long = LONGEST): Reply? {
+    /** [part]: [text] is the rest of a longer request; what came before it is done and in [memory]. */
+    fun respond(text: String, lang: Lang, patience: Long = LONGEST, part: Boolean = false): Reply? {
         val trace = mutableListOf<String>(); asked = text
         lastTrace = trace
-        val turn = mutableListOf(msg("user", if (lang == Lang.HI) "$text\n[Reply in Hindi, Devanagari script.]" else text))
+        val turn = mutableListOf(msg("user", text + (if (part) "\n[This is the rest of the request above. Everything else in it is already done and was said: do and answer only this part.]" else "") + if (lang == Lang.HI) "\n[Reply in Hindi, Devanagari script.]" else ""))
         val done = mutableListOf<Reply>()
         var screen: String? = null
         var anyTool = false
@@ -202,7 +203,7 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
             val action = a.str("action") ?: "play"
             val q = a.str("query"); val provider = a.str("provider")?.lowercase()?.replace(" ", "")?.let { PROVIDER_ALIASES[it] ?: it }
             val p = when (action) {
-                "play" -> if (q == null && provider == null) Parse("media.play")
+                "play" -> if (q == null && provider in setOf("radio", "fm", "fmradio")) Parse("media.source.fm") else if (q == null && provider == null) Parse("media.play")
                     else Parse("media.provider.play", slots = buildMap { q?.let { put("query", it) }; provider?.let { put("provider", it) }; put("kind", a.str("kind") ?: "song") })
                 "volume" -> Parse("media.volume.set", quantities = listOf(com.gemai.gemvoice.nlu.Quantity(a.num("value") ?: 50.0, "percent")))
                 "shuffle", "repeat" -> Parse("media.$action", slots = mapOf("on" to (a["on"]?.let { a.bool("on") } ?: true).toString()))
@@ -321,6 +322,7 @@ CAR CONTROLS (car_control)
 - intent must be one id from the list below; choose the one whose example matches what the driver means. value = the number said (temperature in °C ${"%.0f".format(15f)}–28, fan 1–3, percent 0–100, level 1–3); unit "celsius", "percent" or "level"; color as a plain colour name.
 - Zones: if the driver names a seat, window or door, pass its zone. "All windows/doors" → zone all. Personal comfort requests from the driver ("warm my seat", "I'm cold") are for the driver. If a window, door or seat command could mean several and the driver didn't say, ask which.
 - Feelings mean actions: cold → temperature up about 2 degrees and driver seat heating level 2 if the car has it; hot → A/C on, temperature down about 2 degrees, seat ventilation if available; sleepy or tired → cooler cabin, fresh outside air, suggest a break and offer to find coffee; misty windscreen → front defrost; stuffy → fresh air or open windows a little.
+- "AC on" is hvac.ac.on. "3 degrees warmer", "3 degree garam karo" is hvac.relative.warmer with value 3, never a temperature of 3 degrees. "आवाज़", "awaaz" and "volume" are the music's volume (media tool), never the fan.
 - Relative requests ("a bit warmer", "turn it down", "and the passenger side?") refer to the last thing changed; use the conversation.
 - The car refuses unsafe things itself (doors or boot while moving, video while driving); pass its reason on.
 - Emergency (crash, injury, fire, medical problem, someone says help urgently): call emergency_sos at once, then reassure briefly.$electric

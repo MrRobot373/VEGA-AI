@@ -30,6 +30,8 @@ interface Shell {
 
     /** The car itself did something, by hand or because it drives; [was]: how it stood before. */
     fun carMoved(was: com.gemai.gemcar.CarState) {}
+    /** The car on the bus has told its number; the letters in it say what kind of car it is. */
+    fun carNumber(number: String) {}
     /** A short line on the screen; false: not shown here. */
     fun line(text: String): Boolean = false
 
@@ -56,6 +58,8 @@ interface Shell {
 
     /** Answers something said before the command engine sees it (yes or no to an incoming call). */
     fun intercept(text: String): Reply? = null
+    /** Whether [intercept] has something to do with [text]. */
+    fun owns(text: String): Boolean = false
     /** Private things (messages, contacts, appointments) are not to be told or shown now: somebody else has the keys. */
     val hidden: Boolean get() = false
     /** The next words should be heard on this unit itself, so that [heardVoice] gets their sound. */

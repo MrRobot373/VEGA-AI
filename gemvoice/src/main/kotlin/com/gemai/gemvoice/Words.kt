@@ -272,8 +272,9 @@ q = क्या, kya, kitna, kitni, kaisa, kaisi
         if (w.getOrNull(i + n) == "and" && w.getOrNull(i + n + 1) == "a" && w.getOrNull(i + n + 2) == "half") { r += .5f; n += 3 } else if (w.getOrNull(i + n) == "point") small(i + n + 1)?.let { r += it / 10f; n += 2 }
         return r to n
     }
+    private val LEVEL_WORDS = setOf("level", "speed", "number")
     private val TAKES = setOf("sau", "सौ", "degree", "percent", "number", "level", "pe", "par", "पर", "kar", "karo", "कर", "करो", "ampere", "baje", "बजे").map(::key).toSet()
-    private val TAKEN = setOf("speed", "level", "memory", "fan", "heating", "ventilation", "cooling", "number", "fan").map(::key).toSet()
+    private val TAKEN = setOf("pankha", "पंखा", "blower", "speed", "level", "memory", "fan", "heating", "ventilation", "cooling", "number", "fan").map(::key).toSet()
     private val GIVE = setOf("kar", "khol", "laga", "chala", "de", "rakh", "badha", "ghata", "bana", "hata", "bata", "jala", "कर", "खोल", "लगा", "चला", "रख", "बढ़ा", "घटा", "बना", "हटा", "बता", "जला").map(::key).toSet()
 
     /** [w] with its numbers taken together: each number, or null for another word, and where it starts. Long ones (phone numbers) stay as written. */
@@ -291,7 +292,7 @@ q = क्या, kya, kitna, kitni, kaisa, kaisi
                 if (c != null) { for (x in c.split(' ')) if (x != "_") out += W(x); i += len; continue@loop }
             }
             val num = number(w, i)
-            if (num != null) { val (v, n) = num; out += W("n", v, w.getOrNull(i - 1) == "to" || w.getOrNull(i + n).let { it == "tak" || it == "तक" } || w.getOrNull(i + n + 1).let { it == "tak" || it == "तक" }); i += n; if (w.getOrNull(i).let { it == "tak" || it == "तक" }) i++; continue@loop }
+            if (num != null) { val (v, n) = num; out += W("n", v, w.getOrNull(i - 1) == "to" || w.getOrNull(i - 2) == "to" && w[i - 1] in LEVEL_WORDS || w.getOrNull(i + n).let { it == "tak" || it == "तक" } || w.getOrNull(i + n + 1).let { it == "tak" || it == "तक" }); i += n; if (w.getOrNull(i).let { it == "tak" || it == "तक" }) i++; continue@loop }
             val x = w[i]; val c = exact[x] ?: sounds[key(x)]?.takeIf { x.length > 2 || Text.hasDevanagari(x) }
             if (c == null) { if (x == "tak" || x == "तक") { i++; continue }; if (!loose) return null; out += W("?$x") } else c.split(' ').forEach { if (it != "_") out += W(it) }
             i++

@@ -81,6 +81,8 @@ class GemVoice(private val m: Cockpit) {
         override val rightHandDrive: Boolean get() = m.shell?.rightHandDrive == true
         override fun without(option: String): Boolean = m.shell?.lacks(option) == true
         override val routeKm: Int? get() = m.shell?.routeKm
+        override fun owns(text: String): Boolean = m.shell?.owns(text) == true
+        override fun own(text: String): Reply? = m.shell?.intercept(text) ?: modeCommand(text)
         override fun setting(id: String): Any? = when (id) {
             "profile" -> m.profileName
             "glovebox", "washMode" -> m.flag(id)
@@ -224,10 +226,11 @@ class GemVoice(private val m: Cockpit) {
     }
 
     /** Gem has asked something and waits for the answer. */
-    val waiting: Boolean get() = brain.hasPending
-    private val brain: GemBrain by lazy {
+    val waiting: Boolean get() = engine.isInitialized() && brain.hasPending
+    private val engine = lazy {
         GemBrain(Nlu.load(GemBrain::class.java.getResourceAsStream("/nlu/catalogue.json")!!.bufferedReader().readText()), env)
     }
+    private val brain: GemBrain by engine
     /** Loads the command engine ahead of the first command (it takes a moment on a head unit); any thread. */
     fun warmUp() { brain; com.gemai.gemvoice.Exact.read("AC on"); com.gemai.gemvoice.Said.plain("good morning") }
     /** Car and app actions run on the main thread even when the AI model is answering on a worker thread. */
@@ -299,7 +302,9 @@ class GemVoice(private val m: Cockpit) {
     /** Drops the conversation so far (another car is now active). */
     fun forget() {
         if (phase != VoicePhase.IDLE) stop()
-        assistant.reset(); reply = null; heard = ""
+        // Still loading after the start: nothing has been said yet, and the screen must not wait for it.
+        if (engine.isInitialized()) assistant.reset()
+        reply = null; heard = ""
     }
 
     fun stop() {
@@ -344,8 +349,9 @@ class GemVoice(private val m: Cockpit) {
         val id = ++turnId
         speaks = com.gemai.gemvoice.nlu.Normalizer.langOf(com.gemai.gemvoice.nlu.Normalizer.stripWake(text), emptyList()).let { if (text.trim().contains(' ')) it else speaks }
         m.viewModelScope.launch {
-            m.shell?.intercept(text)?.let { r -> reply = r; say(r, listenAfter = r.expectReply); return@launch }
-            (modeCommand(text) ?: if (brain.hasPending) null else com.gemai.gemvoice.Said.plain(text)?.let { modeCommand(it)?.copy(lang = speaks) })?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
+            val several = m.shell?.inCall != true && m.sosAt == null && brain.isSeveral(text)
+            if (!several) m.shell?.intercept(text)?.let { r -> reply = r; say(r, listenAfter = r.expectReply); return@launch }
+            if (!several) (modeCommand(text) ?: if (brain.hasPending) null else com.gemai.gemvoice.Said.plain(text)?.let { modeCommand(it)?.copy(lang = speaks) })?.let { r -> reply = r; say(r, listenAfter = false); return@launch }
             assistant.mode = aiSettings.mode
             // Offline the engine answers in milliseconds on this thread; the AI model's network round trip runs on a worker.
             val r = if (aiSettings.mode == GemMode.OFFLINE || !aiSettings.hasKey) assistant.respond(text)
