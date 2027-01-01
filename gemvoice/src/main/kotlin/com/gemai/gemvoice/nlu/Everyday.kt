@@ -165,7 +165,7 @@ object Everyday {
         "^(?:it'?s |it is |i'?m |i am |we'?re )?still (?:too |very |a bit |a little |so |really |quite )?(hot|warm|boiling)(?: in here| here)?$" to "it is too hot",
         "^(?:abhi bhi|ab bhi) (?:bahut |thodi |kaafi )?(thand|garmi) (?:hai|lag rahi hai)$" to "mujhe $1 lag rahi hai",
         "^(?:abhi )?(?:gaadi (?:mein|me|ki) )?kitn[iae] (?:charging|charge) (?:hai|bachi hai|baaki hai|bacha hai|bachi|baaki)(?: gaadi (?:mein|me))?(?: abhi)?$" to "battery kitni hai",
-        "^(?:and |so )?will (?:this|the|my|our) (?:charge|battery|car|range) (?:last|do|make|manage|be enough for|take (?:me|us)|get (?:me|us)) .*$" to "what is my range",
+        "^(?!.*\\b(?:until|till|to|for|as far as) (?!(?:the )?(?:end|long)\\b))(?:and |so )?will (?:this|the|my|our) (?:charge|battery|car|range) (?:last|do|make|manage|be enough for|take (?:me|us)|get (?:me|us)) .*$" to "what is my range",
         "^(?:is|itni|itne) (?:charge|charging|battery|petrol|tank) (?:mein|me|se|pe) (?:hum |main |gaadi )?kitn\\w+ (?:door|dur|km|kilomet\\w+|chal\\w*|jaa?)\\b.*$" to "range kitni hai",
         "^(?:do|should|will) (?:i|we) (?:need to |have to |be )?(?:charge|charging|recharge|plug in)(?: the car| it| up)?(?: soon| now| today| tonight| yet)*$" to "how much battery is left",
         "^(?:are we|am i|is it|is the car|is my car) (?:still )?(?:plugged|connected)(?: in)?(?: right now| now)?$" to "is the car charging",

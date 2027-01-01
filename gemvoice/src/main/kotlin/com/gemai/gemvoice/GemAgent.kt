@@ -99,7 +99,7 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
         for (round in 0..LAST) {
             val asks = buildJsonArray { add(msg("system", systemPrompt(lang))); memory.forEach { add(it) }; turn.forEach { add(it) } }
             // Nothing has been done before the first answer, so one that comes too late can simply be dropped.
-            val m = within(if (round == 0) patience else LONGEST) { model.chat(asks, if (round == LAST) JsonArray(emptyList()) else TOOLS) }   // the last time without tools: enough looked up, now answer
+            val m = within(if (round == 0) patience else LONGEST) { model.chat(asks, if (round == LAST) JsonArray(emptyList()) else if (env.powertrain == "EV") TOOLS_EV else TOOLS) }   // the last time without tools: enough looked up, now answer
                 ?: return if (done.isEmpty()) null else finish(text, turn, done, null, lang, screen)
             val calls = (m["tool_calls"] as? JsonArray).orEmpty()
             val content = (m["content"] as? JsonPrimitive)?.contentOrNull?.let { CloudAi.clean(it) }
@@ -194,6 +194,7 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
             val intent = a.str("intent") ?: return "ERROR: intent is required" to null
             res(brain.runIntent(intent, brain.meantZone(asked, intent, a.str("zone")), a.num("value"), a.str("unit"), a.str("color")))
         }
+        "car_energy" -> res(brain.energyTalk(a.str("request") ?: return "ERROR: request is required" to null))
         "get_car_status" -> brain.statusReport() to null
         "search_manual" -> brain.manualPassages(a.str("question") ?: "") to null
         "read_manual_section" -> brain.manualSection(a.str("section") ?: "", a.str("subtopic")) to null
@@ -287,10 +288,12 @@ class GemAgent(private val brain: GemBrain, private val env: BrainEnv, private v
         val now = env.now()
         val car = env.vehicleCode
         val pt = when (env.powertrain) { "EV" -> "fully electric"; "HEV" -> "petrol hybrid"; else -> "petrol" }
+        val missing = brain.notFitted.takeIf { it.isNotEmpty() }?.let { "\nThis car was built without: ${it.joinToString()}. Say so when asked for one of them, and never offer one." }.orEmpty()
+        val electric = if (env.powertrain != "EV") "" else "\n- Charging start time, ready-to-leave time, charging current, charge limit, electricity price, charging cost and time, one-pedal driving (the car slows down and stops when the foot comes off), power from the car for other devices, whether the battery is enough for a trip: car_energy, with the request in plain English (\"charge at 11 pm\", \"ready by 7 am\")."
         val controls = brain.carIntents.joinToString("\n") { (i, z, ex) -> "$i" + (if (z.isNotEmpty()) " [zones: ${z.joinToString("|")}]" else "") + " — \"$ex\"" }
         return """
 You are Gem, the voice assistant built into this $car, a $pt car. You talk with the driver while they drive.
-Car right now: ${brain.statusReport().lineSequence().first().substringAfter(". ")} Never say the car is moving or that the driver is driving unless this says so.
+Car right now: ${brain.statusReport().lineSequence().first().substringAfter(". ")} ${brain.figures()} Never say the car is moving or that the driver is driving unless this says so.$missing
 Now: ${now.format(DateTimeFormatter.ofPattern("EEEE d MMMM yyyy, HH:mm", Locale.ENGLISH))}. Driver's language this turn: ${if (lang == Lang.HI) "Hindi/Hinglish" else "English"}.
 
 HOW YOU SPEAK
@@ -312,7 +315,7 @@ ACTING: ALWAYS THROUGH TOOLS
 - Each turn is new: earlier replies in the conversation do not change anything now. A new request always needs a new tool call, even if it looks like an earlier one.
 - Do exactly what was asked, no more. Never guess a contact, a destination, a message text or a seat when it matters: ask one short question instead.
 - If a request is unclear or could mean two things, ask one short clarifying question. If it is clearly a command, just do it; don't ask for permission.
-- Questions about the car's state ("is it locked?", "how much battery?", "are the windows open?") use get_car_status and never change anything.
+- Questions about the car's state ("is it locked?", "how much battery?", "are the windows open?") use get_car_status and never change anything. Never state a number about the car that is neither above nor in a tool result.
 
 CAR CONTROLS (car_control)
 - intent must be one id from the list below; choose the one whose example matches what the driver means. value = the number said (temperature in °C ${"%.0f".format(15f)}–28, fan 1–3, percent 0–100, level 1–3); unit "celsius", "percent" or "level"; color as a plain colour name.
@@ -320,7 +323,7 @@ CAR CONTROLS (car_control)
 - Feelings mean actions: cold → temperature up about 2 degrees and driver seat heating level 2 if the car has it; hot → A/C on, temperature down about 2 degrees, seat ventilation if available; sleepy or tired → cooler cabin, fresh outside air, suggest a break and offer to find coffee; misty windscreen → front defrost; stuffy → fresh air or open windows a little.
 - Relative requests ("a bit warmer", "turn it down", "and the passenger side?") refer to the last thing changed; use the conversation.
 - The car refuses unsafe things itself (doors or boot while moving, video while driving); pass its reason on.
-- Emergency (crash, injury, fire, medical problem, someone says help urgently): call emergency_sos at once, then reassure briefly.
+- Emergency (crash, injury, fire, medical problem, someone says help urgently): call emergency_sos at once, then reassure briefly.$electric
 
 MUSIC, MAPS, PHONE, MESSAGES
 - media play: query is only the song, artist, album or playlist words ("shape of you", "arijit singh"); provider only if the driver named an app (spotify, ytmusic, youtube, jiosaavn, amazonmusic, wynk); kind artist/album/playlist/podcast/liked when clear.
@@ -434,5 +437,9 @@ $controls
             add(fn("undo_last", "Undo the last change to the car.", emptyList()) {})
             add(fn("emergency_sos", "Start the emergency call countdown (crash, injury, fire, medical emergency).", emptyList()) {})
         }
+        /** An electric car has one more. */
+        val TOOLS_EV: JsonArray = JsonArray(TOOLS + fn("car_energy", "Charging and energy of this electric car: start charging at a time, be ready to leave by a time, charging current and limit, cost, time to full, one-pedal driving, power outlet for other devices, enough battery for a trip.", listOf("request")) {
+            p("request", "string", "The request as a short English sentence with its number or time, e.g. 'charge at 11 pm', 'ready by 7 am every day', 'charge to 80 percent', 'set the charging current to 10 ampere', 'turn on one pedal driving', 'turn on the power outlet', 'how much will charging cost', 'will the battery last until Pune'.")
+        })
     }
 }

@@ -72,6 +72,10 @@ interface BrainEnv {
     fun has(feature: String): Boolean
     /** The driver sits on the right (India), so "front left" is the passenger's side. */
     val rightHandDrive: Boolean get() = false
+    /** An option this car could have had but was not ordered with. */
+    fun without(option: String): Boolean = false
+    /** Kilometres still to go on the running route; null: no route, or it hasn't said yet. */
+    val routeKm: Int? get() = null
     /** Fuel tank size in litres (0 on an electric car). */
     val tankLitres: Int get() = 0
     val manual: ManualIndex
@@ -533,6 +537,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         }
         if (ODD.containsMatchIn(sent0)) { val w = state(Parse("status.warnings.get", lang = lang), raw, tokens); pending = Pending.Suggest(Parse("ivi.nearby", slots = mapOf("place" to "car service center")), ttl())
             return w.copy(en = "${w.en} But the sensors don't notice everything: if it's new, drive gently and have it checked. Shall I find a service centre?", hi = "${w.hi} पर सेंसर सब कुछ नहीं पकड़ते: अगर नया है तो धीरे चलाइए और दिखा लीजिए। सर्विस सेंटर ढूँढूँ?", kind = Kind.ASK, intent = "status.warnings.get", expectReply = true) }
+        electricTalk(raw, tokens)?.let { return it }
         plainly(raw, tokens, lang)?.let { return it }
         reasonFirst(raw)?.let { return turn(it, Normalizer.normalize(it).tokens, lang) }
         equipped(raw)?.let { return it }
@@ -1109,6 +1114,75 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         return Reply(en.replaceFirstChar { it.uppercase() }, "चार्जिंग: " + listOfNotNull(ac, dc).joinToString("; ") { it.replace(" | ", ": ") },
             kind = Kind.ANSWER, tier = Tier.MANUAL, intent = "manual.answer", screen = "manual:${topic.title}", aiContext = topic.title + "\n" + topic.body)
     }
+
+    private val FRONT get() = if (env.rightHandDrive) "boot" else "trunk"
+    /** What a client may order the car without: how its commands begin, the option, and its name. */
+    private val OPTIONS = listOf(Triple(Regex("^body\\.glovebox"), "glovebox", "an electric glovebox" to "इलेक्ट्रिक ग्लवबॉक्स"), Triple(Regex("^mirror\\..*fold"), "fold_mirrors", "folding mirrors" to "फ़ोल्ड होने वाले मिरर"), Triple(Regex("^light\\.auto_high"), "auto_high", "automatic high beam" to "ऑटोमैटिक हाई बीम"),
+        Triple(Regex("^steering\\.heat"), "steering_heat", "a heated steering wheel" to "गर्म होने वाला स्टीयरिंग"), Triple(Regex("^security\\.alarm"), "alarm", "an alarm" to "अलार्म"), Triple(Regex("^status\\.tpms"), "tpms", "tyre pressure sensors" to "टायर प्रेशर सेंसर"), Triple(Regex("^light\\.follow_home"), "way_home", "a way-home light" to "घर तक रोशनी"))
+
+    /** Said in words the command list doesn't have: what the car runs on, "will the battery last until Pune", one pedal, the price of a unit. */
+    private fun electricTalk(raw: String, tokens: List<String>): Reply? {
+        val t = Text.fold(raw).trim().trimEnd('?', '.', '!', '।').trim(); val ev = env.powertrain == "EV"; val e = s.energy
+        if (Volts.RUNS_ON.containsMatchIn(t)) return when { ev -> say("This ${env.vehicleCode} is fully electric: no petrol, no engine.", "यह ${env.vehicleCode} पूरी तरह इलेक्ट्रिक है: न पेट्रोल, न इंजन।", Kind.ANSWER, intent = "manual.ev")
+            env.powertrain.endsWith("HEV") -> say("It's a hybrid: a petrol engine with an electric motor that helps.", "यह हाइब्रिड है: पेट्रोल इंजन और साथ में इलेक्ट्रिक मोटर।", Kind.ANSWER, intent = "manual.ev"); else -> say("This ${env.vehicleCode} runs on petrol.", "यह ${env.vehicleCode} पेट्रोल से चलती है।", Kind.ANSWER, intent = "manual.ev") }
+        (Volts.reach(t) ?: Volts.reach(Text.fold(spokenRaw).trim().trimEnd('?', '.', '!', '।')))?.let { return reach(it) }
+        if (!ev) return null
+        if (env.has("charge_timer") && Volts.TIMER_OFF.containsMatchIn(t)) return electric(Parse("ev.schedule.off", confidence = 1.0, source = "rules", text = raw))
+        if (env.has("charge_timer") && Volts.TIMER_SET.containsMatchIn(t)) return electric(Parse("ev.time.set", confidence = 1.0, source = "rules", text = raw))
+        if (Volts.ENGINE_OIL.containsMatchIn(t)) return say("There's no engine oil in this ${env.vehicleCode}: it's fully electric. At a service it gets brake fluid, a cabin filter and a check of the tyres.", "इस ${env.vehicleCode} में इंजन ऑयल नहीं होता, यह पूरी तरह इलेक्ट्रिक है। सर्विस में ब्रेक फ्लूइड, केबिन फ़िल्टर और टायर देखे जाते हैं।", Kind.ANSWER, Tier.MANUAL, "manual.ev")
+        if (env.has("regen_levels")) Volts.regen(t, e.regen)?.let { l ->
+            val n = Volts.REGEN_NAMES[l - 1]
+            if (s.speedKmh > 0) return say("That changes how the car slows down, so I only do it when we're standing.", "इससे गाड़ी के रुकने का तरीक़ा बदलता है, इसलिए यह मैं सिर्फ़ खड़ी गाड़ी में करती हूँ।", Kind.REFUSED, intent = "ev.regen.set")
+            val was = e.regen
+            return done(car.setRegen(l), if (l == 3) "One pedal driving on: lift your foot and the car slows down to a stop." else "Energy recovery set to ${n.first}.", if (l == 3) "वन पेडल ड्राइविंग चालू: पैर उठाते ही गाड़ी धीमी होकर रुकेगी।" else "एनर्जी रिकवरी ${n.second} कर दी।", "energy", "ev.regen.set", undoFn = { car.setRegen(was) })
+        }
+        Volts.price(t)?.let { p -> val w = if (p % 1f == 0f) "${p.toInt()}" else "$p"
+            if (env.changeSetting("unitPrice", p)) return say("Got it: $w rupees a unit. " + state(Parse("ev.cost.get"), raw, tokens).en, "ठीक है, $w रुपए यूनिट। " + state(Parse("ev.cost.get"), raw, tokens).hi, Kind.ACTION, intent = "ev.price.set", screen = "energy") }
+        if (env.has("departure") && Volts.READY_BY.containsMatchIn(t)) timeOf(t, night = false)?.let { return departure(it, "ev.departure.set") }
+        return null
+    }
+
+    /** Whether what is left takes us to [place] ("" for the running route), as far as the distance is known. */
+    private fun reach(place: String): Reply {
+        val ev = env.powertrain == "EV"; val km = env.routeKm; val range = s.energy.rangeKm; val stop = Parse(if (ev) "ivi.charge" else "ivi.fuel")
+        if (km == null) {
+            if (place.isBlank()) return say("The range is about $range kilometres now. Start a route and I'll tell you whether it's enough.", "अभी रेंज लगभग $range किलोमीटर है। रास्ता शुरू कीजिए, फिर बता दूँगी कि काफ़ी है या नहीं।", Kind.ANSWER, intent = "ev.reach")
+            pending = Pending.Suggest(Parse("ivi.destination", slots = mapOf("place" to place), confidence = 1.0, source = "rules"), ttl())
+            val name = place.removePrefix("the ").split(' ').joinToString(" ") { it.replaceFirstChar(Char::uppercase) }
+            return say("The range is about $range kilometres now. Shall I start the route to $name? Then I can tell you whether it's enough.", "अभी रेंज लगभग $range किलोमीटर है। $name का रास्ता शुरू करूँ? फिर बता दूँगी कि काफ़ी है या नहीं।", Kind.ASK, intent = "ev.reach", expect = true)
+        }
+        val left = Volts.after(s, km); val what = if (ev) "battery" to "बैटरी" else "tank" to "टंकी"
+        if (left >= 10) return say("Yes. It's $km kilometres to go and the range is about $range, so you arrive with around $left percent.", "हाँ। अभी $km किलोमीटर बाकी हैं और रेंज लगभग $range है, पहुँचने पर ${what.second} क़रीब $left प्रतिशत रहेगी।", Kind.ANSWER, intent = "ev.reach")
+        pending = Pending.Suggest(stop, ttl()); val find = if (ev) "a charger" to "चार्जर" else "a petrol pump" to "पेट्रोल पंप"
+        return if (left >= 0) say("Just about: $km kilometres to go with a range of about $range. I'd stop on the way. Shall I find ${find.first}?", "मुश्किल से: $km किलोमीटर बाकी हैं और रेंज लगभग $range है। बीच में रुकना ठीक रहेगा। ${find.second} ढूँढूँ?", Kind.ASK, intent = "ev.reach", expect = true)
+            else say("No, not with what's in the ${what.first}: $km kilometres to go and about $range of range. Shall I find ${find.first}?", "नहीं, इतने में नहीं पहुँचेंगे: $km किलोमीटर बाकी हैं और रेंज लगभग $range है। ${find.second} ढूँढूँ?", Kind.ASK, intent = "ev.reach", expect = true)
+    }
+    /** The time of the day said in [t], as minutes; [night]: a bare "11" is the evening's. */
+    private fun timeOf(t: String, night: Boolean): Int? = Volts.named(t) ?: Volts.by(t, night) ?: whenOf(t).first?.takeIf { Regex("\\d|[०-९]|\\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|midnight|noon|ek|do|teen|char|chaar|paanch|panch|chhe|saat|aath|nau|das|gyarah|barah)\\b|एक|दो|तीन|चार|पाँच|पांच|छह|सात|आठ|नौ|दस|ग्यारह|बारह").containsMatchIn(t) }?.let { Volts.minute(t, it.hour, it.minute, night) }
+    private fun departure(at: Int, i: String): Reply { val was = s.energy.readyAt
+        return done(car.setDeparture(at), "The car will be cool and ready at ${Volts.en(at)}.", "${Volts.hi(at)} तक गाड़ी ठंडी और तैयार मिलेगी।", "energy", i, undoFn = { car.setDeparture(was) }) }
+
+    /** Charging and its timers; null when this car lacks the part, so that the usual "can't" answers. */
+    private fun electric(p: Parse): Reply? {
+        val i = p.intent; val e = s.energy; val t = Text.fold(p.text)
+        return when {
+            i == "ev.charging.on" && !e.plugged && env.has("charge_timer") -> if (!s.body.chargePortOpen) offerInstead(Parse("body.charge_flap.open"), "The cable isn't in yet. Shall I open the charge port?", "केबल अभी नहीं लगी है। चार्ज पोर्ट खोल दूँ?", i) else say("The port is open. Plug the cable in, and charging starts by itself.", "पोर्ट खुला है। केबल लगाइए, चार्जिंग अपने आप शुरू हो जाएगी।", Kind.ANSWER, intent = i, screen = "energy")
+            (i == "ev.time.set" || i == "ev.schedule.on") && env.has("charge_timer") -> { val at = timeOf(t, night = true) ?: if (i == "ev.time.set") { pending = Pending.Zone(Parse(i, text = p.text), ttl()); return say("At what time should charging start?", "चार्जिंग किस समय शुरू हो?", Kind.ASK, intent = i, expect = true) } else e.startAt ?: NIGHT; val was = e.startAt
+                done(car.setChargeStart(at), "Charging will start at ${Volts.en(at)}" + (if (e.plugged) "." else ", once the cable is in."), "चार्जिंग ${Volts.hi(at)} शुरू होगी" + (if (e.plugged) "।" else ", केबल लगी होनी चाहिए।"), "energy", i, undoFn = { car.setChargeStart(was) }) }
+            i == "ev.schedule.off" && env.has("charge_timer") -> { val was = e.startAt; if (was == null) say("There's no charging timer set.", "चार्जिंग का कोई टाइमर नहीं लगा है।", Kind.ANSWER, intent = i, screen = "energy") else done(car.setChargeStart(null), "Timer off. Charging starts as soon as the cable is in.", "टाइमर बंद। केबल लगते ही चार्जिंग शुरू होगी।", "energy", i, undoFn = { car.setChargeStart(was) }) }
+            i == "ev.departure.set" && env.has("departure") -> timeOf(t, night = false)?.let { departure(it, i) } ?: run { pending = Pending.Zone(Parse(i, text = p.text), ttl()); say("When do you leave?", "कब निकलना है?", Kind.ASK, intent = i, expect = true) }
+            i.startsWith("ev.precondition.") && env.has("battery_warming") -> i.endsWith(".on").let { on -> done(car.setBatteryWarming(on), if (on) "Preparing the battery. That makes fast charging quicker." else "Battery preparation off.", if (on) "बैटरी तैयार कर रही हूँ, इससे फ़ास्ट चार्जिंग जल्दी होती है।" else "बैटरी की तैयारी बंद।", "energy", i, undoFn = { car.setBatteryWarming(!on) }) }
+            i == "ev.amps.set" && env.has("charge_amps") -> { val a = number(p)?.roundToInt(); val was = e.amps
+                if (a == null) { pending = Pending.Zone(p, ttl()); say("How many ampere?", "कितने एम्पियर?", Kind.ASK, intent = i, expect = true) }
+                else a.coerceIn(com.gemai.gemcar.Energy.AMPS_MIN, com.gemai.gemcar.Energy.AMPS_MAX).let { v -> done(car.setChargeAmps(v), (if (v != a) "It goes from ${com.gemai.gemcar.Energy.AMPS_MIN} to ${com.gemai.gemcar.Energy.AMPS_MAX} ampere, so I set $v." else "Charging current set to $v ampere."), "चार्जिंग करंट $v एम्पियर कर दिया।", "energy", i, undoFn = { car.setChargeAmps(was) }) } }
+            i.startsWith("ev.v2l.") && env.has("power_out") -> i.endsWith(".on").let { on -> done(car.setPowerOut(on), if (on) "The power outlet is on. I switch it off before the battery gets low." else "The power outlet is off.", if (on) "पावर आउटलेट चालू है। बैटरी कम होने से पहले बंद कर दूँगी।" else "पावर आउटलेट बंद।", "energy", i, undoFn = { car.setPowerOut(!on) }) }
+            i.startsWith("ev.connector_lock.") && !e.charging && e.plugged && env.has("charge_timer") -> i.endsWith(".lock").let { l -> done(car.setCableLocked(l), if (l) "The cable is locked." else "The cable is unlocked, you can pull it out.", if (l) "केबल लॉक कर दी।" else "केबल अनलॉक है, निकाल सकते हैं।", "energy", i) }
+            i.startsWith("ev.connector_lock.") && !e.plugged && env.has("charge_timer") -> say("There's no cable plugged in.", "कोई केबल नहीं लगी है।", Kind.ANSWER, intent = i, screen = "energy")
+            else -> null
+        }
+    }
+    /** Eleven at night: what "charge at night" means. */
+    private val NIGHT = 23 * 60
 
     /** Engine and fuel questions on an electric car: say so, and give the electric equivalent. */
     private fun evOnly(raw: String, mq: String): Reply? {
@@ -1848,15 +1922,36 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
      * Car commands an AI model may run, for this car's powertrain: intent → zones it takes → how people say it.
      * Media, navigation, phone and assistant intents have their own tools.
      */
-    val carIntents: List<Triple<String, List<String>, String>> by lazy {
+    val carIntents: List<Triple<String, List<String>, String>> get() = env.powertrain.let { now -> intentsOf?.takeIf { it.first == now }?.second ?: intentsFor().also { intentsOf = now to it } }
+    /** Kept for the car it was made for: the app can change from petrol to electric while it runs. */
+    @Volatile private var intentsOf: Pair<String, List<Triple<String, List<String>, String>>>? = null
+    private fun intentsFor(): List<Triple<String, List<String>, String>> {
         val pt = when (env.powertrain) { "EV" -> "BEV"; "HEV" -> "HEV"; else -> "Petrol" }
         val skip = listOf("assistant.", "dialog.", "ui.", "media.", "ivi.", "app.", "sim.", "note.", "comfort.")
-        nlu.entries.filter { e -> skip.none { e.intent.startsWith(it) } && e.type != "Simulation only" && e.type != "Dialogue" && (pt in e.pt || "ALL" in e.pt) }
+        return nlu.entries.filter { e -> skip.none { e.intent.startsWith(it) } && e.type != "Simulation only" && e.type != "Dialogue" && (pt in e.pt || "ALL" in e.pt) }
             .groupBy { it.intent }.map { (i, es) ->
                 Triple(i, es.mapNotNull { it.zone }.distinct(), (es.firstOrNull { it.zone == null } ?: es.first()).ex["en"]?.firstOrNull().orEmpty())
             }.sortedBy { it.first }
     }
-    private val carIntentSet by lazy { carIntents.map { it.first }.toSet() }
+    private val carIntentSet get() = carIntents.map { it.first }.toSet()
+
+    /** The figures a driver asks for most, for an AI model that would otherwise guess them. */
+    fun figures(): String = s.let { c -> "${if (env.powertrain == "EV") "Battery" else "Fuel"} ${c.energy.batteryPct.toInt()}%, range ${c.energy.rangeKm} km. ${if (c.body.locked) "Locked" else "Unlocked"}. Cabin set to ${c.climate.driverTemp.fmt()}°C, outside ${c.outsideTemp.fmt()}°C." }
+
+    /** What this car was ordered without, in words. */
+    val notFitted: List<String> get() = OPTIONS.filter { env.without(it.second) }.map { it.third.first }.distinct()
+
+    /**
+     * Charging, range and energy requests in plain words ("charge at 11 pm", "ready by 7 am", "will the battery last until
+     * Pune"): the same rules as for a spoken sentence, for an AI model that has no single command for them.
+     */
+    fun energyTalk(request: String): Reply {
+        val tokens = Normalizer.normalize(request).tokens
+        electricTalk(request, tokens)?.let { r -> if (r.kind == Kind.ASK) pending = null; return r }
+        val p = nlu.parse(request)
+        if (p.isUnknown || !p.intent.startsWith("ev.")) return say("That isn't something about charging or energy I know. Say it in plain words, with the time, percent or ampere.", "", Kind.UNKNOWN, intent = "ev.unknown")
+        return runParse(p)
+    }
 
     /** Runs one car command chosen by an AI model. Unknown intents and missing zones come back as text it can act on. */
     fun runIntent(intent: String, zone: String?, value: Double?, unit: String?, color: String?): Reply {
@@ -1910,7 +2005,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         env.nowPlaying()?.let { appendLine("Now playing: $it. Media volume ${env.volume()}.") }
         env.eta()?.let { appendLine("Navigating to $it.") }
         appendLine("Warnings: ${c.warnings.ifEmpty { listOf("none") }.joinToString()}.")
-        appendLine("Features this car has: " + FEATURES.filter { env.has(it) }.joinToString() + ". Missing: " + FEATURES.filterNot { env.has(it) }.joinToString() + ".")
+        (if (env.powertrain == "EV") FEATURES + FEATURES_EV else FEATURES).partition { env.has(it) }.let { (has, lacks) -> appendLine("Features this car has: ${has.joinToString()}. Missing: ${lacks.joinToString()}.") }
     }
 
     /**
@@ -2438,7 +2533,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
     private fun vehicle(p: Parse): Reply {
         val i = p.intent
         val c = s
+        OPTIONS.firstOrNull { it.first.containsMatchIn(i) && env.without(it.second) }?.let { (_, _, name) -> return lacks(name.first, name.second, i) }
         settings(p)?.let { return it }
+        if (env.powertrain == "EV" && i.startsWith("ev.")) electric(p)?.let { return it }
         return when {
             i.startsWith("ev.") && env.powertrain != "EV" -> lacks("plug-in charging", "प्लग-इन चार्जिंग", i)
             // ---------------------------------------------------------- body & access
@@ -2455,9 +2552,9 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 done(car.setFuelFlapOpen(o), if (o) "Opening the fuel flap." else "Closing the fuel flap.", if (o) "पेट्रोल का ढक्कन खोल रही हूँ।" else "पेट्रोल का ढक्कन बंद कर रही हूँ।", "car", i, undoFn = { car.setFuelFlapOpen(!o) }) }
             i.startsWith("body.hood.") && env.powertrain != "EV" && !env.has("frunk") -> notHere("The bonnet has its own lever in the driver's footwell. I leave it to your hand, for safety.", "बोनट ड्राइवर के पैरों के पास वाले लीवर से खुलता है। सुरक्षा के लिए इसे हाथ से ही खोलिए।", i)
             i == "body.frunk.open" || i == "body.hood.open" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
-                else done(car.setFrunkOpen(true), "Opening the front trunk.", "फ्रंट ट्रंक खोल रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(false) })
+                else done(car.setFrunkOpen(true), "Opening the front $FRONT.", "आगे की डिक्की खोल रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(false) })
             i == "body.frunk.close" || i == "body.hood.close" -> if (!env.has("frunk")) lacks("a front trunk", "फ्रंट ट्रंक", i)
-                else done(car.setFrunkOpen(false), "Closing the front trunk.", "फ्रंट ट्रंक बंद कर रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(true) })
+                else done(car.setFrunkOpen(false), "Closing the front $FRONT.", "आगे की डिक्की बंद कर रही हूँ।", "car", i, undoFn = { car.setFrunkOpen(true) })
             // The cable's own lock isn't ours to move; the flap must not close on a cable, or open for it.
             i.startsWith("ev.connector_lock.") -> if (env.powertrain != "EV") lacks("a charge port", "चार्ज पोर्ट", i)
                 else if (i.endsWith("unlock") && c.energy.charging) offerInstead(Parse("ev.charging.off"), "The cable stays locked while the car is charging. Shall I stop charging?", "चार्जिंग के दौरान केबल लॉक रहती है। चार्जिंग रोक दूँ?", i) else cant(p)
@@ -2998,16 +3095,17 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
                 ans("Petrol, ${m.groupValues[1]} RON or higher" + (if (e20) "; E20 is fine too." else "."), "पेट्रोल, ${m.groupValues[1]} आरओएन या उससे ऊपर" + (if (e20) "। ई20 भी चलता है।" else "।")) }
             "ice.check_engine.get", "diesel.water.get", "diesel.def_quality.get", "hybrid.hybrid_warning.get" -> if (env.powertrain == "EV") powertrainMismatch(i) else state(p.copy(intent = "status.warnings.get"), raw, tokens)
             "ev.soh.get" -> ans("I don't have a health reading for this battery. " + (env.manual.answer("typical capacity loss")?.lines?.firstOrNull()?.let { ManualAnswer(env.manual.topics[0], listOf(it), 0).spoken } ?: ""), "इस बैटरी की हेल्थ रीडिंग मेरे पास नहीं है।", "energy")
-            "ev.eta.get" -> if (!c.energy.charging) ans((if (c.energy.plugged) "Plugged in but not charging." else "Not charging right now.") + " Battery is at $pct%.", "अभी चार्ज नहीं हो रही। बैटरी $pct% है।", "energy")
-                else { val kwh = env.manual.answer("high voltage battery capacity")?.lines?.firstNotNullOfOrNull { Regex("([\\d.]+) kWh usable").find(it) }?.groupValues?.get(1)?.toDoubleOrNull()
-                    val min = kwh?.takeIf { c.energy.chargeKw > 0 }?.let { ((c.energy.chargeLimit - c.energy.batteryPct).coerceAtLeast(0f) / 100 * it / c.energy.chargeKw * 60).roundToInt() }
-                    if (min == null) noReading(p) else { val t = if (min < 60) "$min minutes" else "${min / 60} h ${min % 60} min"; val th = if (min < 60) "$min मिनट" else "${min / 60} घंटे ${min % 60} मिनट"
-                        ans("About $t to ${c.energy.chargeLimit}%.", "${c.energy.chargeLimit}% तक लगभग $th।", "energy") } }
+            "ev.eta.get" -> if (!c.energy.charging) ans((if (c.energy.plugged) "Plugged in but not charging." + (c.energy.startAt?.let { " It starts at ${Volts.en(it)}." } ?: "") else "Not charging right now.") + " Battery is at $pct%.", "अभी चार्ज नहीं हो रही। बैटरी $pct% है।", "energy")
+                else Volts.length(c.energy.minutesTo().coerceAtLeast(1)).let { (e, h) -> ans("About $e to ${c.energy.chargeLimit}%.", "${c.energy.chargeLimit}% तक लगभग $h।", "energy") }
             "ev.charge_current.get", "ev.charge_voltage.get" -> if (c.energy.charging) state(p.copy(intent = "ev.charge_power.get"), raw, tokens) else state(p.copy(intent = "ev.charging.get"), raw, tokens)
-            "ev.cost.get" -> ans("I don't know your electricity price, so I can't work out the cost.", "बिजली का रेट मुझे नहीं पता, इसलिए खर्च नहीं बता सकती।", "energy")
+            "ev.cost.get" -> (env.setting("unitPrice") as? Number)?.toFloat()?.takeIf { it > 0f }?.let { price -> val (rs, units) = Volts.cost(c.energy, price); val km = Volts.perKm(c.energy, price)
+                if (units == 0) ans("The battery is at its limit, so there's nothing to pay now. Driving costs about $km rupees a kilometre.", "बैटरी लिमिट तक भरी है। चलाने का खर्च लगभग $km रुपए प्रति किलोमीटर है।", "energy")
+                else ans("From $pct to ${c.energy.chargeLimit}% it takes about $units units, around $rs rupees. That's about $km rupees a kilometre.", "$pct से ${c.energy.chargeLimit}% तक लगभग $units यूनिट, यानी क़रीब $rs रुपए। चलाने का खर्च लगभग $km रुपए प्रति किलोमीटर।", "energy") }
+                ?: ans("I don't know your electricity price, so I can't work out the cost. Tell me once, for example: electricity is 8 rupees a unit.", "बिजली का रेट मुझे नहीं पता, इसलिए खर्च नहीं बता सकती। एक बार बता दीजिए, जैसे: बिजली 8 रुपए यूनिट है।", "energy")
             "ice.fuel_capacity.get" -> if (env.tankLitres > 0) ans("The tank holds ${env.tankLitres} litres.", "टंकी ${env.tankLitres} लीटर की है।") else powertrainMismatch(i)
             "ev.temperature.get", "ev.motor_temp.get", "ev.inverter_temp.get" ->
-                ans("Battery and drive unit are within normal temperature.", "बैटरी और मोटर का तापमान सामान्य है।", "energy")
+                if (i == "ev.temperature.get") c.energy.batteryTemp.roundToInt().let { d -> ans("The battery is at $d degrees" + (if (d > 45) ", that's warm: it slows charging down until it has cooled." else if (d < 12) ", that's cold: it charges more slowly until it's warm." else ", that's normal."), "बैटरी $d डिग्री पर है" + (if (d > 45) ", गर्म है: ठंडी होने तक धीरे चार्ज होगी।" else if (d < 12) ", ठंडी है: गर्म होने तक धीरे चार्ज होगी।" else ", सामान्य है।"), "energy") }
+                else ans("Battery and drive unit are within normal temperature.", "बैटरी और मोटर का तापमान सामान्य है।", "energy")
             else -> if (i.startsWith("ice.") || i.startsWith("hybrid.") || i.startsWith("diesel.") || i.startsWith("cng.")) {
                 if (env.powertrain == "EV") (if ("coolant" in i) manualReply("coolant", emptyList()) else null) ?: powertrainMismatch(i) else (if (i in IN_THE_MANUAL) manualReply(raw, tokens) else null) ?: if (i.endsWith(".get")) noReading(p) else powertrainMismatch(i)
             } else manualReply(raw, tokens)?.takeIf { !i.startsWith("ev.") } ?: noReading(p)
@@ -3419,6 +3517,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
         /** Feature switches a vehicle profile can have (see BrainEnv.has). */
         val FEATURES = listOf("frunk", "trunk", "charge_port", "sunroof", "child_lock", "seat_heat_front_levels", "seat_heat_rear_levels", "seat_vent_front_levels",
             "steering_heat", "mood_light", "front_fog", "rear_fog", "sentry", "dashcam", "massage")
+        private val FEATURES_EV = listOf("dc_charging", "charge_timer", "departure", "charge_amps", "battery_warming", "power_out", "regen_levels")
         /** "lock not unlock", "warmer not cooler", "the ventilation not the heat", "priya not mom": drop the "not …" part. */
         private val INLINE_NOT = Regex("(?<!\\b(?:do|does|did|is|are|was|were|am|can|could|will|would|should|has|have|it's|its|i'm|im|that's|why|if|or|and|but|please|just|still|why's))(\\s)not\\s+(?:the\\s+|my\\s+)?(?![a-z]+ing\\b|[a-z]+ed\\b|working|on\\b|off\\b|now\\b|yet\\b|sure\\b|today\\b|too\\b|so\\b|very\\b|that\\b|this\\b|a\\b|any\\b|to\\b|in\\b|at\\b)(?:[a-z]+(?:\\s+(?:left|right|seat|side|window|door|one|beam|heat|heating))?)(?=[\\s,.!?]|$)", RegexOption.IGNORE_CASE)
         private val EMPTY_BODY = setOf("है", "हैं", "मुझे", "करना", "करनी", "भेजना", "भेजनी", "hai", "mujhe", "karna", "karni", "bhejna", "bhejni", "please", "urgently", "abhi", "अभी", "jaldi", "जल्दी", "chahta", "chahti", "चाहता", "चाहती", "hoon", "हूँ", "हूं", "ek", "एक")
@@ -3532,6 +3631,7 @@ class GemBrain(private val nlu: Nlu, private val env: BrainEnv, private val cloc
             Regex("\\b(?:frunk|front trunk|front boot)\\b|फ्रंक") to ("frunk" to ("a front trunk" to "आगे का ट्रंक")),
             Regex("\\b(?:charge port|charging port|charge point)\\b|चार्ज पोर्ट|चार्जिंग पोर्ट") to ("charge_port" to ("a charge port" to "चार्ज पोर्ट")),
             Regex("\\bsun ?roof\\b|सनरूफ") to ("sunroof" to ("a sunroof" to "सनरूफ")),
+            Regex("\\b(?:v2l|power outlet|vehicle to load)\\b") to ("power_out" to ("a power outlet" to "पावर आउटलेट")), Regex("\\bfast charg\\w*|फ़ास्ट चार्ज|फास्ट चार्ज") to ("dc_charging" to ("fast charging" to "फ़ास्ट चार्जिंग")),
             Regex("\\bmassag\\w*|मसाज") to ("massage" to ("massage seats" to "मसाज सीट")),
             Regex("\\b(?:heated steering|steering (?:wheel )?heat\\w*)|स्टीयरिंग हीट") to ("steering_heat" to ("a heated steering wheel" to "गरम होने वाला स्टीयरिंग")),
             Regex("\\b(?:ventilated seats?|seat ventilation|cooled seats?|seat cooling)\\b|सीट वेंटिलेशन") to ("seat_vent_front_levels" to ("ventilated front seats" to "हवादार सीटें")),

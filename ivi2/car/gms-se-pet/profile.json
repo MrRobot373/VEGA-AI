@@ -1,0 +1,71 @@
+{
+  "id": "gms-se-pet",
+  "name": "GMS SE PET",
+  "body": "Sedan",
+  "powertrain": "Petrol",
+  "tagline": "Petrol sports sedan",
+  "drivetrain": {
+    "drive": "Front-wheel drive",
+    "motor": "2.0 L turbo petrol, 4 cyl, 170 kW, 350 Nm",
+    "transmission": "7-speed dual-clutch automatic"
+  },
+  "energy": {
+    "type": "fuel",
+    "tank_l": 50,
+    "fuel": "Petrol, 91 RON or higher",
+    "consumption_l_per_100km": 7.4,
+    "range_km": 675
+  },
+  "performance": {
+    "acceleration": "6.4 s (0–100 km/h)",
+    "top_speed_kmh": 240
+  },
+  "dimensions": {
+    "length_mm": 4762,
+    "width_mm": 1799,
+    "height_mm": 1458,
+    "wheelbase_mm": 2686,
+    "kerb_kg": 1450,
+    "ground_mm": 135
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 400,
+    "front_trunk": 0
+  },
+  "tyres": {
+    "size": "225/40 R18",
+    "front_bar": 2.5,
+    "rear_bar": 2.4,
+    "low_warning_bar": 1.9
+  },
+  "app_controls": {
+    "frunk": false,
+    "trunk": true,
+    "trunk_powered": true,
+    "charge_port": false,
+    "charge_limit": false,
+    "fuel_door": true,
+    "sunroof": true,
+    "windows": 4,
+    "child_lock": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 0,
+    "seat_vent_front_levels": 2,
+    "steering_heat": true,
+    "seat_memory_slots": 0,
+    "easy_entry": false,
+    "climate_zones": 2,
+    "mood_light": true,
+    "front_fog": true,
+    "rear_fog": true,
+    "adaptive_headlights": false,
+    "sentry": false,
+    "dashcam": false,
+    "regen_braking": false,
+    "one_pedal": false,
+    "low_energy_warning_pct": 12,
+    "seat_height": true,
+    "mood_zones": true
+  }
+}

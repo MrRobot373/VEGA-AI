@@ -84,7 +84,7 @@ class CanAdapterTest {
     @Test fun `the car hears which GMS car is selected`() {
         val c = connected(); fun shown() = c.got.last { it.id == CanMap.ALIVE }.data[2]
         soon("the electric car") { c.got.any { it.id == CanMap.ALIVE } && CanMap.CARS[shown()] == "gms-se-ev" }
-        assertEquals("every car of this app has a number", m.vehicleIds.toSet(), CanMap.CARS.toSet())
+        assertEquals("every car of this app has a number, and Gem IVI's electric one", m.vehicleIds.toSet() + "gms-se-ev-b", CanMap.CARS.toSet())
         for (id in m.vehicleIds) { m.switchVehicle(id); soon(id) { CanMap.CARS[shown()] == id } }
         say("open the boot"); soon("and still obeys") { c.state.car.body.trunkOpen }
     }

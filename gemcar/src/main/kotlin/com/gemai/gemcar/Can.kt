@@ -47,19 +47,22 @@ object CanMap {
      * byte is the car it shows, a number from [CARS].
      */
     const val ALIVE = 0x100
-    /** The GMS cars by their number on the bus. New ones go to the end. */
-    val CARS = listOf("gms-se-pet", "gms-se-ev", "gms-gt-pet", "gms-ht-pet", "gms-sv-ev", "gms-sv-hev")
+    /** The GMS cars by their number on the bus. New ones go to the end. "b": the electric car with the body of the SE PET, as Gem IVI shows it. */
+    val CARS = listOf("gms-se-pet", "gms-se-ev", "gms-gt-pet", "gms-ht-pet", "gms-sv-ev", "gms-sv-hev", "gms-se-ev-b")
     /** Switches the screens keep next to the car (settings by these names). */
     val SWITCHES = setOf("frontFog", "rearFog", "foldMirrors", "windowLock", "glovebox", "domeLights")
     private val WHO = Regex("(Window|Door|Temp|Heat|Cool|Slide|Backrest|Height|Seated|Belt)(Driver|Passenger|RearLeft|RearRight|RearMiddle)"); private val BUMP = Regex("(?<=[a-z])(?=[A-Z])")
     private val THING = mapOf("Temp" to "temperature", "Heat" to "seat heat", "Cool" to "seat cooling", "Slide" to "seat position", "Height" to "seat height", "Seated" to "seat", "Belt" to "belt")
     private val LABELS = mapOf("MoodTwo" to "Second mood colour", "MoodFlow" to "Flowing mood colours", "MoodDoorsRed" to "Door light red", "MoodDoorsGreen" to "Door light green", "MoodDoorsBlue" to "Door light blue",
-        "Locked" to "Car", "ChildLock" to "Child lock", "ClimateOn" to "Climate", "AC" to "A/C", "Recirculate" to "Recirculation", "Auto" to "Auto climate", "MaxAC" to "Max A/C", "DefrostFront" to "Front defrost", "DefrostRear" to "Rear defrost",
+        "Locked" to "Car", "CableLocked" to "Charging cable", "BatteryWarming" to "Battery warming", "PowerOut" to "Power outlet", "ChargeStart" to "Charging starts", "ReadyAt" to "Ready to leave", "ChargeCurrent" to "Charging current", "Regen" to "Energy recovery", "PluggedIn" to "Charger", "ChargePower" to "Charging power", "BatteryTemp" to "Battery temperature", "OutletPower" to "Power given away", "ChildLock" to "Child lock", "ClimateOn" to "Climate", "AC" to "A/C", "Recirculate" to "Recirculation", "Auto" to "Auto climate", "MaxAC" to "Max A/C", "DefrostFront" to "Front defrost", "DefrostRear" to "Rear defrost",
         "AirFace" to "Air to the face", "AirFeet" to "Air to the feet", "AirWindscreen" to "Air to the windscreen", "HeatWheel" to "Steering wheel heat", "HighBeam" to "High beam", "Hazard" to "Hazard lights", "FogFront" to "Front fog lights", "FogRear" to "Rear fog light",
         "MirrorsFolded" to "Mirrors", "WindowLock" to "Rear window switches locked", "DomeLight" to "Cabin light", "Frunk" to "Front boot", "ChargePort" to "Charge port", "HeatRearMiddle" to "Rear middle seat heat", "TurnSignal" to "Turn signals", "FuelFlap" to "Fuel flap", "TripKm" to "This trip", "TripTime" to "Driving time", "SinceBreak" to "Since the last break", "TopSpeed" to "Top speed", "Rider" to "Left in the back",
         "MistFront" to "Mist on the windscreen", "MistRear" to "Mist on the rear window", "TyreFrontLeft" to "Front left tyre", "TyreFrontRight" to "Front right tyre", "TyreRearLeft" to "Rear left tyre", "TyreRearRight" to "Rear right tyre", "ChargeLimit" to "Charge limit", "Fuel" to "Fuel or battery", "MoodOn" to "Mood light", "MoodRed" to "Red", "MoodGreen" to "Green", "MoodBlue" to "Blue", "WiperMode" to "Wipers", "Washes" to "Screen washes", "Wipes" to "Single wipes")
     private fun b(v: Boolean) = if (v) 1f else 0f
     private fun value(name: String, at: Int, unit: String = "", scale: Float = 1f, offset: Float = 0f, max: Int = 255, words: List<String> = emptyList(), get: (CarState) -> Float, set: (CarState, Float) -> CarState) = Signal(name, at, unit, scale, offset, max, words = words, get = { get(it.car) }, set = { s, v -> s.copy(car = set(s.car, v)) })
+    /** A time of the day in steps of ten minutes; 255: none. */
+    private fun clock(name: String, at: Int, get: (CarState) -> Int?, set: (CarState, Int?) -> CarState) = value(name, at, OF_DAY, 10f, get = { (get(it) ?: NEVER).toFloat() }, set = { s, v -> v.toInt().let { x -> val had = get(s); if (x >= 1440) set(s, null) else if (had != null && Math.round(had / 10f) == x / 10) s else set(s, x) } })
+    private const val OF_DAY = "min of day"; private const val NEVER = 2550
     private val ON = listOf("off", "on"); private val OPEN = listOf("closed", "open"); private val LOCKED = listOf("unlocked", "locked")
     private fun flag(name: String, at: Int, bit: Int, get: (CarState) -> Boolean, words: List<String>, set: (CarState, Boolean) -> CarState) = Signal(name, at, bit = bit, max = 1, words = words, get = { b(get(it.car)) }, set = { s, v -> s.copy(car = set(s.car, v > 0f)) })
     private fun flag(name: String, at: Int, bit: Int, get: (CarState) -> Boolean, set: (CarState, Boolean) -> CarState) = flag(name, at, bit, get, ON, set)
@@ -84,7 +87,12 @@ object CanMap {
             flag("Bonnet", 0, 5, { it.body.bonnetOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(bonnetOpen = v)) }), flag("FuelFlap", 0, 6, { it.body.fuelFlapOpen }, OPEN, { s, v -> s.copy(body = s.body.copy(fuelFlapOpen = v)) }))),
         Message(0x2E0, "Charging", listOf(
             value("ChargeLimit", 0, "%", max = 100, get = { it.energy.chargeLimit.toFloat() }, set = { s, v -> s.copy(energy = s.energy.copy(chargeLimit = v.toInt())) }),
-            flag("Charging", 1, 0, { it.energy.charging }, { s, v -> s.copy(energy = s.energy.copy(charging = v, chargeKw = if (v) Energy.AC_KW else 0f)) }))),
+            flag("Charging", 1, 0, { it.energy.charging }, { s, v -> if (v == s.energy.charging) s else s.copy(energy = s.energy.copy(charging = v, chargeKw = if (v) s.energy.powerAt(s.energy.batteryPct) else 0f)) }),
+            flag("CableLocked", 1, 1, { it.energy.cableLocked }, LOCKED, { s, v -> s.copy(energy = s.energy.copy(cableLocked = v)) }),
+            flag("BatteryWarming", 1, 2, { it.energy.warming }, { s, v -> s.copy(energy = s.energy.copy(warming = v)) }), flag("PowerOut", 1, 3, { it.energy.powerOut }, { s, v -> s.copy(energy = s.energy.copy(powerOut = v)) }),
+            clock("ChargeStart", 2, { it.energy.startAt }, { s, v -> s.copy(energy = s.energy.copy(startAt = v)) }), clock("ReadyAt", 3, { it.energy.readyAt }, { s, v -> s.copy(energy = s.energy.copy(readyAt = v)) }),
+            value("ChargeCurrent", 4, "A", max = 32, get = { it.energy.amps.toFloat() }, set = { s, v -> s.copy(energy = s.energy.copy(amps = v.toInt().coerceIn(Energy.AMPS_MIN, Energy.AMPS_MAX))) }),
+            value("Regen", 5, max = 3, words = listOf("off", "low", "normal", "one pedal"), get = { it.energy.regen.toFloat() }, set = { s, v -> s.copy(energy = s.energy.copy(regen = v.toInt().coerceIn(1, 3))) }))),
         Message(0x310, "Climate", listOf(
             value("TempDriver", 0, "C", .5f, get = { it.climate.driverTemp }, set = { s, v -> s.copy(climate = s.climate.copy(driverTemp = v)) }),
             value("TempPassenger", 1, "C", .5f, get = { it.climate.passengerTemp }, set = { s, v -> s.copy(climate = s.climate.copy(passengerTemp = v)) }),
@@ -133,6 +141,11 @@ object CanMap {
             value("Speed", 1, "km/h", get = { it.speedKmh.toFloat() }, set = { s, v -> s.copy(speedKmh = v.toInt()) }),
             value("Outside", 2, "C", .5f, -40f, get = { it.outsideTemp }, set = { s, v -> s.copy(outsideTemp = v) }),
             value("Fuel", 3, "%", max = 100, get = { it.energy.batteryPct }, set = { s, v -> s.copy(energy = s.energy.copy(batteryPct = v)) }))),
+        Message(0x21A, "Battery", fromCar = true, signals = listOf(
+            value("PluggedIn", 0, max = 2, words = listOf("not plugged in", "wall box", "fast charger"), get = { if (!it.energy.plugged) 0f else if (it.energy.fast) 2f else 1f }, set = { s, v -> s.copy(energy = s.energy.copy(plugged = v > 0f, fast = v > 1f)) }),
+            value("ChargePower", 1, "kW", get = { it.energy.chargeKw }, set = { s, v -> if (Math.round(s.energy.chargeKw) == v.toInt()) s else s.copy(energy = s.energy.copy(chargeKw = v)) }),
+            value("BatteryTemp", 2, "C", .5f, -40f, get = { it.energy.batteryTemp }, set = { s, v -> s.copy(energy = s.energy.copy(batteryTemp = v)) }),
+            value("OutletPower", 3, "kW", .05f, get = { it.energy.outKw }, set = { s, v -> s.copy(energy = s.energy.copy(outKw = v)) }))),
         // What only the car's sensors know.
         Message(0x212, "Trip", fromCar = true, signals = listOf(
             value("TripKm", 0, "km", get = { it.trip.km }, set = { s, v -> trip(s) { it.copy(metres = v * 1000f) } }),
@@ -187,7 +200,7 @@ object CanMap {
         val m = message(f.id) ?: return "Unknown message"
         val after = apply(before, f) ?: return m.name + ": damaged message"
         val said = m.signals.filter { Math.round((it.get(before) - it.offset) / it.scale) != Math.round((it.get(after) - it.offset) / it.scale) }
-        fun value(x: Signal): String { val v = x.get(after); return x.words.getOrNull(v.toInt()) ?: ("%.1f".format(java.util.Locale.US, v).removeSuffix(".0") + when (x.unit) { "" -> ""; "%" -> "%"; "C" -> "°C"; "deg" -> "°"; else -> " " + x.unit }) }
+        fun value(x: Signal): String { val v = x.get(after); return if (x.unit == OF_DAY) (if (v >= 1440f) "off" else Energy.clock(v.toInt())) else x.words.getOrNull(v.toInt()) ?: ("%.1f".format(java.util.Locale.US, v).removeSuffix(".0") + when (x.unit) { "" -> ""; "%" -> "%"; "C" -> "°C"; "deg" -> "°"; else -> " " + x.unit }) }
         return if (said.isEmpty()) m.name + ": no change" else said.joinToString(", ") { it.label + " " + value(it) }.replaceFirstChar { it.uppercase() }
     }
 

@@ -61,7 +61,7 @@ class Scenes(private val ivi: Ivi) {
         if (v.state.value.comfort.rider != Rider.NONE) { if (lock) v.setLocked(true); m.syncCar(); return }
         if (lock && !v.state.value.body.locked) v.setLocked(true)
         m.syncCar(); ivi.people.keep()
-        title = "Goodbye" + (me?.let { ", $it" } ?: ""); line = "Locked"
+        title = "Goodbye" + (me?.let { ", $it" } ?: ""); line = if (v.state.value.energy.charging) "Locked, charging to ${v.state.value.energy.chargeLimit}%" else "Locked"
         run(Play.LEAVE) {
             ivi.panelOpen = false; ivi.tab = Tab.CAR; ivi.shot = Shot.FRONT; course = LEAVE; delay(700)
             if (ivi.option("autoMirrors", true)) m.changeSetting("foldMirrors", true)
@@ -211,11 +211,11 @@ class Scenes(private val ivi: Ivi) {
     /** "Let's go": what still stands open is shut, the seat comes up, the mirrors out, and Gem says how the car is. */
     private fun ready(): Pair<String, String> {
         val c = v.state.value; val did = ArrayList<Pair<String, String>>()
-        if (c.body.doorsOpen || c.body.trunkOpen || c.body.bonnetOpen || c.body.fuelFlapOpen) { v.setDoorsOpen(false); v.setTrunkOpen(false); if (c.body.bonnetOpen) v.setBonnetOpen(false); if (c.body.fuelFlapOpen) v.setFuelFlapOpen(false); did += "everything is closed" to "सब बंद कर दिया" }
+        if (c.body.doorsOpen || c.body.trunkOpen || c.body.bonnetOpen || c.body.frunkOpen || c.body.fuelFlapOpen || c.body.chargePortOpen && !c.energy.plugged) { v.setDoorsOpen(false); v.setTrunkOpen(false); if (c.body.bonnetOpen) v.setBonnetOpen(false); if (c.body.frunkOpen) v.setFrunkOpen(false); if (c.body.fuelFlapOpen) v.setFuelFlapOpen(false); if (c.body.chargePortOpen && !c.energy.plugged) v.setChargePortOpen(false); did += "everything is closed" to "सब बंद कर दिया" }
         if (c.seats.driverRecline > .3f) { v.setSeat(Zone.DRIVER, 0f, 0f); did += "your seat is up" to "सीट सीधी कर दी" }
         if (m.flag("foldMirrors")) { m.changeSetting("foldMirrors", false); did += "the mirrors are out" to "मिरर खोल दिए" }
-        val belts = c.comfort.unbeltedOccupants; val low = c.tyres.low; val fuel = c.energy.batteryPct <= 12
-        val worry = listOfNotNull(("somebody isn't buckled up yet" to "किसी की सीट बेल्ट खुली है").takeIf { belts }, ("a tyre is low" to "एक टायर में हवा कम है").takeIf { low }, ("the fuel is low" to "पेट्रोल कम है").takeIf { fuel })
+        val belts = c.comfort.unbeltedOccupants; val low = c.tyres.low; val fuel = c.energy.batteryPct <= 12; val ev = !c.energy.fuel
+        val worry = listOfNotNull(("somebody isn't buckled up yet" to "किसी की सीट बेल्ट खुली है").takeIf { belts }, ("a tyre is low" to "एक टायर में हवा कम है").takeIf { low }, (if (ev) "the battery is low" to "बैटरी कम है" else "the fuel is low" to "पेट्रोल कम है").takeIf { fuel }, ("the charging cable is still in" to "चार्जिंग केबल अभी लगी है").takeIf { c.energy.plugged })
         val a = did.joinToString(", ") { it.first }.replaceFirstChar(Char::uppercase); val ah = did.joinToString(", ") { it.second }
         return if (worry.isEmpty()) ((if (a.isEmpty()) "All set: doors closed, belts on, tyres fine." else "$a. Belts and tyres are fine.") + " Have a good drive${me?.let { ", $it" } ?: ""}.") to ((if (ah.isEmpty()) "सब तैयार है: दरवाज़े बंद, बेल्ट लगी, टायर ठीक।" else "$ah। बेल्ट और टायर ठीक हैं।") + " आराम से चलिए।")
             else ((if (a.isEmpty()) "Almost ready, but " else "$a, but ") + worry.joinToString(" and ") { it.first } + ".") to ((if (ah.isEmpty()) "बस एक बात: " else "$ah, पर ") + worry.joinToString(" और ") { it.second } + "।")
@@ -234,7 +234,7 @@ class Scenes(private val ivi: Ivi) {
             val t = c.trip; if (t.metres < 100) return "We haven't driven yet on this trip." to "इस ट्रिप में अभी हम चले नहीं हैं।"
             val km = if (t.km < 10) "%.1f".format(java.util.Locale.US, t.km).removeSuffix(".0") else "${Math.round(t.km)}"; val (e, h) = length(t.seconds.toInt().coerceAtLeast(60))
             val pace = if (t.averageKmh > 0) " That's ${t.averageKmh} kilometres an hour on average${if (t.topKmh > t.averageKmh) ", ${t.topKmh} at the fastest" else ""}." to " औसत रफ़्तार ${t.averageKmh}${if (t.topKmh > t.averageKmh) ", सबसे तेज़ ${t.topKmh}" else ""}।" else "" to ""
-            return "You've driven $km kilometre${if (km == "1") "" else "s"} in $e.${pace.first} The tank is ${c.energy.batteryPct.toInt()} percent full." to "$h में $km किलोमीटर चले।${pace.second} टंकी ${c.energy.batteryPct.toInt()} प्रतिशत भरी है।"
+            return "You've driven $km kilometre${if (km == "1") "" else "s"} in $e.${pace.first} The ${if (c.energy.fuel) "tank is ${c.energy.batteryPct.toInt()} percent full" else "battery is at ${c.energy.batteryPct.toInt()} percent"}." to "$h में $km किलोमीटर चले।${pace.second} ${if (c.energy.fuel) "टंकी ${c.energy.batteryPct.toInt()} प्रतिशत भरी है" else "बैटरी ${c.energy.batteryPct.toInt()} प्रतिशत है"}।"
         }
 
         private fun blink(t: Float, from: Float, times: Int, on: Float = .26f, off: Float = .24f): Float { val x = t - from; if (x < 0 || x >= times * (on + off)) return 0f; val y = x % (on + off); return if (y < on) minOf(1f, y / .05f) else (1 - (y - on) / .07f).coerceAtLeast(0f) }

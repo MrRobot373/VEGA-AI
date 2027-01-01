@@ -78,3 +78,4 @@ dialog button b{font-weight:500;font-size:17px}dialog button span{color:var(--t2
 .quiet{background:none;color:var(--t2);text-align:center!important;padding:8px!important}
 @media (max-width:900px){#credit{display:none}#shade{background:linear-gradient(0deg,rgba(10,11,12,.92),transparent 60vh)}aside{top:auto;left:16px;right:16px;bottom:16px;width:auto;height:30vh}footer{right:16px;left:16px;bottom:calc(30vh + 32px);gap:12px}header{left:20px;top:18px}}
 @media (prefers-reduced-motion:reduce){#list li{animation:none!important}}
+[hidden] { display: none !important }

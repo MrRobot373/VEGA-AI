@@ -17,6 +17,7 @@ const VIEWS = {
   wipers: [[1.5, 2.35, -4.2], [0, 1.0, -.75], 25], mirrors: [[3.0, 1.75, -4.6], [.1, .9, -.7], 25],
   cabin: [[-.16, 1.18, .42], [.2, .9, -.65], 62], seat: [[-.5, 1.3, -.62], [.36, .66, .12], 58], seat2: [[.5, 1.3, -.62], [-.36, .66, .12], 58],
 }
+export const ELECTRIC = 'gms-se-ev-b'
 const INSIDE = new Set(['cabin', 'seat', 'seat2', 'glove'])
 /** The car without its roof, from above: who sits where. */
 const OPEN = [new T.Plane(V(0, -1, 0), 100)]
@@ -50,7 +51,8 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     if (id === wanted) return
     wanted = id
     const read = n => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(model(n), '')
-    const [g, engine] = await Promise.all([read(id), known(id) ? null : read('engine')])
+    // The electric GMS SE of Gem IVI has the body of the petrol one, with parts of its own.
+    const [g, engine] = await Promise.all([read(id === ELECTRIC ? 'gms-se-pet' : id), known(id) ? null : read(id === ELECTRIC ? 'electric' : 'engine')])
     if (id !== wanted) return // another one was chosen meanwhile
     const old = world; world = new T.Group(); s.add(world)
     c = known(id) ? buildAny(id, g, world) : build(g.scene, world, engine?.scene)
@@ -86,6 +88,7 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { move('window' + w, num('Window' + place4(w)) / 100, 2.4); move('door' + w, num('Door' + place4(w)), 1.3) }
     move('boot', num('Boot'), 1.9); move('hood', num('Frunk'), 1.7); move('flap', num('ChargePort'), .9); move('roof', num('Sunroof'), 2.6); move('mirrors', num('MirrorsFolded'), 1.6)
     move('bonnet', num('Bonnet'), 1.9); move('fuel', num('FuelFlap'), .9); move('glove', num('Glovebox'), 1.1); move('mistF', num('MistFront') / 100, 2); move('mistR', num('MistRear') / 100, 2)
+    move('plug', num('PluggedIn') ? 1 : 0, 2.2)
     c.crew.set(v, left)
     for (const w of ['Driver', 'Passenger']) { move('slide' + w, num('Slide' + w, 50) / 100, 3); move('back' + w, (num('Backrest' + w) + 40) / 100, 5); move('height' + w, num('Height' + w, 30) / 100, 2.5) }
     if (instantly) for (const p of Object.values(parts)) p.at = p.to
@@ -99,6 +102,8 @@ export async function makeCar(canvas, { model, lengths, first, panel = 0 }) {
     for (const w of ['Driver', 'Passenger', 'RearLeft', 'RearRight']) { c.swing(w, ease(at('door' + w))); c.glass(w, at('window' + w)) }
     c.boot(ease(at('boot'))); c.hood(ease(at('hood'))); c.flap(ease(at('flap'))); c.roof(ease(at('roof'))); c.fold(ease(at('mirrors')))
     c.bonnet?.(ease(at('bonnet'))); c.fuel?.(ease(at('fuel'))); c.glovebox?.(ease(at('glove'))); c.mistFront(at('mistF')); c.mistRear(at('mistR'))
+    // The charge port's ring: white when open, blue with a cable that waits, green and breathing while it charges.
+    c.plug?.(ease(at('plug'))); if (c.port) { const full = num('PluggedIn') && num('Fuel') >= num('ChargeLimit', 90) - .1; c.port(num('Charging') || full ? '#35e27c' : num('PluggedIn') ? '#3f8dff' : '#ffffff', num('Charging') ? .85 + .3 * Math.sin(time * 2.4) : .95); if (num('Charging')) busy = true }
     if (rain.userData.fall(dt, INSIDE.has(shown) ? 0 : num('Rain'))) busy = true
     for (const w of ['Driver', 'Passenger']) c.place(w, (.5 - at('slide' + w)) * .24, T.MathUtils.degToRad(at('back' + w) * 100 - 40), (at('height' + w) - .3) * .07)
 

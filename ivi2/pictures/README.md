@@ -7,3 +7,5 @@ The wiper, front and seat pictures are rendered from the 3D car in `vehicles/gms
 3. `python front.py 100`: the front, and each lamp's light alone.
 4. `python side.py Driver 100`, `side.py Passenger 100`: cabin, backrest and cushion of each front seat.
 5. `python pack.py` writes them to `assets/look`, with the heated steering wheel and the rear fog lamp drawn from the existing pictures.
+
+What is under the bonnet and behind the flap, and everything the electric car has of its own, is in `parts/`.

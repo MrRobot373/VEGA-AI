@@ -68,6 +68,7 @@ fun ColumnScope.AppsPanel(ivi: Ivi) {
     val apps = ivi.m.appList.filter { it.installed && it.pkg != null }
     LazyVerticalGrid(GridCells.Fixed(3), Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(OURS, key = { it.third }) { (t, i, n) -> Tile(n, { ivi.open(t) }) { Icon(i, C.t, 28.dp) } }
+        item(key = "Energy") { Tile(if (ivi.garage.electric) "Charging" else "Fuel", { ivi.openEnergy() }) { Icon(if (ivi.garage.electric) "zap" else "fuel", C.t, 28.dp) } }
         item(key = "Profiles") { Tile("Profiles", { ivi.open(Tab.SETTINGS); ivi.page = "people" }) { Icon("users", C.t, 28.dp) } }
         item(key = "FM radio") { Tile("FM radio", { ivi.open(Tab.MEDIA); ivi.radioOpen = true }) { Icon("radio", C.t, 28.dp) } }
         item(key = "Gem AI") { Tile("Gem AI", { ivi.open(Tab.SETTINGS); ivi.page = "ai" }) { Icon("sparkles", C.t, 28.dp) } }
@@ -151,7 +152,7 @@ fun ColumnScope.StatusPanel(ivi: Ivi) {
     val m = ivi.m; val c = m.car
     Head("Car status")
     Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.Bottom) { T("${c.energy.rangeKm} km", 50f, weight = 300, line = 1f, tight = true); T("${c.energy.batteryPct.toInt()}% fuel", 16f, C.t2) }
+        Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.Bottom) { T("${c.energy.rangeKm} km", 50f, weight = 300, line = 1f, tight = true); T("${c.energy.batteryPct.toInt()}% ${if (c.energy.fuel) "fuel" else "battery"}", 16f, C.t2) }
         Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)).background(C.key)) { Box(Modifier.fillMaxWidth(c.energy.batteryPct / 100f).height(6.dp).background(if (c.energy.batteryPct <= 15) C.warm else C.on)) }
     }
     Scroll(8) {
@@ -160,18 +161,19 @@ fun ColumnScope.StatusPanel(ivi: Ivi) {
         if (tr.metres >= 100) Two({ Fact("Average speed", "${tr.averageKmh} km/h", false, it) }, { Fact("Fastest", "${tr.topKmh} km/h", false, it) })
         for (w in c.warnings) Item(w, icon = "triangle-alert", height = 52.dp)
         if (c.warnings.isEmpty()) Item("No warnings", icon = "check", height = 52.dp)
-        T("Tyres, ${if (m.pref("pressureUnit") == "PSI") "psi" else "bar"}", 16f, C.t2, modifier = Modifier.padding(top = 6.dp))
+        if (!c.energy.fuel) Item(charging(c.energy), "Battery ${degrees(Math.round(c.energy.batteryTemp).toFloat())}, ${"%.0f".format(java.util.Locale.US, c.energy.kwhNow)} kWh left", "zap", height = 56.dp) { ivi.touched(); ivi.openEnergy() }
+        if (ivi.garage.has("tpms")) { T("Tyres, ${if (m.pref("pressureUnit") == "PSI") "psi" else "bar"}", 16f, C.t2, modifier = Modifier.padding(top = 6.dp))
         fun p(v: Float) = if (m.pref("pressureUnit") == "PSI") "${Math.round(v * 14.5038f)}" else "%.1f".format(java.util.Locale.US, v)
         val low = com.gemai.gemcar.Tyres.LOW_BAR
         for ((l, r) in listOf(("Front left" to c.tyres.fl) to ("Front right" to c.tyres.fr), ("Rear left" to c.tyres.rl) to ("Rear right" to c.tyres.rr)))
-            Two({ Fact(l.first, p(l.second), l.second < low, it) }, { Fact(r.first, p(r.second), r.second < low, it) })
+            Two({ Fact(l.first, p(l.second), l.second < low, it) }, { Fact(r.first, p(r.second), r.second < low, it) }) }
         Two({ Fact("Outside", degrees(c.outsideTemp.toInt().toFloat()), false, it) }, { Fact("Inside", degrees(Math.round(c.cabinTemp).toFloat()), false, it) })
         Two({ Fact("Gear", if (c.speedKmh > 0) "${c.gear}, ${c.speedKmh} km/h" else "${c.gear}", false, it) }, { Fact("Parking brake", if (c.gear == com.gemai.gemcar.Gear.P) "On" else "Off", false, it) })
         Two({ Fact("Distance driven", "12,480 km", false, it) }, { Fact("Trip A", "132 km", false, it) })
-        Two({ Fact("Washer fluid", "${c.wipers.fluidPct}%", c.wipers.fluidPct <= 10, it) }, { Fact("Seat belts", if (c.comfort.unbeltedOccupants) "Open" else "Fastened", c.comfort.unbeltedOccupants, it) })
+        if (!ivi.garage.has("belts")) Fact("Washer fluid", "${c.wipers.fluidPct}%", c.wipers.fluidPct <= 10, Modifier.fillMaxWidth()) else Two({ Fact("Washer fluid", "${c.wipers.fluidPct}%", c.wipers.fluidPct <= 10, it) }, { Fact("Seat belts", if (c.comfort.unbeltedOccupants) "Open" else "Fastened", c.comfort.unbeltedOccupants, it) })
     }
 }
-@Composable private fun Fact(name: String, value: String, bad: Boolean, modifier: Modifier) = Column(modifier.clip(RoundedCornerShape(16.dp)).background(C.key).padding(14.dp, 10.dp), Arrangement.spacedBy(2.dp)) { T(name, 15f, C.t2); T(value, 21f, if (bad) C.warm else C.t) }
+@Composable internal fun Fact(name: String, value: String, bad: Boolean, modifier: Modifier) = Column(modifier.clip(RoundedCornerShape(16.dp)).background(C.key).padding(14.dp, 10.dp), Arrangement.spacedBy(2.dp)) { T(name, 15f, C.t2); T(value, 21f, if (bad) C.warm else C.t) }
 
 // ====================================================================== settings and set-up
 
@@ -192,6 +194,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
     if (ivi.page == "watch") { WatchPage(ivi); return }
     if (ivi.page == "try") { TryPage(ivi); return }
     if (ivi.page == "welcome") { WelcomePage(ivi); return }
+    if (ivi.page == "car") { ThisCarPage(ivi); return }
     if (ivi.page.startsWith("person:")) { PersonPage(ivi, ivi.page.substringAfter(':')); return }
     if (ivi.page.startsWith("voice:")) { VoicePage(ivi, ivi.page.substringAfter(':')); return }
     Head(if (missing.isNotEmpty()) "Set up this unit" else "Settings")
@@ -215,6 +218,7 @@ fun ColumnScope.SettingsPanel(ivi: Ivi) {
         Item("Check this unit", "What works here and what is missing", "gauge", height = 58.dp, subLines = 2) { ivi.page = "check" }
         Item("Paired phone", if (UnitPhone.takes || UnitPhone.dials) "Its calls show in this look" else "Calls of a phone on the unit's Bluetooth", if (UnitPhone.takes && UnitPhone.dials) "check" else "phone", height = 58.dp, subLines = 2) { ivi.page = "phone" }
         Head("Car", Modifier.padding(top = 10.dp))
+        Item("This car", "${ivi.garage.name}, ${ivi.garage.kind.title.lowercase()}. Name, figures and options", if (ivi.garage.electric) "zap" else "fuel", height = 58.dp, subLines = 2) { ivi.page = "car" }
         Item("CAN bus", ivi.link.words, if (ivi.link.state == CarLink.State.LINKED) "check" else "car-front", height = 58.dp, subLines = 2) { ivi.busOpen = true; ivi.link.look(ask = true) }
         Head("Emergency", Modifier.padding(top = 10.dp))
         Item("Number", ivi.m.emergencyNumber, height = 54.dp) { ivi.type("sosNumber") }
@@ -281,18 +285,21 @@ fun ColumnScope.TypingPanel(ivi: Ivi, what: String) {
         "brand" -> Ask("Name on the car", "Gem", { emptyList() }) { ivi.keep("brand", it.take(18)) }
         "pin" -> Ask("Valet PIN", "4 to 8 digits", { emptyList() }) { if (!ivi.people.pin(it)) ivi.tell("That's not the PIN") }
         "newPin" -> Ask("New valet PIN", "4 to 8 digits", { emptyList() }) { t -> if (ivi.people.valet) ivi.tell("Leave valet mode first") else if (t == "0") ivi.people.setPin("") else if (t.length in 4..8 && t.all(Char::isDigit)) { ivi.people.setPin(t); ivi.tell("The PIN is set") } else ivi.tell("Use 4 to 8 digits, or 0 for none") }
+        "carName" -> Ask("Name of the car", ivi.garage.kind.code, { emptyList() }) { n -> ivi.fit { ivi.garage.name = n } }
+        "unitPrice" -> Ask("Electricity, ₹ a unit", "For example 8", { emptyList() }) { t -> t.replace(',', '.').toFloatOrNull()?.takeIf { it in 1f..100f }?.let { ivi.keep("unitPrice", it) } ?: ivi.tell("Write a number, for example 8.5") }
+        "fuelPrice" -> Ask("Petrol, ₹ a litre", "For example 105", { emptyList() }) { t -> t.replace(',', '.').toFloatOrNull()?.takeIf { it in 20f..400f }?.let { ivi.keep("fuelPrice", it) } ?: ivi.tell("Write a number, for example 105") }
         "sosNumber" -> Ask("Emergency number", "112", { emptyList() }) { m.emergencyNumber = it }
         "sosContact" -> Ask("Person to message", "Name from contacts", ::people) { m.emergencyContact = it }
         else -> Ask("Note", "Write a note", { emptyList() }) { m.addNote(it) }
     }
-    var v by remember(what) { val s = when (what) { "tube" -> ivi.tube.query; "web" -> ivi.web.asked; "brand" -> ivi.brand; "home" -> ivi.maps.home; "office" -> ivi.maps.office; else -> "" }; mutableStateOf(TextFieldValue(s, TextRange(0, s.length))) }
+    var v by remember(what) { val s = when (what) { "tube" -> ivi.tube.query; "web" -> ivi.web.asked; "brand" -> ivi.brand; "home" -> ivi.maps.home; "office" -> ivi.maps.office; "carName" -> ivi.garage.name; "unitPrice" -> ivi.unitPrice?.let(::money) ?: ""; "fuelPrice" -> ivi.fuelPrice?.let(::money) ?: ""; else -> "" }; mutableStateOf(TextFieldValue(s, TextRange(0, s.length))) }
     val focus = remember { FocusRequester() }
     LaunchedEffect(what) { delay(80); runCatching { focus.requestFocus() } }
     fun finish(t: String) { ivi.typing = null; if (t.isNotBlank()) a.done(t.trim()) }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Round("x", "Cancel", 38.dp, glyph = 18.dp) { ivi.typing = null }; T(a.title, 22f, weight = 500, modifier = Modifier.weight(1f)); if (v.text.isNotBlank()) Pill("Done", true) { finish(v.text) } }
     Box(Modifier.fillMaxWidth().heightIn(min = 58.dp).clip(RoundedCornerShape(16.dp)).background(C.key).padding(16.dp, 17.dp)) {
         if (v.text.isEmpty()) T(a.hint, 18f, C.t3)
-        BasicTextField(v, { v = it }, Modifier.fillMaxWidth().focusRequester(focus), textStyle = fieldStyle(), singleLine = true, cursorBrush = SolidColor(C.on), visualTransformation = if (what == "aiKey" || what == "pin" || what == "newPin") androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = what != "aiKey", keyboardType = if (what == "aiKey" || what == "pin" || what == "newPin") androidx.compose.ui.text.input.KeyboardType.Password else androidx.compose.ui.text.input.KeyboardType.Text), keyboardActions = KeyboardActions(onDone = { finish(v.text) }))
+        BasicTextField(v, { v = it }, Modifier.fillMaxWidth().focusRequester(focus), textStyle = fieldStyle(), singleLine = true, cursorBrush = SolidColor(C.on), visualTransformation = if (what == "aiKey" || what == "pin" || what == "newPin") androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None, keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, autoCorrectEnabled = what != "aiKey", keyboardType = if (what == "aiKey" || what == "pin" || what == "newPin") androidx.compose.ui.text.input.KeyboardType.Password else if (what == "unitPrice" || what == "fuelPrice") androidx.compose.ui.text.input.KeyboardType.Decimal else androidx.compose.ui.text.input.KeyboardType.Text), keyboardActions = KeyboardActions(onDone = { finish(v.text) }))
     }
     LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) { items(a.tips(v.text.trim()), key = { it.first }) { (t, s) -> Item(t, s, height = 54.dp) { finish(t) } } }
 }

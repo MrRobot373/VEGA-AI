@@ -52,6 +52,7 @@ class CockpitStore(context: Context) {
                 put("hazard", c.lights.hazard); put("headlights", c.lights.headlights.name); put("highBeam", c.lights.highBeam)
                 put("childLock", c.childLock); put("fluid", c.wipers.fluidPct)
                 put("battery", c.energy.batteryPct.toDouble()); put("plugged", c.energy.plugged); put("limit", c.energy.chargeLimit)
+                put("fast", c.energy.fast); put("amps", c.energy.amps); put("regen", c.energy.regen); c.energy.startAt?.let { put("startAt", it) }; c.energy.readyAt?.let { put("readyAt", it) }
                 put("tyres", JSONArray(listOf(c.tyres.fl, c.tyres.fr, c.tyres.rl, c.tyres.rr).map { it.toDouble() }))
             })
         }
@@ -100,7 +101,8 @@ class CockpitStore(context: Context) {
                 lights = Lights(e.optBoolean("hazard"), runCatching { HeadlightMode.valueOf(e.optString("headlights")) }.getOrDefault(HeadlightMode.AUTO), e.optBoolean("highBeam")),
                 childLock = e.optBoolean("childLock"),
                 wipers = Wipers(fluidPct = e.optInt("fluid", 80).coerceIn(0, 100)),
-                energy = Energy(batteryPct = e.optDouble("battery", 80.0).toFloat().coerceIn(0f, 100f), plugged = e.optBoolean("plugged") && d.body.chargePortOpen, chargeLimit = e.optInt("limit", 90).coerceIn(50, 100)),
+                energy = Energy(batteryPct = e.optDouble("battery", 80.0).toFloat().coerceIn(0f, 100f), plugged = e.optBoolean("plugged") && d.body.chargePortOpen, chargeLimit = e.optInt("limit", 90).coerceIn(50, 100),
+                    fast = e.optBoolean("fast"), amps = e.optInt("amps", Energy.AMPS_MAX).coerceIn(Energy.AMPS_MIN, Energy.AMPS_MAX), regen = e.optInt("regen", 2).coerceIn(1, 3), startAt = e.optInt("startAt", -1).takeIf { it in 0..1439 }, readyAt = e.optInt("readyAt", -1).takeIf { it in 0..1439 }),
                 tyres = ty,
             )
         }

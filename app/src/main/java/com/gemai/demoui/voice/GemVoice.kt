@@ -49,7 +49,7 @@ enum class VoicePhase { IDLE, WAKE, LISTENING, THINKING, SPEAKING }
 class GemVoice(private val m: Cockpit) {
     private val ctx = m.getApplication<android.app.Application>()
     /** Manual search index for the active car, rebuilt when the car changes. */
-    private var manualIndex: Pair<String, ManualIndex>? = null
+    private var manualIndex: Pair<List<com.gemai.gemvoice.ManualTopic>, ManualIndex>? = null
 
     var phase by mutableStateOf(VoicePhase.IDLE); private set
     /** What Gem heard (live while listening). */
@@ -79,6 +79,8 @@ class GemVoice(private val m: Cockpit) {
         override val tankLitres: Int get() = m.profile.energy.optInt("tank_l")
         override fun has(feature: String): Boolean = m.has(feature)
         override val rightHandDrive: Boolean get() = m.shell?.rightHandDrive == true
+        override fun without(option: String): Boolean = m.shell?.lacks(option) == true
+        override val routeKm: Int? get() = m.shell?.routeKm
         override fun setting(id: String): Any? = when (id) {
             "profile" -> m.profileName
             "glovebox", "washMode" -> m.flag(id)
@@ -93,8 +95,8 @@ class GemVoice(private val m: Cockpit) {
             }
             return setting(id) == value
         }
-        override val manual: ManualIndex get() = manualIndex?.takeIf { it.first == m.vehicleId }?.second
-            ?: ManualIndex(m.manual).also { manualIndex = m.vehicleId to it }
+        override val manual: ManualIndex get() = manualIndex?.takeIf { it.first === m.manual }?.second
+            ?: ManualIndex(m.manual).also { manualIndex = m.manual to it }
         override fun media(action: String, value: Int?, query: String?): Boolean {
             m.shell?.media(action, value, query)?.let { return it }
             when (action) {

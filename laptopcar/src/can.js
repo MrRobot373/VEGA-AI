@@ -38,10 +38,13 @@ export class Table {
   }
   say(m, changed) {
     const unit = { C: '°C', deg: '°', '%': '%', '': '' }
-    const l = m.signals.filter(x => x.name in changed).map(x => `${x.label} ${x.words[changed[x.name]] ?? +changed[x.name].toFixed(1) + (unit[x.unit] ?? ' ' + x.unit)}`).join(', ')
+    const l = m.signals.filter(x => x.name in changed).map(x => `${x.label} ${x.unit === 'min of day' ? clock(changed[x.name]) : x.words[changed[x.name]] ?? +changed[x.name].toFixed(1) + (unit[x.unit] ?? ' ' + x.unit)}`).join(', ')
     return l && l[0].toUpperCase() + l.slice(1)
   }
 }
+
+/** A minute of the day as people say it, or "off". */
+export const clock = m => m >= 1440 ? 'off' : `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'AM' : 'PM'}`
 
 /** The car on the bus: does what the screen asks, reports it, and tells the screen what was done by hand. */
 export class CarTalk {

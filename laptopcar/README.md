@@ -31,20 +31,37 @@ sits on the left and Gem IVI's on the right; the laptop car changes sides with t
 
 ## Which car
 
-The laptop shows the car that is selected on the infotainment: the primary app's Vehicles page, or always the GMS SE PET
-for Gem IVI. Choosing another one changes the laptop car within a few seconds. Without an adapter, click the car's name on
+The laptop shows the car that is selected on the infotainment: the primary app's Vehicles page, or in Gem IVI Settings,
+This car (Petrol: GMS SE PET, Electric: GMS SE EV (Gem IVI)). Choosing another one changes the laptop car within a few seconds. Without an adapter, click the car's name on
 the page to choose one. Every command is sent and listed for every car; where a car has no such part, nothing moves:
 
 | Car | Parts that don't move |
 |---|---|
 | GMS SE EV | none of the listed doors, windows, boots, flap or roof |
 | GMS SE PET | front boot, charge port (it has a bonnet, a fuel flap and a glovebox that open) |
+| GMS SE EV (Gem IVI) | bonnet and fuel flap (it has a front boot and a charge port that open) |
 | GMS GT PET, HT PET | front boot, charge port, bonnet, fuel flap |
 | GMS SV EV | front boot, charge port, roof (fixed glass) |
 | GMS SV HEV | charge port, roof (none) |
 
-Bonnet, fuel flap and glovebox open on the GMS SE PET, the car of Gem IVI; on the other cars they are only listed, as is
-rear seat heating.
+Bonnet, fuel flap and glovebox open on the GMS SE PET, the petrol car of Gem IVI; on the other cars they are only listed,
+as is rear seat heating.
+
+## The electric car
+
+With Electric chosen in Gem IVI the laptop shows the same car without a grille opening and exhausts, with a front boot and
+a charge port. The first tab then has a charger:
+
+| Press on the laptop | What happens |
+|---|---|
+| Wall box | the port opens, the cable goes in, the battery fills with 4 to 11 kW, as much as the charging current set in Gem IVI gives |
+| Fast | the same with up to 170 kW: full power up to 40%, about a third of it at 80% |
+| Unplug | the cable comes out and the port closes |
+| 12%, 40%, 80%, 100% | the battery stands there at once, for trying warnings and the end of charging |
+
+The ring around the socket is white when the port is open, blue while a cable waits and green while it charges. With a
+charging start set in Gem IVI, a wall box waits until that time (the laptop's clock). Charging stops at the limit set in
+Gem IVI. The battery fills as fast as a real one; use the percent buttons to jump.
 
 ## What Gem should notice
 

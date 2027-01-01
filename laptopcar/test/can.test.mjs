@@ -22,7 +22,7 @@ test('speed settings equal the app\'s for every chip', () => {
 const car = () => { let time = 0; const out = [], did = [], screens = []; const t = T(); const c = new CarTalk(t, { WindowDriver: 0 }, { put: x => out.push(x), changed: (v, m, by) => did.push([v, by]), screen: x => screens.push(x), clock: () => time }); return { c, t, out, did, screens, go: ms => time += ms, take: () => out.splice(0) } }
 test('asks for the settings, takes them, then reports every second', () => {
   const { c, t, take, go, did, screens } = car()
-  c.tick(); const own = t.messages.filter(m => m.fromCar).map(m => (m.id + 0x400).toString(16)); assert.deepEqual(take().map(x => x.name), ['500', ...own], 'how it drives and what it sees is said at once'); go(100)
+  c.tick(); const own = t.messages.filter(m => m.fromCar).map(m => (m.id + 0x400).toString(16).toUpperCase()); assert.deepEqual(take().map(x => x.name), ['500', ...own], 'how it drives and what it sees is said at once'); go(100)
   c.heard(Frame.of(0x100, [0], 0)); assert.deepEqual(take().map(x => [x.name, x.data[0]]), [['500', 1]]); assert.ok(c.linked)
   const want = { WindowDriver: 30, TempDriver: 22.5, BackrestDriver: 10, FogRear: 1, Headlights: 3, MoodBlue: 255 }
   for (const m of t.messages) if (!m.fromCar) c.heard(Frame.of(m.id, t.payload(m, want), 1))

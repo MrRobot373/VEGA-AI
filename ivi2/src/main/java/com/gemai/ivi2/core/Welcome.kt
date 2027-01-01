@@ -15,11 +15,11 @@ object Welcome {
     private val BY_THE_MOON = mapOf(LocalDate.of(2027, 3, 22) to ("Happy Holi" to "होली की शुभकामनाएँ"), LocalDate.of(2027, 10, 29) to ("Happy Diwali" to "दिवाली की शुभकामनाएँ"), LocalDate.of(2028, 3, 11) to ("Happy Holi" to "होली की शुभकामनाएँ"), LocalDate.of(2028, 10, 17) to ("Happy Diwali" to "दिवाली की शुभकामनाएँ"))
     fun occasion(d: LocalDate): Pair<String, String>? = BY_THE_MOON[d] ?: EVERY_YEAR[MonthDay.from(d)]
 
-    /** [name]: who it is, when that is known. [low]: the tank is nearly empty. [first]: today's next appointment, worded. */
-    fun words(brand: String, name: String?, day: LocalDate, t: LocalTime, low: Boolean = false, first: String? = null): Words {
+    /** [name]: who it is, when that is known. [low]: tank or battery ([ev]) is nearly empty. [first]: today's next appointment, worded. */
+    fun words(brand: String, name: String?, day: LocalDate, t: LocalTime, low: Boolean = false, first: String? = null, ev: Boolean = false): Words {
         val (e, h) = occasion(day) ?: time(t); val b = brand.ifBlank { "Gem" }
-        val more = if (low) " The fuel is low." else if (first != null) " Next: $first." else ""
-        val moreHi = if (low) " पेट्रोल कम है।" else ""
+        val more = if (low) (if (ev) " The battery is low." else " The fuel is low.") else if (first != null) " Next: $first." else ""
+        val moreHi = if (low) (if (ev) " बैटरी कम है।" else " पेट्रोल कम है।") else ""
         return Words(e + (name?.let { ", $it" } ?: ""), "Welcome to $b", "$e${name?.let { ", $it" } ?: ""}. Welcome to $b.$more", "$h${name?.let { " $it" } ?: ""}। $b में आपका स्वागत है।$moreHi")
     }
 }

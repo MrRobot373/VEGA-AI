@@ -37,6 +37,11 @@ interface Shell {
     fun setting(id: String): Any? = null
     fun changeSetting(id: String, value: Any): Boolean = false
 
+    /** An option this car was not ordered with ([option]: "glovebox", "tpms", …). */
+    fun lacks(option: String): Boolean = false
+    /** Kilometres to go on the running route, as far as it is known. */
+    val routeKm: Int? get() = null
+
     /** null: not handled here. */
     fun navigate(kind: String, query: String?): Boolean? = null
     fun eta(): String? = null

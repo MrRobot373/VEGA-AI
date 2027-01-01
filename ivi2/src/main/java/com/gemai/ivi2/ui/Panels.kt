@@ -100,7 +100,8 @@ private fun side(p: WindowPos) = if (p == WindowPos.FRONT_LEFT || p == WindowPos
 @Composable
 private fun ColumnScope.CarPanel(ivi: Ivi) {
     val m = ivi.m; val c = m.car
-    Tabs(Ivi.CarPage.entries.map { it.title }, ivi.carPage.ordinal) { ivi.touched(); ivi.carPage = Ivi.CarPage.entries[it]; ivi.shot = if (it == 1 && !c.body.trunkOpen) Shot.TOP else ivi.carShot() }
+    val g = ivi.garage
+    Tabs(Ivi.CarPage.entries.map { if (it == Ivi.CarPage.ENERGY && g.electric) "Charge" else it.title }, ivi.carPage.ordinal, small = true) { ivi.touched(); val p = Ivi.CarPage.entries[it]; ivi.carPage = p; ivi.shot = if (p == Ivi.CarPage.DOORS && !c.body.trunkOpen) Shot.TOP else if (p == Ivi.CarPage.ENERGY) ivi.energyShot() else ivi.carShot() }
     when (ivi.carPage) {
         Ivi.CarPage.WINDOWS -> {
             val open = c.windows.anyOpen
@@ -113,29 +114,35 @@ private fun ColumnScope.CarPanel(ivi: Ivi) {
             Head("Doors") { Pill(if (c.body.locked) "Locked" else "Unlocked") { ivi.touched(); m.toggleLock() } }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { for ((l, r) in PLACES) Two({ Door(ivi, l, it) }, { Door(ivi, r, it) }) }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                State("Boot", if (c.body.trunkOpen) "Open" else "Closed", c.body.trunkOpen, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); ivi.shot = Shot.REAR; m.trunkOpen = !m.trunkOpen }
+                if (g.has("boot")) State("Boot", if (c.body.trunkOpen) "Open" else "Closed", c.body.trunkOpen, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); ivi.shot = Shot.REAR; m.trunkOpen = !m.trunkOpen }
                 if (m.has("sunroof")) State("Sunroof", if (c.body.sunroofOpen) "Open" else "Closed", c.body.sunroofOpen, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); ivi.shot = Shot.TOP; m.sunroofOpen = !m.sunroofOpen }
-                State("Child lock", if (c.childLock) "On" else "Off", c.childLock, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); m.setChildLock(!c.childLock) }
+                if (g.has("child_lock")) State("Child lock", if (c.childLock) "On" else "Off", c.childLock, Modifier.fillMaxWidth(), 56.dp) { ivi.touched(); m.setChildLock(!c.childLock) }
             }
         }
+        Ivi.CarPage.ENERGY -> EnergyPage(ivi)
         Ivi.CarPage.MORE -> Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
             @Composable fun row(name: String, id: String, yes: String = "On", no: String = "Off", act: (Boolean) -> Unit = { m.changeSetting(id, it) }) { val on = m.flag(id); State(name, if (on) yes else no, on, Modifier.fillMaxWidth(), 50.dp) { ivi.touched(); act(!on) } }
-            row("Mirrors", "foldMirrors", "Folded", "Unfolded") { if (it && c.speedKmh > 0) ivi.tell("The mirrors stay out while you drive") else { ivi.shot = Shot.FRONT; m.changeSetting("foldMirrors", it) } }
-            Two({ Part("Bonnet", c.body.bonnetOpen, it) { ivi.touched(); if (ivi.shut("bonnet")) { ivi.shot = Shot.BONNET; m.act2(m.vehicle.setBonnetOpen(!c.body.bonnetOpen)) } } },
-                { Part("Fuel flap", c.body.fuelFlapOpen, it) { ivi.touched(); if (ivi.shut("fuel flap")) { ivi.shot = Shot.FUEL; m.act2(m.vehicle.setFuelFlapOpen(!c.body.fuelFlapOpen)) } } }, 9)
-            Two({ Part("Glovebox", m.flag("glovebox"), it) { ivi.touched(); ivi.shot = Shot.GLOVE; m.changeSetting("glovebox", !m.flag("glovebox")) } },
-                { val on = m.flag("washMode"); Part("Car wash", on, it, "Ready", "Off") { ivi.touched(); ivi.carWash(!on) } }, 9)
+            if (g.has("fold_mirrors")) row("Mirrors", "foldMirrors", "Folded", "Unfolded") { if (it && c.speedKmh > 0) ivi.tell("The mirrors stay out while you drive") else { ivi.shot = Shot.FRONT; m.changeSetting("foldMirrors", it) } }
+            // Whatever of these the car has, two beside each other.
+            val parts = ArrayList<@Composable (Modifier) -> Unit>()
+            if (g.has("bonnet")) { if (g.electric) parts += { Part("Front boot", c.body.frunkOpen, it) { ivi.touched(); if (ivi.shut("front boot")) { ivi.shot = Shot.BONNET; m.act2(m.vehicle.setFrunkOpen(!c.body.frunkOpen)) } } }
+                else parts += { Part("Bonnet", c.body.bonnetOpen, it) { ivi.touched(); if (ivi.shut("bonnet")) { ivi.shot = Shot.BONNET; m.act2(m.vehicle.setBonnetOpen(!c.body.bonnetOpen)) } } } }
+            if (g.electric) parts += { Part("Charge port", c.body.chargePortOpen, it) { ivi.touched(); if (ivi.shut("charge port")) { ivi.shot = Shot.FUEL; m.act2(m.vehicle.setChargePortOpen(!c.body.chargePortOpen)) } } }
+            else if (g.has("fuel_flap")) parts += { Part("Fuel flap", c.body.fuelFlapOpen, it) { ivi.touched(); if (ivi.shut("fuel flap")) { ivi.shot = Shot.FUEL; m.act2(m.vehicle.setFuelFlapOpen(!c.body.fuelFlapOpen)) } } }
+            if (g.has("glovebox")) parts += { Part("Glovebox", m.flag("glovebox"), it) { ivi.touched(); ivi.shot = Shot.GLOVE; m.changeSetting("glovebox", !m.flag("glovebox")) } }
+            parts += { val on = m.flag("washMode"); Part("Car wash", on, it, "Ready", "Off") { ivi.touched(); ivi.carWash(!on) } }
+            for (p in parts.chunked(2)) if (p.size == 2) Two(p[0], p[1], 9) else p[0](Modifier.fillMaxWidth())
             row("Rear window switches", "windowLock", "Locked", "Working")
             row("Lock when I walk away", "walkAway")
-            row("Alarm", "securityAlarm")
+            if (g.has("alarm")) row("Alarm", "securityAlarm")
             State("Find my car", if (ivi.flashing) "Flashing" else "Flash the lights", ivi.flashing, Modifier.fillMaxWidth(), 50.dp) { ivi.touched(); ivi.flash() }
         }
     }
 }
 /** Something with a name and, under it, how it is. */
-@Composable private fun Part(name: String, on: Boolean, modifier: Modifier, yes: String = "Open", no: String = "Closed", act: () -> Unit) = Key(act, on, modifier, 62.dp, label = name) { a, b -> Column { T(name, 17f, a); T(if (on) yes else no, 15f, b) } }
+@Composable internal fun Part(name: String, on: Boolean, modifier: Modifier, yes: String = "Open", no: String = "Closed", act: () -> Unit) = Key(act, on, modifier, 62.dp, label = name) { a, b -> Column { T(name, 17f, a); T(if (on) yes else no, 15f, b) } }
 /** The parts of a page, side by side at its top. */
-@Composable fun Tabs(names: List<String>, now: Int, pick: (Int) -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { names.forEachIndexed { i, n -> Word(n, i == now, Modifier.weight(1f), 46.dp, size = 17f, weight = 500) { pick(i) } } }
+@Composable fun Tabs(names: List<String>, now: Int, small: Boolean = false, pick: (Int) -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(if (small) 6.dp else 8.dp)) { names.forEachIndexed { i, n -> Word(n, i == now, Modifier.weight(if (small) 1f + n.length * .1f else 1f), 46.dp, size = if (small) 15.5f else 17f, weight = 500) { pick(i) } } }
 
 /** One window: the dark part is the glass. Drag it up or down like the real one. */
 @Composable
@@ -163,7 +170,7 @@ private fun ColumnScope.ClimatePanel(ivi: Ivi) {
     val m = ivi.m; val c = m.car.climate; val f = m.car.comfort
     fun act(b: () -> Unit) { ivi.touched(); ivi.shot = Shot.CABIN; b() }
     Head("Climate") { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Pill("2 zones", ivi.zonesApart) { act { if (ivi.zonesApart) { ivi.twoZones = false; m.passengerTemp = m.driverTemp } else ivi.twoZones = true } }
+        if (ivi.garage.has("zones")) Pill("2 zones", ivi.zonesApart) { act { if (ivi.zonesApart) { ivi.twoZones = false; m.passengerTemp = m.driverTemp } else ivi.twoZones = true } }
         Pill("Auto", f.auto) { act { m.setClimateAuto(!f.auto) } }
     } }
     if (ivi.zonesApart) Two({ Zoned(ivi, "Passenger", c.passengerTemp, c.on, it) { d -> act { ivi.warmer(Zone.PASSENGER, d) } } }, { Zoned(ivi, "Driver", c.driverTemp, c.on, it) { d -> act { ivi.warmer(Zone.DRIVER, d) } } }, 14)
@@ -201,12 +208,20 @@ private fun ColumnScope.ClimatePanel(ivi: Ivi) {
 @Composable
 private fun ColumnScope.SeatsPanel(ivi: Ivi) {
     val m = ivi.m; val f = m.car.comfort; val z = ivi.seat; val i = z.ordinal; val s = m.car.seats
-    val heat = m.spec.level("seat_heat_front_levels").coerceIn(1, 3); val vent = m.spec.level("seat_vent_front_levels").coerceIn(0, 3)
+    val g = ivi.garage; val rear = g.has("rear_heat"); val heat = m.spec.level("seat_heat_front_levels").coerceIn(0, 3); val vent = m.spec.level("seat_vent_front_levels").coerceIn(0, 3)
     val name = if (z == Zone.DRIVER) "Driver" else "Passenger"
     fun warm(b: () -> Unit) { ivi.touched(); ivi.shot = if (z == Zone.DRIVER) Shot.SEAT else Shot.SEATP; b() }
     fun move(b: () -> Unit) { ivi.touched(); ivi.shot = if (z == Zone.DRIVER) Shot.SIDE else Shot.SIDEP; b() }
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((w, n) in listOf(Zone.PASSENGER to "Passenger", Zone.DRIVER to "Driver")) Word(n, z == w, Modifier.weight(1f), 46.dp, size = 17f, weight = 500) { ivi.touched(); ivi.seat = w; val side = ivi.shot == Shot.SIDE || ivi.shot == Shot.SIDEP; ivi.shot = if (w == Zone.DRIVER) (if (side) Shot.SIDE else Shot.SEAT) else if (side) Shot.SIDEP else Shot.SEATP } }
-    if (vent > 0) Two({ Column(it, Arrangement.spacedBy(8.dp)) { Line("Cool", if (f.vent(z) > 0) "${f.vent(z)}" else "Off"); Bar(f.vent(z), vent, C.cool, label = "$name seat cooling") { v -> warm { if (v > 0) m.setSeatHeat(z, 0); m.setSeatVent(z, v) } } } },
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((w, n) in listOf(Zone.PASSENGER to "Passenger", Zone.DRIVER to "Driver")) Word(n, z == w && !ivi.rearSeats, Modifier.weight(1f), 46.dp, size = if (rear) 16f else 17f, weight = 500) { ivi.touched(); ivi.rearSeats = false; ivi.seat = w; val side = ivi.shot == Shot.SIDE || ivi.shot == Shot.SIDEP; ivi.shot = if (w == Zone.DRIVER) (if (side) Shot.SIDE else Shot.SEAT) else if (side) Shot.SIDEP else Shot.SEATP }
+        if (rear) Word("Rear", ivi.rearSeats, Modifier.weight(.8f), 46.dp, size = 16f, weight = 500) { ivi.touched(); ivi.rearSeats = true; ivi.shot = Shot.BELTS } }
+    if (rear && ivi.rearSeats) {
+        for ((k, n) in listOf("Rear left", "Rear middle", "Rear right").withIndex()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { val l = f.heatRear[k]; Line(n, if (l > 0) "Heat $l" else "Off"); Bar(l, 3, C.warm, label = "$n seat heating") { x -> ivi.touched(); ivi.shot = Shot.BELTS; m.act2(m.vehicle.setRearSeatHeat(k, x)) } }
+        T("It switches itself off after 30 minutes at the highest step.", 15f, C.t3, lines = 3, line = 1.35f)
+        return
+    }
+    if (heat > 0 && vent == 0) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Line("Heat", if (f.heat(z) > 0) "${f.heat(z)}" else "Off"); Bar(f.heat(z), heat, C.warm, label = "$name seat heating") { v -> warm { m.setSeatHeat(z, v) } } }
+    if (vent > 0 && heat == 0) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Line("Cool", if (f.vent(z) > 0) "${f.vent(z)}" else "Off"); Bar(f.vent(z), vent, C.cool, label = "$name seat cooling") { v -> warm { m.setSeatVent(z, v) } } }
+    if (vent > 0 && heat > 0) Two({ Column(it, Arrangement.spacedBy(8.dp)) { Line("Cool", if (f.vent(z) > 0) "${f.vent(z)}" else "Off"); Bar(f.vent(z), vent, C.cool, label = "$name seat cooling") { v -> warm { if (v > 0) m.setSeatHeat(z, 0); m.setSeatVent(z, v) } } } },
         { Column(it, Arrangement.spacedBy(8.dp)) { Line("Heat", if (f.heat(z) > 0) "${f.heat(z)}" else "Off"); Bar(f.heat(z), heat, C.warm, label = "$name seat heating") { v -> warm { if (v > 0) m.setSeatVent(z, 0); m.setSeatHeat(z, v) } } } }, 20)
     // Held down, the motor runs on, like the switch at the side of a real seat.
     Nudge("Forward and back", "${((s.position(z) + 1) * 50).roundToInt()}%", "arrow-left", "arrow-right", "back", "forward", { move { m.setSeat(i, position = m.seatPosition[i] - .06f) } }) { move { m.setSeat(i, position = m.seatPosition[i] + .06f) } }
@@ -262,19 +277,22 @@ private fun ColumnScope.LightsPanel(ivi: Ivi) {
     }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((n, d) in listOf("Turn left" to com.gemai.gemcar.Turn.LEFT, "Turn right" to com.gemai.gemcar.Turn.RIGHT)) Word(n, l.turn == d, Modifier.weight(1f), 50.dp, size = 15f) { lamp { m.act2(m.vehicle.setTurn(if (l.turn == d) com.gemai.gemcar.Turn.OFF else d)) } } }
     @Composable fun auto(name: String, id: String, x: Modifier, yes: String, no: String) { val on = m.flag(id); Part(name, on, x, yes, no) { lamp { m.changeSetting(id, !on) } } }
-    Two({ auto("High beam", "adaptiveLights", it, "Automatic", "By hand") }, { auto("Way home", "headlightExit", it, "Lit", "Dark") }, 8)
+    val high = ivi.garage.has("auto_high"); val home = ivi.garage.has("way_home")
+    if (high && home) Two({ auto("High beam", "adaptiveLights", it, "Automatic", "By hand") }, { auto("Way home", "headlightExit", it, "Lit", "Dark") }, 8)
+    else if (high) auto("High beam", "adaptiveLights", Modifier.fillMaxWidth(), "Automatic", "By hand") else if (home) auto("Way home", "headlightExit", Modifier.fillMaxWidth(), "Lit", "Dark")
     Word("Light show", false, Modifier.fillMaxWidth(), 50.dp) { ivi.touched(); if (m.car.parked) ivi.scenes.show() else ivi.tell("The light show is for when we're parked") }
     return
     }
     Head("Cabin light")
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for (v in listOf("Off", "Auto", "On")) Word(v, (m.pref("domeLights") ?: "Auto") == v, Modifier.weight(1f), 46.dp) { mood { m.changeSetting("domeLights", v) } } }
+    if (!ivi.garage.has("mood")) return
     val mo = m.car.mood; val two = mo.doors != null && !mo.flow; val doors = two && ivi.moodDoors
     val now = if (doors) mo.doors!! else mo.rgb
     fun paint(rgb: Int) = mood { if (two) m.setMoodColours(if (doors) mo.rgb else rgb, if (doors) rgb else mo.doors, false) else m.setMoodColours(rgb, null, false) }
     Head("Mood light") { Pill(if (mo.on) "On" else "Off", mo.on) { mood { m.toggleMood() } } }
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
         Word("One", mo.on && !two && !mo.flow, Modifier.weight(1f), 46.dp) { mood { m.setMoodColours(mo.rgb, null, false) } }
-        Word("Two", mo.on && two, Modifier.weight(1f), 46.dp) { mood { ivi.moodDoors = true; m.setMoodColours(mo.rgb, mo.doors ?: other(mo.rgb), false) } }
+        if (ivi.garage.has("mood_two")) Word("Two", mo.on && two, Modifier.weight(1f), 46.dp) { mood { ivi.moodDoors = true; m.setMoodColours(mo.rgb, mo.doors ?: other(mo.rgb), false) } }
         Word("Flowing", mo.on && mo.flow, Modifier.weight(1f), 46.dp) { mood { m.setMoodColours(mo.rgb, mo.doors, true) } }
     }
     if (two) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((n, d) in listOf("Dashboard" to false, "Doors" to true)) Word(n, false, Modifier.weight(1f).border(2.dp, if (doors == d) C.on else Color.Transparent, RoundedCornerShape(16.dp)), 40.dp, color = Color(0xFF000000 or (if (d) mo.doors!! else mo.rgb).toLong())) { mood { ivi.moodDoors = d } } }

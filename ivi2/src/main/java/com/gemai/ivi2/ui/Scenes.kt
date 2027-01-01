@@ -93,7 +93,7 @@ fun ColumnScope.WatchPage(ivi: Ivi) {
     Scroll(8) {
         Switch(ivi, "watch", true, "Speak up by itself")
         if (on) {
-            for (w in Watch.What.entries) { val id = "watch." + w.name; val yes = ivi.option(id, true); Item(w.title, w.hint, if (yes) "check" else null, height = 58.dp, subLines = 2) { ivi.touched(); ivi.keep(id, !yes) } }
+            for (w in ivi.watch.offered()) { val id = "watch." + w.name; val yes = ivi.option(id, true); Item(w.title, w.hint, if (yes) "check" else null, height = 58.dp, subLines = 2) { ivi.touched(); ivi.keep(id, !yes) } }
             Line("Tell me above", "${ivi.limit} km/h")
             Bar((ivi.limit - 40) / 10, 10, steps = false, height = 46.dp, label = "Speed to mention", min = 0) { ivi.touched(); ivi.limit = 40 + it * 10 }
         }
@@ -116,6 +116,16 @@ fun ColumnScope.TryPage(ivi: Ivi) {
     fun roll(k: Int): (CarState) -> CarState = { s -> s.copy(gear = if (k > 0) Gear.D else Gear.P, speedKmh = k, body = if (k > 0) s.body.copy(locked = true) else s.body) }
     Scroll(9) {
         choice("Speed", Triple("Parked", c.speedKmh == 0, roll(0)), Triple("40", c.speedKmh == 40, roll(40)), Triple("80", c.speedKmh == 80, roll(80)), Triple("120", c.speedKmh == 120, roll(120)))
+        val e = c.energy
+        choice(if (e.fuel) "Fuel" else "Battery", *listOf(12, 40, 80, 100).map { p -> Triple("$p%", e.batteryPct.toInt() == p) { s: CarState -> s.copy(energy = s.energy.copy(batteryPct = p.toFloat())) } }.toTypedArray())
+        if (!e.fuel) {
+            Line("Charging cable", if (!e.plugged) "Out" else if (e.fast) "Fast charger" else "Wall box")
+            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) {
+                fun plug(b: () -> com.gemai.gemcar.Outcome) { ivi.touched(); if (c.speedKmh > 0) v.accept(roll(0)(v.state.value)); m.act2(b()); m.syncCar() }
+                Word("Unplug", !e.plugged, Modifier.weight(1f), 46.dp, size = 15f) { plug { v.disconnect() } }; Word("Wall box", e.plugged && !e.fast, Modifier.weight(1f), 46.dp, size = 15f) { plug { v.connect(false) } }
+                if (ivi.garage.has("dc")) Word("Fast", e.plugged && e.fast, Modifier.weight(1f), 46.dp, size = 15f) { plug { v.connect(true) } }
+            }
+        }
         val f = c.comfort
         choice("Belts", Triple("Everyone", !f.unbeltedOccupants) { s -> s.copy(comfort = s.comfort.copy(driverBelted = true, passengerBelted = true, rearBelted = listOf(true, true, true))) }, Triple("Driver open", !f.driverBelted) { s -> s.copy(comfort = s.comfort.copy(driverBelted = false)) },
             Triple("Rear open", f.occupied[2] && !f.rearBelted[0]) { s -> s.copy(comfort = s.comfort.copy(occupied = listOf(true, true, true, false, false), rearBelted = listOf(false, true, true))) })

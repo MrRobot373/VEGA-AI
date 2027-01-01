@@ -178,6 +178,6 @@ fun ColumnScope.MapPanel(ivi: Ivi) {
         Item("Office", maps.office.ifBlank { "Tap to save the address" }, "briefcase", trail = if (maps.office.isBlank()) null else ({ Round("x", "Change office", 38.dp, Color.Transparent, C.t2, 18.dp) { ivi.type("office") } })) { if (maps.office.isBlank()) ivi.type("office") else go { maps.go(maps.office) } }
         for (e in ivi.m.events.filter { it.location.isNotBlank() }.take(2)) Item(e.title, e.location, "clock") { go { maps.go(e.location) } }
         T("Nearby", 16f, C.t2, modifier = Modifier.padding(top = 4.dp))
-        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((n, q) in listOf("Petrol" to "petrol pump", "Food" to "restaurants", "Parking" to "parking")) Word(n, modifier = Modifier.weight(1f)) { go { maps.nearby(q) } } }
+        Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { for ((n, q) in listOf(if (ivi.garage.electric) "Charging" to Ivi.CHARGERS else "Petrol" to "petrol pump", "Food" to "restaurants", "Parking" to "parking")) Word(n, modifier = Modifier.weight(1f)) { go { maps.nearby(q) } } }
     }
 }

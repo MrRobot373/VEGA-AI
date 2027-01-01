@@ -84,6 +84,19 @@ interface GemCar {
     fun setChargeLimit(percent: Int): Outcome
     /** Starts or stops charging; needs the port open and a cable plugged in. */
     fun setCharging(on: Boolean): Outcome
+    /** Charging starts by itself at this minute of the day (0..1439) once the cable is in; null: as soon as it is. */
+    fun setChargeStart(minute: Int?): Outcome = Outcome.Refused("This car has no charging timer")
+    /** The car is ready to go at this minute of the day: cabin and battery at temperature. */
+    fun setDeparture(minute: Int?): Outcome = Outcome.Refused("This car has no departure timer")
+    /** The most the car draws from a wall box, in ampere, [Energy.AMPS_MIN]..[Energy.AMPS_MAX]. */
+    fun setChargeAmps(amps: Int): Outcome = Outcome.Refused("This car's charging current can't be set")
+    /** Brings the battery to the temperature at which it charges fastest. */
+    fun setBatteryWarming(on: Boolean): Outcome = Outcome.Refused("This car can't warm its battery by hand")
+    /** Mains power out of the car, for a laptop or a lamp. */
+    fun setPowerOut(on: Boolean): Outcome = Outcome.Refused("This car has no power outlet")
+    /** How strongly the car slows and recovers energy when the foot leaves the pedal: 1 low, 2 normal, 3 one pedal. */
+    fun setRegen(level: Int): Outcome = Outcome.Refused("This car's energy recovery can't be set")
+    fun setCableLocked(locked: Boolean): Outcome = Outcome.Refused("This car's cable lock can't be moved from here")
 
     // Comfort
     fun setSeatHeat(seat: Zone, level: Int): Outcome
@@ -107,7 +120,7 @@ enum class WiperMode { OFF, AUTO, LOW, HIGH }
 /** The four corners of the cabin, for windows and doors (front left is the driver's side). */
 enum class WindowPos { FRONT_LEFT, FRONT_RIGHT, REAR_LEFT, REAR_RIGHT }
 
-enum class CarEvent { LOCKED, UNLOCKED, CHARGE_STARTED, CHARGE_DONE, WARNING, REFUSED, PLUGGED, UNPLUGGED }
+enum class CarEvent { LOCKED, UNLOCKED, CHARGE_STARTED, CHARGE_DONE, WARNING, REFUSED, PLUGGED, UNPLUGGED, PREPARING }
 
 data class Windows(val fl: Float = 0f, val fr: Float = 0f, val rl: Float = 0f, val rr: Float = 0f) {
     fun of(p: WindowPos) = when (p) { WindowPos.FRONT_LEFT -> fl; WindowPos.FRONT_RIGHT -> fr; WindowPos.REAR_LEFT -> rl; WindowPos.REAR_RIGHT -> rr }
@@ -148,11 +161,39 @@ data class Energy(
     val chargeKw: Float = 0f,
     /** Range on a full battery (or, for a fuel car, a full tank: [batteryPct] is then the fuel level). */
     val fullRangeKm: Int = 440,
+    /** The car burns fuel: [batteryPct] is how full its tank is. */
+    val fuel: Boolean = false,
+    /** The usable battery, and the most it takes from a wall box and from a fast charger. */
+    val kwh: Float = 75f, val acKw: Float = AC_KW, val dcKw: Float = 150f,
+    /** The cable comes from a fast charger. */
+    val fast: Boolean = false,
+    val amps: Int = AMPS_MAX,
+    val batteryTemp: Float = 28f,
+    /** Minutes of the day; see [GemCar.setChargeStart] and [GemCar.setDeparture]. */
+    val startAt: Int? = null, val readyAt: Int? = null,
+    val warming: Boolean = false,
+    val powerOut: Boolean = false,
+    /** What is being drawn from the outlet, in kW. */
+    val outKw: Float = 0f,
+    val regen: Int = 2,
+    val cableLocked: Boolean = true,
 ) {
+    /** What flows into the battery at [pct]: a fast charger slows down as it fills, and in the cold. */
+    fun powerAt(pct: Float): Float = if (!fast) minOf(acKw, AC_KW_PER_AMP * amps) else {
+        val full = when { pct < 40f -> 1f; pct < 80f -> 1f - (pct - 40f) / 40f * .7f; else -> .3f - (pct - 80f) / 20f * .22f }
+        dcKw * full * ((batteryTemp + 12f) / 32f).coerceIn(.35f, 1f)
+    }
+    /** How long it takes to [limit], in minutes; 0 when it is there. */
+    fun minutesTo(limit: Int = chargeLimit): Int { var m = 0f; var p = batteryPct; while (p < limit) { val s = minOf(1f, limit - p); m += s / 100f * kwh / powerAt(p) * 60f; p += s }; return Math.round(m) }
+    /** What is in the battery now. */
+    val kwhNow: Float get() = kwh * batteryPct / 100f
     /** Estimated range at a typical mixed-driving consumption. */
     val rangeKm: Int get() = (batteryPct * fullRangeKm / 100f).toInt()
     val kmPerPct: Float get() = fullRangeKm / 100f
-    companion object { const val AC_KW = 11f; const val KM_PER_PCT = 4.4f }
+    companion object { const val AC_KW = 11f; const val KM_PER_PCT = 4.4f; const val AMPS_MIN = 6; const val AMPS_MAX = 16
+        /** Three phases at 230 V. */ const val AC_KW_PER_AMP = .6875f
+        /** The day's minute as people say it: "6:30 AM". */
+        fun clock(minute: Int): String { val h = minute / 60 % 24; return "${(h + 11) % 12 + 1}:${(minute % 60).toString().padStart(2, '0')} ${if (h < 12) "AM" else "PM"}" } }
 }
 
 /** Tyre pressures in bar. */
@@ -224,7 +265,8 @@ data class CarState(
         if (!parked && (body.frunkOpen || body.trunkOpen)) add("Trunk open")
         if (!parked && body.bonnetOpen) add("Bonnet open")
         if (!parked && comfort.unbeltedOccupants) add("Fasten seat belt")
-        if (energy.batteryPct <= 10f) add("Battery very low") else if (energy.batteryPct <= 20f) add("Battery low")
+        val low = if (energy.fuel) "Fuel" else "Battery"
+        if (energy.batteryPct <= 10f) add("$low very low") else if (energy.batteryPct <= 20f) add("$low low")
         if (tyres.low) add("Low tyre pressure")
         if (wipers.fluidPct <= 10) add("Washer fluid low")
     }

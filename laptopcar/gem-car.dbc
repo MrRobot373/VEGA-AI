@@ -48,6 +48,13 @@ BO_ 704 Openings: 8 SCREEN
 BO_ 736 Charging: 8 SCREEN
  SG_ ChargeLimit : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" CAR
  SG_ Charging : 8|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ CableLocked : 9|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ BatteryWarming : 10|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ PowerOut : 11|1@1+ (1.0,0.0) [0.0|1.0] "" CAR
+ SG_ ChargeStart : 16|8@1+ (10.0,0.0) [0.0|2550.0] "min of day" CAR
+ SG_ ReadyAt : 24|8@1+ (10.0,0.0) [0.0|2550.0] "min of day" CAR
+ SG_ ChargeCurrent : 32|8@1+ (1.0,0.0) [0.0|32.0] "A" CAR
+ SG_ Regen : 40|8@1+ (1.0,0.0) [0.0|3.0] "" CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -171,6 +178,13 @@ BO_ 1728 OpeningsReport: 8 CAR
 BO_ 1760 ChargingReport: 8 CAR
  SG_ ChargeLimit : 0|8@1+ (1.0,0.0) [0.0|100.0] "%" SCREEN
  SG_ Charging : 8|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ CableLocked : 9|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ BatteryWarming : 10|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ PowerOut : 11|1@1+ (1.0,0.0) [0.0|1.0] "" SCREEN
+ SG_ ChargeStart : 16|8@1+ (10.0,0.0) [0.0|2550.0] "min of day" SCREEN
+ SG_ ReadyAt : 24|8@1+ (10.0,0.0) [0.0|2550.0] "min of day" SCREEN
+ SG_ ChargeCurrent : 32|8@1+ (1.0,0.0) [0.0|32.0] "A" SCREEN
+ SG_ Regen : 40|8@1+ (1.0,0.0) [0.0|3.0] "" SCREEN
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
@@ -265,6 +279,14 @@ BO_ 1552 DrivingReport: 8 CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
+BO_ 1562 BatteryReport: 8 CAR
+ SG_ PluggedIn : 0|8@1+ (1.0,0.0) [0.0|2.0] "" SCREEN
+ SG_ ChargePower : 8|8@1+ (1.0,0.0) [0.0|255.0] "kW" SCREEN
+ SG_ BatteryTemp : 16|8@1+ (0.5,-40.0) [-40.0|87.5] "C" SCREEN
+ SG_ OutletPower : 24|8@1+ (0.05000000074505806,0.0) [0.0|12.75] "kW" SCREEN
+ SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
+
 BO_ 1554 TripReport: 8 CAR
  SG_ TripKm : 0|8@1+ (1.0,0.0) [0.0|255.0] "km" SCREEN
  SG_ TripTime : 8|8@1+ (2.0,0.0) [0.0|510.0] "min" SCREEN
@@ -303,7 +325,7 @@ BO_ 1560 TyresReport: 8 CAR
  SG_ Counter : 48|4@1+ (1,0) [0|15] "" Vector__XXX
  SG_ Checksum : 56|8@1+ (1,0) [0|255] "" Vector__XXX
 
-VAL_ 256 Car 5 "GMS SV HEV" 4 "GMS SV EV" 3 "GMS HT PET" 2 "GMS GT PET" 1 "GMS SE EV" 0 "GMS SE PET" ;
+VAL_ 256 Car 6 "GMS SE EV B" 5 "GMS SV HEV" 4 "GMS SV EV" 3 "GMS HT PET" 2 "GMS GT PET" 1 "GMS SE EV" 0 "GMS SE PET" ;
 VAL_ 688 DoorDriver 1 "open" 0 "closed" ;
 VAL_ 688 DoorPassenger 1 "open" 0 "closed" ;
 VAL_ 688 DoorRearLeft 1 "open" 0 "closed" ;
@@ -319,6 +341,10 @@ VAL_ 704 Glovebox 1 "open" 0 "closed" ;
 VAL_ 704 Bonnet 1 "open" 0 "closed" ;
 VAL_ 704 FuelFlap 1 "open" 0 "closed" ;
 VAL_ 736 Charging 1 "on" 0 "off" ;
+VAL_ 736 CableLocked 1 "locked" 0 "unlocked" ;
+VAL_ 736 BatteryWarming 1 "on" 0 "off" ;
+VAL_ 736 PowerOut 1 "on" 0 "off" ;
+VAL_ 736 Regen 3 "one pedal" 2 "normal" 1 "low" 0 "off" ;
 VAL_ 784 ClimateOn 1 "on" 0 "off" ;
 VAL_ 784 AC 1 "on" 0 "off" ;
 VAL_ 784 Recirculate 1 "on" 0 "off" ;
@@ -357,6 +383,10 @@ VAL_ 1728 Glovebox 1 "open" 0 "closed" ;
 VAL_ 1728 Bonnet 1 "open" 0 "closed" ;
 VAL_ 1728 FuelFlap 1 "open" 0 "closed" ;
 VAL_ 1760 Charging 1 "on" 0 "off" ;
+VAL_ 1760 CableLocked 1 "locked" 0 "unlocked" ;
+VAL_ 1760 BatteryWarming 1 "on" 0 "off" ;
+VAL_ 1760 PowerOut 1 "on" 0 "off" ;
+VAL_ 1760 Regen 3 "one pedal" 2 "normal" 1 "low" 0 "off" ;
 VAL_ 1808 ClimateOn 1 "on" 0 "off" ;
 VAL_ 1808 AC 1 "on" 0 "off" ;
 VAL_ 1808 Recirculate 1 "on" 0 "off" ;
@@ -381,6 +411,7 @@ VAL_ 1584 MoodTwo 1 "on" 0 "off" ;
 VAL_ 1584 MoodFlow 1 "on" 0 "off" ;
 VAL_ 1600 WiperMode 3 "fast" 2 "slow" 1 "auto" 0 "off" ;
 VAL_ 1552 Gear 3 "D" 2 "N" 1 "R" 0 "P" ;
+VAL_ 1562 PluggedIn 2 "fast charger" 1 "wall box" 0 "not plugged in" ;
 VAL_ 1556 SeatedDriver 1 "taken" 0 "empty" ;
 VAL_ 1556 SeatedPassenger 1 "taken" 0 "empty" ;
 VAL_ 1556 SeatedRearLeft 1 "taken" 0 "empty" ;

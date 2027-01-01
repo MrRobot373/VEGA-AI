@@ -84,9 +84,12 @@ function dress(engine, groups) {
   })
 }
 
-/** Bonnet with an engine bay, fuel flap and glovebox of the GMS SE PET. s: the car's group, find(re): its meshes, hinge as in the scene. */
+/** Bonnet with an engine bay (or a front boot), fuel flap (or charge port) and glovebox of the GMS SE. engine: the model of these parts, for the petrol or the electric car. s: the car's group, find(re): its meshes, hinge as in the scene. */
 export function openings(s, find, hinge, engine) {
-  const out = { bonnet() {}, fuel() {}, glovebox() {}, letters: [] }
+  const out = { bonnet() {}, fuel() {}, glovebox() {}, letters: [] }, part = n => { const o = engine?.getObjectByName(n); return o?.children.length ? o : null }, nose = part('Nose'), hubs = part('Hubs')
+  // Electric: the grille is closed, there are no exhausts, and the wheels carry no maker's sign in either car.
+  if (hubs) { s.add(hubs); dress(engine, [hubs]) }
+  const ev = !!nose; if (ev) { const covers = [nose, part('Rear')]; s.add(...covers); dress(engine, covers); find(/^Ext_Body_Exhaust/).forEach(o => o.visible = false) }
   const turn = (at, parts, part) => { const p = hinge(at, parts); if (part) p.userData.part = part; return p }
   const body = find(/^Ext_Body#Car_Paint/)[0]; if (!body) return out
   const plast = paint('#1d1f21', .46), satin = paint('#2a2d30', .34), lip = paint('#7b8186', .35, .6)
@@ -96,20 +99,33 @@ export function openings(s, find, hinge, engine) {
     const bay = engine.getObjectByName('Bay'), inner = engine.getObjectByName('Lid'), sign = engine.getObjectByName('Badge'); s.add(bay, inner, sign); dress(engine, [bay, inner, sign])
     hollow(s, find(/./), ring.map(p => [p.x, p.z]), body)
     out.letters = []; for (const g of [bay, inner, sign]) g.traverse(o => { if (/^word_/.test(o.name)) out.letters.push(o) })
-    const lid = turn(V(0, .995, -1.10), [bon, inner], { bonnet: 1 }), WIDE = .942, up = V(0, 1, 0), gloss = paint('#0c0d0e', .22), chrome = paint('#d5d8da', .14, 1)
+    const lid = turn(V(0, .995, -1.10), [bon, inner], ev ? { hood: 1 } : { bonnet: 1 }), WIDE = .942, up = V(0, 1, 0), gloss = paint('#0c0d0e', .22), chrome = paint('#d5d8da', .14, 1)
     const struts = [-1, 1].flatMap(q => [[gloss, .0095, true], [chrome, .005, false]].map(([m, r, low]) => { const o = rod(m, 0, 0, 0, r, 1, 16); s.add(o); return { o, q, low } }))
     out.bonnet = p => {
       const a = p * WIDE, c = Math.cos(a), n = Math.sin(a); lid.rotation.x = a; bay.visible = inner.visible = p > 0
       for (const { o, q, low } of struts) { o.visible = p > 0; const from = V(q * .668, .874, -1.555), y = .850 - .995, z = -1.93 + 1.10, to = V(q * .612, .995 + y * c - z * n, -1.10 + y * n + z * c), d = to.clone().sub(from), l = low ? .235 : d.length(); d.normalize(); o.position.copy(from).addScaledVector(d, l / 2); o.scale.y = l; o.quaternion.setFromUnitVectors(up, d) }
     }
-    out.bonnet(0)
+    out.bonnet(0); if (ev) { out.hood = out.bonnet; out.bonnet = () => {} }
   }
 
   // The fuel flap on the left, behind the rear door: outline measured along its groove, [z, y].
   const edge = [[205, 250], [235, 190], [275, 125], [310, 90], [370, 70], [700, 60], [750, 68], [788, 90], [795, 120], [760, 190], [705, 290], [668, 325], [610, 338], [300, 348], [245, 340], [215, 305], [207, 280]].map(([x, y]) => [1.35 - (500 - x) * .0005, .9 + (300 - y) * .0005])
   const inside = (z, y) => { let r = false; for (let i = 0, j = edge.length - 1; i < edge.length; j = i++) { const [a, b] = edge[i], [c, d] = edge[j]; if (b > y !== d > y && z < (c - a) * (y - b) / (d - b) + a) r = !r } return r }
   const k = skin(body), ids = new Set(); k.tri.forEach((t, i) => { const c = k.mid(t); if (c.x < -.7 && inside(c.z, c.y)) ids.add(i) })
-  if (ids.size > 10) {
+  if (ids.size > 10 && part('Port')) {
+    // Pocket, socket or filler neck, and the lid's inner side come with the model; the lid itself is cut out of the body.
+    const flap = split(body, ids), r2 = rim(flap), m = r2.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(r2.length), hole = part('Port'), inner = part('PortLid'), ring = part('Ring'), plug = part('Plug'); s.add(hole); dress(engine, [hole, inner])
+    for (const g of [hole, inner]) g.traverse(o => { if (/^word_/.test(o.name)) out.letters.push(o) })
+    const h = turn(V(m.x - .006, m.y, 1.206), [flap, inner], ev ? { flap: 1 } : { fuel: 1 }), glow = new T.MeshStandardMaterial({ color: '#0d1012', emissive: '#ffffff', emissiveIntensity: 0, toneMapped: false })
+    if (ev) { s.add(ring, plug); dress(engine, [plug]); ring.traverse(o => { if (o.isMesh) o.material = glow }) }
+    const lidTo = p => { h.rotation.y = -p * 1.81; hole.visible = p > 0; inner.visible = p > 0; if (ring) ring.visible = p > 0 }; lidTo(0)
+    if (!ev) out.fuel = lidTo; else {
+      out.flap = lidTo
+      // The plug comes once the lid is out of its way.
+      out.plug = p => { const x = Math.max(0, (p - .42) / .58); plug.visible = x > 0; plug.position.x = -(1 - x) * .22 }; out.plug(0)
+      out.port = (colour, power) => { glow.emissive.set(colour); glow.emissiveIntensity = power }
+    }
+  } else if (ids.size > 10) {
     const flap = split(body, ids), r2 = rim(flap), m = r2.reduce((a, p) => a.add(p), V(0, 0, 0)).divideScalar(r2.length), f = (a, d) => p => V(p.x + d, m.y + (p.y - m.y) * a, m.z + (p.z - m.z) * a), hole = new T.Group(); s.add(hole)
     hole.add(tub(r2, [f(1, .001), f(.985, .012), f(.93, .022), f(.9, .1)], lip), tub(r2, [f(.925, .0215), f(.86, .055), f(.8, .095)], plast)); const cap = rod(satin, m.x + .046, m.y, m.z + .015, .044, .034); cap.rotation.z = Math.PI / 2; hole.add(cap, box(satin, m.x + .022, m.y, m.z + .015, .024, .016, .074, .006))
     const back = new T.Mesh(flap.geometry, plast); flap.parent.add(back); back.position.copy(flap.position); back.quaternion.copy(flap.quaternion); back.scale.copy(flap.scale); back.updateMatrixWorld(true)

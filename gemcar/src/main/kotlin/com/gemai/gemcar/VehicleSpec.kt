@@ -14,6 +14,8 @@ data class VehicleSpec(
     val fullRangeKm: Int,
     /** Feature switches: a missing key or false / 0 / blank means the car does not have it. */
     val features: Map<String, Any?> = emptyMap(),
+    /** An electric car's usable battery and its strongest charging, from a wall box (AC) and from a fast charger (DC). */
+    val batteryKwh: Float = 75f, val acKw: Float = Energy.AC_KW, val dcKw: Float = 150f,
 ) {
     val electric get() = powertrain == Powertrain.EV
 

@@ -1,0 +1,79 @@
+{
+  "id": "gms-se-ev-b",
+  "name": "GMS SE EV",
+  "body": "Sedan",
+  "powertrain": "Electric",
+  "tagline": "Electric sedan",
+  "drivetrain": {
+    "drive": "Rear-wheel drive",
+    "motor": "Single rear motor, 208 kW, 420 Nm",
+    "transmission": "Single-speed reduction gear"
+  },
+  "energy": {
+    "type": "battery",
+    "battery_kwh": 60.0,
+    "range_km": 440,
+    "ac_charge_kw": 11,
+    "dc_charge_kw": 170,
+    "dc_10_80_min": 27,
+    "charge_port": "Left rear, power-operated cover",
+    "default_charge_limit_pct": 90
+  },
+  "performance": {
+    "acceleration": "6.1 s (0–100 km/h)",
+    "top_speed_kmh": 225
+  },
+  "dimensions": {
+    "length_mm": 4762,
+    "width_mm": 1799,
+    "height_mm": 1458,
+    "wheelbase_mm": 2686,
+    "kerb_kg": 1760,
+    "ground_mm": 135
+  },
+  "seats": 5,
+  "luggage_l": {
+    "boot": 400,
+    "front_trunk": 86
+  },
+  "tyres": {
+    "size": "235/45 R18",
+    "front_bar": 2.9,
+    "rear_bar": 2.9,
+    "low_warning_bar": 2.4
+  },
+  "app_controls": {
+    "frunk": true,
+    "trunk": true,
+    "trunk_powered": true,
+    "charge_port": true,
+    "charge_limit": true,
+    "fuel_door": false,
+    "sunroof": true,
+    "windows": 4,
+    "child_lock": true,
+    "seat_heat_front_levels": 3,
+    "seat_heat_rear_levels": 3,
+    "seat_vent_front_levels": 3,
+    "steering_heat": true,
+    "seat_memory_slots": 0,
+    "easy_entry": false,
+    "climate_zones": 2,
+    "mood_light": true,
+    "front_fog": true,
+    "rear_fog": true,
+    "adaptive_headlights": true,
+    "regen_braking": true,
+    "one_pedal": true,
+    "low_energy_warning_pct": 20,
+    "seat_height": true,
+    "mood_zones": true,
+    "charge_timer": true,
+    "departure": true,
+    "charge_amps": true,
+    "battery_warming": true,
+    "power_out": true,
+    "regen_levels": true,
+    "dc_charging": true
+  }
+}

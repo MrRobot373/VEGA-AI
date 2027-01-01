@@ -18,6 +18,21 @@ app's voice, car and device code; the screens are its own. The primary app and i
 
 Nothing is invented: without a phone line, contacts or a maps app the screen says so.
 
+## One app, two cars, every client's own list
+
+Settings, **This car** decides what the app is (`core/Garage.kt`, `ui/Garage.kt`):
+
+- **Petrol or Electric.** Pictures, front boot or engine bay, fuel flap or charge port, the Fuel or Charge page, Gem's
+  answers, the warnings, the scenes, the laptop car and the car manual all change over at once. Each car keeps its own
+  name, figures and options.
+- **Name and figures**: what the car is called, battery size, range, fast charging power, tank, range on a full tank.
+- **Options**: about thirty parts, each fitted or not. What isn't fitted has no button, Gem says the car doesn't have it,
+  its warning is never spoken and its lines are missing from the manual. "As from the factory" brings everything back.
+
+The two cars' manuals and specification are in `car/`. In a manual, a line that ends in ` {sunroof}` is there only with
+that option, ` {!sunroof}` only without it, and `{name}`, `{range}`, `{kwh}` and so on are filled in from the page above.
+A new option is one line in `Garage.OPTIONS`, and its id at the lines and buttons that belong to it.
+
 ## What Android asks for, once
 
 Phone, contacts, microphone, location; phone app; show over other apps; notification access; no battery limit. The
@@ -58,7 +73,7 @@ SIM; the check page shows it.
 
 ## Pictures
 
-`assets/look` holds the car (GMS SE PET) rendered once per view, with each moving part as a strip of steps. `ui/CarView.kt`
+`assets/look` holds the car (GMS SE PET, and GMS SE EV where it differs) rendered once per view, with each moving part as a strip of steps. `ui/CarView.kt`
 blends them, so a window or door moves like a video at the cost of a photo. The wipers (`ui/Wipers.kt`) and the seats are
 single pictures that turn and slide. `pictures/` holds the scripts that render them.
 

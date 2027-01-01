@@ -57,6 +57,8 @@ class Maps(private val ivi: Ivi) {
         return runCatching { s.send(); true }.getOrDefault(false)
     }
     /** "18 min, 12 km, arriving 7:46" while guiding, else null. */
+    /** Kilometres to go while guiding. */
+    val km: Int? get() = turn?.distance?.let { d -> Regex("([\\d.,]+)\\s*(km|m|mi|कि|मी)", RegexOption.IGNORE_CASE).find(d)?.let { x -> val n = x.groupValues[1].let { if (Regex(",\\d{3}").containsMatchIn(it)) it.replace(",", "") else it.replace(',', '.') }.toFloatOrNull() ?: return@let null; Math.round(when (x.groupValues[2].lowercase()) { "m", "मी" -> n / 1000f; "mi" -> n * 1.609f; else -> n }) } }
     fun eta(): String? = turn?.let { t -> val left = listOf(t.minutes, t.arrival.takeIf { it.isNotBlank() }?.let { "at $it" }.orEmpty()).filter { it.isNotBlank() }
         if (left.isEmpty()) null else (goingTo ?: "your destination") + ", " + left.joinToString(", ") }
 

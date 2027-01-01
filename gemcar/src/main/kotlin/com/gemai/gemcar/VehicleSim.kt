@@ -25,18 +25,21 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         spec = next
         flow.update { s ->
             val b = if (fresh) Body() else s.body
-            val e = (if (fresh) Energy() else s.energy).copy(fullRangeKm = next.fullRangeKm)
+            val e = (if (fresh) Energy() else s.energy).let { it.copy(fullRangeKm = next.fullRangeKm, fuel = !next.electric, kwh = next.batteryKwh, acKw = next.acKw, dcKw = next.dcKw,
+                startAt = it.startAt.takeIf { next.has("charge_timer") }, readyAt = it.readyAt.takeIf { next.has("departure") }, powerOut = it.powerOut && next.has("power_out")) }
             s.copy(
                 body = b.copy(frunkOpen = b.frunkOpen && next.has("frunk"), trunkOpen = b.trunkOpen && next.has("trunk"),
                     chargePortOpen = b.chargePortOpen && next.has("charge_port"), sunroofOpen = b.sunroofOpen && next.has("sunroof")),
-                energy = if (next.has("charge_port")) e else e.copy(plugged = false, charging = false, chargeKw = 0f),
+                energy = if (next.has("charge_port")) e else e.copy(plugged = false, fast = false, charging = false, chargeKw = 0f, warming = false),
                 gear = if (fresh) Gear.P else s.gear, speedKmh = if (fresh) 0 else s.speedKmh,
                 comfort = s.comfort.copy(
                     ventDriver = if (next.has("seat_vent_front_levels")) s.comfort.ventDriver else 0,
                     ventPassenger = if (next.has("seat_vent_front_levels")) s.comfort.ventPassenger else 0,
+                    heatDriver = if (next.has("seat_heat_front_levels")) s.comfort.heatDriver else 0, heatPassenger = if (next.has("seat_heat_front_levels")) s.comfort.heatPassenger else 0,
+                    steeringHeat = s.comfort.steeringHeat && next.has("steering_heat"),
                     heatRear = if (next.has("seat_heat_rear_levels")) s.comfort.heatRear else s.comfort.heatRear.map { 0 },
                 ),
-                mood = if (next.has("mood_light")) s.mood else s.mood.copy(on = false),
+                mood = (if (next.has("mood_light")) s.mood else s.mood.copy(on = false)).let { if (it.doors != null && next.features["mood_zones"] == false) it.copy(doors = null) else it },
             )
         }
     }
@@ -194,7 +197,7 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
             if (!e.plugged) return refuse("Plug in the charger first")
             if (e.batteryPct >= e.chargeLimit) return refuse("Battery is already at the ${e.chargeLimit}% limit")
         }
-        flow.update { it.copy(energy = e.copy(charging = on, chargeKw = if (on) Energy.AC_KW else 0f)) }
+        flow.update { it.copy(energy = e.copy(charging = on, chargeKw = if (on) e.powerAt(e.batteryPct) else 0f)) }
         if (on) bus.tryEmit(CarEvent.CHARGE_STARTED)
         return Outcome.Done
     }
@@ -314,6 +317,31 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
     }
     fun setWasherFluid(pct: Int) { flow.update { it.copy(wipers = it.wipers.copy(fluidPct = pct.coerceIn(0, 100))) } }
 
+    override fun setChargeStart(minute: Int?): Outcome = if (!spec.has("charge_timer")) super.setChargeStart(minute) else energy { it.copy(startAt = minute?.mod(1440)) }
+    override fun setDeparture(minute: Int?): Outcome = if (!spec.has("departure")) super.setDeparture(minute) else energy { it.copy(readyAt = minute?.mod(1440), warming = it.warming && minute != null) }
+    override fun setChargeAmps(amps: Int): Outcome = if (!spec.has("charge_amps")) super.setChargeAmps(amps) else energy { e -> e.copy(amps = amps.coerceIn(Energy.AMPS_MIN, Energy.AMPS_MAX)).let { if (it.charging) it.copy(chargeKw = it.powerAt(it.batteryPct)) else it } }
+    override fun setBatteryWarming(on: Boolean): Outcome = if (!spec.has("battery_warming")) super.setBatteryWarming(on) else energy { it.copy(warming = on) }
+    override fun setPowerOut(on: Boolean): Outcome = when { !spec.has("power_out") -> super.setPowerOut(on); on && now.energy.batteryPct <= 15f -> refuse("The battery is too low to give power away"); on && now.energy.charging -> refuse("The car is charging: stop that first")
+        else -> energy { it.copy(powerOut = on, outKw = if (on) .3f else 0f) } }
+    override fun setRegen(level: Int): Outcome = if (!spec.has("regen_levels")) super.setRegen(level) else energy { it.copy(regen = level.coerceIn(1, 3)) }
+    override fun setCableLocked(locked: Boolean): Outcome = when { !spec.has("charge_port") -> lacks("charge port"); !locked && now.energy.charging -> refuse("The cable stays locked while the car is charging"); else -> energy { it.copy(cableLocked = locked) } }
+    private inline fun energy(change: (Energy) -> Energy): Outcome { flow.update { it.copy(energy = change(it.energy)) }; return Outcome.Done }
+    /** The minute of the day; tests set their own. */
+    var minute: () -> Int = { java.time.LocalTime.now().let { it.hour * 60 + it.minute } }
+    private var lastMinute = -1
+
+    /** Somebody comes with a cable: the port opens, the plug goes in, and charging begins unless a timer says when. */
+    fun connect(fast: Boolean): Outcome {
+        if (!spec.has("charge_port")) return lacks("charge port")
+        if (fast && !spec.has("dc_charging")) return refuse("This ${spec.name} has no fast charging")
+        setChargePortOpen(true).let { if (it is Outcome.Refused) return it }
+        flow.update { it.copy(energy = it.energy.copy(plugged = true, fast = fast, charging = false, chargeKw = 0f, cableLocked = true, powerOut = false, outKw = 0f)) }
+        bus.tryEmit(CarEvent.PLUGGED)
+        return if (now.energy.startAt == null || fast) setCharging(true).let { Outcome.Done } else Outcome.Done
+    }
+    /** The cable is taken out and the port shut. */
+    fun disconnect(): Outcome { flow.update { it.copy(energy = it.energy.copy(plugged = false, fast = false, charging = false, chargeKw = 0f), body = it.body.copy(chargePortOpen = false)) }; bus.tryEmit(CarEvent.UNPLUGGED); return Outcome.Done }
+
     /** Plugs or unplugs a charging cable; the port must be open to plug in. */
     fun plug(plugged: Boolean): Outcome {
         if (plugged && !spec.has("charge_port")) return lacks("charge port")
@@ -334,19 +362,40 @@ class VehicleSim(initial: CarState = CarState()) : GemCar {
         var kw = s.energy.chargeKw
         if (s.climate.on && !measured) pct -= 0.0004f * seconds
         if (charging) {
-            // ~11 kW into a ~75 kWh pack.
-            if (!measured) pct += s.energy.chargeKw / 75f * seconds / 36f
+            if (!measured) { kw = s.energy.powerAt(pct); pct += kw / s.energy.kwh * seconds / 36f }
             if (pct >= s.energy.chargeLimit) { pct = s.energy.chargeLimit.toFloat(); charging = false; kw = 0f; bus.tryEmit(CarEvent.CHARGE_DONE) }
+        } else if (s.energy.powerOut && !measured) {
+            pct -= s.energy.outKw / s.energy.kwh * seconds / 36f
         } else if (s.speedKmh > 0 && !measured) {
             pct -= s.speedKmh * seconds / 3600f / s.energy.kmPerPct
         }
+        timers(); warmth(seconds, measured)
         val target = if (s.climate.on) (s.climate.driverTemp + s.climate.passengerTemp) / 2f else s.outsideTemp
         val cabin = s.cabinTemp + (target - s.cabinTemp) * (1f - kotlin.math.exp(-seconds / 90f))
         val wasLow = s.energy.batteryPct > 20f
-        flow.update { val n = it.copy(energy = it.energy.copy(batteryPct = pct.coerceIn(0f, 100f), charging = charging, chargeKw = kw), cabinTemp = cabin); if (measured || seconds <= 0f) n else around(n, seconds) }
+        flow.update { val n = it.copy(energy = it.energy.copy(batteryPct = pct.coerceIn(0f, 100f), charging = charging || !s.energy.charging && it.energy.charging, chargeKw = if (!s.energy.charging && it.energy.charging) it.energy.chargeKw else kw), cabinTemp = cabin); if (measured || seconds <= 0f) n else around(n, seconds) }
         if (wasLow && pct <= 20f) bus.tryEmit(CarEvent.WARNING)
+    }
+
+    /** What was set for a time of the day happens when the clock gets there. */
+    private fun timers() {
+        val e = now.energy; val m = minute(); val was = lastMinute; lastMinute = m
+        if (was < 0 || was == m) return
+        // Every minute since the last look counts, so that a busy moment can't make the car miss its time.
+        val passed = generateSequence(was) { (it + 1) % 1440 }.drop(1).take(((m - was).mod(1440)).coerceAtMost(180)).toList()
+        if (e.startAt != null && e.plugged && !e.charging && e.startAt in passed) setCharging(true)
+        if (e.readyAt != null && (e.readyAt - READY_BEFORE).mod(1440) in passed && now.parked) { flow.update { it.copy(energy = it.energy.copy(warming = spec.has("battery_warming")), climate = it.climate.copy(on = true)) }; bus.tryEmit(CarEvent.PREPARING) }
+        if (e.readyAt != null && e.readyAt in passed && e.warming) flow.update { it.copy(energy = it.energy.copy(warming = false)) }
+    }
+    /** The battery warms with fast charging, by itself when asked to, and settles to the air around it. */
+    private fun warmth(seconds: Float, measured: Boolean) {
+        if (measured || now.energy.fuel || seconds <= 0f) return
+        flow.update { s -> val e = s.energy; val want = when { e.warming -> 34f; e.charging && e.fast -> 38f; s.speedKmh > 0 -> maxOf(28f, s.outsideTemp + 4f); else -> s.outsideTemp + 1f }
+            s.copy(energy = e.copy(batteryTemp = e.batteryTemp + (want - e.batteryTemp) * (1f - kotlin.math.exp(-seconds / if (e.warming || e.fast && e.charging) 300f else 2400f)))) }
     }
 
     /** Restores a saved state (for example after an app restart). */
     fun restore(saved: CarState) { flow.value = saved }
+
+    companion object { /** So long before leaving, the car starts to get ready. */ const val READY_BEFORE = 20 }
 }

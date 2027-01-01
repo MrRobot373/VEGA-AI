@@ -18,8 +18,8 @@ android {
         applicationId = "com.gemai.ivi2"
         minSdk = 29
         targetSdk = 35
-        versionCode = 16
-        versionName = "1.12.1"
+        versionCode = 17
+        versionName = "1.13.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
@@ -43,7 +43,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    testOptions { unitTests { isIncludeAndroidResources = true } }
+    testOptions { unitTests { isIncludeAndroidResources = true; all { it.maxHeapSize = "2g" } } } // the tests hold the pictures of both cars
     buildFeatures { compose = true }
 }
 
@@ -70,14 +70,10 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.14.1")
 }
 
-// The car in this look's pictures: its features and manual, from the primary app. The pictured car has front fog lamps.
+// The car in this look's pictures, as petrol and as electric car: features and manual (what a client's car has is chosen in Garage.kt).
 val vehicle by tasks.registering(Sync::class) {
-    inputs.property("features", 2) // raise it when the replacements below change: Gradle doesn't see them
-    from("../app/src/main/assets/vehicles/gms-se-pet") {
-        include("profile.json", "manual.txt")
-        filesMatching("profile.json") { filter { it.replace("\"front_fog\": false", "\"front_fog\": true, \"seat_height\": true, \"mood_zones\": true").replace("\"fog_front\": false", "\"fog_front\": true") } }
-    }
-    into(layout.buildDirectory.dir("vehicle/vehicles/gms-se-pet"))
+    from("car")
+    into(layout.buildDirectory.dir("vehicle/vehicles"))
 }
 // The offline ear is fetched by the primary app's script (checked by SHA-256; skipped when already present).
 val fetchEar by tasks.registering(Exec::class) {
